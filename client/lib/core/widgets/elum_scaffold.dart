@@ -160,9 +160,12 @@ class ElumScaffold extends StatelessWidget {
     // Figma 절대 y를 SafeArea 기준으로 옮긴다. 음수면 0으로 막는다.
     double fromTop(double figmaY) => (figmaY.h - safeTop).clamp(0.0, figmaY.h);
 
-    // 마지막 버튼 > 홈 표시줄 위 (홈 표시줄 높이는 바깥 Padding 이 이미 비움)
+    // 마지막 버튼 > 홈 표시줄 위 (홈 표시줄 높이는 아래 칸 Padding 이 비움)
     final buttonBottom = bottomButtonToSafeArea.h;
     final hasBottomBar = bottomButton != null || belowButton != null;
+    final hasBottomArea = hasBottomBar || bottomBanner != null;
+    // 화면 맨 아래 비움: 키보드 위로 올리면 키보드 높이, 아니면 홈 표시줄
+    final bottomAreaInset = isKeyboardVisible ? keyboardHeight : safeBottom;
 
     return Scaffold(
       backgroundColor: context.colors.background,
@@ -191,10 +194,10 @@ class ElumScaffold extends StatelessWidget {
         // SafeArea를 쓰지 않는다 — Figma y가 화면 최상단 기준이라
         // 직접 보정해야 한다 (클래스 주석 참조).
         child: Padding(
-          // 키보드가 떠 있으면 하단을 키보드 높이만큼 비워 버튼을 그 위에 세운다
           padding: EdgeInsets.only(
             top: safeTop,
-            bottom: isKeyboardVisible ? keyboardHeight : safeBottom,
+            // 아래 칸이 있으면 그 칸이 홈 표시줄·키보드 높이를 맡는다
+            bottom: hasBottomArea ? 0 : bottomAreaInset,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -239,7 +242,9 @@ class ElumScaffold extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.only(left: _backBoxLeft.w),
                         // 상자 자체가 40×40이라 누름 영역과 자리가 한 값으로 맞는다
-                        child: ElumBackButton(onTap: isBackEnabled ? onBack : null),
+                        child: ElumBackButton(
+                          onTap: isBackEnabled ? onBack : null,
+                        ),
                       ),
                   ],
                 ),
@@ -272,7 +277,9 @@ class ElumScaffold extends StatelessWidget {
                                         begin: Alignment.topCenter,
                                         end: Alignment.bottomCenter,
                                         colors: [
-                                          context.colors.background.withValues(alpha: 0),
+                                          context.colors.background.withValues(
+                                            alpha: 0,
+                                          ),
                                           context.colors.background,
                                         ],
                                       ),
@@ -286,36 +293,53 @@ class ElumScaffold extends StatelessWidget {
                   ),
                 ),
               ),
-              if (bottomButton != null)
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    space.buttonMarginH.w,
-                    0,
-                    space.buttonMarginH.w,
-                    // 아래에 보조 동작이 붙으면 그쪽이 하단 여백을 맡는다.
-                    belowButton != null
-                        ? _belowGap.h
-                        : isKeyboardVisible
-                        ? space.sm.h
-                        : buttonBottom,
-                  ),
-                  child: bottomButton,
-                ),
-              if (belowButton != null)
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    space.buttonMarginH.w,
-                    0,
-                    space.buttonMarginH.w,
-                    isKeyboardVisible ? space.sm.h : buttonBottom,
-                  ),
-                  child: belowButton,
-                ),
-              ?bottomBanner,
             ],
           ),
         ),
       ),
+      // 하단 버튼 띠·배너는 Scaffold 아래 칸에 둔다: 토스트(떠 있는 SnackBar)가 이 칸 위로 비켜 뜸 (#1566)
+      bottomNavigationBar: hasBottomArea
+          ? GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => FocusScope.of(context).unfocus(),
+              excludeFromSemantics: true,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: bottomAreaInset),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (bottomButton != null)
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          space.buttonMarginH.w,
+                          0,
+                          space.buttonMarginH.w,
+                          // 아래에 보조 동작이 붙으면 그쪽이 하단 여백을 맡는다.
+                          belowButton != null
+                              ? _belowGap.h
+                              : isKeyboardVisible
+                              ? space.sm.h
+                              : buttonBottom,
+                        ),
+                        child: bottomButton,
+                      ),
+                    if (belowButton != null)
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          space.buttonMarginH.w,
+                          0,
+                          space.buttonMarginH.w,
+                          isKeyboardVisible ? space.sm.h : buttonBottom,
+                        ),
+                        child: belowButton,
+                      ),
+                    ?bottomBanner,
+                  ],
+                ),
+              ),
+            )
+          : null,
     );
   }
 }
