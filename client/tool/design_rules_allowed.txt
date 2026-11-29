@@ -69,7 +69,6 @@ motion-literal  lib/features/link/presentation/link_code_screen.dart  Duration(
 motion-literal  lib/features/onboarding/presentation/splash_screen.dart  Duration(
 motion-literal  lib/features/profile/presentation/invite_code_screen.dart  Duration(
 motion-literal  lib/features/profile/presentation/invite_code_screen.dart  Duration(
-motion-literal  lib/features/subscription/presentation/plan_paywall_scaffold.dart  Duration(
 radius  lib/features/guardian/presentation/navigation/guardian_side_nav.dart  14
 radius  lib/features/guardian/presentation/widgets/coach_demo_content.dart  6
 radius  lib/features/guardian/presentation/widgets/create_routine_button.dart  2.7

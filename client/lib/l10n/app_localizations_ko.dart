@@ -85,16 +85,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creditBlockedBusy => '이미 일과를 만들고 있어요.\n다 만든 뒤에 새 일과를 만들 수 있어요';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '크레딧 $count개를 받았어요',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => '광고를 준비하고 있어요';
 
   @override
@@ -1130,9 +1120,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinChangeFailedTitle => '비밀암호를 바꾸지 못했어요';
 
   @override
-  String get pinChangeFailedFallback => '잠시 후 다시 시도해주세요';
-
-  @override
   String get pinChangeCreatedSnack => '비밀암호를 만들었어요';
 
   @override
@@ -1678,9 +1665,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get creditCardLoadFailed => '사용량을 불러오지 못했어요';
-
-  @override
-  String get creditCardRetry => '다시 하기';
 
   @override
   String get creditGenerating => '일과를 만들고 있어요';
@@ -5948,6 +5932,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '저장하면 $summary마다 보내요';
   }
+
+  @override
+  String get creditPurchaseReason => '꾸러미를 사서 받았어요';
+
+  @override
+  String get feedbackLeaveTitle => '쓴 의견을 지우고 나갈까요?';
+
+  @override
+  String get feedbackLeaveMessage => '나가면 쓴 글이 사라져요';
+
+  @override
+  String get feedbackLeaveConfirm => '나가기';
+
+  @override
+  String get feedbackLeaveStay => '계속 쓰기';
+
+  @override
+  String get inviteEnterSettingsTitle => '초대 코드 넣기';
+
+  @override
+  String get myCreditDisabledTitle => '지금은 크레딧 없이 쓸 수 있어요';
 
   @override
   String get consentLeaveTitle => '다른 계정으로 로그인할까요?';

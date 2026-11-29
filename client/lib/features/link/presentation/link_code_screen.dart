@@ -216,10 +216,10 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
     });
   }
 
-  /// 연결 성공 팝업. 화면 밖으로 넘어가지 않고 **이 자리에서** 알린다.
+  /// 연결 성공 팝업 > (설정에서 연 화면) 닫으면 이전 화면으로
   ///
-  /// 팝업을 닫아도 화면에 머문다 — 연결됨 상태를 눈으로 확인하고 `시작하기`를
-  /// 누르는 것이 시안의 흐름이다.
+  /// 온보딩은 팝업을 닫아도 머문다 — 연결됨 상태를 눈으로 확인하고 `시작하기`를 누르는 것이 시안의 흐름이다.
+  /// 설정은 더 할 일이 없어 초대 코드처럼 닫는다 (코드는 이미 쓰여 공유도 꺼짐)
   Future<void> _celebrate() async {
     if (_celebrated) return;
     _celebrated = true;
@@ -230,6 +230,8 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
       icon: ElumDialogIcon.success,
       title: context.l10n.linkCodeSuccessTitle,
     );
+    if (!mounted || widget.fromOnboarding) return;
+    context.popOrHome();
   }
 
   /// 연결되면 코드는 이미 쓰였다. 만드는 중이거나 실패한 때도 보낼 코드가 없다.

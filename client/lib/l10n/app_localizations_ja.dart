@@ -85,16 +85,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditBlockedBusy => 'すでに日課を作っています。\n作り終わったら新しい日課を作れます';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'クレジットを$count個もらいました',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => '広告を準備しています';
 
   @override
@@ -1121,9 +1111,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinChangeFailedTitle => 'パスコードを変更できませんでした';
 
   @override
-  String get pinChangeFailedFallback => 'しばらくしてからもう一度お試しください';
-
-  @override
   String get pinChangeCreatedSnack => 'パスコードを作りました';
 
   @override
@@ -1671,9 +1658,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get creditCardLoadFailed => '使用量を読み込めませんでした';
-
-  @override
-  String get creditCardRetry => 'もう一度';
 
   @override
   String get creditGenerating => '日課を作っています';
@@ -5919,6 +5903,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存すると$summaryに送ります';
   }
+
+  @override
+  String get creditPurchaseReason => 'パックを購入してもらえました';
+
+  @override
+  String get feedbackLeaveTitle => '書いた意見を消して戻りますか?';
+
+  @override
+  String get feedbackLeaveMessage => '戻ると書いた内容は消えます';
+
+  @override
+  String get feedbackLeaveConfirm => '戻る';
+
+  @override
+  String get feedbackLeaveStay => '書き続ける';
+
+  @override
+  String get inviteEnterSettingsTitle => '招待コードを入力';
+
+  @override
+  String get myCreditDisabledTitle => '今はクレジットなしで使えます';
 
   @override
   String get consentLeaveTitle => '別のアカウントでログインしますか？';

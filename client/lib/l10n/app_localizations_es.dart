@@ -86,17 +86,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ya se está creando una rutina.\nPodrás crear otra cuando termine';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Recibiste $count créditos',
-      one: 'Recibiste $count crédito',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => 'Preparando el anuncio';
 
   @override
@@ -1232,9 +1221,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pinChangeFailedTitle => 'No se pudo cambiar la contraseña';
 
   @override
-  String get pinChangeFailedFallback => 'Inténtalo de nuevo en un momento';
-
-  @override
   String get pinChangeCreatedSnack => 'Creaste la contraseña';
 
   @override
@@ -1817,9 +1803,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditCardLoadFailed => 'No se pudo cargar el uso';
-
-  @override
-  String get creditCardRetry => 'Reintentar';
 
   @override
   String get creditGenerating => 'Creando la rutina';
@@ -6382,6 +6365,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return 'Al guardar, se envía: $summary';
   }
+
+  @override
+  String get creditPurchaseReason => 'Por comprar el paquete';
+
+  @override
+  String get feedbackLeaveTitle => '¿Descartar tu opinión?';
+
+  @override
+  String get feedbackLeaveMessage => 'Se perderá lo que escribiste';
+
+  @override
+  String get feedbackLeaveConfirm => 'Salir';
+
+  @override
+  String get feedbackLeaveStay => 'Seguir escribiendo';
+
+  @override
+  String get inviteEnterSettingsTitle => 'Introducir código de invitación';
+
+  @override
+  String get myCreditDisabledTitle => 'Ahora no necesitas créditos';
 
   @override
   String get consentLeaveTitle => '¿Iniciar sesión con otra cuenta?';

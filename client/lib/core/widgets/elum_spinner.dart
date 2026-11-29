@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// 작은 인라인 로딩 스피너.
 ///
@@ -11,6 +12,12 @@ class ElumSpinner extends StatelessWidget {
     this.color,
     this.strokeWidth = 2,
   });
+
+  /// 기다림 창·칸 안 대기 스피너 (광고 대기 · 구매 복원 · 결제 확인 · 꾸러미 가격): 32, 굵기 3
+  factory ElumSpinner.wait({Key? key}) => ElumSpinner(key: key, size: _waitSize.w, strokeWidth: _waitStrokeWidth);
+
+  static const _waitSize = 32.0;
+  static const _waitStrokeWidth = 3.0;
 
   final double? size;
   final Color? color;

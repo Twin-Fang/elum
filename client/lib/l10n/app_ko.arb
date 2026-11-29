@@ -72,12 +72,6 @@
   "creditBlockedBusy": "이미 일과를 만들고 있어요.\n다 만든 뒤에 새 일과를 만들 수 있어요",
   "@creditBlockedBusy": { "description": "AI 일과를 만드는 중에 새로 만들려 할 때의 팝업 문장" },
 
-  "creditReceivedTitle": "{count, plural, other{크레딧 {count}개를 받았어요}}",
-  "@creditReceivedTitle": {
-    "description": "광고 시청 뒤 크레딧을 받았다는 팝업 제목. count 는 받은 수",
-    "placeholders": { "count": { "type": "int" } }
-  },
-
   "adRewardPreparing": "광고를 준비하고 있어요",
   "@adRewardPreparing": { "description": "광고를 불러오는 동안의 대기 팝업" },
   "adRewardConfirming": "크레딧을 확인하고 있어요",
@@ -1013,8 +1007,6 @@
   "pinChangeFailedTitle": "비밀암호를 바꾸지 못했어요",
   "@pinChangeFailedTitle": { "description": "비밀암호 바꾸기 저장 실패 팝업 제목" },
 
-  "pinChangeFailedFallback": "잠시 후 다시 시도해주세요",
-  "@pinChangeFailedFallback": { "description": "비밀암호 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "pinChangeCreatedSnack": "비밀암호를 만들었어요",
   "@pinChangeCreatedSnack": { "description": "비밀암호 만들기를 마쳤을 때의 스낵바" },
@@ -1522,8 +1514,6 @@
   "creditCardLoadFailed": "사용량을 불러오지 못했어요",
   "@creditCardLoadFailed": {"description": "AI 크레딧 카드 조회가 실패했을 때 안내"},
 
-  "creditCardRetry": "다시 하기",
-  "@creditCardRetry": {"description": "AI 크레딧 카드 조회 실패의 다시 하기 버튼"},
 
   "creditGenerating": "일과를 만들고 있어요",
   "@creditGenerating": {"description": "AI 크레딧 카드에서 일과를 만드는 중일 때 줄"},
@@ -4155,6 +4145,20 @@
   "@guardianHomeDetailEmptyTitle": {"description": "가로 태블릿 홈 오른쪽 상세 칸: 고른 일과가 없을 때 (#1455)"},
   "cardReviewSaveWithSchedule": "저장하면 {summary}마다 보내요",
   "@cardReviewSaveWithSchedule": {"description": "카드 확인 저장 버튼 둘째 줄: 예약 도구로 고른 반복 (summary 예: 평일 오전 8:00) #1457", "placeholders": {"summary": {"type": "String"}}},
+  "creditPurchaseReason": "꾸러미를 사서 받았어요",
+  "@creditPurchaseReason": {"description": "크레딧 꾸러미 구매 뒤 받은 순간 창 한 줄 설명"},
+  "feedbackLeaveTitle": "쓴 의견을 지우고 나갈까요?",
+  "@feedbackLeaveTitle": {"description": "의견 보내기에서 글을 쓴 채 뒤로가기 확인 창 제목"},
+  "feedbackLeaveMessage": "나가면 쓴 글이 사라져요",
+  "@feedbackLeaveMessage": {"description": "의견 보내기 나가기 확인 창 설명"},
+  "feedbackLeaveConfirm": "나가기",
+  "@feedbackLeaveConfirm": {"description": "의견 보내기 나가기 확인 창 붉은 버튼"},
+  "feedbackLeaveStay": "계속 쓰기",
+  "@feedbackLeaveStay": {"description": "의견 보내기 나가기 확인 창 남기 버튼"},
+  "inviteEnterSettingsTitle": "초대 코드 넣기",
+  "@inviteEnterSettingsTitle": {"description": "설정 > 함께하는 사람에서 연 초대 코드 넣기 화면 가운데 제목"},
+  "myCreditDisabledTitle": "지금은 크레딧 없이 쓸 수 있어요",
+  "@myCreditDisabledTitle": {"description": "내 크레딧 화면: 크레딧 제도가 꺼져 있을 때 빈 상태 한 줄"},
 
   "consentLeaveTitle": "다른 계정으로 로그인할까요?",
   "@consentLeaveTitle": {"description": "약관 화면 뒤로가기 확인 창 제목 (#1535)"},
