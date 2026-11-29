@@ -5403,6 +5403,17 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Lo intentamos otra vez? No se usaron créditos';
 
   @override
+  String get cardRedrawResultLostTitle => 'No pudimos recibir el dibujo nuevo';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      'El dibujo no se creó, así que no se usaron créditos. ¿Lo intentamos otra vez?';
+
+  @override
+  String get cardRedrawReadyAwayToast =>
+      'El dibujo nuevo está listo. Abre la tarjeta para elegirlo';
+
+  @override
   String get cardCandidateFailedFallback =>
       'La nueva imagen ya se dibujó, así que los créditos usados no se devuelven. Inténtalo de nuevo en un momento';
 

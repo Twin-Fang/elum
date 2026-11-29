@@ -5038,6 +5038,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardRedrawFailedFallback => '다시 해 볼까요? 크레딧은 쓰지 않았어요';
 
   @override
+  String get cardRedrawResultLostTitle => '새 그림을 받지 못했어요';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      '그림이 만들어지지 않아 크레딧은 쓰지 않았어요. 다시 해 볼까요?';
+
+  @override
+  String get cardRedrawReadyAwayToast => '새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요';
+
+  @override
   String get cardCandidateFailedFallback =>
       '새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 뒤 다시 해 주세요';
 

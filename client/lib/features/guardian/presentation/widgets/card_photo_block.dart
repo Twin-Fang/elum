@@ -15,6 +15,7 @@ import '../../../subscription/application/plan_paywall_entry.dart';
 import '../../../subscription/domain/plan_benefit.dart';
 import '../../application/routine_notifier.dart';
 import '../../application/card_photo_controller.dart';
+import '../../application/card_redraw_jobs.dart';
 import '../../data/card_photo.dart';
 import '../../data/card_photo_picker.dart';
 import 'card_edit_chip.dart';
@@ -69,7 +70,8 @@ class CardPhotoBlock extends ConsumerStatefulWidget {
   ConsumerState<CardPhotoBlock> createState() => _CardPhotoBlockState();
 }
 
-enum _Phase { idle, uploading, regenerating, failed }
+/// 그리는 중은 이 칸이 아니라 카드별 보관소([cardRedrawJobsProvider])가 가짐 (시트를 닫았다 열어도 이어짐)
+enum _Phase { idle, uploading, failed }
 
 class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
   var _phase = _Phase.idle;
@@ -81,23 +83,51 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
   /// 고르는 중이거나 올리는 중 — 칩·다시 하기를 또 눌러도 새 흐름이 시작되지 않는다.
   var _busy = false;
 
-  /// 그리는 중 덮개 문구: 처음 그리기면 `그리고 있어요`, 아니면 `다시 그리고 있어요`
-  var _isDrawingFirstPicture = false;
-
-  /// 시트를 열 때의 그림. 바뀌면 새 그림이 톡 튀어 나옴 (다시 그리기 · 사진 바꾸기 끝)
-  String? _openedImagePath;
-  var _hasReadOpenedImage = false;
+  /// 카드별 다시 그리기 보관소 (dispose 에서 ref 를 쓸 수 없어 미리 잡아 둠)
+  late final CardRedrawJobsNotifier _redrawJobs = ref.read(cardRedrawJobsProvider.notifier);
 
   @override
   void initState() {
     super.initState();
+    // 이 칸이 카드를 보여 주는 동안 다시 그리기 결과는 이 칸이 처리
+    _redrawJobs.attachViewer(widget.routineId, widget.stepId);
+    // 나가 있는 동안 끝난 결과(고르기 기다림·실패)가 있으면 열자마자 이어 감
+    WidgetsBinding.instance.addPostFrameCallback((_) => _handleFinishedRedraw());
     if (widget.shouldStartPhotoPick) {
-      // 시트가 다 올라온 뒤 고르기 시트를 띄움
+      // 시트가 다 올라온 뒤 고르기 시트를 띄움 (카드 추가하기 `사진 넣기`)
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _start();
       });
     }
   }
+
+  @override
+  void dispose() {
+    _redrawJobs.detachViewer(widget.routineId, widget.stepId);
+    super.dispose();
+  }
+
+  /// 끝난 다시 그리기 결과를 한 번만 꺼내 처리 (고르기 시트·실패 팝업). 그리는 중이거나 이미 처리했으면 할 일 없음
+  Future<void> _handleFinishedRedraw() async {
+    if (!mounted) return;
+    // build 밖이라 watch 대신 read
+    final step = ref.read(routineFlowProvider).routine?.steps.where((card) => card.id == widget.stepId).firstOrNull;
+    if (step == null) return;
+    final job = _redrawJobs.takeFinished(widget.routineId, widget.stepId);
+    if (job == null) return;
+    await handleFinishedCardRedraw(
+      context: context,
+      ref: ref,
+      routineId: widget.routineId,
+      step: step,
+      job: job,
+    );
+  }
+
+  /// 시트를 열 때의 그림. 바뀌면 새 그림이 톡 튀어 나옴 (다시 그리기 · 사진 바꾸기 끝)
+  String? _openedImagePath;
+  var _hasReadOpenedImage = false;
+
 
   ActionCard? _step() {
     final steps = ref.watch(routineFlowProvider.select((flow) => flow.routine?.steps));
@@ -209,25 +239,16 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
     }
   }
 
-  /// 다시 그리기 · AI 그림 그리기: 요청 시트 > 그리는 중 > 나란히 고르기 > 바꾸기 (실패는 에러 코드 팝업, 그림 그대로)
+  /// 다시 그리기 · AI 그림 그리기: 요청 시트 > 그리는 중(보관소) > 나란히 고르기 > 바꾸기 (실패는 에러 코드 팝업, 그림 그대로)
   Future<void> _redraw(ActionCard step) async {
-    if (_busy) return;
-    setState(() => _busy = true);
+    if (_busy || _redrawJobs.isDrawing(widget.routineId, widget.stepId)) return;
+    setState(() {
+      _busy = true;
+      _failure = null;
+      _phase = _Phase.idle;
+    });
     try {
-      await runCardRedrawFlow(
-        context: context,
-        ref: ref,
-        routineId: widget.routineId,
-        step: step,
-        onDrawingChanged: (isDrawing) {
-          if (!mounted) return;
-          setState(() {
-            _phase = isDrawing ? _Phase.regenerating : _Phase.idle;
-            _failure = null;
-            _isDrawingFirstPicture = !step.isAiPicture;
-          });
-        },
-      );
+      await runCardRedrawFlow(context: context, ref: ref, routineId: widget.routineId, step: step);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -297,6 +318,19 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
     final colors = context.colors;
     final space = context.space;
     final step = _step();
+    final redrawJobKey = CardRedrawJobsNotifier.keyOf(widget.routineId, widget.stepId);
+    final redrawJobSelector = cardRedrawJobsProvider.select((jobs) => jobs[redrawJobKey]);
+    final redrawJob = ref.watch(redrawJobSelector);
+    final isRedrawing = redrawJob is CardRedrawDrawing;
+    // 그리기가 끝나면(고르기 기다림·실패) 이 칸이 이어 감 (알림 중에 시트를 띄우지 않게 다음 프레임에)
+    ref.listen<CardRedrawJob?>(
+      redrawJobSelector,
+      (previous, next) {
+        if (next is CardRedrawReady || next is CardRedrawFailed) {
+          WidgetsBinding.instance.addPostFrameCallback((_) => _handleFinishedRedraw());
+        }
+      },
+    );
 
     if (!_hasReadOpenedImage && step != null) {
       _openedImagePath = step.imagePath;
@@ -306,7 +340,7 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
 
     // 그림 아래 칩 줄 — 그림 폭(204)에 칩 두 개가 안 들어가 글자가 잘려서 그림 밖으로 뺌.
     // 좁거나 글자가 크면 다음 줄로 내림. 올리는 중·그리는 중·실패에는 꺼진 칩으로 자리를 지켜 시트 높이가 튀지 않음
-    final isChipEnabled = _phase == _Phase.idle && !_busy;
+    final isChipEnabled = _phase == _Phase.idle && !_busy && !isRedrawing;
     final chips = IgnorePointer(
       ignoring: !isChipEnabled,
       child: Wrap(
@@ -357,9 +391,9 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
                             exampleImageId: step?.exampleImageId,
                             pictogramLabel: step?.displayTitle ?? '',
                             // 픽토그램도 없으면 기본 카드의 '사진 추가' 자리를 그대로 두고, 눌러도 같은 사진 흐름이
-                            // 시작되게 잇는다. 올리는 중에는 누를 수 없다.
+                            // 시작되게 잇는다. 올리는 중·그리는 중에는 누를 수 없다.
                             emptyBuilder: (_) => DefaultCardPhotoSlot(
-                              onAddPhoto: _phase == _Phase.idle && !_busy
+                              onAddPhoto: _phase == _Phase.idle && !_busy && !isRedrawing
                                   ? _start
                                   : null,
                             ),
@@ -370,9 +404,9 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
                     // 기다림 덮개는 그림 칸 위에만 (흐린 그림 + 빛줄기)
                     if (_phase == _Phase.uploading)
                       _ProgressOverlay(message: context.l10n.cardPhotoUploading),
-                    if (_phase == _Phase.regenerating)
+                    if (redrawJob is CardRedrawDrawing)
                       _ProgressOverlay(
-                        message: _isDrawingFirstPicture
+                        message: redrawJob.isFirstPicture
                             ? context.l10n.cardFirstDrawInProgress
                             : context.l10n.cardRegenerateInProgress,
                       ),
