@@ -496,36 +496,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get elumiSettingsTermsLabel => '利用規約とプライバシーポリシー';
 
   @override
-  String get elumiSettingsLogoutLabel => 'ログアウト';
-
-  @override
-  String get elumiSettingsWithdrawLabel => '退会';
-
-  @override
-  String get elumiSettingsLogoutTitle => 'ログアウトしますか？';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      'この端末の接続が切れます\nまた使うには保護者から\n接続コードをもらってください';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => 'ログアウトできませんでした';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '退会しますか？';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      'この端末の接続だけが切れます\n日課と星は保護者の端末に残ります\nまた使うには保護者から\n接続コードをもらってください';
-
-  @override
-  String get elumiSettingsWithdrawAction => '退会する';
-
-  @override
   String get inviteRejectedOnElumiDevice => 'この端末では招待を受けられません\n保護者の端末で開いてください';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => '退会できませんでした';
+  String get elumiSettingsDisconnectLabel => 'この端末の接続を切る';
+
+  @override
+  String get elumiSettingsDisconnectTitle => 'この端末の接続を切りますか？';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      '日課と星は保護者の端末に残ります\nまた使うには保護者から\n接続コードをもらってください';
+
+  @override
+  String get elumiSettingsDisconnectAction => '接続を切る';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => '接続を切れませんでした';
 
   @override
   String get elumiSettingsExitFailedFallback => 'しばらくしてからもう一度お試しください';
@@ -1911,9 +1898,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get childDetailSoundFailedTitle => '音を再生できませんでした';
 
   @override
-  String get childDetailSoundFailedFallback => '端末の音をオンにして、もう一度タップしてください';
-
-  @override
   String get childDetailCheckLabel => 'できました';
 
   @override
@@ -1956,8 +1940,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineDoneTitle => '日課が終わりました！';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return 'やることをすべてやりとげた\n$nameのために用意しました';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return 'やることをすべてやりとげた\n$name、すごいです';
   }
 
   @override
@@ -5837,6 +5826,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get modeSwitchToLockScreen => 'ロック画面カードは保護者だけが変更できます';
+
+  @override
+  String get modeSwitchToDisconnect => '端末の接続は保護者だけが切れます';
 
   @override
   String get guideTipActionCardsTitle => '行動カードとは？';

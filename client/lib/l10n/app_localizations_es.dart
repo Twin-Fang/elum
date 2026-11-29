@@ -534,37 +534,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get elumiSettingsTermsLabel => 'Términos y política de privacidad';
 
   @override
-  String get elumiSettingsLogoutLabel => 'Cerrar sesión';
-
-  @override
-  String get elumiSettingsWithdrawLabel => 'Eliminar cuenta';
-
-  @override
-  String get elumiSettingsLogoutTitle => '¿Cerrar sesión?';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      'Este dispositivo se desconectará\nPara volver a usarlo, pide\nun código de conexión a un tutor';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => 'No se pudo cerrar la sesión';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '¿Eliminar tu cuenta?';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      'Solo se desconecta este dispositivo\nLas rutinas y las estrellas se quedan en el dispositivo del tutor\nPara volver a usarlo, pide\nun código de conexión a un tutor';
-
-  @override
-  String get elumiSettingsWithdrawAction => 'Eliminar cuenta';
-
-  @override
   String get inviteRejectedOnElumiDevice =>
       'Este dispositivo no puede aceptar invitaciones\nÁbrelo en el dispositivo de un tutor';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => 'No se pudo eliminar la cuenta';
+  String get elumiSettingsDisconnectLabel => 'Desconectar este dispositivo';
+
+  @override
+  String get elumiSettingsDisconnectTitle => '¿Desconectar este dispositivo?';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      'Las rutinas y las estrellas se quedan en el dispositivo del tutor\nPara volver a usarlo, pide\nun código de conexión a un tutor';
+
+  @override
+  String get elumiSettingsDisconnectAction => 'Desconectar';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => 'No se pudo desconectar';
 
   @override
   String get elumiSettingsExitFailedFallback =>
@@ -2075,10 +2062,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get childDetailSoundFailedTitle => 'No se pudo reproducir el sonido';
 
   @override
-  String get childDetailSoundFailedFallback =>
-      'Activa el sonido del dispositivo y toca otra vez';
-
-  @override
   String get childDetailCheckLabel => '¡Lo hice!';
 
   @override
@@ -2121,8 +2104,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineDoneTitle => '¡Rutina terminada!';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return 'Preparado para $name,\nque lo terminó todo';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return '$name lo terminó todo.\n¡Genial!';
   }
 
   @override
@@ -6292,6 +6280,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get modeSwitchToLockScreen =>
       'Solo un tutor puede cambiar la tarjeta de la pantalla de bloqueo';
+
+  @override
+  String get modeSwitchToDisconnect =>
+      'Solo un tutor puede desconectar este dispositivo';
 
   @override
   String get guideTipActionCardsTitle => '¿Qué son las tarjetas de acción?';

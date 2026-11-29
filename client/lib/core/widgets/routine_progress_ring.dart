@@ -15,7 +15,7 @@ import 'app_pop_in.dart';
 /// 일과 진행률 링 (Figma 356:4688 / 356:5079 — 40×40, stroke 4).
 ///
 /// 보호자 홈과 아이 홈의 일과 타일이 함께 쓴다.
-/// - 진행 중: 트랙(#C9D6D4) 위에 진행분(#55CFBA)을 그리고 가운데 `NN%`
+/// - 진행 중: 트랙(#C9D6D4) 위에 진행분(#55CFBA)을 그리고 가운데 `NN%` (이룸이 홈은 숫자 없이)
 /// - 100%: 링 대신 채워진 체크 원 (Figma `채크_라운드` 726:4882 — 체크 21.82×16.26 정가운데)
 /// - 등장: 진행분은 0에서 차오르며 숫자도 함께 셈, 체크 원은 톡 튐 (동작 줄이기면 바로 끝 모습)
 class RoutineProgressRing extends StatelessWidget {
@@ -23,6 +23,7 @@ class RoutineProgressRing extends StatelessWidget {
     super.key,
     required this.progress,
     this.doneCheckColor,
+    this.isPercentVisible = true,
   });
 
   /// 0.0 ~ 1.0. 범위 밖 값이 와도 화면이 깨지지 않게 내부에서 자른다.
@@ -30,6 +31,9 @@ class RoutineProgressRing extends StatelessWidget {
 
   /// 완료 체크 색. 없으면 흰색(이룸이 홈 `1197:6810`). 보호자 홈 `931:3896`은 타일 바탕색 `#EEE9E6`
   final Color? doneCheckColor;
+
+  /// 가운데 `NN%` 를 보일지. 이룸이 홈은 숫자 없이 채움만 (글자를 못 읽어도 뜻이 통하게)
+  final bool isPercentVisible;
 
   /// Figma 726:4882 체크 벡터 크기
   static const _checkWidth = 21.82;
@@ -89,7 +93,7 @@ class RoutineProgressRing extends StatelessWidget {
     ),
   );
 
-  /// 진행 중: 트랙 + 진행 호 + 가운데 `NN%` (차오르는 비율 [fraction] 기준)
+  /// 진행 중: 트랙 + 진행 호 + 가운데 `NN%` ([isPercentVisible] 일 때, 차오르는 비율 [fraction] 기준)
   Widget _progressRing(BuildContext context, double fraction) {
     final colors = context.colors;
     return CustomPaint(
@@ -99,22 +103,26 @@ class RoutineProgressRing extends StatelessWidget {
         fill: colors.routineRingProgress,
         strokeWidth: _stroke.w,
       ),
-      child: Center(
-        // 글자가 커져도 `25`/`%` 로 쪼개지지 않게 한 덩어리로 줄여 담는다.
-        // 링 안쪽 지름이 고정이라 키울 자리가 없다.
-        child: Padding(
-          padding: EdgeInsets.all(_stroke.w),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              '${(fraction * 100).round()}%',
-              maxLines: 1,
-              softWrap: false,
-              style: context.typo.ringPercent.copyWith(color: colors.routineRingProgress),
+      child: !isPercentVisible
+          ? null
+          : Center(
+              // 글자가 커져도 `25`/`%` 로 쪼개지지 않게 한 덩어리로 줄여 담는다.
+              // 링 안쪽 지름이 고정이라 키울 자리가 없다.
+              child: Padding(
+                padding: EdgeInsets.all(_stroke.w),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '${(fraction * 100).round()}%',
+                    maxLines: 1,
+                    softWrap: false,
+                    style: context.typo.ringPercent.copyWith(
+                      color: colors.routineRingProgress,
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
     );
   }
 }

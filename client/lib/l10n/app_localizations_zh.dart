@@ -494,35 +494,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get elumiSettingsTermsLabel => '条款及隐私政策';
 
   @override
-  String get elumiSettingsLogoutLabel => '退出登录';
-
-  @override
-  String get elumiSettingsWithdrawLabel => '注销账号';
-
-  @override
-  String get elumiSettingsLogoutTitle => '要退出登录吗？';
-
-  @override
-  String get elumiSettingsLogoutMessage => '这台设备会断开连接\n想再次使用，需要\n向监护人领取连接码';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => '没能退出登录';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '要注销账号吗？';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      '只会断开这台设备的连接\n日常和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
-
-  @override
-  String get elumiSettingsWithdrawAction => '注销';
-
-  @override
   String get inviteRejectedOnElumiDevice => '这台设备不能接受邀请\n请在监护人的设备上打开';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => '没能注销';
+  String get elumiSettingsDisconnectLabel => '断开这台设备的连接';
+
+  @override
+  String get elumiSettingsDisconnectTitle => '要断开这台设备的连接吗？';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      '日常和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
+
+  @override
+  String get elumiSettingsDisconnectAction => '断开连接';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => '没能断开连接';
 
   @override
   String get elumiSettingsExitFailedFallback => '请稍后再试';
@@ -1899,9 +1887,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get childDetailSoundFailedTitle => '没能播放声音';
 
   @override
-  String get childDetailSoundFailedFallback => '请打开设备声音后再点一次';
-
-  @override
   String get childDetailCheckLabel => '做完了';
 
   @override
@@ -1944,8 +1929,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineDoneTitle => '完成日常了！';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return '为完成了所有事情的\n$name准备的';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return '完成了所有事情的\n$name真棒';
   }
 
   @override
@@ -5802,6 +5792,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get modeSwitchToLockScreen => '只有监护人可以更改锁屏卡片';
+
+  @override
+  String get modeSwitchToDisconnect => '只有监护人可以断开设备连接';
 
   @override
   String get guideTipActionCardsTitle => '什么是行为卡片？';

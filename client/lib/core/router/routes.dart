@@ -243,6 +243,9 @@ abstract final class Routes {
   /// 이룸이 기기 잠금화면 카드 설정 전 보호자 암호 확인 (맞으면 true 로 닫힘, ModeSwitchTarget.lockScreen.name 과 같은 값)
   static const lockScreenGuardianCheck = '$modeSwitch?to=lockScreen';
 
+  /// 이룸이 기기 연결 끊기 전 보호자 확인 (ModeSwitchTarget.disconnectDevice, 맞으면 true 로 닫힘, #1531)
+  static const elumiDisconnectGuardianCheck = '$modeSwitch?to=disconnectDevice';
+
   /// 잠금화면 카드 미리 보기 (견본 요약)
   static const lockScreenPreview = '/lock-screen/preview';
 }

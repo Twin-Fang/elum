@@ -498,37 +498,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiSettingsTermsLabel => '약관 및 개인정보처리방침';
 
   @override
-  String get elumiSettingsLogoutLabel => '로그아웃';
-
-  @override
-  String get elumiSettingsWithdrawLabel => '회원탈퇴';
-
-  @override
-  String get elumiSettingsLogoutTitle => '로그아웃할까요?';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      '이 기기의 연결이 끊어져요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => '로그아웃하지 못했어요';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '회원탈퇴할까요?';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      '이 기기의 연결만 끊어져요\n일과와 별은 보호자 기기에 남고\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요';
-
-  @override
-  String get elumiSettingsWithdrawAction => '탈퇴하기';
-
-  @override
   String get inviteRejectedOnElumiDevice =>
       '이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어주세요';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => '탈퇴하지 못했어요';
+  String get elumiSettingsDisconnectLabel => '이 기기 연결 끊기';
+
+  @override
+  String get elumiSettingsDisconnectTitle => '이 기기 연결을 끊을까요?';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      '일과와 별은 보호자 기기에 남아요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요';
+
+  @override
+  String get elumiSettingsDisconnectAction => '연결 끊기';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => '연결을 끊지 못했어요';
 
   @override
   String get elumiSettingsExitFailedFallback => '잠시 후 다시 시도해주세요';
@@ -1921,9 +1908,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get childDetailSoundFailedTitle => '소리를 재생하지 못했어요';
 
   @override
-  String get childDetailSoundFailedFallback => '기기 소리를 켜고 다시 눌러주세요';
-
-  @override
   String get childDetailCheckLabel => '다 했어요';
 
   @override
@@ -1967,8 +1951,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineDoneTitle => '일과를 끝냈어요!';
 
   @override
-  String routineDoneMessage(String name) {
-    return '할 일을 모두 해낸\n$name를 위해 준비했어요';
+  String routineDoneMessage(String name, String batchim) {
+    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '을', 'other': '를'});
+    return '할 일을 모두 해낸\n$name$_temp0 위해 준비했어요';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '이', 'other': '가'});
+    return '할 일을 모두 해낸\n$name$_temp0 정말 멋져요';
   }
 
   @override
@@ -5863,6 +5854,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get modeSwitchToLockScreen => '잠금화면 카드는 보호자만 바꿀 수 있어요';
+
+  @override
+  String get modeSwitchToDisconnect => '기기 연결은 보호자만 끊을 수 있어요';
 
   @override
   String get guideTipActionCardsTitle => '행동 카드란?';
