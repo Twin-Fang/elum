@@ -86,17 +86,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A routine is already being made.\nYou can make a new one once it\'s done';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'You got $count credits',
-      one: 'You got $count credit',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => 'Getting the ad ready';
 
   @override
@@ -511,9 +500,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinInputSemanticLabel => 'Enter passcode';
 
   @override
-  String get pinStartButton => 'Start';
-
-  @override
   String get pinProfileCreateFailedTitle => 'Couldn\'t create the profile';
 
   @override
@@ -542,37 +528,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get elumiSettingsTermsLabel => 'Terms and Privacy Policy';
 
   @override
-  String get elumiSettingsLogoutLabel => 'Log out';
-
-  @override
-  String get elumiSettingsWithdrawLabel => 'Delete account';
-
-  @override
-  String get elumiSettingsLogoutTitle => 'Log out?';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      'This device will be disconnected\nTo use it again, get a\nlink code from a guardian';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => 'Couldn\'t log out';
-
-  @override
-  String get elumiSettingsWithdrawTitle => 'Delete your account?';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      'Only this device is disconnected\nRoutines and stars stay on the guardian\'s device\nTo use it again, get a\nlink code from a guardian';
-
-  @override
-  String get elumiSettingsWithdrawAction => 'Delete account';
-
-  @override
   String get inviteRejectedOnElumiDevice =>
       'This device can\'t accept invites\nOpen it on a guardian\'s device';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => 'Couldn\'t delete the account';
+  String get elumiSettingsDisconnectLabel => 'Disconnect this device';
+
+  @override
+  String get elumiSettingsDisconnectTitle => 'Disconnect this device?';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      'Routines and stars stay on the guardian\'s device\nTo use it again, get a\nlink code from a guardian';
+
+  @override
+  String get elumiSettingsDisconnectAction => 'Disconnect';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => 'Couldn\'t disconnect';
 
   @override
   String get elumiSettingsExitFailedFallback => 'Try again in a moment';
@@ -1228,9 +1201,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinChangeFailedTitle => 'Couldn\'t change the passcode';
 
   @override
-  String get pinChangeFailedFallback => 'Try again in a moment';
-
-  @override
   String get pinChangeCreatedSnack => 'Passcode created';
 
   @override
@@ -1803,9 +1773,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditCardLoadFailed => 'Couldn\'t load usage';
 
   @override
-  String get creditCardRetry => 'Try again';
-
-  @override
   String get creditGenerating => 'Making the routine';
 
   @override
@@ -2038,10 +2005,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childDetailSoundFailedTitle => 'Couldn\'t play the sound';
 
   @override
-  String get childDetailSoundFailedFallback =>
-      'Turn on your device\'s sound and tap again';
-
-  @override
   String get childDetailCheckLabel => 'I did it';
 
   @override
@@ -2084,8 +2047,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineDoneTitle => 'Routine done!';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return 'Made for $name,\nwho finished everything';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return '$name finished everything.\nAmazing!';
   }
 
   @override
@@ -5768,9 +5736,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You set the routines and rewards, and elum stays close to help Elumi';
 
   @override
-  String get abaIntroStart => 'Get started';
-
-  @override
   String get guardianSettingsAboutElum => 'How ELUM is designed';
 
   @override
@@ -5827,7 +5792,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonGoHome => 'Go home';
 
   @override
-  String get onboardingDeviceUsageTitle => 'Which device will\nElumi use?';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return 'Which device will\n$name use?';
+  }
 
   @override
   String get onboardingDeviceUsageDescription =>
@@ -5854,11 +5821,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Switch back and forth with Guardian mode';
 
   @override
-  String get onboardingDeviceUsageLater => 'Decide later';
+  String get onboardingDeviceUsageLater => 'Maybe later';
 
   @override
   String get onboardingDeviceUsageReturnHint =>
-      'To go back to Guardian mode, tap the character at the top right';
+      'To go back to the guardian screen, tap the character at the top right and enter your PIN';
 
   @override
   String get homeNextStepMakeTitle => 'Make your first routine';
@@ -6199,6 +6166,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only a guardian can change the lock screen card';
 
   @override
+  String get modeSwitchToDisconnect =>
+      'Only a guardian can disconnect this device';
+
+  @override
   String get guideTipActionCardsTitle => 'What are action cards?';
 
   @override
@@ -6291,4 +6262,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return 'Sends every $summary once saved';
   }
+
+  @override
+  String get creditPurchaseReason => 'From the credit pack you bought';
+
+  @override
+  String get feedbackLeaveTitle => 'Discard your feedback?';
+
+  @override
+  String get feedbackLeaveMessage => 'What you wrote will be lost';
+
+  @override
+  String get feedbackLeaveConfirm => 'Leave';
+
+  @override
+  String get feedbackLeaveStay => 'Keep writing';
+
+  @override
+  String get inviteEnterSettingsTitle => 'Enter invite code';
+
+  @override
+  String get myCreditDisabledTitle => 'No credits needed right now';
+
+  @override
+  String get consentLeaveTitle => 'Log in with another account?';
+
+  @override
+  String get consentLeaveMessage =>
+      'You\'ll go back to the login screen without finishing the terms';
+
+  @override
+  String get consentLeaveAction => 'Go to login';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle =>
+      'Opening the Elumi screen';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => 'Open Elumi screen';
 }

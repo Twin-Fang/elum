@@ -72,7 +72,7 @@ class _MyCreditPackSectionState extends ConsumerState<MyCreditPackSection> {
       ),
       _ => Padding(
         padding: EdgeInsets.symmetric(vertical: space.lg.h),
-        child: Center(child: ElumSpinner(size: 32.w, strokeWidth: 3)),
+        child: Center(child: ElumSpinner.wait()),
       ),
     };
   }

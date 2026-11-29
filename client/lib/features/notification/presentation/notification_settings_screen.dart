@@ -13,7 +13,7 @@ import 'widgets/device_notification_permission_banner.dart';
 import 'widgets/notification_setting_rows.dart';
 
 /// 알림 설정 화면: (기기 알림 꺼짐 띠 + 스위치 흐리게 잠금) + 모든 알림 받기 + 종류별 7개
-/// 상태: 불러오는 중 / 실패(다시 하기 + 에러 코드) / 목록 (시안 1732:8563 켜짐, 1732:8433 기기 알림 꺼짐)
+/// 상태: 불러오는 중 / 실패(다시 시도 + 에러 코드) / 목록 (시안 1732:8563 켜짐, 1732:8433 기기 알림 꺼짐)
 class NotificationSettingsScreen extends ConsumerWidget {
   const NotificationSettingsScreen({super.key});
 
@@ -21,6 +21,7 @@ class NotificationSettingsScreen extends ConsumerWidget {
   static const _titleRowTop = ElumScaffold.settingsBackTop;
   static const _topGap = 24.0;
   static const _bannerBottomGap = 24.0;
+  static const _horizontalPadding = 16.0;
 
   /// 기기 알림 꺼짐 동안 스위치 묶음 투명도 (시안 1732:8433)
   static const _lockedOpacity = 0.4;
@@ -67,6 +68,8 @@ class NotificationSettingsScreen extends ConsumerWidget {
       onBack: context.popOrHome,
       title: context.l10n.notificationSettingsTitle,
       backTop: _titleRowTop,
+      // 다른 설정 하위 화면과 같은 좌우 여백
+      horizontalPadding: _horizontalPadding,
       child: body,
     );
   }

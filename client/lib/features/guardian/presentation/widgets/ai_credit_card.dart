@@ -6,7 +6,8 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/ai_credit_bar.dart';
-import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/elum_error_code_text.dart';
+import '../../../../core/widgets/elum_secondary_button.dart';
 import '../../../credit/application/credit_costs.dart';
 import '../../../credit/data/credit_repository.dart';
 import '../../../credit/domain/credit_period_unit.dart';
@@ -125,17 +126,13 @@ class _LoadingBody extends StatelessWidget {
   }
 }
 
-/// 조회 실패 — 무엇이 안 됐는지 · 다시 하기 · 추적 코드.
+/// 조회 실패 — 무엇이 안 됐는지 · 다시 시도 · 추적 코드.
 class _ErrorBody extends StatelessWidget {
   const _ErrorBody({required this.periodUnit, required this.failure, required this.onRetry});
 
   final CreditPeriodUnit periodUnit;
   final AppFailure failure;
   final VoidCallback onRetry;
-
-  static const _chipPadH = 16.0;
-  static const _chipPadV = 8.0;
-  static const _chipRadius = 20.0;
 
   @override
   Widget build(BuildContext context) {
@@ -146,7 +143,7 @@ class _ErrorBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 제목과 안내를 한 덩어리로 읽힌다. 다시 하기는 따로 눌러야 하니 밖에 둔다.
+        // 제목과 안내를 한 덩어리로 읽힌다. 다시 시도는 따로 눌러야 하니 밖에 둔다.
         MergeSemantics(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -175,33 +172,9 @@ class _ErrorBody extends StatelessWidget {
           runSpacing: space.xs,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            AppPressable(
-              onTap: onRetry,
-              semanticLabel: context.l10n.creditCardRetry,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colors.creditNoticeBg,
-                  borderRadius: BorderRadius.circular(_chipRadius.r),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: _chipPadH.w,
-                    vertical: _chipPadV.h,
-                  ),
-                  child: Text(
-                    context.l10n.creditCardRetry,
-                    style: context.typo.creditBody.copyWith(
-                      color: colors.creditAccentText,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            ElumSecondaryButton(label: context.l10n.commonRetry, onTap: onRetry, isCompact: true),
             // 제보를 받았을 때 어디서 멈췄는지 가릴 유일한 단서다 (docs 예외처리 규칙).
-            Text(
-              failure.badgeOr('E-CREDIT'),
-              style: context.typo.creditCaption.copyWith(color: colors.textSecondary),
-            ),
+            ElumErrorCodeText(failure.badgeOr('E-CREDIT'), textAlign: TextAlign.start),
           ],
         ),
       ],

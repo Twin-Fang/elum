@@ -18,7 +18,6 @@ color-literal  lib/features/guardian/domain/card_palette.dart  Color(0xFFFFF3C4)
 font-literal  lib/core/widgets/login_scene.dart  fontSize
 font-literal  lib/core/widgets/login_scene.dart  fontSize
 material-color  lib/core/widgets/inset_shadow.dart  Colors.black
-material-color  lib/features/child/presentation/child_routine_tile.dart  Colors.black
 material-color  lib/features/guardian/presentation/widgets/card_review_reorder_card.dart  Colors.black
 material-color  lib/features/guardian/presentation/widgets/step_card_viewer.dart  Colors.black
 material-color  lib/features/guardian/presentation/widgets/step_card_viewer.dart  Colors.white
@@ -30,8 +29,6 @@ motion-literal  lib/features/ads/presentation/ad_banner_slot.dart  Duration(
 motion-literal  lib/features/ads/presentation/ad_bottom_strip_slot.dart  Duration(
 motion-literal  lib/features/ads/presentation/ad_bottom_strip_slot.dart  Duration(
 motion-literal  lib/features/ads/presentation/ad_bottom_strip_slot.dart  Duration(
-motion-literal  lib/features/child/presentation/widgets/reward_star.dart  Duration(
-motion-literal  lib/features/child/presentation/widgets/routine_done_reward_reveal.dart  Curves.elasticOut
 motion-literal  lib/features/guardian/presentation/card_export/card_export_screen.dart  Duration(
 motion-literal  lib/features/guardian/presentation/card_review_screen.dart  Curves.easeOut
 motion-literal  lib/features/guardian/presentation/draft_routines_screen.dart  Duration(
@@ -72,7 +69,6 @@ motion-literal  lib/features/link/presentation/link_code_screen.dart  Duration(
 motion-literal  lib/features/onboarding/presentation/splash_screen.dart  Duration(
 motion-literal  lib/features/profile/presentation/invite_code_screen.dart  Duration(
 motion-literal  lib/features/profile/presentation/invite_code_screen.dart  Duration(
-motion-literal  lib/features/subscription/presentation/plan_paywall_scaffold.dart  Duration(
 radius  lib/features/guardian/presentation/navigation/guardian_side_nav.dart  14
 radius  lib/features/guardian/presentation/widgets/coach_demo_content.dart  6
 radius  lib/features/guardian/presentation/widgets/create_routine_button.dart  2.7

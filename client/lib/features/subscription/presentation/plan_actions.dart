@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -11,8 +10,8 @@ import '../../../core/config/app_config.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_dialog.dart';
+import '../../../core/widgets/elum_guide_panel.dart';
 import '../../../core/widgets/elum_spinner.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../member/domain/member_subscription.dart';
@@ -40,9 +39,9 @@ bool get isAppStoreDevice => defaultTargetPlatform == TargetPlatform.iOS;
 Future<void> restorePlanPurchases(BuildContext context, WidgetRef ref) async {
   final l10n = context.l10n; // await 뒤 context 를 읽지 않으려고 미리 잡음
   unawaited(
-    showElumDialogContent<void>(
+    showElumGuideDialog<void>(
       context: context,
-      builder: (_) => const PopScope(canPop: false, child: _RestoringDialog()),
+      builder: (_) => const PopScope(canPop: false, child: _RestoringPanel()),
     ),
   );
   final outcome = await ref.read(storePurchaseCoordinatorProvider).restore();
@@ -161,33 +160,16 @@ Future<bool> _openExternal(Uri url, {required String step}) async {
   }
 }
 
-/// 구매 복원 대기 팝업 (닫을 수 없음 — 끝나면 흐름이 직접 닫음)
-class _RestoringDialog extends StatelessWidget {
-  const _RestoringDialog();
+/// 구매 복원 대기 창 (광고 대기와 같은 안내 뼈대, 스피너가 그림 자리). 닫을 수 없음 — 끝나면 흐름이 직접 닫음
+class _RestoringPanel extends StatelessWidget {
+  const _RestoringPanel();
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      insetPadding: EdgeInsets.zero,
-      child: ElumDialogSurface(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ElumSpinner(size: 32.w, strokeWidth: 3),
-            SizedBox(height: 20.h),
-            Text(
-              context.l10n.planRestoring,
-              textAlign: TextAlign.center,
-              style: context.typo.dialogTitle.copyWith(
-                color: context.colors.dialogTitleText,
-              ),
-            ),
-            SizedBox(height: 8.h),
-          ],
-        ),
-      ),
+    return ElumGuidePanel(
+      placement: ElumGuidePlacement.dialog,
+      illustration: ElumSpinner.wait(),
+      title: context.l10n.planRestoring,
     );
   }
 }

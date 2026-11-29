@@ -9,6 +9,8 @@ import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../application/onboarding_notifier.dart';
+import '../domain/onboarding_step.dart';
+import 'widgets/onboarding_step_dots.dart';
 import '../../../shared/models/character.dart';
 import '../../../shared/models/image_style.dart';
 import '../../../core/router/pop_or_home.dart';
@@ -59,6 +61,7 @@ class ImageStyleScreen extends ConsumerWidget {
 
     return ElumScaffold(
       onBack: context.popOrHome,
+      headerCenter: const OnboardingStepDots(step: OnboardingStep.imageStyle),
       // 하나가 늘 골라져 있어 다음은 늘 열려 있다
       bottomButton: ElumButton(
         label: context.l10n.commonNext,

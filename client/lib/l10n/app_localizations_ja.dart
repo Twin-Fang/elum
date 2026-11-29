@@ -85,16 +85,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditBlockedBusy => 'すでに日課を作っています。\n作り終わったら新しい日課を作れます';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'クレジットを$count個もらいました',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => '広告を準備しています';
 
   @override
@@ -482,9 +472,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinInputSemanticLabel => 'パスコードを入力';
 
   @override
-  String get pinStartButton => 'はじめる';
-
-  @override
   String get pinProfileCreateFailedTitle => 'Elumiを登録できませんでした';
 
   @override
@@ -512,36 +499,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get elumiSettingsTermsLabel => '利用規約とプライバシーポリシー';
 
   @override
-  String get elumiSettingsLogoutLabel => 'ログアウト';
-
-  @override
-  String get elumiSettingsWithdrawLabel => '退会';
-
-  @override
-  String get elumiSettingsLogoutTitle => 'ログアウトしますか？';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      'この端末の接続が切れます\nまた使うには保護者から\n接続コードをもらってください';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => 'ログアウトできませんでした';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '退会しますか？';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      'この端末の接続だけが切れます\n日課と星は保護者の端末に残ります\nまた使うには保護者から\n接続コードをもらってください';
-
-  @override
-  String get elumiSettingsWithdrawAction => '退会する';
-
-  @override
   String get inviteRejectedOnElumiDevice => 'この端末では招待を受けられません\n保護者の端末で開いてください';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => '退会できませんでした';
+  String get elumiSettingsDisconnectLabel => 'この端末の接続を切る';
+
+  @override
+  String get elumiSettingsDisconnectTitle => 'この端末の接続を切りますか？';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      '日課と星は保護者の端末に残ります\nまた使うには保護者から\n接続コードをもらってください';
+
+  @override
+  String get elumiSettingsDisconnectAction => '接続を切る';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => '接続を切れませんでした';
 
   @override
   String get elumiSettingsExitFailedFallback => 'しばらくしてからもう一度お試しください';
@@ -1150,9 +1124,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinChangeFailedTitle => 'パスコードを変更できませんでした';
 
   @override
-  String get pinChangeFailedFallback => 'しばらくしてからもう一度お試しください';
-
-  @override
   String get pinChangeCreatedSnack => 'パスコードを作りました';
 
   @override
@@ -1702,9 +1673,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditCardLoadFailed => '使用量を読み込めませんでした';
 
   @override
-  String get creditCardRetry => 'もう一度';
-
-  @override
   String get creditGenerating => '日課を作っています';
 
   @override
@@ -1927,9 +1895,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get childDetailSoundFailedTitle => '音を再生できませんでした';
 
   @override
-  String get childDetailSoundFailedFallback => '端末の音をオンにして、もう一度タップしてください';
-
-  @override
   String get childDetailCheckLabel => 'できました';
 
   @override
@@ -1972,8 +1937,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineDoneTitle => '日課が終わりました！';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return 'やることをすべてやりとげた\n$nameのために用意しました';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return 'やることをすべてやりとげた\n$name、すごいです';
   }
 
   @override
@@ -5451,9 +5421,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get abaIntroGuardianBody => '日課とごほうびは保護者が決め、elumが手伝います';
 
   @override
-  String get abaIntroStart => 'はじめる';
-
-  @override
   String get guardianSettingsAboutElum => 'elumはこうして作りました';
 
   @override
@@ -5502,7 +5469,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonGoHome => 'ホームへ';
 
   @override
-  String get onboardingDeviceUsageTitle => 'Elumiはどの端末で\n使いますか？';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return '$nameはどの端末で\n使いますか？';
+  }
 
   @override
   String get onboardingDeviceUsageDescription => 'あとで設定から端末をつなぐこともできます';
@@ -5526,10 +5495,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingDeviceUsageThisDescription => '保護者モードと切り替えて使います';
 
   @override
-  String get onboardingDeviceUsageLater => 'あとで決めます';
+  String get onboardingDeviceUsageLater => 'あとで';
 
   @override
-  String get onboardingDeviceUsageReturnHint => '保護者モードに戻るときは右上のキャラクターをタップします';
+  String get onboardingDeviceUsageReturnHint =>
+      '保護者画面に戻るときは右上のキャラクターをタップして暗証番号を入力します';
 
   @override
   String get homeNextStepMakeTitle => '最初の日課を作ってみましょう';
@@ -5852,6 +5822,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeSwitchToLockScreen => 'ロック画面カードは保護者だけが変更できます';
 
   @override
+  String get modeSwitchToDisconnect => '端末の接続は保護者だけが切れます';
+
+  @override
   String get guideTipActionCardsTitle => '行動カードとは？';
 
   @override
@@ -5940,4 +5913,45 @@ class AppLocalizationsJa extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存すると$summaryに送ります';
   }
+
+  @override
+  String get creditPurchaseReason => 'パックを購入してもらえました';
+
+  @override
+  String get feedbackLeaveTitle => '書いた意見を消して戻りますか?';
+
+  @override
+  String get feedbackLeaveMessage => '戻ると書いた内容は消えます';
+
+  @override
+  String get feedbackLeaveConfirm => '戻る';
+
+  @override
+  String get feedbackLeaveStay => '書き続ける';
+
+  @override
+  String get inviteEnterSettingsTitle => '招待コードを入力';
+
+  @override
+  String get myCreditDisabledTitle => '今はクレジットなしで使えます';
+
+  @override
+  String get consentLeaveTitle => '別のアカウントでログインしますか？';
+
+  @override
+  String get consentLeaveMessage => '規約への同意を終えずにログイン画面に戻ります';
+
+  @override
+  String get consentLeaveAction => 'ログイン画面へ';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return '$totalステップ中$currentステップ目';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle => 'Elumi画面を開きます';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => 'Elumi画面を開く';
 }
