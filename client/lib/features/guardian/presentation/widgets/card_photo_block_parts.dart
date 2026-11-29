@@ -28,30 +28,54 @@ class _Overlay extends StatelessWidget {
   }
 }
 
-/// 진행 중 덮개 (올리는 중 · 다시 그리는 중)
+/// 진행 중 덮개 (올리는 중 · 다시 그리는 중): 그림을 흐리게 비추고 빛줄기 + (그리는 중) 민트 반짝이 + 아래 글
 class _ProgressOverlay extends StatelessWidget {
-  const _ProgressOverlay({required this.message});
+  const _ProgressOverlay({required this.message, required this.isDrawing});
 
   final String message;
+
+  /// AI 가 그리는 중 (반짝이). 사진 올리기는 작은 스피너
+  final bool isDrawing;
+
+  /// 그림이 비치는 정도 (흰 판 55%)
+  static const _veilOpacity = 0.55;
+  static const _textPaddingH = 8.0;
+  static const _textPaddingV = 10.0;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-
-    return _Overlay(
-      child: Semantics(
-        // 낭독기가 진행 상황을 바로 읽는다
-        liveRegion: true,
-        child: Column(
+    final space = context.space;
+    final caption = Padding(
+      padding: EdgeInsets.symmetric(horizontal: _textPaddingH.w, vertical: _textPaddingV.h),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ElumSpinner(size: 36.w, strokeWidth: 3, color: colors.textPrimary),
-            SizedBox(height: 12.h),
+            if (!isDrawing) ...[
+              ElumSpinner(size: 16.w, strokeWidth: 2, color: colors.textPrimary),
+              SizedBox(width: space.xs.w),
+            ],
             Text(
               message,
-              style: context.typo.body.copyWith(color: colors.textPrimary),
+              style: context.typo.body.copyWith(color: colors.textPrimary, fontWeight: FontWeight.w600),
             ),
           ],
+        ),
+      ),
+    );
+    return Positioned.fill(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(space.xs),
+        child: DecoratedBox(
+          decoration: BoxDecoration(color: colors.surface.withValues(alpha: _veilOpacity)),
+          // 낭독기가 진행 상황을 바로 읽음
+          child: Semantics(
+            liveRegion: true,
+            label: message,
+            child: ExcludeSemantics(child: CardDrawingProgress(hasSparkles: isDrawing, child: caption)),
+          ),
         ),
       ),
     );
