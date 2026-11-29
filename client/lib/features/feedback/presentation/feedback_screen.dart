@@ -76,11 +76,10 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     final safeBottom = MediaQuery.paddingOf(context).bottom;
     final lift = (keyboard - safeBottom).clamp(0.0, double.infinity);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       isBackEnabled: !_sending,
       title: l10n.feedbackTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

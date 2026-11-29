@@ -50,10 +50,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final safeTop = MediaQuery.paddingOf(context).top;
     final gearTop = _titleRowTop.h < safeTop ? 0.0 : _titleRowTop.h - safeTop;
 
-    final scaffold = ElumScaffold(
+    final scaffold = ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: l10n.notificationTabNotifications,
-      backTop: ElumScaffold.settingsBackTop,
       // 탭 밑줄이 화면 폭 끝까지 가도록 여백은 안쪽 위젯이 각자 둔다
       horizontalPadding: 0,
       child: Column(

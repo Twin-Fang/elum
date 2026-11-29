@@ -14,6 +14,8 @@ import '../../member/application/member_providers.dart';
 import '../../onboarding/application/onboarding_notifier.dart';
 import 'widgets/routine_done_lumi_motion.dart';
 import 'widgets/routine_done_reward_reveal.dart';
+import 'child_reward_extra.dart';
+import '../../../core/l10n/content_locale.dart';
 
 /// 이룸이가 일과를 **다 끝냈을 때** 한 번 뜨는 화면 (Figma `일과완료` 1274:9831).
 ///
@@ -30,7 +32,7 @@ class RoutineDoneScreen extends ConsumerWidget {
   });
 
   /// 보호자가 정한 보상. 비면 보상 칸을 그리지 않는다.
-  final ({String emoji, String text})? reward;
+  final ChildRewardExtra? reward;
 
   /// false 면 등장·대기 움직임을 모두 끄고 정지 모양만 그린다 (시험용. 시스템 동작 줄이기도 같게 처리).
   final bool isMotionEnabled;
@@ -111,7 +113,10 @@ class RoutineDoneScreen extends ConsumerWidget {
                     _FadeIn(
                       isMotionOn: isMotionOn,
                       delay: AppMotion.emphasis + AppMotion.sceneStagger * 2,
-                      child: RoutineDoneRewardReveal(
+                      // 보상 글은 보호자가 일과 언어로 쓴 글
+                      child: ContentLocale(
+                        language: reward.language,
+                        child: RoutineDoneRewardReveal(
                         rewardText: reward.emoji.isEmpty
                             ? reward.text
                             : '${reward.emoji} ${reward.text}',
@@ -120,6 +125,7 @@ class RoutineDoneScreen extends ConsumerWidget {
                         delay: AppMotion.emphasis +
                             AppMotion.sceneStagger * 2 +
                             AppMotion.slow,
+                        ),
                       ),
                     ),
                   ],

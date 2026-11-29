@@ -13,6 +13,7 @@ import '../../shared/models/routine.dart';
 import '../layout/screen_layout_kind.dart';
 import 'app_transitions.dart';
 import 'routes.dart';
+import '../../features/child/presentation/child_reward_extra.dart';
 
 /// 이룸이 화면과 화면 전환.
 List<RouteBase> childRoutes() => [
@@ -68,8 +69,8 @@ List<RouteBase> childRoutes() => [
       state,
       backdrop: const ChildNightSkyBackdrop(hasStarField: true),
       RewardScreen(
-        reward: state.extra is ({String emoji, String text})
-            ? state.extra! as ({String emoji, String text})
+        reward: state.extra is ChildRewardExtra
+            ? state.extra! as ChildRewardExtra
             : null,
       ),
     ),
@@ -84,8 +85,8 @@ List<RouteBase> childRoutes() => [
         hasStarField: true,
       ),
       RoutineDoneScreen(
-        reward: state.extra is ({String emoji, String text})
-            ? state.extra! as ({String emoji, String text})
+        reward: state.extra is ChildRewardExtra
+            ? state.extra! as ChildRewardExtra
             : null,
       ),
     ),

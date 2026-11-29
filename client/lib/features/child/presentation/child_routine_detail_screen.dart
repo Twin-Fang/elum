@@ -259,7 +259,7 @@ class _ChildRoutineDetailScreenState
       await context.push(
         Routes.childReward,
         extra: routine.hasReward
-            ? (emoji: routine.rewardEmoji, text: routine.rewardText)
+            ? (emoji: routine.rewardEmoji, text: routine.rewardText, language: routine.language)
             : null,
       );
       if (!mounted) return;
@@ -271,7 +271,7 @@ class _ChildRoutineDetailScreenState
         await context.push(
           Routes.childRoutineDone,
           extra: routine.hasReward
-              ? (emoji: routine.rewardEmoji, text: routine.rewardText)
+              ? (emoji: routine.rewardEmoji, text: routine.rewardText, language: routine.language)
               : null,
         );
         return;

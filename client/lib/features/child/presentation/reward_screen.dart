@@ -15,6 +15,8 @@ import 'widgets/reward_banner.dart';
 import 'widgets/reward_star.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../member/application/member_providers.dart';
+import 'child_reward_extra.dart';
+import '../../../core/l10n/content_locale.dart';
 
 /// Figma `아이_보상_루미`(309:4055) / `_포포`(334:4320) / `_루루`(343:4434).
 ///
@@ -37,7 +39,7 @@ class RewardScreen extends ConsumerStatefulWidget {
   ///
   /// 별(⭐) 연출과 **함께** 보여준다. 별은 "해냈다"이고 보상은 "이제 받는다"라
   /// 서로를 대신하지 못한다.
-  final ({String emoji, String text})? reward;
+  final ChildRewardExtra? reward;
 
   @override
   ConsumerState<RewardScreen> createState() => _RewardScreenState();
@@ -104,10 +106,14 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
                 SizedBox(height: 32.h),
                 _FadeSlideIn(
                   delay: AppMotion.slow,
-                  child: RewardBanner(
-                    emoji: widget.reward!.emoji,
-                    text: widget.reward!.text,
-                    onDark: true,
+                  // 보상 글은 보호자가 일과 언어로 쓴 글
+                  child: ContentLocale(
+                    language: widget.reward!.language,
+                    child: RewardBanner(
+                      emoji: widget.reward!.emoji,
+                      text: widget.reward!.text,
+                      onDark: true,
+                    ),
                   ),
                 ),
               ],

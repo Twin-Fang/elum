@@ -17,7 +17,6 @@ import '../../../core/widgets/elum_state_body.dart';
 class SoftwareLicensesScreen extends ConsumerWidget {
   const SoftwareLicensesScreen({super.key});
 
-  static const _backTop = ElumScaffold.settingsBackTop;
   static const _horizontalPadding = 16.0;
   static const _headToBody = 24.0;
 
@@ -25,10 +24,9 @@ class SoftwareLicensesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final softwareLicenses = ref.watch(softwareLicensesProvider);
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).pop(),
       title: l10n.licenseGroupSoftware,
-      backTop: _backTop,
       horizontalPadding: _horizontalPadding,
       child: Padding(
         padding: EdgeInsets.only(top: _headToBody.h),

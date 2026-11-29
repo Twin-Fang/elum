@@ -45,6 +45,28 @@ class ElumScaffold extends StatelessWidget {
          '하단 고정 버튼과 배너를 함께 쓰면 버튼을 가린다 — 배너는 버튼이 없는 화면에만 둔다',
        );
 
+  /// 하위 화면 머리 (설정 · 약관 · 알림 · 연결 · 크레딧 · 이야기 하위): 뒤로가기 상자 y=[settingsBackTop] + 같은 줄 가운데 제목
+  ///
+  /// 화면마다 `title` 과 `backTop` 두 값을 따로 맞추지 않게 한 묶음으로 둔다 (시안 1022:4467 계열).
+  const ElumScaffold.subPage({
+    super.key,
+    required String this.title,
+    required VoidCallback this.onBack,
+    required this.child,
+    this.bottomButton,
+    this.belowButton,
+    this.bottomBanner,
+    this.isBackEnabled = true,
+    this.horizontalPadding,
+    this.isBottomButtonAboveKeyboard = false,
+  }) : isBackButtonVisible = true,
+       headerCenter = null,
+       backTop = settingsBackTop,
+       assert(
+         bottomBanner == null || (bottomButton == null && belowButton == null),
+         '하단 고정 버튼과 배너를 함께 쓰면 버튼을 가린다 — 배너는 버튼이 없는 화면에만 둔다',
+       );
+
   final Widget child;
 
   /// 하단에 고정되는 CTA. 없으면 영역 자체가 생기지 않는다.

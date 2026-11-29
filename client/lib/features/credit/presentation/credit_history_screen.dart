@@ -69,10 +69,9 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
   Widget build(BuildContext context) {
     final async = ref.watch(creditHistoryProvider);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: context.l10n.creditHistoryTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: Padding(
         padding: EdgeInsets.only(top: 8.h),

@@ -153,13 +153,12 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
 
   @override
   Widget build(BuildContext context) {
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       // 끊는 중에는 뒤로 갈 수 없다 — 결과를 알릴 곳이 없어진다
       onBack: context.popOrHome,
       isBackEnabled: !busy,
       // 보호자 설정과 같다: 제목이 뒤로가기와 **같은 줄**에 서고 줄은 x=16 에서 시작한다.
       title: context.l10n.elumiSettingsTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 글자를 키우면 한 화면을 넘을 수 있어 스크롤로 받는다
       child: SingleChildScrollView(

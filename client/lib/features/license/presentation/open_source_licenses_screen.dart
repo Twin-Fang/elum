@@ -19,8 +19,7 @@ import '../../../core/router/app_transitions.dart';
 class OpenSourceLicensesScreen extends StatelessWidget {
   const OpenSourceLicensesScreen({super.key});
 
-  // 설정 계열 머리: 뒤로가기 y=67, 줄 x=16 (약관 목록과 같음)
-  static const _backTop = ElumScaffold.settingsBackTop;
+  // 줄 x=16 (약관 목록과 같음)
   static const _horizontalPadding = 16.0;
   // 뒤로가기 하단(107) > 안내 글 (약관 목록 첫 묶음과 같음)
   static const _headToBody = 24.0;
@@ -31,10 +30,9 @@ class OpenSourceLicensesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).pop(),
       title: l10n.licenseScreenTitle,
-      backTop: _backTop,
       horizontalPadding: _horizontalPadding,
       child: SingleChildScrollView(
         child: Column(

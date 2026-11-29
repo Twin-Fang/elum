@@ -104,10 +104,9 @@ class _GuideArticleScreenState extends State<GuideArticleScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final controller = _controller;
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).maybePop(),
       title: GuideTipSlot.titleOf(widget.tip, l10n),
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 0,
       child: Stack(
         children: [

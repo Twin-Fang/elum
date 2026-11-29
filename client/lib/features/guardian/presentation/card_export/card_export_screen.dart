@@ -44,7 +44,6 @@ class CardExportScreen extends ConsumerStatefulWidget {
 }
 
 class _CardExportScreenState extends ConsumerState<CardExportScreen> {
-  static const _backTop = ElumScaffold.settingsBackTop;
   static const _horizontalPadding = 16.0;
   static const _sectionGap = 24.0;
   static const _files = CardExportFiles();
@@ -86,10 +85,9 @@ class _CardExportScreenState extends ConsumerState<CardExportScreen> {
         : buildPrintSheets(routine: widget.routine, options: options, pictures: pictures, hasWatermark: hasWatermark);
     // 그림 몇 장을 못 받아도 저장함 (그 카드는 대체 그림·제목으로, 종이 밖에 한 줄 안내)
     final canSave = pictures != null && _isArtReady && !_isBusy;
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).pop(),
       title: l10n.cardExportOpen,
-      backTop: _backTop,
       horizontalPadding: _horizontalPadding,
       bottomButton: widget.routine.steps.isEmpty
           ? null
