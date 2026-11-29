@@ -51,9 +51,9 @@ class _GuardianEditSheetState extends State<_GuardianEditSheet> {
   /// 서버가 막는 길이 (넘기면 400 이라 입력에서 미리 막음)
   static const _maxNameLength = 20;
 
-  /// 시안 1532:6877 실측: 입력칸 > 구분 칩 24 · 칩 > 저장 40 (제목 · 설명 · 머리 > 본문은 [ElumSheetFrame])
+  /// 시안 1532:6877 실측: 입력칸 > 구분 칩 24 · 칩 > 저장은 시트 간격 표준 (제목 · 설명 · 머리 > 본문은 [ElumSheetFrame])
   static const _fieldToChipsGap = 24.0;
-  static const _chipsToButtonGap = 40.0;
+  static const _chipsToButtonGap = ElumSheetFrame.bodyToButton;
 
   late final _nameController = TextEditingController(text: widget.me.displayName ?? '');
   late GuardianKind _selectedKind = widget.me.kind;

@@ -18,6 +18,7 @@ import 'routine_group_sheet_row.dart';
 import '../../../../core/widgets/elum_empty_state.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/assets/app_assets.dart';
+import '../../../../core/widgets/elum_sheet_frame.dart';
 
 /// 묶음 시트가 닫히며 화면에 맡기는 동작 (토스트·다음 시트는 화면이 띄운다)
 enum GroupSheetAction { send, addRoutines, openRoutine, ungroupedEmpty }
@@ -112,8 +113,8 @@ class _RoutineGroupSheetState extends ConsumerState<_RoutineGroupSheet> {
   /// 시트 높이 (화면 대비)
   static const _heightRatio = 0.85;
 
-  /// 시트 윗변 > 제목 (`ElumSheetFrame` 과 같은 40)
-  static const _titleTop = 40.0;
+  /// 시트 윗변 > 제목 (시트 간격 표준)
+  static const _titleTop = ElumSheetFrame.titleTop;
 
   /// 왼쪽 번호 칸 폭 · 번호 칸 ↔ 카드
   static const _badgeWidth = 40.0;

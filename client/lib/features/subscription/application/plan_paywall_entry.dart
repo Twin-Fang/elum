@@ -7,7 +7,6 @@ import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/network/server_error_code.dart';
-import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/pro_upsell_button.dart';
 import '../../credit/application/credit_costs.dart';
 import '../../member/application/member_providers.dart';
@@ -130,11 +129,11 @@ Future<void> openProOnlyNotice(BuildContext context, WidgetRef ref, {String? tit
           ref.read(creditPeriodUnitProvider),
           freeRegenerateDailyCap: ref.read(freeImageRegenerateDailyCapProvider),
         );
-  await showElumDialog<void>(
-    context: context,
+  await showProOnlyNoticeDialog(
+    context,
     title: title ?? l10n.proOnlyNoticeTitle,
-    message: [?benefitLine, _proOnlyFreeAlternative(l10n, benefit)].join('\n'),
-    actions: [ElumDialogAction(label: l10n.commonConfirm)],
+    benefitLine: benefitLine,
+    freeAlternativeLine: _proOnlyFreeAlternative(l10n, benefit),
   );
 }
 

@@ -8,6 +8,7 @@ import '../theme/theme_context_ext.dart';
 import '../widgets/elum_bottom_sheet.dart';
 import '../widgets/elum_dialog.dart';
 import '../widgets/elum_sheet_action_row.dart';
+import '../../core/widgets/elum_sheet_frame.dart';
 
 /// 업데이트 권유 안내 열기: 폰 > 바닥 시트, 태블릿 > 가운데 카드. 업데이트하기를 누르면 true
 /// 이룸이도 보는 안내라 경고색·경고 아이콘 없이 루미 그림과 버튼 둘만 둠
@@ -79,7 +80,7 @@ class _UpdateSuggestionCard extends StatelessWidget {
 
   static const lumiSize = 120.0;
   static const _lumiToText = 12.0;
-  static const _textToButtons = 24.0;
+  static const _textToButtons = ElumSheetFrame.bodyToButton;
 
   @override
   Widget build(BuildContext context) {

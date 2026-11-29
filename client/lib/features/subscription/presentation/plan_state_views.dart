@@ -7,7 +7,7 @@ import '../../../core/widgets/app_celebration.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_error_code_text.dart';
 import '../../../core/widgets/elum_sheet_action_row.dart';
-import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/gem_loading_centerpiece.dart';
 
 /// 결제 단계 안내 한 덩이: 제목 > 설명 > (코드) > 버튼 (하나면 꽉 찬 버튼, 둘이면 시트 버튼 줄)
 class PlanStateMessage extends StatelessWidget {
@@ -80,7 +80,7 @@ class PlanStateMessage extends StatelessWidget {
   }
 }
 
-/// 기다리는 중 한 줄: 스피너 + 문구 (가격 불러오기 · 결제 확인)
+/// 기다리는 중 한 줄: 보석 + 문구 (가격 불러오기 · 결제 확인)
 class PlanProgressLine extends StatelessWidget {
   const PlanProgressLine({super.key, required this.label});
 
@@ -92,7 +92,7 @@ class PlanProgressLine extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: context.space.lg.h),
       child: Column(
         children: [
-          ElumSpinner.wait(),
+          GemLoadingCenterpiece.compact(),
           SizedBox(height: context.space.sm.h),
           Text(
             label,

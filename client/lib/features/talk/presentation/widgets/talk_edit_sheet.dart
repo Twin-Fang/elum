@@ -75,9 +75,9 @@ class _TalkEditSheetState extends ConsumerState<_TalkEditSheet> {
     }
   }
 
-  /// 구역 사이 · 마지막 구역 > 버튼 (구역 사이 40: 올리기 1870:9398 · design-language 구역 간격)
+  /// 구역 사이 40 (올리기 1870:9398 · design-language 구역 간격) · 마지막 구역 > 버튼은 시트 간격 표준
   static const _sectionGap = 40.0;
-  static const _sectionsToButton = 32.0;
+  static const _sectionsToButton = ElumSheetFrame.bodyToButton;
 
   @override
   Widget build(BuildContext context) {

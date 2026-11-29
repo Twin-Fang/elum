@@ -45,7 +45,7 @@ class _ProgressOverlay extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ElumSpinner(size: 36.w, strokeWidth: 3, color: colors.textPrimary),
+            GemLoadingCenterpiece.compact(),
             SizedBox(height: 12.h),
             Text(
               message,

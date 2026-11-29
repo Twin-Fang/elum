@@ -10,6 +10,7 @@ import 'package:elum/app.dart';
 import 'package:elum/app/dio_provider.dart';
 import 'package:elum/core/config/app_config.dart';
 import 'package:elum/core/layout/orientation_policy.dart';
+import 'package:elum/core/state/provider_retry.dart';
 import 'package:elum/core/storage/in_memory_storage.dart';
 import 'package:elum/core/storage/local_storage.dart';
 import 'package:elum/core/storage/token_store.dart';
@@ -87,6 +88,8 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
+      // 실제 앱(lib/main.dart)과 같은 재시도 규칙: 실패를 바로 보여 줌 (기본 재시도면 약 42초 로딩)
+      retry: elumProviderRetry,
       overrides: [
         localStorageProvider.overrideWithValue(storage),
         // 스토어 스크린샷에 광고가 찍히지 않게 끔

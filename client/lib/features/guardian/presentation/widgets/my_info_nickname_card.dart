@@ -9,6 +9,7 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_label_chip.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/min_tap_target.dart';
 import '../../../member/domain/guardian_account.dart';
@@ -157,6 +158,7 @@ class MyInfoNicknameCard extends StatelessWidget {
       showElumToast(
         context,
         l10n.guardianNicknameChangeableFrom(l10n.monthDaySince(changeableAt)),
+        state: ElumStateKind.info,
       );
       return;
     }

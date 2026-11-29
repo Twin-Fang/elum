@@ -23,7 +23,7 @@ import 'card_photo_permission_screen.dart';
 import 'card_photo_source_sheet.dart';
 import 'card_redraw_flow.dart';
 import 'default_card_art.dart';
-import '../../../../core/widgets/elum_spinner.dart';
+import '../../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../../core/widgets/show_failure.dart';
 
 part 'card_photo_block_parts.dart';
