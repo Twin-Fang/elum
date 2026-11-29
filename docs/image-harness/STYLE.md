@@ -30,7 +30,6 @@
 ## Layout rules for this app
 - Icons and items: one object, centered, about 10% padding, readable at 48 px
 - Transparent background for anything placed on cards
-- State icons (#1551, client/assets/images/state_*.png): one chubby matte disc + puffy white symbol, mint success, coral failure and delete, periwinkle info. New members pass state_success.png as the first reference; crop to the disc + 4% margin so all discs are the same size
 
 ## Never
 - Text, letters, numbers, logos, watermarks, frames
