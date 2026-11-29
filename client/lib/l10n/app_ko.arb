@@ -3599,6 +3599,12 @@
   "@cardFirstDrawFailedTitle": {"description": "AI 그림 처음 그리기 실패 팝업 제목"},
   "cardRedrawFailedFallback": "다시 해 볼까요? 크레딧은 쓰지 않았어요",
   "@cardRedrawFailedFallback": {"description": "그리기·새 그림 받기 실패 팝업 기본 설명 (서버 문구가 없을 때)"},
+  "cardRedrawResultLostTitle": "새 그림을 받지 못했어요",
+  "@cardRedrawResultLostTitle": {"description": "다시 그리기 응답을 놓친 뒤 서버에서도 새 그림을 찾지 못했을 때 실패 팝업 제목 (#1553)"},
+  "cardRedrawResultLostFallback": "그림이 만들어지지 않아 크레딧은 쓰지 않았어요. 다시 해 볼까요?",
+  "@cardRedrawResultLostFallback": {"description": "결과 놓침 실패 팝업 안내 (후보가 없으면 서버가 정산하지 않음)"},
+  "cardRedrawReadyAwayToast": "새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요",
+  "@cardRedrawReadyAwayToast": {"description": "카드 수정 창을 닫은 사이 다시 그리기가 끝났을 때 토스트 (#1553)"},
 
   "cardCandidateFailedFallback": "새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 뒤 다시 해 주세요",
   "@cardCandidateFailedFallback": {"description": "새 그림을 그린 뒤 받기·바꾸기 실패 팝업 기본 안내 (그리기는 끝나 크레딧을 이미 씀)"},

@@ -4945,6 +4945,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardRedrawFailedFallback => '要再试一次吗？积分没有被使用';
 
   @override
+  String get cardRedrawResultLostTitle => '没能收到新图片';
+
+  @override
+  String get cardRedrawResultLostFallback => '图片没有生成，积分没有被使用。要再试一次吗？';
+
+  @override
+  String get cardRedrawReadyAwayToast => '新图片画好了。打开卡片就可以选择';
+
+  @override
   String get cardCandidateFailedFallback => '新图片已经画好，用掉的积分不会退还。请稍后再试';
 
   @override

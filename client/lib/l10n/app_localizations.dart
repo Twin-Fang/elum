@@ -8603,6 +8603,24 @@ abstract class AppLocalizations {
   /// **'다시 해 볼까요? 크레딧은 쓰지 않았어요'**
   String get cardRedrawFailedFallback;
 
+  /// 다시 그리기 응답을 놓친 뒤 서버에서도 새 그림을 찾지 못했을 때 실패 팝업 제목 (#1553)
+  ///
+  /// In ko, this message translates to:
+  /// **'새 그림을 받지 못했어요'**
+  String get cardRedrawResultLostTitle;
+
+  /// 결과 놓침 실패 팝업 안내 (후보가 없으면 서버가 정산하지 않음)
+  ///
+  /// In ko, this message translates to:
+  /// **'그림이 만들어지지 않아 크레딧은 쓰지 않았어요. 다시 해 볼까요?'**
+  String get cardRedrawResultLostFallback;
+
+  /// 카드 수정 창을 닫은 사이 다시 그리기가 끝났을 때 토스트 (#1553)
+  ///
+  /// In ko, this message translates to:
+  /// **'새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요'**
+  String get cardRedrawReadyAwayToast;
+
   /// 새 그림을 그린 뒤 받기·바꾸기 실패 팝업 기본 안내 (그리기는 끝나 크레딧을 이미 씀)
   ///
   /// In ko, this message translates to:
