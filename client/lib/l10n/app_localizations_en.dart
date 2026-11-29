@@ -3815,25 +3815,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardExportOpen => 'Save cards';
 
   @override
-  String get cardExportFormatSection => 'How should we save them?';
+  String get cardExportFormatSection => 'Layout';
 
   @override
   String get cardExportFormatRoutineSheet => 'One-page routine';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => 'In order on one A4 page';
-
-  @override
   String get cardExportFormatCutCards => 'Cut-out cards';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'On A4 with cutting lines';
-
-  @override
   String get cardExportFormatCardImages => 'One card at a time';
-
-  @override
-  String get cardExportFormatCardImagesCaption => 'One image per card';
 
   @override
   String get cardExportIncludeText => 'Include card text';
@@ -3843,12 +3834,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardExportThemeBasic => 'Basic';
-
-  @override
-  String get cardExportThemeSimple => 'Simple';
-
-  @override
-  String get cardExportThemeInkSaver => 'Ink saver';
 
   @override
   String get cardExportThemeMonochrome => 'Black & white';
@@ -3861,13 +3846,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardExportProThemeLocked => 'This design is available with Pro';
-
-  @override
-  String get cardExportWatermarkNotice =>
-      'Free adds an Elumi logo strip at the bottom';
-
-  @override
-  String get cardExportPreviewSection => 'Preview';
 
   @override
   String get cardExportMissingPicture =>
@@ -3902,16 +3880,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardExportNoneSelected => 'Choose at least one card to save';
 
   @override
-  String cardExportSaveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Save ($count)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String cardExportSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3923,6 +3891,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Download ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardExportShare => 'Share';
+
+  @override
+  String get cardExportShareFailed => 'Couldn\'t share';
+
+  @override
+  String get cardExportRevertPreview => 'Undo';
+
+  @override
   String get cardExportSaveDenied =>
       'To save to Photos, allow adding photos in Settings';
 
@@ -3931,9 +3918,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardExportOpenSettings => 'Open Settings';
-
-  @override
-  String get cardExportPreviewToggleHint => 'Tap to include or skip';
 
   @override
   String get printBrandTagline => 'Every day, together | Elumi Behavior Cards';
@@ -3950,9 +3934,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get cardExportStyleSection => 'Style';
-
-  @override
   String get cardExportOrientationRow => 'Paper orientation';
 
   @override
@@ -3963,18 +3944,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardExportPerPageRow => 'Per page';
-
-  @override
-  String get cardExportCardSizeRow => 'Card size';
-
-  @override
-  String get cardExportCardSizeFit => 'Fill the page';
-
-  @override
-  String get cardExportCardSizeMedium => 'Medium';
-
-  @override
-  String get cardExportCardSizeSmall => 'Small';
 
   @override
   String get cardExportProLayoutLocked => 'This layout is available with Pro';
@@ -5156,7 +5125,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proOnlyFreeAlternativeCardExport =>
-      'For now, you can print with the basic design';
+      'For now, you can save with the basic design';
 
   @override
   String get proTeaserWeeklyReportBenefit =>
@@ -5483,12 +5452,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proTeaserRoutineMemoryTitle => 'Remember what works for Elumi';
-
-  @override
-  String get proTeaserCardThemeTitle => 'Save prettier cards';
-
-  @override
-  String get proTeaserCardLayoutTitle => 'Save cards your way';
 
   @override
   String get proTeaserCardLayoutBenefit =>

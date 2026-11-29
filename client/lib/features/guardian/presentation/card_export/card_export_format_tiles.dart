@@ -9,7 +9,7 @@ import '../../../../core/widgets/kept_text.dart';
 import '../../../../core/widgets/pro_badge.dart';
 import '../../domain/card_export_options.dart';
 
-/// 카드 저장 모양 고르기: 그림 타일 3개 한 줄 (카드 한 장씩 · 일과 한 장 · 오려 쓰는 카드, #1461)
+/// 카드 저장 모양 고르기: 그림 타일 3개 한 줄 (카드 한 장씩 · 일과 한 장 · 오려 쓰는 카드)
 ///
 /// 고른 타일은 남색 테두리. 잠긴 모양은 아래 가장자리에 PRO 배지 ([ProBadgeHang], 누르면 부르는 쪽이 Pro 미리 보기)
 class CardExportFormatTiles extends StatelessWidget {
@@ -68,19 +68,9 @@ class CardExportFormatTiles extends StatelessWidget {
       CardExportFormat.cardImages => l10n.cardExportFormatCardImages,
     };
   }
-
-  /// 모양 > 한 줄 설명
-  static String captionOf(BuildContext context, CardExportFormat format) {
-    final l10n = context.l10n;
-    return switch (format) {
-      CardExportFormat.routineSheet => l10n.cardExportFormatRoutineSheetCaption,
-      CardExportFormat.cutCards => l10n.cardExportFormatCutCardsCaption,
-      CardExportFormat.cardImages => l10n.cardExportFormatCardImagesCaption,
-    };
-  }
 }
 
-/// 타일 한 개: 작은 그림 > 이름 > 한 줄 설명
+/// 타일 한 개: 작은 그림 > 이름 (그림이 모양을 보여 줘 설명 줄 없음)
 class _FormatTile extends StatelessWidget {
   const _FormatTile({
     required this.format,
@@ -94,12 +84,10 @@ class _FormatTile extends StatelessWidget {
   final bool isLocked;
   final VoidCallback onTap;
 
-  static const _radius = 16.0;
   static const _paddingH = 6.0;
   static const _paddingV = 12.0;
   static const _pictureHeight = 52.0;
   static const _pictureToLabel = 8.0;
-  static const _labelToCaption = 2.0;
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +99,7 @@ class _FormatTile extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: _paddingH.w, vertical: _paddingV.h),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(_radius.r),
+        borderRadius: BorderRadius.circular(context.space.cardRadius.r),
         // 안 고른 타일도 같은 두께 투명 테두리 (고를 때 글자가 밀리지 않게)
         border: Border.all(color: isSelected ? colors.textPrimary : colors.surface, width: borderWidth),
       ),
@@ -124,12 +112,6 @@ class _FormatTile extends StatelessWidget {
             CardExportFormatTiles.labelOf(context, format),
             textAlign: TextAlign.center,
             style: context.typo.settingsTileLabel.copyWith(color: colors.textPrimary),
-          ),
-          SizedBox(height: _labelToCaption.h),
-          KeptText(
-            CardExportFormatTiles.captionOf(context, format),
-            textAlign: TextAlign.center,
-            style: context.typo.caption.copyWith(color: colors.textSecondary),
           ),
         ],
       ),

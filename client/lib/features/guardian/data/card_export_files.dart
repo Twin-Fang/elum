@@ -18,12 +18,13 @@ abstract final class CardExportErrorCode {
   static const render = 'E-EXPORT-RENDER';
   static const save = 'E-EXPORT-SAVE';
   static const saveDenied = 'E-EXPORT-SAVE-DENIED';
+  static const share = 'E-EXPORT-SHARE';
 }
 
 /// 사진 앱 저장 결과 3개: 저장함 · 권한 거부(설정 안내) · 그 밖의 실패(용량 등)
 enum CardSaveOutcome { saved, permissionDenied, failed }
 
-/// 내보내기 파일: 지면 굽기 > PNG > 사진 앱(카드 저장, #1461) · PDF > 공유 시트(주간 리포트 · AI 메모)
+/// 내보내기 파일: 지면 굽기 > PNG > 사진 앱 다운로드 · 공유 시트(카드 저장) · PDF > 공유 시트(주간 리포트 · AI 메모)
 class CardExportFiles {
   const CardExportFiles();
 

@@ -15,10 +15,10 @@ abstract final class PrintPageSize {
   static Size a4Of(PaperOrientation orientation) =>
       orientation == PaperOrientation.landscape ? a4Landscape : a4;
 
-  /// 카드 한 장 이미지 (인쇄 카드 + 아래 띠 자리)
-  static const cardImage = Size(
+  /// 카드 한 장 이미지: 카드 크기 + (Free) 아래 띠 자리. Pro 는 띠가 없어 그 높이도 뺌 (아래가 비지 않게)
+  static Size cardImageOf({required bool hasWatermark}) => Size(
     printCardWidth,
-    printCardHeight + _cardImageFooterHeight,
+    printCardHeight + (hasWatermark ? _cardImageFooterHeight : 0),
   );
 
   /// 카드 한 장 이미지의 아래 띠 자리 (Free 로고 한 줄)

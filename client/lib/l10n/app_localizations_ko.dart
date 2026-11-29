@@ -3638,25 +3638,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardExportOpen => '카드 저장하기';
 
   @override
-  String get cardExportFormatSection => '어떤 모양으로 저장할까요?';
+  String get cardExportFormatSection => '모양';
 
   @override
   String get cardExportFormatRoutineSheet => '일과 한 장';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => 'A4에 순서대로';
-
-  @override
   String get cardExportFormatCutCards => '오려 쓰는 카드';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'A4에 자를 선';
-
-  @override
   String get cardExportFormatCardImages => '카드 한 장씩';
-
-  @override
-  String get cardExportFormatCardImagesCaption => '카드마다 한 장';
 
   @override
   String get cardExportIncludeText => '카드 문장 넣기';
@@ -3666,12 +3657,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardExportThemeBasic => '기본';
-
-  @override
-  String get cardExportThemeSimple => '단순';
-
-  @override
-  String get cardExportThemeInkSaver => '잉크 절약';
 
   @override
   String get cardExportThemeMonochrome => '흑백';
@@ -3684,12 +3669,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardExportProThemeLocked => 'Pro에서 쓸 수 있는 디자인이에요';
-
-  @override
-  String get cardExportWatermarkNotice => 'Free는 아래에 이룸 로고 띠가 들어가요';
-
-  @override
-  String get cardExportPreviewSection => '미리 보기';
 
   @override
   String get cardExportMissingPicture => '그림이 아직 없는 카드는 제목만 들어가요';
@@ -3720,16 +3699,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardExportNoneSelected => '저장할 카드를 하나 이상 골라 주세요';
 
   @override
-  String cardExportSaveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '저장하기 ($count장)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String cardExportSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3740,6 +3709,25 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '다운로드 ($count장)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardExportShare => '공유하기';
+
+  @override
+  String get cardExportShareFailed => '공유하지 못했어요';
+
+  @override
+  String get cardExportRevertPreview => '되돌리기';
+
+  @override
   String get cardExportSaveDenied => '사진에 저장하려면 설정에서 사진 추가를 허용해 주세요';
 
   @override
@@ -3747,9 +3735,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardExportOpenSettings => '설정 열기';
-
-  @override
-  String get cardExportPreviewToggleHint => '눌러서 빼고 넣어요';
 
   @override
   String get printBrandTagline => '일상을 함께 | 이룸 행동카드';
@@ -3765,9 +3750,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get cardExportStyleSection => '꾸미기';
-
-  @override
   String get cardExportOrientationRow => '용지 방향';
 
   @override
@@ -3778,18 +3760,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardExportPerPageRow => '한 장에';
-
-  @override
-  String get cardExportCardSizeRow => '카드 크기';
-
-  @override
-  String get cardExportCardSizeFit => '꽉 차게';
-
-  @override
-  String get cardExportCardSizeMedium => '보통';
-
-  @override
-  String get cardExportCardSizeSmall => '작게';
 
   @override
   String get cardExportProLayoutLocked => 'Pro에서 쓸 수 있는 모양이에요';
@@ -4897,7 +4867,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proOnlyFreeAlternativeCardSplit => '지금은 카드를 직접 추가해서 나눌 수 있어요';
 
   @override
-  String get proOnlyFreeAlternativeCardExport => '지금은 기본 디자인으로 인쇄할 수 있어요';
+  String get proOnlyFreeAlternativeCardExport => '지금은 기본 디자인으로 저장할 수 있어요';
 
   @override
   String get proTeaserWeeklyReportBenefit => '한 주 동안 해낸 일과를 한 장으로 정리해 보낼 수 있어요';
@@ -5205,12 +5175,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get proTeaserRoutineMemoryTitle => '이룸이에게 맞춘 방식을 기억해요';
-
-  @override
-  String get proTeaserCardThemeTitle => '카드를 더 예쁘게 저장해요';
-
-  @override
-  String get proTeaserCardLayoutTitle => '카드를 원하는 모양으로 저장해요';
 
   @override
   String get proTeaserCardLayoutBenefit =>
