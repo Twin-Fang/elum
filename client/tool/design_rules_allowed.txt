@@ -73,10 +73,6 @@ motion-literal  lib/features/onboarding/presentation/splash_screen.dart  Duratio
 motion-literal  lib/features/profile/presentation/invite_code_screen.dart  Duration(
 motion-literal  lib/features/profile/presentation/invite_code_screen.dart  Duration(
 motion-literal  lib/features/subscription/presentation/plan_paywall_scaffold.dart  Duration(
-motion-literal  lib/features/talk/presentation/talk_blocked_guardians_screen.dart  Duration(
-motion-literal  lib/features/talk/presentation/widgets/talk_comment_list.dart  Duration(
-motion-literal  lib/features/talk/presentation/widgets/talk_routine_picker.dart  Duration(
-motion-literal  lib/features/talk/presentation/widgets/talk_rules_sheet.dart  Duration(
 radius  lib/features/guardian/presentation/navigation/guardian_side_nav.dart  14
 radius  lib/features/guardian/presentation/widgets/coach_demo_content.dart  6
 radius  lib/features/guardian/presentation/widgets/create_routine_button.dart  2.7

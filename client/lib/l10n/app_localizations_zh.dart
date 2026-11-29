@@ -3465,6 +3465,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkLinkReceivedTitle => '收到的日程';
 
   @override
+  String get talkReportDescription => '运营团队会审核，违反规则的内容将被隐藏';
+
+  @override
+  String get talkCommentDeleteDone => '已删除评论';
+
+  @override
+  String get talkImportAgainHint => '你已添加过这个日程。点击完成会再添加一份';
+
+  @override
+  String get talkShareDiscardTitle => '要丢弃已写的内容吗？';
+
+  @override
+  String get talkShareDiscardMessage => '现在返回，已写的标题和内容将会丢失';
+
+  @override
+  String get talkShareDiscardAction => '丢弃';
+
+  @override
+  String get talkShareTitleRenameGuide => '修改后，日常管理中的日程名称也会一起更改';
+
+  @override
+  String get talkSharePickEmptyAction => '前往日常管理';
+
+  @override
   String get timeAgoJustNow => '刚刚';
 
   @override

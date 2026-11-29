@@ -3749,6 +3749,34 @@ class AppLocalizationsEs extends AppLocalizations {
   String get talkLinkReceivedTitle => 'Rutina recibida';
 
   @override
+  String get talkReportDescription =>
+      'Nuestro equipo lo revisará y lo ocultará si incumple las normas';
+
+  @override
+  String get talkCommentDeleteDone => 'Comentario eliminado';
+
+  @override
+  String get talkImportAgainHint =>
+      'Ya añadiste esta rutina. Al tocar Listo se añadirá otra copia';
+
+  @override
+  String get talkShareDiscardTitle => '¿Descartar lo que escribiste?';
+
+  @override
+  String get talkShareDiscardMessage =>
+      'Si vuelves ahora, se perderán el título y el texto que escribiste';
+
+  @override
+  String get talkShareDiscardAction => 'Descartar';
+
+  @override
+  String get talkShareTitleRenameGuide =>
+      'Si lo cambias, también cambia el nombre de la rutina en Rutinas';
+
+  @override
+  String get talkSharePickEmptyAction => 'Ir a Rutinas';
+
+  @override
   String get timeAgoJustNow => 'Ahora mismo';
 
   @override

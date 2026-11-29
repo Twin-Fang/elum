@@ -63,6 +63,8 @@ class TalkShareDetailsForm extends StatelessWidget {
           label: l10n.talkShareTitleLabel,
           labelStyle: sectionLabelStyle,
           labelToChildSpacing: TalkFormSection.labelToFieldSpacing,
+          // 올리기 전에 일과관리 일과 이름으로도 저장된다 (talk_share_controller `_renameRoutine`)
+          guide: l10n.talkShareTitleRenameGuide,
           child: TalkTitleField(
             controller: titleController,
             isEnabled: isEnabled,

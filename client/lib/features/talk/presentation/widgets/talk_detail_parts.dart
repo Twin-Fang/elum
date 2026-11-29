@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/assets/app_assets.dart';
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
@@ -127,7 +128,7 @@ class TalkDetailViewToggle extends StatelessWidget {
 }
 
 /// 화면 아래 고정 `⬇ 일과로 가져오기` (360×66, 반지름 18, 시안 1813:7658 · 하단 고정 #1301)
-/// 이미 가져온 글은 `✓ 일과관리에 넣었어요` (다시 누르면 한 번 더 넣는다)
+/// 이미 가져온 글은 `✓ 일과관리에 넣었어요` (다시 누르면 시트가 "하나 더 생겨요"를 알린 뒤 넣는다)
 class TalkDetailImportButton extends StatelessWidget {
   const TalkDetailImportButton({
     super.key,
@@ -212,7 +213,8 @@ class TalkHelpfulButton extends StatelessWidget {
       selected: isSelected,
       button: true,
       child: AppPressable(
-        onTap: onPressed,
+        // 켜고 끌 때 가벼운 진동 (보호자 화면 누름 진동)
+        onTap: withTapHaptic(onPressed),
         child: Container(
           padding: EdgeInsets.symmetric(
             horizontal: _paddingH.w,
