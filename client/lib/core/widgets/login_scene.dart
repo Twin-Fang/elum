@@ -177,7 +177,7 @@ class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = AppMotion.isReducedMotionOf(context);
     if (!reduceMotion && !_idleStarted) {
       _idleStarted = true;
       _float.repeat(reverse: true);

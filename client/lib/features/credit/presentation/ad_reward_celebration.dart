@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/assets/app_assets.dart';
-import '../../../core/haptics/tap_haptics.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_celebration.dart';
@@ -50,7 +49,7 @@ class AdRewardCelebration extends StatelessWidget {
                 ),
         ),
         SizedBox(height: context.space.md.h),
-        ElumDialogButton(label: buttonLabel, onTap: withTapHaptic(() => Navigator.of(context).pop(true))),
+        ElumDialogButton(label: buttonLabel, onTap: () => Navigator.of(context).pop(true)),
       ],
     );
   }

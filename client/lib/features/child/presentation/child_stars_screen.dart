@@ -11,6 +11,7 @@ import 'widgets/child_night_sky_backdrop.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../member/application/member_providers.dart';
+import '../../../core/widgets/elum_back_button.dart';
 
 /// Figma `아이_별`(364:8219) — 지금까지 모은 별을 보여준다.
 ///
@@ -127,28 +128,13 @@ class ChildStarsScreen extends ConsumerWidget {
                 child: OverflowBox(
                   maxWidth: _backTouch.w,
                   maxHeight: _backTouch.w,
-                  child: AppPressable(
+                  child: ElumBackButton(
                     onTap: () {
                       playChildHaptic(context, ChildHapticKind.tap);
                       context.popOrHome();
                     },
-                    scaleDown: AppPressable.scaleIcon,
-                    semanticLabel: context.l10n.commonBack,
-                    child: SizedBox(
-                      width: _backTouch.w,
-                      height: _backTouch.w,
-                      child: Center(
-                        child: SvgPicture.asset(
-                          AppAssets.iconBack,
-                          width: _backIcon.w,
-                          height: _backIcon.w,
-                          colorFilter: ColorFilter.mode(
-                            colors.surface,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                      ),
-                    ),
+                    color: colors.surface,
+                    touchSize: _backTouch,
                   ),
                 ),
               ),

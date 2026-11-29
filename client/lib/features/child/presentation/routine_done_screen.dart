@@ -48,7 +48,7 @@ class RoutineDoneScreen extends ConsumerWidget {
     final colors = context.colors;
     final reward = this.reward;
     final isMotionOn =
-        isMotionEnabled && !MediaQuery.disableAnimationsOf(context);
+        isMotionEnabled && !AppMotion.isReducedMotionOf(context);
 
     // 안내 문구의 호칭: 서버 닉네임 > 온보딩 이름 > 이룸이
     final localName = ref.watch(onboardingProvider).displayName;
@@ -139,6 +139,8 @@ class RoutineDoneScreen extends ConsumerWidget {
                         label: context.l10n.routineDoneButton,
                         backgroundColor: colors.rewardButton,
                         labelColor: colors.textPrimary,
+                        // 이룸이 진동 스위치를 따르는 진동만 울린다
+                        hasTapHaptic: false,
                         // 일과를 다 끝냈으니 상세로 돌아갈 곳이 없다 — 홈으로 간다.
                         onPressed: () {
                           playChildHaptic(context, ChildHapticKind.tap);

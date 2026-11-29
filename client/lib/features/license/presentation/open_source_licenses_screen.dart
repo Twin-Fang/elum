@@ -12,6 +12,7 @@ import '../domain/open_source_license.dart';
 import 'license_failure_code.dart';
 import 'license_text_screen.dart';
 import 'software_licenses_screen.dart';
+import '../../../core/router/app_transitions.dart';
 
 /// 오픈소스 라이선스: 그림 > 글꼴 > 프로그램 (#1046)
 /// 앱에 전문을 담아 네트워크 없이도 읽음. 그림·글꼴은 프로그램 목록 실패와 상관없이 보임
@@ -74,9 +75,7 @@ class OpenSourceLicensesScreen extends StatelessWidget {
                 SettingsTile(
                   label: l10n.licenseSoftwareListRow,
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const SoftwareLicensesScreen(),
-                    ),
+                    slideRoute<void>(const SoftwareLicensesScreen()),
                   ),
                 ),
               ],
@@ -103,9 +102,7 @@ class _BundledLicenseTile extends ConsumerWidget {
       valueText: _licenseTypeLabel,
       showChevronWithValue: true,
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => _BundledLicenseTextScreen(kind: kind, name: name),
-        ),
+        slideRoute<void>(_BundledLicenseTextScreen(kind: kind, name: name)),
       ),
     );
   }

@@ -5,7 +5,7 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
-import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/elum_state_body.dart';
 
 /// 라이선스 전문 1건: 번역 없이 원문 그대로, 문단 단위로 보이는 만큼만 그림 (Flutter 원문은 매우 김)
 class LicenseTextScreen extends StatelessWidget {
@@ -54,7 +54,7 @@ class LicenseTextScreen extends StatelessWidget {
       );
     }
     final fullText = this.fullText;
-    if (fullText == null) return const Center(child: ElumSpinner());
+    if (fullText == null) return const ElumStateBody.loading();
 
     final paragraphs = fullText.split(RegExp(r'\n\s*\n'));
     // 색을 꼭 줌: 기본 본문 스타일이 보조색(회색)

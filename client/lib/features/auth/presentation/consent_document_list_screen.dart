@@ -11,6 +11,7 @@ import '../data/consent_document_repository.dart';
 import '../domain/consent_bundle.dart';
 import '../domain/consent_documents.dart';
 import 'consent_document_screen.dart';
+import '../../../core/router/app_transitions.dart';
 
 /// 가입한 뒤에도 약관과 개인정보처리방침을 다시 읽는 화면.
 ///
@@ -138,9 +139,7 @@ class _ConsentGroup extends StatelessWidget {
                 isInCard: true,
                 label: item.label,
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => ConsentDocumentScreen(item: item),
-                  ),
+                  slideRoute<void>(ConsentDocumentScreen(item: item)),
                 ),
               ),
           ],

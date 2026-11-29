@@ -2076,6 +2076,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myCreditTitle => 'マイクレジット';
 
   @override
+  String get myCreditDisabledTitle => '今はクレジットを使っていません';
+
+  @override
+  String get myCreditDisabledBody => 'クレジットなしで日課を作れます';
+
+  @override
   String get planFreeBadge => 'FREE';
 
   @override
@@ -2797,6 +2803,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String routineGroupSheetCount(int count) {
     return '日課 $count件';
   }
+
+  @override
+  String get routineGroupSheetMissingTitle => 'このまとめが見つかりません';
+
+  @override
+  String get routineGroupSheetMissingBody => '別の機器でまとめを解除したかもしれません';
 
   @override
   String get routineGroupSheetAdd => '日課を入れる';

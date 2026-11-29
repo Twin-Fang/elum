@@ -50,7 +50,7 @@ class _RewardStarState extends State<RewardStar>
     duration: AppMotion.float,
   )..repeat();
 
-  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+  bool get _reduceMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   void didChangeDependencies() {

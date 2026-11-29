@@ -2088,6 +2088,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myCreditTitle => '내 크레딧';
 
   @override
+  String get myCreditDisabledTitle => '지금은 크레딧을 쓰지 않아요';
+
+  @override
+  String get myCreditDisabledBody => '일과는 크레딧 없이 만들 수 있어요';
+
+  @override
   String get planFreeBadge => 'FREE';
 
   @override
@@ -2811,6 +2817,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String routineGroupSheetCount(int count) {
     return '일과 $count개';
   }
+
+  @override
+  String get routineGroupSheetMissingTitle => '이 묶음을 찾지 못했어요';
+
+  @override
+  String get routineGroupSheetMissingBody => '다른 기기에서 묶음을 풀었을 수 있어요';
 
   @override
   String get routineGroupSheetAdd => '일과 넣기';

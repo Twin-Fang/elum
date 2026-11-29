@@ -16,9 +16,8 @@ List<RouteBase> lockScreenRoutes() => [
   ),
   GoRoute(
     path: Routes.lockScreenPreview,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      child: LockScreenPreviewPage(),
-    ),
+    // 잠금 화면 모습을 그대로 보여 주는 화면이라 옆에서 밀지 않고 흐려지며 나타난다
+    pageBuilder: (context, state) =>
+        fadePage(state, const LockScreenPreviewPage()),
   ),
 ];

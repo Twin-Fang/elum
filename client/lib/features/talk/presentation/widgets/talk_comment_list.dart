@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/app_pressable.dart';
@@ -44,8 +43,6 @@ class TalkCommentList extends StatelessWidget {
   static const _headerToComments = 16.0;
   static const _commentGap = 8.0;
 
-  /// 차례로 떠오르는 댓글 수 상한
-  static const _maxStaggerCount = 6;
   final ValueChanged<TalkComment> onCommentMenuRequested;
 
   /// 첫 쪽 받기 실패 줄을 눌렀을 때
@@ -93,12 +90,8 @@ class TalkCommentList extends StatelessWidget {
                   // 첫 화면 댓글만 차례로 떠오른다 (뒤 쪽은 기다리지 않게 늦춤 상한)
                   AppReveal(
                     key: ValueKey(state.items[index].id),
-                    offset: 8,
-                    delay: Duration(
-                      milliseconds:
-                          AppMotion.staggerDelayMs *
-                          (index < _maxStaggerCount ? index : _maxStaggerCount),
-                    ),
+                    // 앱 공통 순차 등장 리듬 (50ms 간격 · 상한 8)
+                    index: index,
                     child: _CommentRow(
                       comment: state.items[index],
                       onMenuRequested: () =>

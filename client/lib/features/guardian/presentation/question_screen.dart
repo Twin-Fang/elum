@@ -445,11 +445,10 @@ class _OptionChip extends StatelessWidget {
                     container: true,
                     button: true,
                     label: context.l10n.questionClearLabel(label),
-                    child: GestureDetector(
+                    child: AppPressable(
                       key: ValueKey('remove-$label'),
                       onTap: onRemove,
-                      // 아이콘만으로는 터치 영역이 좁아 누르기 어렵다
-                      behavior: HitTestBehavior.opaque,
+                      scaleDown: AppPressable.scaleIcon,
                       child: SvgPicture.asset(
                         AppAssets.iconClose,
                         width: 16.w,

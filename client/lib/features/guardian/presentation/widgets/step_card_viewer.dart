@@ -12,6 +12,8 @@ import '../../../child/data/speech_service.dart';
 import '../../../member/application/plan_access.dart';
 import 'action_card_view.dart';
 import '../../../../core/theme/card_layout.dart';
+import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/elum_overlay_transition.dart';
 
 /// 일과 시트에서 카드를 눌러 **크게 보는** 화면 (Figma `보호자_홈_오늘일과_행동단계`
 /// 1274:8864).
@@ -56,17 +58,16 @@ class StepCardViewer extends ConsumerStatefulWidget {
       barrierDismissible: true,
       // 배경 막을 읽어 줄 이름 — 기본값은 영어 `Dismiss` 로 읽힌다
       barrierLabel: context.l10n.cardViewerBarrierLabel,
-      // 시안 `Scrim` — 검정 70%
-      barrierColor: Colors.black.withValues(alpha: 0.7),
-      transitionDuration: const Duration(milliseconds: 180),
+      barrierColor: context.colors.cardViewerScrim,
+      transitionDuration: ElumOverlayTransition.overlayDuration,
       pageBuilder: (context, _, _) => StepCardViewer(
         cards: cards,
         initialIndex: initialIndex.clamp(0, cards.length - 1),
         routineId: routineId,
         language: language,
       ),
-      transitionBuilder: (context, animation, _, child) =>
-          FadeTransition(opacity: animation, child: child),
+      // 화면을 덮는 크게 보기라 밀지 않고 흐려지기만 (팝업과 같은 시간)
+      transitionBuilder: ElumOverlayTransition.fade,
     );
   }
 

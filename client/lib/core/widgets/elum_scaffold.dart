@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../l10n/l10n_context.dart';
-import '../assets/app_assets.dart';
 import '../theme/theme_context_ext.dart';
+import 'elum_back_button.dart';
 
 /// 온보딩·보호자 화면의 공통 뼈대.
 ///
@@ -112,8 +110,7 @@ class ElumScaffold extends StatelessWidget {
 
   /// 설정 묶음 시안(`1022:4467` 등)의 뒤로가기 상자 y. 설정·약관·알림·연결 등 하위 화면이 [backTop] 으로 씀
   static const settingsBackTop = 67.0;
-  static const _backBoxSize = 40.0;
-  static const _backIconSize = 24.0;
+  static const _backBoxSize = ElumBackButton.boxSize;
 
   /// Figma 프레임 전체 높이. CTA 하단 여백을 화면 하단 기준으로 역산한다.
   ///
@@ -218,34 +215,8 @@ class ElumScaffold extends StatelessWidget {
                     if (isBackButtonVisible)
                       Padding(
                         padding: EdgeInsets.only(left: _backBoxLeft.w),
-                        // Figma fi-br-angle-left(24×24). Material 아이콘은 형태가 다르다.
                         // 상자 자체가 40×40이라 누름 영역과 자리가 한 값으로 맞는다
-                        // — 따로 덮을 필요가 없다.
-                        //
-                        // 앱 거의 모든 화면의 뒤로가기라 이름이 비면 전부 함께 빈다.
-                        // 이름은 제스처 바깥에 두어야 누르는 노드에 붙는다.
-                        child: Semantics(
-                          container: true,
-                          button: true,
-                          enabled: isBackEnabled,
-                          label: context.l10n.commonBack,
-                          child: GestureDetector(
-                            onTap: isBackEnabled ? onBack : null,
-                            behavior: HitTestBehavior.opaque,
-                            child: SizedBox(
-                              width: _backBoxSize.w,
-                              height: _backBoxSize.w,
-                              child: Center(
-                                child: SvgPicture.asset(
-                                  AppAssets.iconBack,
-                                  width: _backIconSize.w,
-                                  height: _backIconSize.w,
-                                  excludeFromSemantics: true,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+                        child: ElumBackButton(onTap: isBackEnabled ? onBack : null),
                       ),
                   ],
                 ),

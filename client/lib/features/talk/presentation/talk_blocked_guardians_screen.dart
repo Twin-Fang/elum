@@ -4,11 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
-import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_empty_illustration.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
@@ -17,7 +15,8 @@ import '../../../core/widgets/show_failure.dart';
 import '../application/talk_blocks_controller.dart';
 import '../domain/talk_block_entry.dart';
 import '../domain/talk_screen_codes.dart';
-import 'widgets/talk_empty_line.dart';
+import '../../../core/widgets/elum_empty_state.dart';
+import '../../../core/assets/app_assets.dart';
 
 /// 숨긴 보호자 목록 (내 정보 > 숨긴 보호자): 닉네임 + "다시 보기"로 숨김 풀기
 /// 상태: 받는 중 / 0건 / 실패(다시 하기 + 에러 코드) / 목록
@@ -27,10 +26,7 @@ class TalkBlockedGuardiansScreen extends ConsumerWidget {
   /// 목록 위아래 · 줄 사이 (함께하는 사람 목록과 같은 8) · 차례로 떠오르는 줄 수 상한
   static const _listPadV = 16.0;
   static const _rowGap = 8.0;
-  static const _maxStaggerCount = 8;
 
-  /// 빈 화면: 루미 그림 > 글 줄
-  static const _illustrationToLine = 16.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -43,14 +39,12 @@ class TalkBlockedGuardiansScreen extends ConsumerWidget {
       backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: switch (blocks) {
-        // 0명: 목록 첫 줄 자리에 웜그레이 글 줄
-        AsyncData(value: final entries) when entries.isEmpty => ListView(
-          padding: EdgeInsets.symmetric(vertical: _listPadV.h),
-          children: [
-            const Center(child: ElumEmptyIllustration()),
-            SizedBox(height: _illustrationToLine.h),
-            TalkEmptyLine(title: l10n.talkBlockedGuardiansEmpty),
-          ],
+        // 0명: 화면 한 장 빈 상태 공통 모양
+        AsyncData(value: final entries) when entries.isEmpty => ElumStateBody(
+          child: ElumEmptyState(
+            illustrationAsset: AppAssets.notificationsEmptyLumi,
+            title: l10n.talkBlockedGuardiansEmpty,
+          ),
         ),
         AsyncData(value: final entries) => ListView.separated(
           padding: EdgeInsets.symmetric(vertical: _listPadV.h),
@@ -59,12 +53,8 @@ class TalkBlockedGuardiansScreen extends ConsumerWidget {
           // 처음 보이는 줄만 차례로 떠오른다 (늦춤 상한)
           itemBuilder: (context, index) => AppReveal(
             key: ValueKey(entries[index].blockId),
-            offset: 8,
-            delay: Duration(
-              milliseconds:
-                  AppMotion.staggerDelayMs *
-                  (index < _maxStaggerCount ? index : _maxStaggerCount),
-            ),
+            // 앱 공통 순차 등장 리듬 (50ms 간격 · 상한 8)
+            index: index,
             child: _BlockedRow(
               entry: entries[index],
               onUnblockPressed: () => _unblock(context, ref, entries[index]),

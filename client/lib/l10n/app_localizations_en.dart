@@ -2199,6 +2199,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myCreditTitle => 'My credits';
 
   @override
+  String get myCreditDisabledTitle => 'Credits are not in use right now';
+
+  @override
+  String get myCreditDisabledBody => 'You can make routines without credits';
+
+  @override
   String get planFreeBadge => 'FREE';
 
   @override
@@ -2948,6 +2954,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String routineGroupSheetCount(int count) {
     return '$count routines';
   }
+
+  @override
+  String get routineGroupSheetMissingTitle => 'We couldn\'t find this group';
+
+  @override
+  String get routineGroupSheetMissingBody =>
+      'It may have been ungrouped on another device';
 
   @override
   String get routineGroupSheetAdd => 'Add routines';

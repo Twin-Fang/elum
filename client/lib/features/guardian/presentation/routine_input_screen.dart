@@ -27,6 +27,7 @@ import 'widgets/routine_flow_backdrop.dart';
 import 'widgets/routine_flow_step_icon.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/widgets/elum_back_button.dart';
 
 /// Figma `보호자_새로운 일과 만들기`(238:1643) — 자연어로 일과를 받는다.
 ///
@@ -265,7 +266,9 @@ class _BackRow extends StatelessWidget {
           left: _RoutineInputLayout.backLeft,
           top: _RoutineInputLayout.backTop,
         ),
-        child: AppPressable(
+        // **자리가 40×40 이다.** 아래 여백은 이 40을 감안해 잡혀 있으므로(topToSparkles)
+        // 크기를 바꾸면 그쪽도 함께 고쳐야 한다.
+        child: ElumBackButton(
           onTap: () async {
             if (!confirmExit) {
               dismissKeyboard();
@@ -277,25 +280,6 @@ class _BackRow extends StatelessWidget {
             dismissKeyboard();
             context.popOrHome();
           },
-          scaleDown: AppPressable.scaleIcon,
-          semanticLabel: context.l10n.commonBack,
-          // **자리가 40×40 이다.** 시안(976:4611)이 그 크기로 두고, 안에
-          // 화살표를 가운데 놓는다 — 박스 중심과 화살표 중심이 같다.
-          // 아래 여백은 이 40을 감안해 잡혀 있으므로(topToSparkles) 여기를
-          // 바꾸면 그쪽도 함께 고쳐야 한다.
-          //
-          // 정사각형이라 가로세로 모두 .w — .h를 섞으면 찌그러진다.
-          child: SizedBox(
-            width: 40.w,
-            height: 40.w,
-            child: Center(
-              child: SvgPicture.asset(
-                AppAssets.iconBack,
-                width: 24.w,
-                height: 24.w,
-              ),
-            ),
-          ),
         ),
       ),
     );

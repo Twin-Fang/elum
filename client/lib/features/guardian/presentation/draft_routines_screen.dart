@@ -9,7 +9,6 @@ import '../../../core/l10n/content_locale.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_empty_illustration.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
@@ -25,6 +24,9 @@ import '../application/draft_routines_controller.dart';
 import '../application/routine_providers.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_empty_state.dart';
+import '../../../core/assets/app_assets.dart';
+import '../../../core/theme/app_motion.dart';
 
 /// 임시저장 — 만들다 만 일과를 이어서 만든다 (Figma `설정_임시저장` 1045:4910 ·
 /// 밀어서 삭제 `설정_임시저장_삭제` 1274:9262).
@@ -102,7 +104,6 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                 ),
               ),
               data: (list) => list.isEmpty
-                  // 빈 상태는 목록 첫 줄 자리에 (보호자 빈 상태 결 217:2655)
                   // Align 은 폭을 풀어 칸이 글자 폭으로 줄어든다 — 폭을 채운다
                   ? const Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -254,7 +255,7 @@ class _DraftTile extends StatelessWidget {
       onTap: deleting ? null : onTap,
       scaleDown: AppPressable.scaleCard,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
+        duration: AppMotion.instant,
         height: _height.h,
         decoration: BoxDecoration(
           color: highlighted ? colors.routineTileSwiped : colors.routineTileBg,
@@ -335,47 +336,19 @@ class _DraftTile extends StatelessWidget {
   }
 }
 
-/// 0건. **로딩과 다른 화면이어야 한다.**
-/// 루미 그림 아래 홈 빈 상태(217:2655)와 같은 웜그레이 줄 — 제목 + 회색 안내 한 줄
+/// 0건. **로딩과 다른 화면이어야 한다.** 화면 한 장 빈 상태 공통 모양 (그림 > 제목 > 한 줄)
 class _Empty extends StatelessWidget {
   const _Empty();
 
-  /// 두 줄 사이 (홈 빈 상태와 같음) · 그림 > 줄
-  static const _lineGap = 8.0;
-  static const _illustrationToTile = 16.0;
-
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final typo = context.typo;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Center(child: ElumEmptyIllustration()),
-        SizedBox(height: _illustrationToTile.h),
-        GreyTileShell(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l10n.draftRoutinesEmptyTitle,
-                style: typo.routineEmptyTitle.copyWith(
-                  color: colors.routineTileLabel,
-                ),
-              ),
-              SizedBox(height: _lineGap.h),
-              Text(
-                context.l10n.draftRoutinesEmptyBody,
-                style: typo.routineTileMeta.copyWith(
-                  color: colors.routineEmptyHint,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+    return Padding(
+      padding: EdgeInsets.only(top: context.space.lg.h),
+      child: ElumEmptyState(
+        illustrationAsset: AppAssets.emptyStateNoRoutines,
+        title: context.l10n.draftRoutinesEmptyTitle,
+        body: context.l10n.draftRoutinesEmptyBody,
+      ),
     );
   }
 }

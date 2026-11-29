@@ -22,31 +22,30 @@ List<RouteBase> childRoutes() => [
     path: Routes.child,
     // 홈이 태블릿 구성(가운데 열·가로 두 칸)을 직접 정한다
     // 업데이트 권유는 이 자리에서만 (일과 진행 화면에는 띄우지 않음)
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.adaptive,
-      child: ElumiHomeLauncher(child: ChildHomeScreen()),
+    // 보호자 화면 · 시작 화면에서 넘어오는 맥락 전환이라 fade (motion.md "시작 화면 → 홈")
+    pageBuilder: (context, state) => fadePage(
+      state,
+      const ElumiHomeLauncher(child: ChildHomeScreen()),
+      layoutKind: ScreenLayoutKind.adaptive,
     ),
   ),
   GoRoute(
     path: Routes.childRoutineDetail,
-    builder: (context, state) {
+    // 상세 화면 진입이라 수평 슬라이드 (motion.md). 400ms 라 이룸이 300 이상 규칙도 지킨다
+    pageBuilder: (context, state) {
       // extra 없이 들어오면(딥링크 등) 보여줄 일과가 없다 — 홈으로 돌린다.
-      final routine = state.extra;
-      if (routine is! Routine) {
-        return const AdaptivePageFrame(
-          kind: ScreenLayoutKind.adaptive,
-          child: ChildHomeScreen(),
-        );
-      }
       // 카드 크기·체크 버튼 자리를 화면이 태블릿에 맞게 직접 정한다
-      return AdaptivePageFrame(
-        kind: ScreenLayoutKind.adaptive,
-        child: ChildRoutineDetailScreen(routine: routine),
+      final routine = state.extra;
+      return slidePage(
+        state,
+        routine is Routine
+            ? ChildRoutineDetailScreen(routine: routine)
+            : const ChildHomeScreen(),
+        layoutKind: ScreenLayoutKind.adaptive,
       );
     },
   ),
-  // 어두운 밤하늘 배경이라 옆에서 밀려드는 슬라이드가 부자연스럽다.
-  // fade로 쓱 나타나게 한다.
+  // 이룸이 설정: 하위 화면이라 수평 슬라이드 (밤하늘 배경인 별 · 보상 · 완료 화면만 fade)
   GoRoute(
     path: Routes.childSettings,
     pageBuilder: (context, state) =>
@@ -94,9 +93,9 @@ List<RouteBase> childRoutes() => [
   ),
   GoRoute(
     path: Routes.modeSwitch,
-    builder: (context, state) => AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      child: ModeSwitchScreen(
+    pageBuilder: (context, state) => slidePage(
+      state,
+      ModeSwitchScreen(
         target: ModeSwitchTarget.fromName(state.uri.queryParameters['to']),
       ),
     ),

@@ -228,7 +228,7 @@ class _ChildRoutineDetailScreenState
     // 미체크→체크로 바뀐 순간마다 컨페티를 터뜨린다(재체크 포함).
     // 동작 줄이기(Reduce Motion)가 켜져 있으면 색 전환만 남기고 생략한다.
     final becameChecked = !wasChecked;
-    if (becameChecked && !MediaQuery.disableAnimationsOf(context)) {
+    if (becameChecked && !AppMotion.isReducedMotionOf(context)) {
       _confetti.play();
     }
 
@@ -333,7 +333,7 @@ class _ChildRoutineDetailScreenState
     if (!_controller.hasClients) return;
     // 갑자기 바뀌면 무엇이 일어났는지 모른다. 아동 화면은 300ms 이상으로 둔다.
     // 동작 줄이기가 켜져 있으면 애니메이션만 생략하고 이동은 그대로 한다.
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (AppMotion.isReducedMotionOf(context)) {
       _controller.jumpToPage(index);
       return;
     }

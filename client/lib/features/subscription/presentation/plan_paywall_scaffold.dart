@@ -9,6 +9,7 @@ import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/min_tap_target.dart';
 import '../application/plan_purchase_notifier.dart';
+import '../../../core/theme/app_motion.dart';
 
 /// 요금제 화면 틀 (폰 시트 · 태블릿 카드 공통): 스크롤 내용 + 오른쪽 위 ✕ + (있으면) 바닥에 고정한 결제 버튼
 ///
@@ -35,7 +36,7 @@ class PlanPaywallScaffold extends ConsumerStatefulWidget {
 class _PlanPaywallScaffoldState extends ConsumerState<PlanPaywallScaffold> {
   /// 위쪽 띠 높이: ✕ 아래 끝(12 + 32) + 흐려지는 구간 16
   static const _topFadeHeight = 60.0;
-  static const _topFadeDuration = Duration(milliseconds: 150);
+  static const _topFadeDuration = AppMotion.instant;
 
   /// 내용이 맨 위에서 내려갔는가 (맨 위면 머리 그림 배경을 가리지 않게 띠를 숨김)
   bool _isScrolled = false;

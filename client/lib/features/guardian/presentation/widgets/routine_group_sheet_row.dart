@@ -13,6 +13,7 @@ import '../../../../core/widgets/settings_tile.dart';
 import '../../../../shared/models/routine.dart';
 import 'arrange_remove_badge.dart';
 import 'library_routine_tile.dart';
+import '../../../../core/widgets/app_pressable.dart';
 
 /// 묶음 열기의 일과 한 줄 (행동카드 순서 변경과 같은 모양·동작): 카드 · 그림 · 제목 · `카드 N장`
 ///
@@ -157,9 +158,9 @@ class _RoutineGroupSheetRowState extends State<RoutineGroupSheetRow>
                 SizedBox(width: space.sm.w),
                 // 글 자리를 누르면 상세. 손잡이는 이 바깥이라 끌기와 겹치지 않는다
                 Expanded(
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  child: AppPressable(
                     onTap: widget.isEnabled ? widget.onTap : null,
+                    scaleDown: AppPressable.scaleCard,
                     child: ContentLocale(
                       language: routine.language,
                       child: Column(

@@ -315,7 +315,7 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
         _controller.animateToPage(
           last,
           duration: AppMotion.normal,
-          curve: Curves.easeOut,
+          curve: AppMotion.entry,
         );
       }
     });

@@ -6,6 +6,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/elum_back_button.dart';
 import 'coach_help_button.dart';
 import 'top_bar_icon_button.dart';
 
@@ -51,32 +52,15 @@ class RoutineFlowTopBar extends StatelessWidget {
       child: Row(
         children: [
           if (onBack != null)
-            AppPressable(
-              onTap: onBack,
-              scaleDown: AppPressable.scaleIcon,
-              // 일과 만들기 흐름 화면 전부가 이 상단바를 쓴다 — 여기가 비면 다 빈다
-              semanticLabel: context.l10n.commonBack,
-              // 정사각형 아이콘이라 가로세로 모두 .w
-              // 자리는 아이콘 크기 그대로 두고 **그 위로** 40×40 누름 영역을 덮는다.
-              // 자리째 키우면 상단바가 높아져 화면 전체가 아래로 밀린다.
-              child: SizedBox(
-                width: 24.w,
-                height: 24.w,
-                child: OverflowBox(
-                  maxWidth: 40.w,
-                  maxHeight: 40.w,
-                  child: SizedBox(
-                    width: 40.w,
-                    height: 40.w,
-                    child: Center(
-                      child: SvgPicture.asset(
-                        AppAssets.iconBack,
-                        width: 24.w,
-                        height: 24.w,
-                      ),
-                    ),
-                  ),
-                ),
+            // 자리는 아이콘 크기 그대로 두고 **그 위로** 40×40 누름 영역을 덮는다.
+            // 자리째 키우면 상단바가 높아져 화면 전체가 아래로 밀린다.
+            SizedBox(
+              width: 24.w,
+              height: 24.w,
+              child: OverflowBox(
+                maxWidth: ElumBackButton.boxSize.w,
+                maxHeight: ElumBackButton.boxSize.w,
+                child: ElumBackButton(onTap: onBack),
               ),
             )
           else

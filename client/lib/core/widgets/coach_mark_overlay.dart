@@ -74,7 +74,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   /// 화살표가 대상 쪽으로 살짝 오갔다 온다. 등속이면 기계 같아 보여 이징을 탄다.
   late final AnimationController _bob = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
+    duration: AppMotion.coachArrowLoop,
   );
 
   /// 글·점·닫기는 막이 어느 정도 내려앉은 뒤에 떠오른다. 막과 같이 나타나면 한 덩어리로 툭 뜬다.
@@ -101,7 +101,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   /// 처음 나타날 때 구멍이 대상보다 얼마나 넓게 시작하는가.
   static const _introSpread = 28.0;
 
-  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+  bool get _reduceMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   void initState() {

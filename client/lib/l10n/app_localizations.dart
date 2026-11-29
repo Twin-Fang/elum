@@ -3773,6 +3773,18 @@ abstract class AppLocalizations {
   /// **'내 크레딧'**
   String get myCreditTitle;
 
+  /// 내 크레딧: 크레딧 정책이 꺼져 있을 때 빈 상태 제목 (#1530)
+  ///
+  /// In ko, this message translates to:
+  /// **'지금은 크레딧을 쓰지 않아요'**
+  String get myCreditDisabledTitle;
+
+  /// 내 크레딧: 크레딧 정책이 꺼져 있을 때 빈 상태 설명 (#1530)
+  ///
+  /// In ko, this message translates to:
+  /// **'일과는 크레딧 없이 만들 수 있어요'**
+  String get myCreditDisabledBody;
+
   /// 내 크레딧 머리의 Free 요금제 태그 글자
   ///
   /// In ko, this message translates to:
@@ -5044,6 +5056,18 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'일과 {count}개'**
   String routineGroupSheetCount(int count);
+
+  /// 묶음 시트: 열어 둔 묶음이 목록에서 사라졌을 때 제목 (#1530)
+  ///
+  /// In ko, this message translates to:
+  /// **'이 묶음을 찾지 못했어요'**
+  String get routineGroupSheetMissingTitle;
+
+  /// 묶음 시트: 열어 둔 묶음이 사라졌을 때 설명 (#1530)
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 기기에서 묶음을 풀었을 수 있어요'**
+  String get routineGroupSheetMissingBody;
 
   /// 일과 묶음 (#807)
   ///

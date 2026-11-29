@@ -21,6 +21,7 @@ import '../application/elumi_settings_controller.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/router/app_transitions.dart';
 
 /// 이룸이 휴대폰의 설정 페이지.
 ///
@@ -205,10 +206,9 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                   label: context.l10n.elumiSettingsTermsLabel,
                   onTap: busy
                       ? null
+                      // 이룸이 기기는 보호자 경로(/guardian/terms)가 막혀 있어 경로 없이 같은 전환으로 연다
                       : () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const ConsentDocumentListScreen(),
-                          ),
+                          slideRoute<void>(const ConsentDocumentListScreen()),
                         ),
                 ),
                 const AppInfoTile(),

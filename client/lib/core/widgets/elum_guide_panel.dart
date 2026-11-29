@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../haptics/tap_haptics.dart';
 import '../l10n/l10n_context.dart';
 import '../text/keep_words.dart';
 import '../theme/app_motion.dart';
@@ -108,7 +107,7 @@ class ElumGuidePanel extends StatelessWidget {
         stagger(2, [
           if (primaryAction != null) ...[
             SizedBox(height: sectionGap.h),
-            ElumDialogButton(label: primaryAction.label, onTap: withTapHaptic(primaryAction.onTap)),
+            ElumDialogButton(label: primaryAction.label, onTap: primaryAction.onTap),
           ],
           for (final secondaryAction in secondaryActions) ...[SizedBox(height: space.xs.h), secondaryAction],
         ]),

@@ -125,6 +125,8 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
                     label: _character.buttonLabel,
                     backgroundColor: colors.rewardButton,
                     labelColor: colors.textPrimary,
+                    // 이룸이 진동 스위치를 따르는 진동만 울린다
+                    hasTapHaptic: false,
                     onPressed: () {
                       playChildHaptic(context, ChildHapticKind.tap);
                       context.popOrHome();
@@ -275,7 +277,7 @@ class _FadeSlideIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 접근성 — 동작 줄이기를 켰으면 즉시 보여준다
-    if (MediaQuery.disableAnimationsOf(context)) return child;
+    if (AppMotion.isReducedMotionOf(context)) return child;
 
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),

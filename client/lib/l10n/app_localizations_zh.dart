@@ -2064,6 +2064,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myCreditTitle => '我的积分';
 
   @override
+  String get myCreditDisabledTitle => '目前不使用积分';
+
+  @override
+  String get myCreditDisabledBody => '不用积分也能创建日程';
+
+  @override
   String get planFreeBadge => 'FREE';
 
   @override
@@ -2779,6 +2785,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String routineGroupSheetCount(int count) {
     return '$count个日常';
   }
+
+  @override
+  String get routineGroupSheetMissingTitle => '找不到这个分组';
+
+  @override
+  String get routineGroupSheetMissingBody => '可能已在其他设备上取消分组';
 
   @override
   String get routineGroupSheetAdd => '放入日常';

@@ -22,10 +22,11 @@ import 'routes.dart';
 List<RouteBase> entryRoutes() => [
   GoRoute(
     path: Routes.splash,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      backdrop: SplashPlainBackdrop(),
-      child: SplashScreen(),
+    // 로그아웃 등으로 다시 올 때 맥락이 바뀌므로 fade (첫 실행은 전환 없이 바로 뜸)
+    pageBuilder: (context, state) => fadePage(
+      state,
+      const SplashScreen(),
+      backdrop: const SplashPlainBackdrop(),
     ),
   ),
 

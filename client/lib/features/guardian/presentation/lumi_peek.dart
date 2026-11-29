@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/assets/app_assets.dart';
+import '../../../core/theme/app_motion.dart';
 import '../domain/routine_stage.dart';
 
 /// 화면 옆에서 나타나 손을 흔들고 다시 숨는 루미 (Figma `Group 26`).
@@ -58,8 +59,24 @@ class _LumiPeekState extends State<LumiPeek>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: _cycle)..repeat();
+    _controller = AnimationController(vsync: this, duration: _cycle);
   }
+
+  /// 동작 줄이기면 반복을 걸지 않고 다 나온 자리에 멈춰 둔다 (보이지 않아도 도는 반복은 배터리를 씀)
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.isReducedMotionOf(context)) {
+      _controller
+        ..stop()
+        ..value = _restPhase;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
+
+  /// 다 나와 손을 흔들기 전 자리 (등장이 끝난 15%~흔들기 시작 18% 사이)
+  static const _restPhase = 0.16;
 
   @override
   void dispose() {
@@ -105,7 +122,8 @@ class _LumiPeekState extends State<LumiPeek>
     // 부모가 left·right를 모두 0으로 주므로 어느 모서리에 붙일지 정해야 한다.
     return Align(
       alignment: isLeft ? Alignment.centerLeft : Alignment.centerRight,
-      child: AnimatedBuilder(
+      // 반복 연출이라 다시 그리기를 루미 자리에 가둔다 (로딩 문구까지 매 프레임 다시 그리지 않게)
+      child: RepaintBoundary(child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) {
           final t = _controller.value;
@@ -135,7 +153,7 @@ class _LumiPeekState extends State<LumiPeek>
             fit: BoxFit.contain,
           ),
         ),
-      ),
+      )),
     );
   }
 }

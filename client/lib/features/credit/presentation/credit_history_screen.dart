@@ -7,7 +7,6 @@ import '../../../core/network/app_failure.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_empty_illustration.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_spinner.dart';
@@ -16,6 +15,8 @@ import '../../../core/widgets/scroll_near_end.dart';
 import '../application/credit_history_notifier.dart';
 import '../domain/credit_history.dart';
 import 'widgets/credit_history_day_card.dart';
+import '../../../core/widgets/elum_empty_state.dart';
+import '../../../core/assets/app_assets.dart';
 
 /// 크레딧 사용 내역 — 설정 크레딧 카드의 `크레딧 사용 내역 보기`로 들어온다 (Figma `1589:8359`).
 ///
@@ -128,34 +129,16 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
   }
 }
 
-/// 0건: 비었다는 말과 다음 행동 (로딩·실패와 다른 화면이다).
+/// 0건: 비었다는 말과 다음 행동 (로딩·실패와 다른 화면이다). 화면 한 장 빈 상태 공통 모양
 class _EmptyBody extends StatelessWidget {
   const _EmptyBody({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const ElumEmptyIllustration(),
-        SizedBox(height: context.space.lg),
-        Text(
-          context.l10n.creditHistoryEmptyTitle,
-          textAlign: TextAlign.center,
-          style: context.typo.creditHistoryRowTitle.copyWith(
-            color: colors.settingsCardLabel,
-          ),
-        ),
-        SizedBox(height: context.space.xs),
-        Text(
-          context.l10n.creditHistoryEmptyBody,
-          textAlign: TextAlign.center,
-          style: context.typo.creditHistoryRowDetail.copyWith(
-            color: colors.creditHistoryMutedText,
-          ),
-        ),
-      ],
+    return ElumEmptyState(
+      illustrationAsset: AppAssets.emptyStateReportWeek,
+      title: context.l10n.creditHistoryEmptyTitle,
+      body: context.l10n.creditHistoryEmptyBody,
     );
   }
 }

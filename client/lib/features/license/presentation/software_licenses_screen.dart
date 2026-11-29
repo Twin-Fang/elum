@@ -5,12 +5,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
-import '../../../core/widgets/elum_spinner.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../application/open_source_license_providers.dart';
 import '../domain/open_source_license.dart';
 import 'license_failure_code.dart';
 import 'license_text_screen.dart';
+import '../../../core/router/app_transitions.dart';
+import '../../../core/widgets/elum_state_body.dart';
 
 /// 프로그램 라이선스 목록: 패키지 이름 + 종류 > 전문 (수백 건이라 보이는 줄만 그림)
 class SoftwareLicensesScreen extends ConsumerWidget {
@@ -33,7 +34,7 @@ class SoftwareLicensesScreen extends ConsumerWidget {
         padding: EdgeInsets.only(top: _headToBody.h),
         child: softwareLicenses.when(
           data: (licenses) => _LicenseList(licenses: licenses),
-          loading: () => const Center(child: ElumSpinner()),
+          loading: () => const ElumStateBody.loading(),
           error: (_, _) => ElumErrorView(
             message: l10n.licenseLoadFailedMessage,
             errorCode: licenseLoadFailureCode,
@@ -62,11 +63,8 @@ class _LicenseList extends StatelessWidget {
               license.licenseTypeLabel.isEmpty ? null : license.licenseTypeLabel,
           showChevronWithValue: true,
           onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => LicenseTextScreen(
-                name: license.name,
-                fullText: license.fullText,
-              ),
+            slideRoute<void>(
+              LicenseTextScreen(name: license.name, fullText: license.fullText),
             ),
           ),
         );

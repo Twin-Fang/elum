@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/theme/app_motion.dart';
 
 /// 일과 카드를 왼쪽으로 밀면 나오는 삭제·수정 (Figma 931:4179).
 ///
@@ -289,7 +290,7 @@ class _ActionButton extends StatelessWidget {
     final reveal = Interval(
       iconDelay,
       1,
-      curve: Curves.easeOut,
+      curve: AppMotion.entry,
     ).transform(progress);
 
     return Semantics(

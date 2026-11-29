@@ -177,7 +177,8 @@ final _spacingConstant = RegExp(
 final _radiusCall = RegExp(r'(?:BorderRadius|Radius)\.circular\(\s*([\d.]+)');
 final _radiusConstant = RegExp(r'static const _?\w*[Rr]adius\w*\s*=\s*([\d.]+)\s*;');
 // 화면 코드의 시간 · 곡선 직접 사용 (Duration.zero 는 값이 아니라 "없음"이라 뺌)
-final _motionLiteral = RegExp(r'\bDuration\(|\bCurves\.\w+');
+// 초 · 분 · 시 · 일 단위는 애니메이션이 아니라 대기 · 주기 · 날짜 계산이라 보지 않는다 (애니메이션 긴 반복은 AppMotion 에 둠)
+final _motionLiteral = RegExp(r'\bDuration\((?!\s*(?:seconds|minutes|hours|days)\s*:)|\bCurves\.\w+');
 final _numberLiteral = RegExp(r'(?<![\w.])(\d+(?:\.\d+)?)(?=\s*(?:\.(?:w|h|r|sp)\b|[,)\s]|$))');
 
 String _formatNumber(double value) =>

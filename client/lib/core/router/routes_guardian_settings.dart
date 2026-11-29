@@ -39,9 +39,9 @@ List<RouteBase> guardianSettingsRoutes() => [
   // 결제 직전 보호자 확인: 화면 전환 암호 화면을 그대로 쓰고 맞으면 true 로 닫힌다
   GoRoute(
     path: Routes.guardianPlanPin,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      child: ModeSwitchScreen(target: ModeSwitchTarget.purchase),
+    pageBuilder: (context, state) => slidePage(
+      state,
+      const ModeSwitchScreen(target: ModeSwitchTarget.purchase),
     ),
   ),
   GoRoute(
@@ -96,12 +96,14 @@ List<RouteBase> guardianSettingsRoutes() => [
   GoRoute(
     path: Routes.guardianTalkBlocks,
     pageBuilder: (context, state) =>
-        slidePage(state, const TalkBlockedGuardiansScreen()),
+        // 이야기 화면들과 같은 태블릿 틀 (가운데 글 폭 열)
+        slidePage(state, const TalkBlockedGuardiansScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianTalkMine,
     pageBuilder: (context, state) =>
-        slidePage(state, const TalkMyPostsScreen()),
+        // 이야기 화면들과 같은 태블릿 틀 (가운데 글 폭 열)
+        slidePage(state, const TalkMyPostsScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   // 설정은 내정보 칸 위에 열린다 (하단 바를 덮고 뒤로가기가 있다)
   GoRoute(
@@ -125,10 +127,8 @@ List<RouteBase> guardianSettingsRoutes() => [
   ),
   GoRoute(
     path: Routes.guardianDrafts,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      child: DraftRoutinesScreen(),
-    ),
+    pageBuilder: (context, state) =>
+        slidePage(state, const DraftRoutinesScreen()),
   ),
   GoRoute(
     path: Routes.guardianImageStyle,

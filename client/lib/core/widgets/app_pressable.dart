@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
+import '../haptics/tap_haptics.dart';
 import '../theme/app_motion.dart';
 
 /// 눌림 반응 공통 위젯.
@@ -23,6 +24,7 @@ class AppPressable extends StatefulWidget {
     this.scaleDown = scaleButton,
     this.behavior = HitTestBehavior.opaque,
     this.semanticLabel,
+    this.hasTapHaptic = false,
   });
 
   final Widget child;
@@ -45,6 +47,11 @@ class AppPressable extends StatefulWidget {
   /// 글자가 이미 뜻을 다 말하는 버튼(CTA 등)에는 주지 않는다. 안 주면 지금처럼
   /// 안의 글자가 이름이 된다.
   final String? semanticLabel;
+
+  /// 누를 때 가벼운 선택 진동 한 번 ([playTapHaptic]). 버튼 부품(ElumButton · ElumDialogButton · ElumSecondaryButton)이 켬
+  ///
+  /// 이룸이 화면처럼 진동 스위치를 따르는 곳은 끄고 [onTap] 안에서 따로 울린다.
+  final bool hasTapHaptic;
 
   /// 버튼 (CTA·FAB 등 전형적인 버튼)
   static const scaleButton = AppMotion.pressScale;
@@ -103,7 +110,7 @@ class _AppPressableState extends State<AppPressable>
   }
 
   /// 접근성 — 동작 줄이기. 움직임이 어지럼증을 유발하는 사용자가 있다.
-  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+  bool get _reduceMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +121,7 @@ class _AppPressableState extends State<AppPressable>
       onTapUp: (_) => _releaseWithSpring(),
       // 밖으로 끌어내 취소해도 원래 크기로 돌아와야 한다
       onTapCancel: _releaseWithSpring,
-      onTap: widget.onTap,
+      onTap: widget.hasTapHaptic ? withTapHaptic(widget.onTap) : widget.onTap,
       onLongPress: widget.onLongPress,
       child: AnimatedBuilder(
         animation: _controller,

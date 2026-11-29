@@ -8,7 +8,6 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_empty_illustration.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_spinner.dart';
@@ -18,8 +17,9 @@ import '../application/talk_feed_controller.dart';
 import '../application/talk_my_posts_controller.dart';
 import '../domain/talk_post.dart';
 import '../domain/talk_screen_codes.dart';
-import 'widgets/talk_empty_message.dart';
 import 'widgets/talk_post_card.dart';
+import '../../../core/widgets/elum_empty_state.dart';
+import '../../../core/assets/app_assets.dart';
 
 /// 내가 쓴 글 (내 정보 > 내가 쓴 글): 내가 이야기에 올린 글을 최신순으로, 카드를 누르면 글 상세
 /// 상태: 받는 중 / 0건(일과 나누기로) / 첫 쪽 실패(다시 하기 + 에러 코드) / 목록 (더 받기 실패는 끝 줄)
@@ -74,18 +74,11 @@ class _TalkMyPostsScreenState extends ConsumerState<TalkMyPostsScreen> {
       child: switch (myPosts) {
         AsyncData(value: final state) when state.items.isEmpty =>
           ElumStateBody(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const ElumEmptyIllustration(),
-                SizedBox(height: context.space.lg),
-                TalkEmptyMessage(
-                  title: l10n.talkMyPostsEmpty,
-                  actionLabel: l10n.talkMyPostsEmptyAction,
-                  onActionPressed: () =>
-                      context.push(Routes.guardianTalkShare),
-                ),
-              ],
+            child: ElumEmptyState(
+              illustrationAsset: AppAssets.notificationsEmptyLumi,
+              title: l10n.talkMyPostsEmpty,
+              actionLabel: l10n.talkMyPostsEmptyAction,
+              onAction: () => context.push(Routes.guardianTalkShare),
             ),
           ),
         AsyncData(value: final state) => _list(state),
