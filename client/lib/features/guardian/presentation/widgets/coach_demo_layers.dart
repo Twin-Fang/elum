@@ -65,7 +65,7 @@ Widget scheduleTapDemo(
 Widget sendTapDemo(BuildContext context, CoachHole hole) => buildCoachDemoLoop(
   endScene: 0.6,
   builder: (context, t) {
-    final checkSize = ElumStateIcon.defaultSize.w;
+    final checkSize = ElumStateIcon.tileSize.w;
     final isCheckShown = t >= 0.3 && t < 0.9;
     return Stack(
       children: [
@@ -75,7 +75,10 @@ Widget sendTapDemo(BuildContext context, CoachHole hole) => buildCoachDemoLoop(
           Positioned(
             left: hole.rect.right - context.space.md.w - checkSize,
             top: hole.rect.center.dy - checkSize / 2,
-            child: const ElumStateIcon.success(isPoppingIn: true),
+            // 보내기 토스트 앞 판과 같은 연한 민트 체크를 둥글게
+            child: const ClipOval(
+              child: ElumStateIcon.tile(kind: ElumStateKind.success, isPoppingIn: true),
+            ),
           ),
       ],
     );

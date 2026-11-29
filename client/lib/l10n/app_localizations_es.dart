@@ -4903,9 +4903,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guardianVoiceSaving => 'Guardando tu grabación';
 
   @override
-  String get guardianVoiceSaved => 'Grabado';
-
-  @override
   String get guardianVoicePlay => 'Escuchar';
 
   @override
@@ -4957,13 +4954,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => 'No se pudo eliminar la grabación';
-
-  @override
-  String get guardianVoiceRecordChip => 'Grabar';
-
-  @override
-  String get guardianVoicePlanEndedHint =>
-      'Tu grabación se guarda aunque termine Pro';
 
   @override
   String get guardianSettingsRoutineMemory => 'Memoria de IA';
@@ -5391,6 +5381,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get cardRedrawFailedFallback =>
       '¿Lo intentamos otra vez? No se usaron créditos';
+
+  @override
+  String get cardRedrawResultLostTitle => 'No pudimos recibir el dibujo nuevo';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      'El dibujo no se creó, así que no se usaron créditos. ¿Lo intentamos otra vez?';
+
+  @override
+  String get cardRedrawReadyAwayToast =>
+      'El dibujo nuevo está listo. Abre la tarjeta para elegirlo';
 
   @override
   String get cardCandidateFailedFallback =>
@@ -6518,4 +6519,37 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get guardianNicknameUnchangedHint =>
       'Es tu apodo actual. Escribe uno nuevo';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'Mi voz';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'Mi voz $seconds s';
+  }
+
+  @override
+  String get cardAddPictureLabel => 'Imagen';
+
+  @override
+  String get cardAddPictureAi => 'Dibujar con IA';
+
+  @override
+  String get cardAddPicturePhoto => 'Añadir foto';
+
+  @override
+  String get cardAddPictureLater => 'Más tarde';
+
+  @override
+  String get cardAddPicturePhotoNote =>
+      'Podrás elegir una foto justo después de añadir la tarjeta';
+
+  @override
+  String get cardAddPictureLaterNote =>
+      'Puedes añadir una imagen cuando quieras desde Editar';
 }

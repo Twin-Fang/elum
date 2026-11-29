@@ -1731,7 +1731,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardViewerClose => 'Close card';
 
   @override
-  String get cardEditAddTitle => 'Add a new card';
+  String get cardEditAddTitle => 'Add a card';
 
   @override
   String get cardEditTitle => 'Edit card';
@@ -4822,9 +4822,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianVoiceSaving => 'Saving your recording';
 
   @override
-  String get guardianVoiceSaved => 'Recorded';
-
-  @override
   String get guardianVoicePlay => 'Listen';
 
   @override
@@ -4874,13 +4871,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => 'Couldn\'t delete the recording';
-
-  @override
-  String get guardianVoiceRecordChip => 'Record';
-
-  @override
-  String get guardianVoicePlanEndedHint =>
-      'Your recording is kept even after Pro ends';
 
   @override
   String get guardianSettingsRoutineMemory => 'AI memory';
@@ -5300,6 +5290,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cardRedrawFailedFallback =>
       'Want to try again? No credits were used';
+
+  @override
+  String get cardRedrawResultLostTitle => 'Couldn\'t get the new picture';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      'The picture wasn\'t made, so no credits were used. Want to try again?';
+
+  @override
+  String get cardRedrawReadyAwayToast =>
+      'The new picture is ready. Open the card to choose it';
 
   @override
   String get cardCandidateFailedFallback =>
@@ -6406,4 +6407,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guardianNicknameUnchangedHint =>
       'That\'s your current nickname. Enter a new one';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'My voice';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'My voice ${seconds}s';
+  }
+
+  @override
+  String get cardAddPictureLabel => 'Picture';
+
+  @override
+  String get cardAddPictureAi => 'Draw with AI';
+
+  @override
+  String get cardAddPicturePhoto => 'Add a photo';
+
+  @override
+  String get cardAddPictureLater => 'Later';
+
+  @override
+  String get cardAddPicturePhotoNote =>
+      'You can pick a photo right after adding the card';
+
+  @override
+  String get cardAddPictureLaterNote =>
+      'You can add a picture anytime from Edit';
 }

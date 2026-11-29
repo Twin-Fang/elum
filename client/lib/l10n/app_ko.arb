@@ -1468,22 +1468,22 @@
   "cardViewerClose": "카드 닫기",
   "@cardViewerClose": {"description": "카드 크게 보기의 닫기 버튼 낭독 이름"},
 
-  "cardEditAddTitle": "새로운 카드 추가",
+  "cardEditAddTitle": "카드 추가하기",
   "@cardEditAddTitle": {"description": "카드 수정 시트가 추가 모드일 때 제목"},
 
-  "cardEditTitle": "카드 수정",
+  "cardEditTitle": "카드 고치기",
   "@cardEditTitle": {"description": "카드 수정 시트가 수정 모드일 때 제목"},
 
   "cardEditFieldTitle": "제목",
   "@cardEditFieldTitle": {"description": "카드 수정 시트의 제목 입력칸 이름"},
 
-  "cardEditTitleHint": "카드 제목을 적어주세요",
+  "cardEditTitleHint": "카드 제목을 적어 주세요",
   "@cardEditTitleHint": {"description": "카드 수정 시트 제목 입력칸 안내 글"},
 
   "cardEditFieldDescription": "설명",
   "@cardEditFieldDescription": {"description": "카드 수정 시트의 설명 입력칸 이름"},
 
-  "cardEditDescriptionHint": "카드 설명을 적어주세요",
+  "cardEditDescriptionHint": "카드 설명을 적어 주세요",
   "@cardEditDescriptionHint": {"description": "카드 수정 시트 설명 입력칸 안내 글"},
 
   "cardEditAddAction": "추가하기",
@@ -3346,8 +3346,6 @@
   "guardianVoiceSaving": "녹음을 저장하고 있어요",
   "@guardianVoiceSaving": {"description": "보호자 목소리를 올리는 동안 칸 글자"},
 
-  "guardianVoiceSaved": "녹음했어요",
-  "@guardianVoiceSaved": {"description": "녹음이 있을 때 칸 글자 — 이룸이 화면에서 이 녹음이 나온다는 뜻"},
 
   "guardianVoicePlay": "듣기",
   "@guardianVoicePlay": {"description": "녹음 미리 듣기 버튼 글자와 낭독 이름"},
@@ -3397,11 +3395,7 @@
   "guardianVoiceDeleteFailed": "녹음을 지우지 못했어요",
   "@guardianVoiceDeleteFailed": {"description": "녹음 지우기 실패 사유"},
 
-  "guardianVoiceRecordChip": "녹음",
-  "@guardianVoiceRecordChip": {"description": "녹음 전 보호자 목소리 칸의 녹음 시작 버튼 글자와 낭독 이름"},
 
-  "guardianVoicePlanEndedHint": "Pro가 끝나도 녹음은 남겨 뒀어요",
-  "@guardianVoicePlanEndedHint": {"description": "Pro 가 끝났는데 녹음이 남아 있을 때 칸 설명"},
 
   "guardianSettingsRoutineMemory": "AI 메모리",
   "@guardianSettingsRoutineMemory": { "description": "설정 줄 — 이룸이별 AI 메모 화면으로 (Pro)" },
@@ -3625,6 +3619,12 @@
   "@cardFirstDrawFailedTitle": {"description": "AI 그림 처음 그리기 실패 팝업 제목"},
   "cardRedrawFailedFallback": "다시 해 볼까요? 크레딧은 쓰지 않았어요",
   "@cardRedrawFailedFallback": {"description": "그리기·새 그림 받기 실패 팝업 기본 설명 (서버 문구가 없을 때)"},
+  "cardRedrawResultLostTitle": "새 그림을 받지 못했어요",
+  "@cardRedrawResultLostTitle": {"description": "다시 그리기 응답을 놓친 뒤 서버에서도 새 그림을 찾지 못했을 때 실패 팝업 제목 (#1553)"},
+  "cardRedrawResultLostFallback": "그림이 만들어지지 않아 크레딧은 쓰지 않았어요. 다시 해 볼까요?",
+  "@cardRedrawResultLostFallback": {"description": "결과 놓침 실패 팝업 안내 (후보가 없으면 서버가 정산하지 않음)"},
+  "cardRedrawReadyAwayToast": "새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요",
+  "@cardRedrawReadyAwayToast": {"description": "카드 수정 창을 닫은 사이 다시 그리기가 끝났을 때 토스트 (#1553)"},
 
   "cardCandidateFailedFallback": "새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 뒤 다시 해 주세요",
   "@cardCandidateFailedFallback": {"description": "새 그림을 그린 뒤 받기·바꾸기 실패 팝업 기본 안내 (그리기는 끝나 크레딧을 이미 씀)"},
@@ -4243,5 +4243,23 @@
   "guardianNicknameEmptyHint": "새 닉네임을 적어 주세요",
   "@guardianNicknameEmptyHint": {"description": "#1556 2차 다듬기"},
   "guardianNicknameUnchangedHint": "지금 닉네임과 같아요. 바꿀 닉네임을 적어 주세요",
-  "@guardianNicknameUnchangedHint": {"description": "#1556 2차 다듬기"}
+  "@guardianNicknameUnchangedHint": {"description": "#1556 2차 다듬기"},
+  "cardSheetFieldCounter": "{count} / {max}",
+  "@cardSheetFieldCounter": {"description": "카드 시트 입력칸 글자 수 (지금 / 한도)", "placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
+  "guardianVoiceMine": "내 목소리",
+  "@guardianVoiceMine": {"description": "녹음됨 칸 파형 아래 글 (길이를 모를 때)"},
+  "guardianVoiceMineSeconds": "내 목소리 {seconds}초",
+  "@guardianVoiceMineSeconds": {"description": "녹음됨 칸 파형 아래 글. seconds 는 녹음 길이", "placeholders": {"seconds": {"type": "int"}}},
+  "cardAddPictureLabel": "그림",
+  "@cardAddPictureLabel": {"description": "카드 추가하기 시트 그림 고르기 라벨"},
+  "cardAddPictureAi": "AI로 그리기",
+  "@cardAddPictureAi": {"description": "카드 추가하기 그림 고르기: AI 가 그림"},
+  "cardAddPicturePhoto": "사진 넣기",
+  "@cardAddPicturePhoto": {"description": "카드 추가하기 그림 고르기: 추가 뒤 사진 고르기"},
+  "cardAddPictureLater": "나중에",
+  "@cardAddPictureLater": {"description": "카드 추가하기 그림 고르기: 그림 없이 추가"},
+  "cardAddPicturePhotoNote": "카드를 추가하면 바로 사진을 고를 수 있어요",
+  "@cardAddPicturePhotoNote": {"description": "카드 추가하기: 사진 넣기를 골랐을 때 안내 한 줄"},
+  "cardAddPictureLaterNote": "고치기에서 언제든 그림을 넣을 수 있어요",
+  "@cardAddPictureLaterNote": {"description": "카드 추가하기: 나중에를 골랐을 때 안내 한 줄"}
 }

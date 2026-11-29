@@ -42,6 +42,7 @@ class RoutineFlowScaffold extends ConsumerWidget {
     this.onHelp,
     this.shouldIgnoreSystemBack = false,
     this.shouldFollowKeyboard = false,
+    this.shouldBodyAvoidKeyboard = false,
   });
 
   final Widget child;
@@ -106,6 +107,10 @@ class RoutineFlowScaffold extends ConsumerWidget {
   /// 키보드가 올라오면 하단 CTA 줄이 키보드 바로 위로 따라 올라가는가 (일과 입력)
   /// 배경은 키보드에 밀리지 않게 스캐폴드가 늘지 않으므로 CTA 아래 여백으로 띄움
   final bool shouldFollowKeyboard;
+
+  /// 키보드가 CTA 를 따라 올리지 않는 화면에서 본문(스크롤 칸)만 키보드 위로 줄이는가 (직접 입력 칸이 있는 추가 질문, 보상, #1567)
+  /// 본문이 스크롤 칸인 화면만 켠다. 고정 배치 화면은 줄이면 넘침
+  final bool shouldBodyAvoidKeyboard;
 
   /// CTA 하단(741) ↔ 보조 버튼(753) 간격 (`ElumScaffold`와 같다, #1401)
   static const _belowGap = 12.0;
@@ -190,37 +195,79 @@ class RoutineFlowScaffold extends ConsumerWidget {
           : context.colors.background,
       // 키보드가 올라와도 배경이 밀려 찌그러지지 않게 한다
       resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          if (!onBackdrop && aurora != AuroraTone.none)
-            Positioned.fill(child: AuroraBackground(tone: aurora)),
-          SafeArea(
-            child: Column(
-              children: [
-                topBar ??
-                    RoutineFlowTopBar(
-                      showDraft: showDraftAction,
-                      onHelp: onHelp,
-                      onDraft: () async {
-                        final ok = await _mayLeave(context, ref, back: false);
-                        if (ok && context.mounted) context.go(Routes.guardian);
-                      },
-                      onBack: onBack == null
-                          ? null
-                          : () async {
-                              if (!await _mayLeave(context, ref, back: true)) {
-                                return;
-                              }
-                              dismissKeyboard();
-                              onBack!();
-                            },
-                      onHome: () async {
-                        final ok = await _mayLeave(context, ref, back: false);
-                        if (ok && context.mounted) context.go(Routes.guardian);
-                      },
-                    ),
-                Expanded(child: child),
-                if (bottomButton != null)
+      // 빈 곳을 누르면 키보드 내림 (ElumScaffold 와 같음, 칸 자신의 탭은 가로채지 않음, #1567)
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: dismissKeyboard,
+        excludeFromSemantics: true,
+        child: Stack(
+          children: [
+            if (!onBackdrop && aurora != AuroraTone.none)
+              Positioned.fill(child: AuroraBackground(tone: aurora)),
+            // 키보드 비움은 SafeArea 바깥에서 (안쪽은 padding 이 지워져 버튼 띠 몫을 못 읽음)
+            _KeyboardAvoidingBody(
+              isEnabled: shouldBodyAvoidKeyboard,
+              child: SafeArea(
+                child: Column(
+                  children: [
+                    topBar ??
+                        RoutineFlowTopBar(
+                          showDraft: showDraftAction,
+                          onHelp: onHelp,
+                          onDraft: () async {
+                            final ok = await _mayLeave(
+                              context,
+                              ref,
+                              back: false,
+                            );
+                            if (ok && context.mounted) {
+                              context.go(Routes.guardian);
+                            }
+                          },
+                          onBack: onBack == null
+                              ? null
+                              : () async {
+                                  if (!await _mayLeave(
+                                    context,
+                                    ref,
+                                    back: true,
+                                  )) {
+                                    return;
+                                  }
+                                  dismissKeyboard();
+                                  onBack!();
+                                },
+                          onHome: () async {
+                            final ok = await _mayLeave(
+                              context,
+                              ref,
+                              back: false,
+                            );
+                            if (ok && context.mounted) {
+                              context.go(Routes.guardian);
+                            }
+                          },
+                        ),
+                    Expanded(child: child),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      // 하단 버튼은 Scaffold 아래 칸에: 토스트(떠 있는 SnackBar)가 버튼을 덮지 않고 그 위로 뜸 (#1566)
+      // extendBody: 흐름 배경(오로라)은 버튼 뒤까지 그대로, 본문 SafeArea 는 버튼 높이만큼 비움
+      extendBody: true,
+      bottomNavigationBar: bottomButton == null
+          ? null
+          : SafeArea(
+              top: false,
+              // 세로 크기는 버튼 띠만큼 (아래 칸은 화면 높이까지 늘어날 수 있음)
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
                   Padding(
                     padding: EdgeInsets.fromLTRB(
                       space.buttonMarginH,
@@ -259,11 +306,9 @@ class RoutineFlowScaffold extends ConsumerWidget {
                             ],
                           ),
                   ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -402,5 +447,26 @@ mixin LeaveOnceMixin<T extends StatefulWidget> on State<T> {
     if (_leaving) return;
     _leaving = true;
     await go();
+  }
+}
+
+/// 본문 아래를 키보드 높이까지 비움 (아래 칸 버튼 띠 높이는 SafeArea 가 이미 비움 > 모자란 만큼만)
+class _KeyboardAvoidingBody extends StatelessWidget {
+  const _KeyboardAvoidingBody({required this.isEnabled, required this.child});
+
+  final bool isEnabled;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isEnabled) return child;
+    // 본문 padding.bottom: extendBody 라 버튼 띠 높이 (키보드가 뜨면 홈 표시줄 몫은 0)
+    final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
+    final alreadyReservedHeight = MediaQuery.paddingOf(context).bottom;
+    final extraBottom = keyboardHeight - alreadyReservedHeight;
+    return Padding(
+      padding: EdgeInsets.only(bottom: extraBottom > 0 ? extraBottom : 0),
+      child: child,
+    );
   }
 }
