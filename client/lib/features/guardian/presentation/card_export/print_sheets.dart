@@ -27,12 +27,13 @@ class PrintSheet {
 }
 
 /// 설정 > 지면 목록: 일과 한 장 1장 · 오려 쓰는 카드 N쪽 · 카드 한 장씩 N장 (뺀 카드도 만듦 — 미리 보기에서 다시 넣게)
-/// A4 는 용지 방향대로, 카드 한 장씩은 카드 크기 그대로
+/// A4 는 용지 방향대로, 카드 한 장씩은 카드 크기 그대로. [shouldDecodeFullResolution]: 저장 굽기 true, 미리 보기 false
 List<PrintSheet> buildPrintSheets({
   required Routine routine,
   required CardExportOptions options,
   required CardExportPictures pictures,
   required bool hasWatermark,
+  required bool shouldDecodeFullResolution,
 }) {
   final cards = [...routine.steps]
     ..sort((a, b) => a.stepOrder.compareTo(b.stepOrder));
@@ -50,6 +51,7 @@ List<PrintSheet> buildPrintSheets({
     language: routine.language,
     shouldShowNumber: shouldShowNumber,
     shouldShowDescription: shouldShowDescription,
+    shouldDecodeFullResolution: shouldDecodeFullResolution,
   );
 
   final pageSize = PrintPageSize.a4Of(options.orientation);
@@ -64,7 +66,6 @@ List<PrintSheet> buildPrintSheets({
             hasWatermark: hasWatermark,
             child: _RoutineSheetBody(
               title: routine.title,
-              cardSize: options.cardSize,
               cards: [for (final card in cards) cardAt(card)],
             ),
           ),
@@ -82,7 +83,6 @@ List<PrintSheet> buildPrintSheets({
               hasWatermark: hasWatermark,
               child: _CutCardsBody(
                 perPage: perPage,
-                cardSize: options.cardSize,
                 cards: [
                   for (final card in pageCards)
                     cardAt(card, shouldShowNumber: false),
@@ -92,14 +92,15 @@ List<PrintSheet> buildPrintSheets({
           ),
       ];
     case CardExportFormat.cardImages:
+      final cardImageSize = PrintPageSize.cardImageOf(hasWatermark: hasWatermark);
       return [
         for (final card in cards)
           PrintSheet(
             cardId: card.id,
-            size: PrintPageSize.cardImage,
+            size: cardImageSize,
             pixelRatio: PrintPageSize.cardImagePixelRatio,
             page: PrintPage(
-              size: PrintPageSize.cardImage,
+              size: cardImageSize,
               margin: 12,
               hasWatermark: hasWatermark,
               child: cardAt(card, shouldShowDescription: true),
@@ -113,12 +114,10 @@ List<PrintSheet> buildPrintSheets({
 class _RoutineSheetBody extends StatelessWidget {
   const _RoutineSheetBody({
     required this.title,
-    required this.cardSize,
     required this.cards,
   });
 
   final String title;
-  final CardSize cardSize;
   final List<Widget> cards;
 
   static const _gap = 12.0;
@@ -141,7 +140,6 @@ class _RoutineSheetBody extends StatelessWidget {
           child: _CardGrid(
             cardCount: cards.length,
             gap: _gap,
-            cardSize: cardSize,
             children: cards,
           ),
         ),
@@ -154,13 +152,11 @@ class _RoutineSheetBody extends StatelessWidget {
 class _CutCardsBody extends StatelessWidget {
   const _CutCardsBody({
     required this.perPage,
-    required this.cardSize,
     required this.cards,
   });
 
   /// 한 쪽 장수 (마지막 쪽이 덜 차도 카드 크기가 같게 격자는 이 수로 계산)
   final int perPage;
-  final CardSize cardSize;
   final List<Widget> cards;
 
   /// 자를 선 ↔ 카드 여백 (가위 들어갈 자리) · 자를 선끼리 간격
@@ -173,7 +169,6 @@ class _CutCardsBody extends StatelessWidget {
     return _CardGrid(
       cardCount: perPage,
       gap: _gap,
-      cardSize: cardSize,
       children: [
         for (final card in cards)
           CustomPaint(
@@ -188,19 +183,17 @@ class _CutCardsBody extends StatelessWidget {
   }
 }
 
-/// 카드 격자: 칸 모양과 무관하게 카드 비율 고정 > [cardSize] 만큼 줄여 칸 가운데 (빈 칸은 비워 둠)
+/// 카드 격자: 칸 모양과 무관하게 카드 비율 고정 > 칸 가운데 (빈 칸은 비워 둠)
 class _CardGrid extends StatelessWidget {
   const _CardGrid({
     required this.cardCount,
     required this.gap,
-    required this.cardSize,
     required this.children,
   });
 
   /// 격자를 계산할 장수 (실제 [children] 보다 클 수 있음)
   final int cardCount;
   final double gap;
-  final CardSize cardSize;
   final List<Widget> children;
 
   @override
@@ -215,7 +208,7 @@ class _CardGrid extends StatelessWidget {
         Widget cell(int index) => index < children.length
             ? Center(
                 child: SizedBox.fromSize(
-                  size: layout.cardSize * cardSize.scale,
+                  size: layout.cardSize,
                   child: children[index],
                 ),
               )

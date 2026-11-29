@@ -23,7 +23,6 @@ material-color  lib/features/guardian/presentation/widgets/step_card_viewer.dart
 material-color  lib/shared/example_card_image/example_card_art.dart  Colors.white
 material-color  lib/shared/pictogram/pictogram_art.dart  Colors.white
 motion-literal  lib/features/ads/presentation/ad_bottom_strip_slot.dart  Duration(
-motion-literal  lib/features/guardian/presentation/card_export/card_export_screen.dart  Duration(
 motion-literal  lib/features/guardian/presentation/guardian_home_screen.dart  Duration(
 motion-literal  lib/features/guardian/presentation/lumi_peek.dart  Curves.easeInCubic
 motion-literal  lib/features/guardian/presentation/lumi_peek.dart  Curves.easeOutBack

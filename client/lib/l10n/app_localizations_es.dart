@@ -3804,25 +3804,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardExportOpen => 'Guardar tarjetas';
 
   @override
-  String get cardExportFormatSection => '¿Cómo las guardamos?';
+  String get cardExportFormatSection => 'Formato';
 
   @override
   String get cardExportFormatRoutineSheet => 'Rutina en una página';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => 'En orden, en una hoja A4';
-
-  @override
   String get cardExportFormatCutCards => 'Tarjetas para recortar';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'En A4 con líneas de corte';
-
-  @override
   String get cardExportFormatCardImages => 'Una tarjeta cada vez';
-
-  @override
-  String get cardExportFormatCardImagesCaption => 'Una imagen por tarjeta';
 
   @override
   String get cardExportIncludeText => 'Incluir el texto de la tarjeta';
@@ -3832,12 +3823,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardExportThemeBasic => 'Básico';
-
-  @override
-  String get cardExportThemeSimple => 'Sencillo';
-
-  @override
-  String get cardExportThemeInkSaver => 'Ahorro de tinta';
 
   @override
   String get cardExportThemeMonochrome => 'Blanco y negro';
@@ -3850,13 +3835,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardExportProThemeLocked => 'Este diseño está disponible con Pro';
-
-  @override
-  String get cardExportWatermarkNotice =>
-      'Con Free se añade una franja con el logo de elum abajo';
-
-  @override
-  String get cardExportPreviewSection => 'Vista previa';
 
   @override
   String get cardExportMissingPicture =>
@@ -3893,16 +3871,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elige al menos una tarjeta para guardar';
 
   @override
-  String cardExportSaveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Guardar ($count)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String cardExportSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3914,6 +3882,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Descargar ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardExportShare => 'Compartir';
+
+  @override
+  String get cardExportShareFailed => 'No se pudo compartir';
+
+  @override
+  String get cardExportRevertPreview => 'Deshacer';
+
+  @override
   String get cardExportSaveDenied =>
       'Para guardar en Fotos, permite añadir fotos en Ajustes';
 
@@ -3922,9 +3909,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardExportOpenSettings => 'Abrir Ajustes';
-
-  @override
-  String get cardExportPreviewToggleHint => 'Toca para incluir u omitir';
 
   @override
   String get printBrandTagline =>
@@ -3942,9 +3926,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get cardExportStyleSection => 'Estilo';
-
-  @override
   String get cardExportOrientationRow => 'Orientación del papel';
 
   @override
@@ -3955,18 +3936,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardExportPerPageRow => 'Por página';
-
-  @override
-  String get cardExportCardSizeRow => 'Tamaño de la tarjeta';
-
-  @override
-  String get cardExportCardSizeFit => 'Llenar la página';
-
-  @override
-  String get cardExportCardSizeMedium => 'Mediano';
-
-  @override
-  String get cardExportCardSizeSmall => 'Pequeño';
 
   @override
   String get cardExportProLayoutLocked =>
@@ -5165,7 +5134,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get proOnlyFreeAlternativeCardExport =>
-      'Por ahora puedes imprimir con el diseño básico';
+      'Por ahora puedes guardar con el diseño básico';
 
   @override
   String get proTeaserWeeklyReportBenefit =>
@@ -5489,14 +5458,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get proTeaserRoutineMemoryTitle =>
       'Recuerda lo que le funciona a Elumi';
-
-  @override
-  String get proTeaserCardThemeTitle =>
-      'Recibe tarjetas para imprimir más bonitas';
-
-  @override
-  String get proTeaserCardLayoutTitle =>
-      'Recibe tarjetas para imprimir a tu manera';
 
   @override
   String get proTeaserCardLayoutBenefit =>

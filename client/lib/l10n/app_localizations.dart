@@ -6329,10 +6329,10 @@ abstract class AppLocalizations {
   /// **'카드 저장하기'**
   String get cardExportOpen;
 
-  /// 카드 저장하기 모양 타일 머리 #1461
+  /// 카드 저장하기 모양 타일 위 줄 이름 (안쪽 줄 이름과 같은 위계) #1554
   ///
   /// In ko, this message translates to:
-  /// **'어떤 모양으로 저장할까요?'**
+  /// **'모양'**
   String get cardExportFormatSection;
 
   /// 형태: A4 한 장에 일과 카드 전부
@@ -6341,35 +6341,17 @@ abstract class AppLocalizations {
   /// **'일과 한 장'**
   String get cardExportFormatRoutineSheet;
 
-  /// 형태 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'A4에 순서대로'**
-  String get cardExportFormatRoutineSheetCaption;
-
   /// 형태: 자를 선이 있는 A4
   ///
   /// In ko, this message translates to:
   /// **'오려 쓰는 카드'**
   String get cardExportFormatCutCards;
 
-  /// 형태 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'A4에 자를 선'**
-  String get cardExportFormatCutCardsCaption;
-
   /// 형태: 카드마다 이미지 한 장
   ///
   /// In ko, this message translates to:
   /// **'카드 한 장씩'**
   String get cardExportFormatCardImages;
-
-  /// 형태 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'카드마다 한 장'**
-  String get cardExportFormatCardImagesCaption;
 
   /// 카드 문장을 넣을지 켜고 끄는 줄
   ///
@@ -6388,18 +6370,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'기본'**
   String get cardExportThemeBasic;
-
-  /// 테마 이름: 장식 없는 굵은 테두리
-  ///
-  /// In ko, this message translates to:
-  /// **'단순'**
-  String get cardExportThemeSimple;
-
-  /// 테마 이름: 흰 바탕 얇은 테두리
-  ///
-  /// In ko, this message translates to:
-  /// **'잉크 절약'**
-  String get cardExportThemeInkSaver;
 
   /// 테마 이름: 그림까지 흑백
   ///
@@ -6424,18 +6394,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'Pro에서 쓸 수 있는 디자인이에요'**
   String get cardExportProThemeLocked;
-
-  /// Free 미리 보기 아래 안내
-  ///
-  /// In ko, this message translates to:
-  /// **'Free는 아래에 이룸 로고 띠가 들어가요'**
-  String get cardExportWatermarkNotice;
-
-  /// 미리 보기 묶음 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'미리 보기'**
-  String get cardExportPreviewSection;
 
   /// 그림 없는 카드가 있을 때 미리 보기 종이 밖 안내
   ///
@@ -6479,17 +6437,35 @@ abstract class AppLocalizations {
   /// **'저장할 카드를 하나 이상 골라 주세요'**
   String get cardExportNoneSelected;
 
-  /// 아래 저장하기 버튼: 저장할 그림 장수 포함 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'{count, plural, other{저장하기 ({count}장)}}'**
-  String cardExportSaveCount(int count);
-
   /// 사진 앱 저장 끝 토스트 #1461
   ///
   /// In ko, this message translates to:
   /// **'{count, plural, other{사진에 {count}장 저장했어요}}'**
   String cardExportSaved(int count);
+
+  /// 아래 주 버튼: 고른 장을 사진 앱에 저장, 장수 포함 #1554
+  ///
+  /// In ko, this message translates to:
+  /// **'{count, plural, other{다운로드 ({count}장)}}'**
+  String cardExportDownloadCount(int count);
+
+  /// 아래 보조 버튼: 고른 장을 기기 공유 시트로 #1554
+  ///
+  /// In ko, this message translates to:
+  /// **'공유하기'**
+  String get cardExportShare;
+
+  /// 공유 시트 실패 팝업 #1554
+  ///
+  /// In ko, this message translates to:
+  /// **'공유하지 못했어요'**
+  String get cardExportShareFailed;
+
+  /// Pro 미리 보기 중 아래 보조 버튼: 내가 고른 설정으로 돌아감 #1554
+  ///
+  /// In ko, this message translates to:
+  /// **'되돌리기'**
+  String get cardExportRevertPreview;
 
   /// 사진 추가 권한 거부 팝업 #1461
   ///
@@ -6509,12 +6485,6 @@ abstract class AppLocalizations {
   /// **'설정 열기'**
   String get cardExportOpenSettings;
 
-  /// 미리 보기 머리 오른쪽: 카드 한 장씩에서 눌러 빼고 넣기 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'눌러서 빼고 넣어요'**
-  String get cardExportPreviewToggleHint;
-
   /// Free 인쇄물 아래 띠 오른쪽 한 줄 (로고 옆)
   ///
   /// In ko, this message translates to:
@@ -6526,12 +6496,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'{count, plural, other{{count}장}}'**
   String cardExportPerPage(int count);
-
-  /// 카드 저장하기 꾸미기 묶음 머리 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'꾸미기'**
-  String get cardExportStyleSection;
 
   /// 카드 저장하기 칩 줄 이름: A4 세로·가로 #1461
   ///
@@ -6556,30 +6520,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'한 장에'**
   String get cardExportPerPageRow;
-
-  /// 카드 저장하기 칩 줄 이름: 카드 크기 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'카드 크기'**
-  String get cardExportCardSizeRow;
-
-  /// 카드 크기 값: 칸에 맞춰 가장 크게 #1224
-  ///
-  /// In ko, this message translates to:
-  /// **'꽉 차게'**
-  String get cardExportCardSizeFit;
-
-  /// 카드 크기 값: 조금 작게 #1224
-  ///
-  /// In ko, this message translates to:
-  /// **'보통'**
-  String get cardExportCardSizeMedium;
-
-  /// 카드 크기 값: 자를 여백을 넓게 #1224
-  ///
-  /// In ko, this message translates to:
-  /// **'작게'**
-  String get cardExportCardSizeSmall;
 
   /// Pro 를 살 수 없을 때 잠긴 형태·배치를 누르면 뜨는 안내 #1224
   ///
@@ -8351,10 +8291,10 @@ abstract class AppLocalizations {
   /// **'지금은 카드를 직접 추가해서 나눌 수 있어요'**
   String get proOnlyFreeAlternativeCardSplit;
 
-  /// Pro 안내 팝업 대안 (인쇄 디자인·모양)
+  /// Pro 안내 팝업 대안 (카드 저장 디자인, 모양)
   ///
   /// In ko, this message translates to:
-  /// **'지금은 기본 디자인으로 인쇄할 수 있어요'**
+  /// **'지금은 기본 디자인으로 저장할 수 있어요'**
   String get proOnlyFreeAlternativeCardExport;
 
   /// 주간 리포트 미리 보기 한 줄 혜택
@@ -8818,18 +8758,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이룸이에게 맞춘 방식을 기억해요'**
   String get proTeaserRoutineMemoryTitle;
-
-  /// Pro 미리보기 제목: 카드 저장 디자인 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'카드를 더 예쁘게 저장해요'**
-  String get proTeaserCardThemeTitle;
-
-  /// Pro 미리보기 제목: 카드 저장 모양·배치 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'카드를 원하는 모양으로 저장해요'**
-  String get proTeaserCardLayoutTitle;
 
   /// Pro 미리보기 한 줄: 카드 저장 모양·배치 #1461
   ///
