@@ -14,8 +14,11 @@ import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/app_pop_in.dart';
 import '../../../shared/models/action_card.dart';
 import '../../child/data/speech_service.dart';
+import '../../member/application/member_providers.dart';
 import '../../member/application/plan_access.dart';
 import '../application/memory_observation_notice.dart';
+import '../../../shared/models/image_style.dart';
+import '../domain/card_add_picture_choice.dart';
 import '../application/card_review_coach_notifier.dart';
 import '../application/routine_notifier.dart';
 import '../data/card_photo.dart';
@@ -225,7 +228,8 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
   static const _draftStatus = 'PENDING_REVIEW';
 
   /// 지금 보고 있는 카드의 제목·설명을 바텀시트로 수정한다.
-  Future<void> _edit(ActionCard card) async {
+  /// [shouldStartPhotoPick]: 열자마자 사진 고르기 (카드 추가하기에서 `사진 넣기` 를 고른 뒤)
+  Future<void> _edit(ActionCard card, {bool shouldStartPhotoPick = false}) async {
     final serverCard = CardPhotoTarget.of(
       routineId: ref.read(routineFlowProvider).routine?.id ?? '',
       stepId: card.id,
@@ -240,6 +244,7 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
       description: card.description,
       // 서버 id 가 있는 카드만 사진으로 바꿀 수 있다. 아니면 칩이 없다.
       photo: serverCard,
+      shouldStartPhotoPick: shouldStartPhotoPick && serverCard != null,
       // 녹음 칸: 서버 카드이고 Pro 이거나 녹음이 남아 있을 때만 (Free 에게는 녹음 전 칸을 보이지 않음)
       voice:
           CardVoiceBlock.isShownFor(
@@ -278,22 +283,28 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
   /// 새 카드를 직접 추가한다 (시안 1197:6044).
   ///
   /// 서버에 **시트 안에서** 넣는다 — 실패하면 시트가 열린 채 쓴 글이 남는다.
-  /// 그림은 그림 방식대로 서버가 그림 (#868). 성공하면 새 카드로 넘어간다.
+  /// 그림: AI로 그리기 > 서버가 그림 (#868) · 사진 넣기 > 새 카드 고치기 시트 + 사진 고르기 · 나중에 > 그림 없이 (#1549)
+  /// 성공하면 새 카드로 넘어간다.
   Future<void> _add() async {
     final notifier = ref.read(routineFlowProvider.notifier);
     final before = ref.read(routineFlowProvider).routine?.steps.length ?? 0;
 
+    // 사진 넣기를 골랐으면 추가 뒤 새 카드 고치기 시트를 열어 사진 고르기를 띄움
+    String? photoPickStepId;
     final added = await CardEditSheet.showAdd(
       context,
       imageCredits: ref.read(creditCostPreviewProvider)?.imageCredits,
-      onSubmit: (title, description) async {
+      canDrawAiPicture: (ref.read(memberProvider).value?.imageStyle ?? ImageStyle.character).drawsCardImages,
+      onSubmit: (title, description, picture) async {
         final outcome = await notifier.addStep(
           title: title,
           description: description,
+          shouldGenerateImage: picture.shouldGenerateImage,
         );
         final failure = outcome.failure;
         if (failure == null) {
-          followAddedCardImage(outcome.addedStepId, outcome.imageState);
+          if (picture.shouldGenerateImage) followAddedCardImage(outcome.addedStepId, outcome.imageState);
+          if (picture == CardAddPictureChoice.photo) photoPickStepId = outcome.addedStepId;
           return true;
         }
         if (mounted) {
@@ -322,6 +333,18 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
         );
       }
     });
+    _openPhotoPickForAddedCard(photoPickStepId);
+  }
+
+  /// 새 카드 고치기 시트 + 사진 고르기 (카드 추가하기에서 `사진 넣기`)
+  void _openPhotoPickForAddedCard(String? stepId) {
+    if (stepId == null) return;
+    for (final card in ref.read(routineFlowProvider).routine?.steps ?? const <ActionCard>[]) {
+      if (card.id == stepId) {
+        unawaited(_edit(card, shouldStartPhotoPick: true));
+        return;
+      }
+    }
   }
 
   /// 순서 변경 모드에 들어간다. 읽던 소리는 끊는다 — 카드가 움직이는데 이어 읽으면 어긋난다.

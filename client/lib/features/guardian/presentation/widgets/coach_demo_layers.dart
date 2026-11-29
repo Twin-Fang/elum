@@ -5,10 +5,10 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/coach_mark_overlay.dart';
 import '../../../../core/widgets/coach_mark_parts.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import 'coach_demo_content.dart';
 import 'coach_demo_parts.dart';
 import 'library_routine_tile.dart';
-import 'routine_sent_toast.dart';
 
 /// 일과관리 코치마크 시범 연출. 구멍 위에 얹혀 **그림만** 그린다 (터치·서버·일과 데이터는 건드리지 않음)
 ///
@@ -65,7 +65,7 @@ Widget scheduleTapDemo(
 Widget sendTapDemo(BuildContext context, CoachHole hole) => buildCoachDemoLoop(
   endScene: 0.6,
   builder: (context, t) {
-    final checkSize = _sentCheckSize.w;
+    final checkSize = ElumStateIcon.defaultSize.w;
     final isCheckShown = t >= 0.3 && t < 0.9;
     return Stack(
       children: [
@@ -75,20 +75,12 @@ Widget sendTapDemo(BuildContext context, CoachHole hole) => buildCoachDemoLoop(
           Positioned(
             left: hole.rect.right - context.space.md.w - checkSize,
             top: hole.rect.center.dy - checkSize / 2,
-            child: ClipOval(
-              child: SizedBox.square(
-                dimension: checkSize,
-                child: const RoutineSentCheck(),
-              ),
-            ),
+            child: const ElumStateIcon.success(isPoppingIn: true),
           ),
       ],
     );
   },
 );
-
-/// 보내기 체크 판 지름 (토스트 앞 판과 같은 38)
-const _sentCheckSize = 38.0;
 
 /// 길게 눌렀다 떼기: 꾹 누르면 대상 모양이 번지고, 손을 떼면 칸 옆에 메뉴가 뜬다 (끌지 않으면 메뉴)
 ///

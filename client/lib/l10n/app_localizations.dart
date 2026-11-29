@@ -2156,11 +2156,107 @@ abstract class AppLocalizations {
   /// **'보상이 왜 필요한가요?'**
   String get rewardWhyTitle;
 
-  /// 보상이 왜 필요한지 설명하는 팝업 본문(세 문장, 줄바꿈 유지)
+  /// 보상 안내 시트 제목 아래 한 줄: 마치면 좋은 일이 생긴다 (ABA 보상 원리, #1550)
   ///
   /// In ko, this message translates to:
-  /// **'일과를 마친 뒤 기다리는 것이 있으면 이룸이가 끝까지 해낼 힘이 생겨요.\n한 달 뒤 선물보다 오늘 바로 줄 수 있는 작은 것이 더 잘 통해요.\n정하지 않아도 일과는 만들 수 있어요.'**
-  String get rewardWhyMessage;
+  /// **'일과를 마치면 좋은 일이 생긴다는 걸 알면 다음에도 해내고 싶어져요'**
+  String get rewardWhyDescription;
+
+  /// 보상 안내 시트 흐름 칸 머리 (보상 > 칭찬 > 스스로, #1550)
+  ///
+  /// In ko, this message translates to:
+  /// **'목표는 보상 없이도 스스로 하는 거예요'**
+  String get rewardWhyJourneyTitle;
+
+  /// 보상 안내 흐름 1칸 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'보상'**
+  String get rewardWhyJourneyReward;
+
+  /// 보상 안내 흐름 1칸 아래 때
+  ///
+  /// In ko, this message translates to:
+  /// **'처음에는'**
+  String get rewardWhyJourneyRewardWhen;
+
+  /// 보상 안내 흐름 2칸 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'칭찬'**
+  String get rewardWhyJourneyPraise;
+
+  /// 보상 안내 흐름 2칸 아래 때
+  ///
+  /// In ko, this message translates to:
+  /// **'익숙해지면'**
+  String get rewardWhyJourneyPraiseWhen;
+
+  /// 보상 안내 흐름 3칸 이름 (목표)
+  ///
+  /// In ko, this message translates to:
+  /// **'스스로'**
+  String get rewardWhyJourneySelf;
+
+  /// 보상 안내 흐름 3칸 아래: 보상 대신 해낸 기쁨이 힘
+  ///
+  /// In ko, this message translates to:
+  /// **'해낸 기쁨으로'**
+  String get rewardWhyJourneySelfWhen;
+
+  /// 보상 안내 단계 3개 위 머리글
+  ///
+  /// In ko, this message translates to:
+  /// **'이렇게 주면 잘 통해요'**
+  String get rewardWhyStepsTitle;
+
+  /// 보상 안내 단계 1 제목 (바로, 마친 뒤에만)
+  ///
+  /// In ko, this message translates to:
+  /// **'끝나면 바로'**
+  String get rewardWhyStepRightAwayTitle;
+
+  /// 보상 안내 단계 1 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'약속한 일과를 마치자마자 줘요. 늦으면 왜 받는지 잊어요'**
+  String get rewardWhyStepRightAwayBody;
+
+  /// 보상 안내 단계 2 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'작게 자주'**
+  String get rewardWhyStepSmallTitle;
+
+  /// 보상 안내 단계 2 설명 (자문 문구)
+  ///
+  /// In ko, this message translates to:
+  /// **'한 달 뒤 선물보다 오늘 줄 수 있는 작은 것이 잘 통해요'**
+  String get rewardWhyStepSmallBody;
+
+  /// 보상 안내 단계 3 제목 (보상 줄이기)
+  ///
+  /// In ko, this message translates to:
+  /// **'점점 칭찬으로'**
+  String get rewardWhyStepPraiseTitle;
+
+  /// 보상 안내 단계 3 설명: 칭찬을 함께 > 보상을 줄임
+  ///
+  /// In ko, this message translates to:
+  /// **'줄 때마다 칭찬도 함께 해요. 익숙해지면 보상을 조금씩 줄여요'**
+  String get rewardWhyStepPraiseBody;
+
+  /// 보상 안내 맨 아래 안심 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'정하지 않아도 일과는 만들 수 있어요'**
+  String get rewardWhyOptionalNote;
+
+  /// 보상 안내 시트 주 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'알겠어요'**
+  String get rewardWhyConfirm;
 
   /// 보상 정하기 화면 큰 제목(줄바꿈은 시안 그대로)
   ///
@@ -2900,7 +2996,7 @@ abstract class AppLocalizations {
   /// 카드 수정 시트가 추가 모드일 때 제목
   ///
   /// In ko, this message translates to:
-  /// **'새로운 카드 추가'**
+  /// **'카드 추가하기'**
   String get cardEditAddTitle;
 
   /// 카드 수정 시트가 수정 모드일 때 제목
@@ -2936,7 +3032,7 @@ abstract class AppLocalizations {
   /// 카드 수정 시트 제목 입력칸 안내 글
   ///
   /// In ko, this message translates to:
-  /// **'카드 제목을 적어주세요'**
+  /// **'카드 제목을 적어 주세요'**
   String get cardEditTitleHint;
 
   /// 카드 수정 시트의 설명 입력칸 이름
@@ -2948,7 +3044,7 @@ abstract class AppLocalizations {
   /// 카드 수정 시트 설명 입력칸 안내 글
   ///
   /// In ko, this message translates to:
-  /// **'카드 설명을 적어주세요'**
+  /// **'카드 설명을 적어 주세요'**
   String get cardEditDescriptionHint;
 
   /// 카드 수정 시트가 추가 모드일 때 아래 버튼
@@ -6983,17 +7079,29 @@ abstract class AppLocalizations {
   /// **'되찾을 구독이 없어요'**
   String get planRestoreNothing;
 
-  /// 구매 복원: 되찾을 구독이 없을 때 안내 (iOS)
+  /// 구매 복원: 되찾을 구독이 없을 때 안내 창 한 줄 설명
   ///
   /// In ko, this message translates to:
-  /// **'구독할 때 쓴 Apple ID로 이 기기에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요'**
-  String get planRestoreNothingHintApple;
+  /// **'이렇게 확인해 주세요'**
+  String get planRestoreNothingCheckTitle;
 
-  /// 구매 복원: 되찾을 구독이 없을 때 안내 (Android)
+  /// 구매 복원 없음 단계 1 (iOS)
   ///
   /// In ko, this message translates to:
-  /// **'구독할 때 쓴 Google 계정이 Play 스토어에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요'**
-  String get planRestoreNothingHintGoogle;
+  /// **'구독할 때 쓴 Apple ID로 이 기기에 로그인해요'**
+  String get planRestoreNothingStepApple;
+
+  /// 구매 복원 없음 단계 1 (Android)
+  ///
+  /// In ko, this message translates to:
+  /// **'구독할 때 쓴 Google 계정으로 Play 스토어에 로그인해요'**
+  String get planRestoreNothingStepGoogle;
+
+  /// 구매 복원 없음 단계 2
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸에도 구독할 때와 같은 방법으로 로그인해요'**
+  String get planRestoreNothingStepSameLogin;
 
   /// 구매 복원 실패 팝업 제목
   ///
@@ -7895,12 +8003,6 @@ abstract class AppLocalizations {
   /// **'녹음을 저장하고 있어요'**
   String get guardianVoiceSaving;
 
-  /// 녹음이 있을 때 칸 글자 — 이룸이 화면에서 이 녹음이 나온다는 뜻
-  ///
-  /// In ko, this message translates to:
-  /// **'녹음했어요'**
-  String get guardianVoiceSaved;
-
   /// 녹음 미리 듣기 버튼 글자와 낭독 이름
   ///
   /// In ko, this message translates to:
@@ -7996,18 +8098,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'녹음을 지우지 못했어요'**
   String get guardianVoiceDeleteFailed;
-
-  /// 녹음 전 보호자 목소리 칸의 녹음 시작 버튼 글자와 낭독 이름
-  ///
-  /// In ko, this message translates to:
-  /// **'녹음'**
-  String get guardianVoiceRecordChip;
-
-  /// Pro 가 끝났는데 녹음이 남아 있을 때 칸 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'Pro가 끝나도 녹음은 남겨 뒀어요'**
-  String get guardianVoicePlanEndedHint;
 
   /// 설정 줄 — 이룸이별 AI 메모 화면으로 (Pro)
   ///
@@ -8644,6 +8734,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'다시 해 볼까요? 크레딧은 쓰지 않았어요'**
   String get cardRedrawFailedFallback;
+
+  /// 다시 그리기 응답을 놓친 뒤 서버에서도 새 그림을 찾지 못했을 때 실패 팝업 제목 (#1553)
+  ///
+  /// In ko, this message translates to:
+  /// **'새 그림을 받지 못했어요'**
+  String get cardRedrawResultLostTitle;
+
+  /// 결과 놓침 실패 팝업 안내 (후보가 없으면 서버가 정산하지 않음)
+  ///
+  /// In ko, this message translates to:
+  /// **'그림이 만들어지지 않아 크레딧은 쓰지 않았어요. 다시 해 볼까요?'**
+  String get cardRedrawResultLostFallback;
+
+  /// 카드 수정 창을 닫은 사이 다시 그리기가 끝났을 때 토스트 (#1553)
+  ///
+  /// In ko, this message translates to:
+  /// **'새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요'**
+  String get cardRedrawReadyAwayToast;
 
   /// 새 그림을 그린 뒤 받기·바꾸기 실패 팝업 기본 안내 (그리기는 끝나 크레딧을 이미 씀)
   ///
@@ -9515,11 +9623,23 @@ abstract class AppLocalizations {
   /// **'나중에 할게요'**
   String get onboardingDeviceUsageLater;
 
-  /// 이 기기를 고르면 이룸이 화면을 열기 전에 뜨는 안내 창 본문 (오른쪽 위 캐릭터 배지 > 비밀암호, #1535)
+  /// 이 기기 같이 쓰기 안내 창 한 줄 설명 (아래 단계 2개, #1535)
   ///
   /// In ko, this message translates to:
-  /// **'보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요'**
-  String get onboardingDeviceUsageReturnHint;
+  /// **'보호자 화면으로 돌아올 땐'**
+  String get onboardingDeviceUsageReturnTitle;
+
+  /// 돌아오는 법 단계 1
+  ///
+  /// In ko, this message translates to:
+  /// **'오른쪽 위 캐릭터를 눌러요'**
+  String get onboardingDeviceUsageReturnStepCharacter;
+
+  /// 돌아오는 법 단계 2
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀암호를 넣어요'**
+  String get onboardingDeviceUsageReturnStepPin;
 
   /// 홈 다음에 할 일: 첫 일과 만들기 제목
   ///
@@ -10294,6 +10414,60 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이룸이 화면 열기'**
   String get onboardingDeviceUsageThisConfirmAction;
+
+  /// 카드 시트 입력칸 글자 수 (지금 / 한도)
+  ///
+  /// In ko, this message translates to:
+  /// **'{count} / {max}'**
+  String cardSheetFieldCounter(int count, int max);
+
+  /// 녹음됨 칸 파형 아래 글 (길이를 모를 때)
+  ///
+  /// In ko, this message translates to:
+  /// **'내 목소리'**
+  String get guardianVoiceMine;
+
+  /// 녹음됨 칸 파형 아래 글. seconds 는 녹음 길이
+  ///
+  /// In ko, this message translates to:
+  /// **'내 목소리 {seconds}초'**
+  String guardianVoiceMineSeconds(int seconds);
+
+  /// 카드 추가하기 시트 그림 고르기 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'그림'**
+  String get cardAddPictureLabel;
+
+  /// 카드 추가하기 그림 고르기: AI 가 그림
+  ///
+  /// In ko, this message translates to:
+  /// **'AI로 그리기'**
+  String get cardAddPictureAi;
+
+  /// 카드 추가하기 그림 고르기: 추가 뒤 사진 고르기
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 넣기'**
+  String get cardAddPicturePhoto;
+
+  /// 카드 추가하기 그림 고르기: 그림 없이 추가
+  ///
+  /// In ko, this message translates to:
+  /// **'나중에'**
+  String get cardAddPictureLater;
+
+  /// 카드 추가하기: 사진 넣기를 골랐을 때 안내 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'카드를 추가하면 바로 사진을 고를 수 있어요'**
+  String get cardAddPicturePhotoNote;
+
+  /// 카드 추가하기: 나중에를 골랐을 때 안내 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'고치기에서 언제든 그림을 넣을 수 있어요'**
+  String get cardAddPictureLaterNote;
 }
 
 class _AppLocalizationsDelegate

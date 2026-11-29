@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../application/added_card_image_watcher.dart';
 import '../application/routine_notifier.dart';
@@ -22,7 +23,7 @@ mixin CardReviewAddedImage<T extends ConsumerStatefulWidget>
     onGaveUp: (_) {
       if (!mounted) return;
       setState(() {});
-      showElumToast(context, context.l10n.cardImageUnavailableToast);
+      showElumToast(context, context.l10n.cardImageUnavailableToast, state: ElumStateKind.failure);
     },
   );
 
@@ -37,9 +38,9 @@ mixin CardReviewAddedImage<T extends ConsumerStatefulWidget>
       case AddedCardImageState.generating:
         if (stepId != null) setState(() => _imageWatcher.watch(stepId));
       case AddedCardImageState.creditInsufficient:
-        showElumToast(context, context.l10n.cardImageNoCreditToast);
+        showElumToast(context, context.l10n.cardImageNoCreditToast, state: ElumStateKind.failure);
       case AddedCardImageState.unavailable:
-        showElumToast(context, context.l10n.cardImageUnavailableToast);
+        showElumToast(context, context.l10n.cardImageUnavailableToast, state: ElumStateKind.failure);
       case AddedCardImageState.basicPictogramStyle:
       case AddedCardImageState.notRequested:
         break;
@@ -53,7 +54,7 @@ mixin CardReviewAddedImage<T extends ConsumerStatefulWidget>
     if (!ref.read(routineFlowProvider).hasPendingMissingAiImageNotice) return;
     // 띄우기 전에 지움 (토스트 자리가 없어도 다시 시도하지 않음)
     flow.markMissingAiImageNoticeShown();
-    showElumToast(context, context.l10n.cardImageMissingAfterCreateToast);
+    showElumToast(context, context.l10n.cardImageMissingAfterCreateToast, state: ElumStateKind.failure);
   }
 
   @override

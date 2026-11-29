@@ -7,6 +7,7 @@ import '../../../../core/network/server_error_code.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../domain/talk_report_reason.dart';
@@ -62,7 +63,7 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
       final failure = AppFailure.of(e);
       // 이미 신고한 글: 서버 문구만 알리고 닫는다
       if (failure.server?.code == ServerErrorCode.talkReportDuplicated) {
-        showElumToastOn(messenger, failure.messageOr(l10n.talkReportDone));
+        showElumToastOn(messenger, failure.messageOr(l10n.talkReportDone), state: ElumStateKind.info);
         Navigator.of(context).pop(false);
         return;
       }

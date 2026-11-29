@@ -6,13 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/elum_guide_panel.dart';
-import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/elum_guide_steps.dart';
+import '../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../member/domain/member_subscription.dart';
 import '../application/plan_status_providers.dart';
@@ -57,12 +59,7 @@ Future<void> restorePlanPurchases(BuildContext context, WidgetRef ref) async {
         actions: [ElumDialogAction(label: l10n.commonConfirm)],
       );
     case PlanRestoreResult.nothingToRestore:
-      await showElumDialog<void>(
-        context: context,
-        title: l10n.planRestoreNothing,
-        message: isAppStoreDevice ? l10n.planRestoreNothingHintApple : l10n.planRestoreNothingHintGoogle,
-        actions: [ElumDialogAction(label: l10n.commonConfirm)],
-      );
+      await showPlanRestoreNothingDialog(context);
     case PlanRestoreResult.failed:
       await showFailure(
         context,
@@ -168,8 +165,39 @@ class _RestoringPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElumGuidePanel(
       placement: ElumGuidePlacement.dialog,
-      illustration: ElumSpinner.wait(),
+      illustration: GemLoadingCenterpiece.compact(),
       title: context.l10n.planRestoring,
+    );
+  }
+}
+
+/// 되찾을 구독이 없음 안내 창 띄우기 (구매 복원 결과)
+Future<void> showPlanRestoreNothingDialog(BuildContext context) => showElumGuideDialog<void>(
+  context: context,
+  barrierDismissible: true,
+  builder: (_) => const _RestoreNothingPanel(),
+);
+
+/// 되찾을 구독이 없음 안내 창: 그림 > 제목 > 한 줄 > 확인할 것 2단계 (스토어 계정 > 같은 로그인) > 확인 (#1550)
+class _RestoreNothingPanel extends StatelessWidget {
+  const _RestoreNothingPanel();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ElumGuidePanel(
+      placement: ElumGuidePlacement.dialog,
+      illustration: const ElumGuideIllustration(asset: AppAssets.featureIconHelp, size: ElumGuideIllustrationSize.dialog),
+      title: l10n.planRestoreNothing,
+      description: l10n.planRestoreNothingCheckTitle,
+      content: [
+        ElumGuideStepRow(
+          number: 1,
+          title: isAppStoreDevice ? l10n.planRestoreNothingStepApple : l10n.planRestoreNothingStepGoogle,
+        ),
+        ElumGuideStepRow(number: 2, title: l10n.planRestoreNothingStepSameLogin),
+      ],
+      primaryAction: ElumGuideAction(label: l10n.commonConfirm, onTap: () => Navigator.of(context).pop()),
     );
   }
 }

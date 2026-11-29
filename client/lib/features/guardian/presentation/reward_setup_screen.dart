@@ -7,12 +7,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/assets/app_assets.dart';
-import '../../../core/l10n/current_l10n.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/min_tap_target.dart';
-import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/reward_preset.dart';
@@ -22,6 +20,7 @@ import '../domain/guide_tip.dart';
 import 'widgets/aurora_background.dart';
 import 'widgets/guide_tip_card.dart';
 import 'widgets/reward_chip.dart';
+import 'widgets/reward_why_sheet.dart';
 import 'widgets/routine_flow_next_button.dart';
 import 'widgets/routine_flow_step_icon.dart';
 import 'widgets/routine_flow_scaffold.dart';
@@ -47,9 +46,6 @@ class RewardSetupScreen extends ConsumerStatefulWidget {
 
   /// 이 화면의 배경 색 — 분홍 (시안 `1082:4710` Gradient).
   static const aurora = AuroraTone.reward;
-
-  /// `보상이 왜 필요한가요?` 팝업 본문 (시안이 없어 개발에서 정한 문구).
-  static String get whyMessage => appL10n.rewardWhyMessage;
 
   /// 카드 검토 화면에서 뒤늦게 고치러 들어왔는가.
   ///
@@ -170,20 +166,8 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
     unawaited(context.push(Routes.routineMasking));
   });
 
-  /// `보상이 왜 필요한가요?` (E14).
-  ///
-  /// 시안에 누른 뒤 화면이 없어 **개발에서 정한 문구**다. 보호자에게 한 가지만 말한다 — 왜 정해 두면 좋은가. 줄마다
-  /// 이유 · 어떤 것이 좋은가 · 안 정해도 된다(되돌릴 수 있다고 먼저 말한다,
-  /// `08-design-principles.md` ④). 자문의 "한 달 뒤 선물보다 오늘 받을 수
-  /// 있는 것"을 살렸다.
-  Future<void> _explain() => showElumDialog<void>(
-    context: context,
-    title: context.l10n.rewardWhyTitle,
-    message: RewardSetupScreen.whyMessage,
-    barrierDismissible: true,
-    // 360 폭에서 `이룸이 / 가`처럼 낱말 가운데서 꺾였다
-    keepWordsInMessage: true,
-  );
+  /// `보상이 왜 필요한가요?` (E14): ABA 보상 원리 안내 시트 (#1550)
+  Future<void> _explain() => showRewardWhySheet(context);
 
   @override
   Widget build(BuildContext context) {

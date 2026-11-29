@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/haptics/tap_haptics.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/widgets/elum_guide_panel.dart';
@@ -77,3 +78,27 @@ class ProFeatureExplainSheet extends StatelessWidget {
     );
   }
 }
+
+/// Pro 전용 안내 창 (판매 전 Free 가 Pro 입구를 누름): 왕관 루미 > 제목 + PRO 배지 > 혜택 한 줄 > 지금 할 수 있는 길 > 확인 (#1550)
+Future<void> showProOnlyNoticeDialog(
+  BuildContext context, {
+  required String title,
+  String? benefitLine,
+  required String freeAlternativeLine,
+}) => showElumGuideDialog<void>(
+  context: context,
+  barrierDismissible: true,
+  builder: (dialogContext) => ElumGuidePanel(
+    placement: ElumGuidePlacement.dialog,
+    illustration: const ElumGuideIllustration(asset: AppAssets.myPlanProLumi, size: ElumGuideIllustrationSize.dialog),
+    title: title,
+    titleAccessory: const ProBadge(),
+    description: benefitLine,
+    // 막다른 확인만 남기지 않게 지금 할 수 있는 길을 체크 줄로
+    content: [ElumGuideFeatureRow(iconAsset: AppAssets.iconCheck, title: freeAlternativeLine)],
+    primaryAction: ElumGuideAction(
+      label: dialogContext.l10n.commonConfirm,
+      onTap: () => Navigator.of(dialogContext).pop(),
+    ),
+  ),
+);

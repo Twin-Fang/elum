@@ -1252,8 +1252,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardWhyTitle => 'Why a reward?';
 
   @override
-  String get rewardWhyMessage =>
-      'When something good waits at the end of a routine, Elumi finds the strength to finish.\nA small thing you can give today works better than a gift a month away.\nYou can make a routine without setting one.';
+  String get rewardWhyDescription =>
+      'When finishing brings something good, Elumi wants to do it again';
+
+  @override
+  String get rewardWhyJourneyTitle =>
+      'The goal is doing it on their own, without rewards';
+
+  @override
+  String get rewardWhyJourneyReward => 'Reward';
+
+  @override
+  String get rewardWhyJourneyRewardWhen => 'At first';
+
+  @override
+  String get rewardWhyJourneyPraise => 'Praise';
+
+  @override
+  String get rewardWhyJourneyPraiseWhen => 'Once used to it';
+
+  @override
+  String get rewardWhyJourneySelf => 'On their own';
+
+  @override
+  String get rewardWhyJourneySelfWhen => 'For the joy of it';
+
+  @override
+  String get rewardWhyStepsTitle => 'What works best';
+
+  @override
+  String get rewardWhyStepRightAwayTitle => 'Right after';
+
+  @override
+  String get rewardWhyStepRightAwayBody =>
+      'Give it as soon as the promised routine is done. Wait too long and the reason is forgotten';
+
+  @override
+  String get rewardWhyStepSmallTitle => 'Small and often';
+
+  @override
+  String get rewardWhyStepSmallBody =>
+      'A small thing you can give today works better than a gift a month away';
+
+  @override
+  String get rewardWhyStepPraiseTitle => 'Then, praise';
+
+  @override
+  String get rewardWhyStepPraiseBody =>
+      'Praise each time you give it. Once it is a habit, give rewards less and less';
+
+  @override
+  String get rewardWhyOptionalNote =>
+      'You can make a routine without setting one';
+
+  @override
+  String get rewardWhyConfirm => 'Got it';
 
   @override
   String get rewardHeadlineTitle => 'What reward comes\nafter the routine?';
@@ -1685,7 +1738,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardViewerClose => 'Close card';
 
   @override
-  String get cardEditAddTitle => 'Add a new card';
+  String get cardEditAddTitle => 'Add a card';
 
   @override
   String get cardEditTitle => 'Edit card';
@@ -4147,12 +4200,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planRestoreNothing => 'There\'s no subscription to restore';
 
   @override
-  String get planRestoreNothingHintApple =>
-      'Check that this device is signed in with the Apple ID you subscribed with. You also need to sign in to elum the same way you did when you subscribed';
+  String get planRestoreNothingCheckTitle => 'Please check these';
 
   @override
-  String get planRestoreNothingHintGoogle =>
-      'Check that the Play Store is signed in with the Google account you subscribed with. You also need to sign in to elum the same way you did when you subscribed';
+  String get planRestoreNothingStepApple =>
+      'Sign in to this device with the Apple ID you subscribed with';
+
+  @override
+  String get planRestoreNothingStepGoogle =>
+      'Sign in to the Play Store with the Google account you subscribed with';
+
+  @override
+  String get planRestoreNothingStepSameLogin =>
+      'Sign in to elum the same way you did when you subscribed';
 
   @override
   String get planRestoreFailedTitle => 'Couldn\'t restore your purchase';
@@ -4800,9 +4860,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianVoiceSaving => 'Saving your recording';
 
   @override
-  String get guardianVoiceSaved => 'Recorded';
-
-  @override
   String get guardianVoicePlay => 'Listen';
 
   @override
@@ -4852,13 +4909,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => 'Couldn\'t delete the recording';
-
-  @override
-  String get guardianVoiceRecordChip => 'Record';
-
-  @override
-  String get guardianVoicePlanEndedHint =>
-      'Your recording is kept even after Pro ends';
 
   @override
   String get guardianSettingsRoutineMemory => 'AI memory';
@@ -5276,6 +5326,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cardRedrawFailedFallback =>
       'Want to try again? No credits were used';
+
+  @override
+  String get cardRedrawResultLostTitle => 'Couldn\'t get the new picture';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      'The picture wasn\'t made, so no credits were used. Want to try again?';
+
+  @override
+  String get cardRedrawReadyAwayToast =>
+      'The new picture is ready. Open the card to choose it';
 
   @override
   String get cardCandidateFailedFallback =>
@@ -5848,8 +5909,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingDeviceUsageLater => 'Maybe later';
 
   @override
-  String get onboardingDeviceUsageReturnHint =>
-      'To go back to the guardian screen, tap the character at the top right and enter your PIN';
+  String get onboardingDeviceUsageReturnTitle =>
+      'To come back to the guardian screen';
+
+  @override
+  String get onboardingDeviceUsageReturnStepCharacter =>
+      'Tap the character at the top right';
+
+  @override
+  String get onboardingDeviceUsageReturnStepPin => 'Enter your PIN';
 
   @override
   String get homeNextStepMakeTitle => 'Make your first routine';
@@ -6343,4 +6411,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => 'Open Elumi screen';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'My voice';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'My voice ${seconds}s';
+  }
+
+  @override
+  String get cardAddPictureLabel => 'Picture';
+
+  @override
+  String get cardAddPictureAi => 'Draw with AI';
+
+  @override
+  String get cardAddPicturePhoto => 'Add a photo';
+
+  @override
+  String get cardAddPictureLater => 'Later';
+
+  @override
+  String get cardAddPicturePhotoNote =>
+      'You can pick a photo right after adding the card';
+
+  @override
+  String get cardAddPictureLaterNote =>
+      'You can add a picture anytime from Edit';
 }
