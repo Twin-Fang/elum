@@ -182,19 +182,11 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
     ref.refreshRoutines();
   }
 
-  /// 순서 변경 모드에 들어가는 순간의 순서. `✕` 로 나올 때 되돌린다.
+  /// 순서 바꾸기 모드에 들어가는 순간의 순서 (마칠 때 바뀌었는지 견줌)
   ({List<ActionCard> steps, bool dirty}) snapshotOrder() => (
     steps: List.of(state.routine?.steps ?? const <ActionCard>[]),
     dirty: _orderDirty,
   );
-
-  /// [snapshotOrder] 로 되돌린다.
-  void restoreOrder(({List<ActionCard> steps, bool dirty}) snapshot) {
-    final routine = state.routine;
-    if (routine == null) return;
-    _orderDirty = snapshot.dirty;
-    state = state.copyWith(routine: routine.copyWith(steps: snapshot.steps));
-  }
 
   /// 카드 한 장을 옮긴다 (시안 1197:5798 길게 눌러 순서 변경).
   ///

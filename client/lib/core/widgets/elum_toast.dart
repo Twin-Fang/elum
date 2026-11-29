@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../layout/layout_context_ext.dart';
+import '../theme/theme_context_ext.dart';
+import 'app_pressable.dart';
 import 'elum_state_icon.dart';
+import 'min_tap_target.dart';
 
 /// 저장·변경 뒤 토스트 (앱 토스트는 모두 여기): 판 색·글자·모서리는 테마, 안쪽 배치만 여기
 /// 앞 그림: [picture] > 3D 상태 아이콘 [state] (기본 성공, 못 한 일 실패, 알림만 안내 · #1551)
-/// [actionLabel] + [onAction] 을 함께 주면 문구 옆 누르는 글자 (`보러 가기` 등)
+/// [actionLabel] + [onAction] 을 함께 주면 문구 옆 누르는 글자 (`보러 가기` 등, 문구와 같은 크기)
 void showElumToast(
   BuildContext context,
   String message, {
@@ -53,6 +56,16 @@ void showElumToastOn(
               ? ElumStateIcon(kind: state, isPoppingIn: true)
               : _ToastPicture(picture: picture),
           message: message,
+          // 누르는 글자: 문구와 같은 크기 (SnackBarAction 은 버튼 글꼴 22 굵게라 시끄러움)
+          action: hasAction
+              ? _ToastAction(
+                  label: actionLabel,
+                  onTap: () {
+                    messenger.hideCurrentSnackBar();
+                    onAction();
+                  },
+                )
+              : null,
         ),
         // 아이콘 쪽 왼 여백을 줄여 아이콘이 판 모서리 곡선 안에 맞게 (위아래는 글 두 줄도 숨 쉬게)
         padding: EdgeInsets.fromLTRB(_toastPaddingStart.w, _toastPaddingVertical.h, _toastPaddingEnd.w, _toastPaddingVertical.h),
@@ -60,9 +73,6 @@ void showElumToastOn(
         // 액션이 있으면 Flutter 가 기본으로 안 사라지게(persist) 두므로 끄고, 누를 시간만 조금 더 준다
         persist: hasAction ? false : null,
         duration: hasAction ? _actionToastDuration : _plainToastDuration,
-        action: hasAction
-            ? SnackBarAction(label: actionLabel, onPressed: onAction)
-            : null,
       ),
     );
 }
@@ -76,12 +86,15 @@ const _toastPaddingStart = 12.0;
 const _toastPaddingEnd = 16.0;
 const _toastPaddingVertical = 12.0;
 
-/// 앞 그림 + 문구 한 줄: 문구는 남는 폭 안에서 두 줄까지, 그림과 세로 가운데 맞춤
+/// 앞 그림 + 문구 한 줄 (+ 누르는 글자): 문구는 남는 폭 안에서 두 줄까지, 그림과 세로 가운데 맞춤
 class _ToastContent extends StatelessWidget {
-  const _ToastContent({required this.leading, required this.message});
+  const _ToastContent({required this.leading, required this.message, this.action});
 
   final Widget leading;
   final String message;
+
+  /// 오른쪽 끝 누르는 글자. null 이면 자리 없음
+  final Widget? action;
 
   // 그림 > 문구 12
   static const _leadingToMessage = 12.0;
@@ -102,7 +115,41 @@ class _ToastContent extends StatelessWidget {
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
         ),
+        ?action,
       ],
+    );
+  }
+}
+
+/// 토스트 오른쪽 누르는 글자 (`보러 가기`): 문구와 같은 크기 · 차분한 강조색 · 누름 영역 최소 44
+class _ToastAction extends StatelessWidget {
+  const _ToastAction({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  // 문구 > 누르는 글자 12
+  static const _messageToAction = 12.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.only(left: _messageToAction.w),
+      child: AppPressable(
+        onTap: onTap,
+        semanticLabel: label,
+        child: MinTapTarget(
+          child: Text(
+            label,
+            maxLines: 1,
+            // 크기·줄 높이는 문구(테마)와 같게, 색만 강조
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              color: context.colors.toastAction,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

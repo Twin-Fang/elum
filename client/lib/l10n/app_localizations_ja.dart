@@ -1347,7 +1347,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardImageMissingAfterCreateToast =>
-      '絵を作れなかったカードには基本の絵を入れました。「このカードを編集」でAIの絵を描けます';
+      '絵を作れなかったカードには基本の絵を入れました。「カードを直す」でAIの絵を描けます';
 
   @override
   String get cardReviewReorderDone => '完了';
@@ -1363,12 +1363,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get routineInputGuideTitle => '書き方のコツ';
-
-  @override
-  String get routineInputExampleReplaced => '例に置き換えました';
-
-  @override
-  String get commonUndo => '元に戻す';
 
   @override
   String get routineInputPrivacyNotice => '名前・学校・病院・診断名などの個人情報は書かないでください';
@@ -1587,7 +1581,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardReviewReorderTitle => 'カードの順番を変更';
 
   @override
-  String get cardReviewReorderCancel => '順番の変更をやめる';
+  String get cardReviewReorderCancel => '並べ替えを終える';
 
   @override
   String get cardReviewEmptyTitle => '作られたカードはありません';
@@ -2304,47 +2298,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineTemplateSheetTitle => '例の日課';
 
   @override
-  String get routineTemplateSheetBody => '選ぶと入力欄に入れます。Elumiに合わせて直してから送ってください';
-
-  @override
-  String get routineTemplateBeginnerBadge => 'はじめての方におすすめ';
-
-  @override
   String get routineTemplateCategorySelfCare => '生活習慣';
-
-  @override
-  String get routineTemplateCategorySelfCareHint => '歯みがき・洗顔・着替え';
 
   @override
   String get routineTemplateCategoryDailyFlow => '一日の流れ';
 
   @override
-  String get routineTemplateCategoryDailyFlowHint =>
-      '朝のしたく・下校後・寝る前（いくつかのことを順番に）';
-
-  @override
   String get routineTemplateCategoryHousehold => '家事';
-
-  @override
-  String get routineTemplateCategoryHouseholdHint => '部屋の片づけ・食器の片づけ・洗濯物たたみ';
 
   @override
   String get routineTemplateCategoryCommunity => '外での活動';
 
   @override
-  String get routineTemplateCategoryCommunityHint => 'バスに乗る・買い物・病院に行く';
-
-  @override
   String get routineTemplateCategoryLearning => '勉強';
 
   @override
-  String get routineTemplateCategoryLearningHint => '宿題を始める・名前を書く・本を読む';
-
-  @override
-  String get routineTemplateCategoryFeelings => '気持ち・人との関わり';
-
-  @override
-  String get routineTemplateCategoryFeelingsHint => '気持ちカード・あいさつ・順番を待つ';
+  String get routineTemplateCategoryFeelings => '気持ちと人との関わり';
 
   @override
   String get routineTemplateBrushTeethText => '歯みがき';
@@ -6038,4 +6007,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => 'Elumi画面を開く';
+
+  @override
+  String get routineInputReplaceWithExampleTitle => '書いた文を例文に置き換えますか？';
+
+  @override
+  String get routineInputReplaceWithExampleAction => '置き換える';
+
+  @override
+  String get cardReviewReorderChangedToast => '順番を変えました';
 }

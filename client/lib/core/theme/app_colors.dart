@@ -1017,7 +1017,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 토스트 문구: 어두운 판 위 밝은 글자
   final Color toastText;
 
-  /// 토스트 오른쪽 누르는 글자 (`보러 가기`): 강조색
+  /// 토스트 오른쪽 누르는 글자 (`보러 가기`): 어두운 판 위 차분한 민트 (노랑은 경고처럼 튐)
   final Color toastAction;
 
   /// 묶음 카드 설정 줄의 켜짐 토글 바탕.
@@ -1547,7 +1547,7 @@ class AppColors extends ThemeExtension<AppColors> {
     routineTitleEditIcon: Color(0xFFCACACA),
     toastBackground: Color(0xFF242634),
     toastText: Color(0xFFFFFFFF),
-    toastAction: Color(0xFFFCE551),
+    toastAction: Color(0xFF8FE0D2),
     settingsToggleOn: Color(0xFF55CFBA),
     settingsToggleOff: Color(0xFFD7D3D1),
     settingsGroupBg: Color(0xFFFFFFFF),

@@ -8,10 +8,10 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/pro_badge.dart';
 
-/// 도구 버튼 3~4개 — `순서 변경` · `이 카드 수정` · `카드 추가` (시안 1173:5574) · `예약` (#1439, 보일 때만)
+/// 도구 버튼 3~4개 — `순서 바꾸기` · `카드 고치기` · `카드 추가` (시안 1173:5574) · `예약` (#1439, 보일 때만)
 ///
-/// 순서 변경 모드에서는 `순서 변경` 만 눌린 색이고 나머지는 흐려진 채
-/// 눌리지 않는다 (시안 1197:5798, 투명도 0.4). 눌린 버튼을 다시 누르면 모드를 나온다.
+/// 순서 바꾸기 모드: 첫 버튼이 눌린 색 + `완료`, 다시 누르면 모드를 마침
+/// 나머지 도구는 그대로 눌림 (모드를 마치고 그 도구 실행은 부르는 쪽, 흐린 막다른 버튼 없음 #1569)
 class CardReviewToolRow extends StatelessWidget {
   const CardReviewToolRow({
     super.key,
@@ -36,14 +36,14 @@ class CardReviewToolRow extends StatelessWidget {
   static const rowWidth = 346.0;
   static const _buttonGap = 8.0;
 
-  /// 코치마크가 가리킬 `순서 변경` · `이 카드 수정` 버튼
+  /// 코치마크가 가리킬 `순서 바꾸기` · `카드 고치기` 버튼
   final GlobalKey? reorderKey;
   final GlobalKey? editKey;
 
   final bool reorderMode;
   final VoidCallback onReorder;
 
-  /// 모드 안에서 눌린 `순서 변경` 을 다시 눌렀을 때 — `완료` 와 같다.
+  /// 모드 안에서 눌린 `완료` 를 다시 눌렀을 때
   final VoidCallback onFinishReorder;
   final VoidCallback onEdit;
   final VoidCallback onAdd;
@@ -100,7 +100,7 @@ class CardReviewToolRow extends StatelessWidget {
     },
   );
 
-  /// 도구 버튼들 (폭을 받아 그림): 순서 변경 · 이 카드 수정 · 카드 추가 · (예약)
+  /// 도구 버튼들 (폭을 받아 그림): 순서 바꾸기 · 카드 고치기 · 카드 추가 · (예약)
   List<Widget Function(double width)> _buttons(BuildContext context) {
     final schedule = this.schedule;
     final isLarge = size != CardReviewToolSize.regular;
@@ -111,8 +111,9 @@ class CardReviewToolRow extends StatelessWidget {
         width: width,
         height: height,
         face: CardReviewToolFace(
-          icon: AppAssets.iconInterlining,
-          label: context.l10n.cardReviewToolReorder,
+          // 모드 중에는 `완료` + 체크 (켜진 상태와 나가는 길을 한 버튼에)
+          icon: reorderMode ? AppAssets.iconCheck : AppAssets.iconInterlining,
+          label: reorderMode ? context.l10n.cardReviewReorderDone : context.l10n.cardReviewToolReorder,
           isPressed: reorderMode,
           isLarge: isLarge,
         ),
@@ -128,8 +129,7 @@ class CardReviewToolRow extends StatelessWidget {
           label: context.l10n.cardReviewToolEdit,
           isLarge: isLarge,
         ),
-        isDimmed: reorderMode,
-        onTap: reorderMode ? null : onEdit,
+        onTap: onEdit,
       ),
       (width) => _ToolButton(
         width: width,
@@ -139,8 +139,7 @@ class CardReviewToolRow extends StatelessWidget {
           label: context.l10n.cardReviewToolAdd,
           isLarge: isLarge,
         ),
-        isDimmed: reorderMode,
-        onTap: reorderMode ? null : onAdd,
+        onTap: onAdd,
       ),
       if (schedule != null)
         (width) => _ToolButton(
@@ -154,8 +153,7 @@ class CardReviewToolRow extends StatelessWidget {
             isLarge: isLarge,
             shouldShowProBadge: schedule.shouldShowProBadge,
           ),
-          isDimmed: reorderMode,
-          onTap: reorderMode ? null : schedule.onTap,
+          onTap: schedule.onTap,
         ),
     ];
   }
@@ -299,7 +297,6 @@ class _ToolButton extends StatelessWidget {
     required this.height,
     required this.face,
     required this.onTap,
-    this.isDimmed = false,
   });
 
   /// 버튼 폭 (화면 픽셀, 줄 폭을 버튼 수로 나눈 값) · 높이 (393 기준)
@@ -308,19 +305,13 @@ class _ToolButton extends StatelessWidget {
   final CardReviewToolFace face;
   final VoidCallback? onTap;
 
-  /// 흐리게 (투명도 0.4)
-  final bool isDimmed;
-
   @override
   Widget build(BuildContext context) {
     final button = SizedBox(width: width, height: height.h, child: face);
-    return Opacity(
-      opacity: isDimmed ? 0.4 : 1,
-      child: AppPressable(
-        onTap: onTap,
-        semanticLabel: face.label,
-        child: button,
-      ),
+    return AppPressable(
+      onTap: onTap,
+      semanticLabel: face.label,
+      child: button,
     );
   }
 }

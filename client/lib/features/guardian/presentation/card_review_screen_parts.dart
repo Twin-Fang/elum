@@ -157,7 +157,7 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
     if (savedRoutineId != null) unawaited(showMemoryObservationsAfterSend(rootContext, savedRoutineId));
   }
 
-  /// 도구 줄: 순서 변경 · 이 카드 수정 · 카드 추가 · (예약). 크기는 폰 · 태블릿 세로 · 가로
+  /// 도구 줄: 순서 바꾸기 · 카드 고치기 · 카드 추가 · (예약). 크기는 폰 · 태블릿 세로 · 가로
   Widget _buildToolRow({
     required List<ActionCard> cards,
     required bool hasScheduleTool,
@@ -169,16 +169,20 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
       editKey: _coachKeys.edit,
       reorderMode: _reorderMode,
       onReorder: _enterReorder,
-      // 눌린 버튼을 다시 누르면 `완료` 처럼 나온다
+      // 눌린 버튼(`완료`)을 다시 누르면 모드를 마친다
       onFinishReorder: _finishReorder,
-      // 카드 삭제로 인덱스가 목록 밖을 가리킬 수 있어 clamp로 방어한다
-      onEdit: () => _edit(cards[_currentIndex.clamp(0, cards.length - 1)]),
-      onAdd: _add,
+      // 모드 중 다른 도구: 모드를 마치고 바로 그 도구 (카드 삭제로 인덱스가 밖일 수 있어 clamp)
+      onEdit: () => _runAfterLeavingReorder(() {
+        final steps = ref.read(routineFlowProvider).routine?.steps ?? cards;
+        if (steps.isEmpty) return;
+        _edit(steps[_currentIndex.clamp(0, steps.length - 1)]);
+      }),
+      onAdd: () => _runAfterLeavingReorder(_add),
       schedule: hasScheduleTool
           ? (
               isActive: isScheduleToolActive,
               shouldShowProBadge: shouldShowScheduleProBadge,
-              onTap: busy ? null : openScheduleTool,
+              onTap: busy ? null : () => _runAfterLeavingReorder(openScheduleTool),
               coachKey: _coachKeys.schedule,
             )
           : null,
