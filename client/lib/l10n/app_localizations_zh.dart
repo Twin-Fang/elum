@@ -378,6 +378,35 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageStyleCurrentMark => '正在使用';
 
   @override
+  String get imageStyleChangeConfirm => '换成这个方式';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => '这是正在使用的方式';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '每张图片$perImage个，每个日程最多$maxTotal个';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '图片不消耗积分';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '现在有$count个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return '现在$from，更换为$to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => '日常文字不用积分';
 
   @override

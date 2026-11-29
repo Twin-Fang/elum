@@ -19,6 +19,7 @@ class ElumSheetFrame extends StatelessWidget {
     this.title,
     this.description,
     this.shouldShowProBadgeOnTitle = false,
+    this.footer,
     required this.child,
   });
 
@@ -31,6 +32,12 @@ class ElumSheetFrame extends StatelessWidget {
   /// 제목 아래 한 줄 안내. null 이면 자리도 없다
   final String? description;
   final Widget child;
+
+  /// 본문 아래 고정 영역 (요약 + 주 버튼). 본문만 스크롤되고 이 영역은 늘 보임. null 이면 본문 끝까지 한 스크롤
+  final Widget? footer;
+
+  /// 고정 영역 위 본문 흐림 높이 (화면 아래 버튼 띠 [ElumScaffold.bottomFadeHeight] 와 같은 16)
+  static const footerFadeHeight = 16.0;
 
   /// 시트 간격 표준 (앱 모든 바닥 시트, 시트 윗변 기준, 시안 1759:9649 · 1869:8838, design-language §4-5): 손잡이 14 > 제목 40 · 메뉴 32 >
   /// 제목 > 설명 24 · 머리 > 본문 24 · 본문 > 아래 버튼 [bodyToButton] 40 · 바닥 22 + 홈 표시줄. 좌우 16, 제목 · 설명은 24
@@ -61,19 +68,15 @@ class ElumSheetFrame extends StatelessWidget {
     final availableHeight =
         media.size.height - media.viewInsets.bottom - statusBarHeight;
 
-    return Padding(
-      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
-      child: ElumSheetSurface(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: math.max(0, availableHeight - space.md.h),
-          ),
-          child: SingleChildScrollView(
+    final footer = this.footer;
+    final body = SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
               space.md.w,
               (title == null ? menuTop : titleTop).h,
               space.md.w,
-              bottomGap.h + media.padding.bottom,
+              footer == null
+                  ? bottomGap.h + media.padding.bottom
+                  : footerFadeHeight.h,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -124,7 +127,60 @@ class ElumSheetFrame extends StatelessWidget {
                 ),
               ],
             ),
+          );
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
+      child: ElumSheetSurface(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: math.max(0, availableHeight - space.md.h),
           ),
+          child: footer == null
+              ? body
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // 본문 스크롤 > 고정 영역 위로 흐려지며 지나감 (누름은 본문으로 통과)
+                    Flexible(
+                      child: Stack(
+                        children: [
+                          body,
+                          Positioned(
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            height: footerFadeHeight.h,
+                            child: IgnorePointer(
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      colors.background.withValues(alpha: 0),
+                                      colors.background,
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        space.md.w,
+                        0,
+                        space.md.w,
+                        bottomGap.h + media.padding.bottom,
+                      ),
+                      child: footer,
+                    ),
+                  ],
+                ),
         ),
       ),
     );

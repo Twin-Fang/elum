@@ -19,7 +19,7 @@ import '../../../subscription/application/plan_paywall_entry.dart';
 
 /// 일과 만들기의 그림 방식 알약 (#1287): `카드 그림 · [예시] 이모지 그림 ›`
 ///
-/// 누르면 그림 방식 시트(이룸이 정보와 같은 시트) > 카드를 누르면 시트가 닫히며 바로 저장 > 토스트 (#1541)
+/// 누르면 그림 방식 시트(이룸이 정보와 같은 시트) > 고르고 요약 확인 > `이 방식으로 바꾸기` 면 저장 > 토스트 (#1541)
 /// 방식이 바뀌면 예시·이름이 가볍게 바뀌는 모습으로 바뀜. 저장 실패면 원래 값 + 실패 팝업(에러 코드)
 class RoutineImageStylePill extends ConsumerStatefulWidget {
   const RoutineImageStylePill({super.key});
