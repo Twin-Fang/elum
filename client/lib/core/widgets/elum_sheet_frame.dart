@@ -61,10 +61,7 @@ class ElumSheetFrame extends StatelessWidget {
     final media = MediaQuery.of(context);
     final title = this.title;
     final description = this.description;
-    // 바닥 시트 라우트가 안쪽 MediaQuery 의 top 을 padding·viewPadding 모두 지우므로 창 기준으로 읽는다
-    final statusBarHeight = MediaQueryData.fromView(
-      View.of(context),
-    ).viewPadding.top;
+    final statusBarHeight = statusBarHeightOfWindow(context);
     final availableHeight =
         media.size.height - media.viewInsets.bottom - statusBarHeight;
 
