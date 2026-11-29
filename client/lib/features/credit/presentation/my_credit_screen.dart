@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
@@ -25,7 +27,7 @@ import 'widgets/my_credit_pack_section.dart';
 import 'widgets/my_credit_subscribe_card.dart';
 
 /// 내 크레딧: 위 카드 하나(잔액 · 막대 · 채워지는 때 · 종류 · 다시 그리기) > 꾸러미 > (Free) 구독 카드 > 보조 동작 묶음(사용 내역 · 쓰는 법 · 프로모션 코드 · 구매 복원) (#1427)
-/// 상태 4개: 불러오는 중 · 실패(다시 하기 + 코드) · 꺼짐(빈 화면) · 정상 (꾸러미 실패와 무관하게 잔액은 보임)
+/// 상태 4개: 불러오는 중 · 실패(다시 시도 + 코드) · 꺼짐(빈 상태 한 줄) · 정상 (꾸러미 실패와 무관하게 잔액은 보임)
 class MyCreditScreen extends ConsumerWidget {
   const MyCreditScreen({super.key});
 
@@ -33,7 +35,7 @@ class MyCreditScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // 받음 > 알림 띠, 되돌릴 수 없는 실패 > 팝업 (한 번씩)
+    // 받음 > 축하 창, 되돌릴 수 없는 실패 > 팝업 (한 번씩)
     ref.listen(creditPurchaseStateProvider, (previous, next) {
       if (next.phase == previous?.phase) return;
       if (next.phase == CreditPurchasePhase.granted || next.phase == CreditPurchasePhase.failed) {
@@ -45,12 +47,18 @@ class MyCreditScreen extends ConsumerWidget {
     return ElumScaffold(
       onBack: context.popOrHome,
       isBackEnabled: !isBusy,
+      title: context.l10n.myCreditTitle,
       backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: Padding(
         padding: EdgeInsets.only(top: _headerTopGap.h),
         child: switch (async) {
-          AsyncData(value: final summary) when !summary.enabled => const ElumStateBody(child: SizedBox.shrink()),
+          AsyncData(value: final summary) when !summary.enabled => ElumStateBody(
+            child: ElumEmptyState(
+              illustrationAsset: AppAssets.creditTicketStack,
+              title: context.l10n.myCreditDisabledTitle,
+            ),
+          ),
           AsyncData(value: final summary) => _Body(summary: summary),
           AsyncError(:final error) => ElumStateBody(
             child: ElumErrorView.failure(
@@ -87,13 +95,12 @@ class _Body extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(child: Text(context.l10n.myCreditTitle, style: context.typo.libraryTitle.copyWith(color: colors.textPrimary))),
-              access.isPro ? const ProBadge() : const FreeBadge(),
-            ],
+          // 제목은 가운데 제목 줄, 요금제 배지만 오른쪽 위
+          Align(
+            alignment: Alignment.centerRight,
+            child: access.isPro ? const ProBadge() : const FreeBadge(),
           ),
-          SizedBox(height: context.space.md.h),
+          SizedBox(height: context.space.xs.h),
           stagger(0, MyCreditBalanceCard(summary: summary)),
           if (hasPackSection) ...[
             SizedBox(height: _sectionGap.h),
