@@ -364,9 +364,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageStyleRealisticDescription => '本物の物のように見えます';
 
   @override
-  String get imageStyleCreditLabel => 'クレジット';
-
-  @override
   String imageStyleCreditRoutine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -385,6 +382,22 @@ class AppLocalizationsJa extends AppLocalizations {
       count,
       locale: localeName,
       other: '絵1枚につき$count個',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => '使用中';
+
+  @override
+  String get imageStyleCostNoteFree => '日課の文章はクレジットなしで作れます';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '日課1つにクレジットを$count個使います',
     );
     return '$_temp0';
   }
@@ -2983,9 +2996,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => '絵のスタイルを変える';
-
-  @override
-  String get elumiInfoSave => '保存する';
 
   @override
   String get elumiInfoSaved => '保存しました';

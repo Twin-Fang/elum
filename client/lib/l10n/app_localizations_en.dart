@@ -369,16 +369,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageStyleCharacterLabel => 'Cartoon';
 
   @override
-  String get imageStyleCharacterDescription => 'A cartoon child acts it out';
+  String get imageStyleCharacterDescription =>
+      'A cartoon character acts it out';
 
   @override
   String get imageStyleRealisticLabel => 'Realistic';
 
   @override
   String get imageStyleRealisticDescription => 'Looks like real things';
-
-  @override
-  String get imageStyleCreditLabel => 'Credits';
 
   @override
   String imageStyleCreditRoutine(int count) {
@@ -399,6 +397,23 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Each picture $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => 'In use';
+
+  @override
+  String get imageStyleCostNoteFree => 'Routine text uses no credits';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Each routine uses $count credits',
+      one: 'Each routine uses 1 credit',
     );
     return '$_temp0';
   }
@@ -3148,9 +3163,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => 'Change picture style';
-
-  @override
-  String get elumiInfoSave => 'Save';
 
   @override
   String get elumiInfoSaved => 'Saved';

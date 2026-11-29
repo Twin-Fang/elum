@@ -719,7 +719,7 @@ abstract class AppLocalizations {
   /// 카드 그림 방식 설명
   ///
   /// In ko, this message translates to:
-  /// **'만화 속 아이가 직접 해 보여요'**
+  /// **'만화 속 친구가 직접 해 보여요'**
   String get imageStyleCharacterDescription;
 
   /// 카드 그림 방식 이름 (Pro, AI 실사 그림)
@@ -734,12 +734,6 @@ abstract class AppLocalizations {
   /// **'실제 물건처럼 보여요'**
   String get imageStyleRealisticDescription;
 
-  /// 그림 방식 목록 위 크레딧 띠의 왼쪽 이름
-  ///
-  /// In ko, this message translates to:
-  /// **'크레딧'**
-  String get imageStyleCreditLabel;
-
   /// 크레딧 띠 — 일과 하나를 만들 때 드는 크레딧. count 는 서버 단가
   ///
   /// In ko, this message translates to:
@@ -752,11 +746,29 @@ abstract class AppLocalizations {
   /// **'일과 글은 크레딧 없이'**
   String get imageStyleCreditRoutineFree;
 
-  /// 크레딧 띠 — 만화·실사에서 카드 그림 한 장마다 더 드는 크레딧. count 는 서버 단가
+  /// 그림 방식 카드 비용 줄, 카드 만들기 비용 줄 — 만화·실사에서 카드 그림 한 장마다 더 드는 크레딧. count 는 서버 단가
   ///
   /// In ko, this message translates to:
   /// **'{count, plural, other{그림 한 장에 {count}개}}'**
   String imageStyleCreditImage(int count);
+
+  /// 그림 방식 카드 이름 옆 작은 알약: 지금 저장된 방식 (다른 카드를 골라도 남아 비교됨, #1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 쓰는 방식'**
+  String get imageStyleCurrentMark;
+
+  /// 그림 방식 목록 위 비용 한 문장: 요금제 혜택으로 일과 글에 크레딧이 들지 않을 때 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'일과 글은 크레딧 없이 만들어요'**
+  String get imageStyleCostNoteFree;
+
+  /// 그림 방식 목록 위 비용 한 문장: 일과 하나를 만들 때 드는 크레딧. count 는 서버 단가 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'{count, plural, other{일과 하나에 크레딧 {count}개를 써요}}'**
+  String imageStyleCostNote(int count);
 
   /// 도움 목표 선택지
   ///
@@ -5380,12 +5392,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'그림 방식 바꾸기'**
   String get elumiInfoImageStyleSheetTitle;
-
-  /// 이룸이 정보 시트의 저장 버튼
-  ///
-  /// In ko, this message translates to:
-  /// **'저장하기'**
-  String get elumiInfoSave;
 
   /// 이룸이 정보를 저장한 뒤 알림
   ///

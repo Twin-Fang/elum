@@ -362,9 +362,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageStyleRealisticDescription => '看起来像真实的物品';
 
   @override
-  String get imageStyleCreditLabel => '积分';
-
-  @override
   String imageStyleCreditRoutine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -383,6 +380,22 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '每张图片$count个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => '正在使用';
+
+  @override
+  String get imageStyleCostNoteFree => '日常文字不用积分';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '每个日常使用$count个积分',
     );
     return '$_temp0';
   }
@@ -2962,9 +2975,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => '更换图片方式';
-
-  @override
-  String get elumiInfoSave => '保存';
 
   @override
   String get elumiInfoSaved => '已保存';

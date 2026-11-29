@@ -355,16 +355,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageStyleCharacterLabel => '만화 그림';
 
   @override
-  String get imageStyleCharacterDescription => '만화 속 아이가 직접 해 보여요';
+  String get imageStyleCharacterDescription => '만화 속 친구가 직접 해 보여요';
 
   @override
   String get imageStyleRealisticLabel => '사진 같은 그림';
 
   @override
   String get imageStyleRealisticDescription => '실제 물건처럼 보여요';
-
-  @override
-  String get imageStyleCreditLabel => '크레딧';
 
   @override
   String imageStyleCreditRoutine(int count) {
@@ -385,6 +382,22 @@ class AppLocalizationsKo extends AppLocalizations {
       count,
       locale: localeName,
       other: '그림 한 장에 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => '지금 쓰는 방식';
+
+  @override
+  String get imageStyleCostNoteFree => '일과 글은 크레딧 없이 만들어요';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '일과 하나에 크레딧 $count개를 써요',
     );
     return '$_temp0';
   }
@@ -2997,9 +3010,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => '그림 방식 바꾸기';
-
-  @override
-  String get elumiInfoSave => '저장하기';
 
   @override
   String get elumiInfoSaved => '저장했어요';
