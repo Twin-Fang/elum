@@ -27,16 +27,6 @@ enum RoutineExampleCategory {
     RoutineExampleCategory.outside => appL10n.exampleCategoryOutside,
   };
 
-  /// 분류 아래 한 줄 예
-  String get hint => switch (this) {
-    RoutineExampleCategory.morningEvening =>
-      appL10n.exampleCategoryMorningEveningHint,
-    RoutineExampleCategory.schoolStudy =>
-      appL10n.exampleCategorySchoolStudyHint,
-    RoutineExampleCategory.houseSelf => appL10n.exampleCategoryHouseSelfHint,
-    RoutineExampleCategory.outside => appL10n.exampleCategoryOutsideHint,
-  };
-
   /// 저장소·서버 문자열 > 분류. 모르는 값·null 이면 null
   static RoutineExampleCategory? fromApiValue(String? value) {
     for (final category in values) {

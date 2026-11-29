@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
@@ -194,6 +195,8 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
             : context.l10n.commonNext,
         loading: _isSubmitting,
         onPressed: allRequired && !busy ? () => _submit(bundle) : null,
+        onDisabledPressed: () =>
+            showElumToast(context, context.l10n.consentRequiredToast),
       ),
       child: SingleChildScrollView(
         child: Column(

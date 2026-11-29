@@ -8,6 +8,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_state_icon.dart';
+import '../../../../core/widgets/app_shake.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../domain/talk_report_reason.dart';
@@ -48,6 +49,9 @@ class _TalkReportSheet extends StatefulWidget {
 class _TalkReportSheetState extends State<_TalkReportSheet> {
   TalkReportReason? _selectedReason;
   bool _isSending = false;
+
+  /// 사유 없이 `신고하기`를 누른 횟수 (사유 목록을 흔들어 고를 곳을 알림)
+  int _missingReasonCount = 0;
 
   Future<void> _submit() async {
     final reason = _selectedReason;
@@ -93,23 +97,32 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final reason in TalkReportReason.values) ...[
-            if (reason != TalkReportReason.values.first)
-              SizedBox(height: _choiceGap.h),
-            TalkChoiceRow(
-              label: _reasonLabelOf(l10n, reason),
-              isSelected: reason == _selectedReason,
-              onTap: _isSending
-                  ? null
-                  : () => setState(() => _selectedReason = reason),
+          AppShake(
+            trigger: _missingReasonCount,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final reason in TalkReportReason.values) ...[
+                  if (reason != TalkReportReason.values.first)
+                    SizedBox(height: _choiceGap.h),
+                  TalkChoiceRow(
+                    label: _reasonLabelOf(l10n, reason),
+                    isSelected: reason == _selectedReason,
+                    onTap: _isSending
+                        ? null
+                        : () => setState(() => _selectedReason = reason),
+                  ),
+                ],
+              ],
             ),
-          ],
+          ),
           SizedBox(height: _choicesToButton.h),
           ElumButton(
             label: l10n.talkReportSubmit,
             labelStyle: context.typo.sheetActionLabel,
             loading: _isSending,
             onPressed: _selectedReason == null ? null : _submit,
+            onDisabledPressed: () => setState(() => _missingReasonCount++),
           ),
         ],
       ),

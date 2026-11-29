@@ -94,7 +94,7 @@ class ElumSheetTextField extends StatelessWidget {
             style: style.copyWith(color: colors.textPrimary),
             decoration: InputDecoration.collapsed(
               hintText: hintText,
-              hintStyle: style.copyWith(color: colors.textPlaceholder),
+              hintStyle: style.copyWith(color: colors.textFieldHint),
             ),
           ),
         ),

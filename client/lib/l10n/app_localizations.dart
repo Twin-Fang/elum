@@ -287,7 +287,7 @@ abstract class AppLocalizations {
   /// 서버가 이유를 주지 않은 일시 실패의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get commonRetryLater;
 
   /// 제목 문장이 문장부호 없이 끝날 때 붙이는 마침표. 일본어·중국어는 。
@@ -545,19 +545,19 @@ abstract class AppLocalizations {
   /// 같은 경우의 안내(서버 문구가 이긴다)
   ///
   /// In ko, this message translates to:
-  /// **'처음 쓰신 방법으로 로그인해주세요'**
+  /// **'처음 쓰신 방법으로 로그인해 주세요'**
   String get loginDuplicateFallback;
 
   /// 로그인 중 오프라인일 때의 제목
   ///
   /// In ko, this message translates to:
-  /// **'인터넷 연결을 확인해주세요'**
+  /// **'인터넷 연결을 확인해 주세요'**
   String get loginOfflineTitle;
 
   /// 같은 경우의 안내
   ///
   /// In ko, this message translates to:
-  /// **'연결한 뒤 다시 해주세요'**
+  /// **'연결한 뒤 다시 해 주세요'**
   String get loginOfflineFallback;
 
   /// 로그인 실패의 제목
@@ -569,13 +569,13 @@ abstract class AppLocalizations {
   /// 로그인 실패의 안내(서버 문구가 이긴다)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get loginFailedFallback;
 
   /// 약관 동의 화면 제목(불러오는 중·본문 공통)
   ///
   /// In ko, this message translates to:
-  /// **'약관에 동의해주세요'**
+  /// **'약관에 동의해 주세요'**
   String get consentTitle;
 
   /// 약관을 읽어 오는 동안의 안내(동의 화면·약관 목록)
@@ -593,7 +593,7 @@ abstract class AppLocalizations {
   /// 동의 저장 실패의 기본 문구(서버 문구가 이긴다). 뒤에 에러 코드가 붙는다
   ///
   /// In ko, this message translates to:
-  /// **'동의를 저장하지 못했어요. 다시 해주세요'**
+  /// **'동의를 저장하지 못했어요. 다시 해 주세요'**
   String get consentSaveFailed;
 
   /// 필수 항목을 모두 켰을 때의 부제
@@ -791,7 +791,7 @@ abstract class AppLocalizations {
   /// 캐릭터 고르기 화면 제목. name 은 이룸이 호칭. batchim 은 받침 있는 이름 뒤에 '이'를 붙이는 한국어 호칭 선택용(yes/no)이라 다른 언어는 쓰지 않는다
   ///
   /// In ko, this message translates to:
-  /// **'{name}{batchim, select, yes{이의} other{의}} 하루를 함께할\n친구를 골라주세요'**
+  /// **'{name}{batchim, select, yes{이의} other{의}} 하루를 함께할\n친구를 골라 주세요'**
   String onboardingCharacterTitle(String name, String batchim);
 
   /// 캐릭터 고르기 화면 설명
@@ -845,7 +845,7 @@ abstract class AppLocalizations {
   /// 이름 입력칸 힌트
   ///
   /// In ko, this message translates to:
-  /// **'이름을 입력해주세요'**
+  /// **'이름을 입력해 주세요'**
   String get onboardingNameHint;
 
   /// 이름 입력 화면에서 초대 코드로 합류하는 링크
@@ -863,13 +863,13 @@ abstract class AppLocalizations {
   /// 비밀암호 만들기 1단계 제목
   ///
   /// In ko, this message translates to:
-  /// **'보호자님만 아는\n비밀암호를 만들어주세요'**
+  /// **'보호자님만 아는\n비밀암호를 만들어 주세요'**
   String get pinCreateTitle;
 
   /// 비밀암호 재입력 단계 제목
   ///
   /// In ko, this message translates to:
-  /// **'암호를 한 번 더\n입력해주세요'**
+  /// **'암호를 한 번 더\n입력해 주세요'**
   String get pinConfirmTitle;
 
   /// 비밀암호 화면 설명
@@ -881,7 +881,7 @@ abstract class AppLocalizations {
   /// 재입력이 처음 암호와 다를 때 설명 자리에 뜨는 안내
   ///
   /// In ko, this message translates to:
-  /// **'암호가 달라요. 다시 넣어주세요'**
+  /// **'암호가 달라요. 다시 넣어 주세요'**
   String get pinMismatch;
 
   /// 암호 점 영역을 화면 낭독기가 읽는 이름
@@ -899,7 +899,7 @@ abstract class AppLocalizations {
   /// 이룸이 만들기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get pinProfileCreateFailedFallback;
 
   /// 설정 저장 실패 팝업 제목
@@ -911,7 +911,7 @@ abstract class AppLocalizations {
   /// 온보딩 저장 실패 시 서버가 문구를 못 줄 때의 기본 안내 (화면에 남아 시작하기로 다시 보냄)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 시작하기를 다시 눌러주세요'**
+  /// **'잠시 후 시작하기를 다시 눌러 주세요'**
   String get pinSaveFailedFallback;
 
   /// 이룸이 기기 설정 페이지 제목
@@ -947,7 +947,7 @@ abstract class AppLocalizations {
   /// 이룸이 전용 기기에서 초대 링크를 열었을 때의 토스트
   ///
   /// In ko, this message translates to:
-  /// **'이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어주세요'**
+  /// **'이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어 주세요'**
   String get inviteRejectedOnElumiDevice;
 
   /// 이룸이 설정의 연결 끊기 줄 (비밀암호 확인 뒤, #1531)
@@ -983,7 +983,7 @@ abstract class AppLocalizations {
   /// 연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get elumiSettingsExitFailedFallback;
 
   /// 보호자 설정의 이룸이 기기 연결 상태 화면 제목
@@ -1019,7 +1019,7 @@ abstract class AppLocalizations {
   /// 연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get linkStatusRevokeFailedFallback;
 
   /// 연결 끊기 성공 스낵바
@@ -1121,7 +1121,7 @@ abstract class AppLocalizations {
   /// 연결 코드 발급 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'코드를 만들지 못했어요. 다시 해주세요'**
+  /// **'코드를 만들지 못했어요. 다시 해 주세요'**
   String get linkCodeIssueFailedFallback;
 
   /// 이룸이 기기가 연결됐을 때 팝업 제목
@@ -1157,7 +1157,7 @@ abstract class AppLocalizations {
   /// 이룸이 기기의 코드 입력 화면 제목
   ///
   /// In ko, this message translates to:
-  /// **'보호자에게서 받은 코드를\n입력해주세요'**
+  /// **'보호자에게서 받은 코드를\n입력해 주세요'**
   String get linkEnterTitle;
 
   /// 이룸이 기기의 코드 입력 안내. linkEnterGuidePath 를 문장 안에 그대로 포함해야 밑줄이 그려진다
@@ -1175,7 +1175,7 @@ abstract class AppLocalizations {
   /// 연결이 밖에서 끊겨 코드 입력 화면으로 돌아왔을 때 설명(다음 행동 포함)
   ///
   /// In ko, this message translates to:
-  /// **'연결이 끊어졌어요\n보호자에게 새 연결 코드를 받아 입력해주세요'**
+  /// **'연결이 끊어졌어요\n보호자에게 새 연결 코드를 받아 입력해 주세요'**
   String get linkEnterLinkLost;
 
   /// 코드 입력 화면의 시작 버튼
@@ -1199,19 +1199,19 @@ abstract class AppLocalizations {
   /// 연결 코드가 만료됐을 때
   ///
   /// In ko, this message translates to:
-  /// **'코드가 만료됐어요. 새 코드를 받아주세요'**
+  /// **'코드가 만료됐어요. 새 코드를 받아 주세요'**
   String get linkEnterExpired;
 
   /// 연결 중 오프라인일 때 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'연결하지 못했어요. 인터넷을 확인해주세요'**
+  /// **'연결하지 못했어요. 인터넷을 확인해 주세요'**
   String get linkEnterOffline;
 
   /// 연결 중 그 밖의 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'연결하지 못했어요. 다시 해주세요'**
+  /// **'연결하지 못했어요. 다시 해 주세요'**
   String get linkEnterFailed;
 
   /// 이름이 없는 보호자를 부르는 대체 호칭
@@ -1235,7 +1235,7 @@ abstract class AppLocalizations {
   /// 초대 링크를 메신저로 보낼 때의 글. 보내는 사람의 앱 언어로 만들어진다. url 은 링크(번역하지 않는다), code 는 3-3 으로 끊은 초대 코드
   ///
   /// In ko, this message translates to:
-  /// **'이룸이를 함께 돌봐요. 아래 링크를 누르면 이룸 앱에 초대 코드가 채워져요.\n초대 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어주세요.\n초대 코드 {code}'**
+  /// **'이룸이를 함께 돌봐요. 아래 링크를 누르면 이룸 앱에 초대 코드가 채워져요.\n초대 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어 주세요.\n초대 코드 {code}'**
   String inviteShareMessage(int minutes, String url, String code);
 
   /// 내 이름·구분 변경 시트의 제목
@@ -1277,7 +1277,7 @@ abstract class AppLocalizations {
   /// 다른 보호자가 남아 있을 때의 확인 팝업 설명
   ///
   /// In ko, this message translates to:
-  /// **'내가 연결한 이룸이 기기가 있다면 연결이 끊어져요\n남은 보호자가 새 연결 코드를 만들어야 다시 쓸 수 있어요\n내가 만든 일과는 사라져요\n이룸이와 다른 보호자의 일과·별은 그대로예요'**
+  /// **'내가 연결한 이룸이 기기가 있다면 연결이 끊어져요\n남은 보호자가 새 연결 코드를 만들어야 다시 쓸 수 있어요\n내가 만든 일과는 사라져요\n이룸이와 다른 보호자의 일과와 별은 그대로예요'**
   String get guardiansLeaveConfirmMessageOthers;
 
   /// 함께 돌보기 그만두기 확인 팝업의 위험 버튼
@@ -1319,7 +1319,7 @@ abstract class AppLocalizations {
   /// 나가기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get guardiansLeaveFailedFallback;
 
   /// 함께 돌보기를 그만둔 뒤의 알림. name 은 이룸이 호칭
@@ -1337,7 +1337,7 @@ abstract class AppLocalizations {
   /// 이름 고치기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get guardiansNameEditFailedFallback;
 
   /// 함께하는 사람 화면의 제목
@@ -1355,7 +1355,7 @@ abstract class AppLocalizations {
   /// 이룸이가 없을 때의 안내 설명
   ///
   /// In ko, this message translates to:
-  /// **'이룸이를 먼저 등록해주세요'**
+  /// **'이룸이를 먼저 등록해 주세요'**
   String get guardiansNoProfileDescription;
 
   /// 함께하는 사람 목록 머리 설명
@@ -1457,7 +1457,7 @@ abstract class AppLocalizations {
   /// 초대 링크 공유 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'코드를 직접 알려주세요'**
+  /// **'코드를 직접 알려 주세요'**
   String get inviteCodeShareFailFallback;
 
   /// 초대 코드 만들기 화면의 제목
@@ -1475,7 +1475,7 @@ abstract class AppLocalizations {
   /// 초대 코드 화면의 머리 제목
   ///
   /// In ko, this message translates to:
-  /// **'함께할 보호자에게\n코드를 알려주세요'**
+  /// **'함께할 보호자에게\n코드를 알려 주세요'**
   String get inviteCodeHeaderTitle;
 
   /// 초대 코드 화면 설명. name 은 이룸이 호칭. batchim 은 한국어 조사 선택용(yes/no)이라 다른 언어는 쓰지 않는다
@@ -1493,7 +1493,7 @@ abstract class AppLocalizations {
   /// 이룸이가 없을 때의 안내 설명
   ///
   /// In ko, this message translates to:
-  /// **'이룸이를 먼저 등록해주세요'**
+  /// **'이룸이를 먼저 등록해 주세요'**
   String get inviteCodeNoProfileDescription;
 
   /// 초대 코드 발급 실패 시 서버가 문구를 못 줄 때의 기본 안내
@@ -1505,7 +1505,7 @@ abstract class AppLocalizations {
   /// 링크로 열렸지만 코드를 못 쓰는 모양일 때의 안내. 에러 코드를 문구에 함께 둔다
   ///
   /// In ko, this message translates to:
-  /// **'초대 링크가 맞지 않아요. 보낸 분께 다시 받아주세요 (E-INV-LINK)'**
+  /// **'초대 링크가 맞지 않아요. 보낸 분께 다시 받아 주세요 (E-INV-LINK)'**
   String get inviteEnterLinkInvalid;
 
   /// 직접 친 코드의 모양이 틀릴 때의 안내. 에러 코드를 문구에 함께 둔다
@@ -1529,13 +1529,13 @@ abstract class AppLocalizations {
   /// 만료된 코드일 때 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'초대 코드가 만료됐어요. 새 코드를 받아주세요'**
+  /// **'초대 코드가 만료됐어요. 새 코드를 받아 주세요'**
   String get inviteEnterExpired;
 
   /// 시도 한도에 걸렸을 때 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 뒤에 다시 해주세요'**
+  /// **'잠시 뒤에 다시 해 주세요'**
   String get inviteEnterTooManyAttempts;
 
   /// 이미 함께하는 이룸이일 때 서버가 문구를 못 줄 때의 기본 안내
@@ -1559,13 +1559,13 @@ abstract class AppLocalizations {
   /// 오프라인일 때 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'연결하지 못했어요. 인터넷을 확인해주세요'**
+  /// **'연결하지 못했어요. 인터넷을 확인해 주세요'**
   String get inviteEnterOffline;
 
   /// 그 밖의 실패일 때 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'연결하지 못했어요. 다시 해주세요'**
+  /// **'연결하지 못했어요. 다시 해 주세요'**
   String get inviteEnterOther;
 
   /// 약관 미동의로 합류가 막혔을 때의 팝업 제목
@@ -1577,7 +1577,7 @@ abstract class AppLocalizations {
   /// 약관 미동의 팝업에서 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'약관에 먼저 동의해주세요'**
+  /// **'약관에 먼저 동의해 주세요'**
   String get inviteEnterConsentFallback;
 
   /// 초대 코드 넣기 하단 버튼(여섯 칸을 채워야 켜짐, 링크로 받은 코드도 같은 버튼)
@@ -1595,25 +1595,25 @@ abstract class AppLocalizations {
   /// 초대 코드 넣기 화면의 머리 제목
   ///
   /// In ko, this message translates to:
-  /// **'초대 코드를\n입력해주세요'**
+  /// **'초대 코드를\n입력해 주세요'**
   String get inviteEnterTitle;
 
   /// 링크로 받은 코드가 채워졌을 때의 설명
   ///
   /// In ko, this message translates to:
-  /// **'링크로 받은 초대 코드예요. 맞으면 시작하기를 눌러주세요'**
+  /// **'링크로 받은 초대 코드예요. 맞으면 시작하기를 눌러 주세요'**
   String get inviteEnterDescriptionFromLink;
 
   /// 직접 입력할 때의 설명(코드를 받는 길)
   ///
   /// In ko, this message translates to:
-  /// **'코드는 함께하는 보호자 기기의\n내정보 → 함께하는 사람에 있어요'**
+  /// **'코드는 함께하는 보호자 기기의\n내 정보 → 함께하는 사람에 있어요'**
   String get inviteEnterDescriptionManual;
 
   /// 직접 입력 설명(inviteEnterDescriptionManual) 안에서 밑줄을 긋는 길 안내. 설명 문구에 그대로 들어 있어야 함
   ///
   /// In ko, this message translates to:
-  /// **'내정보 → 함께하는 사람'**
+  /// **'내 정보 → 함께하는 사람'**
   String get inviteEnterDescriptionPath;
 
   /// 화면 낭독기가 읽는 여섯 칸의 이름(링크로 받았을 때)
@@ -2039,13 +2039,13 @@ abstract class AppLocalizations {
   /// 비밀암호 만들기에서 확인 입력이 다를 때의 안내(온보딩 문구와 같다)
   ///
   /// In ko, this message translates to:
-  /// **'암호가 달라요. 다시 넣어주세요'**
+  /// **'암호가 달라요. 다시 넣어 주세요'**
   String get pinChangeMismatchCreate;
 
   /// 비밀암호 바꾸기에서 입력이 다를 때의 안내(시안 문구)
   ///
   /// In ko, this message translates to:
-  /// **'암호가 달라요. 다시 입력해주세요'**
+  /// **'암호가 달라요. 다시 입력해 주세요'**
   String get pinChangeMismatch;
 
   /// 비밀암호 만들기 저장 실패 팝업 제목
@@ -2075,7 +2075,7 @@ abstract class AppLocalizations {
   /// 비밀암호 바꾸기 1단계(지금 암호 확인) 큰 제목
   ///
   /// In ko, this message translates to:
-  /// **'지금 비밀암호를\n입력해주세요'**
+  /// **'지금 비밀암호를\n입력해 주세요'**
   String get pinChangeVerifyTitle;
 
   /// 다시 로그인한 기기에서 비밀암호를 만드는 입력 단계 큰 제목
@@ -2099,19 +2099,19 @@ abstract class AppLocalizations {
   /// 비밀암호 바꾸기 2단계(새 암호) 큰 제목
   ///
   /// In ko, this message translates to:
-  /// **'새 비밀암호를\n입력해주세요'**
+  /// **'새 비밀암호를\n입력해 주세요'**
   String get pinChangeEnterTitle;
 
   /// 비밀암호 만들기 재입력 단계 큰 제목(온보딩 문구와 같다)
   ///
   /// In ko, this message translates to:
-  /// **'암호를 한 번 더\n입력해주세요'**
+  /// **'암호를 한 번 더\n입력해 주세요'**
   String get pinChangeCreateConfirmTitle;
 
   /// 비밀암호 바꾸기 3단계(새 암호 재입력) 큰 제목
   ///
   /// In ko, this message translates to:
-  /// **'비밀암호를 한 번 더\n입력해주세요'**
+  /// **'비밀암호를 한 번 더\n입력해 주세요'**
   String get pinChangeConfirmTitle;
 
   /// 비밀암호 바꾸기 3단계 설명
@@ -2387,7 +2387,7 @@ abstract class AppLocalizations {
   /// 임시저장 삭제 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get draftRoutinesDeleteFailedFallback;
 
   /// 보상을 안 정한 임시저장 줄의 보상 자리 글. `완료 시` 말머리 없이 이 글만 보인다
@@ -3374,7 +3374,7 @@ abstract class AppLocalizations {
   /// 보호자 홈에서 일과 순서 저장이 실패했을 때 서버 문구가 없을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get todayRoutineReorderFailedFallback;
 
   /// 보호자 홈에서 일과를 지우기 전 확인 팝업 제목
@@ -3410,7 +3410,7 @@ abstract class AppLocalizations {
   /// 보호자 홈에서 일과 삭제가 실패했을 때 서버 문구가 없을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get todayRoutineDeleteFailedFallback;
 
   /// 보호자 홈 오늘 일과 조회가 실패했을 때 서버 문구가 없을 때의 안내
@@ -3428,7 +3428,7 @@ abstract class AppLocalizations {
   /// 지난 일과를 오늘로 복제하다 실패했을 때 서버 문구가 없을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get todayRoutineRerunFailedFallback;
 
   /// 지난 일과를 오늘 일과로 복제한 뒤의 알림. title 은 일과 제목, batchim 은 한국어 조사 선택용(yes/no)이라 다른 언어는 쓰지 않는다
@@ -3650,7 +3650,7 @@ abstract class AppLocalizations {
   /// 화면 전환 암호가 틀렸을 때 설명 자리에 뜨는 안내
   ///
   /// In ko, this message translates to:
-  /// **'암호가 달라요. 다시 넣어주세요'**
+  /// **'암호가 달라요. 다시 넣어 주세요'**
   String get modeSwitchMismatch;
 
   /// 암호 점 영역을 낭독기가 읽는 이름(누르면 키패드가 올라온다)
@@ -3692,7 +3692,7 @@ abstract class AppLocalizations {
   /// 저장된 암호를 읽지 못했을 때 팝업 본문
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get modeSwitchReadFailedFallback;
 
   /// 암호가 없는 이룸이 기기에서 보호자 화면을 열려 할 때 제목(줄바꿈 위치 유지)
@@ -3752,7 +3752,7 @@ abstract class AppLocalizations {
   /// 코드·연결 암호 복사 실패 팝업의 할 일 안내
   ///
   /// In ko, this message translates to:
-  /// **'화면에 보이는 코드를 직접 알려주세요'**
+  /// **'화면에 보이는 코드를 직접 알려 주세요'**
   String get issuedCodeCopyFailedFallback;
 
   /// 연결 코드 링크를 메신저로 보낼 때의 글. 보내는 사람의 앱 언어로 만들어진다. url 은 링크(번역하지 않는다), code 는 3-3 으로 끊은 연결 코드
@@ -3778,12 +3778,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'내 크레딧'**
   String get myCreditTitle;
-
-  /// 내 크레딧 머리의 Free 요금제 태그 글자
-  ///
-  /// In ko, this message translates to:
-  /// **'FREE'**
-  String get planFreeBadge;
 
   /// 내 크레딧 종류 이름: 매주 채워지는 크레딧
   ///
@@ -4595,7 +4589,7 @@ abstract class AppLocalizations {
   /// **'이메일 비공개'**
   String get guardianMyInfoEmailPrivate;
 
-  /// 내정보 닉네임 카드: 가입일 (예: 2026. 10. 19 가입, 시안 1736:8780)
+  /// 내정보 닉네임 카드: 가입일 (예: 2026년 10월 19일 가입. 크레딧 다시 채워지는 날의 `M월 d일` 과 같은 결)
   ///
   /// In ko, this message translates to:
   /// **'{date} 가입'**
@@ -4616,19 +4610,19 @@ abstract class AppLocalizations {
   /// 보호자 닉네임 변경 시트 제목 (시안 1759:9649 그대로)
   ///
   /// In ko, this message translates to:
-  /// **'내 이름 변경하기'**
+  /// **'닉네임 바꾸기'**
   String get guardianNicknameSheetTitle;
 
   /// 보호자 닉네임 변경 시트 설명 2줄. 둘째 줄은 서버 7일 제한 안내
   ///
   /// In ko, this message translates to:
-  /// **'이야기를 작성할 때 보이는 이름이에요.\n이름은 7일에 한 번 바꿀 수 있어요'**
+  /// **'이야기를 쓸 때 보이는 닉네임이에요.\n닉네임은 7일에 한 번 바꿀 수 있어요'**
   String get guardianNicknameSheetDescription;
 
   /// 보호자 닉네임 변경 시트 입력칸 안내 글
   ///
   /// In ko, this message translates to:
-  /// **'이름을 입력해주세요'**
+  /// **'닉네임을 적어 주세요'**
   String get guardianNicknameSheetHint;
 
   /// 보호자 닉네임 변경 시트 저장 버튼
@@ -4880,50 +4874,26 @@ abstract class AppLocalizations {
   /// 온보딩 예시 일과 (#803)
   ///
   /// In ko, this message translates to:
-  /// **'아침·저녁 준비'**
+  /// **'아침저녁 준비'**
   String get exampleCategoryMorningEvening;
 
   /// 온보딩 예시 일과 (#803)
   ///
   /// In ko, this message translates to:
-  /// **'씻기, 옷 입기, 잠자리'**
-  String get exampleCategoryMorningEveningHint;
-
-  /// 온보딩 예시 일과 (#803)
-  ///
-  /// In ko, this message translates to:
-  /// **'학교·공부'**
+  /// **'학교와 공부'**
   String get exampleCategorySchoolStudy;
 
   /// 온보딩 예시 일과 (#803)
   ///
   /// In ko, this message translates to:
-  /// **'등교 준비, 숙제'**
-  String get exampleCategorySchoolStudyHint;
-
-  /// 온보딩 예시 일과 (#803)
-  ///
-  /// In ko, this message translates to:
-  /// **'집안일·스스로 하기'**
+  /// **'집안일과 스스로 하기'**
   String get exampleCategoryHouseSelf;
-
-  /// 온보딩 예시 일과 (#803)
-  ///
-  /// In ko, this message translates to:
-  /// **'정리, 식탁 차리기'**
-  String get exampleCategoryHouseSelfHint;
 
   /// 온보딩 예시 일과 (#803)
   ///
   /// In ko, this message translates to:
   /// **'밖에서 해 보기'**
   String get exampleCategoryOutside;
-
-  /// 온보딩 예시 일과 (#803)
-  ///
-  /// In ko, this message translates to:
-  /// **'버스 타기, 물건 사기'**
-  String get exampleCategoryOutsideHint;
 
   /// 온보딩 예시 일과 (#803)
   ///
@@ -5462,7 +5432,7 @@ abstract class AppLocalizations {
   /// 이룸이 정보 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get elumiInfoSaveFailedFallback;
 
   /// 이룸이 정보 화면: 회원 정보를 못 받았거나 그 이룸이가 목록에 없을 때
@@ -6014,19 +5984,19 @@ abstract class AppLocalizations {
   /// 이용 규칙 1
   ///
   /// In ko, this message translates to:
-  /// **'얼굴·이름·학교·집 주소가 보이지 않게 해 주세요'**
+  /// **'얼굴, 이름, 학교, 집 주소가 보이지 않게 해 주세요'**
   String get talkRulesPrivacy;
 
   /// 이용 규칙 2
   ///
   /// In ko, this message translates to:
-  /// **'다른 보호자를 존중해 주세요. 비난·광고·홍보는 안 돼요'**
+  /// **'다른 보호자를 존중해 주세요. 비난, 광고, 홍보는 안 돼요'**
   String get talkRulesRespect;
 
   /// 이용 규칙 3
   ///
   /// In ko, this message translates to:
-  /// **'진단명·병원 정보는 적지 말아 주세요'**
+  /// **'진단명과 병원 정보는 적지 말아 주세요'**
   String get talkRulesNoDiagnosis;
 
   /// 이용 규칙 동의 체크 문구
@@ -7022,7 +6992,7 @@ abstract class AppLocalizations {
   /// 결제 실패 팝업 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 시도해 주세요'**
   String get planFailedFallback;
 
   /// 구매 복원 성공
@@ -8840,7 +8810,7 @@ abstract class AppLocalizations {
   /// 1년 기간 카드 설명: 한 달 꼴 값 + 갱신 주기 (1개월 카드와 맞춤) #1265
   ///
   /// In ko, this message translates to:
-  /// **'한 달에 {price} 꼴 · 1년마다 자동 갱신'**
+  /// **'한 달에 {price} 꼴, 1년마다 자동 갱신'**
   String planMonthlyEquivalentRenewsYearly(String price);
 
   /// 기간 카드 가격 뒤 단위 · 버튼 아래 한 줄 #1189
@@ -9086,19 +9056,19 @@ abstract class AppLocalizations {
   /// 크레딧 더 받기 시트 제목 (주 단위 크레딧을 다 썼을 때)
   ///
   /// In ko, this message translates to:
-  /// **'🎟️ 이번 주 크레딧을 다 썼어요'**
+  /// **'이번 주 크레딧을 다 썼어요'**
   String get creditTopUpTitleExhausted;
 
   /// creditTopUpTitleExhausted 의 월 단위 문구
   ///
   /// In ko, this message translates to:
-  /// **'🎟️ 이번 달 크레딧을 다 썼어요'**
+  /// **'이번 달 크레딧을 다 썼어요'**
   String get creditTopUpTitleExhaustedMonth;
 
   /// 크레딧 더 받기 시트 제목 (남았지만 이번 일에 모자랄 때 · 잔액을 모를 때)
   ///
   /// In ko, this message translates to:
-  /// **'🎟️ 크레딧이 조금 모자라요'**
+  /// **'크레딧이 조금 모자라요'**
   String get creditTopUpTitleShort;
 
   /// 크레딧 더 받기 시트 한 줄 설명. reset 은 다시 채워지는 시각(예: 9월 28일(월) 0시)
@@ -9200,13 +9170,13 @@ abstract class AppLocalizations {
   /// 광고 보상 받은 순간 창 제목. count 는 받은 수
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{🎟️ 크레딧 {count}개를 받았어요}}'**
+  /// **'{count, plural, other{크레딧 {count}개를 받았어요}}'**
   String creditRewardTitle(int count);
 
   /// 광고 보상 받은 순간 창 제목 (받은 수를 모를 때)
   ///
   /// In ko, this message translates to:
-  /// **'🎟️ 크레딧을 받았어요'**
+  /// **'크레딧을 받았어요'**
   String get creditRewardTitleNoCount;
 
   /// 받은 순간 창 한 줄 설명
@@ -9242,7 +9212,7 @@ abstract class AppLocalizations {
   /// 크레딧 안내 창 제목
   ///
   /// In ko, this message translates to:
-  /// **'🎟️ 크레딧은 이렇게 써요'**
+  /// **'크레딧은 이렇게 써요'**
   String get creditGuideTitle;
 
   /// 크레딧 안내 창 한 줄 설명 (요금제 칩과 함께)
@@ -10372,6 +10342,66 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이룸이 화면 열기'**
   String get onboardingDeviceUsageThisConfirmAction;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸이를 부를 이름을 적어 주세요'**
+  String get onboardingNameRequiredToast;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'하나를 골라 주세요'**
+  String get onboardingChooseOneToast;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'하나 이상 고르거나 건너뛰기를 눌러 주세요'**
+  String get onboardingExampleChooseOrSkipToast;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'필수 항목에 모두 동의해 주세요'**
+  String get consentRequiredToast;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 카드마다 흐리게나 그대로를 골라 주세요'**
+  String get talkShareMissingPhotoChoice;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'일과 제목을 적어 주세요'**
+  String get talkShareMissingTitle;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'분류를 하나 골라 주세요'**
+  String get talkShareMissingCategory;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'불편했던 점을 먼저 적어 주세요'**
+  String get feedbackEmptyToast;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'새 닉네임을 적어 주세요'**
+  String get guardianNicknameEmptyHint;
+
+  /// #1556 2차 다듬기
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 닉네임과 같아요. 바꿀 닉네임을 적어 주세요'**
+  String get guardianNicknameUnchangedHint;
 }
 
 class _AppLocalizationsDelegate

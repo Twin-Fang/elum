@@ -2068,9 +2068,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myCreditTitle => '我的积分';
 
   @override
-  String get planFreeBadge => 'FREE';
-
-  @override
   String get myCreditKindPeriodicWeek => '每周';
 
   @override
@@ -2534,10 +2531,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String guardianMyInfoJoinedOn(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat(
-      'y. MM. dd',
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString 加入';
@@ -2550,7 +2544,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianNicknameEditLabel => '修改昵称';
 
   @override
-  String get guardianNicknameSheetTitle => '修改我的名字';
+  String get guardianNicknameSheetTitle => '修改昵称';
 
   @override
   String get guardianNicknameSheetDescription => '这是在故事区发帖时显示的名字。\n名字每7天可以修改一次';
@@ -2691,25 +2685,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exampleCategoryMorningEvening => '早晚准备';
 
   @override
-  String get exampleCategoryMorningEveningHint => '洗漱、穿衣、睡前';
-
-  @override
   String get exampleCategorySchoolStudy => '上学·学习';
-
-  @override
-  String get exampleCategorySchoolStudyHint => '上学准备、作业';
 
   @override
   String get exampleCategoryHouseSelf => '家务·自己动手';
 
   @override
-  String get exampleCategoryHouseSelfHint => '整理、摆餐桌';
-
-  @override
   String get exampleCategoryOutside => '外出试试';
-
-  @override
-  String get exampleCategoryOutsideHint => '坐公交、买东西';
 
   @override
   String get exampleRoutinesFailed => '未能加入示例日常';
@@ -5210,13 +5192,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planBenefitCardSplit => '把一张卡片拆得更小';
 
   @override
-  String get creditTopUpTitleExhausted => '🎟️ 本周积分已用完';
+  String get creditTopUpTitleExhausted => '本周积分已用完';
 
   @override
-  String get creditTopUpTitleExhaustedMonth => '🎟️ 本月积分已用完';
+  String get creditTopUpTitleExhaustedMonth => '本月积分已用完';
 
   @override
-  String get creditTopUpTitleShort => '🎟️ 积分有点不够';
+  String get creditTopUpTitleShort => '积分有点不够';
 
   @override
   String creditTopUpRefillAt(String reset) {
@@ -5287,13 +5269,13 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '🎟️ 获得了$count个积分',
+      other: '获得了$count个积分',
     );
     return '$_temp0';
   }
 
   @override
-  String get creditRewardTitleNoCount => '🎟️ 获得了积分';
+  String get creditRewardTitleNoCount => '获得了积分';
 
   @override
   String get creditRewardReason => '看完了广告获得';
@@ -5311,7 +5293,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lowCreditNoticeAction => '看广告领取';
 
   @override
-  String get creditGuideTitle => '🎟️ 积分这样用';
+  String get creditGuideTitle => '积分这样用';
 
   @override
   String get creditGuideBasis => '按我的套餐计算';
@@ -5991,4 +5973,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => '打开Elumi页面';
+
+  @override
+  String get onboardingNameRequiredToast => '请输入Elumi的称呼';
+
+  @override
+  String get onboardingChooseOneToast => '请选择一项';
+
+  @override
+  String get onboardingExampleChooseOrSkipToast => '请至少选择一项，或点击跳过';
+
+  @override
+  String get consentRequiredToast => '请同意所有必选项';
+
+  @override
+  String get talkShareMissingPhotoChoice => '请为每张照片卡选择模糊或保留';
+
+  @override
+  String get talkShareMissingTitle => '请输入日程标题';
+
+  @override
+  String get talkShareMissingCategory => '请选择一个分类';
+
+  @override
+  String get feedbackEmptyToast => '请先写下意见';
+
+  @override
+  String get guardianNicknameEmptyHint => '请输入新昵称';
+
+  @override
+  String get guardianNicknameUnchangedHint => '与当前昵称相同，请输入新昵称';
 }

@@ -18,6 +18,7 @@ import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../../core/widgets/tablet_hero_scene.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../shared/models/routine.dart';
@@ -83,7 +84,8 @@ class ChildHomeScreen extends ConsumerWidget {
         ref.watch(onboardingProvider).cardCharacter ?? CardCharacter.cat;
     final isElumiDevice = ref.watch(localStorageProvider).isElumiDevice;
 
-    final greetingText = Text(
+    // 어절 단위 줄바꿈 (큰 글자에서 `힘내 봐/요!`처럼 끝 글자만 넘어가지 않게)
+    final greetingText = KeptText(
       // Figma 문구 (1197:6810 · 356:5197).
       //
       // 조사는 이름 받침을 보고 고른다 (보호자가 직접 적은 이름, 예: 민준이가).

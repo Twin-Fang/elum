@@ -30,6 +30,7 @@ class ElumTextField extends StatelessWidget {
     this.isEnabled = true,
     this.fieldHeight,
     this.horizontalInset,
+    this.focusNode,
   });
 
   final String hintText;
@@ -59,6 +60,9 @@ class ElumTextField extends StatelessWidget {
   final double? fieldHeight;
   final double? horizontalInset;
 
+  /// 꺼진 버튼을 눌렀을 때 이 칸으로 커서를 보낼 때 넘긴다
+  final FocusNode? focusNode;
+
   TextAlign get resolvedTextAlign => explicitTextAlign ?? TextAlign.start;
 
   @override
@@ -72,6 +76,7 @@ class ElumTextField extends StatelessWidget {
       child: TextField(
         enabled: isEnabled,
         autofocus: isAutofocused,
+        focusNode: focusNode,
         controller: controller,
         onChanged: onChanged,
         onSubmitted: onSubmitted,
@@ -106,7 +111,7 @@ class ElumTextField extends StatelessWidget {
         style: textStyle.copyWith(color: colors.textPrimary),
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: textStyle.copyWith(color: colors.textPlaceholder),
+          hintStyle: textStyle.copyWith(color: colors.textFieldHint),
           filled: true,
           fillColor: colors.surface,
           // 세로 패딩을 주지 않는다 — expands + textAlignVertical.center가

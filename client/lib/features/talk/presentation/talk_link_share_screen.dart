@@ -163,6 +163,12 @@ class _TalkLinkShareScreenState extends ConsumerState<TalkLinkShareScreen> {
                         onPressed: state.hasChosenAllPhotos && !_isSubmitting
                             ? () => _submit(state)
                             : null,
+                        onDisabledPressed: state.hasChosenAllPhotos
+                            ? null
+                            : () => showElumToast(
+                                context,
+                                context.l10n.talkShareMissingPhotoChoice,
+                              ),
                       ),
                     ),
                   ),

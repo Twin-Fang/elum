@@ -8,6 +8,7 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/kept_text.dart';
 import '../../../../shared/models/action_card.dart';
 import '../../domain/card_palette.dart';
 import 'action_card_illustration.dart';
@@ -393,7 +394,8 @@ class _ActionCardViewState extends State<ActionCardView> {
                           ),
                           SizedBox(width: space.xs),
                           Expanded(
-                            child: Text(
+                            // 어절 단위 줄바꿈 (`입어/요`처럼 끝 글자만 넘어가지 않게)
+                            child: KeptText(
                               widget.card.description,
                               style: context.typo.cardDescription.copyWith(
                                 color: context.colors.textPrimary,

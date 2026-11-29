@@ -24,6 +24,7 @@ class ElumButton extends StatelessWidget {
     this.size = ElumButtonSize.regular,
     this.caption,
     this.hasTapHaptic = true,
+    this.onDisabledPressed,
   });
 
   final String label;
@@ -33,6 +34,9 @@ class ElumButton extends StatelessWidget {
 
   /// null이면 비활성 상태
   final VoidCallback? onPressed;
+
+  /// 꺼진 버튼을 눌렀을 때: 무엇이 빠졌는지 알림, 빈 칸으로 커서 보내기 (꺼진 버튼이 막다른 길이 되지 않게, ux-standard §1)
+  final VoidCallback? onDisabledPressed;
 
   /// 배경색 재정의. 보상 화면처럼 어두운 배경 위에서는 기본색이 묻힌다.
   /// null이면 활성/비활성 토큰을 그대로 쓴다.
@@ -77,16 +81,30 @@ class ElumButton extends StatelessWidget {
           constraints: BoxConstraints(minHeight: _minHeight(context).h),
           padding: EdgeInsets.symmetric(vertical: space.xs.h),
           decoration: BoxDecoration(
+            // 보내는 중은 주 버튼 모양 그대로 (꺼짐 판으로 바뀌면 실패한 줄 앎), 꺼짐만 밝은 판
             color:
                 backgroundColor ??
-                (isEnabled ? colors.buttonEnabled : colors.buttonDisabled),
+                (isEnabled || loading ? colors.buttonEnabled : colors.buttonDisabled),
             borderRadius: BorderRadius.circular(space.buttonRadius.r),
+            // 꺼짐: 테두리로 채운 보조 버튼과 구분
+            border: !isEnabled && !loading && backgroundColor == null
+                ? Border.all(color: colors.buttonDisabledBorder, width: context.space.borderWidth)
+                : null,
           ),
           alignment: Alignment.center,
           child: _labelWithCaption(context, isEnabled),
         ),
       ),
     );
+    final disabledHandler = onDisabledPressed;
+    if (!isEnabled && !loading && disabledHandler != null) {
+      // 꺼진 모양·진동 없음은 그대로, 누름만 받아 이유를 알린다
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: disabledHandler,
+        child: button,
+      );
+    }
     if (!loading) return button;
 
     // 문구는 그대로 두고 오른쪽에 스피너만 얹는다 — 무엇을 하는 중인지 문구가 말해 준다.
@@ -98,7 +116,7 @@ class ElumButton extends StatelessWidget {
           padding: EdgeInsets.only(right: 24.w),
           child: ElumSpinner(
             size: 22.w,
-            color: labelColor ?? colors.buttonDisabledText,
+            color: labelColor ?? colors.buttonEnabledText,
           ),
         ),
       ],
@@ -108,7 +126,7 @@ class ElumButton extends StatelessWidget {
   /// 이름 (+ 둘째 줄 작은 글: 이름 색을 옅게)
   Widget _labelWithCaption(BuildContext context, bool isEnabled) {
     final colors = context.colors;
-    final textColor = labelColor ?? (isEnabled ? colors.buttonEnabledText : colors.buttonDisabledText);
+    final textColor = labelColor ?? (isEnabled || loading ? colors.buttonEnabledText : colors.buttonDisabledText);
     final labelText = Text(
       label,
       textAlign: TextAlign.center,

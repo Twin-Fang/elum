@@ -125,7 +125,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonScreenNotFound => '화면을 찾을 수 없어요';
 
   @override
-  String get commonRetryLater => '잠시 후 다시 해주세요';
+  String get commonRetryLater => '잠시 후 다시 해 주세요';
 
   @override
   String get sentenceStop => '.';
@@ -259,22 +259,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get loginDuplicateTitle => '이미 가입된 계정이에요';
 
   @override
-  String get loginDuplicateFallback => '처음 쓰신 방법으로 로그인해주세요';
+  String get loginDuplicateFallback => '처음 쓰신 방법으로 로그인해 주세요';
 
   @override
-  String get loginOfflineTitle => '인터넷 연결을 확인해주세요';
+  String get loginOfflineTitle => '인터넷 연결을 확인해 주세요';
 
   @override
-  String get loginOfflineFallback => '연결한 뒤 다시 해주세요';
+  String get loginOfflineFallback => '연결한 뒤 다시 해 주세요';
 
   @override
   String get loginFailedTitle => '로그인하지 못했어요';
 
   @override
-  String get loginFailedFallback => '잠시 후 다시 시도해주세요';
+  String get loginFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
-  String get consentTitle => '약관에 동의해주세요';
+  String get consentTitle => '약관에 동의해 주세요';
 
   @override
   String get consentLoading => '약관을 불러오고 있어요';
@@ -283,7 +283,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get consentSaving => '저장하고 있어요';
 
   @override
-  String get consentSaveFailed => '동의를 저장하지 못했어요. 다시 해주세요';
+  String get consentSaveFailed => '동의를 저장하지 못했어요. 다시 해 주세요';
 
   @override
   String get consentDescriptionReady => '항목을 눌러 상세 내용을 볼 수 있어요';
@@ -407,7 +407,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String onboardingCharacterTitle(String name, String batchim) {
     String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '이의', 'other': '의'});
-    return '$name$_temp0 하루를 함께할\n친구를 골라주세요';
+    return '$name$_temp0 하루를 함께할\n친구를 골라 주세요';
   }
 
   @override
@@ -450,7 +450,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '이룸에서는 쓰는 사람을 이룸이라고 불러요\n실명이 아니어도 괜찮아요';
 
   @override
-  String get onboardingNameHint => '이름을 입력해주세요';
+  String get onboardingNameHint => '이름을 입력해 주세요';
 
   @override
   String get onboardingNameInviteLink => '초대 코드가 있어요';
@@ -459,16 +459,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingSplashLogoLabel => '이룸';
 
   @override
-  String get pinCreateTitle => '보호자님만 아는\n비밀암호를 만들어주세요';
+  String get pinCreateTitle => '보호자님만 아는\n비밀암호를 만들어 주세요';
 
   @override
-  String get pinConfirmTitle => '암호를 한 번 더\n입력해주세요';
+  String get pinConfirmTitle => '암호를 한 번 더\n입력해 주세요';
 
   @override
   String get pinDescription => '보호자모드로 변경할 때 사용하는 암호예요';
 
   @override
-  String get pinMismatch => '암호가 달라요. 다시 넣어주세요';
+  String get pinMismatch => '암호가 달라요. 다시 넣어 주세요';
 
   @override
   String get pinInputSemanticLabel => '암호 넣기';
@@ -477,13 +477,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinProfileCreateFailedTitle => '이룸이를 만들지 못했어요';
 
   @override
-  String get pinProfileCreateFailedFallback => '잠시 후 다시 시도해주세요';
+  String get pinProfileCreateFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get pinSaveFailedTitle => '설정을 저장하지 못했어요';
 
   @override
-  String get pinSaveFailedFallback => '잠시 후 시작하기를 다시 눌러주세요';
+  String get pinSaveFailedFallback => '잠시 후 시작하기를 다시 눌러 주세요';
 
   @override
   String get elumiSettingsTitle => '설정';
@@ -502,7 +502,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get inviteRejectedOnElumiDevice =>
-      '이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어주세요';
+      '이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어 주세요';
 
   @override
   String get elumiSettingsDisconnectLabel => '이 기기 연결 끊기';
@@ -521,7 +521,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiSettingsDisconnectFailTitle => '연결을 끊지 못했어요';
 
   @override
-  String get elumiSettingsExitFailedFallback => '잠시 후 다시 시도해주세요';
+  String get elumiSettingsExitFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get linkStatusTitle => '이룸이 기기';
@@ -540,7 +540,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkStatusRevokeFailTitle => '연결을 끊지 못했어요';
 
   @override
-  String get linkStatusRevokeFailedFallback => '잠시 후 다시 시도해주세요';
+  String get linkStatusRevokeFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get linkStatusRevoked => '연결을 끊었어요';
@@ -604,7 +604,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get linkCodeIssueFailedFallback => '코드를 만들지 못했어요. 다시 해주세요';
+  String get linkCodeIssueFailedFallback => '코드를 만들지 못했어요. 다시 해 주세요';
 
   @override
   String get linkCodeSuccessTitle => '기기 연결에 성공했어요!';
@@ -622,7 +622,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkRetryChipLabel => '코드 다시 만들기';
 
   @override
-  String get linkEnterTitle => '보호자에게서 받은 코드를\n입력해주세요';
+  String get linkEnterTitle => '보호자에게서 받은 코드를\n입력해 주세요';
 
   @override
   String get linkEnterGuide =>
@@ -632,7 +632,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkEnterGuidePath => '내 정보 → 톱니바퀴 → 이룸이 기기 연결하기';
 
   @override
-  String get linkEnterLinkLost => '연결이 끊어졌어요\n보호자에게 새 연결 코드를 받아 입력해주세요';
+  String get linkEnterLinkLost => '연결이 끊어졌어요\n보호자에게 새 연결 코드를 받아 입력해 주세요';
 
   @override
   String get linkEnterStartButton => '시작하기';
@@ -644,13 +644,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkEnterWrongCode => '코드가 맞지 않아요';
 
   @override
-  String get linkEnterExpired => '코드가 만료됐어요. 새 코드를 받아주세요';
+  String get linkEnterExpired => '코드가 만료됐어요. 새 코드를 받아 주세요';
 
   @override
-  String get linkEnterOffline => '연결하지 못했어요. 인터넷을 확인해주세요';
+  String get linkEnterOffline => '연결하지 못했어요. 인터넷을 확인해 주세요';
 
   @override
-  String get linkEnterFailed => '연결하지 못했어요. 다시 해주세요';
+  String get linkEnterFailed => '연결하지 못했어요. 다시 해 주세요';
 
   @override
   String get commonGuardianName => '보호자';
@@ -668,7 +668,7 @@ class AppLocalizationsKo extends AppLocalizations {
       locale: localeName,
       other: '$minutes분',
     );
-    return '이룸이를 함께 돌봐요. 아래 링크를 누르면 이룸 앱에 초대 코드가 채워져요.\n초대 코드는 $_temp0 동안만 쓸 수 있어요.\n\n$url\n\n링크가 열리지 않으면 앱에서 직접 넣어주세요.\n초대 코드 $code';
+    return '이룸이를 함께 돌봐요. 아래 링크를 누르면 이룸 앱에 초대 코드가 채워져요.\n초대 코드는 $_temp0 동안만 쓸 수 있어요.\n\n$url\n\n링크가 열리지 않으면 앱에서 직접 넣어 주세요.\n초대 코드 $code';
   }
 
   @override
@@ -693,7 +693,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      '내가 연결한 이룸이 기기가 있다면 연결이 끊어져요\n남은 보호자가 새 연결 코드를 만들어야 다시 쓸 수 있어요\n내가 만든 일과는 사라져요\n이룸이와 다른 보호자의 일과·별은 그대로예요';
+      '내가 연결한 이룸이 기기가 있다면 연결이 끊어져요\n남은 보호자가 새 연결 코드를 만들어야 다시 쓸 수 있어요\n내가 만든 일과는 사라져요\n이룸이와 다른 보호자의 일과와 별은 그대로예요';
 
   @override
   String get guardiansLeaveConfirmAction => '그만두기';
@@ -716,7 +716,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardiansLeaveFailTitle => '나가지 못했어요';
 
   @override
-  String get guardiansLeaveFailedFallback => '잠시 후 다시 시도해주세요';
+  String get guardiansLeaveFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String guardiansLeft(String name) {
@@ -727,7 +727,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardiansNameEditFailTitle => '이름을 고치지 못했어요';
 
   @override
-  String get guardiansNameEditFailedFallback => '잠시 후 다시 시도해주세요';
+  String get guardiansNameEditFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get guardiansTitle => '함께하는 사람';
@@ -736,7 +736,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardiansNoProfileMessage => '함께하는 사람을 볼 이룸이가 없어요';
 
   @override
-  String get guardiansNoProfileDescription => '이룸이를 먼저 등록해주세요';
+  String get guardiansNoProfileDescription => '이룸이를 먼저 등록해 주세요';
 
   @override
   String get guardiansIntro => '일과를 같이 만드는 가족이나 선생님이에요';
@@ -792,7 +792,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteCodeShareFailTitle => '링크를 보내지 못했어요';
 
   @override
-  String get inviteCodeShareFailFallback => '코드를 직접 알려주세요';
+  String get inviteCodeShareFailFallback => '코드를 직접 알려 주세요';
 
   @override
   String get inviteCodeTitle => '초대 코드';
@@ -801,7 +801,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteCodeShareButton => '링크로 보내기';
 
   @override
-  String get inviteCodeHeaderTitle => '함께할 보호자에게\n코드를 알려주세요';
+  String get inviteCodeHeaderTitle => '함께할 보호자에게\n코드를 알려 주세요';
 
   @override
   String inviteCodeAsk(String name, String batchim) {
@@ -813,14 +813,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteCodeNoProfileMessage => '함께 돌볼 이룸이가 없어요';
 
   @override
-  String get inviteCodeNoProfileDescription => '이룸이를 먼저 등록해주세요';
+  String get inviteCodeNoProfileDescription => '이룸이를 먼저 등록해 주세요';
 
   @override
   String get inviteCodeIssueFailedFallback => '초대 코드를 만들지 못했어요';
 
   @override
   String get inviteEnterLinkInvalid =>
-      '초대 링크가 맞지 않아요. 보낸 분께 다시 받아주세요 (E-INV-LINK)';
+      '초대 링크가 맞지 않아요. 보낸 분께 다시 받아 주세요 (E-INV-LINK)';
 
   @override
   String get inviteEnterFormInvalid => '초대 코드가 맞지 않아요 (E-INV-FORM)';
@@ -835,10 +835,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteEnterNotFound => '초대 코드가 맞지 않아요';
 
   @override
-  String get inviteEnterExpired => '초대 코드가 만료됐어요. 새 코드를 받아주세요';
+  String get inviteEnterExpired => '초대 코드가 만료됐어요. 새 코드를 받아 주세요';
 
   @override
-  String get inviteEnterTooManyAttempts => '잠시 뒤에 다시 해주세요';
+  String get inviteEnterTooManyAttempts => '잠시 뒤에 다시 해 주세요';
 
   @override
   String get inviteEnterAlreadyGuardian => '이미 함께하고 있는 이룸이예요';
@@ -850,16 +850,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteEnterInvalidInput => '초대 코드가 맞지 않아요';
 
   @override
-  String get inviteEnterOffline => '연결하지 못했어요. 인터넷을 확인해주세요';
+  String get inviteEnterOffline => '연결하지 못했어요. 인터넷을 확인해 주세요';
 
   @override
-  String get inviteEnterOther => '연결하지 못했어요. 다시 해주세요';
+  String get inviteEnterOther => '연결하지 못했어요. 다시 해 주세요';
 
   @override
   String get inviteEnterConsentFailTitle => '초대 코드를 넣지 못했어요';
 
   @override
-  String get inviteEnterConsentFallback => '약관에 먼저 동의해주세요';
+  String get inviteEnterConsentFallback => '약관에 먼저 동의해 주세요';
 
   @override
   String get inviteEnterStartButton => '시작하기';
@@ -868,18 +868,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteEnterManualLink => '다른 코드 넣기';
 
   @override
-  String get inviteEnterTitle => '초대 코드를\n입력해주세요';
+  String get inviteEnterTitle => '초대 코드를\n입력해 주세요';
 
   @override
   String get inviteEnterDescriptionFromLink =>
-      '링크로 받은 초대 코드예요. 맞으면 시작하기를 눌러주세요';
+      '링크로 받은 초대 코드예요. 맞으면 시작하기를 눌러 주세요';
 
   @override
   String get inviteEnterDescriptionManual =>
-      '코드는 함께하는 보호자 기기의\n내정보 → 함께하는 사람에 있어요';
+      '코드는 함께하는 보호자 기기의\n내 정보 → 함께하는 사람에 있어요';
 
   @override
-  String get inviteEnterDescriptionPath => '내정보 → 함께하는 사람';
+  String get inviteEnterDescriptionPath => '내 정보 → 함께하는 사람';
 
   @override
   String get inviteEnterSemanticsFromLink => '링크로 받은 초대 코드';
@@ -1121,10 +1121,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianHomeSubtitle => '오늘은 어떤 일과를 준비할까요?';
 
   @override
-  String get pinChangeMismatchCreate => '암호가 달라요. 다시 넣어주세요';
+  String get pinChangeMismatchCreate => '암호가 달라요. 다시 넣어 주세요';
 
   @override
-  String get pinChangeMismatch => '암호가 달라요. 다시 입력해주세요';
+  String get pinChangeMismatch => '암호가 달라요. 다시 입력해 주세요';
 
   @override
   String get pinChangeCreateFailedTitle => '비밀암호를 만들지 못했어요';
@@ -1139,7 +1139,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinChangeChangedSnack => '비밀암호를 바꿨어요';
 
   @override
-  String get pinChangeVerifyTitle => '지금 비밀암호를\n입력해주세요';
+  String get pinChangeVerifyTitle => '지금 비밀암호를\n입력해 주세요';
 
   @override
   String get pinChangeCreateTitle => '이 기기에서 쓸\n비밀암호를 정해 주세요';
@@ -1151,13 +1151,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinModeHint => '보호자모드로 변경할 때 사용하는 암호예요';
 
   @override
-  String get pinChangeEnterTitle => '새 비밀암호를\n입력해주세요';
+  String get pinChangeEnterTitle => '새 비밀암호를\n입력해 주세요';
 
   @override
-  String get pinChangeCreateConfirmTitle => '암호를 한 번 더\n입력해주세요';
+  String get pinChangeCreateConfirmTitle => '암호를 한 번 더\n입력해 주세요';
 
   @override
-  String get pinChangeConfirmTitle => '비밀암호를 한 번 더\n입력해주세요';
+  String get pinChangeConfirmTitle => '비밀암호를 한 번 더\n입력해 주세요';
 
   @override
   String get pinChangeConfirmHint => '이제 곧 비밀암호 변경이 끝나요';
@@ -1297,7 +1297,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get draftRoutinesDeleteFailedTitle => '임시저장을 지우지 못했어요';
 
   @override
-  String get draftRoutinesDeleteFailedFallback => '잠시 후 다시 시도해주세요';
+  String get draftRoutinesDeleteFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get draftRoutinesRewardUnset => '보상 아직 안 정했어요';
@@ -1843,7 +1843,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todayRoutineReorderFailedTitle => '순서를 저장하지 못했어요';
 
   @override
-  String get todayRoutineReorderFailedFallback => '잠시 후 다시 시도해주세요';
+  String get todayRoutineReorderFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get todayRoutineDeleteConfirmTitle => '일과를 지울까요?';
@@ -1861,7 +1861,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todayRoutineDeleteFailedTitle => '일과를 지우지 못했어요';
 
   @override
-  String get todayRoutineDeleteFailedFallback => '잠시 후 다시 시도해주세요';
+  String get todayRoutineDeleteFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get todayRoutineLoadFailedFallback => '일과를 불러오지 못했어요';
@@ -1870,7 +1870,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todayRoutineRerunFailedTitle => '일과를 다시 만들지 못했어요';
 
   @override
-  String get todayRoutineRerunFailedFallback => '잠시 후 다시 시도해주세요';
+  String get todayRoutineRerunFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String todayRoutineCopied(String title, String batchim) {
@@ -2019,7 +2019,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeSwitchTitle => '비밀암호를 입력해 주세요';
 
   @override
-  String get modeSwitchMismatch => '암호가 달라요. 다시 넣어주세요';
+  String get modeSwitchMismatch => '암호가 달라요. 다시 넣어 주세요';
 
   @override
   String get modeSwitchPinLabel => '암호 넣기';
@@ -2040,7 +2040,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeSwitchReadFailedTitle => '암호를 확인하지 못했어요';
 
   @override
-  String get modeSwitchReadFailedFallback => '잠시 후 다시 해주세요';
+  String get modeSwitchReadFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get modeSwitchBlockedTitle => '보호자 기기에서\n열어 주세요';
@@ -2070,7 +2070,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get issuedCodeCopyFailedTitle => '복사하지 못했어요';
 
   @override
-  String get issuedCodeCopyFailedFallback => '화면에 보이는 코드를 직접 알려주세요';
+  String get issuedCodeCopyFailedFallback => '화면에 보이는 코드를 직접 알려 주세요';
 
   @override
   String linkShareMessage(int minutes, String url, String code) {
@@ -2090,9 +2090,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myCreditTitle => '내 크레딧';
-
-  @override
-  String get planFreeBadge => 'FREE';
 
   @override
   String get myCreditKindPeriodicWeek => '주간';
@@ -2559,10 +2556,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String guardianMyInfoJoinedOn(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat(
-      'y. MM. dd',
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString 가입';
@@ -2575,14 +2569,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianNicknameEditLabel => '닉네임 바꾸기';
 
   @override
-  String get guardianNicknameSheetTitle => '내 이름 변경하기';
+  String get guardianNicknameSheetTitle => '닉네임 바꾸기';
 
   @override
   String get guardianNicknameSheetDescription =>
-      '이야기를 작성할 때 보이는 이름이에요.\n이름은 7일에 한 번 바꿀 수 있어요';
+      '이야기를 쓸 때 보이는 닉네임이에요.\n닉네임은 7일에 한 번 바꿀 수 있어요';
 
   @override
-  String get guardianNicknameSheetHint => '이름을 입력해주세요';
+  String get guardianNicknameSheetHint => '닉네임을 적어 주세요';
 
   @override
   String get guardianNicknameSheetSave => '저장하기';
@@ -2719,28 +2713,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingExampleSkip => '건너뛰기';
 
   @override
-  String get exampleCategoryMorningEvening => '아침·저녁 준비';
+  String get exampleCategoryMorningEvening => '아침저녁 준비';
 
   @override
-  String get exampleCategoryMorningEveningHint => '씻기, 옷 입기, 잠자리';
+  String get exampleCategorySchoolStudy => '학교와 공부';
 
   @override
-  String get exampleCategorySchoolStudy => '학교·공부';
-
-  @override
-  String get exampleCategorySchoolStudyHint => '등교 준비, 숙제';
-
-  @override
-  String get exampleCategoryHouseSelf => '집안일·스스로 하기';
-
-  @override
-  String get exampleCategoryHouseSelfHint => '정리, 식탁 차리기';
+  String get exampleCategoryHouseSelf => '집안일과 스스로 하기';
 
   @override
   String get exampleCategoryOutside => '밖에서 해 보기';
-
-  @override
-  String get exampleCategoryOutsideHint => '버스 타기, 물건 사기';
 
   @override
   String get exampleRoutinesFailed => '예시 일과를 넣지 못했어요';
@@ -3040,7 +3022,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiInfoSaveFailedTitle => '저장하지 못했어요';
 
   @override
-  String get elumiInfoSaveFailedFallback => '잠시 후 다시 시도해주세요';
+  String get elumiInfoSaveFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get elumiInfoNotFound => '이룸이 정보를 불러오지 못했어요';
@@ -3370,13 +3352,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkRulesIntro => '보호자끼리 안전하게 나누려고 이 세 가지를 지켜 주세요.';
 
   @override
-  String get talkRulesPrivacy => '얼굴·이름·학교·집 주소가 보이지 않게 해 주세요';
+  String get talkRulesPrivacy => '얼굴, 이름, 학교, 집 주소가 보이지 않게 해 주세요';
 
   @override
-  String get talkRulesRespect => '다른 보호자를 존중해 주세요. 비난·광고·홍보는 안 돼요';
+  String get talkRulesRespect => '다른 보호자를 존중해 주세요. 비난, 광고, 홍보는 안 돼요';
 
   @override
-  String get talkRulesNoDiagnosis => '진단명·병원 정보는 적지 말아 주세요';
+  String get talkRulesNoDiagnosis => '진단명과 병원 정보는 적지 말아 주세요';
 
   @override
   String get talkRulesAgreeCheck => '위 규칙을 읽었고 지킬게요';
@@ -3973,7 +3955,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planAccountFailedTitle => '계정 정보를 확인하지 못했어요';
 
   @override
-  String get planFailedFallback => '잠시 후 다시 시도해주세요';
+  String get planFailedFallback => '잠시 후 다시 시도해 주세요';
 
   @override
   String get planRestoreDone => 'Pro를 되찾았어요';
@@ -5117,7 +5099,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String planMonthlyEquivalentRenewsYearly(String price) {
-    return '한 달에 $price 꼴 · 1년마다 자동 갱신';
+    return '한 달에 $price 꼴, 1년마다 자동 갱신';
   }
 
   @override
@@ -5266,13 +5248,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planBenefitCardSplit => '카드 한 장을 더 작게 나눠 줘요';
 
   @override
-  String get creditTopUpTitleExhausted => '🎟️ 이번 주 크레딧을 다 썼어요';
+  String get creditTopUpTitleExhausted => '이번 주 크레딧을 다 썼어요';
 
   @override
-  String get creditTopUpTitleExhaustedMonth => '🎟️ 이번 달 크레딧을 다 썼어요';
+  String get creditTopUpTitleExhaustedMonth => '이번 달 크레딧을 다 썼어요';
 
   @override
-  String get creditTopUpTitleShort => '🎟️ 크레딧이 조금 모자라요';
+  String get creditTopUpTitleShort => '크레딧이 조금 모자라요';
 
   @override
   String creditTopUpRefillAt(String reset) {
@@ -5344,13 +5326,13 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '🎟️ 크레딧 $count개를 받았어요',
+      other: '크레딧 $count개를 받았어요',
     );
     return '$_temp0';
   }
 
   @override
-  String get creditRewardTitleNoCount => '🎟️ 크레딧을 받았어요';
+  String get creditRewardTitleNoCount => '크레딧을 받았어요';
 
   @override
   String get creditRewardReason => '광고를 끝까지 봐서 받았어요';
@@ -5368,7 +5350,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lowCreditNoticeAction => '광고 보고 받기';
 
   @override
-  String get creditGuideTitle => '🎟️ 크레딧은 이렇게 써요';
+  String get creditGuideTitle => '크레딧은 이렇게 써요';
 
   @override
   String get creditGuideBasis => '내 요금제 기준이에요';
@@ -6056,4 +6038,34 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => '이룸이 화면 열기';
+
+  @override
+  String get onboardingNameRequiredToast => '이룸이를 부를 이름을 적어 주세요';
+
+  @override
+  String get onboardingChooseOneToast => '하나를 골라 주세요';
+
+  @override
+  String get onboardingExampleChooseOrSkipToast => '하나 이상 고르거나 건너뛰기를 눌러 주세요';
+
+  @override
+  String get consentRequiredToast => '필수 항목에 모두 동의해 주세요';
+
+  @override
+  String get talkShareMissingPhotoChoice => '사진 카드마다 흐리게나 그대로를 골라 주세요';
+
+  @override
+  String get talkShareMissingTitle => '일과 제목을 적어 주세요';
+
+  @override
+  String get talkShareMissingCategory => '분류를 하나 골라 주세요';
+
+  @override
+  String get feedbackEmptyToast => '불편했던 점을 먼저 적어 주세요';
+
+  @override
+  String get guardianNicknameEmptyHint => '새 닉네임을 적어 주세요';
+
+  @override
+  String get guardianNicknameUnchangedHint => '지금 닉네임과 같아요. 바꿀 닉네임을 적어 주세요';
 }

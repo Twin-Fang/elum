@@ -173,6 +173,14 @@ class _GuardianNicknameSheetState
             label: context.l10n.guardianNicknameSheetSave,
             loading: _isSaving,
             onPressed: _canSave ? _save : null,
+            // 꺼짐 이유를 칸 아래 한 줄로 (비었음 / 지금과 같음)
+            onDisabledPressed: _isSaving
+                ? null
+                : () => _reject(
+                    _newNickname.isEmpty
+                        ? context.l10n.guardianNicknameEmptyHint
+                        : context.l10n.guardianNicknameUnchangedHint,
+                  ),
           ),
         ],
       ),

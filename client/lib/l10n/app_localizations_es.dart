@@ -2257,9 +2257,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myCreditTitle => 'Mis créditos';
 
   @override
-  String get planFreeBadge => 'FREE';
-
-  @override
   String get myCreditKindPeriodicWeek => 'Semanal';
 
   @override
@@ -2753,10 +2750,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String guardianMyInfoJoinedOn(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat(
-      'y. MM. dd',
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return 'Te uniste el $dateString';
@@ -2769,7 +2763,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guardianNicknameEditLabel => 'Cambiar apodo';
 
   @override
-  String get guardianNicknameSheetTitle => 'Cambiar mi nombre';
+  String get guardianNicknameSheetTitle => 'Cambiar apodo';
 
   @override
   String get guardianNicknameSheetDescription =>
@@ -2918,27 +2912,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exampleCategoryMorningEvening => 'Mañana y noche';
 
   @override
-  String get exampleCategoryMorningEveningHint =>
-      'Asearse, vestirse, ir a dormir';
-
-  @override
   String get exampleCategorySchoolStudy => 'Escuela y estudio';
-
-  @override
-  String get exampleCategorySchoolStudyHint =>
-      'Prepararse para la escuela, deberes';
 
   @override
   String get exampleCategoryHouseSelf => 'Tareas y hacerlo solo';
 
   @override
-  String get exampleCategoryHouseSelfHint => 'Ordenar, poner la mesa';
-
-  @override
   String get exampleCategoryOutside => 'Salir y probar';
-
-  @override
-  String get exampleCategoryOutsideHint => 'Tomar el autobús, hacer compras';
 
   @override
   String get exampleRoutinesFailed =>
@@ -5646,14 +5626,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditTopUpTitleExhausted =>
-      '🎟️ Ya usaste los créditos de esta semana';
+      'Ya usaste los créditos de esta semana';
 
   @override
   String get creditTopUpTitleExhaustedMonth =>
-      '🎟️ Ya usaste los créditos de este mes';
+      'Ya usaste los créditos de este mes';
 
   @override
-  String get creditTopUpTitleShort => '🎟️ Te faltan algunos créditos';
+  String get creditTopUpTitleShort => 'Te faltan algunos créditos';
 
   @override
   String creditTopUpRefillAt(String reset) {
@@ -5733,14 +5713,14 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '🎟️ Recibiste $count créditos',
-      one: '🎟️ Recibiste $count crédito',
+      other: 'Recibiste $count créditos',
+      one: 'Recibiste $count crédito',
     );
     return '$_temp0';
   }
 
   @override
-  String get creditRewardTitleNoCount => '🎟️ Recibiste créditos';
+  String get creditRewardTitleNoCount => 'Recibiste créditos';
 
   @override
   String get creditRewardReason => 'Por ver el anuncio completo';
@@ -5759,7 +5739,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lowCreditNoticeAction => 'Ver anuncio';
 
   @override
-  String get creditGuideTitle => '🎟️ Así funcionan los créditos';
+  String get creditGuideTitle => 'Así funcionan los créditos';
 
   @override
   String get creditGuideBasis => 'Según tu plan';
@@ -6505,4 +6485,37 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get onboardingDeviceUsageThisConfirmAction =>
       'Abrir pantalla de Elumi';
+
+  @override
+  String get onboardingNameRequiredToast => 'Escribe un nombre para Elumi';
+
+  @override
+  String get onboardingChooseOneToast => 'Elige una opción';
+
+  @override
+  String get onboardingExampleChooseOrSkipToast =>
+      'Elige al menos una o toca Omitir';
+
+  @override
+  String get consentRequiredToast => 'Acepta todos los elementos obligatorios';
+
+  @override
+  String get talkShareMissingPhotoChoice =>
+      'Elige Difuminar o Mantener en cada tarjeta con foto';
+
+  @override
+  String get talkShareMissingTitle => 'Escribe un título para la rutina';
+
+  @override
+  String get talkShareMissingCategory => 'Elige una categoría';
+
+  @override
+  String get feedbackEmptyToast => 'Escribe tu comentario primero';
+
+  @override
+  String get guardianNicknameEmptyHint => 'Escribe un apodo nuevo';
+
+  @override
+  String get guardianNicknameUnchangedHint =>
+      'Es tu apodo actual. Escribe uno nuevo';
 }

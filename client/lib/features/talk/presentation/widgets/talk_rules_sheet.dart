@@ -7,6 +7,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/app_shake.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../application/talk_rules_provider.dart';
 import '../../domain/talk_screen_codes.dart';
@@ -58,6 +59,9 @@ class _TalkRulesSheetState extends ConsumerState<TalkRulesSheet> {
   bool _isChecked = false;
   bool _isSaving = false;
 
+  /// 체크 없이 동의를 누른 횟수 (체크 줄을 흔들어 누를 곳을 알림)
+  int _missingCheckCount = 0;
+
   Future<void> _agree() async {
     if (!_isChecked || _isSaving) return;
     setState(() => _isSaving = true);
@@ -99,13 +103,16 @@ class _TalkRulesSheetState extends ConsumerState<TalkRulesSheet> {
         children: [
           _RulesPanel(rules: rules),
           SizedBox(height: _rulesToAgree.h),
-          TalkChoiceRow(
-            label: l10n.talkRulesAgreeCheck,
-            indicator: TalkChoiceIndicator.check,
-            isSelected: _isChecked,
-            onTap: _isSaving
-                ? null
-                : () => setState(() => _isChecked = !_isChecked),
+          AppShake(
+            trigger: _missingCheckCount,
+            child: TalkChoiceRow(
+              label: l10n.talkRulesAgreeCheck,
+              indicator: TalkChoiceIndicator.check,
+              isSelected: _isChecked,
+              onTap: _isSaving
+                  ? null
+                  : () => setState(() => _isChecked = !_isChecked),
+            ),
           ),
           SizedBox(height: _agreeToButton.h),
           ElumButton(
@@ -113,6 +120,7 @@ class _TalkRulesSheetState extends ConsumerState<TalkRulesSheet> {
             labelStyle: context.typo.sheetActionLabel,
             loading: _isSaving,
             onPressed: _isChecked ? _agree : null,
+            onDisabledPressed: () => setState(() => _missingCheckCount++),
           ),
         ],
       ),

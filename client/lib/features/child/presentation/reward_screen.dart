@@ -9,6 +9,7 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
 import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../shared/models/reward_character.dart';
 import 'widgets/reward_banner.dart';
@@ -63,6 +64,11 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
         child: SafeArea(
           child: Column(
             children: [
+              // 큰 글자에서 글이 길어지면 위쪽만 스크롤 (버튼은 아래 고정, 겹치지 않게)
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
               // **`Spacer`가 아니다.** 남는 공간을 나누면 화면 높이에 따라 별이
               // 오르내려 시안과 어긋난다. 실제로 별이 44, 글자가 26 아래에
               // 있었다. 시안 좌표에서 뽑은 값을 그대로 둔다.
@@ -86,7 +92,7 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
                 child: AppReveal(
                   delay: AppMotion.slow,
                   index: 1,
-                  child: Text(
+                  child: KeptText(
                     _character.messageFor(childName),
                     textAlign: TextAlign.center,
                     style: context.typo.cardDescription.copyWith(
@@ -113,7 +119,10 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
                   ),
                 ),
               ],
-              const Spacer(),
+                    ],
+                  ),
+                ),
+              ),
               Padding(
                 padding: EdgeInsets.fromLTRB(
                   space.buttonMarginH,

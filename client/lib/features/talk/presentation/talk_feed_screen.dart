@@ -126,12 +126,17 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    // 첫 쪽 실패: 주 버튼은 `다시 시도` 하나 (떠 있는 `+ 올리기` 와 검은 버튼 두 개가 겨루지 않게 숨김)
+    final feed = ref.watch(talkFeedControllerProvider(_categoryValue));
+    final hasFirstPageFailed = feed.value == null && feed.hasError;
 
     return Scaffold(
       backgroundColor: colors.background,
       // 떠 있는 버튼으로 두어야 알림(토스트)이 버튼을 가리지 않고 그 위에 뜬다
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: TalkWriteButton(onPressed: _openShare),
+      floatingActionButton: hasFirstPageFailed
+          ? null
+          : TalkWriteButton(onPressed: _openShare),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

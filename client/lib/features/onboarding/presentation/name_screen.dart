@@ -10,6 +10,7 @@ import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_text_field.dart';
+import '../../../core/widgets/elum_toast.dart';
 import '../../member/domain/elumi_nickname_policy.dart';
 import '../application/name_controller.dart';
 import '../application/onboarding_notifier.dart';
@@ -29,6 +30,7 @@ class NameScreen extends ConsumerStatefulWidget {
 
 class _NameScreenState extends ConsumerState<NameScreen> {
   final _controller = TextEditingController();
+  final _nameFocusNode = FocusNode();
 
   @override
   void initState() {
@@ -47,6 +49,7 @@ class _NameScreenState extends ConsumerState<NameScreen> {
   @override
   void dispose() {
     _controller.dispose();
+    _nameFocusNode.dispose();
     super.dispose();
   }
 
@@ -56,6 +59,12 @@ class _NameScreenState extends ConsumerState<NameScreen> {
   /// 마칠 때 [OnboardingNotifier.complete]가 한 번에 처리한다.
   void _submit() {
     context.push(Routes.onboardingExampleCategories);
+  }
+
+  /// 이름 없이 `다음`: 빈 칸으로 커서 + 무엇이 빠졌는지 한 줄
+  void _onSubmitWithoutName() {
+    _nameFocusNode.requestFocus();
+    showElumToast(context, context.l10n.onboardingNameRequiredToast);
   }
 
   /// 돌아갈 화면이 있으면 pop. 없으면 고른 역할을 지우고 역할 선택으로 간다.
@@ -99,6 +108,7 @@ class _NameScreenState extends ConsumerState<NameScreen> {
           label: context.l10n.commonNext,
           // 진행 조건은 모델이 안다 — 화면마다 재구현하지 않는다
           onPressed: canSubmit ? _submit : null,
+          onDisabledPressed: _onSubmitWithoutName,
         ),
         // 다른 보호자가 이미 만든 이룸이에 합류하는 길 (Figma 1532:7112).
         // 연결 암호의 `나중에 할게요`와 같은 보조 버튼이다. 합류하면 이룸이 등록은 건너뛴다.
@@ -125,6 +135,7 @@ class _NameScreenState extends ConsumerState<NameScreen> {
               SizedBox(height: context.space.headerToContent),
               ElumTextField(
                 controller: _controller,
+                focusNode: _nameFocusNode,
                 hintText: context.l10n.onboardingNameHint,
                 // 들어오자마자 입력 (할 일이 이 칸 하나)
                 isAutofocused: true,

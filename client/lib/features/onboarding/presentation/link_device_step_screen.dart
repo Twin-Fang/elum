@@ -9,6 +9,8 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_toast.dart';
+import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_choice_card.dart';
 import '../../../core/widgets/elum_guide_panel.dart';
 import '../../../core/widgets/elum_guide_steps.dart';
@@ -40,6 +42,15 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
   static const _cardSpacing = 16.0;
 
   _ElumiDeviceChoice? _selectedChoice;
+
+  /// 고르지 않고 `다음`을 누른 횟수 (카드를 흔들어 고를 곳을 알림)
+  int _missingChoiceCount = 0;
+
+  void _onNextWithoutChoice() {
+    if (_isLeaving) return;
+    setState(() => _missingChoiceCount++);
+    showElumToast(context, context.l10n.onboardingChooseOneToast);
+  }
 
   /// 다음 자리로 옮기는 중 (두 번 누름 무시)
   bool _isLeaving = false;
@@ -96,6 +107,7 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
         bottomButton: ElumButton(
           label: l10n.commonNext,
           onPressed: _selectedChoice != null && !_isLeaving ? _submit : null,
+          onDisabledPressed: _onNextWithoutChoice,
         ),
         belowButton: ElumSecondaryButton(label: l10n.onboardingDeviceUsageLater, onTap: _isLeaving ? null : _later),
         child: SingleChildScrollView(
@@ -110,7 +122,9 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
                 description: l10n.onboardingDeviceUsageDescription,
               ),
               SizedBox(height: _headerToCardsSpacing.h),
-              SelectableGroup<_ElumiDeviceChoice>(
+              AppShake(
+                trigger: _missingChoiceCount,
+                child: SelectableGroup<_ElumiDeviceChoice>(
                 items: _ElumiDeviceChoice.values,
                 selected: {?_selectedChoice},
                 allowDeselect: false,
@@ -122,6 +136,7 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
                 },
                 semanticLabelOf: (choice) => '${_titleOf(choice)}, ${_descriptionOf(choice)}',
                 itemBuilder: (context, choice, isSelected) => _choiceCard(choice, isSelected),
+                ),
               ),
             ],
           ),
