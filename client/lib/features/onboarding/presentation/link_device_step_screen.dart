@@ -10,7 +10,8 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_choice_card.dart';
-import '../../../core/widgets/elum_dialog.dart';
+import '../../../core/widgets/elum_guide_panel.dart';
+import '../../../core/widgets/elum_guide_steps.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
@@ -58,19 +59,8 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
   /// 이 기기를 같이 씀: 돌아오는 법 안내 창 (닫으면 남음) > 홈 연결 권유 끔(#1435 와 같은 저장값) > 이룸이 화면 (#1535)
   Future<void> _startOnThisDevice() async {
     if (_isLeaving) return;
-    final l10n = context.l10n;
     // 이룸이 화면에서는 보호자용 안내를 띄우지 않음 > 넘어가기 전에 보호자에게 먼저 보여 줌
-    final isConfirmed = await showElumDialog<bool>(
-      context: context,
-      title: l10n.onboardingDeviceUsageThisConfirmTitle,
-      message: l10n.onboardingDeviceUsageReturnHint,
-      keepWordsInMessage: true,
-      barrierDismissible: true,
-      actions: [
-        ElumDialogAction(label: l10n.commonCancel, value: false, tone: ElumDialogTone.neutral),
-        ElumDialogAction(label: l10n.onboardingDeviceUsageThisConfirmAction, value: true),
-      ],
-    );
+    final isConfirmed = await showThisDeviceReturnGuideDialog(context);
     if (isConfirmed != true || !mounted) return;
     setState(() => _isLeaving = true);
     // 저장 실패해도 dismiss 안에서 기록만 하고 넘어감
@@ -166,4 +156,33 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
     _ElumiDeviceChoice.otherDevice => context.l10n.onboardingDeviceUsageOtherDescription,
     _ElumiDeviceChoice.thisDevice => context.l10n.onboardingDeviceUsageThisDescription,
   };
+}
+
+/// 이 기기를 같이 쓸 때 돌아오는 법 안내 창: 자물쇠 그림 > 제목 > 한 줄 > 2단계 (캐릭터 > 비밀암호) > 열기(true) · 취소(false) (#1550)
+Future<bool?> showThisDeviceReturnGuideDialog(BuildContext context) {
+  final l10n = context.l10n;
+  return showElumGuideDialog<bool>(
+    context: context,
+    barrierDismissible: true,
+    builder: (dialogContext) => ElumGuidePanel(
+      placement: ElumGuidePlacement.dialog,
+      illustration: const ElumGuideIllustration(
+        asset: AppAssets.featureIconPin,
+        size: ElumGuideIllustrationSize.dialog,
+      ),
+      title: l10n.onboardingDeviceUsageThisConfirmTitle,
+      description: l10n.onboardingDeviceUsageReturnTitle,
+      content: [
+        ElumGuideStepRow(number: 1, title: l10n.onboardingDeviceUsageReturnStepCharacter),
+        ElumGuideStepRow(number: 2, title: l10n.onboardingDeviceUsageReturnStepPin),
+      ],
+      primaryAction: ElumGuideAction(
+        label: l10n.onboardingDeviceUsageThisConfirmAction,
+        onTap: () => Navigator.of(dialogContext).pop(true),
+      ),
+      secondaryActions: [
+        ElumSecondaryButton(label: l10n.commonCancel, onTap: () => Navigator.of(dialogContext).pop(false)),
+      ],
+    ),
+  );
 }
