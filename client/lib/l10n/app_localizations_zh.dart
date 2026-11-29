@@ -958,36 +958,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineStageOrderSteps => '正在整理顺序';
 
   @override
-  String get suggestionRainyText => '下雨天上学';
-
-  @override
-  String get suggestionRainyPrompt => '想做好下雨天带伞去上学的准备';
-
-  @override
-  String get suggestionHospitalText => '去医院的准备';
-
-  @override
-  String get suggestionHospitalPrompt => '要和Elumi一起去医院，想提前准备好让Elumi不害怕';
-
-  @override
-  String get suggestionTripText => '校外实践的准备';
-
-  @override
-  String get suggestionTripPrompt => '想按顺序告诉Elumi校外实践当天早上要带的东西';
-
-  @override
-  String get suggestionNewPlaceText => '去新的地方';
-
-  @override
-  String get suggestionNewPlacePrompt => '想在去第一次去的地方之前，帮Elumi做好心理准备';
-
-  @override
-  String get suggestionAfterSchoolText => '暑假课后班的准备';
-
-  @override
-  String get suggestionAfterSchoolPrompt => '想按顺序告诉Elumi假期去课后班要做的准备';
-
-  @override
   String get guardianHomeTodayRoutine => '今天的日常';
 
   @override
@@ -1349,10 +1319,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineInputTitle => '今天需要\n做什么准备？';
 
   @override
-  String get routineInputSubtitle => 'AI助手Lumi会帮你分成小的行动步骤';
+  String get routineInputHint => '像平时说话一样输入就好';
 
   @override
-  String get routineInputHint => '像平时说话一样输入就好';
+  String get routineInputGuideTitle => '填写小贴士';
+
+  @override
+  String get routineInputExampleReplaced => '已替换为示例';
+
+  @override
+  String get commonUndo => '撤销';
 
   @override
   String get routineInputPrivacyNotice => '请不要填写姓名、学校、医院、诊断名称等个人信息';
@@ -2272,7 +2248,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateOpen => '看看示例日常';
+  String get routineTemplateOpen => '看示例';
 
   @override
   String get routineImageStylePillLabel => '卡片图片';
