@@ -12,7 +12,7 @@ import '../../../core/logger/app_logger.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/elum_guide_panel.dart';
-import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../member/domain/member_subscription.dart';
 import '../application/plan_status_providers.dart';
@@ -168,7 +168,7 @@ class _RestoringPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElumGuidePanel(
       placement: ElumGuidePlacement.dialog,
-      illustration: ElumSpinner.wait(),
+      illustration: GemLoadingCenterpiece.compact(),
       title: context.l10n.planRestoring,
     );
   }
