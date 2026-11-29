@@ -1042,42 +1042,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineStageOrderSteps => 'Poniendo los pasos en orden';
 
   @override
-  String get suggestionRainyText => 'Ir a la escuela un día de lluvia';
-
-  @override
-  String get suggestionRainyPrompt =>
-      'Quiero prepararme para ir a la escuela con paraguas un día de lluvia';
-
-  @override
-  String get suggestionHospitalText => 'Prepararse para ir al hospital';
-
-  @override
-  String get suggestionHospitalPrompt =>
-      'Tenemos que ir al hospital y quiero prepararlo para que Elumi no tenga miedo';
-
-  @override
-  String get suggestionTripText => 'Prepararse para una excursión';
-
-  @override
-  String get suggestionTripPrompt =>
-      'Quiero ordenar lo que hay que llevar la mañana de la excursión';
-
-  @override
-  String get suggestionNewPlaceText => 'Visitar un lugar nuevo';
-
-  @override
-  String get suggestionNewPlacePrompt =>
-      'Quiero ayudar a Elumi a sentirse listo antes de ir a un lugar nuevo';
-
-  @override
-  String get suggestionAfterSchoolText =>
-      'Prepararse para la clase extraescolar de verano';
-
-  @override
-  String get suggestionAfterSchoolPrompt =>
-      'Quiero ordenar los pasos para prepararse para la clase extraescolar en vacaciones';
-
-  @override
   String get guardianHomeTodayRoutine => 'Rutina de hoy';
 
   @override
@@ -1490,11 +1454,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineInputTitle => '¿Qué hace falta\nhoy?';
 
   @override
-  String get routineInputSubtitle =>
-      'Lumi, tu ayudante de IA, lo divide en pasos pequeños';
+  String get routineInputHint => 'Escríbelo como lo dirías';
 
   @override
-  String get routineInputHint => 'Escríbelo como lo dirías';
+  String get routineInputGuideTitle => 'Consejos para escribirlo';
+
+  @override
+  String get routineInputExampleReplaced => 'Se cambió por el ejemplo';
+
+  @override
+  String get commonUndo => 'Deshacer';
 
   @override
   String get routineInputPrivacyNotice =>
@@ -2487,7 +2456,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateOpen => 'Ver rutinas de ejemplo';
+  String get routineTemplateOpen => 'Ver ejemplos';
 
   @override
   String get routineImageStylePillLabel => 'Imágenes de tarjetas';

@@ -390,7 +390,6 @@ class ProfileSessionNotifier extends Notifier<ProfileSession> {
     // 이룸이 화면의 체크 기록·서버 반영 대기열(childRoutineProvider)은 비우지 않는다 — 아직 서버에
     // 못 보낸 체크가 대기열에 있을 수 있고, 메모리만 비우면 앱을 다시 켜기 전까지 다시 보내지 않는다.
     ref.refreshRoutines();
-    ref.invalidate(routineSuggestionsProvider);
     ref.invalidate(memberProvider);
   }
 }

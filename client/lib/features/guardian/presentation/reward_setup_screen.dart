@@ -11,7 +11,6 @@ import '../../../core/l10n/current_l10n.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/show_failure.dart';
@@ -22,6 +21,7 @@ import '../domain/guide_tip.dart';
 import 'widgets/aurora_background.dart';
 import 'widgets/guide_tip_card.dart';
 import 'widgets/reward_chip.dart';
+import 'widgets/routine_flow_next_button.dart';
 import 'widgets/routine_flow_step_icon.dart';
 import 'widgets/routine_flow_scaffold.dart';
 import '../../../core/router/pop_or_home.dart';
@@ -65,6 +65,9 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
   /// 보상 문구. **이 화면의 주인공이다** — 보호자가 자기 말로 적는다.
   final _controller = TextEditingController();
 
+  /// 보상 칸 포커스 (꺼진 `다음`을 누르면 이 칸에 커서)
+  final _rewardFocusNode = FocusNode();
+
   /// 최근 보상을 다시 골랐을 때 그 프리셋 키를 이어받는다.
   /// 직접 적었으면 `CUSTOM`이다.
   String _presetKey = RewardPreset.custom.key;
@@ -92,6 +95,7 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
   @override
   void dispose() {
     _controller.dispose();
+    _rewardFocusNode.dispose();
     super.dispose();
   }
 
@@ -210,9 +214,11 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
           ),
           // 도움말 하단(659) → CTA(675)
           SizedBox(height: _RewardLayout.helpToCta),
-          ElumButton(
+          // 흐름 단계 공통: 비면 꺼진 모양, 누르면 보상 칸에 커서 (#1456)
+          RoutineFlowNextButton(
             label: context.l10n.commonNext,
             onPressed: _rewardText.isEmpty ? null : _next,
+            onPressedWhileDisabled: _rewardFocusNode.requestFocus,
           ),
         ],
       ),
@@ -234,6 +240,7 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
               ),
               child: RewardInputField(
                 controller: _controller,
+                focusNode: _rewardFocusNode,
                 onChanged: _onTyped,
               ),
             ),

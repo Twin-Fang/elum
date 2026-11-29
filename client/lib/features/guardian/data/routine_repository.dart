@@ -1,7 +1,6 @@
 import '../../../core/network/app_failure.dart';
 import '../../../shared/models/routine.dart';
 import '../../../shared/models/support_goal.dart';
-import '../domain/routine_suggestion.dart';
 
 /// 카드 추가 결과: 일과, 실패, 그림 건너뛴 까닭(서버 `imageSkippedReason`, 그림을 만들면 null)
 typedef StepAddResult = ({
@@ -37,11 +36,6 @@ abstract interface class RoutineRepository {
   /// 실패하면 [getMyRoutines]로 폴백한다 — 아이 목록이 비는 것보다
   /// 클라이언트 필터로라도 보여주는 쪽이 낫다 (docs 원칙 6번).
   Future<List<Routine>> getTodayRoutines();
-
-  /// 추천 일과 — 보호자_홈 타일과 일과 만들기 화면의 칩.
-  /// 실패하면 [RoutineSuggestion.fallback]을 준다. 추천이 비면 화면 한 블록이
-  /// 통째로 사라져 빈 화면처럼 보이기 때문이다.
-  Future<List<RoutineSuggestion>> getSuggestions();
 
   /// 일과 생성 → 카드 5장. 돌려줌: 일과 + 그림 건너뛴 까닭 (`AI_IMAGE_FAILED` 또는 null, #1178)
   ///
