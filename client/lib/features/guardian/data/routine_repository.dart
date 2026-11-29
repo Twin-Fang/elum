@@ -74,10 +74,12 @@ abstract interface class RoutineRepository {
   /// [failure]가 null이 아니면 서버에 못 넣었다는 뜻이고 [routine]은 그대로다 — 수정과 달리
   /// **로컬에만 넣지 않는다.** 새 카드는 서버가 준 id 가 있어야 이후에 고치고 옮길 수 있다.
   /// (서버가 없는 로컬 데모 일과는 로컬에 넣는다.)
+  /// [shouldGenerateImage] false: 그림 없이 카드만 (보호자가 사진 넣기 · 나중에를 고름)
   Future<StepAddResult> addStep(
     Routine routine, {
     required String title,
     required String description,
+    bool shouldGenerateImage = true,
   });
 
   /// 카드 1장의 현재 그림 경로. 아직 그리는 중이거나 조회 실패면 null

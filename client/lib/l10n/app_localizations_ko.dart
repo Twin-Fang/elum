@@ -1635,22 +1635,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardViewerClose => '카드 닫기';
 
   @override
-  String get cardEditAddTitle => '새로운 카드 추가';
+  String get cardEditAddTitle => '카드 추가하기';
 
   @override
-  String get cardEditTitle => '카드 수정';
+  String get cardEditTitle => '카드 고치기';
 
   @override
   String get cardEditFieldTitle => '제목';
 
   @override
-  String get cardEditTitleHint => '카드 제목을 적어주세요';
+  String get cardEditTitleHint => '카드 제목을 적어 주세요';
 
   @override
   String get cardEditFieldDescription => '설명';
 
   @override
-  String get cardEditDescriptionHint => '카드 설명을 적어주세요';
+  String get cardEditDescriptionHint => '카드 설명을 적어 주세요';
 
   @override
   String get cardEditAddAction => '추가하기';
@@ -4610,9 +4610,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianVoiceSaving => '녹음을 저장하고 있어요';
 
   @override
-  String get guardianVoiceSaved => '녹음했어요';
-
-  @override
   String get guardianVoicePlay => '듣기';
 
   @override
@@ -4659,12 +4656,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => '녹음을 지우지 못했어요';
-
-  @override
-  String get guardianVoiceRecordChip => '녹음';
-
-  @override
-  String get guardianVoicePlanEndedHint => 'Pro가 끝나도 녹음은 남겨 뒀어요';
 
   @override
   String get guardianSettingsRoutineMemory => 'AI 메모리';
@@ -6066,4 +6057,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => '이룸이 화면 열기';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => '내 목소리';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return '내 목소리 $seconds초';
+  }
+
+  @override
+  String get cardAddPictureLabel => '그림';
+
+  @override
+  String get cardAddPictureAi => 'AI로 그리기';
+
+  @override
+  String get cardAddPicturePhoto => '사진 넣기';
+
+  @override
+  String get cardAddPictureLater => '나중에';
+
+  @override
+  String get cardAddPicturePhotoNote => '카드를 추가하면 바로 사진을 고를 수 있어요';
+
+  @override
+  String get cardAddPictureLaterNote => '고치기에서 언제든 그림을 넣을 수 있어요';
 }

@@ -8,7 +8,6 @@ import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_choice_chip.dart';
 import '../../../../core/widgets/elum_sheet_action_row.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
-import '../../../../core/widgets/elum_sheet_text_field.dart';
 import '../../../../core/widgets/credit_cost_label.dart';
 import '../../../../core/widgets/pro_badge.dart';
 import '../../../credit/application/image_regenerate_cost.dart';
@@ -16,6 +15,8 @@ import '../../../member/application/plan_access.dart';
 import '../../../subscription/application/plan_paywall_entry.dart';
 import '../../../subscription/domain/plan_benefit.dart';
 import '../../domain/image_redraw_hint.dart';
+import 'card_cost_panel.dart';
+import 'card_sheet_text_field.dart';
 
 /// 고쳐서 다시 그리기 · AI 그림 그리기 시트: 제목 > 설명 > 고치고 싶은 점(60자) > 칩 4개 > 비용 한 줄 > (Free) Pro 사실 한 줄 + Pro 표시(누르면 설명 시트) > 취소 · 그리기
 ///
@@ -78,12 +79,13 @@ class _CardRegenerateSheetState extends ConsumerState<CardRegenerateSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ElumSheetTextField(
+          CardSheetTextField(
             controller: _requestTextController,
             label: l10n.cardRedrawRequestLabel,
             hintText: l10n.cardRedrawRequestHint,
             maxLength: ImageRedrawHint.maxRequestTextLength,
             shouldBlockLineBreaks: true,
+            isCounterAlwaysShown: true,
           ),
           SizedBox(height: space.sm.h),
           Wrap(
@@ -99,7 +101,10 @@ class _CardRegenerateSheetState extends ConsumerState<CardRegenerateSheet> {
             ],
           ),
           SizedBox(height: space.md.h),
-          _costView(context, costAsync.value, isFirstPicture: isFirstPicture, canUseFreeRedraw: canUseFreeRedraw),
+          // 비용 한 줄은 민트 판에 담아 칩 아래 떠 있지 않게
+          CardCostPanel(
+            child: _costView(context, costAsync.value, isFirstPicture: isFirstPicture, canUseFreeRedraw: canUseFreeRedraw),
+          ),
           if (proFactDailyCap != null) ...[
             SizedBox(height: space.xs.h),
             Text(
@@ -115,7 +120,7 @@ class _CardRegenerateSheetState extends ConsumerState<CardRegenerateSheet> {
                 ),
               ),
           ],
-          SizedBox(height: space.lg.h),
+          SizedBox(height: ElumSheetFrame.bodyToButton.h),
           ElumSheetActionRow(
             cancelLabel: l10n.commonCancel,
             onCancel: () => Navigator.of(context).pop(),
@@ -179,3 +184,4 @@ class _CardRegenerateSheetState extends ConsumerState<CardRegenerateSheet> {
     return l10n.cardRegenerateCostCredits(credits);
   }
 }
+

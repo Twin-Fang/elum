@@ -26,6 +26,21 @@ abstract final class GuardianVoiceRules {
     sampleRate: 44100,
     numChannels: 1,
   );
+
+  /// 녹음 중 소리 크기를 읽는 간격 (막대 한 칸 = 0.1초)
+  static const levelInterval = Duration(milliseconds: 100);
+
+  /// 소리 크기가 이 시간 동안 안 오면 못 받는 기기로 보고 잔잔한 막대로 대신함
+  static const levelSilenceTimeout = Duration(milliseconds: 600);
+
+  /// 소리 크기 바닥 (dBFS). 이보다 작으면 0, 0 dBFS 면 1
+  static const levelFloorDecibels = -50.0;
+
+  /// dBFS(-160~0) > 막대 높이 비율(0~1)
+  static double toSoundLevel(double decibels) {
+    if (decibels.isNaN || decibels.isInfinite) return 0;
+    return ((decibels - levelFloorDecibels) / -levelFloorDecibels).clamp(0.0, 1.0);
+  }
 }
 
 /// 녹음 결과: 녹음됨(바이트) · 너무 짧음 · 실패
@@ -79,6 +94,19 @@ class GuardianVoiceRecorder {
     } catch (e) {
       AppLogger.error('guardian-voice', '녹음 시작 실패: $e');
       return false;
+    }
+  }
+
+  /// 녹음 중 소리 크기 (0~1, [GuardianVoiceRules.levelInterval] 마다). 못 받는 기기면 빈 스트림 (오류는 로그만)
+  Stream<double> soundLevels() {
+    try {
+      return _recorder
+          .onAmplitudeChanged(GuardianVoiceRules.levelInterval)
+          .map((amplitude) => GuardianVoiceRules.toSoundLevel(amplitude.current))
+          .handleError((Object e) => AppLogger.error('guardian-voice', 'sound level stream failed: $e'));
+    } catch (e) {
+      AppLogger.error('guardian-voice', 'sound level stream failed: $e');
+      return const Stream.empty();
     }
   }
 

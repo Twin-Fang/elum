@@ -108,6 +108,10 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.creditPackTilePeach,
     required this.infoHighlightMintFill,
     required this.infoHighlightMintAccent,
+    required this.voiceLiveAccent,
+    required this.voiceLiveFill,
+    required this.voiceLiveBorder,
+    required this.sheetFieldFocusBorder,
     required this.infoHighlightPeachFill,
     required this.infoHighlightPeachAccent,
     required this.infoCardShadow,
@@ -537,6 +541,18 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color infoHighlightMintFill;
   // 민트 띠 아이콘 원 · 행동 글자
   final Color infoHighlightMintAccent;
+
+  /// 녹음 칸 살아 있음 표시 (녹음 중 점 · 소리 막대 · 15초 고리, 민트)
+  final Color voiceLiveAccent;
+
+  /// 녹음 칸 앞 동그라미 바탕 (연한 민트)
+  final Color voiceLiveFill;
+
+  /// 녹음 중 녹음 칸 테두리 (민트 선)
+  final Color voiceLiveBorder;
+
+  /// 카드 시트 입력칸을 누른 동안 테두리 (민트)
+  final Color sheetFieldFocusBorder;
   // 하이라이트 띠 피치 바탕
   final Color infoHighlightPeachFill;
   // 피치 띠 강조
@@ -1400,6 +1416,10 @@ class AppColors extends ThemeExtension<AppColors> {
     creditPackTilePeach: Color(0xFFFFF1E6),
     infoHighlightMintFill: Color(0xFFE3F8F3),
     infoHighlightMintAccent: Color(0xFF40BBA6),
+    voiceLiveAccent: Color(0xFF40BBA6),
+    voiceLiveFill: Color(0xFFE3F8F3),
+    voiceLiveBorder: Color(0xFF93DBCC),
+    sheetFieldFocusBorder: Color(0xFF40BBA6),
     infoHighlightPeachFill: Color(0xFFFFF1E6),
     infoHighlightPeachAccent: Color(0xFFEB9B73),
     infoCardShadow: Color(0x14230D60),
@@ -1730,6 +1750,10 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? creditPackTilePeach,
     Color? infoHighlightMintFill,
     Color? infoHighlightMintAccent,
+    Color? voiceLiveAccent,
+    Color? voiceLiveFill,
+    Color? voiceLiveBorder,
+    Color? sheetFieldFocusBorder,
     Color? infoHighlightPeachFill,
     Color? infoHighlightPeachAccent,
     Color? infoCardShadow,
@@ -2048,6 +2072,10 @@ class AppColors extends ThemeExtension<AppColors> {
       creditPackTilePeach: creditPackTilePeach ?? this.creditPackTilePeach,
       infoHighlightMintFill: infoHighlightMintFill ?? this.infoHighlightMintFill,
       infoHighlightMintAccent: infoHighlightMintAccent ?? this.infoHighlightMintAccent,
+      voiceLiveAccent: voiceLiveAccent ?? this.voiceLiveAccent,
+      voiceLiveFill: voiceLiveFill ?? this.voiceLiveFill,
+      voiceLiveBorder: voiceLiveBorder ?? this.voiceLiveBorder,
+      sheetFieldFocusBorder: sheetFieldFocusBorder ?? this.sheetFieldFocusBorder,
       infoHighlightPeachFill: infoHighlightPeachFill ?? this.infoHighlightPeachFill,
       infoHighlightPeachAccent: infoHighlightPeachAccent ?? this.infoHighlightPeachAccent,
       infoCardShadow: infoCardShadow ?? this.infoCardShadow,
@@ -2414,6 +2442,10 @@ class AppColors extends ThemeExtension<AppColors> {
       creditPackTilePeach: Color.lerp(creditPackTilePeach, other.creditPackTilePeach, t)!,
       infoHighlightMintFill: Color.lerp(infoHighlightMintFill, other.infoHighlightMintFill, t)!,
       infoHighlightMintAccent: Color.lerp(infoHighlightMintAccent, other.infoHighlightMintAccent, t)!,
+      voiceLiveAccent: Color.lerp(voiceLiveAccent, other.voiceLiveAccent, t)!,
+      voiceLiveFill: Color.lerp(voiceLiveFill, other.voiceLiveFill, t)!,
+      voiceLiveBorder: Color.lerp(voiceLiveBorder, other.voiceLiveBorder, t)!,
+      sheetFieldFocusBorder: Color.lerp(sheetFieldFocusBorder, other.sheetFieldFocusBorder, t)!,
       infoHighlightPeachFill: Color.lerp(infoHighlightPeachFill, other.infoHighlightPeachFill, t)!,
       infoHighlightPeachAccent: Color.lerp(infoHighlightPeachAccent, other.infoHighlightPeachAccent, t)!,
       infoCardShadow: Color.lerp(infoCardShadow, other.infoCardShadow, t)!,

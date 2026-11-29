@@ -6,7 +6,8 @@ import '../layout/app_text_scale.dart';
 import '../theme/theme_context_ext.dart';
 import 'elum_button.dart';
 
-/// 시트 버튼 둘 (시안 1869:8838 · 1860:8714): `취소` 100 웜회색 + 사이 4 + 확인 남색 나머지
+/// 시트 버튼 둘 (시안 1869:8838 · 1860:8714): `취소` 100 보조 버튼 색(웜그레이 판 + 남색 글자) + 사이 4 + 확인 남색 나머지
+/// 취소는 흰 글자 회색 판이면 꺼진 버튼처럼 보여 보조 버튼(`ElumSecondaryButton`)과 같은 색을 씀 (#1549)
 /// 버튼 하나면 `ElumButton` 을 그대로 쓴다. 큰 글자: 위 확인 · 아래 취소 전체 폭 (100 칸에서 글이 꺾이지 않게)
 class ElumSheetActionRow extends StatelessWidget {
   const ElumSheetActionRow({
@@ -46,8 +47,8 @@ class ElumSheetActionRow extends StatelessWidget {
     final cancelButton = ElumButton(
       label: cancelLabel ?? context.l10n.commonCancel,
       labelStyle: labelStyle,
-      backgroundColor: colors.dialogNeutral,
-      labelColor: colors.dialogNeutralText,
+      backgroundColor: colors.buttonNeutral,
+      labelColor: colors.buttonNeutralText,
       onPressed: isLoading
           ? null
           : (onCancel ?? () => Navigator.of(context).pop()),

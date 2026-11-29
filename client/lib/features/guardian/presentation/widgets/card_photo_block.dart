@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/app_pop_in.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../shared/models/action_card.dart';
 import '../../../../shared/models/image_style.dart';
@@ -21,6 +22,7 @@ import 'card_edit_chip.dart';
 import 'card_image.dart';
 import 'card_photo_permission_screen.dart';
 import 'card_photo_source_sheet.dart';
+import 'card_picture_shine_sweep.dart';
 import 'card_redraw_flow.dart';
 import 'default_card_art.dart';
 import '../../../../core/widgets/gem_loading_centerpiece.dart';
@@ -33,7 +35,7 @@ part 'card_photo_block_parts.dart';
 /// **임시 시안이다.** 디자이너 확정 전 제시용 목업(`opt2_A`)을 그대로 옮겼다.
 ///
 /// 흐름: 칩 → 고르기 시트 → (카메라·갤러리) → 올리는 중 → 성공(그림 갈아 끼움) / 실패.
-/// 취소는 아무 일도 없고, 권한 거부는 우회 안내, 올리는 중은 칩을 감춰 두 번 못 누르며,
+/// 취소는 아무 일도 없고, 권한 거부는 우회 안내, 올리는 중·그리는 중은 칩을 꺼 두 번 못 누르며(자리는 유지),
 /// 실패는 문구 + **에러 코드** + `다시 하기`다.
 ///
 /// 다시 그리기 · AI 그림 그리기: 칩 → 요청 시트 → 그리는 중 → 나란히 고르기 → 바꾸기(토스트) / 실패(에러 코드 팝업, 그림 그대로).
@@ -46,10 +48,14 @@ class CardPhotoBlock extends ConsumerStatefulWidget {
     super.key,
     required this.routineId,
     required this.stepId,
+    this.shouldStartPhotoPick = false,
   });
 
   final String routineId;
   final String stepId;
+
+  /// 열리자마자 사진 고르기 (카드 추가하기에서 `사진 넣기` 를 고른 뒤)
+  final bool shouldStartPhotoPick;
 
   /// 칩의 누름 영역 — 테스트가 48×48 을 재는 데 쓴다.
   static const chipTapKey = ValueKey('card-photo-chip-tap');
@@ -87,6 +93,12 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
     _redrawJobs.attachViewer(widget.routineId, widget.stepId);
     // 나가 있는 동안 끝난 결과(고르기 기다림·실패)가 있으면 열자마자 이어 감
     WidgetsBinding.instance.addPostFrameCallback((_) => _handleFinishedRedraw());
+    if (widget.shouldStartPhotoPick) {
+      // 시트가 다 올라온 뒤 고르기 시트를 띄움 (카드 추가하기 `사진 넣기`)
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _start();
+      });
+    }
   }
 
   @override
@@ -111,6 +123,11 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
       job: job,
     );
   }
+
+  /// 시트를 열 때의 그림. 바뀌면 새 그림이 톡 튀어 나옴 (다시 그리기 · 사진 바꾸기 끝)
+  String? _openedImagePath;
+  var _hasReadOpenedImage = false;
+
 
   ActionCard? _step() {
     final steps = ref.watch(routineFlowProvider.select((flow) => flow.routine?.steps));
@@ -237,6 +254,10 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
     }
   }
 
+  /// 그림이 바뀌었으면 새 그림을 톡 튀게 (열 때 그림은 그대로)
+  static Widget _popInWhenChanged(bool isImageChanged, String? imagePath, Widget image) =>
+      isImageChanged ? AppPopIn(key: ValueKey(imagePath), child: image) : image;
+
   void _onFailureButton() {
     final failure = _failure;
     if (failure == null || _busy) return;
@@ -263,7 +284,7 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
 
   /// 그림 칩 하나: AI 그림 카드는 `다시 그리기`, 그림 없는 카드는 `AI 그림 그리기` (사진·가져온 그림·사진만 쓰기·설명 없음은 없음)
   /// AI 맞춤 그림이 없는 요금제면 같은 자리에 Pro 안내 칩 (같은 글 + Pro 배지, 살 수 없는 동안은 숨김)
-  Widget? _drawChip(BuildContext context, ActionCard? step) {
+  Widget? _drawChip(BuildContext context, ActionCard? step, {required bool isEnabled}) {
     if (step == null) return null;
     final l10n = context.l10n;
     final planAccess = ref.watch(planAccessProvider);
@@ -282,13 +303,13 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
         label: step.isAiPicture ? l10n.cardRegenerateChip : l10n.cardFirstDrawChip,
         semanticLabel: step.isAiPicture ? l10n.cardRedrawProChip : l10n.cardFirstDrawProChip,
         shouldShowProBadge: planAccess.shouldShowTeaserFor(PlanBenefit.aiImageStyles),
-        onTap: _busy ? null : () => explainProFeature(context, ref, benefit: PlanBenefit.aiImageStyles),
+        onTap: isEnabled ? () => explainProFeature(context, ref, benefit: PlanBenefit.aiImageStyles) : null,
       );
     }
     return CardEditChip(
       asset: AppAssets.iconRefresh,
       label: step.isAiPicture ? l10n.cardRegenerateChip : l10n.cardFirstDrawChip,
-      onTap: _busy ? null : () => _redraw(step),
+      onTap: isEnabled ? () => _redraw(step) : null,
     );
   }
 
@@ -311,23 +332,27 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
       },
     );
 
+    if (!_hasReadOpenedImage && step != null) {
+      _openedImagePath = step.imagePath;
+      _hasReadOpenedImage = true;
+    }
+    final isImageChanged = _hasReadOpenedImage && step?.imagePath != _openedImagePath;
+
     // 그림 아래 칩 줄 — 그림 폭(204)에 칩 두 개가 안 들어가 글자가 잘려서 그림 밖으로 뺌.
-    // 좁거나 글자가 크면 다음 줄로 내림. 올리는 중·실패에도 자리는 남겨 시트 높이가 튀지 않음
-    final chips = Visibility(
-      visible: _phase == _Phase.idle && !isRedrawing,
-      maintainSize: true,
-      maintainAnimation: true,
-      maintainState: true,
+    // 좁거나 글자가 크면 다음 줄로 내림. 올리는 중·그리는 중·실패에는 꺼진 칩으로 자리를 지켜 시트 높이가 튀지 않음
+    final isChipEnabled = _phase == _Phase.idle && !_busy && !isRedrawing;
+    final chips = IgnorePointer(
+      ignoring: !isChipEnabled,
       child: Wrap(
         alignment: WrapAlignment.center,
         spacing: space.xs,
         children: [
-          ?_drawChip(context, step),
+          ?_drawChip(context, step, isEnabled: isChipEnabled),
           CardEditChip(
             key: CardPhotoBlock.chipTapKey,
             asset: AppAssets.iconCamera,
             label: context.l10n.cardPhotoChange,
-            onTap: _busy ? null : _start,
+            onTap: isChipEnabled ? _start : null,
           ),
         ],
       ),
@@ -357,7 +382,7 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(space.xs),
-                          child: CardImage(
+                          child: _popInWhenChanged(isImageChanged, step?.imagePath, CardImage(
                             routineId: widget.routineId,
                             stepId: widget.stepId,
                             imagePath: step?.imagePath,
@@ -372,22 +397,24 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
                                   ? _start
                                   : null,
                             ),
-                          ),
+                          )),
                         ),
                       ),
                     ),
+                    // 기다림 덮개는 그림 칸 위에만 (흐린 그림 + 빛줄기)
+                    if (_phase == _Phase.uploading)
+                      _ProgressOverlay(message: context.l10n.cardPhotoUploading),
+                    if (redrawJob is CardRedrawDrawing)
+                      _ProgressOverlay(
+                        message: redrawJob.isFirstPicture
+                            ? context.l10n.cardFirstDrawInProgress
+                            : context.l10n.cardRegenerateInProgress,
+                      ),
                   ],
                 ),
               ),
             ),
           ),
-          if (_phase == _Phase.uploading) _ProgressOverlay(message: context.l10n.cardPhotoUploading),
-          if (redrawJob is CardRedrawDrawing)
-            _ProgressOverlay(
-              message: redrawJob.isFirstPicture
-                  ? context.l10n.cardFirstDrawInProgress
-                  : context.l10n.cardRegenerateInProgress,
-            ),
           if (_phase == _Phase.failed && _failure != null)
             _FailureOverlay(failure: _failure!, onButton: _onFailureButton),
         ],
