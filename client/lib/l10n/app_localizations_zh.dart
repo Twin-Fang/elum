@@ -467,9 +467,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinInputSemanticLabel => '输入密码';
 
   @override
-  String get pinStartButton => '开始';
-
-  @override
   String get pinProfileCreateFailedTitle => '没能创建Elumi';
 
   @override
@@ -5409,9 +5406,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get abaIntroGuardianBody => '日常和奖励由监护人来定，elum在身边帮忙';
 
   @override
-  String get abaIntroStart => '开始';
-
-  @override
   String get guardianSettingsAboutElum => 'elum是这样设计的';
 
   @override
@@ -5460,7 +5454,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonGoHome => '回到首页';
 
   @override
-  String get onboardingDeviceUsageTitle => 'Elumi用哪台\n设备？';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return '$name用哪台\n设备？';
+  }
 
   @override
   String get onboardingDeviceUsageDescription => '之后也可以在设置中连接设备';
@@ -5484,10 +5480,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingDeviceUsageThisDescription => '和监护人页面切换着用';
 
   @override
-  String get onboardingDeviceUsageLater => '以后再决定';
+  String get onboardingDeviceUsageLater => '以后再说';
 
   @override
-  String get onboardingDeviceUsageReturnHint => '要回到监护人页面，请点右上角的角色';
+  String get onboardingDeviceUsageReturnHint => '要回到监护人页面，请点右上角的角色并输入密码';
 
   @override
   String get homeNextStepMakeTitle => '来做第一个日常吧';
@@ -5895,4 +5891,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存后每$summary发送';
   }
+
+  @override
+  String get consentLeaveTitle => '要用其他账号登录吗？';
+
+  @override
+  String get consentLeaveMessage => '不完成条款同意，返回登录页面';
+
+  @override
+  String get consentLeaveAction => '去登录页面';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return '第$current步，共$total步';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle => '将打开Elumi页面';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => '打开Elumi页面';
 }

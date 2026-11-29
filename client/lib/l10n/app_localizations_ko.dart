@@ -471,9 +471,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinInputSemanticLabel => '암호 넣기';
 
   @override
-  String get pinStartButton => '시작하기';
-
-  @override
   String get pinProfileCreateFailedTitle => '이룸이를 만들지 못했어요';
 
   @override
@@ -5432,7 +5429,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get abaIntroTitle => '준비는 간편하게,\n일상은 스스로';
 
   @override
-  String get abaIntroSubtitle => '응용행동분석(ABA) 원리로 만들었어요';
+  String get abaIntroSubtitle => '행동을 돕는 원리(ABA)로 만들었어요';
 
   @override
   String get abaIntroStepsTitle => '작게 나눠요';
@@ -5463,9 +5460,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get abaIntroGuardianBody => '일과와 보상은 보호자님이 정하고, 이룸은 곁에서 도와요';
-
-  @override
-  String get abaIntroStart => '시작하기';
 
   @override
   String get guardianSettingsAboutElum => '이룸은 이렇게 만들었어요';
@@ -5516,7 +5510,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonGoHome => '홈으로';
 
   @override
-  String get onboardingDeviceUsageTitle => '이룸이는 어느 기기로\n쓰나요?';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '이는', 'other': '는'});
+    return '$name$_temp0 어느 기기로\n쓰나요?';
+  }
 
   @override
   String get onboardingDeviceUsageDescription => '나중에 설정에서 기기를 연결할 수도 있어요';
@@ -5540,10 +5537,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingDeviceUsageThisDescription => '보호자 화면과 바꿔 가며 써요';
 
   @override
-  String get onboardingDeviceUsageLater => '나중에 정할게요';
+  String get onboardingDeviceUsageLater => '나중에 할게요';
 
   @override
-  String get onboardingDeviceUsageReturnHint => '보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 눌러요';
+  String get onboardingDeviceUsageReturnHint =>
+      '보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요';
 
   @override
   String get homeNextStepMakeTitle => '첫 일과를 만들어 볼까요?';
@@ -5957,4 +5955,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '저장하면 $summary마다 보내요';
   }
+
+  @override
+  String get consentLeaveTitle => '다른 계정으로 로그인할까요?';
+
+  @override
+  String get consentLeaveMessage => '약관 동의를 마치지 않고 로그인 화면으로 돌아가요';
+
+  @override
+  String get consentLeaveAction => '로그인 화면으로';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return '$total단계 중 $current단계';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle => '이룸이 화면을 열게요';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => '이룸이 화면 열기';
 }

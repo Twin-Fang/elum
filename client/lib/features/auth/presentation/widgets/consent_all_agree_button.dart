@@ -22,8 +22,11 @@ class ConsentAllAgreeButton extends StatelessWidget {
     required this.onTap,
   });
 
-  /// Figma 실측 — 344×68 r20
+  /// Figma 실측 — 344×68 r20. 최소 높이: 큰 글자에서 문구가 두 줄이 되면 늘어남 (#1535)
   static const height = 68.0;
+
+  /// 큰 글자에서 늘어날 때 문구 위아래 여백
+  static const _verticalPadding = 12.0;
 
   /// 체크(16)와 문구 사이 (75 - 51 - 16)
   static const _checkToLabel = 8.0;
@@ -55,7 +58,8 @@ class ConsentAllAgreeButton extends StatelessWidget {
       child: AnimatedContainer(
         duration: AppMotion.fast,
         curve: AppMotion.standard,
-        height: height.h,
+        constraints: BoxConstraints(minHeight: height.h),
+        padding: EdgeInsets.symmetric(vertical: _verticalPadding.h),
         decoration: BoxDecoration(
           color: checked ? point : Colors.transparent,
           borderRadius: BorderRadius.circular(space.cardRadius.r),
@@ -85,10 +89,16 @@ class ConsentAllAgreeButton extends StatelessWidget {
               ),
             ),
             SizedBox(width: _checkToLabel.w),
-            Text(
-              context.l10n.consentAllAgree,
-              style: context.typo.consentAllAgree.copyWith(
-                color: checked ? colors.surface : colors.textPrimary,
+            // 남은 폭 안에서 줄바꿈 (폭 제한 없이 두면 큰 글자에서 문구가 잘림)
+            Flexible(
+              child: Padding(
+                padding: EdgeInsets.only(right: _checkToLabel.w),
+                child: Text(
+                  context.l10n.consentAllAgree,
+                  style: context.typo.consentAllAgree.copyWith(
+                    color: checked ? colors.surface : colors.textPrimary,
+                  ),
+                ),
               ),
             ),
           ],
