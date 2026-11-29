@@ -3645,6 +3645,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkLinkReceivedTitle => 'Shared routine';
 
   @override
+  String get talkReportDescription =>
+      'Our team will review it and hide it if it breaks the rules';
+
+  @override
+  String get talkCommentDeleteDone => 'Comment deleted';
+
+  @override
+  String get talkImportAgainHint =>
+      'You already added this routine. Tapping Done adds another copy';
+
+  @override
+  String get talkShareDiscardTitle => 'Discard what you wrote?';
+
+  @override
+  String get talkShareDiscardMessage =>
+      'If you go back now, the title and text you wrote will be lost';
+
+  @override
+  String get talkShareDiscardAction => 'Discard';
+
+  @override
+  String get talkShareTitleRenameGuide =>
+      'Changing it also renames the routine in Routines';
+
+  @override
+  String get talkSharePickEmptyAction => 'Go to Routines';
+
+  @override
   String get timeAgoJustNow => 'Just now';
 
   @override

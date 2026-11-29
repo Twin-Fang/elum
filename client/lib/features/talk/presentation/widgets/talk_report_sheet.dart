@@ -87,6 +87,8 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
 
     return ElumSheetFrame(
       title: l10n.talkReportTitle,
+      // 신고 뒤에 무엇이 일어나는지 (운영자 확인 > 규칙 위반이면 가림)
+      description: l10n.talkReportDescription,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

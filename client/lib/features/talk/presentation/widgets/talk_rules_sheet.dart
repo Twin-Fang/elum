@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
@@ -131,8 +130,8 @@ class _RulesPanel extends StatelessWidget {
   static const _padding = 20.0;
   static const _ruleGap = 16.0;
 
-  /// 규칙 사이 떠오르는 간격 (기본 stagger 의 3배: 한 줄씩 읽히게)
-  static const _staggerSteps = 3;
+  /// 규칙 사이 떠오르는 순번 간격 (기본 순번의 2배: 한 줄씩 읽히게)
+  static const _staggerSteps = 2;
 
   @override
   Widget build(BuildContext context) {
@@ -149,10 +148,8 @@ class _RulesPanel extends StatelessWidget {
             if (index > 0) SizedBox(height: _ruleGap.h),
             AppReveal(
               offset: 8,
-              delay: Duration(
-                milliseconds:
-                    AppMotion.staggerDelayMs * _staggerSteps * (index + 2),
-              ),
+              // 시트 제목·설명 뒤에, 한 줄씩 읽히게 띄엄띄엄
+              index: (index + 1) * _staggerSteps,
               child: _RuleLine(number: index + 1, text: rules[index]),
             ),
           ],

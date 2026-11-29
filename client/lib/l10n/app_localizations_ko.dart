@@ -3481,6 +3481,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkLinkReceivedTitle => '받은 일과';
 
   @override
+  String get talkReportDescription => '운영자가 확인하고 규칙에 맞지 않으면 가려요';
+
+  @override
+  String get talkCommentDeleteDone => '댓글을 지웠어요';
+
+  @override
+  String get talkImportAgainHint => '이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요';
+
+  @override
+  String get talkShareDiscardTitle => '적은 내용을 지울까요?';
+
+  @override
+  String get talkShareDiscardMessage => '지금 돌아가면 적은 제목과 내용이 사라져요';
+
+  @override
+  String get talkShareDiscardAction => '지우기';
+
+  @override
+  String get talkShareTitleRenameGuide => '고치면 일과 관리의 일과 이름도 함께 바뀌어요';
+
+  @override
+  String get talkSharePickEmptyAction => '일과 관리로 가기';
+
+  @override
   String get timeAgoJustNow => '방금 전';
 
   @override

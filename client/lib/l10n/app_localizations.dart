@@ -6221,6 +6221,54 @@ abstract class AppLocalizations {
   /// **'받은 일과'**
   String get talkLinkReceivedTitle;
 
+  /// 신고 시트 설명: 신고 뒤 처리
+  ///
+  /// In ko, this message translates to:
+  /// **'운영자가 확인하고 규칙에 맞지 않으면 가려요'**
+  String get talkReportDescription;
+
+  /// 댓글 지운 뒤 토스트
+  ///
+  /// In ko, this message translates to:
+  /// **'댓글을 지웠어요'**
+  String get talkCommentDeleteDone;
+
+  /// 이미 가져온 글을 다시 가져올 때 시트 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요'**
+  String get talkImportAgainHint;
+
+  /// 올리기 중 뒤로 갈 때 확인 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'적은 내용을 지울까요?'**
+  String get talkShareDiscardTitle;
+
+  /// 올리기 중 뒤로 갈 때 확인 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 돌아가면 적은 제목과 내용이 사라져요'**
+  String get talkShareDiscardMessage;
+
+  /// 올리기 중 뒤로 갈 때 확인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지우기'**
+  String get talkShareDiscardAction;
+
+  /// 올리기 제목 칸 아래 안내 (일과 이름도 바뀜)
+  ///
+  /// In ko, this message translates to:
+  /// **'고치면 일과 관리의 일과 이름도 함께 바뀌어요'**
+  String get talkShareTitleRenameGuide;
+
+  /// 올릴 일과 없음 빈 상태 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'일과 관리로 가기'**
+  String get talkSharePickEmptyAction;
+
   /// 1분이 안 지난 시각 표기
   ///
   /// In ko, this message translates to:
