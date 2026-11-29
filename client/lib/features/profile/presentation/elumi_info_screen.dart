@@ -190,18 +190,21 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
               _fieldTile(
                 field: _ElumiInfoField.name,
                 label: context.l10n.elumiInfoName,
+                iconAsset: AppAssets.featureIconName,
                 value: profile.displayName,
                 onTap: () => _rename(profile),
               ),
               _fieldTile(
                 field: _ElumiInfoField.character,
                 label: context.l10n.elumiInfoCharacter,
+                iconAsset: AppAssets.featureIconCharacter,
                 value: _characterOf(profile).displayName,
                 onTap: () => _changeCharacter(profile),
               ),
               _fieldTile(
                 field: _ElumiInfoField.imageStyle,
                 label: context.l10n.imageStyleTitle,
+                iconAsset: AppAssets.featureIconImageStyle,
                 value: profile.imageStyle.label,
                 onTap: () => _changeImageStyle(profile),
               ),
@@ -236,12 +239,14 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
   Widget _fieldTile({
     required _ElumiInfoField field,
     required String label,
+    required String iconAsset,
     required String value,
     required VoidCallback onTap,
   }) {
     return SettingsTile(
       isInCard: true,
       label: label,
+      leadingIllustrationAsset: iconAsset,
       valueText: value,
       showChevronWithValue: true,
       loading: isBusy(field),
