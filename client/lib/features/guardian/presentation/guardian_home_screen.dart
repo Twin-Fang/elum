@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/layout/adaptive_page_frame.dart';
 import '../../../core/layout/layout_context_ext.dart';
@@ -96,6 +97,7 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
     showElumToast(
       context,
       '${context.l10n.exampleRoutinesFailed} ($_exampleSeedErrorCode)',
+      state: ElumStateKind.failure,
     );
   }
 

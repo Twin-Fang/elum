@@ -8,6 +8,7 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../application/lock_screen_providers.dart';
 import 'lock_screen_page.dart';
@@ -51,7 +52,7 @@ class LockScreenPreviewPage extends ConsumerWidget {
     final mode = ref.watch(lockScreenDeviceModeProvider);
     final now = DateTime.now();
     void showPreviewNotice() =>
-        showElumToast(context, context.l10n.lockScreenPreviewNotice);
+        showElumToast(context, context.l10n.lockScreenPreviewNotice, state: ElumStateKind.info);
     return Scaffold(
       backgroundColor: context.colors.background,
       body: SafeArea(

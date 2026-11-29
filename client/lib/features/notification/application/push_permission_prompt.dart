@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/storage/local_storage.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/notification_settings_guide_sheet.dart';
 import '../../../core/widgets/push_permission_sheet.dart';
@@ -65,7 +66,7 @@ class PushPermissionPrompt {
       if (isGranted == false && context.mounted) {
         // 본인이 거부한 것이라 오류 팝업이 아니라 안내 토스트
         AppLogger.info('[push] permission denied by user');
-        showElumToast(context, context.l10n.pushPermissionDenied);
+        showElumToast(context, context.l10n.pushPermissionDenied, state: ElumStateKind.info);
       }
     } catch (e, st) {
       AppLogger.error('push', e, st, {'step': 'maybeAsk'});

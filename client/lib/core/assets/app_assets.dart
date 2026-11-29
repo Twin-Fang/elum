@@ -56,21 +56,6 @@ abstract final class AppAssets {
   // 구글 G 로고 (공식 4색). 로그인 버튼엔 없고 내 정보 가입 방법 배지에만 씀 (#849)
   static const loginGoogle = '$_loginIcons/google.svg';
 
-  /// 공통 팝업의 성공 아이콘 (40×40 원 + 흰 체크). Figma `채크_라운드`(726:4882).
-  /// 원과 체크가 한 파일에 있어 크기만 바꿔 쓰면 된다.
-  static const dialogCheck = 'assets/icon/dialog/check_round.svg';
-
-  /// 공통 팝업의 삭제 아이콘 (40×40 붉은 원 + 흰 휴지통). Figma 931:4877.
-  ///
-  /// 이미 저장된 것을 지울 때만 쓴다. 그 밖의 주의·실패는 [dialogAlert] 다.
-  static const dialogTrash = 'assets/icon/dialog/trash_round.svg';
-
-  /// 주의·실패 팝업 — 붉은 원에 느낌표 (Figma `팝업` 1045:5212 · 1045:5098).
-  ///
-  /// 로그아웃·회원탈퇴·모든 실패가 같은 아이콘을 쓴다. 이룸이 화면도 같다 —
-  /// 시안에 노란 경고가 없다.
-  static const dialogAlert = 'assets/icon/dialog/alert_round.svg';
-
   /// 보호자 하단 바 아이콘 4개 (Flaticon bold rounded, 시안 `네비게이션바` 1666:7082, #835).
   /// 한 가지 색(#242634)으로 받아 두고 고른 칸 · 아닌 칸 색은 코드에서 입힌다
   static const _navIcons = 'assets/icon/nav';
@@ -501,6 +486,12 @@ abstract final class AppAssets {
   static const abaTileShow = '$_images/aba_tile_show.png';
   static const abaTileHelp = '$_images/aba_tile_help.png';
   static const abaTileReward = '$_images/aba_tile_reward.png';
+
+  // --- 3D 상태 아이콘 (#1551): 256×256 투명 PNG, 원판 + 도톰한 흰 기호. 쓰는 곳: ElumStateIcon, ElumDialog
+  static const stateSuccess = '$_images/state_success.png';
+  static const stateFailure = '$_images/state_failure.png';
+  static const stateInfo = '$_images/state_info.png';
+  static const stateDelete = '$_images/state_delete.png';
 
   // --- 3D 그림 세트 (#1407, 이미지 하네스 docs/image-harness · 루미 규칙) ---
   // 빈 상태 6 · 축하 4: 512×512 투명 PNG / 기능 아이콘 12: 256×256 투명 PNG
