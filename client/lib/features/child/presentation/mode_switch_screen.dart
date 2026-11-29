@@ -323,7 +323,10 @@ enum ModeSwitchTarget {
   purchase(null),
 
   /// 이룸이 기기 잠금화면 카드 설정 전 보호자 확인. 화면을 옮기지 않고 true 로 닫힌다
-  lockScreen(null);
+  lockScreen(null),
+
+  /// 이룸이 기기 연결 끊기 전 보호자 확인 (`Routes.elumiDisconnectGuardianCheck`). 화면을 옮기지 않고 true 로 닫힌다
+  disconnectDevice(null);
 
   const ModeSwitchTarget(this.route);
 
@@ -333,8 +336,8 @@ enum ModeSwitchTarget {
   /// 보호자 쪽으로 들어가는 확인인가 (암호가 없으면 통과시키지 않는다)
   bool get isGuardianEntry => this != child;
 
-  /// 「비밀암호를 잊었어요」를 보일지. 결제 확인은 닫고 돌아가면 되므로 다시 로그인 길을 두지 않는다
-  bool get canOfferPinRecovery => this != purchase && this != lockScreen;
+  /// 「비밀암호를 잊었어요」를 보일지. 결제·잠금화면 설정·연결 끊기 확인은 닫고 돌아가면 되므로 다시 로그인 길을 두지 않는다
+  bool get canOfferPinRecovery => this != purchase && this != lockScreen && this != disconnectDevice;
 
   /// 암호 안내 문구. 읽을 때 푼다 — 값으로 들고 있으면 앱 언어가 바뀐 뒤에도 옛 언어가 남는다.
   String get description => switch (this) {
@@ -342,6 +345,7 @@ enum ModeSwitchTarget {
     ModeSwitchTarget.guardian => appL10n.modeSwitchToGuardian,
     ModeSwitchTarget.purchase => appL10n.modeSwitchToPurchase,
     ModeSwitchTarget.lockScreen => appL10n.modeSwitchToLockScreen,
+    ModeSwitchTarget.disconnectDevice => appL10n.modeSwitchToDisconnect,
   };
 
   /// 쿼리 파라미터에서 복원한다. 모르는 값이면 아이 화면으로 본다.

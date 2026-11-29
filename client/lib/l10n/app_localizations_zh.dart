@@ -85,16 +85,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditBlockedBusy => '已经在制作日常了。\n做完后就能制作新的日常';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '获得了$count个积分',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => '正在准备广告';
 
   @override
@@ -362,9 +352,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageStyleRealisticDescription => '看起来像真实的物品';
 
   @override
-  String get imageStyleCreditLabel => '积分';
-
-  @override
   String imageStyleCreditRoutine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -383,6 +370,22 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '每张图片$count个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => '正在使用';
+
+  @override
+  String get imageStyleCostNoteFree => '日常文字不用积分';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '每个日常使用$count个积分',
     );
     return '$_temp0';
   }
@@ -494,35 +497,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get elumiSettingsTermsLabel => '条款及隐私政策';
 
   @override
-  String get elumiSettingsLogoutLabel => '退出登录';
-
-  @override
-  String get elumiSettingsWithdrawLabel => '注销账号';
-
-  @override
-  String get elumiSettingsLogoutTitle => '要退出登录吗？';
-
-  @override
-  String get elumiSettingsLogoutMessage => '这台设备会断开连接\n想再次使用，需要\n向监护人领取连接码';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => '没能退出登录';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '要注销账号吗？';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      '只会断开这台设备的连接\n日常和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
-
-  @override
-  String get elumiSettingsWithdrawAction => '注销';
-
-  @override
   String get inviteRejectedOnElumiDevice => '这台设备不能接受邀请\n请在监护人的设备上打开';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => '没能注销';
+  String get elumiSettingsDisconnectLabel => '断开这台设备的连接';
+
+  @override
+  String get elumiSettingsDisconnectTitle => '要断开这台设备的连接吗？';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      '日常和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
+
+  @override
+  String get elumiSettingsDisconnectAction => '断开连接';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => '没能断开连接';
 
   @override
   String get elumiSettingsExitFailedFallback => '请稍后再试';
@@ -1126,9 +1117,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinChangeFailedTitle => '没能修改密码';
 
   @override
-  String get pinChangeFailedFallback => '请稍后再试';
-
-  @override
   String get pinChangeCreatedSnack => '已设置密码';
 
   @override
@@ -1675,9 +1663,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditCardLoadFailed => '没能加载用量';
 
   @override
-  String get creditCardRetry => '再试一次';
-
-  @override
   String get creditGenerating => '正在制作日常';
 
   @override
@@ -1899,9 +1884,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get childDetailSoundFailedTitle => '没能播放声音';
 
   @override
-  String get childDetailSoundFailedFallback => '请打开设备声音后再点一次';
-
-  @override
   String get childDetailCheckLabel => '做完了';
 
   @override
@@ -1944,8 +1926,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineDoneTitle => '完成日常了！';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return '为完成了所有事情的\n$name准备的';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return '完成了所有事情的\n$name真棒';
   }
 
   @override
@@ -2035,12 +2022,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myCreditTitle => '我的积分';
-
-  @override
-  String get myCreditDisabledTitle => '目前不使用积分';
-
-  @override
-  String get myCreditDisabledBody => '不用积分也能创建日程';
 
   @override
   String get planFreeBadge => 'FREE';
@@ -2971,9 +2952,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => '更换图片方式';
-
-  @override
-  String get elumiInfoSave => '保存';
 
   @override
   String get elumiInfoSaved => '已保存';
@@ -5816,6 +5794,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeSwitchToLockScreen => '只有监护人可以更改锁屏卡片';
 
   @override
+  String get modeSwitchToDisconnect => '只有监护人可以断开设备连接';
+
+  @override
   String get guideTipActionCardsTitle => '什么是行为卡片？';
 
   @override
@@ -5903,6 +5884,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存后每$summary发送';
   }
+
+  @override
+  String get creditPurchaseReason => '购买礼包获得';
+
+  @override
+  String get feedbackLeaveTitle => '要放弃已写的意见吗？';
+
+  @override
+  String get feedbackLeaveMessage => '离开后已写的内容会消失';
+
+  @override
+  String get feedbackLeaveConfirm => '离开';
+
+  @override
+  String get feedbackLeaveStay => '继续写';
+
+  @override
+  String get inviteEnterSettingsTitle => '输入邀请码';
+
+  @override
+  String get myCreditDisabledTitle => '目前无需积分即可使用';
 
   @override
   String get consentLeaveTitle => '要用其他账号登录吗？';

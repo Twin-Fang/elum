@@ -21,7 +21,7 @@ List<RouteBase> childRoutes() => [
   GoRoute(
     path: Routes.child,
     // 홈이 태블릿 구성(가운데 열·가로 두 칸)을 직접 정한다
-    // 업데이트 권유는 이 자리에서만 (일과 진행 화면에는 띄우지 않음)
+    // 이룸이 홈은 알림 켜기만 처음 한 번 권함 (업데이트 권유는 보호자 홈에서만, #1531)
     // 보호자 화면 · 시작 화면에서 넘어오는 맥락 전환이라 fade (motion.md "시작 화면 → 홈")
     pageBuilder: (context, state) => fadePage(
       state,

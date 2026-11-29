@@ -85,16 +85,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creditBlockedBusy => '이미 일과를 만들고 있어요.\n다 만든 뒤에 새 일과를 만들 수 있어요';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '크레딧 $count개를 받았어요',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => '광고를 준비하고 있어요';
 
   @override
@@ -355,16 +345,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageStyleCharacterLabel => '만화 그림';
 
   @override
-  String get imageStyleCharacterDescription => '만화 속 아이가 직접 해 보여요';
+  String get imageStyleCharacterDescription => '만화 속 친구가 직접 해 보여요';
 
   @override
   String get imageStyleRealisticLabel => '사진 같은 그림';
 
   @override
   String get imageStyleRealisticDescription => '실제 물건처럼 보여요';
-
-  @override
-  String get imageStyleCreditLabel => '크레딧';
 
   @override
   String imageStyleCreditRoutine(int count) {
@@ -385,6 +372,22 @@ class AppLocalizationsKo extends AppLocalizations {
       count,
       locale: localeName,
       other: '그림 한 장에 $count개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => '지금 쓰는 방식';
+
+  @override
+  String get imageStyleCostNoteFree => '일과 글은 크레딧 없이 만들어요';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '일과 하나에 크레딧 $count개를 써요',
     );
     return '$_temp0';
   }
@@ -498,37 +501,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiSettingsTermsLabel => '약관 및 개인정보처리방침';
 
   @override
-  String get elumiSettingsLogoutLabel => '로그아웃';
-
-  @override
-  String get elumiSettingsWithdrawLabel => '회원탈퇴';
-
-  @override
-  String get elumiSettingsLogoutTitle => '로그아웃할까요?';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      '이 기기의 연결이 끊어져요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => '로그아웃하지 못했어요';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '회원탈퇴할까요?';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      '이 기기의 연결만 끊어져요\n일과와 별은 보호자 기기에 남고\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요';
-
-  @override
-  String get elumiSettingsWithdrawAction => '탈퇴하기';
-
-  @override
   String get inviteRejectedOnElumiDevice =>
       '이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어주세요';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => '탈퇴하지 못했어요';
+  String get elumiSettingsDisconnectLabel => '이 기기 연결 끊기';
+
+  @override
+  String get elumiSettingsDisconnectTitle => '이 기기 연결을 끊을까요?';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      '일과와 별은 보호자 기기에 남아요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요';
+
+  @override
+  String get elumiSettingsDisconnectAction => '연결 끊기';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => '연결을 끊지 못했어요';
 
   @override
   String get elumiSettingsExitFailedFallback => '잠시 후 다시 시도해주세요';
@@ -1143,9 +1133,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinChangeFailedTitle => '비밀암호를 바꾸지 못했어요';
 
   @override
-  String get pinChangeFailedFallback => '잠시 후 다시 시도해주세요';
-
-  @override
   String get pinChangeCreatedSnack => '비밀암호를 만들었어요';
 
   @override
@@ -1693,9 +1680,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creditCardLoadFailed => '사용량을 불러오지 못했어요';
 
   @override
-  String get creditCardRetry => '다시 하기';
-
-  @override
   String get creditGenerating => '일과를 만들고 있어요';
 
   @override
@@ -1921,9 +1905,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get childDetailSoundFailedTitle => '소리를 재생하지 못했어요';
 
   @override
-  String get childDetailSoundFailedFallback => '기기 소리를 켜고 다시 눌러주세요';
-
-  @override
   String get childDetailCheckLabel => '다 했어요';
 
   @override
@@ -1967,8 +1948,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineDoneTitle => '일과를 끝냈어요!';
 
   @override
-  String routineDoneMessage(String name) {
-    return '할 일을 모두 해낸\n$name를 위해 준비했어요';
+  String routineDoneMessage(String name, String batchim) {
+    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '을', 'other': '를'});
+    return '할 일을 모두 해낸\n$name$_temp0 위해 준비했어요';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '이', 'other': '가'});
+    return '할 일을 모두 해낸\n$name$_temp0 정말 멋져요';
   }
 
   @override
@@ -2058,12 +2046,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myCreditTitle => '내 크레딧';
-
-  @override
-  String get myCreditDisabledTitle => '지금은 크레딧을 쓰지 않아요';
-
-  @override
-  String get myCreditDisabledBody => '일과는 크레딧 없이 만들 수 있어요';
 
   @override
   String get planFreeBadge => 'FREE';
@@ -3006,9 +2988,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => '그림 방식 바꾸기';
-
-  @override
-  String get elumiInfoSave => '저장하기';
 
   @override
   String get elumiInfoSaved => '저장했어요';
@@ -5877,6 +5856,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeSwitchToLockScreen => '잠금화면 카드는 보호자만 바꿀 수 있어요';
 
   @override
+  String get modeSwitchToDisconnect => '기기 연결은 보호자만 끊을 수 있어요';
+
+  @override
   String get guideTipActionCardsTitle => '행동 카드란?';
 
   @override
@@ -5966,6 +5948,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '저장하면 $summary마다 보내요';
   }
+
+  @override
+  String get creditPurchaseReason => '꾸러미를 사서 받았어요';
+
+  @override
+  String get feedbackLeaveTitle => '쓴 의견을 지우고 나갈까요?';
+
+  @override
+  String get feedbackLeaveMessage => '나가면 쓴 글이 사라져요';
+
+  @override
+  String get feedbackLeaveConfirm => '나가기';
+
+  @override
+  String get feedbackLeaveStay => '계속 쓰기';
+
+  @override
+  String get inviteEnterSettingsTitle => '초대 코드 넣기';
+
+  @override
+  String get myCreditDisabledTitle => '지금은 크레딧 없이 쓸 수 있어요';
 
   @override
   String get consentLeaveTitle => '다른 계정으로 로그인할까요?';

@@ -85,16 +85,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditBlockedBusy => 'すでに日課を作っています。\n作り終わったら新しい日課を作れます';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'クレジットを$count個もらいました',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => '広告を準備しています';
 
   @override
@@ -364,9 +354,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageStyleRealisticDescription => '本物の物のように見えます';
 
   @override
-  String get imageStyleCreditLabel => 'クレジット';
-
-  @override
   String imageStyleCreditRoutine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -385,6 +372,22 @@ class AppLocalizationsJa extends AppLocalizations {
       count,
       locale: localeName,
       other: '絵1枚につき$count個',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => '使用中';
+
+  @override
+  String get imageStyleCostNoteFree => '日課の文章はクレジットなしで作れます';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '日課1つにクレジットを$count個使います',
     );
     return '$_temp0';
   }
@@ -496,36 +499,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get elumiSettingsTermsLabel => '利用規約とプライバシーポリシー';
 
   @override
-  String get elumiSettingsLogoutLabel => 'ログアウト';
-
-  @override
-  String get elumiSettingsWithdrawLabel => '退会';
-
-  @override
-  String get elumiSettingsLogoutTitle => 'ログアウトしますか？';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      'この端末の接続が切れます\nまた使うには保護者から\n接続コードをもらってください';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => 'ログアウトできませんでした';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '退会しますか？';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      'この端末の接続だけが切れます\n日課と星は保護者の端末に残ります\nまた使うには保護者から\n接続コードをもらってください';
-
-  @override
-  String get elumiSettingsWithdrawAction => '退会する';
-
-  @override
   String get inviteRejectedOnElumiDevice => 'この端末では招待を受けられません\n保護者の端末で開いてください';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => '退会できませんでした';
+  String get elumiSettingsDisconnectLabel => 'この端末の接続を切る';
+
+  @override
+  String get elumiSettingsDisconnectTitle => 'この端末の接続を切りますか？';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      '日課と星は保護者の端末に残ります\nまた使うには保護者から\n接続コードをもらってください';
+
+  @override
+  String get elumiSettingsDisconnectAction => '接続を切る';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => '接続を切れませんでした';
 
   @override
   String get elumiSettingsExitFailedFallback => 'しばらくしてからもう一度お試しください';
@@ -1134,9 +1124,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinChangeFailedTitle => 'パスコードを変更できませんでした';
 
   @override
-  String get pinChangeFailedFallback => 'しばらくしてからもう一度お試しください';
-
-  @override
   String get pinChangeCreatedSnack => 'パスコードを作りました';
 
   @override
@@ -1686,9 +1673,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditCardLoadFailed => '使用量を読み込めませんでした';
 
   @override
-  String get creditCardRetry => 'もう一度';
-
-  @override
   String get creditGenerating => '日課を作っています';
 
   @override
@@ -1911,9 +1895,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get childDetailSoundFailedTitle => '音を再生できませんでした';
 
   @override
-  String get childDetailSoundFailedFallback => '端末の音をオンにして、もう一度タップしてください';
-
-  @override
   String get childDetailCheckLabel => 'できました';
 
   @override
@@ -1956,8 +1937,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineDoneTitle => '日課が終わりました！';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return 'やることをすべてやりとげた\n$nameのために用意しました';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return 'やることをすべてやりとげた\n$name、すごいです';
   }
 
   @override
@@ -2047,12 +2033,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myCreditTitle => 'マイクレジット';
-
-  @override
-  String get myCreditDisabledTitle => '今はクレジットを使っていません';
-
-  @override
-  String get myCreditDisabledBody => 'クレジットなしで日課を作れます';
 
   @override
   String get planFreeBadge => 'FREE';
@@ -2992,9 +2972,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => '絵のスタイルを変える';
-
-  @override
-  String get elumiInfoSave => '保存する';
 
   @override
   String get elumiInfoSaved => '保存しました';
@@ -5851,6 +5828,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeSwitchToLockScreen => 'ロック画面カードは保護者だけが変更できます';
 
   @override
+  String get modeSwitchToDisconnect => '端末の接続は保護者だけが切れます';
+
+  @override
   String get guideTipActionCardsTitle => '行動カードとは？';
 
   @override
@@ -5939,6 +5919,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存すると$summaryに送ります';
   }
+
+  @override
+  String get creditPurchaseReason => 'パックを購入してもらえました';
+
+  @override
+  String get feedbackLeaveTitle => '書いた意見を消して戻りますか?';
+
+  @override
+  String get feedbackLeaveMessage => '戻ると書いた内容は消えます';
+
+  @override
+  String get feedbackLeaveConfirm => '戻る';
+
+  @override
+  String get feedbackLeaveStay => '書き続ける';
+
+  @override
+  String get inviteEnterSettingsTitle => '招待コードを入力';
+
+  @override
+  String get myCreditDisabledTitle => '今はクレジットなしで使えます';
 
   @override
   String get consentLeaveTitle => '別のアカウントでログインしますか？';

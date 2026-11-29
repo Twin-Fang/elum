@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/app_celebration.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_error_code_text.dart';
 import '../../../core/widgets/elum_sheet_action_row.dart';
 import '../../../core/widgets/elum_spinner.dart';
 
@@ -56,7 +59,7 @@ class PlanStateMessage extends StatelessWidget {
               ],
               if (errorCode != null) ...[
                 SizedBox(height: context.space.xs.h),
-                Text(errorCode, style: typo.caption.copyWith(color: colors.textSecondary)),
+                ElumErrorCodeText(errorCode, textAlign: TextAlign.start),
               ],
             ],
           ),
@@ -89,7 +92,7 @@ class PlanProgressLine extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: context.space.lg.h),
       child: Column(
         children: [
-          ElumSpinner(size: 32.w, strokeWidth: 3),
+          ElumSpinner.wait(),
           SizedBox(height: context.space.sm.h),
           Text(
             label,
@@ -98,6 +101,41 @@ class PlanProgressLine extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Pro 시작 순간: 축하 장면(왕관 루미 > 제목 > 새로 열린 혜택, 햅틱) > 주 버튼 하나 (크레딧 받은 순간과 같은 크기)
+class PlanActivatedCelebration extends StatelessWidget {
+  const PlanActivatedCelebration({
+    super.key,
+    required this.title,
+    required this.openedBenefitsText,
+    required this.buttonLabel,
+    required this.onPressed,
+  });
+
+  final String title;
+
+  /// 새로 열린 혜택 (한 줄씩)
+  final String openedBenefitsText;
+  final String buttonLabel;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppCelebration(
+          illustrationAsset: AppAssets.myPlanProLumi,
+          title: title,
+          reasonText: openedBenefitsText,
+        ),
+        SizedBox(height: context.space.lg.h),
+        ElumButton(label: buttonLabel, onPressed: onPressed),
+      ],
     );
   }
 }

@@ -45,10 +45,12 @@ class LicenseTextScreen extends StatelessWidget {
 
   Widget _buildBody(BuildContext context) {
     if (hasLoadFailed) {
-      return ElumErrorView(
-        message: context.l10n.licenseLoadFailedMessage,
-        errorCode: errorCode,
-        onRetry: onRetry,
+      return ElumStateBody(
+        child: ElumErrorView(
+          message: context.l10n.licenseLoadFailedMessage,
+          errorCode: errorCode,
+          onRetry: onRetry,
+        ),
       );
     }
     final fullText = this.fullText;

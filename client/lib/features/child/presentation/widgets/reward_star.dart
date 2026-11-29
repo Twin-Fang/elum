@@ -21,8 +21,8 @@ import '../../../../core/theme/theme_context_ext.dart';
 class RewardStar extends StatefulWidget {
   const RewardStar({super.key});
 
-  /// 큰 별이 커지는 시간. 아동 화면이라 넉넉히 둔다.
-  static const popDuration = Duration(milliseconds: 700);
+  /// 큰 별이 커지는 시간: 축하 등장 토큰 (탄성 잔진동까지 보이게 700)
+  static const popDuration = AppMotion.celebrationEntrance;
 
   /// Figma 실측 — 큰 별 209
   /// 큰 별이 차지하는 폭. **후광까지 담긴 에셋 전체 기준이다.**

@@ -4,14 +4,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/haptics/child_haptics.dart';
+import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
+import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/router/routes.dart';
-import '../../member/application/member_providers.dart';
-import '../../onboarding/application/onboarding_notifier.dart';
+import '../application/elumi_display_name.dart';
 import 'widgets/routine_done_lumi_motion.dart';
 import 'widgets/routine_done_reward_reveal.dart';
 import 'child_reward_extra.dart';
@@ -52,14 +53,11 @@ class RoutineDoneScreen extends ConsumerWidget {
     final isMotionOn =
         isMotionEnabled && !AppMotion.isReducedMotionOf(context);
 
-    // 안내 문구의 호칭: 서버 닉네임 > 온보딩 이름 > 이룸이
-    final localName = ref.watch(onboardingProvider).displayName;
-    final childName = ref
-        .watch(memberProvider)
-        .maybeWhen(
-          data: (member) => member?.nickname ?? localName,
-          orElse: () => localName,
-        );
+    // 안내 문구의 호칭: 홈과 같은 이름, 비면 `이룸이`
+    final displayName = ref.watch(elumiDisplayNameProvider).trim();
+    final childName = displayName.isEmpty
+        ? context.l10n.commonElumiName
+        : displayName;
 
     return Scaffold(
       // Figma linear-gradient(180deg, #0C0D1A 7% → #574D2B 100%)
@@ -98,8 +96,17 @@ class RoutineDoneScreen extends ConsumerWidget {
                     child: _FadeIn(
                       isMotionOn: isMotionOn,
                       delay: AppMotion.emphasis + AppMotion.sceneStagger,
+                      // 보상이 있으면 `○○을 위해 준비했어요`, 없으면 `○○이 정말 멋져요` (조사는 받침에 맞춤)
                       child: Text(
-                        context.l10n.routineDoneMessage(childName),
+                        reward == null
+                            ? context.l10n.routineDoneMessageNoReward(
+                                childName,
+                                batchimOf(childName),
+                              )
+                            : context.l10n.routineDoneMessage(
+                                childName,
+                                batchimOf(childName),
+                              ),
                         textAlign: TextAlign.center,
                         style: context.typo.cardDescription.copyWith(
                           color: colors.surface,
@@ -165,7 +172,7 @@ class RoutineDoneScreen extends ConsumerWidget {
   }
 }
 
-/// 지연 후 나타나며 살짝 올라온다. 움직임이 꺼져 있으면 바로 보여 준다.
+/// 지연 후 나타나며 살짝 올라온다 (공통 AppReveal, slow). 시험용 정지면 바로 보여 준다
 class _FadeIn extends StatelessWidget {
   const _FadeIn({
     required this.child,
@@ -180,25 +187,6 @@ class _FadeIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isMotionOn) return child;
-
-    // 전체 시간 = 지연 + 나타나는 시간(slow). 지연만큼 기다렸다가 slow 동안 나타난다.
-    final totalDuration = delay + AppMotion.slow;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: totalDuration,
-      curve: Interval(
-        delay.inMilliseconds / totalDuration.inMilliseconds,
-        1,
-        curve: AppMotion.entry,
-      ),
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, (1 - t) * 16),
-          child: child,
-        ),
-      ),
-      child: child,
-    );
+    return AppReveal(delay: delay, duration: AppMotion.slow, child: child);
   }
 }

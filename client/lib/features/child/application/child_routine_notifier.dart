@@ -126,11 +126,23 @@ class ChildRoutineNotifier extends Notifier<ChildRoutineState> {
   }
 
   /// 위젯에서 체크한 카드 반영: 이미 체크됐으면 건너뜀 (토글 아님, #1465 2단계) · 반영했으면 true
+  /// 이 체크로 일과가 끝나면 축하 대기에 넣음 ([takePendingCelebration], #1531)
   bool markCheckedFromWidget({required Routine routine, required ActionCard card}) {
     if (state.isChecked(routine.id, card)) return false;
     toggle(routine: routine, card: card);
+    // 앱 밖에서 일과를 끝냄: 앱에서 그 일과를 열 때 일과완료 화면 한 번
+    final completed = state.progress[routine.id]?.completed ?? const <String>{};
+    if (_isEveryCardCompleted(routine, completed)) {
+      _pendingCelebrationRoutineIds.add(routine.id);
+    }
     return true;
   }
+
+  /// 위젯·잠금화면 체크로 끝나 아직 축하를 못 본 일과 (앱이 떠 있는 동안만 기억)
+  final Set<String> _pendingCelebrationRoutineIds = {};
+
+  /// 못 본 축하가 있으면 꺼내며 true (한 번만)
+  bool takePendingCelebration(String routineId) => _pendingCelebrationRoutineIds.remove(routineId);
 
   bool _isEveryCardCompleted(Routine routine, Set<String> completedCardIds) =>
       routine.steps.isNotEmpty &&

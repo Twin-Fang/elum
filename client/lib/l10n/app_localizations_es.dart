@@ -86,17 +86,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ya se está creando una rutina.\nPodrás crear otra cuando termine';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Recibiste $count créditos',
-      one: 'Recibiste $count crédito',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => 'Preparando el anuncio';
 
   @override
@@ -383,9 +372,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get imageStyleRealisticDescription => 'Parecen cosas de verdad';
 
   @override
-  String get imageStyleCreditLabel => 'Créditos';
-
-  @override
   String imageStyleCreditRoutine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -407,6 +393,23 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: '$count por imagen',
       one: '$count por imagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => 'En uso';
+
+  @override
+  String get imageStyleCostNoteFree => 'El texto de la rutina no usa créditos';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada rutina usa $count créditos',
+      one: 'Cada rutina usa 1 crédito',
     );
     return '$_temp0';
   }
@@ -534,37 +537,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get elumiSettingsTermsLabel => 'Términos y política de privacidad';
 
   @override
-  String get elumiSettingsLogoutLabel => 'Cerrar sesión';
-
-  @override
-  String get elumiSettingsWithdrawLabel => 'Eliminar cuenta';
-
-  @override
-  String get elumiSettingsLogoutTitle => '¿Cerrar sesión?';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      'Este dispositivo se desconectará\nPara volver a usarlo, pide\nun código de conexión a un tutor';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => 'No se pudo cerrar la sesión';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '¿Eliminar tu cuenta?';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      'Solo se desconecta este dispositivo\nLas rutinas y las estrellas se quedan en el dispositivo del tutor\nPara volver a usarlo, pide\nun código de conexión a un tutor';
-
-  @override
-  String get elumiSettingsWithdrawAction => 'Eliminar cuenta';
-
-  @override
   String get inviteRejectedOnElumiDevice =>
       'Este dispositivo no puede aceptar invitaciones\nÁbrelo en el dispositivo de un tutor';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => 'No se pudo eliminar la cuenta';
+  String get elumiSettingsDisconnectLabel => 'Desconectar este dispositivo';
+
+  @override
+  String get elumiSettingsDisconnectTitle => '¿Desconectar este dispositivo?';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      'Las rutinas y las estrellas se quedan en el dispositivo del tutor\nPara volver a usarlo, pide\nun código de conexión a un tutor';
+
+  @override
+  String get elumiSettingsDisconnectAction => 'Desconectar';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => 'No se pudo desconectar';
 
   @override
   String get elumiSettingsExitFailedFallback =>
@@ -1245,9 +1235,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pinChangeFailedTitle => 'No se pudo cambiar la contraseña';
 
   @override
-  String get pinChangeFailedFallback => 'Inténtalo de nuevo en un momento';
-
-  @override
   String get pinChangeCreatedSnack => 'Creaste la contraseña';
 
   @override
@@ -1832,9 +1819,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get creditCardLoadFailed => 'No se pudo cargar el uso';
 
   @override
-  String get creditCardRetry => 'Reintentar';
-
-  @override
   String get creditGenerating => 'Creando la rutina';
 
   @override
@@ -2075,10 +2059,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get childDetailSoundFailedTitle => 'No se pudo reproducir el sonido';
 
   @override
-  String get childDetailSoundFailedFallback =>
-      'Activa el sonido del dispositivo y toca otra vez';
-
-  @override
   String get childDetailCheckLabel => '¡Lo hice!';
 
   @override
@@ -2121,8 +2101,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineDoneTitle => '¡Rutina terminada!';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return 'Preparado para $name,\nque lo terminó todo';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return '$name lo terminó todo.\n¡Genial!';
   }
 
   @override
@@ -2220,12 +2205,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myCreditTitle => 'Mis créditos';
-
-  @override
-  String get myCreditDisabledTitle => 'Ahora no se usan créditos';
-
-  @override
-  String get myCreditDisabledBody => 'Puedes crear rutinas sin créditos';
 
   @override
   String get planFreeBadge => 'FREE';
@@ -3227,9 +3206,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => 'Cambiar el estilo de imagen';
-
-  @override
-  String get elumiInfoSave => 'Guardar';
 
   @override
   String get elumiInfoSaved => 'Guardado';
@@ -6307,6 +6283,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solo un tutor puede cambiar la tarjeta de la pantalla de bloqueo';
 
   @override
+  String get modeSwitchToDisconnect =>
+      'Solo un tutor puede desconectar este dispositivo';
+
+  @override
   String get guideTipActionCardsTitle => '¿Qué son las tarjetas de acción?';
 
   @override
@@ -6403,6 +6383,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return 'Al guardar, se envía: $summary';
   }
+
+  @override
+  String get creditPurchaseReason => 'Por comprar el paquete';
+
+  @override
+  String get feedbackLeaveTitle => '¿Descartar tu opinión?';
+
+  @override
+  String get feedbackLeaveMessage => 'Se perderá lo que escribiste';
+
+  @override
+  String get feedbackLeaveConfirm => 'Salir';
+
+  @override
+  String get feedbackLeaveStay => 'Seguir escribiendo';
+
+  @override
+  String get inviteEnterSettingsTitle => 'Introducir código de invitación';
+
+  @override
+  String get myCreditDisabledTitle => 'Ahora no necesitas créditos';
 
   @override
   String get consentLeaveTitle => '¿Iniciar sesión con otra cuenta?';

@@ -7,7 +7,7 @@ import '../../../../core/logger/app_logger.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
-import '../../../../core/widgets/elum_spinner.dart';
+import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../shared/utils/open_notice_link.dart';
 import '../../application/guide_tip_controller.dart';
 import '../../domain/guide_tip.dart';
@@ -110,10 +110,12 @@ class _GuideArticleScreenState extends State<GuideArticleScreen> {
       horizontalPadding: 0,
       child: Stack(
         children: [
-          if (controller != null && !_hasFailed) WebViewWidget(controller: controller),
-          if (_isLoading) const Center(child: ElumSpinner()),
+          // 불러오는 동안 웹뷰를 가림: 사이트 머리 줄은 다 불러온 뒤 숨겨져 그 전에 잠깐 보임
+          if (controller != null && !_hasFailed)
+            Opacity(opacity: _isLoading ? 0 : 1, child: WebViewWidget(controller: controller)),
+          if (_isLoading) const ElumStateBody.loading(),
           if (_hasFailed)
-            Center(
+            ElumStateBody(
               child: ElumErrorView(
                 message: l10n.guideTipOpenFailed,
                 errorCode: guideTipOpenFailedCode,

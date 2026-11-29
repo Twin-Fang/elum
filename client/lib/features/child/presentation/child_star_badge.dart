@@ -11,6 +11,9 @@ class ChildStarBadge extends StatelessWidget {
 
   final int count;
 
+  /// 숫자가 줄어들기 시작하는 좌우 여백 (별 폭 50 기준)
+  static const _numberInset = 8.0;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -21,12 +24,22 @@ class ChildStarBadge extends StatelessWidget {
         children: [
           SvgPicture.asset(AppAssets.starBadge, width: 50.w, height: 48.w),
           Padding(
-            // 별 무게중심이 약간 위라 숫자를 살짝 내린다 (Figma y=91-74=17)
-            padding: EdgeInsets.only(top: 4.h),
-            child: Text(
-              '$count',
-              style: context.typo.subtitle.copyWith(
-                color: context.colors.starCount,
+            // 별 무게중심이 약간 위라 숫자를 살짝 내린다 (Figma y=91-74=17). 좌우는 별 뾰족한 끝 안쪽까지만
+            padding: EdgeInsets.fromLTRB(
+              _numberInset.w,
+              4.h,
+              _numberInset.w,
+              0,
+            ),
+            // 세 자리 이상·큰 글씨에서도 별 안에 들게 한 덩어리로 줄인다
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                '$count',
+                maxLines: 1,
+                style: context.typo.subtitle.copyWith(
+                  color: context.colors.starCount,
+                ),
               ),
             ),
           ),

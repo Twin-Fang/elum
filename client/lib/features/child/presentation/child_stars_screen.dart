@@ -7,9 +7,12 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
+import '../../../core/theme/app_motion.dart';
+import '../../../core/widgets/app_count_up.dart';
+import '../../../core/widgets/app_pop_in.dart';
+import '../../../core/widgets/elum_back_button.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../member/application/member_providers.dart';
-import '../../../core/widgets/elum_back_button.dart';
 
 /// Figma `아이_별`(364:8219) — 지금까지 모은 별을 보여준다.
 ///
@@ -46,8 +49,11 @@ class ChildStarsScreen extends ConsumerWidget {
   static const _backIcon = 24.0;
 
   /// 이룸이가 누르는 화면이라 그림보다 훨씬 넓게 받는다 (아동 모드 규칙 64).
-  /// 자리는 24 그대로 두고 그 위로만 덮어, 다른 요소를 밀지 않는다.
+  /// 누를 자리를 그림 둘레로 실제로 키운다 — 24 상자 밖으로 넘친 부분은 눌리지 않는다.
   static const _backTouch = 64.0;
+
+  /// 누를 자리가 그림보다 한쪽에 넓은 폭 ((64 - 24) / 2)
+  static const _backTouchOverhang = (_backTouch - _backIcon) / 2;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -75,12 +81,14 @@ class ChildStarsScreen extends ConsumerWidget {
                   width: star.size.w,
                 ),
               ),
-            // 가운데 큰 별 — 후광·그림자·안쪽 하이라이트가 모두 에셋에 들어 있다.
+            // 가운데 큰 별 — 후광·그림자·안쪽 하이라이트가 모두 에셋에 들어 있다. 들어오면 톡 튐
             Positioned(
               left: _bigStar.x.w,
               top: _bigStar.y.h,
               // 작은 별과 같은 이유로 높이를 주지 않는다 — 에셋이 264×255다.
-              child: Image.asset(AppAssets.starBig, width: _bigStar.size.w),
+              child: AppPopIn(
+                child: Image.asset(AppAssets.starBig, width: _bigStar.size.w),
+              ),
             ),
             // 누적 개수 (Figma y=481 · 80/w800 · 노랑에서 흰색으로)
             Positioned(
@@ -94,8 +102,12 @@ class ChildStarsScreen extends ConsumerWidget {
                     colors: [colors.starsNumberStart, colors.surface],
                     stops: const [0.14, 1],
                   ).createShader(bounds),
-                  child: Text(
-                    '$stars',
+                  // 0 > 모은 수로 세며 올라감 (별이 자리 잡은 뒤)
+                  child: AppCountUp(
+                    from: 0,
+                    to: stars,
+                    delay: AppMotion.normal,
+                    format: (value) => '$value',
                     style: context.typo.starsCount.copyWith(
                       color: colors.surface,
                     ),
@@ -116,25 +128,17 @@ class ChildStarsScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            // 뒤로가기 (Figma x=24 · y=87)
+            // 뒤로가기 (Figma 그림 x=24 · y=87): 누를 자리 64 를 그림 둘레로 둔다
             Positioned(
-              left: 24.w,
-              top: 87.h,
-              child: SizedBox(
-                width: _backIcon.w,
-                height: _backIcon.w,
-                child: OverflowBox(
-                  maxWidth: _backTouch.w,
-                  maxHeight: _backTouch.w,
-                  child: ElumBackButton(
-                    onTap: () {
-                      playChildHaptic(context, ChildHapticKind.tap);
-                      context.popOrHome();
-                    },
-                    color: colors.surface,
-                    touchSize: _backTouch,
-                  ),
-                ),
+              left: (24 - _backTouchOverhang).w,
+              top: 87.h - _backTouchOverhang.w,
+              child: ElumBackButton(
+                onTap: () {
+                  playChildHaptic(context, ChildHapticKind.tap);
+                  context.popOrHome();
+                },
+                color: colors.surface,
+                touchSize: _backTouch,
               ),
             ),
           ],
