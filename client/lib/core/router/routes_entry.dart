@@ -74,8 +74,14 @@ List<RouteBase> entryRoutes() => [
   // 초대 코드 넣기 — 새로 가입한 보호자가 이룸이 등록 대신 들어온다.
   GoRoute(
     path: Routes.inviteEnter,
-    pageBuilder: (context, state) =>
-        slidePage(state, const InviteEnterScreen()),
+    pageBuilder: (context, state) => slidePage(
+      state,
+      InviteEnterScreen(
+        // 설정에서 연 것만 설정 계열 머리 (온보딩 · 초대 링크는 온보딩 머리)
+        isOpenedFromSettings:
+            state.uri.queryParameters[Routes.inviteEnterFromQuery] == Routes.inviteEnterFromSettingsValue,
+      ),
+    ),
   ),
   GoRoute(
     path: Routes.onboardingImageStyle,

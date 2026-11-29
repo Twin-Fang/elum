@@ -322,7 +322,7 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           ),
           PeopleActionRow(
             label: context.l10n.guardiansEnterCodeAction,
-            onTap: busy ? null : () => context.push(Routes.inviteEnter),
+            onTap: busy ? null : () => context.push(Routes.inviteEnterFromSettings),
           ),
         ],
       ),

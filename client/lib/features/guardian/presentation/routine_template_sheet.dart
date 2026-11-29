@@ -8,6 +8,7 @@ import '../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../domain/routine_template.dart';
 import '../domain/routine_template_catalog.dart';
+import '../../../core/widgets/elum_choice_chip.dart';
 
 /// 예시 일과 시트 (#777): 카테고리 고르기 > 예시 고르기 > 고른 예시를 돌려준다
 ///
@@ -82,7 +83,7 @@ class _RoutineTemplateSheetState extends State<RoutineTemplateSheet> {
               child: Row(
                 children: [
                   for (final category in RoutineTemplateCategory.values) ...[
-                    _CategoryChip(
+                    ElumChoiceChip(
                       key: RoutineTemplateSheet.categoryKey(category),
                       label: category.labelOf(l10n),
                       isSelected: category == _category,
@@ -124,45 +125,6 @@ class _RoutineTemplateSheetState extends State<RoutineTemplateSheet> {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// 카테고리 칩: 고른 것은 진한 바탕
-class _CategoryChip extends StatelessWidget {
-  const _CategoryChip({
-    super.key,
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Semantics(
-      selected: isSelected,
-      button: true,
-      child: AppPressable(
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-          decoration: BoxDecoration(
-            color: isSelected ? colors.textPrimary : colors.editChipBg,
-            borderRadius: BorderRadius.circular(context.space.cardRadius),
-          ),
-          child: Text(
-            label,
-            style: context.typo.chipLabel.copyWith(
-              color: isSelected ? colors.surface : colors.textPrimary,
-            ),
-          ),
         ),
       ),
     );

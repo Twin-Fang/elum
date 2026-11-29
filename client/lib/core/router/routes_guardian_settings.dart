@@ -161,7 +161,12 @@ List<RouteBase> guardianSettingsRoutes() => [
   ),
   GoRoute(
     path: Routes.guardianMyCredit,
-    pageBuilder: (context, state) => slidePage(state, const MyCreditScreen()),
+    // 카드 묶음 화면이라 태블릿에서는 폭 상한(560) 가운데 열 하나
+    pageBuilder: (context, state) => slidePage(
+      state,
+      const MyCreditScreen(),
+      layoutKind: ScreenLayoutKind.contentColumn,
+    ),
   ),
   GoRoute(
     path: Routes.guardianCreditHistory,
