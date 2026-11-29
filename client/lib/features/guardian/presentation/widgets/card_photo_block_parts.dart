@@ -28,43 +28,21 @@ class _Overlay extends StatelessWidget {
   }
 }
 
-/// 진행 중 덮개 (올리는 중 · 다시 그리는 중): 그림을 흐리게 비추고 빛줄기 + (그리는 중) 민트 반짝이 + 아래 글
+/// 진행 중 덮개 (올리는 중 · 다시 그리는 중): 흐린 그림 + 빛줄기 + 가운데 작은 보석(공용 기다림) + 진행 글
 class _ProgressOverlay extends StatelessWidget {
-  const _ProgressOverlay({required this.message, required this.isDrawing});
+  const _ProgressOverlay({required this.message});
 
   final String message;
 
-  /// AI 가 그리는 중 (반짝이). 사진 올리기는 작은 스피너
-  final bool isDrawing;
-
   /// 그림이 비치는 정도 (흰 판 55%)
   static const _veilOpacity = 0.55;
-  static const _textPaddingH = 8.0;
-  static const _textPaddingV = 10.0;
+  static const _gemToText = 4.0;
+  static const _paddingAll = 8.0;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final space = context.space;
-    final caption = Padding(
-      padding: EdgeInsets.symmetric(horizontal: _textPaddingH.w, vertical: _textPaddingV.h),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (!isDrawing) ...[
-              ElumSpinner(size: 16.w, strokeWidth: 2, color: colors.textPrimary),
-              SizedBox(width: space.xs.w),
-            ],
-            Text(
-              message,
-              style: context.typo.body.copyWith(color: colors.textPrimary, fontWeight: FontWeight.w600),
-            ),
-          ],
-        ),
-      ),
-    );
     return Positioned.fill(
       child: ClipRRect(
         borderRadius: BorderRadius.circular(space.xs),
@@ -74,7 +52,28 @@ class _ProgressOverlay extends StatelessWidget {
           child: Semantics(
             liveRegion: true,
             label: message,
-            child: ExcludeSemantics(child: CardDrawingProgress(hasSparkles: isDrawing, child: caption)),
+            child: ExcludeSemantics(
+              child: CardPictureShineSweep(
+                child: Padding(
+                  padding: EdgeInsets.all(_paddingAll.w),
+                  // 글자를 키워도 그림 칸 밖으로 넘치지 않게 줄임
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        GemLoadingCenterpiece.compact(),
+                        SizedBox(height: _gemToText.h),
+                        Text(
+                          message,
+                          style: context.typo.body.copyWith(color: colors.textPrimary, fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),

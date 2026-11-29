@@ -6,6 +6,7 @@ import '../../../core/network/app_failure.dart';
 import '../../../core/network/server_error_code.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/widgets/elum_dialog.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/routine.dart';
@@ -217,7 +218,7 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
     final l10n = context.l10n;
     final sentIds = ref.read(sentTodaySourceIdsProvider);
     if (entry.routines.every((routine) => sentIds.contains(routine.id))) {
-      showElumToast(context, l10n.routineGroupAllSentAlready);
+      showElumToast(context, l10n.routineGroupAllSentAlready, state: ElumStateKind.info);
       return;
     }
     final sendAttempt = await runBusy(() => _groups.sendToday(entry.group));
@@ -230,7 +231,7 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
     if (sendAttempt.failure?.server?.code ==
         ServerErrorCode.routineAlreadySentToday) {
       ref.refreshRoutines();
-      showElumToast(context, l10n.routineGroupAllSentAlready);
+      showElumToast(context, l10n.routineGroupAllSentAlready, state: ElumStateKind.info);
       return;
     }
     await showFailure(

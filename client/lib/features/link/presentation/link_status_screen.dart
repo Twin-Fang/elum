@@ -17,6 +17,7 @@ import '../domain/link_status.dart';
 import 'widgets/link_device_group.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
@@ -97,11 +98,12 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
     // 끊었거나 이미 끊겨 있었다 — 어느 쪽이든 보호자가 원한 상태다. 목록을 다시 받아 보여준다.
     ref.invalidate(linkStatusProvider);
     if (!mounted) return;
+    final isRevokedNow = result.outcome == RevokeOutcome.done;
+    // 이번에 끊음 성공, 이미 끊겨 있었음 안내
     showElumToast(
       context,
-      result.outcome == RevokeOutcome.done
-          ? l10n.linkStatusRevoked
-          : l10n.linkStatusAlreadyRevoked,
+      isRevokedNow ? l10n.linkStatusRevoked : l10n.linkStatusAlreadyRevoked,
+      state: isRevokedNow ? ElumStateKind.success : ElumStateKind.info,
     );
     // 남은 휴대폰이 없으면 설정으로 돌아간다 — 설정 줄이 `연결하기`로 되돌아가 있다.
     final remaining = await ref.read(linkStatusProvider.future);

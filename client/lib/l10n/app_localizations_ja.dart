@@ -1172,8 +1172,56 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rewardWhyTitle => 'ごほうびはなぜ必要ですか？';
 
   @override
-  String get rewardWhyMessage =>
-      '日課のあとに楽しみがあると、Elumiは最後までやりとげる力がわきます。\n1か月後のプレゼントより、今日すぐあげられる小さなものがよく効きます。\n決めなくても日課は作れます。';
+  String get rewardWhyDescription => '終えるといいことがあるとわかると、次もやりたくなります';
+
+  @override
+  String get rewardWhyJourneyTitle => '目標は、ごほうびがなくても自分でできることです';
+
+  @override
+  String get rewardWhyJourneyReward => 'ごほうび';
+
+  @override
+  String get rewardWhyJourneyRewardWhen => 'はじめは';
+
+  @override
+  String get rewardWhyJourneyPraise => 'ほめる';
+
+  @override
+  String get rewardWhyJourneyPraiseWhen => '慣れてきたら';
+
+  @override
+  String get rewardWhyJourneySelf => '自分で';
+
+  @override
+  String get rewardWhyJourneySelfWhen => 'できた喜びで';
+
+  @override
+  String get rewardWhyStepsTitle => 'こうするとうまくいきます';
+
+  @override
+  String get rewardWhyStepRightAwayTitle => '終わったらすぐ';
+
+  @override
+  String get rewardWhyStepRightAwayBody =>
+      '約束した日課が終わったらすぐにあげます。遅れると、なぜもらえたのか忘れてしまいます';
+
+  @override
+  String get rewardWhyStepSmallTitle => '小さく、こまめに';
+
+  @override
+  String get rewardWhyStepSmallBody => '1か月後のプレゼントより、今日あげられる小さなものがよく効きます';
+
+  @override
+  String get rewardWhyStepPraiseTitle => 'だんだんほめ言葉へ';
+
+  @override
+  String get rewardWhyStepPraiseBody => 'あげるたびにほめ言葉もそえます。慣れてきたら、ごほうびを少しずつ減らします';
+
+  @override
+  String get rewardWhyOptionalNote => '決めなくても日課は作れます';
+
+  @override
+  String get rewardWhyConfirm => 'わかりました';
 
   @override
   String get rewardHeadlineTitle => '日課が終わったら\nどんなごほうびをあげますか？';
@@ -3916,12 +3964,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planRestoreNothing => '復元できるサブスクリプションがありません';
 
   @override
-  String get planRestoreNothingHintApple =>
-      '購入したときのApple IDでこの端末にログインしているか確認してください。elumにも購入したときと同じ方法でログインする必要があります';
+  String get planRestoreNothingCheckTitle => '次を確認してください';
 
   @override
-  String get planRestoreNothingHintGoogle =>
-      '購入したときのGoogleアカウントでPlayストアにログインしているか確認してください。elumにも購入したときと同じ方法でログインする必要があります';
+  String get planRestoreNothingStepApple => '購入したときのApple IDでこの端末にログインします';
+
+  @override
+  String get planRestoreNothingStepGoogle =>
+      '購入したときのGoogleアカウントでPlayストアにログインします';
+
+  @override
+  String get planRestoreNothingStepSameLogin => 'elumにも購入したときと同じ方法でログインします';
 
   @override
   String get planRestoreFailedTitle => '購入を復元できませんでした';
@@ -5492,8 +5545,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingDeviceUsageLater => 'あとで';
 
   @override
-  String get onboardingDeviceUsageReturnHint =>
-      '保護者画面に戻るときは右上のキャラクターをタップして暗証番号を入力します';
+  String get onboardingDeviceUsageReturnTitle => '保護者画面に戻るときは';
+
+  @override
+  String get onboardingDeviceUsageReturnStepCharacter => '右上のキャラクターをタップします';
+
+  @override
+  String get onboardingDeviceUsageReturnStepPin => '暗証番号を入力します';
 
   @override
   String get homeNextStepMakeTitle => '最初の日課を作ってみましょう';

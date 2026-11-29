@@ -14,7 +14,7 @@ import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
-import '../../../../core/widgets/elum_spinner.dart';
+import '../../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/show_failure.dart';
@@ -156,7 +156,7 @@ class _CardExportScreenState extends ConsumerState<CardExportScreen> {
     final pictures = picturesAsync.value;
     if (pictures == null && !picturesAsync.hasError) {
       return Column(children: [
-        ElumSpinner(size: 32.w, strokeWidth: 3),
+        GemLoadingCenterpiece.compact(),
         SizedBox(height: 12.h),
         Text(l10n.cardExportPreparing, style: context.typo.body.copyWith(color: colors.textSecondary)),
       ]);

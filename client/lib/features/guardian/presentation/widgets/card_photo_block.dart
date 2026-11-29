@@ -21,10 +21,10 @@ import 'card_edit_chip.dart';
 import 'card_image.dart';
 import 'card_photo_permission_screen.dart';
 import 'card_photo_source_sheet.dart';
-import 'card_drawing_progress.dart';
+import 'card_picture_shine_sweep.dart';
 import 'card_redraw_flow.dart';
 import 'default_card_art.dart';
-import '../../../../core/widgets/elum_spinner.dart';
+import '../../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../../core/widgets/show_failure.dart';
 
 part 'card_photo_block_parts.dart';
@@ -369,10 +369,9 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
                     ),
                     // 기다림 덮개는 그림 칸 위에만 (흐린 그림 + 빛줄기)
                     if (_phase == _Phase.uploading)
-                      _ProgressOverlay(message: context.l10n.cardPhotoUploading, isDrawing: false),
+                      _ProgressOverlay(message: context.l10n.cardPhotoUploading),
                     if (_phase == _Phase.regenerating)
                       _ProgressOverlay(
-                        isDrawing: true,
                         message: _isDrawingFirstPicture
                             ? context.l10n.cardFirstDrawInProgress
                             : context.l10n.cardRegenerateInProgress,

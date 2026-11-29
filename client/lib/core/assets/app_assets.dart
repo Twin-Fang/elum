@@ -56,21 +56,6 @@ abstract final class AppAssets {
   // 구글 G 로고 (공식 4색). 로그인 버튼엔 없고 내 정보 가입 방법 배지에만 씀 (#849)
   static const loginGoogle = '$_loginIcons/google.svg';
 
-  /// 공통 팝업의 성공 아이콘 (40×40 원 + 흰 체크). Figma `채크_라운드`(726:4882).
-  /// 원과 체크가 한 파일에 있어 크기만 바꿔 쓰면 된다.
-  static const dialogCheck = 'assets/icon/dialog/check_round.svg';
-
-  /// 공통 팝업의 삭제 아이콘 (40×40 붉은 원 + 흰 휴지통). Figma 931:4877.
-  ///
-  /// 이미 저장된 것을 지울 때만 쓴다. 그 밖의 주의·실패는 [dialogAlert] 다.
-  static const dialogTrash = 'assets/icon/dialog/trash_round.svg';
-
-  /// 주의·실패 팝업 — 붉은 원에 느낌표 (Figma `팝업` 1045:5212 · 1045:5098).
-  ///
-  /// 로그아웃·회원탈퇴·모든 실패가 같은 아이콘을 쓴다. 이룸이 화면도 같다 —
-  /// 시안에 노란 경고가 없다.
-  static const dialogAlert = 'assets/icon/dialog/alert_round.svg';
-
   /// 보호자 하단 바 아이콘 4개 (Flaticon bold rounded, 시안 `네비게이션바` 1666:7082, #835).
   /// 한 가지 색(#242634)으로 받아 두고 고른 칸 · 아닌 칸 색은 코드에서 입힌다
   static const _navIcons = 'assets/icon/nav';
@@ -195,6 +180,11 @@ abstract final class AppAssets {
 
   /// 일과 완료 화면 보상 선물 상자 (이미지 하네스 3D, 소개 사이트 보상 칸과 같은 그림)
   static const rewardGift = '$_images/reward_gift.png';
+
+  /// 보상 안내 시트 단계 그림 3장 (이미지 하네스 3D 256, #1550): 끝나면 바로 · 작게 자주 · 칭찬
+  static const rewardWhyRightAway = '$_images/reward_why_right_away.png';
+  static const rewardWhySmallOften = '$_images/reward_why_small_often.png';
+  static const rewardWhyPraise = '$_images/reward_why_praise.png';
 
   /// 일과 카드 생성 실패 화면의 루미 (빈 카드를 들고 고개를 기울임, 투명 배경).
   static const cardCreationFailedLumi = '$_images/card_creation_failed_lumi.png';
@@ -497,6 +487,12 @@ abstract final class AppAssets {
   static const abaTileHelp = '$_images/aba_tile_help.png';
   static const abaTileReward = '$_images/aba_tile_reward.png';
 
+  // --- 3D 상태 아이콘 (#1551): 256×256 투명 PNG, 원판 + 도톰한 흰 기호. 쓰는 곳: ElumStateIcon, ElumDialog
+  static const stateSuccess = '$_images/state_success.png';
+  static const stateFailure = '$_images/state_failure.png';
+  static const stateInfo = '$_images/state_info.png';
+  static const stateDelete = '$_images/state_delete.png';
+
   // --- 3D 그림 세트 (#1407, 이미지 하네스 docs/image-harness · 루미 규칙) ---
   // 빈 상태 6 · 축하 4: 512×512 투명 PNG / 기능 아이콘 12: 256×256 투명 PNG
   // 쓰는 곳: ElumInfoCard · ElumHighlight · AppCelebration (화면 적용은 개편 단계 1~5)
@@ -540,6 +536,8 @@ abstract final class AppAssets {
   static const featureIconDraft = '$_images/feature_icon_draft.png';
   static const featureIconHidden = '$_images/feature_icon_hidden.png';
   static const featureIconSwitchElumi = '$_images/feature_icon_switch_elumi.png';
+  static const featureIconName = '$_images/feature_icon_name.png';
+  static const featureIconCharacter = '$_images/feature_icon_character.png';
 
   /// 세트 목록 (개발자 도구 그림 미리 보기가 차례로 펼침)
   static const emptyStateIllustrations = [emptyStateNoRoutines, emptyStateNotLinked, emptyStateReportWeek, emptyStateNoNotifications, emptyStateError, emptyStateOffline];
@@ -550,6 +548,6 @@ abstract final class AppAssets {
     featureIconFeedbackResolved, featureIconPin, featureIconImageStyle, featureIconAiMemory,
     featureIconVibration, featureIconPraiseSound, featureIconScreenAwake, featureIconDocument, featureIconFeedback,
     featureIconLicense, featureIconAppInfo, featureIconLogout, featureIconPeople, featureIconDraft, featureIconHidden,
-    featureIconSwitchElumi,
+    featureIconSwitchElumi, featureIconName, featureIconCharacter,
   ];
 }

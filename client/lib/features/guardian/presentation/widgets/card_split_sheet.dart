@@ -9,10 +9,10 @@ import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_sheet_action_row.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
+import '../../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../subscription/application/plan_paywall_entry.dart';
 import '../../application/card_split_controller.dart';
 import '../../domain/card_split.dart';
-import 'card_drawing_progress.dart';
 
 /// 화면 오류 코드 (서버 코드가 없을 때)
 const cardSplitErrorCode = 'E-CARD-SPLIT';
@@ -144,20 +144,19 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
       child: Semantics(
         // 낭독기가 진행 상황을 바로 읽음
         liveRegion: true,
-        // AI 가 나누는 중: 그림 칸 기다림과 같은 민트 반짝이 + 아래 글 (가운데가 비지 않게)
-        child: SizedBox(
-          height: _loadingHeight.h,
-          child: CardDrawingProgress(
-            hasSparkles: true,
-            child: Text(context.l10n.cardSplitLoading, style: context.typo.body.copyWith(color: colors.textPrimary)),
-          ),
+        // AI 가 나누는 중: 다른 기다림과 같은 작은 보석 + 아래 글 (가운데가 비지 않게)
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            GemLoadingCenterpiece.compact(),
+            SizedBox(height: context.space.sm.h),
+            Text(context.l10n.cardSplitLoading, style: context.typo.body.copyWith(color: colors.textPrimary)),
+            SizedBox(height: context.space.md.h),
+          ],
         ),
       ),
     );
   }
-
-  /// 기다림 칸 높이 (반짝이 + 글)
-  static const _loadingHeight = 140.0;
 
   Widget _suggestedFrame(BuildContext context) {
     final l10n = context.l10n;
