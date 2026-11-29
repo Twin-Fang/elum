@@ -540,6 +540,8 @@ abstract final class AppAssets {
   static const featureIconDraft = '$_images/feature_icon_draft.png';
   static const featureIconHidden = '$_images/feature_icon_hidden.png';
   static const featureIconSwitchElumi = '$_images/feature_icon_switch_elumi.png';
+  static const featureIconName = '$_images/feature_icon_name.png';
+  static const featureIconCharacter = '$_images/feature_icon_character.png';
 
   /// 세트 목록 (개발자 도구 그림 미리 보기가 차례로 펼침)
   static const emptyStateIllustrations = [emptyStateNoRoutines, emptyStateNotLinked, emptyStateReportWeek, emptyStateNoNotifications, emptyStateError, emptyStateOffline];
@@ -550,6 +552,6 @@ abstract final class AppAssets {
     featureIconFeedbackResolved, featureIconPin, featureIconImageStyle, featureIconAiMemory,
     featureIconVibration, featureIconPraiseSound, featureIconScreenAwake, featureIconDocument, featureIconFeedback,
     featureIconLicense, featureIconAppInfo, featureIconLogout, featureIconPeople, featureIconDraft, featureIconHidden,
-    featureIconSwitchElumi,
+    featureIconSwitchElumi, featureIconName, featureIconCharacter,
   ];
 }
