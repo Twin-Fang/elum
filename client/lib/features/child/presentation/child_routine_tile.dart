@@ -91,7 +91,10 @@ class ChildRoutineTile extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: context.typo.body.copyWith(
-                                color: Colors.black.withValues(alpha: 0.7),
+                                // 시안 검정 70% > 본문 색 토큰 70% (다크에서도 읽힘)
+                                color: colors.textPrimary.withValues(
+                                  alpha: 0.7,
+                                ),
                               ),
                             ),
                           ),
@@ -103,7 +106,8 @@ class ChildRoutineTile extends StatelessWidget {
               ),
             ),
             SizedBox(width: space.xs),
-            RoutineProgressRing(progress: progress),
+            // 숫자 없이 채움만 (이룸이 화면은 그림이 먼저)
+            RoutineProgressRing(progress: progress, isPercentVisible: false),
             SizedBox(width: space.xs),
             // 아래 방향 원본을 반시계 90° 돌려 `>`로 만든다
             Transform.rotate(

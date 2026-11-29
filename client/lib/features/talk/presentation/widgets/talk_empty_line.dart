@@ -5,7 +5,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_reveal.dart';
 
 /// 이야기 빈 상태 줄 (홈 빈 상태 결 217:2655 — 361×68 웜그레이 r20): 그림·버튼 없이 글만, 목록 첫 줄 자리
-/// 피드 0건 · 내려간 글 · 숨긴 보호자 0명이 함께 쓴다
+/// 피드 0건 · 내려간 글 · 댓글 0건이 함께 쓴다 (화면 한 장 빈 상태는 ElumEmptyState)
 class TalkEmptyLine extends StatelessWidget {
   const TalkEmptyLine({super.key, required this.title});
 

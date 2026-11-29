@@ -81,6 +81,9 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
   /// 이룸이 휴대폰이 암호를 넣으면 **여기서 바로 알아야** 한다.
   Timer? _poller;
 
+  // 연결 상태를 묻는 중인가 (응답이 3초보다 느리면 다음 박자는 건너뜀, 요청이 쌓이지 않게)
+  bool _isPollingStatus = false;
+
   bool _linked = false;
 
   /// 성공 팝업을 두 번 띄우지 않는다. 폴링이 한 박자 늦게 또 돌 수 있다.
@@ -190,7 +193,12 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
     // 3초는 서버에 부담이 크지 않으면서 사람이 기다린다고 느끼지 않는 간격이다.
     _poller = Timer.periodic(const Duration(seconds: 3), (t) async {
       if (!mounted) return t.cancel();
-      final attempt = await ref.read(linkCodeControllerProvider).statusResult();
+      if (_isPollingStatus) return;
+      _isPollingStatus = true;
+      final attempt = await ref
+          .read(linkCodeControllerProvider)
+          .statusResult()
+          .whenComplete(() => _isPollingStatus = false);
       if (!mounted) return;
       // 못 물었으면 이번 박자는 건너뛴다 — 실패를 `연결 없음`으로 읽으면 안 된다.
       if (!attempt.isOk) return;
@@ -208,10 +216,10 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
     });
   }
 
-  /// 연결 성공 팝업. 화면 밖으로 넘어가지 않고 **이 자리에서** 알린다.
+  /// 연결 성공 팝업 > (설정에서 연 화면) 닫으면 이전 화면으로
   ///
-  /// 팝업을 닫아도 화면에 머문다 — 연결됨 상태를 눈으로 확인하고 `시작하기`를
-  /// 누르는 것이 시안의 흐름이다.
+  /// 온보딩은 팝업을 닫아도 머문다 — 연결됨 상태를 눈으로 확인하고 `시작하기`를 누르는 것이 시안의 흐름이다.
+  /// 설정은 더 할 일이 없어 초대 코드처럼 닫는다 (코드는 이미 쓰여 공유도 꺼짐)
   Future<void> _celebrate() async {
     if (_celebrated) return;
     _celebrated = true;
@@ -222,6 +230,8 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
       icon: ElumDialogIcon.success,
       title: context.l10n.linkCodeSuccessTitle,
     );
+    if (!mounted || widget.fromOnboarding) return;
+    context.popOrHome();
   }
 
   /// 연결되면 코드는 이미 쓰였다. 만드는 중이거나 실패한 때도 보낼 코드가 없다.

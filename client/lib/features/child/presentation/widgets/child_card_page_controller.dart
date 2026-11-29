@@ -12,6 +12,9 @@ mixin ChildCardPageControllerMixin<T extends StatefulWidget> on State<T> {
 
   PageController get cardPageController => _pageController!;
 
+  /// 처음 만들 때 보여 줄 카드 순번 (화면이 정함, 기본 첫 카드)
+  int get initialCardIndex => 0;
+
   /// 지금 가운데 카드 순번. 붙기 전에는 시작 순번
   int get currentCardIndex {
     final controller = _pageController;
@@ -38,7 +41,7 @@ mixin ChildCardPageControllerMixin<T extends StatefulWidget> on State<T> {
     final isFullCardPager = context.layoutMetrics.isScaleOverridden;
     if (_isFullCardPager == isFullCardPager) return;
     final previous = _pageController;
-    final initialPage = previous == null ? 0 : currentCardIndex;
+    final initialPage = previous == null ? initialCardIndex : currentCardIndex;
     _pageController = PageController(
       viewportFraction: isFullCardPager ? 1.0 : ChildCardPager.viewportFraction,
       initialPage: initialPage,

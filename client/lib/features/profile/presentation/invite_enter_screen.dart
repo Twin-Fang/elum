@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
+import '../../../core/storage/local_storage.dart';
 import '../../../core/text/keep_words.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
@@ -141,6 +142,12 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
 
   /// 프로그램이 칸을 채우는 중. 사용자가 친 것으로 보고 자동 제출하지 않게 한다.
   bool _filling = false;
+
+  /// 설정(함께하는 사람)에서 연 화면인가: 온보딩을 마친 보호자만 설정에서 들어옴 > 설정 계열 머리(가운데 제목, 뒤로가기 y67)
+  late final bool _isOpenedFromSettings = ref.read(localStorageProvider).isOnboardingCompleted;
+
+  /// 설정 계열 머리의 큰 제목 y (연결 코드 설정 화면과 같음)
+  static const _settingsTitleY = 147.0;
 
   /// 머리(뒤로가기 아래 ~ 여섯 칸 위) 영역 높이. 뒤로가기 하단 119 + 220 = 여섯 칸 상단 339 (Figma 1532:7114).
   static const _headerRegionHeight = 220.0;
@@ -353,6 +360,8 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
     return ElumScaffold(
       onBack: context.popOrHome,
       isBackEnabled: !_sending,
+      title: _isOpenedFromSettings ? context.l10n.inviteEnterSettingsTitle : null,
+      backTop: _isOpenedFromSettings ? ElumScaffold.settingsBackTop : null,
       // 여섯 칸을 다 채워야 켜진다. 보내는 중에는 다시 누를 수 없다 (첫 요청이 합류시키면 두 번째는 409).
       bottomButton: ElumButton(
         label: context.l10n.inviteEnterStartButton,
@@ -374,6 +383,7 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
               height: _headerRegionHeight.h,
               child: ElumHeader(
                 title: context.l10n.inviteEnterTitle,
+                titleY: _isOpenedFromSettings ? _settingsTitleY : null,
                 // 오류 문구는 에러 코드를 그대로 두려고 어절 줄바꿈을 거치지 않는다
                 description:
                     _error?.message(context.l10n) ??

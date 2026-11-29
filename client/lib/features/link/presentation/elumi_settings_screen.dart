@@ -31,15 +31,16 @@ import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 ///
 /// **시안이 없어 보호자 설정 모양을 따랐다** — 디자인 요청 대상이다.
 ///
-/// 항목은 넷이다 — `약관 및 개인정보처리방침` · `앱 정보` · `로그아웃` · `회원탈퇴`. 암호를 묻지 않는다.
+/// 항목은 셋이다 — `약관 및 개인정보처리방침` · `앱 정보` · `이 기기 연결 끊기`. 연결 끊기는 이 기기에 보호자 암호가 있으면
+/// 먼저 묻는다 (이룸이가 혼자 눌러 끊지 않게, 잠금화면 카드 설정과 같은 확인, #1531).
 /// 보호자 설정의 AI 크레딧·이룸이 휴대폰 연결·임시저장·비밀암호 변경과 일과 만들기·고치기·지우기는 넣지
 /// 않는다 (전부 보호자 휴대폰에 있다).
 ///
-/// ## 로그아웃·회원탈퇴는 이 휴대폰의 연결만 끊는다
+/// ## 연결 끊기는 이 휴대폰의 연결만 끊는다
 ///
-/// 이룸이 휴대폰에는 로그인할 계정이 없다. 그래서 `회원탈퇴`도 보호자 계정·이룸이·일과·별을 지우지
-/// **않는다** — 이 휴대폰이 그 이룸이를 더는 보지 않게 연결만 끊는다 (명세 §8-5 "로그아웃이 곧 연결 끊기").
-/// 두 줄이 같은 일을 하지만 시안(19번)이 둘을 두고, 사용자가 찾는 말이 달라서 둘 다 둔다. 팝업 문구가 다르다.
+/// 이룸이 휴대폰에는 로그인할 계정이 없다. 보호자 계정·이룸이·일과·별을 지우지 **않고** 이 휴대폰이 그 이룸이를
+/// 더는 보지 않게 연결만 끊는다 (명세 §8-5 "로그아웃이 곧 연결 끊기"). 같은 일을 하던 `로그아웃`·`회원탈퇴` 두 줄
+/// (시안 19번)은 계정이 없는 기기에 맞지 않는 말이라 `이 기기 연결 끊기` 한 줄로 합쳤다 (#1531).
 ///
 /// ## 끊기면 로그인 화면으로 간다
 ///
@@ -58,34 +59,6 @@ class ElumiSettingsScreen extends ConsumerStatefulWidget {
       _ElumiSettingsScreenState();
 }
 
-/// 두 줄이 같은 일을 하되 팝업 문구가 갈린다.
-enum _Exit {
-  logout,
-  withdraw;
-
-  // 문구는 값으로 들고 있지 않고 부를 때 읽는다 — 언어가 바뀌어도 굳지 않는다.
-  String title(AppLocalizations l10n) => switch (this) {
-    logout => l10n.elumiSettingsLogoutTitle,
-    withdraw => l10n.elumiSettingsWithdrawTitle,
-  };
-
-  String message(AppLocalizations l10n) => switch (this) {
-    logout => l10n.elumiSettingsLogoutMessage,
-    withdraw => l10n.elumiSettingsWithdrawMessage,
-  };
-
-  /// 위험 버튼 = 행동 이름 (`확인` 아님, #1171)
-  String actionLabel(AppLocalizations l10n) => switch (this) {
-    logout => l10n.elumiSettingsLogoutLabel,
-    withdraw => l10n.elumiSettingsWithdrawAction,
-  };
-
-  String failTitle(AppLocalizations l10n) => switch (this) {
-    logout => l10n.elumiSettingsLogoutFailTitle,
-    withdraw => l10n.elumiSettingsWithdrawFailTitle,
-  };
-}
-
 // 같은 요청이 두 번 나가면 두 번째는 404 로 돌아오므로 진행 중엔 잠근다.
 class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
     with BusyStateMixin<ElumiSettingsScreen> {
@@ -95,15 +68,20 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
   /// 묶음 사이 (시안 1532:7501 gap 16)
   static const _groupGap = 16.0;
 
-  Future<void> _exit(_Exit kind) async {
+  /// 진행 중 잠금 열쇠 (연결 끊기 한 가지)
+  static const _disconnectBusyKey = 'disconnect';
+
+  /// 이 기기 연결 끊기: 보호자 암호 확인(암호가 있을 때) > 확인 팝업 > 서버 끊기 > 로그인 화면
+  Future<void> _disconnect() async {
+    if (!await _confirmGuardian() || !mounted) return;
     // await 뒤에서 context 를 쓰지 않으려고 미리 잡는다
     final l10n = context.l10n;
     final ok = await confirmDangerousAction(
       context,
       icon: ElumDangerIcon.alert,
-      title: kind.title(l10n),
-      message: kind.message(l10n),
-      actionLabel: kind.actionLabel(l10n),
+      title: l10n.elumiSettingsDisconnectTitle,
+      message: l10n.elumiSettingsDisconnectMessage,
+      actionLabel: l10n.elumiSettingsDisconnectAction,
     );
     if (!ok || !mounted) return;
 
@@ -113,9 +91,10 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
 
     // 결과가 null(성공)과 구분되도록 레코드로 감싼다. 바깥이 null 이면 진행 중이라 실행하지 않은 것.
     final result = await runBusy(
-      () async =>
-          (await ref.read(elumiSettingsControllerProvider).disconnectThisPhone(),),
-      key: kind,
+      () async => (
+        await ref.read(elumiSettingsControllerProvider).disconnectThisPhone(),
+      ),
+      key: _disconnectBusyKey,
     );
     if (result == null || !mounted) return;
     final failure = result.$1;
@@ -125,7 +104,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
       await showFailure(
         context,
         failure,
-        title: kind.failTitle(l10n),
+        title: l10n.elumiSettingsDisconnectFailTitle,
         fallback: l10n.elumiSettingsExitFailedFallback,
         fallbackCode: 'E-LINK-OUT',
       );
@@ -139,15 +118,26 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
     container.forgetLinkedProfile();
   }
 
+  /// 이 기기에 보호자 암호가 있으면 확인 (맞으면 true). 암호가 없는 이룸이 전용 기기는 확인 없이 true
+  Future<bool> _confirmGuardian({String? checkRoute}) async {
+    final hasPin = await ref
+        .read(elumiSettingsControllerProvider)
+        .hasGuardianPin();
+    if (!mounted) return false;
+    if (!hasPin) return true;
+    final isConfirmed = await context.push<bool>(
+      checkRoute ?? Routes.elumiDisconnectGuardianCheck,
+    );
+    return isConfirmed == true;
+  }
+
   /// 잠금화면 카드 설정: 이 기기에 보호자 암호가 있으면 확인 뒤 (이룸이가 혼자 끄고 켜지 않게)
   /// 암호가 없는 이룸이 전용 기기는 설정 화면 자체가 보호자가 다루는 곳이라 바로 연다
   Future<void> _openLockScreenSettings() async {
-    final hasPin = await ref.read(elumiSettingsControllerProvider).hasGuardianPin();
-    if (!mounted) return;
-    if (hasPin) {
-      final isConfirmed = await context.push<bool>(Routes.lockScreenGuardianCheck);
-      if (isConfirmed != true || !mounted) return;
-    }
+    final isConfirmed = await _confirmGuardian(
+      checkRoute: Routes.lockScreenGuardianCheck,
+    );
+    if (!isConfirmed || !mounted) return;
     await context.push(Routes.lockScreenSettings);
   }
 
@@ -168,8 +158,8 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
           children: [
             // 보호자 설정과 같은 자리에서 첫 묶음이 시작한다 (스크롤 영역 위 8 + 16)
             SizedBox(height: _listTopGap.h),
-            // 묶음 3개 (보호자 설정 1532:7501 결): 소리·진동·화면 켜 두기 > 약관·앱 정보 > 로그아웃·회원탈퇴
-            // 읽을거리와 되돌릴 수 없는 동작을 섞지 않는다 — 연결을 끊는 두 줄은 맨 아래 묶음이다.
+            // 묶음 3개 (보호자 설정 1532:7501 결): 소리·진동·화면 켜 두기 > 약관·앱 정보 > 연결 끊기
+            // 읽을거리와 되돌릴 수 없는 동작을 섞지 않는다 — 연결 끊기는 맨 아래 묶음이다.
             SettingsGroup(
               children: [
                 // 카드를 체크할 때 진동 · 칭찬 소리 (#777). 보호자 설정과 같은 값
@@ -222,19 +212,12 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
             SizedBox(height: _groupGap.h),
             SettingsGroup(
               children: [
-                SettingsTile(
-                  label: context.l10n.elumiSettingsLogoutLabel,
-                  leadingIllustrationAsset: AppAssets.featureIconLogout,
-                  loading: isBusy(_Exit.logout),
-                  onTap: busy ? null : () => _exit(_Exit.logout),
-                ),
                 // 위험 줄은 글자만 빨강 (§4-2)
                 SettingsTile(
-                  label: context.l10n.elumiSettingsWithdrawLabel,
-                  shouldReserveLeadingSlot: true,
+                  label: context.l10n.elumiSettingsDisconnectLabel,
                   destructive: true,
-                  loading: isBusy(_Exit.withdraw),
-                  onTap: busy ? null : () => _exit(_Exit.withdraw),
+                  loading: isBusy(_disconnectBusyKey),
+                  onTap: busy ? null : _disconnect,
                 ),
               ],
             ),

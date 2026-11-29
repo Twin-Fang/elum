@@ -15,7 +15,9 @@ import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/selectable_group.dart';
 import '../../../shared/models/routine_example_category.dart';
 import '../application/onboarding_notifier.dart';
+import '../domain/onboarding_step.dart';
 import 'widgets/example_category_chip.dart';
+import 'widgets/onboarding_step_dots.dart';
 
 /// 온보딩 예시 분류 선택 (#803): 고른 분류의 예시 일과를 홈에 넣는다
 ///
@@ -34,6 +36,9 @@ class ExampleCategoryScreen extends ConsumerWidget {
 
     return ElumScaffold(
       onBack: context.popOrHome,
+      headerCenter: const OnboardingStepDots(
+        step: OnboardingStep.exampleCategories,
+      ),
       bottomButton: ElumButton(
         label: context.l10n.commonNext,
         onPressed: profile.canProceedFromExampleCategories

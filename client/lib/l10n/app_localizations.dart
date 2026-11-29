@@ -206,12 +206,6 @@ abstract class AppLocalizations {
   /// **'이미 일과를 만들고 있어요.\n다 만든 뒤에 새 일과를 만들 수 있어요'**
   String get creditBlockedBusy;
 
-  /// 광고 시청 뒤 크레딧을 받았다는 팝업 제목. count 는 받은 수
-  ///
-  /// In ko, this message translates to:
-  /// **'{count, plural, other{크레딧 {count}개를 받았어요}}'**
-  String creditReceivedTitle(int count);
-
   /// 광고를 불러오는 동안의 대기 팝업
   ///
   /// In ko, this message translates to:
@@ -719,7 +713,7 @@ abstract class AppLocalizations {
   /// 카드 그림 방식 설명
   ///
   /// In ko, this message translates to:
-  /// **'만화 속 아이가 직접 해 보여요'**
+  /// **'만화 속 친구가 직접 해 보여요'**
   String get imageStyleCharacterDescription;
 
   /// 카드 그림 방식 이름 (Pro, AI 실사 그림)
@@ -734,12 +728,6 @@ abstract class AppLocalizations {
   /// **'실제 물건처럼 보여요'**
   String get imageStyleRealisticDescription;
 
-  /// 그림 방식 목록 위 크레딧 띠의 왼쪽 이름
-  ///
-  /// In ko, this message translates to:
-  /// **'크레딧'**
-  String get imageStyleCreditLabel;
-
   /// 크레딧 띠 — 일과 하나를 만들 때 드는 크레딧. count 는 서버 단가
   ///
   /// In ko, this message translates to:
@@ -752,11 +740,29 @@ abstract class AppLocalizations {
   /// **'일과 글은 크레딧 없이'**
   String get imageStyleCreditRoutineFree;
 
-  /// 크레딧 띠 — 만화·실사에서 카드 그림 한 장마다 더 드는 크레딧. count 는 서버 단가
+  /// 그림 방식 카드 비용 줄, 카드 만들기 비용 줄 — 만화·실사에서 카드 그림 한 장마다 더 드는 크레딧. count 는 서버 단가
   ///
   /// In ko, this message translates to:
   /// **'{count, plural, other{그림 한 장에 {count}개}}'**
   String imageStyleCreditImage(int count);
+
+  /// 그림 방식 카드 이름 옆 작은 알약: 지금 저장된 방식 (다른 카드를 골라도 남아 비교됨, #1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 쓰는 방식'**
+  String get imageStyleCurrentMark;
+
+  /// 그림 방식 목록 위 비용 한 문장: 요금제 혜택으로 일과 글에 크레딧이 들지 않을 때 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'일과 글은 크레딧 없이 만들어요'**
+  String get imageStyleCostNoteFree;
+
+  /// 그림 방식 목록 위 비용 한 문장: 일과 하나를 만들 때 드는 크레딧. count 는 서버 단가 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'{count, plural, other{일과 하나에 크레딧 {count}개를 써요}}'**
+  String imageStyleCostNote(int count);
 
   /// 도움 목표 선택지
   ///
@@ -884,12 +890,6 @@ abstract class AppLocalizations {
   /// **'암호 넣기'**
   String get pinInputSemanticLabel;
 
-  /// 비밀암호를 두 번 맞춘 뒤 나타나는 확정 버튼
-  ///
-  /// In ko, this message translates to:
-  /// **'시작하기'**
-  String get pinStartButton;
-
   /// 이룸이 만들기 실패 팝업 제목
   ///
   /// In ko, this message translates to:
@@ -944,65 +944,41 @@ abstract class AppLocalizations {
   /// **'약관 및 개인정보처리방침'**
   String get elumiSettingsTermsLabel;
 
-  /// 이룸이 설정의 로그아웃 줄
-  ///
-  /// In ko, this message translates to:
-  /// **'로그아웃'**
-  String get elumiSettingsLogoutLabel;
-
-  /// 이룸이 설정의 회원탈퇴 줄
-  ///
-  /// In ko, this message translates to:
-  /// **'회원탈퇴'**
-  String get elumiSettingsWithdrawLabel;
-
-  /// 로그아웃 확인 팝업 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'로그아웃할까요?'**
-  String get elumiSettingsLogoutTitle;
-
-  /// 로그아웃 확인 팝업 본문
-  ///
-  /// In ko, this message translates to:
-  /// **'이 기기의 연결이 끊어져요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요'**
-  String get elumiSettingsLogoutMessage;
-
-  /// 로그아웃 실패 팝업 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'로그아웃하지 못했어요'**
-  String get elumiSettingsLogoutFailTitle;
-
-  /// 회원탈퇴 확인 팝업 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'회원탈퇴할까요?'**
-  String get elumiSettingsWithdrawTitle;
-
-  /// 회원탈퇴 확인 팝업 본문
-  ///
-  /// In ko, this message translates to:
-  /// **'이 기기의 연결만 끊어져요\n일과와 별은 보호자 기기에 남고\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요'**
-  String get elumiSettingsWithdrawMessage;
-
-  /// 이룸이 화면 회원탈퇴 확인 팝업의 위험 버튼 (행동 이름, #1171)
-  ///
-  /// In ko, this message translates to:
-  /// **'탈퇴하기'**
-  String get elumiSettingsWithdrawAction;
-
   /// 이룸이 전용 기기에서 초대 링크를 열었을 때의 토스트
   ///
   /// In ko, this message translates to:
   /// **'이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어주세요'**
   String get inviteRejectedOnElumiDevice;
 
-  /// 회원탈퇴 실패 팝업 제목
+  /// 이룸이 설정의 연결 끊기 줄 (비밀암호 확인 뒤, #1531)
   ///
   /// In ko, this message translates to:
-  /// **'탈퇴하지 못했어요'**
-  String get elumiSettingsWithdrawFailTitle;
+  /// **'이 기기 연결 끊기'**
+  String get elumiSettingsDisconnectLabel;
+
+  /// 이룸이 기기 연결 끊기 확인 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기 연결을 끊을까요?'**
+  String get elumiSettingsDisconnectTitle;
+
+  /// 이룸이 기기 연결 끊기 확인 팝업 본문
+  ///
+  /// In ko, this message translates to:
+  /// **'일과와 별은 보호자 기기에 남아요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요'**
+  String get elumiSettingsDisconnectMessage;
+
+  /// 연결 끊기 확인 팝업의 위험 버튼 (행동 이름, #1171)
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 끊기'**
+  String get elumiSettingsDisconnectAction;
+
+  /// 연결 끊기 실패 안내 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'연결을 끊지 못했어요'**
+  String get elumiSettingsDisconnectFailTitle;
 
   /// 연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
@@ -1778,66 +1754,6 @@ abstract class AppLocalizations {
   /// **'순서를 정리하고 있어요'**
   String get routineStageOrderSteps;
 
-  /// 서버가 죽었을 때의 추천 칩 1 글
-  ///
-  /// In ko, this message translates to:
-  /// **'비 오는 날 등교'**
-  String get suggestionRainyText;
-
-  /// 추천 칩 1 이 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'비 오는 날 우산 챙겨서 학교 가는 준비를 하고 싶어요'**
-  String get suggestionRainyPrompt;
-
-  /// 추천 칩 2 글
-  ///
-  /// In ko, this message translates to:
-  /// **'병원 방문 준비'**
-  String get suggestionHospitalText;
-
-  /// 추천 칩 2 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'이룸이와 함께 병원에 가야 하는데 무서워하지 않게 준비하고 싶어요'**
-  String get suggestionHospitalPrompt;
-
-  /// 추천 칩 3 글
-  ///
-  /// In ko, this message translates to:
-  /// **'체험학습 준비'**
-  String get suggestionTripText;
-
-  /// 추천 칩 3 이 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'체험학습 가는 날 아침에 챙길 것들을 순서대로 알려주고 싶어요'**
-  String get suggestionTripPrompt;
-
-  /// 추천 칩 4 글
-  ///
-  /// In ko, this message translates to:
-  /// **'새로운 장소 방문'**
-  String get suggestionNewPlaceText;
-
-  /// 추천 칩 4 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'처음 가보는 장소에 가기 전에 이룸이가 마음의 준비를 하게 돕고 싶어요'**
-  String get suggestionNewPlacePrompt;
-
-  /// 추천 칩 5 글
-  ///
-  /// In ko, this message translates to:
-  /// **'여름방학 방과후 수업 준비'**
-  String get suggestionAfterSchoolText;
-
-  /// 추천 칩 5 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'방학 중 방과후 수업에 갈 준비를 순서대로 알려주고 싶어요'**
-  String get suggestionAfterSchoolPrompt;
-
   /// 보호자 홈의 오늘 일과 구역 제목
   ///
   /// In ko, this message translates to:
@@ -2143,12 +2059,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'비밀암호를 바꾸지 못했어요'**
   String get pinChangeFailedTitle;
-
-  /// 비밀암호 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)
-  ///
-  /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
-  String get pinChangeFailedFallback;
 
   /// 비밀암호 만들기를 마쳤을 때의 스낵바
   ///
@@ -2516,22 +2426,34 @@ abstract class AppLocalizations {
   /// **'오늘은 어떤 준비가\n필요한가요?'**
   String get routineInputTitle;
 
-  /// 일과 입력 화면 부제. 제목 위 루미 얼굴과 함께 루미가 누구인지 처음 소개하는 줄 — 온보딩 캐릭터(루루 등)와 헷갈리지 않게 'AI 도우미'를 붙인다 (#1297)
-  ///
-  /// In ko, this message translates to:
-  /// **'AI 도우미 루미가 작은 행동 단계로 나눠 줄게요'**
-  String get routineInputSubtitle;
-
   /// 일과 입력창 안내 글(포커스가 없을 때)
   ///
   /// In ko, this message translates to:
   /// **'평소 이야기하듯 입력해주세요'**
   String get routineInputHint;
 
+  /// 일과 입력 머리 ? 시트 제목: 쓰는 요령 안내 글 두 편 (#1456)
+  ///
+  /// In ko, this message translates to:
+  /// **'이렇게 적으면 좋아요'**
+  String get routineInputGuideTitle;
+
+  /// 적어 둔 글을 예시 일과로 바꾼 뒤 토스트, 옆에 되돌리기 (#1456)
+  ///
+  /// In ko, this message translates to:
+  /// **'예시로 바꿨어요'**
+  String get routineInputExampleReplaced;
+
+  /// 토스트 옆 글자 버튼: 방금 바꾼 것을 원래대로
+  ///
+  /// In ko, this message translates to:
+  /// **'되돌리기'**
+  String get commonUndo;
+
   /// 일과 입력칸 아래 개인정보 안내 (서비스 원칙 2, #1297). 적은 글은 가공 없이 AI 로 가므로 '가린다'·'지운다'고 쓰지 않는다 (#377)
   ///
   /// In ko, this message translates to:
-  /// **'이름·학교·병원·진단명 같은 개인정보는 적지 말아 주세요'**
+  /// **'이름, 학교, 병원, 진단명 같은 개인정보는 적지 말아 주세요'**
   String get routineInputPrivacyNotice;
 
   /// 로그아웃 확인 팝업 제목
@@ -3137,12 +3059,6 @@ abstract class AppLocalizations {
   /// **'사용량을 불러오지 못했어요'**
   String get creditCardLoadFailed;
 
-  /// AI 크레딧 카드 조회 실패의 다시 하기 버튼
-  ///
-  /// In ko, this message translates to:
-  /// **'다시 하기'**
-  String get creditCardRetry;
-
   /// AI 크레딧 카드에서 일과를 만드는 중일 때 줄
   ///
   /// In ko, this message translates to:
@@ -3521,12 +3437,6 @@ abstract class AppLocalizations {
   /// **'소리를 재생하지 못했어요'**
   String get childDetailSoundFailedTitle;
 
-  /// 카드 읽어 주기(음성)가 실패했을 때 팝업 본문
-  ///
-  /// In ko, this message translates to:
-  /// **'기기 소리를 켜고 다시 눌러주세요'**
-  String get childDetailSoundFailedFallback;
-
   /// 카드 상세의 체크 버튼을 낭독기가 읽는 이름
   ///
   /// In ko, this message translates to:
@@ -3599,11 +3509,17 @@ abstract class AppLocalizations {
   /// **'일과를 끝냈어요!'**
   String get routineDoneTitle;
 
-  /// 일과 완료 화면 제목 아래 두 줄 안내. name 은 이룸이 호칭이고 조사는 받침과 무관하게 `를`로 고정한다
+  /// 일과 완료 화면 제목 아래 두 줄 안내 (보호자가 정한 보상이 있을 때). name 은 이룸이 호칭, batchim 은 한국어 조사 선택용(yes/no)이라 다른 언어는 쓰지 않는다
   ///
   /// In ko, this message translates to:
-  /// **'할 일을 모두 해낸\n{name}를 위해 준비했어요'**
-  String routineDoneMessage(String name);
+  /// **'할 일을 모두 해낸\n{name}{batchim, select, yes{을} other{를}} 위해 준비했어요'**
+  String routineDoneMessage(String name, String batchim);
+
+  /// 일과 완료 화면 두 줄 안내 (보상이 없을 때, #1531). name 은 이룸이 호칭, batchim 은 한국어 조사 선택용
+  ///
+  /// In ko, this message translates to:
+  /// **'할 일을 모두 해낸\n{name}{batchim, select, yes{이} other{가}} 정말 멋져요'**
+  String routineDoneMessageNoReward(String name, String batchim);
 
   /// 일과 완료 화면 하단 버튼(누르면 이룸이 홈으로)
   ///
@@ -4127,10 +4043,10 @@ abstract class AppLocalizations {
   /// **'{routineTitle} 할 시간이에요'**
   String reminderNotificationBody(String routineTitle);
 
-  /// 일과 만들기 화면 — 카테고리별 예시 일과 시트를 여는 버튼 (#777)
+  /// 일과 입력칸 안 오른쪽 아래 작은 알약: 카테고리별 예시 일과 시트를 연다 (#777, #1456)
   ///
   /// In ko, this message translates to:
-  /// **'예시 일과 둘러보기'**
+  /// **'예시 보기'**
   String get routineTemplateOpen;
 
   /// 일과 만들기 입력칸 아래 그림 방식 알약의 앞 글자 #1287
@@ -5423,12 +5339,6 @@ abstract class AppLocalizations {
   /// **'그림 방식 바꾸기'**
   String get elumiInfoImageStyleSheetTitle;
 
-  /// 이룸이 정보 시트의 저장 버튼
-  ///
-  /// In ko, this message translates to:
-  /// **'저장하기'**
-  String get elumiInfoSave;
-
   /// 이룸이 정보를 저장한 뒤 알림
   ///
   /// In ko, this message translates to:
@@ -6262,6 +6172,54 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'받은 일과'**
   String get talkLinkReceivedTitle;
+
+  /// 신고 시트 설명: 신고 뒤 처리
+  ///
+  /// In ko, this message translates to:
+  /// **'운영자가 확인하고 규칙에 맞지 않으면 가려요'**
+  String get talkReportDescription;
+
+  /// 댓글 지운 뒤 토스트
+  ///
+  /// In ko, this message translates to:
+  /// **'댓글을 지웠어요'**
+  String get talkCommentDeleteDone;
+
+  /// 이미 가져온 글을 다시 가져올 때 시트 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요'**
+  String get talkImportAgainHint;
+
+  /// 올리기 중 뒤로 갈 때 확인 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'적은 내용을 지울까요?'**
+  String get talkShareDiscardTitle;
+
+  /// 올리기 중 뒤로 갈 때 확인 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 돌아가면 적은 제목과 내용이 사라져요'**
+  String get talkShareDiscardMessage;
+
+  /// 올리기 중 뒤로 갈 때 확인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지우기'**
+  String get talkShareDiscardAction;
+
+  /// 올리기 제목 칸 아래 안내 (일과 이름도 바뀜)
+  ///
+  /// In ko, this message translates to:
+  /// **'고치면 일과 관리의 일과 이름도 함께 바뀌어요'**
+  String get talkShareTitleRenameGuide;
+
+  /// 올릴 일과 없음 빈 상태 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'일과 관리로 가기'**
+  String get talkSharePickEmptyAction;
 
   /// 1분이 안 지난 시각 표기
   ///
@@ -9290,7 +9248,7 @@ abstract class AppLocalizations {
   /// ABA 소개 화면 제목 아래 한 줄. 치료·효과 표현 금지, 기관 이름 금지
   ///
   /// In ko, this message translates to:
-  /// **'응용행동분석(ABA) 원리로 만들었어요'**
+  /// **'행동을 돕는 원리(ABA)로 만들었어요'**
   String get abaIntroSubtitle;
 
   /// ABA 원리 칸 1 제목 (작게 나누기 그림). 소개 사이트 home.aba 와 같은 말
@@ -9352,12 +9310,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'일과와 보상은 보호자님이 정하고, 이룸은 곁에서 도와요'**
   String get abaIntroGuardianBody;
-
-  /// ABA 소개 화면(온보딩) 주 버튼 > 이룸이 이름 입력으로
-  ///
-  /// In ko, this message translates to:
-  /// **'시작하기'**
-  String get abaIntroStart;
 
   /// 설정 > 약관 및 정보 줄, ABA 소개 화면 다시 보기 (화면 제목으로도 씀)
   ///
@@ -9455,11 +9407,11 @@ abstract class AppLocalizations {
   /// **'홈으로'**
   String get commonGoHome;
 
-  /// 온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기)
+  /// 온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기). name 은 이룸이 호칭, batchim 은 받침 있는 이름 뒤 '이' 선택용(yes/no, #1535)
   ///
   /// In ko, this message translates to:
-  /// **'이룸이는 어느 기기로\n쓰나요?'**
-  String get onboardingDeviceUsageTitle;
+  /// **'{name}{batchim, select, yes{이는} other{는}} 어느 기기로\n쓰나요?'**
+  String onboardingDeviceUsageTitle(String name, String batchim);
 
   /// 온보딩 기기 고르기 설명 한 줄
   ///
@@ -9506,13 +9458,13 @@ abstract class AppLocalizations {
   /// 기기 고르기 건너뛰기 글자 (보호자 홈으로)
   ///
   /// In ko, this message translates to:
-  /// **'나중에 정할게요'**
+  /// **'나중에 할게요'**
   String get onboardingDeviceUsageLater;
 
-  /// 이 기기를 고르고 이룸이 화면이 열릴 때 뜨는 토스트 (오른쪽 위 캐릭터 배지 > 비밀암호)
+  /// 이 기기를 고르면 이룸이 화면을 열기 전에 뜨는 안내 창 본문 (오른쪽 위 캐릭터 배지 > 비밀암호, #1535)
   ///
   /// In ko, this message translates to:
-  /// **'보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 눌러요'**
+  /// **'보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요'**
   String get onboardingDeviceUsageReturnHint;
 
   /// 홈 다음에 할 일: 첫 일과 만들기 제목
@@ -10019,6 +9971,12 @@ abstract class AppLocalizations {
   /// **'잠금화면 카드는 보호자만 바꿀 수 있어요'**
   String get modeSwitchToLockScreen;
 
+  /// 비밀암호 화면 설명: 이룸이 기기 연결 끊기 전 보호자 확인 (#1531)
+  ///
+  /// In ko, this message translates to:
+  /// **'기기 연결은 보호자만 끊을 수 있어요'**
+  String get modeSwitchToDisconnect;
+
   /// 보호자 가이드 팁 제목: 사이트 안내 글 action-cards (사이트 글 제목을 줄인 것)
   ///
   /// In ko, this message translates to:
@@ -10204,6 +10162,84 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'기기 연결, 함께하는 사람, AI 메모리는 지금 보는 이룸이만 바꿀 수 있어요'**
   String get elumiInfoCareOnlyActiveFooter;
+
+  /// 크레딧 꾸러미 구매 뒤 받은 순간 창 한 줄 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'꾸러미를 사서 받았어요'**
+  String get creditPurchaseReason;
+
+  /// 의견 보내기에서 글을 쓴 채 뒤로가기 확인 창 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'쓴 의견을 지우고 나갈까요?'**
+  String get feedbackLeaveTitle;
+
+  /// 의견 보내기 나가기 확인 창 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'나가면 쓴 글이 사라져요'**
+  String get feedbackLeaveMessage;
+
+  /// 의견 보내기 나가기 확인 창 붉은 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'나가기'**
+  String get feedbackLeaveConfirm;
+
+  /// 의견 보내기 나가기 확인 창 남기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'계속 쓰기'**
+  String get feedbackLeaveStay;
+
+  /// 설정 > 함께하는 사람에서 연 초대 코드 넣기 화면 가운데 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'초대 코드 넣기'**
+  String get inviteEnterSettingsTitle;
+
+  /// 내 크레딧 화면: 크레딧 제도가 꺼져 있을 때 빈 상태 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'지금은 크레딧 없이 쓸 수 있어요'**
+  String get myCreditDisabledTitle;
+
+  /// 약관 화면 뒤로가기 확인 창 제목 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 계정으로 로그인할까요?'**
+  String get consentLeaveTitle;
+
+  /// 약관 화면 뒤로가기 확인 창 본문 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'약관 동의를 마치지 않고 로그인 화면으로 돌아가요'**
+  String get consentLeaveMessage;
+
+  /// 약관 화면 뒤로가기 확인 창 주 버튼: 로그아웃 후 로그인 화면 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인 화면으로'**
+  String get consentLeaveAction;
+
+  /// 온보딩 단계 점을 낭독기가 읽는 이름 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'{total}단계 중 {current}단계'**
+  String onboardingStepLabel(int current, int total);
+
+  /// 기기 고르기에서 이 기기를 고른 뒤 이룸이 화면을 열기 전 안내 창 제목 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸이 화면을 열게요'**
+  String get onboardingDeviceUsageThisConfirmTitle;
+
+  /// 위 안내 창 주 버튼 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸이 화면 열기'**
+  String get onboardingDeviceUsageThisConfirmAction;
 }
 
 class _AppLocalizationsDelegate

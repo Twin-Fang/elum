@@ -11,7 +11,6 @@ import '../domain/routine_group.dart';
 import '../data/routine_repository.dart';
 import '../data/routine_example_repository.dart';
 import '../data/routine_repository_impl.dart';
-import '../domain/routine_suggestion.dart';
 import 'routine_schedule_controller.dart';
 
 /// 일과 저장소. 인증 인터셉터가 붙은 [dioProvider]를 쓴다 —
@@ -81,16 +80,6 @@ final shouldShowHomeAdsProvider = Provider<bool>((ref) {
   final past = ref.watch(pastRoutinesProvider).value;
   if (today == null || past == null) return false;
   return today.length + past.length >= minimumRoutineCountForHomeAds;
-});
-
-/// 추천 일과. 보호자_홈 타일과 일과 만들기 화면의 칩이 함께 구독한다.
-///
-/// 서버가 매 호출마다 셔플하므로 두 화면이 각자 부르면 목록이 달라진다.
-/// 같은 provider를 공유해 한 번만 받아 쓴다.
-final routineSuggestionsProvider = FutureProvider<List<RoutineSuggestion>>((
-  ref,
-) {
-  return ref.watch(routineRepositoryProvider).getSuggestions();
 });
 
 /// 일과 목록을 **세 개 다** 다시 받는다.
