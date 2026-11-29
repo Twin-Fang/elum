@@ -109,12 +109,15 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
       padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
       child: ElumSheetSurface(
         // 키보드가 올라오면 남은 공간 안으로 줄여 상태바 밑으로 올라가지 않게
-        height: math.min(
-          media.size.height * _heightRatio,
-          media.size.height -
-              media.viewInsets.bottom -
-              statusBarHeightOfWindow(context) -
-              context.space.md.h,
+        height: math.max(
+          0.0,
+          math.min(
+            media.size.height * _heightRatio,
+            media.size.height -
+                media.viewInsets.bottom -
+                statusBarHeightOfWindow(context) -
+                context.space.md.h,
+          ),
         ),
         // 목록이 버튼 밑으로 흐려지며 사라진다 — 버튼을 목록 위에 띄운다
         child: Stack(
