@@ -11,7 +11,9 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
+import '../../../core/widgets/keep_visible_while_typing.dart';
 import '../../../core/widgets/min_tap_target.dart';
 import '../application/routine_notifier.dart';
 import 'routine_input_field.dart';
@@ -94,6 +96,8 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
     showElumToast(
       context,
       context.l10n.routineInputExampleReplaced,
+      // 되돌리기를 권하는 알림이라 성공 체크 대신 안내
+      state: ElumStateKind.info,
       actionLabel: context.l10n.commonUndo,
       onAction: () {
         if (mounted) _setInput(previousInput);
@@ -158,23 +162,34 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
               ),
             ),
             SizedBox(height: _RoutineInputLayout.titleToInput),
-            RoutineInputField(
-              controller: _controller,
-              focusNode: _inputFocusNode,
-              onChanged: ref.read(routineFlowProvider.notifier).setRawInput,
-              // 카테고리별 예시 일과 (#777): 칸 안 오른쪽 아래 작은 알약
-              trailingAction: _ExamplePill(onTap: _openTemplates),
-            ),
-            SizedBox(height: space.sm),
-            // 개인정보 안내 (서비스 원칙 2: 적은 글은 그대로 AI 로 감, #377·#1297)
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: space.buttonMarginH),
-              child: Text(
-                context.l10n.routineInputPrivacyNotice,
-                textAlign: TextAlign.center,
-                style: context.typo.promptCaption.copyWith(
-                  color: context.colors.promptNotice,
-                ),
+            // 입력칸 + 칸 안 알약 + 아래 안내를 한 묶음으로 키보드 위에 (#1567)
+            KeepVisibleWhileTyping(
+              child: Column(
+                children: [
+                  RoutineInputField(
+                    controller: _controller,
+                    focusNode: _inputFocusNode,
+                    onChanged: ref
+                        .read(routineFlowProvider.notifier)
+                        .setRawInput,
+                    // 카테고리별 예시 일과 (#777): 칸 안 오른쪽 아래 작은 알약
+                    trailingAction: _ExamplePill(onTap: _openTemplates),
+                  ),
+                  SizedBox(height: space.sm),
+                  // 개인정보 안내 (서비스 원칙 2: 적은 글은 그대로 AI 로 감, #377·#1297)
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: space.buttonMarginH,
+                    ),
+                    child: Text(
+                      context.l10n.routineInputPrivacyNotice,
+                      textAlign: TextAlign.center,
+                      style: context.typo.promptCaption.copyWith(
+                        color: context.colors.promptNotice,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             SizedBox(height: space.lg),

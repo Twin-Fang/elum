@@ -9,8 +9,8 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
-import '../../../../core/widgets/elum_spinner.dart';
 import '../../../../core/widgets/elum_state_body.dart';
+import '../../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../../shared/models/routine.dart';
 import '../../../member/application/plan_access.dart';
@@ -44,9 +44,6 @@ class _CardExportScreenState extends ConsumerState<CardExportScreen> {
   static const _files = CardExportFiles();
   static const _capture = CardExportCapture(files: _files);
   static const _delivery = CardExportDelivery(files: _files);
-
-  /// 준비 중 동그라미 굵기 (화면 한 장 로딩과 같음)
-  static const _spinnerStrokeWidth = 4.0;
 
   CardExportOptions _options = const CardExportOptions();
 
@@ -150,7 +147,7 @@ class _CardExportScreenState extends ConsumerState<CardExportScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ElumSpinner(strokeWidth: _spinnerStrokeWidth),
+            GemLoadingCenterpiece.compact(),
             SizedBox(height: context.space.md.h),
             Text(l10n.cardExportPreparing, style: context.typo.body.copyWith(color: context.colors.textSecondary)),
           ],

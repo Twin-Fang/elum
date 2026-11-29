@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
+import 'keep_visible_while_typing.dart';
 
 /// 시트 안 입력칸 (시안 1197:5923 · 1877:9740): 회색 라벨 > 흰 칸 68 r20 · 1px #EFEFEF · Pretendard 16
 /// 안내는 칸 안 placeholder 로만 둔다. 온보딩 큰 입력칸(Tmoney 20)은 `ElumTextField`
@@ -43,7 +44,11 @@ class ElumSheetTextField extends StatelessWidget {
   static const _labelInset = 8.0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      // 칸 전체(테두리, 아래 안내)가 키보드, 하단 버튼 띠에 가리지 않게 (#1567)
+      KeepVisibleWhileTyping(child: _buildField(context));
+
+  Widget _buildField(BuildContext context) {
     final colors = context.colors;
     final typo = context.typo;
     final space = context.space;
@@ -68,7 +73,10 @@ class ElumSheetTextField extends StatelessWidget {
         ],
         Container(
           constraints: BoxConstraints(minHeight: space.fieldH.h),
-          padding: EdgeInsets.symmetric(horizontal: _textInsetH.w, vertical: _textInsetV.h),
+          padding: EdgeInsets.symmetric(
+            horizontal: _textInsetH.w,
+            vertical: _textInsetV.h,
+          ),
           alignment: Alignment.centerLeft,
           decoration: BoxDecoration(
             color: colors.surface,

@@ -33,8 +33,8 @@ public class RoutineStepImageCandidateService {
   private final RoutineImageStorage routineImageStorage;
   private final PlatformTransactionManager transactionManager;
 
-  /// 후보 그림 바이트 (없으면 404 ROUTINE_STEP_IMAGE_CANDIDATE_NOT_FOUND)
-  public RoutineImageStorage.ImageContent readCandidate(Caller caller, String routineId, String stepId) {
+  /// 후보 그림 바이트 + 바꾸기에 쓰는 열쇠 (없으면 404 ROUTINE_STEP_IMAGE_CANDIDATE_NOT_FOUND)
+  public CandidateImage readCandidate(Caller caller, String routineId, String stepId) {
     String candidateKey = transaction().execute(status -> {
       String key = stepFor(caller, routineId, stepId).getImageCandidatePath();
       if (key == null) {
@@ -42,7 +42,7 @@ public class RoutineStepImageCandidateService {
       }
       return key;
     });
-    return routineImageStorage.read(candidateKey);
+    return new CandidateImage(candidateKey, routineImageStorage.read(candidateKey));
   }
 
   /**
@@ -111,6 +111,11 @@ public class RoutineStepImageCandidateService {
   }
 
   private record AppliedCandidate(RoutineStepResponse response, String oldImagePath) {
+
+  }
+
+  /// 후보 열쇠(candidateImagePath) + 그림. 그리기 응답을 놓친 앱이 열쇠를 다시 받아 고르기로 이어 감 (#1553)
+  public record CandidateImage(String candidateImagePath, RoutineImageStorage.ImageContent content) {
 
   }
 }

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../domain/routine_stage.dart';
 
 /// 체크 표시 + 문구 한 줄.
@@ -51,14 +50,11 @@ class RoutineLoadingStageRow extends StatelessWidget {
               child: AnimatedSwitcher(
                 duration: AppMotion.normal,
                 child: isDone
-                    ? Container(
+                    // 끝난 단계: 진한 회색 원 + 흰 체크
+                    ? ElumStateIcon.success(
                         key: const ValueKey('done'),
-                        decoration: BoxDecoration(
-                          color: colors.stageDone,
-                          shape: BoxShape.circle,
-                        ),
-                        padding: EdgeInsets.all(5.w),
-                        child: SvgPicture.asset(AppAssets.iconCheck),
+                        size: _dotSize,
+                        discColor: colors.stageDone,
                       )
                     // 지금 진행 중인 단계는 원이 돌아간다.
                     //

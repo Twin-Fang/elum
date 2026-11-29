@@ -380,6 +380,35 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageStyleCurrentMark => '지금 쓰는 방식';
 
   @override
+  String get imageStyleChangeConfirm => '이 방식으로 바꾸기';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => '지금 쓰는 방식이에요';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '그림 한 장에 $perImage개, 일과 하나에 최대 $maxTotal개';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '그림은 크레딧 없이 넣어요';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '지금 $count개 있어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return '지금 $from, 바꿀 방식 $to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => '일과 글은 크레딧 없이 만들어요';
 
   @override
@@ -1181,8 +1210,55 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rewardWhyTitle => '보상이 왜 필요한가요?';
 
   @override
-  String get rewardWhyMessage =>
-      '일과를 마친 뒤 기다리는 것이 있으면 이룸이가 끝까지 해낼 힘이 생겨요.\n한 달 뒤 선물보다 오늘 바로 줄 수 있는 작은 것이 더 잘 통해요.\n정하지 않아도 일과는 만들 수 있어요.';
+  String get rewardWhyDescription => '일과를 마치면 좋은 일이 생긴다는 걸 알면 다음에도 해내고 싶어져요';
+
+  @override
+  String get rewardWhyJourneyTitle => '목표는 보상 없이도 스스로 하는 거예요';
+
+  @override
+  String get rewardWhyJourneyReward => '보상';
+
+  @override
+  String get rewardWhyJourneyRewardWhen => '처음에는';
+
+  @override
+  String get rewardWhyJourneyPraise => '칭찬';
+
+  @override
+  String get rewardWhyJourneyPraiseWhen => '익숙해지면';
+
+  @override
+  String get rewardWhyJourneySelf => '스스로';
+
+  @override
+  String get rewardWhyJourneySelfWhen => '해낸 기쁨으로';
+
+  @override
+  String get rewardWhyStepsTitle => '이렇게 주면 잘 통해요';
+
+  @override
+  String get rewardWhyStepRightAwayTitle => '끝나면 바로';
+
+  @override
+  String get rewardWhyStepRightAwayBody => '약속한 일과를 마치자마자 줘요. 늦으면 왜 받는지 잊어요';
+
+  @override
+  String get rewardWhyStepSmallTitle => '작게 자주';
+
+  @override
+  String get rewardWhyStepSmallBody => '한 달 뒤 선물보다 오늘 줄 수 있는 작은 것이 잘 통해요';
+
+  @override
+  String get rewardWhyStepPraiseTitle => '점점 칭찬으로';
+
+  @override
+  String get rewardWhyStepPraiseBody => '줄 때마다 칭찬도 함께 해요. 익숙해지면 보상을 조금씩 줄여요';
+
+  @override
+  String get rewardWhyOptionalNote => '정하지 않아도 일과는 만들 수 있어요';
+
+  @override
+  String get rewardWhyConfirm => '알겠어요';
 
   @override
   String get rewardHeadlineTitle => '일과가 끝나면\n어떤 보상을 줄까요?';
@@ -1588,22 +1664,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardViewerClose => '카드 닫기';
 
   @override
-  String get cardEditAddTitle => '새로운 카드 추가';
+  String get cardEditAddTitle => '카드 추가하기';
 
   @override
-  String get cardEditTitle => '카드 수정';
+  String get cardEditTitle => '카드 고치기';
 
   @override
   String get cardEditFieldTitle => '제목';
 
   @override
-  String get cardEditTitleHint => '카드 제목을 적어주세요';
+  String get cardEditTitleHint => '카드 제목을 적어 주세요';
 
   @override
   String get cardEditFieldDescription => '설명';
 
   @override
-  String get cardEditDescriptionHint => '카드 설명을 적어주세요';
+  String get cardEditDescriptionHint => '카드 설명을 적어 주세요';
 
   @override
   String get cardEditAddAction => '추가하기';
@@ -3905,12 +3981,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planRestoreNothing => '되찾을 구독이 없어요';
 
   @override
-  String get planRestoreNothingHintApple =>
-      '구독할 때 쓴 Apple ID로 이 기기에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요';
+  String get planRestoreNothingCheckTitle => '이렇게 확인해 주세요';
 
   @override
-  String get planRestoreNothingHintGoogle =>
-      '구독할 때 쓴 Google 계정이 Play 스토어에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요';
+  String get planRestoreNothingStepApple => '구독할 때 쓴 Apple ID로 이 기기에 로그인해요';
+
+  @override
+  String get planRestoreNothingStepGoogle =>
+      '구독할 때 쓴 Google 계정으로 Play 스토어에 로그인해요';
+
+  @override
+  String get planRestoreNothingStepSameLogin => '이룸에도 구독할 때와 같은 방법으로 로그인해요';
 
   @override
   String get planRestoreFailedTitle => '구매를 복원하지 못했어요';
@@ -4528,9 +4609,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianVoiceSaving => '녹음을 저장하고 있어요';
 
   @override
-  String get guardianVoiceSaved => '녹음했어요';
-
-  @override
   String get guardianVoicePlay => '듣기';
 
   @override
@@ -4577,12 +4655,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => '녹음을 지우지 못했어요';
-
-  @override
-  String get guardianVoiceRecordChip => '녹음';
-
-  @override
-  String get guardianVoicePlanEndedHint => 'Pro가 끝나도 녹음은 남겨 뒀어요';
 
   @override
   String get guardianSettingsRoutineMemory => 'AI 메모리';
@@ -4963,6 +5035,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardRedrawFailedFallback => '다시 해 볼까요? 크레딧은 쓰지 않았어요';
+
+  @override
+  String get cardRedrawResultLostTitle => '새 그림을 받지 못했어요';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      '그림이 만들어지지 않아 크레딧은 쓰지 않았어요. 다시 해 볼까요?';
+
+  @override
+  String get cardRedrawReadyAwayToast => '새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요';
 
   @override
   String get cardCandidateFailedFallback =>
@@ -5491,8 +5573,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingDeviceUsageLater => '나중에 할게요';
 
   @override
-  String get onboardingDeviceUsageReturnHint =>
-      '보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요';
+  String get onboardingDeviceUsageReturnTitle => '보호자 화면으로 돌아올 땐';
+
+  @override
+  String get onboardingDeviceUsageReturnStepCharacter => '오른쪽 위 캐릭터를 눌러요';
+
+  @override
+  String get onboardingDeviceUsageReturnStepPin => '비밀암호를 넣어요';
 
   @override
   String get homeNextStepMakeTitle => '첫 일과를 만들어 볼까요?';
@@ -5963,4 +6050,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => '이룸이 화면 열기';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => '내 목소리';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return '내 목소리 $seconds초';
+  }
+
+  @override
+  String get cardAddPictureLabel => '그림';
+
+  @override
+  String get cardAddPictureAi => 'AI로 그리기';
+
+  @override
+  String get cardAddPicturePhoto => '사진 넣기';
+
+  @override
+  String get cardAddPictureLater => '나중에';
+
+  @override
+  String get cardAddPicturePhotoNote => '카드를 추가하면 바로 사진을 고를 수 있어요';
+
+  @override
+  String get cardAddPictureLaterNote => '고치기에서 언제든 그림을 넣을 수 있어요';
 }

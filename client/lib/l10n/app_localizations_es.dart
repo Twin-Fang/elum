@@ -401,6 +401,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String get imageStyleCurrentMark => 'En uso';
 
   @override
+  String get imageStyleChangeConfirm => 'Usar este estilo';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => 'Este es el estilo en uso';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '$perImage por imagen, hasta $maxTotal por rutina';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => 'Las imágenes no usan créditos';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ahora tienes $count',
+      one: 'Ahora tienes $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return 'Ahora $from, nuevo estilo $to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => 'El texto de la rutina no usa créditos';
 
   @override
@@ -1287,8 +1317,61 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rewardWhyTitle => '¿Por qué una recompensa?';
 
   @override
-  String get rewardWhyMessage =>
-      'Cuando algo bueno espera al final de la rutina, Elumi encuentra fuerzas para terminarla.\nAlgo pequeño que puedas dar hoy funciona mejor que un regalo dentro de un mes.\nTambién puedes hacer una rutina sin recompensa.';
+  String get rewardWhyDescription =>
+      'Cuando terminar trae algo bueno, Elumi quiere volver a hacerlo';
+
+  @override
+  String get rewardWhyJourneyTitle =>
+      'La meta es hacerlo por su cuenta, sin recompensas';
+
+  @override
+  String get rewardWhyJourneyReward => 'Recompensa';
+
+  @override
+  String get rewardWhyJourneyRewardWhen => 'Al principio';
+
+  @override
+  String get rewardWhyJourneyPraise => 'Elogio';
+
+  @override
+  String get rewardWhyJourneyPraiseWhen => 'Con práctica';
+
+  @override
+  String get rewardWhyJourneySelf => 'Por sí mismo';
+
+  @override
+  String get rewardWhyJourneySelfWhen => 'Por la alegría de lograrlo';
+
+  @override
+  String get rewardWhyStepsTitle => 'Así funciona mejor';
+
+  @override
+  String get rewardWhyStepRightAwayTitle => 'Justo después';
+
+  @override
+  String get rewardWhyStepRightAwayBody =>
+      'Dalo en cuanto termine la rutina acordada. Si tardas, se olvida el porqué';
+
+  @override
+  String get rewardWhyStepSmallTitle => 'Pequeño y seguido';
+
+  @override
+  String get rewardWhyStepSmallBody =>
+      'Algo pequeño que puedas dar hoy funciona mejor que un regalo dentro de un mes';
+
+  @override
+  String get rewardWhyStepPraiseTitle => 'Poco a poco, elogios';
+
+  @override
+  String get rewardWhyStepPraiseBody =>
+      'Elogia cada vez que la des. Cuando sea hábito, da recompensas cada vez menos';
+
+  @override
+  String get rewardWhyOptionalNote =>
+      'También puedes hacer una rutina sin recompensa';
+
+  @override
+  String get rewardWhyConfirm => 'Entendido';
 
   @override
   String get rewardHeadlineTitle =>
@@ -4175,12 +4258,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get planRestoreNothing => 'No hay ninguna suscripción para restaurar';
 
   @override
-  String get planRestoreNothingHintApple =>
-      'Comprueba que este dispositivo tenga iniciada la sesión con el Apple ID con el que te suscribiste. También debes iniciar sesión en elum de la misma forma que al suscribirte';
+  String get planRestoreNothingCheckTitle => 'Revisa esto';
 
   @override
-  String get planRestoreNothingHintGoogle =>
-      'Comprueba que Play Store tenga iniciada la sesión con la cuenta de Google con la que te suscribiste. También debes iniciar sesión en elum de la misma forma que al suscribirte';
+  String get planRestoreNothingStepApple =>
+      'Inicia sesión en este dispositivo con el Apple ID con el que te suscribiste';
+
+  @override
+  String get planRestoreNothingStepGoogle =>
+      'Inicia sesión en Play Store con la cuenta de Google con la que te suscribiste';
+
+  @override
+  String get planRestoreNothingStepSameLogin =>
+      'Inicia sesión en elum de la misma forma que al suscribirte';
 
   @override
   String get planRestoreFailedTitle => 'No se pudo restaurar tu compra';
@@ -4832,9 +4922,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guardianVoiceSaving => 'Guardando tu grabación';
 
   @override
-  String get guardianVoiceSaved => 'Grabado';
-
-  @override
   String get guardianVoicePlay => 'Escuchar';
 
   @override
@@ -4886,13 +4973,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => 'No se pudo eliminar la grabación';
-
-  @override
-  String get guardianVoiceRecordChip => 'Grabar';
-
-  @override
-  String get guardianVoicePlanEndedHint =>
-      'Tu grabación se guarda aunque termine Pro';
 
   @override
   String get guardianSettingsRoutineMemory => 'Memoria de IA';
@@ -5320,6 +5400,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get cardRedrawFailedFallback =>
       '¿Lo intentamos otra vez? No se usaron créditos';
+
+  @override
+  String get cardRedrawResultLostTitle => 'No pudimos recibir el dibujo nuevo';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      'El dibujo no se creó, así que no se usaron créditos. ¿Lo intentamos otra vez?';
+
+  @override
+  String get cardRedrawReadyAwayToast =>
+      'El dibujo nuevo está listo. Abre la tarjeta para elegirlo';
 
   @override
   String get cardCandidateFailedFallback =>
@@ -5894,8 +5985,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingDeviceUsageLater => 'Más tarde';
 
   @override
-  String get onboardingDeviceUsageReturnHint =>
-      'Para volver a la pantalla del tutor, toca el personaje de arriba a la derecha e ingresa tu PIN';
+  String get onboardingDeviceUsageReturnTitle =>
+      'Para volver a la pantalla del tutor';
+
+  @override
+  String get onboardingDeviceUsageReturnStepCharacter =>
+      'Toca el personaje de arriba a la derecha';
+
+  @override
+  String get onboardingDeviceUsageReturnStepPin => 'Ingresa tu PIN';
 
   @override
   String get homeNextStepMakeTitle => 'Crea tu primera rutina';
@@ -6399,4 +6497,37 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get onboardingDeviceUsageThisConfirmAction =>
       'Abrir pantalla de Elumi';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'Mi voz';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'Mi voz $seconds s';
+  }
+
+  @override
+  String get cardAddPictureLabel => 'Imagen';
+
+  @override
+  String get cardAddPictureAi => 'Dibujar con IA';
+
+  @override
+  String get cardAddPicturePhoto => 'Añadir foto';
+
+  @override
+  String get cardAddPictureLater => 'Más tarde';
+
+  @override
+  String get cardAddPicturePhotoNote =>
+      'Podrás elegir una foto justo después de añadir la tarjeta';
+
+  @override
+  String get cardAddPictureLaterNote =>
+      'Puedes añadir una imagen cuando quieras desde Editar';
 }

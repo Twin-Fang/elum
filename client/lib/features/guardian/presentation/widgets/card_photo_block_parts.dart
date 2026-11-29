@@ -28,30 +28,53 @@ class _Overlay extends StatelessWidget {
   }
 }
 
-/// 진행 중 덮개 (올리는 중 · 다시 그리는 중)
+/// 진행 중 덮개 (올리는 중 · 다시 그리는 중): 흐린 그림 + 빛줄기 + 가운데 작은 보석(공용 기다림) + 진행 글
 class _ProgressOverlay extends StatelessWidget {
   const _ProgressOverlay({required this.message});
 
   final String message;
 
+  /// 그림이 비치는 정도 (흰 판 55%)
+  static const _veilOpacity = 0.55;
+  static const _gemToText = 4.0;
+  static const _paddingAll = 8.0;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-
-    return _Overlay(
-      child: Semantics(
-        // 낭독기가 진행 상황을 바로 읽는다
-        liveRegion: true,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ElumSpinner(size: 36.w, strokeWidth: 3, color: colors.textPrimary),
-            SizedBox(height: 12.h),
-            Text(
-              message,
-              style: context.typo.body.copyWith(color: colors.textPrimary),
+    final space = context.space;
+    return Positioned.fill(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(space.xs),
+        child: DecoratedBox(
+          decoration: BoxDecoration(color: colors.surface.withValues(alpha: _veilOpacity)),
+          // 낭독기가 진행 상황을 바로 읽음
+          child: Semantics(
+            liveRegion: true,
+            label: message,
+            child: ExcludeSemantics(
+              child: CardPictureShineSweep(
+                child: Padding(
+                  padding: EdgeInsets.all(_paddingAll.w),
+                  // 글자를 키워도 그림 칸 밖으로 넘치지 않게 줄임
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        GemLoadingCenterpiece.compact(),
+                        SizedBox(height: _gemToText.h),
+                        Text(
+                          message,
+                          style: context.typo.body.copyWith(color: colors.textPrimary, fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

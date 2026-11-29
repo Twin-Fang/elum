@@ -4,6 +4,7 @@ import '../../../core/logger/app_logger.dart';
 import '../../member/application/plan_access.dart';
 import '../data/credit_repository.dart';
 import '../domain/credit_period_unit.dart';
+import '../domain/credit_summary.dart';
 
 /// 일과 하나를 만들 때(`routine`)와 카드 그림 한 장마다(`image`) 드는 크레딧.
 typedef CreditCosts = ({int routine, int image});
@@ -61,3 +62,8 @@ final creditGrantPerPeriodProvider = Provider.autoDispose<int?>((ref) {
   if (summary == null || !summary.enabled || summary.weeklyGrant <= 0) return null;
   return summary.weeklyGrant;
 });
+
+/// 일과 하나의 최대 카드 수 (그림 방식 요약 `일과 하나에 최대 N개`). 모르면(조회 전, 실패) 서버 기본값
+final maxCardsPerRoutineProvider = Provider.autoDispose<int>(
+  (ref) => ref.watch(creditSummaryProvider).value?.maxCardsPerRoutine ?? CreditSummary.defaultMaxCardsPerRoutine,
+);

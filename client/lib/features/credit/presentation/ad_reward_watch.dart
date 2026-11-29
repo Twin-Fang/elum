@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/widgets/elum_guide_panel.dart';
-import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../application/ad_reward_flow.dart';
 import '../application/credit_top_up_entry.dart';
@@ -74,8 +74,7 @@ class _WaitPanel extends StatelessWidget {
       valueListenable: stage,
       builder: (context, value, _) => ElumGuidePanel(
         placement: ElumGuidePlacement.dialog,
-        // 앱 기본 스피너 색 (남색) — 주황은 포포 그림 색이라 UI 에 쓰지 않음
-        illustration: ElumSpinner.wait(),
+        illustration: GemLoadingCenterpiece.compact(),
         title: switch (value) {
           AdRewardStage.preparing => context.l10n.adRewardPreparing,
           AdRewardStage.confirming => context.l10n.adRewardConfirming,
