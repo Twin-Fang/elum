@@ -16,3 +16,6 @@ VoidCallback? withTapHaptic(VoidCallback? onTap) {
 
 /// 보상 축하 햅틱 (중간 세기 한 번): AppCelebration 등장 순간
 void playCelebrationHaptic() => unawaited(HapticFeedback.mediumImpact());
+
+/// 동작 끝 햅틱 (가벼운 한 번): 보낸 뒤 성공 토스트처럼 사용자가 시킨 일이 끝난 순간만
+void playSuccessHaptic() => unawaited(HapticFeedback.lightImpact());

@@ -2,14 +2,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../assets/app_assets.dart';
 import '../l10n/l10n_context.dart';
 import '../text/keep_words.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 import 'elum_error_code_text.dart';
+import 'elum_state_icon.dart';
 import '../theme/app_typography.dart';
 
 /// 팝업 위쪽에 놓이는 원형 아이콘.
@@ -183,10 +182,11 @@ class ElumDialogCard<T> extends StatelessWidget {
   static const _iconToTitle = 20.0;
   static const _bodyToActions = 32.0;
 
-  static String _iconAsset(ElumDialogIcon icon) => switch (icon) {
-    ElumDialogIcon.success => AppAssets.dialogCheck,
-    ElumDialogIcon.trash => AppAssets.dialogTrash,
-    ElumDialogIcon.alert => AppAssets.dialogAlert,
+  /// 팝업 아이콘 > 3D 상태 아이콘 (#1551)
+  static ElumStateKind _stateKindOf(ElumDialogIcon icon) => switch (icon) {
+    ElumDialogIcon.success => ElumStateKind.success,
+    ElumDialogIcon.trash => ElumStateKind.delete,
+    ElumDialogIcon.alert => ElumStateKind.failure,
   };
 
   @override
@@ -208,11 +208,7 @@ class ElumDialogCard<T> extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              SvgPicture.asset(
-                _iconAsset(icon!),
-                width: _iconSize.w,
-                height: _iconSize.w,
-              ),
+              ElumStateIcon(kind: _stateKindOf(icon!), size: _iconSize, isPoppingIn: true),
               SizedBox(height: _iconToTitle.h),
             ] else if (illustrationAsset case final asset?) ...[
               Image.asset(
