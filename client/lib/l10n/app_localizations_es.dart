@@ -503,9 +503,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pinInputSemanticLabel => 'Escribir contraseña';
 
   @override
-  String get pinStartButton => 'Empezar';
-
-  @override
   String get pinProfileCreateFailedTitle =>
       'No se pudo crear el perfil de Elumi';
 
@@ -5861,9 +5858,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tú eliges las rutinas y las recompensas, y elum acompaña a Elumi';
 
   @override
-  String get abaIntroStart => 'Empezar';
-
-  @override
   String get guardianSettingsAboutElum => 'Cómo está hecho elum';
 
   @override
@@ -5921,7 +5915,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get commonGoHome => 'Ir al inicio';
 
   @override
-  String get onboardingDeviceUsageTitle => '¿Qué dispositivo\nusará Elumi?';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return '¿Qué dispositivo\nusará $name?';
+  }
 
   @override
   String get onboardingDeviceUsageDescription =>
@@ -5948,11 +5944,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Alterna con la pantalla del tutor';
 
   @override
-  String get onboardingDeviceUsageLater => 'Decidir más tarde';
+  String get onboardingDeviceUsageLater => 'Más tarde';
 
   @override
   String get onboardingDeviceUsageReturnHint =>
-      'Para volver a la pantalla del tutor, toca el personaje de arriba a la derecha';
+      'Para volver a la pantalla del tutor, toca el personaje de arriba a la derecha e ingresa tu PIN';
 
   @override
   String get homeNextStepMakeTitle => 'Crea tu primera rutina';
@@ -6394,4 +6390,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return 'Al guardar, se envía: $summary';
   }
+
+  @override
+  String get consentLeaveTitle => '¿Iniciar sesión con otra cuenta?';
+
+  @override
+  String get consentLeaveMessage =>
+      'Volverás a la pantalla de inicio de sesión sin terminar los términos';
+
+  @override
+  String get consentLeaveAction => 'Ir a inicio de sesión';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return 'Paso $current de $total';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle =>
+      'Abriremos la pantalla de Elumi';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction =>
+      'Abrir pantalla de Elumi';
 }

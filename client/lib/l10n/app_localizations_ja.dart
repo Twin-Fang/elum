@@ -469,9 +469,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinInputSemanticLabel => 'パスコードを入力';
 
   @override
-  String get pinStartButton => 'はじめる';
-
-  @override
   String get pinProfileCreateFailedTitle => 'Elumiを登録できませんでした';
 
   @override
@@ -5441,9 +5438,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get abaIntroGuardianBody => '日課とごほうびは保護者が決め、elumが手伝います';
 
   @override
-  String get abaIntroStart => 'はじめる';
-
-  @override
   String get guardianSettingsAboutElum => 'elumはこうして作りました';
 
   @override
@@ -5492,7 +5486,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonGoHome => 'ホームへ';
 
   @override
-  String get onboardingDeviceUsageTitle => 'Elumiはどの端末で\n使いますか？';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return '$nameはどの端末で\n使いますか？';
+  }
 
   @override
   String get onboardingDeviceUsageDescription => 'あとで設定から端末をつなぐこともできます';
@@ -5516,10 +5512,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingDeviceUsageThisDescription => '保護者モードと切り替えて使います';
 
   @override
-  String get onboardingDeviceUsageLater => 'あとで決めます';
+  String get onboardingDeviceUsageLater => 'あとで';
 
   @override
-  String get onboardingDeviceUsageReturnHint => '保護者モードに戻るときは右上のキャラクターをタップします';
+  String get onboardingDeviceUsageReturnHint =>
+      '保護者画面に戻るときは右上のキャラクターをタップして暗証番号を入力します';
 
   @override
   String get homeNextStepMakeTitle => '最初の日課を作ってみましょう';
@@ -5930,4 +5927,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存すると$summaryに送ります';
   }
+
+  @override
+  String get consentLeaveTitle => '別のアカウントでログインしますか？';
+
+  @override
+  String get consentLeaveMessage => '規約への同意を終えずにログイン画面に戻ります';
+
+  @override
+  String get consentLeaveAction => 'ログイン画面へ';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return '$totalステップ中$currentステップ目';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle => 'Elumi画面を開きます';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => 'Elumi画面を開く';
 }

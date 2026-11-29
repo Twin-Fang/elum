@@ -129,7 +129,6 @@
   "pinDescription": "Usarás esta contraseña para cambiar al modo tutor",
   "pinMismatch": "Las contraseñas no coinciden. Inténtalo de nuevo.",
   "pinInputSemanticLabel": "Escribir contraseña",
-  "pinStartButton": "Empezar",
   "pinProfileCreateFailedTitle": "No se pudo crear el perfil de Elumi",
   "pinProfileCreateFailedFallback": "Inténtalo de nuevo en un momento",
   "pinSaveFailedTitle": "No se pudieron guardar tus ajustes",
@@ -1532,7 +1531,6 @@
   "abaIntroRewardBody": "Estrella y premio",
   "abaIntroGuardianTitle": "Lo más importante eres tú",
   "abaIntroGuardianBody": "Tú eliges las rutinas y las recompensas, y elum acompaña a Elumi",
-  "abaIntroStart": "Empezar",
   "guardianSettingsAboutElum": "Cómo está hecho elum",
   "notificationIntroTitle": "Activa las notificaciones",
   "notificationIntroBody": "Así te avisamos al momento y no te pierdes nada de Elumi",
@@ -1550,7 +1548,7 @@
   "myCreditRemainingSuffix": " restantes",
 
   "commonGoHome": "Ir al inicio",
-  "onboardingDeviceUsageTitle": "¿Qué dispositivo\nusará Elumi?",
+  "onboardingDeviceUsageTitle": "¿Qué dispositivo\nusará {name}?",
   "onboardingDeviceUsageDescription": "También puedes vincular un dispositivo más tarde en Ajustes",
   "onboardingDeviceUsageOtherWord": "Otro dispositivo",
   "onboardingDeviceUsageOtherSuffix": " para Elumi",
@@ -1558,8 +1556,8 @@
   "onboardingDeviceUsageThisWord": "Este dispositivo",
   "onboardingDeviceUsageThisSuffix": ", compartido",
   "onboardingDeviceUsageThisDescription": "Alterna con la pantalla del tutor",
-  "onboardingDeviceUsageLater": "Decidir más tarde",
-  "onboardingDeviceUsageReturnHint": "Para volver a la pantalla del tutor, toca el personaje de arriba a la derecha",
+  "onboardingDeviceUsageLater": "Más tarde",
+  "onboardingDeviceUsageReturnHint": "Para volver a la pantalla del tutor, toca el personaje de arriba a la derecha e ingresa tu PIN",
   "homeNextStepMakeTitle": "Crea tu primera rutina",
   "homeNextStepMakeBody": "Escribe qué hacer y lo convertimos en tarjetas de acción",
   "homeNextStepMakeAction": "Crear rutina",
@@ -1673,5 +1671,11 @@
   "routineSchedulePickClear": "No programar",
   "planRedeemCode": "Canjear código",
   "planRedeemCodeFailed": "No se pudo abrir el canje de código",
-  "cardReviewSaveWithSchedule": "Al guardar, se envía: {summary}"
+  "cardReviewSaveWithSchedule": "Al guardar, se envía: {summary}",
+  "consentLeaveTitle": "¿Iniciar sesión con otra cuenta?",
+  "consentLeaveMessage": "Volverás a la pantalla de inicio de sesión sin terminar los términos",
+  "consentLeaveAction": "Ir a inicio de sesión",
+  "onboardingStepLabel": "Paso {current} de {total}",
+  "onboardingDeviceUsageThisConfirmTitle": "Abriremos la pantalla de Elumi",
+  "onboardingDeviceUsageThisConfirmAction": "Abrir pantalla de Elumi"
 }

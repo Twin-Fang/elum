@@ -884,12 +884,6 @@ abstract class AppLocalizations {
   /// **'암호 넣기'**
   String get pinInputSemanticLabel;
 
-  /// 비밀암호를 두 번 맞춘 뒤 나타나는 확정 버튼
-  ///
-  /// In ko, this message translates to:
-  /// **'시작하기'**
-  String get pinStartButton;
-
   /// 이룸이 만들기 실패 팝업 제목
   ///
   /// In ko, this message translates to:
@@ -9296,7 +9290,7 @@ abstract class AppLocalizations {
   /// ABA 소개 화면 제목 아래 한 줄. 치료·효과 표현 금지, 기관 이름 금지
   ///
   /// In ko, this message translates to:
-  /// **'응용행동분석(ABA) 원리로 만들었어요'**
+  /// **'행동을 돕는 원리(ABA)로 만들었어요'**
   String get abaIntroSubtitle;
 
   /// ABA 원리 칸 1 제목 (작게 나누기 그림). 소개 사이트 home.aba 와 같은 말
@@ -9358,12 +9352,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'일과와 보상은 보호자님이 정하고, 이룸은 곁에서 도와요'**
   String get abaIntroGuardianBody;
-
-  /// ABA 소개 화면(온보딩) 주 버튼 > 이룸이 이름 입력으로
-  ///
-  /// In ko, this message translates to:
-  /// **'시작하기'**
-  String get abaIntroStart;
 
   /// 설정 > 약관 및 정보 줄, ABA 소개 화면 다시 보기 (화면 제목으로도 씀)
   ///
@@ -9461,11 +9449,11 @@ abstract class AppLocalizations {
   /// **'홈으로'**
   String get commonGoHome;
 
-  /// 온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기)
+  /// 온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기). name 은 이룸이 호칭, batchim 은 받침 있는 이름 뒤 '이' 선택용(yes/no, #1535)
   ///
   /// In ko, this message translates to:
-  /// **'이룸이는 어느 기기로\n쓰나요?'**
-  String get onboardingDeviceUsageTitle;
+  /// **'{name}{batchim, select, yes{이는} other{는}} 어느 기기로\n쓰나요?'**
+  String onboardingDeviceUsageTitle(String name, String batchim);
 
   /// 온보딩 기기 고르기 설명 한 줄
   ///
@@ -9512,13 +9500,13 @@ abstract class AppLocalizations {
   /// 기기 고르기 건너뛰기 글자 (보호자 홈으로)
   ///
   /// In ko, this message translates to:
-  /// **'나중에 정할게요'**
+  /// **'나중에 할게요'**
   String get onboardingDeviceUsageLater;
 
-  /// 이 기기를 고르고 이룸이 화면이 열릴 때 뜨는 토스트 (오른쪽 위 캐릭터 배지 > 비밀암호)
+  /// 이 기기를 고르면 이룸이 화면을 열기 전에 뜨는 안내 창 본문 (오른쪽 위 캐릭터 배지 > 비밀암호, #1535)
   ///
   /// In ko, this message translates to:
-  /// **'보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 눌러요'**
+  /// **'보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요'**
   String get onboardingDeviceUsageReturnHint;
 
   /// 홈 다음에 할 일: 첫 일과 만들기 제목
@@ -10186,6 +10174,42 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'저장하면 {summary}마다 보내요'**
   String cardReviewSaveWithSchedule(String summary);
+
+  /// 약관 화면 뒤로가기 확인 창 제목 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 계정으로 로그인할까요?'**
+  String get consentLeaveTitle;
+
+  /// 약관 화면 뒤로가기 확인 창 본문 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'약관 동의를 마치지 않고 로그인 화면으로 돌아가요'**
+  String get consentLeaveMessage;
+
+  /// 약관 화면 뒤로가기 확인 창 주 버튼: 로그아웃 후 로그인 화면 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인 화면으로'**
+  String get consentLeaveAction;
+
+  /// 온보딩 단계 점을 낭독기가 읽는 이름 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'{total}단계 중 {current}단계'**
+  String onboardingStepLabel(int current, int total);
+
+  /// 기기 고르기에서 이 기기를 고른 뒤 이룸이 화면을 열기 전 안내 창 제목 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸이 화면을 열게요'**
+  String get onboardingDeviceUsageThisConfirmTitle;
+
+  /// 위 안내 창 주 버튼 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸이 화면 열기'**
+  String get onboardingDeviceUsageThisConfirmAction;
 }
 
 class _AppLocalizationsDelegate

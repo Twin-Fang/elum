@@ -129,7 +129,6 @@
   "pinDescription": "切换到监护人模式时使用这个密码",
   "pinMismatch": "密码不一致。请重新输入",
   "pinInputSemanticLabel": "输入密码",
-  "pinStartButton": "开始",
   "pinProfileCreateFailedTitle": "没能创建Elumi",
   "pinProfileCreateFailedFallback": "请稍后再试",
   "pinSaveFailedTitle": "没能保存设置",
@@ -1532,7 +1531,6 @@
   "abaIntroRewardBody": "星星和定好的奖励",
   "abaIntroGuardianTitle": "最重要的是监护人",
   "abaIntroGuardianBody": "日常和奖励由监护人来定，elum在身边帮忙",
-  "abaIntroStart": "开始",
   "guardianSettingsAboutElum": "elum是这样设计的",
   "notificationIntroTitle": "请一定要开启通知",
   "notificationIntroBody": "开启后，Elumi的消息会马上通知你，不会错过",
@@ -1550,7 +1548,7 @@
   "myCreditRemainingSuffix": "个积分可用",
 
   "commonGoHome": "回到首页",
-  "onboardingDeviceUsageTitle": "Elumi用哪台\n设备？",
+  "onboardingDeviceUsageTitle": "{name}用哪台\n设备？",
   "onboardingDeviceUsageDescription": "之后也可以在设置中连接设备",
   "onboardingDeviceUsageOtherWord": "另一台设备",
   "onboardingDeviceUsageOtherSuffix": "上使用",
@@ -1558,8 +1556,8 @@
   "onboardingDeviceUsageThisWord": "这台设备",
   "onboardingDeviceUsageThisSuffix": "一起用",
   "onboardingDeviceUsageThisDescription": "和监护人页面切换着用",
-  "onboardingDeviceUsageLater": "以后再决定",
-  "onboardingDeviceUsageReturnHint": "要回到监护人页面，请点右上角的角色",
+  "onboardingDeviceUsageLater": "以后再说",
+  "onboardingDeviceUsageReturnHint": "要回到监护人页面，请点右上角的角色并输入密码",
   "homeNextStepMakeTitle": "来做第一个日常吧",
   "homeNextStepMakeBody": "写下要做的事，我们会把它变成行动卡片",
   "homeNextStepMakeAction": "制作日常",
@@ -1673,5 +1671,11 @@
   "routineSchedulePickClear": "不预约",
   "planRedeemCode": "输入优惠码",
   "planRedeemCodeFailed": "无法打开兑换码页面",
-  "cardReviewSaveWithSchedule": "保存后每{summary}发送"
+  "cardReviewSaveWithSchedule": "保存后每{summary}发送",
+  "consentLeaveTitle": "要用其他账号登录吗？",
+  "consentLeaveMessage": "不完成条款同意，返回登录页面",
+  "consentLeaveAction": "去登录页面",
+  "onboardingStepLabel": "第{current}步，共{total}步",
+  "onboardingDeviceUsageThisConfirmTitle": "将打开Elumi页面",
+  "onboardingDeviceUsageThisConfirmAction": "打开Elumi页面"
 }

@@ -496,9 +496,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinInputSemanticLabel => 'Enter passcode';
 
   @override
-  String get pinStartButton => 'Start';
-
-  @override
   String get pinProfileCreateFailedTitle => 'Couldn\'t create the profile';
 
   @override
@@ -5756,9 +5753,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You set the routines and rewards, and elum stays close to help Elumi';
 
   @override
-  String get abaIntroStart => 'Get started';
-
-  @override
   String get guardianSettingsAboutElum => 'How ELUM is designed';
 
   @override
@@ -5815,7 +5809,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonGoHome => 'Go home';
 
   @override
-  String get onboardingDeviceUsageTitle => 'Which device will\nElumi use?';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return 'Which device will\n$name use?';
+  }
 
   @override
   String get onboardingDeviceUsageDescription =>
@@ -5842,11 +5838,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Switch back and forth with Guardian mode';
 
   @override
-  String get onboardingDeviceUsageLater => 'Decide later';
+  String get onboardingDeviceUsageLater => 'Maybe later';
 
   @override
   String get onboardingDeviceUsageReturnHint =>
-      'To go back to Guardian mode, tap the character at the top right';
+      'To go back to the guardian screen, tap the character at the top right and enter your PIN';
 
   @override
   String get homeNextStepMakeTitle => 'Make your first routine';
@@ -6279,4 +6275,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return 'Sends every $summary once saved';
   }
+
+  @override
+  String get consentLeaveTitle => 'Log in with another account?';
+
+  @override
+  String get consentLeaveMessage =>
+      'You\'ll go back to the login screen without finishing the terms';
+
+  @override
+  String get consentLeaveAction => 'Go to login';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle =>
+      'Opening the Elumi screen';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => 'Open Elumi screen';
 }
