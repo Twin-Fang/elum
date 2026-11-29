@@ -79,7 +79,7 @@ class _CardPhotoBlockState extends ConsumerState<CardPhotoBlock> {
   var _isDrawingFirstPicture = false;
 
   ActionCard? _step() {
-    final steps = ref.watch(routineFlowProvider).routine?.steps;
+    final steps = ref.watch(routineFlowProvider.select((flow) => flow.routine?.steps));
     if (steps == null) return null;
     for (final s in steps) {
       if (s.id == widget.stepId) return s;
