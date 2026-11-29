@@ -1181,8 +1181,55 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rewardWhyTitle => '보상이 왜 필요한가요?';
 
   @override
-  String get rewardWhyMessage =>
-      '일과를 마친 뒤 기다리는 것이 있으면 이룸이가 끝까지 해낼 힘이 생겨요.\n한 달 뒤 선물보다 오늘 바로 줄 수 있는 작은 것이 더 잘 통해요.\n정하지 않아도 일과는 만들 수 있어요.';
+  String get rewardWhyDescription => '일과를 마치면 좋은 일이 생긴다는 걸 알면 다음에도 해내고 싶어져요';
+
+  @override
+  String get rewardWhyJourneyTitle => '목표는 보상 없이도 스스로 하는 거예요';
+
+  @override
+  String get rewardWhyJourneyReward => '보상';
+
+  @override
+  String get rewardWhyJourneyRewardWhen => '처음에는';
+
+  @override
+  String get rewardWhyJourneyPraise => '칭찬';
+
+  @override
+  String get rewardWhyJourneyPraiseWhen => '익숙해지면';
+
+  @override
+  String get rewardWhyJourneySelf => '스스로';
+
+  @override
+  String get rewardWhyJourneySelfWhen => '해낸 기쁨으로';
+
+  @override
+  String get rewardWhyStepsTitle => '이렇게 주면 잘 통해요';
+
+  @override
+  String get rewardWhyStepRightAwayTitle => '끝나면 바로';
+
+  @override
+  String get rewardWhyStepRightAwayBody => '약속한 일과를 마치자마자 줘요. 늦으면 왜 받는지 잊어요';
+
+  @override
+  String get rewardWhyStepSmallTitle => '작게 자주';
+
+  @override
+  String get rewardWhyStepSmallBody => '한 달 뒤 선물보다 오늘 줄 수 있는 작은 것이 잘 통해요';
+
+  @override
+  String get rewardWhyStepPraiseTitle => '점점 칭찬으로';
+
+  @override
+  String get rewardWhyStepPraiseBody => '줄 때마다 칭찬도 함께 해요. 익숙해지면 보상을 조금씩 줄여요';
+
+  @override
+  String get rewardWhyOptionalNote => '정하지 않아도 일과는 만들 수 있어요';
+
+  @override
+  String get rewardWhyConfirm => '알겠어요';
 
   @override
   String get rewardHeadlineTitle => '일과가 끝나면\n어떤 보상을 줄까요?';
@@ -3935,12 +3982,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planRestoreNothing => '되찾을 구독이 없어요';
 
   @override
-  String get planRestoreNothingHintApple =>
-      '구독할 때 쓴 Apple ID로 이 기기에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요';
+  String get planRestoreNothingCheckTitle => '이렇게 확인해 주세요';
 
   @override
-  String get planRestoreNothingHintGoogle =>
-      '구독할 때 쓴 Google 계정이 Play 스토어에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요';
+  String get planRestoreNothingStepApple => '구독할 때 쓴 Apple ID로 이 기기에 로그인해요';
+
+  @override
+  String get planRestoreNothingStepGoogle =>
+      '구독할 때 쓴 Google 계정으로 Play 스토어에 로그인해요';
+
+  @override
+  String get planRestoreNothingStepSameLogin => '이룸에도 구독할 때와 같은 방법으로 로그인해요';
 
   @override
   String get planRestoreFailedTitle => '구매를 복원하지 못했어요';
@@ -5527,8 +5579,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingDeviceUsageLater => '나중에 할게요';
 
   @override
-  String get onboardingDeviceUsageReturnHint =>
-      '보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요';
+  String get onboardingDeviceUsageReturnTitle => '보호자 화면으로 돌아올 땐';
+
+  @override
+  String get onboardingDeviceUsageReturnStepCharacter => '오른쪽 위 캐릭터를 눌러요';
+
+  @override
+  String get onboardingDeviceUsageReturnStepPin => '비밀암호를 넣어요';
 
   @override
   String get homeNextStepMakeTitle => '첫 일과를 만들어 볼까요?';
