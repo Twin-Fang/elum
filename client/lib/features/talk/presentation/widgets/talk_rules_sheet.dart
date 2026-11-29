@@ -80,7 +80,7 @@ class _TalkRulesSheetState extends ConsumerState<TalkRulesSheet> {
 
   /// 규칙 판 > 동의 줄 · 동의 줄 > 버튼
   static const _rulesToAgree = 16.0;
-  static const _agreeToButton = 24.0;
+  static const _agreeToButton = ElumSheetFrame.bodyToButton;
 
   @override
   Widget build(BuildContext context) {

@@ -24,7 +24,7 @@ import 'elum_back_button.dart';
 /// (노치가 없는 기기·작은 화면에서 겹침 방지).
 ///
 /// 검증된 공통 리듬 — 온보딩 6개 프레임이 전부 동일하다:
-/// 뒤로가기 y=75 / 제목 y=131 / 설명 y=211 / 첫 콘텐츠 y=279 / CTA y=675
+/// 뒤로가기 y=75 / 제목 y=131 / 설명 y=211 / 첫 콘텐츠 y=279 / 아래 버튼은 홈 표시줄 위 22 ([bottomButtonToSafeArea])
 class ElumScaffold extends StatelessWidget {
   const ElumScaffold({
     super.key,
@@ -138,18 +138,13 @@ class ElumScaffold extends StatelessWidget {
   static const settingsBackTop = 67.0;
   static const _backBoxSize = ElumBackButton.boxSize;
 
-  /// Figma 프레임 전체 높이. CTA 하단 여백을 화면 하단 기준으로 역산한다.
-  ///
-  /// CTA는 y=675, h=66 → 하단 741. 프레임 하단 852까지 111이 남는다.
-  /// 이 111에서 기기 홈인디케이터(safeBottom)를 빼야 Figma와 같은 위치가 된다.
-  /// (Home Indicator 상단 y=831 기준으로 계산하면 21만큼 아래로 밀린다.)
-  static const _frameHeight = 852.0;
+  /// 화면 아래 주 버튼 띠 표준 (앱 모든 화면, design-language §4-9): 본문이 띠 위 [bottomFadeHeight] 그라데이션 밑으로 흐려지며
+  /// 지나가고, 마지막 버튼 아래는 홈 표시줄 위 [bottomButtonToSafeArea] (시안 1870:9443 바닥 56 - 홈 표시줄 34, 시트 바닥 22 와 같음)
+  static const bottomFadeHeight = 16.0;
+  static const bottomButtonToSafeArea = 22.0;
 
-  /// CTA 하단(741) ↔ 보조 버튼(753) 간격 (#1401: 보조 버튼 판 48 이 생겨 한 묶음으로 12)
+  /// 주 버튼 ↔ 보조 버튼 간격 (보조 버튼 판 48 과 한 묶음으로 12)
   static const _belowGap = 12.0;
-
-  /// 보조 버튼 하단(801)에서 프레임 하단(852)까지 (CTA 자리 675 그대로)
-  static const _belowBottom = 51.0;
 
   @override
   Widget build(BuildContext context) {
@@ -165,13 +160,9 @@ class ElumScaffold extends StatelessWidget {
     // Figma 절대 y를 SafeArea 기준으로 옮긴다. 음수면 0으로 막는다.
     double fromTop(double figmaY) => (figmaY.h - safeTop).clamp(0.0, figmaY.h);
 
-    // CTA 하단 여백 — Figma 버튼 하단(741)에서 프레임 하단(852)까지 111.
-    // 여기서 기기 홈인디케이터를 빼야 Figma와 같은 자리에 놓인다.
-    final ctaBottom =
-        ((_frameHeight - space.ctaTop - space.buttonH).h - safeBottom).clamp(
-          0.0,
-          double.infinity,
-        );
+    // 마지막 버튼 > 홈 표시줄 위 (홈 표시줄 높이는 바깥 Padding 이 이미 비움)
+    final buttonBottom = bottomButtonToSafeArea.h;
+    final hasBottomBar = bottomButton != null || belowButton != null;
 
     return Scaffold(
       backgroundColor: context.colors.background,
@@ -264,7 +255,34 @@ class ElumScaffold extends StatelessWidget {
                     consumedTop: onBack != null
                         ? (backTop ?? _backBoxY) + _backBoxSize
                         : 0,
-                    child: child,
+                    child: hasBottomBar
+                        ? Stack(
+                            children: [
+                              Positioned.fill(child: child),
+                              // 버튼 띠 위: 본문이 바탕색으로 흐려지며 버튼 밑으로 지나감 (누름은 본문으로 통과)
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                height: bottomFadeHeight.h,
+                                child: IgnorePointer(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          context.colors.background.withValues(alpha: 0),
+                                          context.colors.background,
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        : child,
                   ),
                 ),
               ),
@@ -272,14 +290,14 @@ class ElumScaffold extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.fromLTRB(
                     space.buttonMarginH.w,
-                    space.md.h,
+                    0,
                     space.buttonMarginH.w,
                     // 아래에 보조 동작이 붙으면 그쪽이 하단 여백을 맡는다.
                     belowButton != null
                         ? _belowGap.h
                         : isKeyboardVisible
                         ? space.sm.h
-                        : ctaBottom,
+                        : buttonBottom,
                   ),
                   child: bottomButton,
                 ),
@@ -289,9 +307,7 @@ class ElumScaffold extends StatelessWidget {
                     space.buttonMarginH.w,
                     0,
                     space.buttonMarginH.w,
-                    isKeyboardVisible
-                        ? space.sm.h
-                        : (_belowBottom.h - safeBottom).clamp(0.0, double.infinity),
+                    isKeyboardVisible ? space.sm.h : buttonBottom,
                   ),
                   child: belowButton,
                 ),
