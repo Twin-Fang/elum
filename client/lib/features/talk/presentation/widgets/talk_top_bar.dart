@@ -9,8 +9,8 @@ import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_centered_title_row.dart';
 import '../../../../core/widgets/elum_back_button.dart';
 
-/// 이야기 하위 화면 머리 줄 (시안 1783:7473 · 1860:8458): 뒤로 | 가운데 제목 | (있으면) 신고 깃발 또는 ⋯ · 공유
-/// 공유가 있으면 양옆 칸을 오른쪽 상자 두 개 폭으로 넓혀 제목을 가운데에 둔다. 깃발 x 313 · 공유 x 349 (아이콘 20, 사이 16)
+/// 이야기 하위 화면 머리 줄 (시안 1783:7473 · 1860:8458): 뒤로 | 가운데 제목 | (있으면) ⋯ · 공유
+/// 공유가 있으면 양옆 칸을 오른쪽 상자 두 개 폭으로 넓혀 제목을 가운데에 둔다 (⋯ x 313 · 공유 x 349). 남의 글도 ⋯ (댓글 ⋯ 와 같은 메뉴)
 /// 뒤로가기 상자 40×40 이 x=16, y=67 (상태 표시줄 포함 화면 위 기준) — 다른 하위 화면(`ElumScaffold backTop: 67`)과 같은 자리
 /// SafeArea 밖에서 쓴다: 상태 표시줄 높이를 직접 빼서 시안 y 를 맞춘다
 class TalkTopBar extends StatelessWidget {
@@ -20,7 +20,6 @@ class TalkTopBar extends StatelessWidget {
     required this.onBackPressed,
     this.onMorePressed,
     this.isMoreVisible = false,
-    this.shouldShowReportIcon = false,
     this.onSharePressed,
   });
 
@@ -32,9 +31,6 @@ class TalkTopBar extends StatelessWidget {
 
   /// ⋯ 자리를 둘지 (글을 받기 전에는 자리만 비워 제목이 흔들리지 않게)
   final bool isMoreVisible;
-
-  /// 메뉴 버튼을 ⋯ 대신 신고 깃발로 그릴지 (남의 글: 신고 · 숨기기 메뉴)
-  final bool shouldShowReportIcon;
 
   /// 공유를 눌렀을 때 (아이콘 상자 영역 > 아이패드 공유 시트 팝오버 기준). null 이면 공유 없음
   final ValueChanged<Rect?>? onSharePressed;
@@ -48,7 +44,7 @@ class TalkTopBar extends StatelessWidget {
   /// 오른쪽 아이콘 상자: 20 아이콘 사이 16 을 시안대로 두려고 뒤로가기(40)보다 좁힌다
   static const _trailingBoxSize = 36.0;
 
-  /// 신고 깃발 · 공유 아이콘 (시안 fi-br-flag · fi-br-upload 20×20)
+  /// 공유 아이콘 (시안 fi-br-upload 20×20)
   static const _trailingIconSize = 20.0;
   static const _bottomGap = 12.0;
 
@@ -91,16 +87,7 @@ class TalkTopBar extends StatelessWidget {
         trailing: Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            if (isMoreShown && shouldShowReportIcon)
-              _IconBox(
-                asset: AppAssets.iconFlag,
-                semanticLabel: l10n.talkMenuReport,
-                color: colors.talkMetaText,
-                boxSize: _trailingBoxSize,
-                iconSize: _trailingIconSize,
-                onTap: (_) => onMorePressed(),
-              )
-            else if (isMoreShown)
+            if (isMoreShown)
               _IconBox(
                 asset: AppAssets.iconMenuDots,
                 semanticLabel: l10n.talkMoreLabel,

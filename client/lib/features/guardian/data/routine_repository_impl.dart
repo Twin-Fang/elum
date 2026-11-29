@@ -9,7 +9,6 @@ import '../../../shared/models/routine.dart';
 import '../../../shared/models/support_goal.dart';
 import '../../credit/domain/credit_summary.dart';
 import '../domain/card_image_skipped_reason.dart';
-import '../domain/routine_suggestion.dart';
 import 'routine_repository.dart';
 import 'routine_step_api.dart';
 import 'today_routine_cache.dart';
@@ -51,37 +50,6 @@ class RoutineRepositoryImpl implements RoutineRepository {
       // 빈 목록으로 뭉개지 않는다 — "아직 만든 게 없다"와 "불러오지 못했다"가
       // 같은 화면이 되면 보호자도 우리도 무엇이 잘못됐는지 알 수 없다.
       AppLogger.repositoryError('RoutineRepository', 'getMyRoutines', e);
-      rethrow;
-    }
-  }
-
-  @override
-  Future<List<RoutineSuggestion>> getSuggestions() async {
-    AppLogger.repositoryCall('RoutineRepository', 'getSuggestions');
-
-    try {
-      final response = await _dio.get<List<dynamic>>('/api/routines/suggestions');
-      final body = response.data;
-
-      final parsed =
-          body
-              ?.whereType<Map<String, dynamic>>()
-              .map(RoutineSuggestion.fromJson)
-              .where((s) => s.text.isNotEmpty)
-              .toList() ??
-          const <RoutineSuggestion>[];
-
-      final result = parsed.isEmpty ? RoutineSuggestion.fallback : parsed;
-      AppLogger.repositorySuccess(
-        'RoutineRepository',
-        'getSuggestions',
-        '${result.length}개 추천 조회됨',
-      );
-      return result;
-    } catch (e) {
-      // 내장 추천으로 대신하지 않는다. 추천이 안 뜨는 것보다
-      // 왜 안 뜨는지 모르는 것이 나쁘다.
-      AppLogger.repositoryError('RoutineRepository', 'getSuggestions', e);
       rethrow;
     }
   }

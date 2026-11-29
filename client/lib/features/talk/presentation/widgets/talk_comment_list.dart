@@ -5,13 +5,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_reveal.dart';
-import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_spinner.dart';
 import '../../application/talk_comment_controller.dart';
 import '../../domain/talk_comment.dart';
 import '../../domain/talk_screen_codes.dart';
 import 'talk_detail_parts.dart';
+import 'talk_empty_line.dart';
+import 'talk_list_end_state.dart';
 import 'talk_top_bar.dart';
 
 /// 댓글 영역(스크롤 안에 이어 붙이는 조각): 머리 `댓글  N` > 입력줄([inputField]) > 댓글(오래된 순) > 끝 상태(받는 중·재시도)
@@ -80,17 +81,18 @@ class TalkCommentList extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: _cardInset.w),
           child: switch (comments) {
+            // 0건: 목록 첫 줄 자리에 웜그레이 글 줄 (피드 0건과 같은 모양)
             AsyncData(value: final state) when state.items.isEmpty =>
-              _MessageLine(text: l10n.talkCommentsEmpty),
+              TalkEmptyLine(title: l10n.talkCommentsEmpty),
             AsyncData(value: final state) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (var index = 0; index < state.items.length; index++) ...[
                   if (index > 0) SizedBox(height: _commentGap.h),
-                  // 첫 화면 댓글만 차례로 떠오른다 (뒤 쪽은 기다리지 않게 늦춤 상한)
+                  // 첫 화면 댓글만 차례로 떠오른다 (순번 상한은 AppReveal)
                   AppReveal(
                     key: ValueKey(state.items[index].id),
-                    // 앱 공통 순차 등장 리듬 (50ms 간격 · 상한 8)
+                    offset: 8,
                     index: index,
                     child: _CommentRow(
                       comment: state.items[index],
@@ -99,21 +101,11 @@ class TalkCommentList extends StatelessWidget {
                     ),
                   ),
                 ],
-                if (state.isLoadingMore)
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: space.sm.h),
-                    child: Center(
-                      child: ElumSpinner(
-                        size: 24.w,
-                        color: context.colors.talkMetaIcon,
-                      ),
-                    ),
-                  ),
-                if (state.hasLoadMoreFailed)
-                  _MessageLine(
-                    text: l10n.talkLoadMoreRetry,
-                    onTap: onRetryLoadMorePressed,
-                  ),
+                TalkListEndState(
+                  isLoadingMore: state.isLoadingMore,
+                  hasLoadMoreFailed: state.hasLoadMoreFailed,
+                  onRetryPressed: onRetryLoadMorePressed,
+                ),
               ],
             ),
             AsyncError(:final error) => ElumErrorView.failure(
@@ -219,36 +211,6 @@ class _CommentRow extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// 안내 한 줄: 빈 상태·실패 (onTap 이 있으면 눌러서 다시 시도)
-class _MessageLine extends StatelessWidget {
-  const _MessageLine({required this.text, this.onTap});
-
-  final String text;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final line = Padding(
-      padding: EdgeInsets.symmetric(vertical: context.space.md.h),
-      child: Center(
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: context.typo.talkGuide.copyWith(
-            color: context.colors.talkMetaText,
-          ),
-        ),
-      ),
-    );
-    if (onTap == null) return line;
-    return AppPressable(
-      onTap: onTap,
-      scaleDown: AppPressable.scaleCard,
-      child: line,
     );
   }
 }

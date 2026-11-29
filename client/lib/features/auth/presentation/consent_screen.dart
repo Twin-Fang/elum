@@ -4,12 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/l10n_context.dart';
-import '../../../core/network/app_failure.dart';
 import '../../../core/state/busy_state_mixin.dart';
-import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/show_failure.dart';
 import '../application/consent_controller.dart';
 import '../data/consent_document_repository.dart';
 import '../domain/consent_bundle.dart';
@@ -48,9 +48,6 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
   final _checked = <String>{};
 
   bool _isSubmitting = false;
-  // 문구가 아니라 실패 자체를 들고 있다가 그릴 때 푼다 — 실패 순간에 문구로 굳히면
-  // 언어가 바뀐 뒤에도 옛 언어로 남는다.
-  AppFailure? _failure;
 
   bool _allRequiredChecked(ConsentBundle bundle) =>
       bundle.requiredItems.every((item) => _checked.contains(item.key));
@@ -76,12 +73,11 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
   Future<void> _submit(ConsentBundle bundle) async {
     // 나가는 중(로그아웃)이거나 이미 제출 중이면 새로 보내지 않는다.
     if (busy || _isSubmitting) return;
-    setState(() {
-      _isSubmitting = true;
-      _failure = null;
-    });
+    setState(() => _isSubmitting = true);
 
-    final failure = await ref.read(consentControllerProvider).agree(
+    final failure = await ref
+        .read(consentControllerProvider)
+        .agree(
           // 켠 것만 동의로 보낸다. 고정값을 보내면 켜지 않은 항목이 동의로 남는다.
           agreedKeys: Set.of(_checked),
           // **화면에 보여준 것**의 버전이다. 캐시나 기본값을 보여줬다면 그 버전으로
@@ -91,12 +87,15 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
 
     if (!mounted) return;
 
+    // 실패 > 앱 공통 실패 팝업 (서버 문구 우선, 에러 코드 줄). 체크 상태는 그대로 두고 다시 누르면 다시 보냄
     if (failure != null) {
-      setState(() {
-        _isSubmitting = false;
-        // 서버가 이유를 알려줬으면 그 문구가 아래 기본 문구를 이긴다.
-        _failure = failure;
-      });
+      setState(() => _isSubmitting = false);
+      await showFailure(
+        context,
+        failure,
+        fallback: context.l10n.consentSaveFailed,
+        fallbackCode: 'E-CONSENT',
+      );
       return;
     }
 
@@ -106,13 +105,29 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
     context.go(Routes.roleSelect);
   }
 
-  /// 동의하지 않고 나간다. 서비스를 쓸 수 없으므로 로그아웃 상태로 되돌린다.
+  /// 동의 없이 나가기 (뒤로가기 버튼·시스템 뒤로가기 공통): 확인 창 > 로그아웃 > 로그인 (#1535)
   ///
-  /// 토큰만 남겨두면 다음 실행에서 동의 화면을 건너뛰고 들어올 수 있어
-  /// 동의 없이 서비스가 열린다.
+  /// 토큰만 남겨두면 다음 실행에서 동의 화면을 건너뛰고 들어올 수 있어 로그아웃까지 한다.
+  /// 잃는 것이 없어 아이콘 없는 일반 확인
   Future<void> _leave() async {
     // 제출 중에는 나가지 않는다 — 동의 저장과 로그아웃이 엇갈린다.
-    if (_isSubmitting) return;
+    if (_isSubmitting || busy) return;
+    final l10n = context.l10n;
+    final isConfirmed = await showElumDialog<bool>(
+      context: context,
+      title: l10n.consentLeaveTitle,
+      message: l10n.consentLeaveMessage,
+      keepWordsInMessage: true,
+      actions: [
+        ElumDialogAction(
+          label: l10n.commonCancel,
+          value: false,
+          tone: ElumDialogTone.neutral,
+        ),
+        ElumDialogAction(label: l10n.consentLeaveAction, value: true),
+      ],
+    );
+    if (isConfirmed != true || !mounted) return;
     // null 이면 이미 나가는 중이라 실행하지 않은 것.
     final done = await runBusy(() async {
       await ref.read(consentControllerProvider).logout();
@@ -140,7 +155,8 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
       // 예상 못 한 예외로 **가입이 통째로 막히는 것을 막기 위해서**다.
       child: bundle.maybeWhen(
         data: _content,
-        orElse: () => bundle.hasError ? _content(ConsentBundle.bundled) : _waiting(),
+        orElse: () =>
+            bundle.hasError ? _content(ConsentBundle.bundled) : _waiting(),
       ),
     );
   }
@@ -148,6 +164,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
   /// 약관을 읽어 오는 동안. 골격은 같고 누를 것만 비활성이다.
   Widget _waiting() {
     return ElumScaffold(
+      onBack: _leave,
       bottomButton: ElumButton(label: context.l10n.commonNext, onPressed: null),
       child: SingleChildScrollView(
         child: Column(
@@ -156,6 +173,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
             ElumHeader(
               title: context.l10n.consentTitle,
               description: context.l10n.consentLoading,
+              shouldRevealOnEnter: true,
             ),
           ],
         ),
@@ -164,16 +182,18 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
   }
 
   Widget _content(ConsentBundle bundle) {
-    final space = context.space;
     final allRequired = _allRequiredChecked(bundle);
 
     return ElumScaffold(
+      // 잘못 고른 계정에서 나가는 길 (iOS 는 이 버튼뿐)
+      onBack: _leave,
+      isBackEnabled: !_isSubmitting && !busy,
       bottomButton: ElumButton(
-        label: _isSubmitting ? context.l10n.consentSaving : context.l10n.commonNext,
-        onPressed:
-            allRequired && !_isSubmitting && !busy
-            ? () => _submit(bundle)
-            : null,
+        label: _isSubmitting
+            ? context.l10n.consentSaving
+            : context.l10n.commonNext,
+        loading: _isSubmitting,
+        onPressed: allRequired && !busy ? () => _submit(bundle) : null,
       ),
       child: SingleChildScrollView(
         child: Column(
@@ -181,6 +201,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
           children: [
             ElumHeader(
               title: context.l10n.consentTitle,
+              shouldRevealOnEnter: true,
               // 부제가 상태를 말한다. 왜 `다음`이 꺼져 있는지 여기서만 알 수 있다 —
               // 고정 문구로 두면 비활성 버튼 앞에서 막힌 사람이 이유를 모른다.
               description: allRequired
@@ -207,18 +228,6 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
                 ),
               ),
               SizedBox(height: ConsentRow.gap.h),
-            ],
-
-            // 디자인에 에러 자리가 없다. 항목 아래 빈 공간(항목 끝 590 → CTA 675)에
-            // 둔다 — CTA를 밀지 않고, 실패했을 때만 나타난다.
-            if (_failure != null) ...[
-              SizedBox(height: space.sm.h),
-              Text(
-                _failure!.describe(context.l10n.consentSaveFailed, 'E-CONSENT'),
-                style: context.typo.body.copyWith(
-                  color: context.colors.textSecondary,
-                ),
-              ),
             ],
           ],
         ),

@@ -469,9 +469,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinInputSemanticLabel => 'パスコードを入力';
 
   @override
-  String get pinStartButton => 'はじめる';
-
-  @override
   String get pinProfileCreateFailedTitle => 'Elumiを登録できませんでした';
 
   @override
@@ -966,36 +963,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineStageOrderSteps => '順番を整理しています';
 
   @override
-  String get suggestionRainyText => '雨の日の登校';
-
-  @override
-  String get suggestionRainyPrompt => '雨の日に傘を持って学校へ行くしたくをしたいです';
-
-  @override
-  String get suggestionHospitalText => '病院へ行く準備';
-
-  @override
-  String get suggestionHospitalPrompt => 'Elumiと一緒に病院へ行くので、怖がらないように準備したいです';
-
-  @override
-  String get suggestionTripText => '校外学習の準備';
-
-  @override
-  String get suggestionTripPrompt => '校外学習の日の朝に持っていく物を順番に伝えたいです';
-
-  @override
-  String get suggestionNewPlaceText => '初めての場所へ行く';
-
-  @override
-  String get suggestionNewPlacePrompt => '初めての場所へ行く前に、Elumiが心の準備をできるよう手伝いたいです';
-
-  @override
-  String get suggestionAfterSchoolText => '夏休みの放課後教室の準備';
-
-  @override
-  String get suggestionAfterSchoolPrompt => '休み中の放課後教室へ行く準備を順番に伝えたいです';
-
-  @override
   String get guardianHomeTodayRoutine => '今日の日課';
 
   @override
@@ -1357,10 +1324,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineInputTitle => '今日はどんな準備が\n必要ですか？';
 
   @override
-  String get routineInputSubtitle => 'AIアシスタントのルミが小さな行動のステップに分けます';
+  String get routineInputHint => 'ふだん話すように入力してください';
 
   @override
-  String get routineInputHint => 'ふだん話すように入力してください';
+  String get routineInputGuideTitle => '書き方のコツ';
+
+  @override
+  String get routineInputExampleReplaced => '例に置き換えました';
+
+  @override
+  String get commonUndo => '元に戻す';
 
   @override
   String get routineInputPrivacyNotice => '名前・学校・病院・診断名などの個人情報は書かないでください';
@@ -2292,7 +2265,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateOpen => '例の日課を見てみる';
+  String get routineTemplateOpen => '例を見る';
 
   @override
   String get routineImageStylePillLabel => 'カードの絵';
@@ -3500,6 +3473,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => '受け取ったルーティン';
+
+  @override
+  String get talkReportDescription => '運営チームが確認し、ルールに合わない場合は非表示にします';
+
+  @override
+  String get talkCommentDeleteDone => 'コメントを削除しました';
+
+  @override
+  String get talkImportAgainHint => 'すでに追加したルーティンです。完了を押すともう1つ追加されます';
+
+  @override
+  String get talkShareDiscardTitle => '書いた内容を消しますか？';
+
+  @override
+  String get talkShareDiscardMessage => '今戻ると、書いたタイトルと内容が消えます';
+
+  @override
+  String get talkShareDiscardAction => '消す';
+
+  @override
+  String get talkShareTitleRenameGuide => '変更すると日課管理の名前も変わります';
+
+  @override
+  String get talkSharePickEmptyAction => '日課管理へ';
 
   @override
   String get timeAgoJustNow => 'たった今';
@@ -5453,9 +5450,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get abaIntroGuardianBody => '日課とごほうびは保護者が決め、elumが手伝います';
 
   @override
-  String get abaIntroStart => 'はじめる';
-
-  @override
   String get guardianSettingsAboutElum => 'elumはこうして作りました';
 
   @override
@@ -5504,7 +5498,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonGoHome => 'ホームへ';
 
   @override
-  String get onboardingDeviceUsageTitle => 'Elumiはどの端末で\n使いますか？';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return '$nameはどの端末で\n使いますか？';
+  }
 
   @override
   String get onboardingDeviceUsageDescription => 'あとで設定から端末をつなぐこともできます';
@@ -5528,10 +5524,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingDeviceUsageThisDescription => '保護者モードと切り替えて使います';
 
   @override
-  String get onboardingDeviceUsageLater => 'あとで決めます';
+  String get onboardingDeviceUsageLater => 'あとで';
 
   @override
-  String get onboardingDeviceUsageReturnHint => '保護者モードに戻るときは右上のキャラクターをタップします';
+  String get onboardingDeviceUsageReturnHint =>
+      '保護者画面に戻るときは右上のキャラクターをタップして暗証番号を入力します';
 
   @override
   String get homeNextStepMakeTitle => '最初の日課を作ってみましょう';
@@ -5942,4 +5939,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存すると$summaryに送ります';
   }
+
+  @override
+  String get consentLeaveTitle => '別のアカウントでログインしますか？';
+
+  @override
+  String get consentLeaveMessage => '規約への同意を終えずにログイン画面に戻ります';
+
+  @override
+  String get consentLeaveAction => 'ログイン画面へ';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return '$totalステップ中$currentステップ目';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle => 'Elumi画面を開きます';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => 'Elumi画面を開く';
 }

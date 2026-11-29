@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
@@ -15,18 +17,15 @@ import '../../../core/widgets/show_failure.dart';
 import '../application/talk_blocks_controller.dart';
 import '../domain/talk_block_entry.dart';
 import '../domain/talk_screen_codes.dart';
-import '../../../core/widgets/elum_empty_state.dart';
-import '../../../core/assets/app_assets.dart';
 
 /// 숨긴 보호자 목록 (내 정보 > 숨긴 보호자): 닉네임 + "다시 보기"로 숨김 풀기
 /// 상태: 받는 중 / 0건 / 실패(다시 하기 + 에러 코드) / 목록
 class TalkBlockedGuardiansScreen extends ConsumerWidget {
   const TalkBlockedGuardiansScreen({super.key});
 
-  /// 목록 위아래 · 줄 사이 (함께하는 사람 목록과 같은 8) · 차례로 떠오르는 줄 수 상한
+  /// 목록 위아래 · 줄 사이 (함께하는 사람 목록과 같은 8)
   static const _listPadV = 16.0;
   static const _rowGap = 8.0;
-
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,7 +38,7 @@ class TalkBlockedGuardiansScreen extends ConsumerWidget {
       backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: switch (blocks) {
-        // 0명: 화면 한 장 빈 상태 공통 모양
+        // 0명: 화면 한 장 빈 상태 (내가 쓴 글과 같은 모양)
         AsyncData(value: final entries) when entries.isEmpty => ElumStateBody(
           child: ElumEmptyState(
             illustrationAsset: AppAssets.notificationsEmptyLumi,
@@ -50,10 +49,10 @@ class TalkBlockedGuardiansScreen extends ConsumerWidget {
           padding: EdgeInsets.symmetric(vertical: _listPadV.h),
           itemCount: entries.length,
           separatorBuilder: (_, _) => SizedBox(height: _rowGap.h),
-          // 처음 보이는 줄만 차례로 떠오른다 (늦춤 상한)
+          // 처음 보이는 줄만 차례로 떠오른다 (순번 상한은 AppReveal)
           itemBuilder: (context, index) => AppReveal(
             key: ValueKey(entries[index].blockId),
-            // 앱 공통 순차 등장 리듬 (50ms 간격 · 상한 8)
+            offset: 8,
             index: index,
             child: _BlockedRow(
               entry: entries[index],

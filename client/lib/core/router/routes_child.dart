@@ -10,7 +10,6 @@ import '../../features/child/presentation/widgets/child_night_sky_backdrop.dart'
 import '../../features/link/presentation/elumi_settings_screen.dart';
 import '../../features/notification/presentation/elumi_home_launcher.dart';
 import '../../shared/models/routine.dart';
-import '../layout/adaptive_page_frame.dart';
 import '../layout/screen_layout_kind.dart';
 import 'app_transitions.dart';
 import 'routes.dart';

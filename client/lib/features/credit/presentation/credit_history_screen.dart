@@ -96,35 +96,41 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
 
   Widget _list(CreditHistoryState state) {
     final days = groupCreditHistoryByDay(state.entries);
-    return SingleChildScrollView(
+    // 줄 구성: 첫 간격 1 + 날짜 묶음 n + 더 받는 중 / 더 받기 실패 (끝 줄 0~2)
+    final footers = <Widget>[
+      if (state.isLoadingMore)
+        Padding(
+          padding: EdgeInsets.only(bottom: _dayGap.h),
+          child: Center(
+            child: ElumSpinner(
+              size: 24.w,
+              color: context.colors.creditHistoryMutedText,
+            ),
+          ),
+        ),
+      if (state.moreFailure case final failure?)
+        _MoreFailedRow(
+          failure: failure,
+          onRetry: () => ref.read(creditHistoryProvider.notifier).loadMore(),
+        ),
+    ];
+    // 쪽을 이어 붙일수록 길어지므로 보이는 줄만 그림
+    return ListView.builder(
       key: CreditHistoryScreen.listKey,
       controller: _scrollController,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(height: _firstDateTopGap.h),
-          for (final day in days) ...[
-            CreditHistoryDayCard(day: day),
-            SizedBox(height: _dayGap.h),
-          ],
-          if (state.isLoadingMore)
-            Padding(
-              padding: EdgeInsets.only(bottom: _dayGap.h),
-              child: Center(
-                child: ElumSpinner(
-                  size: 24.w,
-                  color: context.colors.creditHistoryMutedText,
-                ),
-              ),
-            ),
-          if (state.moreFailure case final failure?)
-            _MoreFailedRow(
-              failure: failure,
-              onRetry: () =>
-                  ref.read(creditHistoryProvider.notifier).loadMore(),
-            ),
-        ],
-      ),
+      padding: EdgeInsets.zero,
+      itemCount: 1 + days.length + footers.length,
+      itemBuilder: (context, index) {
+        if (index == 0) return SizedBox(height: _firstDateTopGap.h);
+        final dayIndex = index - 1;
+        if (dayIndex < days.length) {
+          return Padding(
+            padding: EdgeInsets.only(bottom: _dayGap.h),
+            child: CreditHistoryDayCard(day: days[dayIndex]),
+          );
+        }
+        return footers[dayIndex - days.length];
+      },
     );
   }
 }

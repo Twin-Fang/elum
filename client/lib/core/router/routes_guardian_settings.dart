@@ -25,7 +25,6 @@ import '../../features/profile/presentation/invite_code_screen.dart';
 import '../../features/profile/presentation/profile_switch_screen.dart';
 import '../../features/talk/presentation/talk_blocked_guardians_screen.dart';
 import '../../features/talk/presentation/talk_my_posts_screen.dart';
-import '../layout/adaptive_page_frame.dart';
 import '../layout/screen_layout_kind.dart';
 import 'app_transitions.dart';
 import 'routes.dart';

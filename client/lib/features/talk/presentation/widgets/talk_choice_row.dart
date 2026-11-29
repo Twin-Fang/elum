@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
@@ -53,7 +54,8 @@ class TalkChoiceRow extends StatelessWidget {
       button: true,
       enabled: onTap != null,
       child: AppPressable(
-        onTap: onTap,
+        // 고를 때 가벼운 진동 (null 이면 잠김 그대로)
+        onTap: withTapHaptic(onTap),
         scaleDown: AppPressable.scaleCard,
         child: AnimatedContainer(
           duration: AppMotion.fast,

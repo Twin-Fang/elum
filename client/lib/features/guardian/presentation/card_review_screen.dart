@@ -363,7 +363,7 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
 
   @override
   Widget build(BuildContext context) {
-    final routine = ref.watch(routineFlowProvider).routine;
+    final routine = ref.watch(routineFlowProvider.select((flow) => flow.routine));
     final cards = routine?.steps ?? const <ActionCard>[];
     final routineId = routine?.id ?? '';
     final notifier = ref.read(routineFlowProvider.notifier);

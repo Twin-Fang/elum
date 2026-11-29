@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/haptics/child_haptics.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
-import '../../../core/widgets/app_pressable.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../member/application/member_providers.dart';
 import '../../../core/widgets/elum_back_button.dart';

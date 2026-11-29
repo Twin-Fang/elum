@@ -36,6 +36,7 @@ class ElumScaffold extends StatelessWidget {
     this.isBackEnabled = true,
     this.isBackButtonVisible = true,
     this.title,
+    this.headerCenter,
     this.backTop,
     this.horizontalPadding,
     this.isBottomButtonAboveKeyboard = false,
@@ -80,6 +81,9 @@ class ElumScaffold extends StatelessWidget {
   /// 뒤로가기 상자(중심 y=87)와 제목(중심 y=87)이 한 줄에 선다. 본문 쪽에
   /// 제목을 두면 뒤로가기 **아래**로 내려가 시안과 한 줄이 어긋난다.
   final String? title;
+
+  /// 뒤로가기 줄 가운데에 놓는 위젯 (온보딩 단계 점, #1535). [title] 이 있으면 쓰지 않음
+  final Widget? headerCenter;
 
   /// 뒤로가기 상자의 Figma y. 기본은 79(온보딩 계열).
   ///
@@ -211,6 +215,12 @@ class ElumScaffold extends StatelessWidget {
                             ),
                           ),
                         ),
+                      ),
+                    if (title == null && headerCenter != null)
+                      SizedBox(
+                        width: double.infinity,
+                        height: _backBoxSize.w,
+                        child: Center(child: headerCenter),
                       ),
                     if (isBackButtonVisible)
                       Padding(

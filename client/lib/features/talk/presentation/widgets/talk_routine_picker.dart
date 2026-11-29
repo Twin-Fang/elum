@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_error_view.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/widgets/routine_preview_hook.dart';
 import '../../../../core/widgets/settings_tile.dart';
@@ -15,8 +19,6 @@ import '../../../guardian/application/routine_providers.dart';
 import '../../application/talk_shareable_routines_provider.dart';
 import '../../domain/talk_screen_codes.dart';
 import 'talk_page_heading.dart';
-import '../../../../core/widgets/elum_empty_state.dart';
-import '../../../../core/assets/app_assets.dart';
 
 /// 일과 고르기: 올릴 수 있는 일과를 일과관리 줄 모양(웜그레이 68 · 그림 · 제목 · 카드 수 · 꺾쇠)으로, 누르면 그 일과로 다음 단계
 /// 상태: 받는 중 / 실패(다시 하기 + 에러 코드) / 없음 / 목록
@@ -25,7 +27,7 @@ class TalkRoutinePicker extends ConsumerWidget {
 
   final ValueChanged<String> onSelected;
 
-  /// 목록 좌우 · 머리 > 첫 줄 · 줄 사이 · 차례로 떠오르는 줄 수 상한
+  /// 목록 좌우 · 머리 > 첫 줄 · 줄 사이
   static const _listInsetH = 16.0;
   static const _headingToList = 16.0;
   static const _rowGap = 8.0;
@@ -36,13 +38,16 @@ class TalkRoutinePicker extends ConsumerWidget {
     final routines = ref.watch(talkShareableRoutinesProvider);
 
     return switch (routines) {
+      // 0건: 왜 없는지 + 일과 관리로 가는 길 (막다른 화면이 되지 않게)
       AsyncData(value: final routines) when routines.isEmpty => ElumStateBody(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: context.space.screenH.w),
           child: ElumEmptyState(
-            illustrationAsset: AppAssets.notificationsEmptyLumi,
+            illustrationAsset: AppAssets.emptyStateNoRoutines,
             title: l10n.talkSharePickEmpty,
             body: l10n.talkSharePickEmptyHint,
+            actionLabel: l10n.talkSharePickEmptyAction,
+            onAction: () => context.go(Routes.guardianManage),
           ),
         ),
       ),
@@ -60,7 +65,8 @@ class TalkRoutinePicker extends ConsumerWidget {
             if (index > 0) SizedBox(height: _rowGap.h),
             AppReveal(
               key: ValueKey(routines[index].id),
-              // 앱 공통 순차 등장 리듬 (50ms 간격 · 상한 8)
+              offset: 8,
+              // 제목 다음부터 (순번 상한은 AppReveal 이 둔다)
               index: index + 1,
               child: _ShareableRoutineRow(
                 routine: routines[index],

@@ -30,7 +30,7 @@ class RoutineFlowTopBar extends StatelessWidget {
   /// 홈도 나가는 길이다 — 뒤로가기와 같은 확인을 거친다.
   final VoidCallback onHome;
 
-  /// 오른쪽 `?` (사용법 다시 보기). null 이면 그리지 않는다 — 카드 검토 화면만 넘긴다
+  /// 오른쪽 `?` (카드 검토: 사용법 다시 보기, 일과 입력: 쓰는 요령 시트). null 이면 그리지 않는다
   final VoidCallback? onHelp;
 
   /// `?` ↔ 임시저장 그림 버튼 사이

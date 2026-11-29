@@ -2,8 +2,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/lock_screen/presentation/lock_screen_preview_page.dart';
 import '../../features/lock_screen/presentation/lock_screen_settings_page.dart';
-import '../layout/adaptive_page_frame.dart';
-import '../layout/screen_layout_kind.dart';
 import 'app_transitions.dart';
 import 'routes.dart';
 

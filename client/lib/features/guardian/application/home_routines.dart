@@ -15,7 +15,8 @@ import 'routine_providers.dart';
 /// 카드 확인에서 `나가기`로 끝내면 흐름에 그 일과가 남는데, 상태를 안 보고 붙이면
 /// 아직 이룸이에게 보내지 않은 것이 오늘 일과 맨 앞에 뜬다. 오늘 일과는 저장(승인)한 것만이다.
 final homeRoutinesProvider = Provider<List<Routine>>((ref) {
-  final current = ref.watch(routineFlowProvider).routine;
+  // 흐름의 일과만 구독 (입력 글자마다 바뀌는 rawInput 등에는 다시 계산하지 않음)
+  final current = ref.watch(routineFlowProvider.select((flow) => flow.routine));
   // `.value`는 재조회(invalidate) 중에도 직전 값을 준다. `asData`를 쓰면 동기화 뒤
   // 목록을 다시 읽는 동안 화면이 순간 비어 보인다.
   // **오늘 것만 본다.** 전체 목록(`myRoutinesProvider`)을 보고 있어서 어제 것도,
