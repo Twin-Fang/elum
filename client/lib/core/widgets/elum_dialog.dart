@@ -197,7 +197,7 @@ class ElumDialogCard<T> extends StatelessWidget {
   static const _iconToTitle = 20.0;
   static const _bodyToActions = 32.0;
 
-  /// 팝업 아이콘 > 3D 상태 아이콘 (#1551)
+  /// 팝업 아이콘 > 평면 상태 원판 (#1551)
   static ElumStateKind _stateKindOf(ElumDialogIcon icon) => switch (icon) {
     ElumDialogIcon.success => ElumStateKind.success,
     ElumDialogIcon.trash => ElumStateKind.delete,
@@ -223,7 +223,7 @@ class ElumDialogCard<T> extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              ElumStateIcon(kind: _stateKindOf(icon!), size: _iconSize, isPoppingIn: true),
+              ElumStateIcon(kind: _stateKindOf(icon!), size: _iconSize),
               SizedBox(height: _iconToTitle.h),
             ] else if (illustrationAsset case final asset?) ...[
               Image.asset(

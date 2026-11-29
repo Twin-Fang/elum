@@ -197,7 +197,8 @@ class RoutineRepositoryImpl implements RoutineRepository {
     Routine routine, {
     required String title,
     required String description,
-  }) => _stepApi.addStep(routine, title: title, description: description);
+    bool shouldGenerateImage = true,
+  }) => _stepApi.addStep(routine, title: title, description: description, shouldGenerateImage: shouldGenerateImage);
 
   @override
   Future<String?> fetchStepImagePath(String routineId, String stepId) =>

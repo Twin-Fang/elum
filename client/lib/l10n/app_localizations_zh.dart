@@ -4588,9 +4588,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianVoiceSaving => '正在保存录音';
 
   @override
-  String get guardianVoiceSaved => '已录音';
-
-  @override
   String get guardianVoicePlay => '播放';
 
   @override
@@ -4637,12 +4634,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => '没能删除录音';
-
-  @override
-  String get guardianVoiceRecordChip => '录音';
-
-  @override
-  String get guardianVoicePlanEndedHint => 'Pro结束后录音也会保留';
 
   @override
   String get guardianSettingsRoutineMemory => 'AI记忆';
@@ -5023,6 +5014,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardRedrawFailedFallback => '要再试一次吗？积分没有被使用';
+
+  @override
+  String get cardRedrawResultLostTitle => '没能收到新图片';
+
+  @override
+  String get cardRedrawResultLostFallback => '图片没有生成，积分没有被使用。要再试一次吗？';
+
+  @override
+  String get cardRedrawReadyAwayToast => '新图片画好了。打开卡片就可以选择';
 
   @override
   String get cardCandidateFailedFallback => '新图片已经画好，用掉的积分不会退还。请稍后再试';
@@ -6020,4 +6020,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => '打开Elumi页面';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => '我的声音';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return '我的声音 $seconds秒';
+  }
+
+  @override
+  String get cardAddPictureLabel => '图片';
+
+  @override
+  String get cardAddPictureAi => '用AI画';
+
+  @override
+  String get cardAddPicturePhoto => '放入照片';
+
+  @override
+  String get cardAddPictureLater => '以后再说';
+
+  @override
+  String get cardAddPicturePhotoNote => '添加卡片后可以马上选择照片';
+
+  @override
+  String get cardAddPictureLaterNote => '随时可以在修改中放入图片';
 }

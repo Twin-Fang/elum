@@ -220,7 +220,23 @@ class RoutineFlowScaffold extends ConsumerWidget {
                       },
                     ),
                 Expanded(child: child),
-                if (bottomButton != null)
+              ],
+            ),
+          ),
+        ],
+      ),
+      // 하단 버튼은 Scaffold 아래 칸에: 토스트(떠 있는 SnackBar)가 버튼을 덮지 않고 그 위로 뜸 (#1566)
+      // extendBody: 흐름 배경(오로라)은 버튼 뒤까지 그대로, 본문 SafeArea 는 버튼 높이만큼 비움
+      extendBody: true,
+      bottomNavigationBar: bottomButton == null
+          ? null
+          : SafeArea(
+              top: false,
+              // 세로 크기는 버튼 띠만큼 (아래 칸은 화면 높이까지 늘어날 수 있음)
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
                   Padding(
                     padding: EdgeInsets.fromLTRB(
                       space.buttonMarginH,
@@ -259,11 +275,9 @@ class RoutineFlowScaffold extends ConsumerWidget {
                             ],
                           ),
                   ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
     );
   }
 }
