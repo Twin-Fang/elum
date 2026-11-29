@@ -101,7 +101,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   /// 처음 나타날 때 구멍이 대상보다 얼마나 넓게 시작하는가.
   static const _introSpread = 28.0;
 
-  bool get _reduceMotion => AppMotion.isReducedMotionOf(context);
+  bool get _isReducedMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   void initState() {
@@ -113,7 +113,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_reduceMotion) {
+    if (_isReducedMotion) {
       _bob.stop();
     } else if (!_bob.isAnimating && widget.visible) {
       _bob.repeat(reverse: true);
@@ -189,9 +189,9 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
     }
 
     final (hole, anchorX) = measured;
-    final canTravel = animate && !first && _to != null && !_reduceMotion;
+    final canTravel = animate && !first && _to != null && !_isReducedMotion;
     // 처음 나타날 때는 넓게 열린 구멍이 대상으로 좁혀 들어온다 — 스포트라이트가 내려앉는 느낌.
-    final intro = first && !_reduceMotion;
+    final intro = first && !_isReducedMotion;
     setState(() {
       _from = canTravel
           ? _hole
@@ -212,7 +212,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
       _move.value = 1;
     }
     if (first) {
-      if (_reduceMotion) {
+      if (_isReducedMotion) {
         _enter.value = 1;
       } else {
         _enter.forward();
@@ -293,7 +293,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
     final textAlign = step.align == CoachMarkAlign.end
         ? TextAlign.right
         : TextAlign.center;
-    final reduce = _reduceMotion;
+    final reduce = _isReducedMotion;
 
     return BlockSemantics(
       child: PopScope(
@@ -464,7 +464,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
     final roomAbove = hole.rect.top - media.padding.top;
     final below = roomBelow >= need || roomBelow >= roomAbove;
 
-    final reduce = _reduceMotion;
+    final reduce = _isReducedMotion;
     return CustomMultiChildLayout(
       delegate: CoachBubbleLayout(
         anchorX: anchorX,

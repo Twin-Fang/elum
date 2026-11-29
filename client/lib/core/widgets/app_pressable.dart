@@ -95,7 +95,7 @@ class _AppPressableState extends State<AppPressable>
   }
 
   void _onTapDown(TapDownDetails _) {
-    if (!_isEnabled || _reduceMotion) return;
+    if (!_isEnabled || _isReducedMotion) return;
     // 애니메이션 없이 즉시 반영한다 — 이게 "즉각 반응"의 핵심이다
     _controller
       ..stop()
@@ -103,14 +103,14 @@ class _AppPressableState extends State<AppPressable>
   }
 
   void _releaseWithSpring() {
-    if (!_isEnabled || _reduceMotion) return;
+    if (!_isEnabled || _isReducedMotion) return;
     _controller.animateWith(
       SpringSimulation(AppPressable.releaseSpring, _controller.value, 1, 0),
     );
   }
 
   /// 접근성 — 동작 줄이기. 움직임이 어지럼증을 유발하는 사용자가 있다.
-  bool get _reduceMotion => AppMotion.isReducedMotionOf(context);
+  bool get _isReducedMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   Widget build(BuildContext context) {
