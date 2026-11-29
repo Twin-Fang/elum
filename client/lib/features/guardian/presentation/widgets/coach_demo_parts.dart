@@ -38,7 +38,7 @@ class _CoachDemoLoopState extends State<CoachDemoLoop>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (AppMotion.isReducedMotionOf(context)) {
       _controller.stop();
     } else if (!_controller.isAnimating) {
       _controller.repeat();
@@ -53,7 +53,7 @@ class _CoachDemoLoopState extends State<CoachDemoLoop>
 
   @override
   Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (AppMotion.isReducedMotionOf(context)) {
       return widget.builder(context, widget.endScene);
     }
     return AnimatedBuilder(

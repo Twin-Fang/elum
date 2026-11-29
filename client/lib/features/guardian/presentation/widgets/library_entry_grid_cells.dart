@@ -131,7 +131,7 @@ extension _LibraryGridCells on _LibraryEntryGridState {
     _scroll.animateTo(
       offset,
       duration: AppMotion.normal,
-      curve: Curves.easeOutCubic,
+      curve: AppMotion.decelerate,
     );
   }
 
@@ -226,7 +226,7 @@ extension _LibraryGridCells on _LibraryEntryGridState {
                 key: ValueKey('cell-${entry.id}'),
                 rect: geometry.slotRect(slot),
                 duration: AppMotion.fast,
-                curve: Curves.easeOutCubic,
+                curve: AppMotion.decelerate,
                 child: Opacity(
                   // 끄는 칸의 제자리는 비워 둔다 (손가락 밑의 들린 칸이 그 칸이다)
                   opacity: entry.id == _dragId ? 0 : 1,

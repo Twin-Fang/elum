@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../haptics/tap_haptics.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 
@@ -14,6 +13,7 @@ class ElumSecondaryButton extends StatelessWidget {
     required this.onTap,
     this.isCompact = false,
     this.leading,
+    this.hasTapHaptic = true,
   });
 
   final String label;
@@ -26,6 +26,9 @@ class ElumSecondaryButton extends StatelessWidget {
 
   /// 글자 앞 작은 그림 (예시 일과 열기의 겹친 카드)
   final Widget? leading;
+
+  /// 누를 때 가벼운 선택 진동 (ElumButton 과 같은 기본값). 이룸이 화면은 끄고 이룸이 진동을 따로 울린다
+  final bool hasTapHaptic;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +51,8 @@ class ElumSecondaryButton extends StatelessWidget {
       button: true,
       enabled: isEnabled,
       child: AppPressable(
-        onTap: withTapHaptic(onTap),
+        onTap: onTap,
+        hasTapHaptic: hasTapHaptic,
         child: Container(
           width: isCompact ? null : double.infinity,
           constraints: BoxConstraints(minHeight: (space.xl + space.md).h),

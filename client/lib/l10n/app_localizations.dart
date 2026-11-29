@@ -4955,6 +4955,18 @@ abstract class AppLocalizations {
   /// **'일과 {count}개'**
   String routineGroupSheetCount(int count);
 
+  /// 묶음 시트: 열어 둔 묶음이 목록에서 사라졌을 때 제목 (#1530)
+  ///
+  /// In ko, this message translates to:
+  /// **'이 묶음을 찾지 못했어요'**
+  String get routineGroupSheetMissingTitle;
+
+  /// 묶음 시트: 열어 둔 묶음이 사라졌을 때 설명 (#1530)
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 기기에서 묶음을 풀었을 수 있어요'**
+  String get routineGroupSheetMissingBody;
+
   /// 일과 묶음 (#807)
   ///
   /// In ko, this message translates to:

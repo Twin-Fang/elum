@@ -109,7 +109,7 @@ class HomeNoticeCard extends StatelessWidget {
                 ],
                 // 주 버튼 1개 (채운 민트)
                 SizedBox(height: space.sm.h),
-                ElumDialogButton(label: actionLabel, onTap: withTapHaptic(onAction)),
+                ElumDialogButton(label: actionLabel, onTap: onAction),
               ],
             ),
           ),
@@ -218,7 +218,7 @@ class HomeNoticeSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isReducedMotion = MediaQuery.disableAnimationsOf(context);
+    final isReducedMotion = AppMotion.isReducedMotionOf(context);
     return AnimatedSwitcher(
       duration: isReducedMotion ? Duration.zero : AppMotion.normal,
       switchInCurve: AppMotion.entry,

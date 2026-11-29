@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
-import '../../../core/storage/local_storage.dart';
 import '../../../core/text/keep_words.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
@@ -121,7 +120,10 @@ class _InviteError {
 /// - 링크는 맞는데 코드를 못 쓰는 모양이면 빈 입력으로 열고 `E-INV-LINK` 로 안내한다.
 /// - 이 화면이 이미 열려 있을 때 새 링크가 오면 우편함을 듣고 있다가 바로 채운다. 보내는 중이면 그 요청이 끝난 뒤.
 class InviteEnterScreen extends ConsumerStatefulWidget {
-  const InviteEnterScreen({super.key});
+  const InviteEnterScreen({super.key, this.isOpenedFromSettings = false});
+
+  /// 설정(함께하는 사람)에서 연 화면인가 > 설정 계열 머리(가운데 제목, 뒤로가기 y67). 경로 쿼리가 정한다
+  final bool isOpenedFromSettings;
 
   @override
   ConsumerState<InviteEnterScreen> createState() => _InviteEnterScreenState();
@@ -143,8 +145,7 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
   /// 프로그램이 칸을 채우는 중. 사용자가 친 것으로 보고 자동 제출하지 않게 한다.
   bool _filling = false;
 
-  /// 설정(함께하는 사람)에서 연 화면인가: 온보딩을 마친 보호자만 설정에서 들어옴 > 설정 계열 머리(가운데 제목, 뒤로가기 y67)
-  late final bool _isOpenedFromSettings = ref.read(localStorageProvider).isOnboardingCompleted;
+  bool get _isOpenedFromSettings => widget.isOpenedFromSettings;
 
   /// 설정 계열 머리의 큰 제목 y (연결 코드 설정 화면과 같음)
   static const _settingsTitleY = 147.0;
