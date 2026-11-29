@@ -380,6 +380,35 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageStyleCurrentMark => '使用中';
 
   @override
+  String get imageStyleChangeConfirm => 'このスタイルに変える';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => 'いま使っているスタイルです';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '絵1枚につき$perImage個、日課ひとつで最大$maxTotal個';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '絵にはクレジットを使いません';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'いま$count個あります',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return 'いま$from、変更後$to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => '日課の文章はクレジットなしで作れます';
 
   @override

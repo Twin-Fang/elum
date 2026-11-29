@@ -752,6 +752,42 @@ abstract class AppLocalizations {
   /// **'지금 쓰는 방식'**
   String get imageStyleCurrentMark;
 
+  /// 그림 방식 고르기 아래 요약의 주 버튼: 고른 방식을 저장 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'이 방식으로 바꾸기'**
+  String get imageStyleChangeConfirm;
+
+  /// 그림 방식 요약: 고른 방식이 지금 쓰는 방식과 같을 때 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 쓰는 방식이에요'**
+  String get imageStyleSummaryKeepCurrent;
+
+  /// 그림 방식 요약 비용 줄: 그림을 그리는 방식. perImage 는 그림 한 장 단가, maxTotal 은 일과 하나 최대 카드 수 x 단가 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'그림 한 장에 {perImage}개, 일과 하나에 최대 {maxTotal}개'**
+  String imageStyleSummaryImageCost(int perImage, int maxTotal);
+
+  /// 그림 방식 요약 비용 줄: 그림을 그리지 않는 방식(이모지, 그림 기호) (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'그림은 크레딧 없이 넣어요'**
+  String get imageStyleSummaryImageFree;
+
+  /// 그림 방식 요약: 지금 남은 크레딧 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'{count, plural, other{지금 {count}개 있어요}}'**
+  String imageStyleSummaryAvailable(int count);
+
+  /// 그림 방식 요약 낭독: 지금 방식과 바꿀 방식 (#1541)
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 {from}, 바꿀 방식 {to}'**
+  String imageStyleSummaryChangeSemantics(String from, String to);
+
   /// 그림 방식 목록 위 비용 한 문장: 요금제 혜택으로 일과 글에 크레딧이 들지 않을 때 (#1541)
   ///
   /// In ko, this message translates to:

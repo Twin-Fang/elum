@@ -394,6 +394,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageStyleCurrentMark => 'In use';
 
   @override
+  String get imageStyleChangeConfirm => 'Use this style';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => 'This is the style in use';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '$perImage per picture, up to $maxTotal per routine';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => 'Pictures use no credits';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count now',
+      one: 'You have $count now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return 'Now $from, new style $to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => 'Routine text uses no credits';
 
   @override

@@ -380,6 +380,35 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageStyleCurrentMark => '지금 쓰는 방식';
 
   @override
+  String get imageStyleChangeConfirm => '이 방식으로 바꾸기';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => '지금 쓰는 방식이에요';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '그림 한 장에 $perImage개, 일과 하나에 최대 $maxTotal개';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '그림은 크레딧 없이 넣어요';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '지금 $count개 있어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return '지금 $from, 바꿀 방식 $to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => '일과 글은 크레딧 없이 만들어요';
 
   @override
