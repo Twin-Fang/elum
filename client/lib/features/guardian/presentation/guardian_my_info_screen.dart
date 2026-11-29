@@ -15,7 +15,6 @@ import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../../member/application/member_providers.dart';
 import '../../member/application/plan_access.dart';
-import '../../notification/application/unread_summary_provider.dart';
 import 'widgets/ai_credit_card.dart';
 import 'widgets/my_info_elumi_group.dart';
 import 'widgets/my_info_nickname_card.dart';
@@ -153,9 +152,10 @@ class GuardianMyInfoScreen extends ConsumerWidget {
     );
   }
 
-  /// 바로가기 5~6줄: (주간 리포트) · 함께하는 사람 · 임시저장 · 내가 쓴 글 · 공지사항 · 숨긴 보호자
+  /// 내 기록 바로가기 3~4줄: (주간 리포트) · 임시저장 · 내가 쓴 글 · 숨긴 보호자 (모든 줄 3D 그림, #1463)
   ///
   /// 주간 리포트는 Pro 만. Free 는 판매 중이고 Pro 가 주간 리포트를 줄 때만 줄이 보이고 들어가면 Pro 미리 보기 (아니면 줄 자체가 없다)
+  /// 함께하는 사람은 이룸이 정보로 옮김, 공지사항은 종 아이콘 알림 화면의 공지 탭 하나로 (#1463)
   Widget _buildShortcuts(BuildContext context, WidgetRef ref) {
     final access = ref.watch(planAccessProvider);
     final shouldShowWeeklyReport = access.shouldShowEntryFor(PlanBenefit.weeklyReport);
@@ -163,43 +163,27 @@ class GuardianMyInfoScreen extends ConsumerWidget {
       children: [
         if (shouldShowWeeklyReport)
           SettingsTile(
-            isInCard: true,
             label: context.l10n.weeklyReportTitle,
+            leadingIllustrationAsset: AppAssets.featureIconWeeklyReport,
             shouldShowProBadge: access.shouldShowTeaserFor(PlanBenefit.weeklyReport),
             onTap: () => context.push(Routes.guardianWeeklyReport),
           ),
         SettingsTile(
-          isInCard: true,
-          label: context.l10n.guardianSettingsPeople,
-          onTap: () => context.push(Routes.guardianPeople),
-        ),
-        SettingsTile(
-          isInCard: true,
           label: context.l10n.guardianSettingsDrafts,
+          leadingIllustrationAsset: AppAssets.featureIconDraft,
           onTap: () => context.push(Routes.guardianDrafts),
         ),
         SettingsTile(
-          isInCard: true,
           label: context.l10n.talkMyPostsTitle,
+          leadingIllustrationAsset: AppAssets.featureIconFeedback,
           onTap: () => context.push(Routes.guardianTalkMine),
         ),
         SettingsTile(
-          isInCard: true,
-          label: context.l10n.notificationTabNotices,
-          onTap: () => _openNotices(context, ref),
-        ),
-        SettingsTile(
-          isInCard: true,
           label: context.l10n.talkBlockedGuardiansTitle,
+          leadingIllustrationAsset: AppAssets.featureIconHidden,
           onTap: () => context.push(Routes.guardianTalkBlocks),
         ),
       ],
     );
   }
-}
-
-/// 공지사항 탭 열기 > 돌아오면 종 아이콘 점 다시 받기 (본 공지 기록이 바뀌었을 수 있음)
-Future<void> _openNotices(BuildContext context, WidgetRef ref) async {
-  await context.push(Routes.guardianNotices);
-  await ref.read(unreadSummaryProvider.notifier).refresh();
 }

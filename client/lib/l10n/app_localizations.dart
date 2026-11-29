@@ -2705,12 +2705,6 @@ abstract class AppLocalizations {
   /// **'이룸이 바꾸기'**
   String get guardianSettingsProfileSwitch;
 
-  /// 설정 줄 — 카드 그림 방식
-  ///
-  /// In ko, this message translates to:
-  /// **'그림 방식'**
-  String get guardianSettingsImageStyle;
-
   /// 설정 줄 — 이룸이가 카드를 체크할 때 진동 켜기/끄기
   ///
   /// In ko, this message translates to:
@@ -10156,6 +10150,30 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'저장하면 {summary}마다 보내요'**
   String cardReviewSaveWithSchedule(String summary);
+
+  /// 설정 묶음 머리 글: 진동·칭찬 소리·화면 켜 두기가 이 기기에만 저장됨을 알림 (#1463)
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기의 이룸이 화면'**
+  String get guardianSettingsDeviceElumiScreenHeader;
+
+  /// 이룸이 정보의 묶음 머리 글: 이룸이 기기 연결, 함께하는 사람, AI 메모리 (#1463)
+  ///
+  /// In ko, this message translates to:
+  /// **'함께 돌보기'**
+  String get elumiInfoCareHeader;
+
+  /// 지금 보는 이룸이가 아닐 때 함께 돌보기 묶음의 한 줄 (#1463)
+  ///
+  /// In ko, this message translates to:
+  /// **'이 이룸이로 바꾸기'**
+  String get elumiInfoSwitchToThis;
+
+  /// 함께 돌보기 묶음 꼬리 설명 (지금 보는 이룸이가 아닐 때, #1463)
+  ///
+  /// In ko, this message translates to:
+  /// **'기기 연결, 함께하는 사람, AI 메모리는 지금 보는 이룸이만 바꿀 수 있어요'**
+  String get elumiInfoCareOnlyActiveFooter;
 
   /// 크레딧 꾸러미 구매 뒤 받은 순간 창 한 줄 설명
   ///

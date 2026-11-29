@@ -1482,9 +1482,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianSettingsProfileSwitch => 'Elumiを切り替える';
 
   @override
-  String get guardianSettingsImageStyle => '絵のスタイル';
-
-  @override
   String get guardianSettingsHaptic => 'カードチェック時の振動';
 
   @override
@@ -5919,6 +5916,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存すると$summaryに送ります';
   }
+
+  @override
+  String get guardianSettingsDeviceElumiScreenHeader => 'この端末のElumi画面';
+
+  @override
+  String get elumiInfoCareHeader => '一緒に見守る';
+
+  @override
+  String get elumiInfoSwitchToThis => 'このElumiに切り替える';
+
+  @override
+  String get elumiInfoCareOnlyActiveFooter =>
+      '端末の連携、一緒に見守る人、AIメモリーは今見ているElumiだけ変更できます';
 
   @override
   String get creditPurchaseReason => 'パックを購入してもらえました';

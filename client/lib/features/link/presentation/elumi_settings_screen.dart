@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/lock_screen_settings_tile.dart';
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/widgets/app_info_tile.dart';
@@ -164,12 +165,14 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 // 카드를 체크할 때 진동 · 칭찬 소리 (#777). 보호자 설정과 같은 값
                 SettingsSwitchTile(
                   label: context.l10n.elumiSettingsHapticLabel,
+                  leadingIllustrationAsset: AppAssets.featureIconVibration,
                   value: ref.watch(childHapticOnProvider),
                   onChanged: (on) =>
                       ref.read(childHapticOnProvider.notifier).set(on),
                 ),
                 SettingsSwitchTile(
                   label: context.l10n.elumiSettingsPraiseSoundLabel,
+                  leadingIllustrationAsset: AppAssets.featureIconPraiseSound,
                   value: ref.watch(childPraiseSoundOnProvider),
                   onChanged: (on) =>
                       ref.read(childPraiseSoundOnProvider.notifier).set(on),
@@ -177,6 +180,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 // 일과 진행 화면 켜 두기 (#970). 보호자 설정과 같은 값
                 SettingsSwitchTile(
                   label: context.l10n.elumiSettingsScreenAwakeLabel,
+                  leadingIllustrationAsset: AppAssets.featureIconScreenAwake,
                   value: ref.watch(childScreenAwakeOnProvider),
                   onChanged: (on) =>
                       ref.read(childScreenAwakeOnProvider.notifier).set(on),
@@ -193,6 +197,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
               children: [
                 SettingsTile(
                   label: context.l10n.elumiSettingsTermsLabel,
+                  leadingIllustrationAsset: AppAssets.featureIconDocument,
                   onTap: busy
                       ? null
                       // 이룸이 기기는 보호자 경로(/guardian/terms)가 막혀 있어 경로 없이 같은 전환으로 연다
@@ -200,7 +205,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                           slideRoute<void>(const ConsentDocumentListScreen()),
                         ),
                 ),
-                const AppInfoTile(),
+                const AppInfoTile(leadingIllustrationAsset: AppAssets.featureIconAppInfo),
               ],
             ),
             SizedBox(height: _groupGap.h),

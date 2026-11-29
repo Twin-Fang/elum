@@ -5,11 +5,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_spinner.dart';
-import '../../../core/widgets/character_badge.dart';
+import '../../../core/widgets/elumi_profile_card.dart';
 import '../../../core/widgets/elum_check_circle.dart';
 import '../../../shared/models/character.dart';
 import '../../member/data/member_repository.dart';
@@ -127,7 +126,7 @@ class _ProfileSwitchScreenState extends ConsumerState<ProfileSwitchScreen>
   static const _cardGap = 16.0;
 }
 
-/// 이룸이 카드 (내 정보 이룸이 카드 결 1736:8780): 흰 판 r20 · 캐릭터 48 + 호칭, 지금 보는 이룸이는 민트 체크
+/// 이룸이 카드 (내 정보 이룸이 카드와 같은 [ElumiProfileCard]): 지금 보는 이룸이는 민트 체크
 class _ProfileCard extends StatelessWidget {
   const _ProfileCard({
     required this.profile,
@@ -143,64 +142,20 @@ class _ProfileCard extends StatelessWidget {
   /// 이 이룸이로 바꾸는 중 — 체크 자리에 스피너를 돌린다.
   final bool isLoading;
 
-  /// 내 정보 이룸이 카드 실측 (높이 88): 왼쪽·위아래 20, 오른쪽 16, 캐릭터 48, 캐릭터 > 이름 12
-  static const _padLeft = 20.0;
-  static const _padRight = 16.0;
-  static const _padV = 20.0;
-  static const _badgeSize = 48.0;
-  static const _badgeToName = 12.0;
-
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    // 캐릭터를 모르는 값이면 첫 캐릭터로 둔다 (화면이 죽지 않게)
-    final character =
-        CardCharacter.fromApiValue(profile.character) ??
-        CardCharacter.values.first;
-
-    return AppPressable(
-      onTap: onTap,
+    return ElumiProfileCard(
+      // 캐릭터를 모르는 값이면 첫 캐릭터로 둔다 (화면이 죽지 않게)
+      character: CardCharacter.fromApiValue(profile.character) ?? CardCharacter.values.first,
+      name: profile.displayName,
       // 지금 보는 이룸이임을 낭독기가 말하게 한다 — 체크 그림만으로는 전해지지 않는다.
-      semanticLabel: isSelected
-          ? context.l10n.profileSwitchSelected(profile.displayName)
-          : profile.displayName,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.settingsGroupBg,
-          borderRadius: BorderRadius.circular(context.space.cardRadius.r),
-        ),
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            _padLeft.w,
-            _padV.h,
-            _padRight.w,
-            _padV.h,
-          ),
-          child: Row(
-            children: [
-              CharacterBadge(character: character, badgeSize: _badgeSize),
-              SizedBox(width: _badgeToName.w),
-              Expanded(
-                child: Text(
-                  profile.displayName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.typo.myInfoElumiName.copyWith(
-                    color: colors.textPrimary,
-                  ),
-                ),
-              ),
-              if (isLoading)
-                ElumSpinner(
-                  size: ElumCheckCircle.defaultSize.w,
-                  color: colors.settingsChevron,
-                )
-              else if (isSelected)
-                const ElumCheckCircle(isChecked: true),
-            ],
-          ),
-        ),
-      ),
+      semanticLabel: isSelected ? context.l10n.profileSwitchSelected(profile.displayName) : profile.displayName,
+      onTap: onTap,
+      trailing: isLoading
+          ? ElumSpinner(size: ElumCheckCircle.defaultSize.w, color: context.colors.settingsChevron)
+          : isSelected
+          ? const ElumCheckCircle(isChecked: true)
+          : null,
     );
   }
 }
