@@ -394,6 +394,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageStyleCurrentMark => 'In use';
 
   @override
+  String get imageStyleChangeConfirm => 'Use this style';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => 'This is the style in use';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '$perImage per picture, up to $maxTotal per routine';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => 'Pictures use no credits';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count now',
+      one: 'You have $count now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return 'Now $from, new style $to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => 'Routine text uses no credits';
 
   @override
@@ -1725,7 +1755,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardViewerClose => 'Close card';
 
   @override
-  String get cardEditAddTitle => 'Add a new card';
+  String get cardEditAddTitle => 'Add a card';
 
   @override
   String get cardEditTitle => 'Edit card';
@@ -4801,9 +4831,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianVoiceSaving => 'Saving your recording';
 
   @override
-  String get guardianVoiceSaved => 'Recorded';
-
-  @override
   String get guardianVoicePlay => 'Listen';
 
   @override
@@ -4853,13 +4880,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => 'Couldn\'t delete the recording';
-
-  @override
-  String get guardianVoiceRecordChip => 'Record';
-
-  @override
-  String get guardianVoicePlanEndedHint =>
-      'Your recording is kept even after Pro ends';
 
   @override
   String get guardianSettingsRoutineMemory => 'AI memory';
@@ -6374,4 +6394,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => 'Order changed';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'My voice';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'My voice ${seconds}s';
+  }
+
+  @override
+  String get cardAddPictureLabel => 'Picture';
+
+  @override
+  String get cardAddPictureAi => 'Draw with AI';
+
+  @override
+  String get cardAddPicturePhoto => 'Add a photo';
+
+  @override
+  String get cardAddPictureLater => 'Later';
+
+  @override
+  String get cardAddPicturePhotoNote =>
+      'You can pick a photo right after adding the card';
+
+  @override
+  String get cardAddPictureLaterNote =>
+      'You can add a picture anytime from Edit';
 }

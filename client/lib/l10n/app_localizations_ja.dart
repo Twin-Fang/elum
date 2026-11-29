@@ -380,6 +380,35 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageStyleCurrentMark => '使用中';
 
   @override
+  String get imageStyleChangeConfirm => 'このスタイルに変える';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => 'いま使っているスタイルです';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '絵1枚につき$perImage個、日課ひとつで最大$maxTotal個';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '絵にはクレジットを使いません';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'いま$count個あります',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return 'いま$from、変更後$to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => '日課の文章はクレジットなしで作れます';
 
   @override
@@ -4558,9 +4587,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianVoiceSaving => '録音を保存しています';
 
   @override
-  String get guardianVoiceSaved => '録音しました';
-
-  @override
   String get guardianVoicePlay => '聞く';
 
   @override
@@ -4607,12 +4633,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => '録音を消せませんでした';
-
-  @override
-  String get guardianVoiceRecordChip => '録音';
-
-  @override
-  String get guardianVoicePlanEndedHint => 'Proが終わっても録音は残してあります';
 
   @override
   String get guardianSettingsRoutineMemory => 'AIメモリー';
@@ -6016,4 +6036,35 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => '順番を変えました';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'わたしの声';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'わたしの声 $seconds秒';
+  }
+
+  @override
+  String get cardAddPictureLabel => '絵';
+
+  @override
+  String get cardAddPictureAi => 'AIで描く';
+
+  @override
+  String get cardAddPicturePhoto => '写真を入れる';
+
+  @override
+  String get cardAddPictureLater => 'あとで';
+
+  @override
+  String get cardAddPicturePhotoNote => 'カードを追加するとすぐに写真を選べます';
+
+  @override
+  String get cardAddPictureLaterNote => '直すからいつでも絵を入れられます';
 }

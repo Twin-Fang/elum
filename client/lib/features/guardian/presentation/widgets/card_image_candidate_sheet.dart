@@ -103,7 +103,7 @@ class _CardImageCandidateSheetState extends State<CardImageCandidateSheet> {
               ),
             ],
           ),
-          SizedBox(height: space.lg.h),
+          SizedBox(height: ElumSheetFrame.bodyToButton.h),
           ElumButton(
             label: l10n.cardCandidateSelectButton,
             onPressed: () => Navigator.of(context).pop(_isNewSelected),

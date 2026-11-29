@@ -63,10 +63,12 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
   /// 보호자가 이미 뺀(저장 전이라 서버에 남은) 카드가 있어 되살아난다.
   ///
   /// failure 가 null 이면 성공. 실패하면 이유가 담겨 오고 목록은 그대로다.
-  /// 그림은 서버가 그림 방식대로 커밋 뒤 채움 > [CardAddOutcome.imageState] 로 화면이 기다릴지 정함 (#868)
+  /// 그림은 [shouldGenerateImage] 일 때만 서버가 그림 방식대로 커밋 뒤 채움 > [CardAddOutcome.imageState] 로 화면이 기다릴지 정함 (#868)
+  /// false: 그림 없이 카드만 (보호자가 사진 넣기 · 나중에를 고름, #1549)
   Future<CardAddOutcome> addStep({
     required String title,
     required String description,
+    bool shouldGenerateImage = true,
   }) async {
     // 제목·설명은 보호자가 쓴 글이라 로그에 남기지 않는다 (docs 원칙 5번)
     AppLogger.notifierCall('RoutineFlowNotifier', 'addStep');
@@ -92,6 +94,7 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
       routine,
       title: title,
       description: description,
+      shouldGenerateImage: shouldGenerateImage,
     );
     final failure = result.failure;
     if (failure != null) return _addFailed(failure);

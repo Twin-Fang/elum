@@ -12,18 +12,22 @@ import 'elum_state_icon.dart';
 ///
 /// 보호자 홈과 아이 홈의 일과 타일이 함께 쓴다.
 /// - 진행 중: 트랙(#C9D6D4) 위에 진행분(#55CFBA)을 그리고 가운데 `NN%` (이룸이 홈은 숫자 없이)
-/// - 100%: 링 대신 3D 성공 아이콘 [ElumStateIcon] (#1551)
-/// - 등장: 진행분은 0에서 차오르며 숫자도 함께 셈. 다 함은 진행 중에서 바뀌는 순간에만 튐 + 반짝임 한 번
+/// - 100%: 링 대신 채워진 민트 체크 원 [ElumStateIcon] (Figma `채크_라운드` 726:4882)
+/// - 등장: 진행분은 0에서 차오르며 숫자도 함께 셈. 체크 원은 진행 중에서 바뀌는 순간에만 톡 튐
 ///   (처음부터 다 한 일과, 목록 다시 그리기는 튀지 않음 · 동작 줄이기면 바로 끝 모습)
 class RoutineProgressRing extends StatefulWidget {
   const RoutineProgressRing({
     super.key,
     required this.progress,
+    this.doneCheckColor,
     this.isPercentVisible = true,
   });
 
   /// 0.0 ~ 1.0. 범위 밖 값이 와도 화면이 깨지지 않게 내부에서 자른다.
   final double progress;
+
+  /// 완료 체크 색. 없으면 흰색(이룸이 홈 `1197:6810`). 보호자 홈 `931:3896`은 타일 바탕색 `#EEE9E6`
+  final Color? doneCheckColor;
 
   /// 가운데 `NN%` 를 보일지. 이룸이 홈은 숫자 없이 채움만 (글자를 못 읽어도 뜻이 통하게)
   final bool isPercentVisible;
@@ -80,6 +84,7 @@ class _RoutineProgressRingState extends State<RoutineProgressRing> {
           ? ElumStateIcon.success(
               size: RoutineProgressRing._size,
               isPoppingIn: _hasJustFinished,
+              glyphColor: widget.doneCheckColor,
             )
           : AppAnimatedFraction(
               value: clampedProgress,

@@ -378,6 +378,35 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageStyleCurrentMark => '正在使用';
 
   @override
+  String get imageStyleChangeConfirm => '换成这个方式';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => '这是正在使用的方式';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '每张图片$perImage个，每个日程最多$maxTotal个';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '图片不消耗积分';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '现在有$count个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return '现在$from，更换为$to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => '日常文字不用积分';
 
   @override
@@ -4528,9 +4557,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianVoiceSaving => '正在保存录音';
 
   @override
-  String get guardianVoiceSaved => '已录音';
-
-  @override
   String get guardianVoicePlay => '播放';
 
   @override
@@ -4577,12 +4603,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => '没能删除录音';
-
-  @override
-  String get guardianVoiceRecordChip => '录音';
-
-  @override
-  String get guardianVoicePlanEndedHint => 'Pro结束后录音也会保留';
 
   @override
   String get guardianSettingsRoutineMemory => 'AI记忆';
@@ -5978,4 +5998,35 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => '已调整顺序';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => '我的声音';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return '我的声音 $seconds秒';
+  }
+
+  @override
+  String get cardAddPictureLabel => '图片';
+
+  @override
+  String get cardAddPictureAi => '用AI画';
+
+  @override
+  String get cardAddPicturePhoto => '放入照片';
+
+  @override
+  String get cardAddPictureLater => '以后再说';
+
+  @override
+  String get cardAddPicturePhotoNote => '添加卡片后可以马上选择照片';
+
+  @override
+  String get cardAddPictureLaterNote => '随时可以在修改中放入图片';
 }

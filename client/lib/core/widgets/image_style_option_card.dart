@@ -130,7 +130,7 @@ class ImageStyleOptionCard extends StatelessWidget {
         children: [
           Opacity(
             opacity: isLocked ? _lockedExampleOpacity : 1,
-            child: _Example(style: style),
+            child: ImageStyleExampleTile(style: style),
           ),
           SizedBox(width: _exampleToText.w),
           Expanded(
@@ -196,16 +196,26 @@ class ImageStyleOptionCard extends StatelessWidget {
   }
 }
 
-/// 예시 판 52×52 r8: 네 방식 같은 바탕 + 같은 여백 위에 그림 (contain)
-class _Example extends StatelessWidget {
-  const _Example({required this.style});
+/// 그림 방식 예시 판: 네 방식 같은 바탕 + 같은 여백 위에 그림 (contain)
+/// 카드 52×52 r8 여백 6 기준, 다른 크기(바꾸기 요약 26)는 같은 비율로 줄임 (#1541)
+class ImageStyleExampleTile extends StatelessWidget {
+  const ImageStyleExampleTile({
+    super.key,
+    required this.style,
+    this.size = ImageStyleOptionCard._exampleSize,
+  });
 
   final ImageStyle style;
 
+  /// 판 한 변 (설계 단위, 화면 배율 적용 전)
+  final double size;
+
   @override
   Widget build(BuildContext context) {
-    final size = ImageStyleOptionCard._exampleSize.w;
-    final innerRadius = (ImageStyleOptionCard._exampleRadius / 2).r;
+    final ratio = size / ImageStyleOptionCard._exampleSize;
+    final tileSize = size.w;
+    final outerRadius = (ImageStyleOptionCard._exampleRadius * ratio).r;
+    final innerRadius = outerRadius / 2;
 
     // 장식 그림 (카드 이름이 이미 뜻을 말함)
     final Widget picture = switch (style) {
@@ -233,14 +243,12 @@ class _Example extends StatelessWidget {
     };
 
     return Container(
-      width: size,
-      height: size,
-      padding: EdgeInsets.all(ImageStyleOptionCard._examplePadding.w),
+      width: tileSize,
+      height: tileSize,
+      padding: EdgeInsets.all((ImageStyleOptionCard._examplePadding * ratio).w),
       decoration: BoxDecoration(
         color: context.colors.background,
-        borderRadius: BorderRadius.circular(
-          ImageStyleOptionCard._exampleRadius.r,
-        ),
+        borderRadius: BorderRadius.circular(outerRadius),
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(innerRadius),

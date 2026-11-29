@@ -401,6 +401,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String get imageStyleCurrentMark => 'En uso';
 
   @override
+  String get imageStyleChangeConfirm => 'Usar este estilo';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => 'Este es el estilo en uso';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '$perImage por imagen, hasta $maxTotal por rutina';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => 'Las imágenes no usan créditos';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ahora tienes $count',
+      one: 'Ahora tienes $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return 'Ahora $from, nuevo estilo $to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => 'El texto de la rutina no usa créditos';
 
   @override
@@ -4886,9 +4916,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guardianVoiceSaving => 'Guardando tu grabación';
 
   @override
-  String get guardianVoiceSaved => 'Grabado';
-
-  @override
   String get guardianVoicePlay => 'Escuchar';
 
   @override
@@ -4940,13 +4967,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => 'No se pudo eliminar la grabación';
-
-  @override
-  String get guardianVoiceRecordChip => 'Grabar';
-
-  @override
-  String get guardianVoicePlanEndedHint =>
-      'Tu grabación se guarda aunque termine Pro';
 
   @override
   String get guardianSettingsRoutineMemory => 'Memoria de IA';
@@ -6489,4 +6509,37 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => 'Orden cambiado';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'Mi voz';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'Mi voz $seconds s';
+  }
+
+  @override
+  String get cardAddPictureLabel => 'Imagen';
+
+  @override
+  String get cardAddPictureAi => 'Dibujar con IA';
+
+  @override
+  String get cardAddPicturePhoto => 'Añadir foto';
+
+  @override
+  String get cardAddPictureLater => 'Más tarde';
+
+  @override
+  String get cardAddPicturePhotoNote =>
+      'Podrás elegir una foto justo después de añadir la tarjeta';
+
+  @override
+  String get cardAddPictureLaterNote =>
+      'Puedes añadir una imagen cuando quieras desde Editar';
 }

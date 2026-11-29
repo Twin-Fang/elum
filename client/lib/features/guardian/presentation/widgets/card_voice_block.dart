@@ -44,18 +44,46 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
   var _elapsedSeconds = 0;
   VoiceFailure? _failure;
 
+  /// 녹음 길이 (초): 이번에 녹음했거나 들어 본 뒤에만 앎
+  int? _recordedSeconds;
+  int? _uploadingSeconds;
+
+  /// 듣는 동안 들은 만큼 (0~1)
+  var _playedFraction = 0.0;
+  Duration? _playDuration;
+
+  /// 녹음 중 마이크 소리 크기 (녹음마다 새로)
+  Stream<double>? _soundLevels;
+
   /// 같은 녹음으로 다시 올릴 때 (일시 오류만)
   Uint8List? _retryBytes;
   GuardianVoiceRecorder? _recorder;
   Timer? _ticker;
   final _player = AudioPlayer();
   StreamSubscription<void>? _playerDone;
+  StreamSubscription<Duration>? _playerPosition;
+  StreamSubscription<Duration>? _playerDuration;
 
   @override
   void initState() {
     super.initState();
     _playerDone = _player.onPlayerComplete.listen((_) {
-      if (mounted) setState(() => _isPlaying = false);
+      if (mounted) {
+        setState(() {
+          _isPlaying = false;
+          _playedFraction = 0;
+        });
+      }
+    });
+    // 들은 만큼 파형을 진하게 + 길이를 앎
+    _playerDuration = _player.onDurationChanged.listen((duration) {
+      _playDuration = duration;
+      if (mounted && duration > Duration.zero) setState(() => _recordedSeconds = (duration.inMilliseconds / 1000).round());
+    });
+    _playerPosition = _player.onPositionChanged.listen((position) {
+      final total = _playDuration;
+      if (!mounted || !_isPlaying || total == null || total == Duration.zero) return;
+      setState(() => _playedFraction = (position.inMilliseconds / total.inMilliseconds).clamp(0.0, 1.0));
     });
   }
 
@@ -63,6 +91,8 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
   void dispose() {
     _ticker?.cancel();
     _playerDone?.cancel();
+    _playerPosition?.cancel();
+    _playerDuration?.cancel();
     unawaited(_player.dispose());
     final recorder = _recorder;
     // 녹음 중에 시트를 닫으면 녹음을 버린다 (임시 파일 포함)
@@ -100,6 +130,7 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
       _phase = CardVoicePhase.recording;
       _elapsedSeconds = 0;
       _failure = null;
+      _soundLevels = recorder.soundLevels();
     });
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (!mounted) return;
@@ -113,7 +144,12 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
     final recorder = _recorder;
     if (_phase != CardVoicePhase.recording || recorder == null) return;
     _ticker?.cancel();
-    setState(() => _phase = CardVoicePhase.uploading);
+    setState(() {
+      _phase = CardVoicePhase.uploading;
+      _soundLevels = null;
+      // 올리기에 성공하면 보일 길이 (1초 미만은 1초)
+      _uploadingSeconds = _elapsedSeconds < 1 ? 1 : _elapsedSeconds;
+    });
     switch (await recorder.stop()) {
       case VoiceRecorded(:final bytes):
         await _upload(bytes);
@@ -132,7 +168,12 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
     final card = uploadResult.card;
     if (card != null) {
       notifier.applyStepVoice(widget.stepId, card.guardianVoicePath);
-      if (mounted) setState(() => _phase = CardVoicePhase.ready);
+      if (mounted) {
+        setState(() {
+          _phase = CardVoicePhase.ready;
+          _recordedSeconds = _uploadingSeconds;
+        });
+      }
       return;
     }
     final failure = uploadResult.failure ?? VoiceFailure.recordFailed;
@@ -174,7 +215,12 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
     } catch (e) {
       AppLogger.error('guardian-voice', '미리 듣기 정지 실패: $e');
     }
-    if (mounted) setState(() => _isPlaying = false);
+    if (mounted) {
+      setState(() {
+        _isPlaying = false;
+        _playedFraction = 0;
+      });
+    }
   }
 
   /// 지우기: 확인 팝업 > 지우기 > 열쇠 비움
@@ -193,7 +239,12 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
     final deleteResult = await _controller.delete(routineId: widget.routineId, stepId: widget.stepId);
     if (deleteResult.card != null) {
       notifier.applyStepVoice(widget.stepId, null);
-      if (mounted) setState(() => _phase = CardVoicePhase.ready);
+      if (mounted) {
+        setState(() {
+          _phase = CardVoicePhase.ready;
+          _recordedSeconds = null;
+        });
+      }
       return;
     }
     _fail(deleteResult.failure ?? VoiceFailure.recordFailed);
@@ -228,6 +279,9 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
       voiceKey: _voiceKey(),
       isPlaying: _isPlaying,
       elapsedSeconds: _elapsedSeconds,
+      recordedSeconds: _recordedSeconds,
+      playedFraction: _playedFraction,
+      soundLevels: _soundLevels,
       failure: _failure,
       canRetrySame: _retryBytes != null,
       onStartRecording: _startRecording,
