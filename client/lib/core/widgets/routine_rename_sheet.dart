@@ -76,8 +76,8 @@ class _RoutineRenameSheetState extends State<_RoutineRenameSheet> {
     Navigator.of(context).pop(_newTitle);
   }
 
-  /// 입력칸 > 저장 버튼 (시안 1759:9649: 40)
-  static const _fieldToButton = 40.0;
+  /// 입력칸 > 저장 버튼 (시트 간격 표준)
+  static const _fieldToButton = ElumSheetFrame.bodyToButton;
 
   @override
   Widget build(BuildContext context) {

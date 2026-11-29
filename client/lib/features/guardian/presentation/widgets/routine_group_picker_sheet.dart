@@ -11,6 +11,7 @@ import '../../../../core/widgets/elum_text_field.dart';
 import '../../../../shared/models/routine.dart';
 import '../../domain/routine_group.dart';
 import 'routine_group_pick_row.dart';
+import '../../../../core/widgets/elum_sheet_frame.dart';
 
 /// 일과 고르기 결과: 묶음 이름(새 묶음일 때) + 누른 순서대로의 일과 id
 typedef RoutinePickResult = ({String name, List<String> routineIds});
@@ -58,12 +59,12 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
   static const _heightRatio = 770 / 852;
 
   /// 시트 윗변 > 제목 · 칸 좌우 여백 · 글자 줄 추가 안쪽 (시안 40, 16, 8)
-  static const _titleTop = 40.0;
+  static const _titleTop = ElumSheetFrame.titleTop;
   static const _contentInset = 16.0;
-  static const _textInset = 8.0;
+  static const _textInset = ElumSheetFrame.textInset;
 
   /// 덩어리 사이(제목 > 라벨, 칸 > 안내) · 라벨 > 칸 · 안내 > 목록 · 줄 사이 (시안 24, 9, 16, 8)
-  static const _blockGap = 24.0;
+  static const _blockGap = ElumSheetFrame.headerToBody;
   static const _labelToField = 9.0;
   static const _hintToList = 16.0;
   static const _rowGap = 8.0;
