@@ -139,7 +139,7 @@ class SettingsTile extends StatelessWidget {
         child: Row(
           children: [
             if (leadingIllustrationAsset != null || shouldReserveLeadingSlot) ...[
-              _leadingIllustration(),
+              SettingsLeadingIllustration(asset: leadingIllustrationAsset),
               SizedBox(width: leadingIllustrationGap.w),
             ],
             Expanded(
@@ -186,13 +186,29 @@ class SettingsTile extends StatelessWidget {
     }
     return AppPressable(onTap: loading ? null : onTap, child: row);
   }
+}
 
-  /// 왼쪽 그림 자리 (그림이 없으면 같은 크기 빈칸)
-  Widget _leadingIllustration() {
-    final asset = leadingIllustrationAsset;
-    final size = leadingIllustrationSize.w;
-    if (asset == null) return SizedBox(width: size, height: size);
-    return Image.asset(asset, width: size, height: size, fit: BoxFit.contain, excludeFromSemantics: true);
+/// 설정 줄 왼쪽 3D 그림 자리 28 (그림이 없거나 못 읽으면 같은 크기 빈칸). 이름 줄·스위치 줄·앱 정보 줄 공통
+class SettingsLeadingIllustration extends StatelessWidget {
+  const SettingsLeadingIllustration({super.key, required this.asset});
+
+  final String? asset;
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = this.asset;
+    final size = SettingsTile.leadingIllustrationSize.w;
+    final emptySlot = SizedBox(width: size, height: size);
+    if (asset == null) return emptySlot;
+    return Image.asset(
+      asset,
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      excludeFromSemantics: true,
+      // 그림을 못 읽어도 줄은 그대로 (글 시작선 유지)
+      errorBuilder: (_, _, _) => emptySlot,
+    );
   }
 }
 

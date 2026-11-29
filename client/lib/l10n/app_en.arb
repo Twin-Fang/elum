@@ -404,7 +404,6 @@
   "guardianSettingsLinkConnect": "Connect Elumi's device",
   "guardianSettingsLinkStatus": "Connected",
   "guardianSettingsProfileSwitch": "Switch Elumi",
-  "guardianSettingsImageStyle": "Picture style",
   "guardianSettingsHaptic": "Vibrate on card check",
   "questionMakeCards": "Make cards",
   "questionCustomAdd": "+ Write your own",
@@ -1682,5 +1681,9 @@
   "guardianHomeElumiTodayProgress": "Elumi today {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "Elumi finished {done} of {total} routines today. Tap to go to Elumi mode",
   "guardianHomeDetailEmptyTitle": "Tap a routine to see its cards here",
-  "cardReviewSaveWithSchedule": "Sends every {summary} once saved"
+  "cardReviewSaveWithSchedule": "Sends every {summary} once saved",
+  "guardianSettingsDeviceElumiScreenHeader": "Elumi screen on this device",
+  "elumiInfoCareHeader": "Care together",
+  "elumiInfoSwitchToThis": "Switch to this Elumi",
+  "elumiInfoCareOnlyActiveFooter": "Device link, co-guardians and AI memory apply to the Elumi you are viewing now"
 }

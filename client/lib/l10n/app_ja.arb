@@ -441,7 +441,6 @@
   "guardianSettingsLinkConnect": "Elumiの端末をつなげる",
   "guardianSettingsLinkStatus": "接続済み",
   "guardianSettingsProfileSwitch": "Elumiを切り替える",
-  "guardianSettingsImageStyle": "絵のスタイル",
   "guardianSettingsHaptic": "カードチェック時の振動",
   "guardianSettingsPraiseSound": "カードチェック時のほめる音",
   "guardianSettingsScreenAwake": "カードを見るとき画面をつけておく",
@@ -1673,5 +1672,9 @@
   "routineSchedulePickClear": "予約しない",
   "planRedeemCode": "プロモーションコードを入力",
   "planRedeemCodeFailed": "コード入力画面を開けませんでした",
-  "cardReviewSaveWithSchedule": "保存すると{summary}に送ります"
+  "cardReviewSaveWithSchedule": "保存すると{summary}に送ります",
+  "guardianSettingsDeviceElumiScreenHeader": "この端末のElumi画面",
+  "elumiInfoCareHeader": "一緒に見守る",
+  "elumiInfoSwitchToThis": "このElumiに切り替える",
+  "elumiInfoCareOnlyActiveFooter": "端末の連携、一緒に見守る人、AIメモリーは今見ているElumiだけ変更できます"
 }

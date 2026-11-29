@@ -441,7 +441,6 @@
   "guardianSettingsLinkConnect": "连接Elumi的设备",
   "guardianSettingsLinkStatus": "已连接",
   "guardianSettingsProfileSwitch": "切换Elumi",
-  "guardianSettingsImageStyle": "图片方式",
   "guardianSettingsHaptic": "勾选卡片时振动",
   "guardianSettingsPraiseSound": "勾选卡片时的表扬声音",
   "guardianSettingsScreenAwake": "看卡片时保持屏幕常亮",
@@ -1673,5 +1672,9 @@
   "routineSchedulePickClear": "不预约",
   "planRedeemCode": "输入优惠码",
   "planRedeemCodeFailed": "无法打开兑换码页面",
-  "cardReviewSaveWithSchedule": "保存后每{summary}发送"
+  "cardReviewSaveWithSchedule": "保存后每{summary}发送",
+  "guardianSettingsDeviceElumiScreenHeader": "本设备上的Elumi画面",
+  "elumiInfoCareHeader": "一起照顾",
+  "elumiInfoSwitchToThis": "切换到这位Elumi",
+  "elumiInfoCareOnlyActiveFooter": "设备连接、一起照顾的人和AI记忆只能修改当前查看的Elumi"
 }

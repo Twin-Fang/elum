@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
@@ -47,8 +48,8 @@ class MyInfoElumiGroup extends ConsumerWidget {
           SettingsGroup(
             children: [
               SettingsTile(
-                isInCard: true,
                 label: context.l10n.guardianSettingsProfileSwitch,
+                leadingIllustrationAsset: AppAssets.featureIconSwitchElumi,
                 onTap: () => context.push(Routes.guardianProfileSwitch),
               ),
             ],
