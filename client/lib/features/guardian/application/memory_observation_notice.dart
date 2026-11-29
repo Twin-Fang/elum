@@ -73,6 +73,6 @@ class MemoryObservationNoticeNotifier extends Notifier<List<MemoryObservation>> 
   void dismiss(MemoryObservation observation) => _remove(observation);
 
   void _remove(MemoryObservation observation) {
-    state = [for (final item in state) if (item.ruleId != observation.ruleId) item];
+    state = [for (final pending in state) if (pending.ruleId != observation.ruleId) pending];
   }
 }

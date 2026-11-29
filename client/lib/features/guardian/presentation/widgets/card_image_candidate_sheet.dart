@@ -30,7 +30,7 @@ class CardImageCandidateSheet extends StatefulWidget {
   final ActionCard step;
   final Uint8List candidateImageBytes;
 
-  /// 새 그림을 골랐으면 true, 지금 그림을 골랐거나 내려 닫았으면 false
+  /// 새 그림을 골랐으면 true, 지금 그림을 골랐으면 false (쓸어 닫기 없음)
   static Future<bool> show(
     BuildContext context, {
     required String routineId,

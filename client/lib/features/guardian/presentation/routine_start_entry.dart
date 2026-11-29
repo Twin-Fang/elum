@@ -29,7 +29,7 @@ class _StartRoutineButtonState extends ConsumerState<StartRoutineButton>
   Widget build(BuildContext context) =>
       CreateRoutineButton(onTap: _startRoutine, loading: busy);
 
-  /// 일과 만들기 시작. 이전 입력이 남아 있으면 안 되므로 항상 초기화한다.
+  /// 일과 만들기 시작 (공통 [startRoutineCreation]). 이전 입력이 남아 있으면 안 되므로 항상 초기화한다.
   ///
   /// 이번 주 크레딧을 다 썼으면 들어가지 않고 알린다 — 입력·질문·보상까지
   /// 다 적은 뒤 마지막에 막히면 적은 것이 헛수고가 된다.
