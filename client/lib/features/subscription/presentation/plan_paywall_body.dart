@@ -70,11 +70,11 @@ class _PlanPaywallBodyState extends ConsumerState<PlanPaywallBody> {
 
     switch (flow.phase) {
       case PlanPurchasePhase.activated:
-        return _message(PlanStateMessage(
+        return _message(PlanActivatedCelebration(
           title: l10n.planActivatedTitle,
-          body: _openedBenefitsText(l10n),
-          primaryLabel: l10n.planActivatedStart,
-          onPrimary: close,
+          openedBenefitsText: _openedBenefitsText(l10n),
+          buttonLabel: l10n.planActivatedStart,
+          onPressed: close,
         ));
       case PlanPurchasePhase.waitingForStoreApproval:
         return _message(PlanStateMessage(

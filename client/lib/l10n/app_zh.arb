@@ -16,7 +16,6 @@
   "creditResetFallback": "下周一0点",
   "creditResetFallbackMonth": "下个月1日0点",
   "creditBlockedBusy": "已经在制作日常了。\n做完后就能制作新的日常",
-  "creditReceivedTitle": "{count, plural, other{获得了{count}个积分}}",
   "adRewardPreparing": "正在准备广告",
   "adRewardConfirming": "正在确认积分",
   "adRewardLoadFailed": "现在无法加载广告。\n请稍后再试",
@@ -335,7 +334,6 @@
   "pinChangeMismatch": "密码不一致。请重新输入",
   "pinChangeCreateFailedTitle": "没能设置密码",
   "pinChangeFailedTitle": "没能修改密码",
-  "pinChangeFailedFallback": "请稍后再试",
   "pinChangeCreatedSnack": "已设置密码",
   "pinChangeChangedSnack": "已修改密码",
   "pinChangeVerifyTitle": "请输入\n现在的密码",
@@ -501,7 +499,6 @@
   "creditCardLoading": "正在加载本周AI生成用量",
   "creditCardLoadingMonth": "正在加载本月AI生成用量",
   "creditCardLoadFailed": "没能加载用量",
-  "creditCardRetry": "再试一次",
   "creditGenerating": "正在制作日常",
   "creditExhausted": "本周积分已全部用完",
   "creditExhaustedMonth": "本月积分已全部用完",
@@ -1673,5 +1670,12 @@
   "routineSchedulePickClear": "不预约",
   "planRedeemCode": "输入优惠码",
   "planRedeemCodeFailed": "无法打开兑换码页面",
-  "cardReviewSaveWithSchedule": "保存后每{summary}发送"
+  "cardReviewSaveWithSchedule": "保存后每{summary}发送",
+  "creditPurchaseReason": "购买礼包获得",
+  "feedbackLeaveTitle": "要放弃已写的意见吗？",
+  "feedbackLeaveMessage": "离开后已写的内容会消失",
+  "feedbackLeaveConfirm": "离开",
+  "feedbackLeaveStay": "继续写",
+  "inviteEnterSettingsTitle": "输入邀请码",
+  "myCreditDisabledTitle": "目前无需积分即可使用"
 }

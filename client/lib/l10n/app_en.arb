@@ -15,7 +15,6 @@
   "creditResetAtMinute": "{weekday}, {month}/{day} at {hour}h {minute}min",
   "creditResetFallback": "next Monday at 0:00",
   "creditBlockedBusy": "A routine is already being made.\nYou can make a new one once it's done",
-  "creditReceivedTitle": "{count, plural, one{You got {count} credit} other{You got {count} credits}}",
   "adRewardPreparing": "Getting the ad ready",
   "adRewardConfirming": "Checking your credits",
   "adRewardLoadFailed": "Can't load an ad right now.\nTry again in a moment",
@@ -321,7 +320,6 @@
   "pinChangeMismatch": "The passcodes don't match. Try again.",
   "pinChangeCreateFailedTitle": "Couldn't create the passcode",
   "pinChangeFailedTitle": "Couldn't change the passcode",
-  "pinChangeFailedFallback": "Try again in a moment",
   "pinChangeCreatedSnack": "Passcode created",
   "pinChangeChangedSnack": "Passcode changed",
   "pinChangeVerifyTitle": "Enter your\ncurrent passcode",
@@ -460,7 +458,6 @@
   "creditCardTitle": "AI this week",
   "creditCardLoading": "Loading this week's AI usage",
   "creditCardLoadFailed": "Couldn't load usage",
-  "creditCardRetry": "Try again",
   "creditGenerating": "Making the routine",
   "creditExhausted": "You've used all your credits this week",
   "creditExhaustedStillOk": "You can still view routines you made and edit them yourself",
@@ -1682,5 +1679,12 @@
   "guardianHomeElumiTodayProgress": "Elumi today {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "Elumi finished {done} of {total} routines today. Tap to go to Elumi mode",
   "guardianHomeDetailEmptyTitle": "Tap a routine to see its cards here",
-  "cardReviewSaveWithSchedule": "Sends every {summary} once saved"
+  "cardReviewSaveWithSchedule": "Sends every {summary} once saved",
+  "creditPurchaseReason": "From the credit pack you bought",
+  "feedbackLeaveTitle": "Discard your feedback?",
+  "feedbackLeaveMessage": "What you wrote will be lost",
+  "feedbackLeaveConfirm": "Leave",
+  "feedbackLeaveStay": "Keep writing",
+  "inviteEnterSettingsTitle": "Enter invite code",
+  "myCreditDisabledTitle": "No credits needed right now"
 }

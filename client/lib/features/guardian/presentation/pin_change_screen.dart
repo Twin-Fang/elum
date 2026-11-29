@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/state/busy_state_mixin.dart';
+import '../../../core/storage/guardian_lock_store.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_button.dart';
@@ -100,12 +102,17 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
     }
   }
 
-  Future<void> _showPinFailure(Object error) => showFailure(
-    context, null,
-    title: widget.createOnly ? context.l10n.pinChangeCreateFailedTitle : context.l10n.pinChangeFailedTitle,
-    fallback: context.l10n.pinChangeFailedFallback,
-    fallbackCode: error.toString().contains('E-PIN-LOCKED') ? 'E-PIN-LOCKED' : 'E-PIN',
-  );
+  /// 실패 팝업: 받은 오류를 그대로 넘겨 서버·저장소 문구와 코드를 살림 (잠김은 앱이 정한 상태라 코드만)
+  Future<void> _showPinFailure(Object error) {
+    final isLocked = error is GuardianPinLocked;
+    return showFailure(
+      context,
+      isLocked ? null : error,
+      title: widget.createOnly ? context.l10n.pinChangeCreateFailedTitle : context.l10n.pinChangeFailedTitle,
+      fallback: context.l10n.commonRetryLater,
+      fallbackCode: isLocked ? 'E-PIN-LOCKED' : 'E-PIN',
+    );
+  }
 
   Future<void> _verifyCurrent() async {
     final pin = _current;
@@ -179,6 +186,27 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
         _mismatchCount++;
       });
     });
+  }
+
+  /// 한번 더 단계 뒤로가기 > 새 암호 넣기 단계 (흐름 전체를 나가지 않음)
+  void _backToEnter() {
+    setState(() {
+      _step = _Step.enter;
+      _newPin = null;
+      _mismatched = false;
+    });
+    _clearInput();
+  }
+
+  /// 뒤로가기 (화면 버튼 · 기기 뒤로가기 공통): 한번 더 > 넣기, 만들기 > 로그아웃, 바꾸기 > 이전 화면
+  void _onBack() {
+    if (_step == _Step.confirm) {
+      _backToEnter();
+    } else if (widget.createOnly) {
+      _logoutToLogin();
+    } else {
+      context.popOrHome();
+    }
   }
 
   void _revealSave() {
@@ -289,71 +317,90 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
         : context.l10n.pinChangeMismatch;
     // 만들기(createOnly)는 온보딩 머리 그대로다. 바꾸기만 설정 계열 머리다.
     final change = !widget.createOnly;
-    return ElumScaffold(
-      // 저장 전 나가기는 잠금 없이 보호자 홈을 여는 통로가 될 수 없다.
-      onBack: widget.createOnly ? _logoutToLogin : context.popOrHome,
-      title: change ? context.l10n.pinChangeHeaderTitle : null,
-      backTop: change ? _changeBackTop : null,
-      // 온보딩처럼 **다 맞았을 때만** 버튼이 나타난다. 나타나는 것이 신호다.
-      bottomButton: _canSave
-          ? ElumButton(
-              label: context.l10n.pinChangeSave,
-              loading: busy,
-              onPressed: busy ? null : _save,
-            )
-          : null,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ElumHeader(
-            title: title,
-            titleY: change ? _changeTitleY : null,
-            // 바꾸기의 틀림 안내는 설명 자리에 붉게 (시안 `1274:9466` — #DA5050).
-            // 만들기는 온보딩처럼 점 아래 줄(PinErrorMessage)
-            description: change ? (errorMessage ?? description) : description,
-            descriptionColor: errorMessage != null && change
-                ? context.colors.settingsDestructive
-                : null,
-          ),
-          SizedBox(
-            height: (change ? _changeDescriptionToDots : _descriptionToDots).h,
-          ),
-          // 실제 입력칸은 투명이라 낭독기에서 빠진다. 키패드를 여는 길은 이 점
-          // 자리뿐이라 이름을 준다. 넣은 숫자는 암호라 읽지 않는다.
-          Semantics(
-            container: true,
-            button: true,
-            label: context.l10n.pinChangeInputLabel,
-            child: GestureDetector(
-              onTap: _focusNode.requestFocus,
-              behavior: HitTestBehavior.opaque,
-              child: AppShake(
-                trigger: _mismatchCount,
-                child: PinVerifyingPulse(
-                  isVerifying: busy && _step == _Step.verify,
-                  child: PinDots(length: _len, filled: _current.length),
+    // 단계 제목 바뀜: 짧게 겹쳐 바뀜 (동작 줄이기면 바로)
+    final stepSwitchDuration = AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast;
+    return PopScope(
+      // 한번 더 단계의 기기 뒤로가기도 앞 단계로
+      canPop: _step != _Step.confirm,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _backToEnter();
+      },
+      child: ElumScaffold(
+        // 저장 전 나가기는 잠금 없이 보호자 홈을 여는 통로가 될 수 없다.
+        onBack: _onBack,
+        title: change ? context.l10n.pinChangeHeaderTitle : null,
+        backTop: change ? _changeBackTop : null,
+        // 온보딩처럼 **다 맞았을 때만** 버튼이 나타난다. 나타나는 것이 신호다.
+        bottomButton: _canSave
+            ? ElumButton(
+                label: context.l10n.pinChangeSave,
+                loading: busy,
+                onPressed: busy ? null : _save,
+              )
+            : null,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AnimatedSwitcher(
+              duration: stepSwitchDuration,
+              switchInCurve: AppMotion.entry,
+              switchOutCurve: AppMotion.entry,
+              layoutBuilder: (current, previous) => Stack(
+                alignment: Alignment.topLeft,
+                children: [...previous, ?current],
+              ),
+              child: ElumHeader(
+                key: ValueKey(_step),
+                title: title,
+                titleY: change ? _changeTitleY : null,
+                // 바꾸기의 틀림 안내는 설명 자리에 붉게 (시안 `1274:9466` — #DA5050).
+                // 만들기는 온보딩처럼 점 아래 줄(PinErrorMessage)
+                description: change ? (errorMessage ?? description) : description,
+                descriptionColor: errorMessage != null && change
+                    ? context.colors.settingsDestructive
+                    : null,
+              ),
+            ),
+            SizedBox(
+              height: (change ? _changeDescriptionToDots : _descriptionToDots).h,
+            ),
+            // 실제 입력칸은 투명이라 낭독기에서 빠진다. 키패드를 여는 길은 이 점
+            // 자리뿐이라 이름을 준다. 넣은 숫자는 암호라 읽지 않는다.
+            Semantics(
+              container: true,
+              button: true,
+              label: context.l10n.pinChangeInputLabel,
+              child: GestureDetector(
+                onTap: _focusNode.requestFocus,
+                behavior: HitTestBehavior.opaque,
+                child: AppShake(
+                  trigger: _mismatchCount,
+                  child: PinVerifyingPulse(
+                    isVerifying: busy && _step == _Step.verify,
+                    child: PinDots(length: _len, filled: _current.length),
+                  ),
                 ),
               ),
             ),
-          ),
-          if (!change) PinErrorMessage(message: errorMessage),
-          // 지금 암호를 묻는 단계에만 (잊었으면 다시 로그인해 새로 정한다)
-          if (_step == _Step.verify && _loaded) ...[
-            SizedBox(height: context.space.md.h),
-            Center(
-              child: ElumSecondaryButton(
-                label: context.l10n.pinForgotLink,
-                onTap: busy ? null : _onForgotPin,
-                isCompact: true,
+            if (!change) PinErrorMessage(message: errorMessage),
+            // 지금 암호를 묻는 단계에만 (잊었으면 다시 로그인해 새로 정한다)
+            if (_step == _Step.verify && _loaded) ...[
+              SizedBox(height: context.space.md.h),
+              Center(
+                child: ElumSecondaryButton(
+                  label: context.l10n.pinForgotLink,
+                  onTap: busy ? null : _onForgotPin,
+                  isCompact: true,
+                ),
               ),
+            ],
+            PinInputField(
+              controller: _controller,
+              focusNode: _focusNode,
+              maxLength: _len,
             ),
           ],
-          PinInputField(
-            controller: _controller,
-            focusNode: _focusNode,
-            maxLength: _len,
-          ),
-        ],
+        ),
       ),
     );
   }

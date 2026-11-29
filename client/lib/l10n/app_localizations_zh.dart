@@ -85,16 +85,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditBlockedBusy => '已经在制作日常了。\n做完后就能制作新的日常';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '获得了$count个积分',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => '正在准备广告';
 
   @override
@@ -1159,9 +1149,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinChangeFailedTitle => '没能修改密码';
 
   @override
-  String get pinChangeFailedFallback => '请稍后再试';
-
-  @override
   String get pinChangeCreatedSnack => '已设置密码';
 
   @override
@@ -1700,9 +1687,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creditCardLoadFailed => '没能加载用量';
-
-  @override
-  String get creditCardRetry => '再试一次';
 
   @override
   String get creditGenerating => '正在制作日常';
@@ -5895,4 +5879,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存后每$summary发送';
   }
+
+  @override
+  String get creditPurchaseReason => '购买礼包获得';
+
+  @override
+  String get feedbackLeaveTitle => '要放弃已写的意见吗？';
+
+  @override
+  String get feedbackLeaveMessage => '离开后已写的内容会消失';
+
+  @override
+  String get feedbackLeaveConfirm => '离开';
+
+  @override
+  String get feedbackLeaveStay => '继续写';
+
+  @override
+  String get inviteEnterSettingsTitle => '输入邀请码';
+
+  @override
+  String get myCreditDisabledTitle => '目前无需积分即可使用';
 }

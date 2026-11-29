@@ -16,7 +16,6 @@
   "creditResetFallback": "el próximo lunes a las 0:00",
   "creditResetFallbackMonth": "el día 1 del próximo mes a las 0:00",
   "creditBlockedBusy": "Ya se está creando una rutina.\nPodrás crear otra cuando termine",
-  "creditReceivedTitle": "{count, plural, one{Recibiste {count} crédito} other{Recibiste {count} créditos}}",
   "adRewardPreparing": "Preparando el anuncio",
   "adRewardConfirming": "Comprobando tus créditos",
   "adRewardLoadFailed": "Ahora no se puede cargar un anuncio.\nInténtalo de nuevo en un momento",
@@ -335,7 +334,6 @@
   "pinChangeMismatch": "Las contraseñas no coinciden. Inténtalo de nuevo.",
   "pinChangeCreateFailedTitle": "No se pudo crear la contraseña",
   "pinChangeFailedTitle": "No se pudo cambiar la contraseña",
-  "pinChangeFailedFallback": "Inténtalo de nuevo en un momento",
   "pinChangeCreatedSnack": "Creaste la contraseña",
   "pinChangeChangedSnack": "Cambiaste la contraseña",
   "pinChangeVerifyTitle": "Introduce tu\ncontraseña actual",
@@ -501,7 +499,6 @@
   "creditCardLoading": "Cargando el uso de IA de esta semana",
   "creditCardLoadingMonth": "Cargando el uso de IA de este mes",
   "creditCardLoadFailed": "No se pudo cargar el uso",
-  "creditCardRetry": "Reintentar",
   "creditGenerating": "Creando la rutina",
   "creditExhausted": "Ya usaste todos tus créditos de esta semana",
   "creditExhaustedMonth": "Ya usaste todos tus créditos de este mes",
@@ -1673,5 +1670,12 @@
   "routineSchedulePickClear": "No programar",
   "planRedeemCode": "Canjear código",
   "planRedeemCodeFailed": "No se pudo abrir el canje de código",
-  "cardReviewSaveWithSchedule": "Al guardar, se envía: {summary}"
+  "cardReviewSaveWithSchedule": "Al guardar, se envía: {summary}",
+  "creditPurchaseReason": "Por comprar el paquete",
+  "feedbackLeaveTitle": "¿Descartar tu opinión?",
+  "feedbackLeaveMessage": "Se perderá lo que escribiste",
+  "feedbackLeaveConfirm": "Salir",
+  "feedbackLeaveStay": "Seguir escribiendo",
+  "inviteEnterSettingsTitle": "Introducir código de invitación",
+  "myCreditDisabledTitle": "Ahora no necesitas créditos"
 }

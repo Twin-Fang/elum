@@ -72,7 +72,6 @@ motion-literal  lib/features/link/presentation/link_code_screen.dart  Duration(
 motion-literal  lib/features/onboarding/presentation/splash_screen.dart  Duration(
 motion-literal  lib/features/profile/presentation/invite_code_screen.dart  Duration(
 motion-literal  lib/features/profile/presentation/invite_code_screen.dart  Duration(
-motion-literal  lib/features/subscription/presentation/plan_paywall_scaffold.dart  Duration(
 motion-literal  lib/features/talk/presentation/talk_blocked_guardians_screen.dart  Duration(
 motion-literal  lib/features/talk/presentation/widgets/talk_comment_list.dart  Duration(
 motion-literal  lib/features/talk/presentation/widgets/talk_routine_picker.dart  Duration(

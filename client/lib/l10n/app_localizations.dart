@@ -206,12 +206,6 @@ abstract class AppLocalizations {
   /// **'이미 일과를 만들고 있어요.\n다 만든 뒤에 새 일과를 만들 수 있어요'**
   String get creditBlockedBusy;
 
-  /// 광고 시청 뒤 크레딧을 받았다는 팝업 제목. count 는 받은 수
-  ///
-  /// In ko, this message translates to:
-  /// **'{count, plural, other{크레딧 {count}개를 받았어요}}'**
-  String creditReceivedTitle(int count);
-
   /// 광고를 불러오는 동안의 대기 팝업
   ///
   /// In ko, this message translates to:
@@ -2144,12 +2138,6 @@ abstract class AppLocalizations {
   /// **'비밀암호를 바꾸지 못했어요'**
   String get pinChangeFailedTitle;
 
-  /// 비밀암호 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)
-  ///
-  /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
-  String get pinChangeFailedFallback;
-
   /// 비밀암호 만들기를 마쳤을 때의 스낵바
   ///
   /// In ko, this message translates to:
@@ -3142,12 +3130,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'사용량을 불러오지 못했어요'**
   String get creditCardLoadFailed;
-
-  /// AI 크레딧 카드 조회 실패의 다시 하기 버튼
-  ///
-  /// In ko, this message translates to:
-  /// **'다시 하기'**
-  String get creditCardRetry;
 
   /// AI 크레딧 카드에서 일과를 만드는 중일 때 줄
   ///
@@ -10186,6 +10168,48 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'저장하면 {summary}마다 보내요'**
   String cardReviewSaveWithSchedule(String summary);
+
+  /// 크레딧 꾸러미 구매 뒤 받은 순간 창 한 줄 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'꾸러미를 사서 받았어요'**
+  String get creditPurchaseReason;
+
+  /// 의견 보내기에서 글을 쓴 채 뒤로가기 확인 창 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'쓴 의견을 지우고 나갈까요?'**
+  String get feedbackLeaveTitle;
+
+  /// 의견 보내기 나가기 확인 창 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'나가면 쓴 글이 사라져요'**
+  String get feedbackLeaveMessage;
+
+  /// 의견 보내기 나가기 확인 창 붉은 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'나가기'**
+  String get feedbackLeaveConfirm;
+
+  /// 의견 보내기 나가기 확인 창 남기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'계속 쓰기'**
+  String get feedbackLeaveStay;
+
+  /// 설정 > 함께하는 사람에서 연 초대 코드 넣기 화면 가운데 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'초대 코드 넣기'**
+  String get inviteEnterSettingsTitle;
+
+  /// 내 크레딧 화면: 크레딧 제도가 꺼져 있을 때 빈 상태 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'지금은 크레딧 없이 쓸 수 있어요'**
+  String get myCreditDisabledTitle;
 }
 
 class _AppLocalizationsDelegate

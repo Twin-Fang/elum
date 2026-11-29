@@ -1,33 +1,13 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../../core/assets/app_assets.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_spinner.dart';
 import '../../../../core/widgets/kept_text.dart';
+import '../../../../core/widgets/settings_tile.dart';
 
-/// 흰 카드 한 장에 [PeopleActionRow] 를 쌓음 (초대 · 그만두기). 줄 사이 선 없음
-class PeopleActionCard extends StatelessWidget {
-  const PeopleActionCard({super.key, required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) => ClipRRect(
-    // 눌림 반응이 둥근 모서리 밖으로 새지 않게 자름
-    borderRadius: BorderRadius.circular(context.space.cardRadius.r),
-    child: ColoredBox(
-      color: context.colors.settingsGroupBg,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
-    ),
-  );
-}
-
-/// 카드 안 한 줄: 제목, (선택) 보조 글, 오른쪽 꺾쇠
+/// [SettingsGroup] 카드 안 한 줄: 제목, (선택) 보조 글, 오른쪽 꺾쇠 (설정 줄과 같은 `>`)
 class PeopleActionRow extends StatelessWidget {
   const PeopleActionRow({
     super.key,
@@ -66,7 +46,6 @@ class PeopleActionRow extends StatelessWidget {
   static const _padVWithSubtitle = 20.0;
   static const _padEnd = 16.0;
   static const _subtitleGap = 10.0;
-  static const _chevronSize = 24.0;
 
   @override
   Widget build(BuildContext context) {
@@ -105,16 +84,7 @@ class PeopleActionRow extends StatelessWidget {
             if (isLoading)
               ElumSpinner(size: 20.w, color: colors.peopleChevron)
             else
-              // 원본이 아래를 보므로 반시계 90도로 돌려 `>` 로 씀
-              Transform.rotate(
-                angle: -math.pi / 2,
-                child: SvgPicture.asset(
-                  AppAssets.iconAngleSmall,
-                  width: _chevronSize.w,
-                  height: _chevronSize.w,
-                  colorFilter: ColorFilter.mode(colors.peopleChevron, BlendMode.srcIn),
-                ),
-              ),
+              const SettingsCardChevron(),
           ],
         ),
       ),

@@ -16,7 +16,6 @@
   "creditResetFallback": "来週月曜日の0時",
   "creditResetFallbackMonth": "来月1日の0時",
   "creditBlockedBusy": "すでに日課を作っています。\n作り終わったら新しい日課を作れます",
-  "creditReceivedTitle": "{count, plural, other{クレジットを{count}個もらいました}}",
   "adRewardPreparing": "広告を準備しています",
   "adRewardConfirming": "クレジットを確認しています",
   "adRewardLoadFailed": "今は広告を読み込めません。\nしばらくしてからもう一度お試しください",
@@ -335,7 +334,6 @@
   "pinChangeMismatch": "パスコードが違います。もう一度入力してください",
   "pinChangeCreateFailedTitle": "パスコードを作れませんでした",
   "pinChangeFailedTitle": "パスコードを変更できませんでした",
-  "pinChangeFailedFallback": "しばらくしてからもう一度お試しください",
   "pinChangeCreatedSnack": "パスコードを作りました",
   "pinChangeChangedSnack": "パスコードを変更しました",
   "pinChangeVerifyTitle": "今のパスコードを\n入力してください",
@@ -501,7 +499,6 @@
   "creditCardLoading": "今週のAI作成の使用量を読み込んでいます",
   "creditCardLoadingMonth": "今月のAI作成の使用量を読み込んでいます",
   "creditCardLoadFailed": "使用量を読み込めませんでした",
-  "creditCardRetry": "もう一度",
   "creditGenerating": "日課を作っています",
   "creditExhausted": "今週のクレジットをすべて使いました",
   "creditExhaustedMonth": "今月のクレジットをすべて使いました",
@@ -1673,5 +1670,12 @@
   "routineSchedulePickClear": "予約しない",
   "planRedeemCode": "プロモーションコードを入力",
   "planRedeemCodeFailed": "コード入力画面を開けませんでした",
-  "cardReviewSaveWithSchedule": "保存すると{summary}に送ります"
+  "cardReviewSaveWithSchedule": "保存すると{summary}に送ります",
+  "creditPurchaseReason": "パックを購入してもらえました",
+  "feedbackLeaveTitle": "書いた意見を消して戻りますか?",
+  "feedbackLeaveMessage": "戻ると書いた内容は消えます",
+  "feedbackLeaveConfirm": "戻る",
+  "feedbackLeaveStay": "書き続ける",
+  "inviteEnterSettingsTitle": "招待コードを入力",
+  "myCreditDisabledTitle": "今はクレジットなしで使えます"
 }
