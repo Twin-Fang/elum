@@ -2354,12 +2354,6 @@ abstract class AppLocalizations {
   /// **'임시저장'**
   String get draftRoutinesTitle;
 
-  /// 임시저장 목록 맨 위 안내 (#1536)
-  ///
-  /// In ko, this message translates to:
-  /// **'왼쪽으로 밀거나 길게 누르면 지울 수 있어요'**
-  String get draftRoutinesDeleteHint;
-
   /// 임시저장 목록을 못 불러왔을 때의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
@@ -3371,6 +3365,24 @@ abstract class AppLocalizations {
   /// **'보상 고치기'**
   String get routineDetailRewardEditLabel;
 
+  /// 일과 상세 보상 줄: 보상이 없을 때 (누르면 보상 고치기, #1536)
+  ///
+  /// In ko, this message translates to:
+  /// **'보상 정하기'**
+  String get routineDetailRewardAdd;
+
+  /// 일과 상세 보상 줄 이름: 보상이 있을 때 값 위 작은 글
+  ///
+  /// In ko, this message translates to:
+  /// **'보상'**
+  String get routineDetailRewardLabel;
+
+  /// 일과 상세 반복 줄 이름: 반복이 있을 때 값 위 작은 글
+  ///
+  /// In ko, this message translates to:
+  /// **'반복'**
+  String get routineDetailRepeatLabel;
+
   /// 오늘 일과 상세 시트 제목 아래: 이룸이가 끝낸 카드 수 / 전체 카드 수 (#1298)
   ///
   /// In ko, this message translates to:
@@ -3394,12 +3406,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'눌러서 카드 크게 보기'**
   String get routineDetailOpenHint;
-
-  /// 일과 상세 시트에서 보상을 정하지 않았을 때 보상 줄
-  ///
-  /// In ko, this message translates to:
-  /// **'일과 완료 후 보상이 없어요'**
-  String get routineDetailNoReward;
 
   /// 보상 직접 입력칸 안내 글
   ///
@@ -5074,12 +5080,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'새 묶음 만들기'**
   String get routineGroupCreateGroup;
-
-  /// 만들기 시트 `새 묶음 만들기` 아래 회색 한 줄: 묶음이 무엇인지 (#1298)
-  ///
-  /// In ko, this message translates to:
-  /// **'여러 일과를 한 폴더에 모아요 (예: 아침 등교)'**
-  String get routineGroupCreateGroupDescription;
 
   /// 일과 묶음 (#807)
   ///
@@ -7760,7 +7760,7 @@ abstract class AppLocalizations {
   /// 일과 상세 시트(일과관리) 반복 줄 — 아직 정하지 않았을 때
   ///
   /// In ko, this message translates to:
-  /// **'요일·시각 정하기'**
+  /// **'반복 정하기'**
   String get routineScheduleRowOff;
 
   /// 반복 줄 접근성 이름
@@ -7796,7 +7796,7 @@ abstract class AppLocalizations {
   /// 요일 목록 사이 구분 (예: 월·수·금)
   ///
   /// In ko, this message translates to:
-  /// **'·'**
+  /// **', '**
   String get routineScheduleDaySeparator;
 
   /// 반복 줄·주간 계획 — 정해 둔 보호자가 Pro 가 아니라 반복이 멈춤 (예약은 남아 있음). Pro 를 쓴 적 없는 보호자에게도 보여 「끝나」라고 쓰지 않음 #1499
@@ -7814,7 +7814,7 @@ abstract class AppLocalizations {
   /// 반복 요일·시각 시트 제목
   ///
   /// In ko, this message translates to:
-  /// **'언제 할까요?'**
+  /// **'반복 정하기'**
   String get routineScheduleSheetTitle;
 
   /// 반복 요일·시각 시트 설명
@@ -7946,7 +7946,7 @@ abstract class AppLocalizations {
   /// 주간 계획 빈 상태 안내
   ///
   /// In ko, this message translates to:
-  /// **'일과 관리에서 일과를 누르고 요일·시각을 정해 보세요'**
+  /// **'일과 관리에서 일과를 누르고 반복을 정해 보세요'**
   String get weeklyPlanEmptyBody;
 
   /// 주간 계획 불러오기 실패

@@ -35,6 +35,7 @@ import '../../../../core/router/routes.dart';
 import '../card_export/open_card_export.dart';
 import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../../core/theme/app_motion.dart';
+import '../routine_reward_edit_entry.dart';
 
 // (참고) 제목 fallback은 Routine.displayTitle이 처리한다.
 
@@ -230,8 +231,8 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
     context.push(Routes.routineReview);
   }
 
-  /// 일과를 눌렀을 때 — 먼저 시트로 보여주고, `편집하기`를 눌렀을 때만 편집 화면으로
-  /// 보낸다.
+  /// 일과를 눌렀을 때 — 먼저 시트로 보여주고, `편집하기`는 편집 화면으로, 보상 줄은
+  /// 보상 고치기 화면으로 보낸다.
   ///
   /// **편집 화면으로 갈 때는 시트를 먼저 닫는다.** 시트를 띄운 채 화면을 밀면 편집에서
   /// 뒤로 나올 때 시트를 한 번 더 지나야 한다. 편집 화면이 같은 일과를 보여주므로
@@ -244,6 +245,10 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
       isFinished: _isFinished(routine),
     );
     if (!mounted) return;
+    if (action == RoutineSheetAction.editReward) {
+      await openRoutineRewardEditor(context, ref, routine);
+      return;
+    }
     if (action == RoutineSheetAction.export) {
       openCardExport(context, routine);
       return;

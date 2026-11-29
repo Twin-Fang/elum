@@ -1400,10 +1400,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get draftRoutinesTitle => 'Borradores';
 
   @override
-  String get draftRoutinesDeleteHint =>
-      'Desliza a la izquierda o mantén pulsado para borrar';
-
-  @override
   String get draftRoutinesLoadFailedFallback =>
       'No se pudieron cargar los borradores';
 
@@ -1991,6 +1987,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineDetailRewardEditLabel => 'Editar premio';
 
   @override
+  String get routineDetailRewardAdd => 'Poner un premio';
+
+  @override
+  String get routineDetailRewardLabel => 'Premio';
+
+  @override
+  String get routineDetailRepeatLabel => 'Repetir';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return 'Hoy: $done/$total hechas';
   }
@@ -2005,9 +2010,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => 'Toca para ver la tarjeta más grande';
-
-  @override
-  String get routineDetailNoReward => 'Esta rutina no tiene recompensa';
 
   @override
   String get rewardInputHint => 'p. ej., 10 minutos de vídeos';
@@ -3025,10 +3027,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get routineGroupCreateGroup => 'Nuevo grupo';
-
-  @override
-  String get routineGroupCreateGroupDescription =>
-      'Junta varias rutinas en una carpeta (p. ej., Mañana de escuela)';
 
   @override
   String get routineGroupChooseTitle => '¿En qué grupo?';
@@ -4825,7 +4823,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineScheduleWeekendOnly => 'Fines de semana';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => ', ';
 
   @override
   String get routineSchedulePaused => 'Repetición en pausa';

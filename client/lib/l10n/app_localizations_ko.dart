@@ -1282,9 +1282,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get draftRoutinesTitle => '임시저장';
 
   @override
-  String get draftRoutinesDeleteHint => '왼쪽으로 밀거나 길게 누르면 지울 수 있어요';
-
-  @override
   String get draftRoutinesLoadFailedFallback => '임시저장을 불러오지 못했어요';
 
   @override
@@ -1839,6 +1836,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineDetailRewardEditLabel => '보상 고치기';
 
   @override
+  String get routineDetailRewardAdd => '보상 정하기';
+
+  @override
+  String get routineDetailRewardLabel => '보상';
+
+  @override
+  String get routineDetailRepeatLabel => '반복';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '오늘 $done/$total 했어요';
   }
@@ -1853,9 +1859,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => '눌러서 카드 크게 보기';
-
-  @override
-  String get routineDetailNoReward => '일과 완료 후 보상이 없어요';
 
   @override
   String get rewardInputHint => '예) 유튜브 10분 보기';
@@ -2824,10 +2827,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get routineGroupCreateGroup => '새 묶음 만들기';
-
-  @override
-  String get routineGroupCreateGroupDescription =>
-      '여러 일과를 한 폴더에 모아요 (예: 아침 등교)';
 
   @override
   String get routineGroupChooseTitle => '어느 묶음에 넣을까요?';
@@ -4498,7 +4497,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyReportNextWeekUpsell => '다음 주 리포트도 받아 보기';
 
   @override
-  String get routineScheduleRowOff => '요일·시각 정하기';
+  String get routineScheduleRowOff => '반복 정하기';
 
   @override
   String get routineScheduleRowLabel => '반복 요일과 시각';
@@ -4518,7 +4517,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineScheduleWeekendOnly => '주말';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => ', ';
 
   @override
   String get routineSchedulePaused => '반복 쉬는 중';
@@ -4528,7 +4527,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '지금은 반복을 쉬고 있어요. 정해 둔 요일과 시각은 남아 있어서 Pro를 쓰면 다시 돌아가요';
 
   @override
-  String get routineScheduleSheetTitle => '언제 할까요?';
+  String get routineScheduleSheetTitle => '반복 정하기';
 
   @override
   String get routineScheduleSheetBody => '고른 요일마다 이 일과가 오늘 일과로 가요';
@@ -4597,7 +4596,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyPlanEmptyTitle => '아직 요일을 정한 일과가 없어요';
 
   @override
-  String get weeklyPlanEmptyBody => '일과 관리에서 일과를 누르고 요일·시각을 정해 보세요';
+  String get weeklyPlanEmptyBody => '일과 관리에서 일과를 누르고 반복을 정해 보세요';
 
   @override
   String get weeklyPlanLoadFailed => '주간 계획을 불러오지 못했어요';

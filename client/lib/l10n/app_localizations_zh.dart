@@ -1266,9 +1266,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get draftRoutinesTitle => '草稿';
 
   @override
-  String get draftRoutinesDeleteHint => '向左滑动或长按即可删除';
-
-  @override
   String get draftRoutinesLoadFailedFallback => '没能加载草稿';
 
   @override
@@ -1821,6 +1818,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineDetailRewardEditLabel => '修改奖励';
 
   @override
+  String get routineDetailRewardAdd => '设定奖励';
+
+  @override
+  String get routineDetailRewardLabel => '奖励';
+
+  @override
+  String get routineDetailRepeatLabel => '重复';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '今天完成了 $done/$total';
   }
@@ -1835,9 +1841,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => '点一下放大看卡片';
-
-  @override
-  String get routineDetailNoReward => '这个日常完成后没有奖励';
 
   @override
   String get rewardInputHint => '例) 看10分钟视频';
@@ -2793,9 +2796,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get routineGroupCreateGroup => '新建分组';
-
-  @override
-  String get routineGroupCreateGroupDescription => '把几个日常放进一个文件夹 (例如:早上上学)';
 
   @override
   String get routineGroupChooseTitle => '要放入哪个分组？';
@@ -4470,7 +4470,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineScheduleWeekendOnly => '周末';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => '、';
 
   @override
   String get routineSchedulePaused => '重复已暂停';

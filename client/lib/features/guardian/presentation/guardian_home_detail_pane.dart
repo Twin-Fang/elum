@@ -17,6 +17,7 @@ import '../application/routine_notifier.dart';
 import '../application/routine_providers.dart';
 import 'card_export/open_card_export.dart';
 import 'widgets/routine_detail_sheet.dart';
+import 'routine_reward_edit_entry.dart';
 
 /// 가로 태블릿 홈 오른쪽 칸: 고른 오늘 일과의 상세(시트와 같은 내용, 화면 칸 안) > 카드 고치기 · 받기 (#1455)
 /// 오늘 일과가 없으면 받는 중 · 실패 · 0건을 나눠 보여 줌
@@ -83,12 +84,14 @@ class GuardianHomeDetailPane extends ConsumerWidget {
     );
   }
 
-  /// 오늘 일과 상세의 버튼: 카드 고치기 > 검토 화면, 받기 > 받기 화면 (그 밖은 오늘 일과에 없음)
+  /// 오늘 일과 상세의 버튼: 카드 고치기 > 검토 화면, 보상 줄 > 보상 고치기 화면, 받기 > 받기 화면 (그 밖은 오늘 일과에 없음)
   void _onAction(BuildContext context, WidgetRef ref, Routine routine, RoutineSheetAction action) {
     switch (action) {
       case RoutineSheetAction.edit:
         ref.read(routineFlowProvider.notifier).loadExisting(routine);
         context.push(Routes.routineReview);
+      case RoutineSheetAction.editReward:
+        openRoutineRewardEditor(context, ref, routine);
       case RoutineSheetAction.export:
         openCardExport(context, routine);
       case RoutineSheetAction.rerun || RoutineSheetAction.send || RoutineSheetAction.more:

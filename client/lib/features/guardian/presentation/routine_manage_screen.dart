@@ -42,6 +42,7 @@ import 'widgets/routine_sent_toast.dart';
 import 'card_export/open_card_export.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import 'routine_reward_edit_entry.dart';
 
 /// 하단 바 일과관리 칸: 만들어 둔 원본 일과를 바탕화면 아이콘처럼 모아 둔다 (#805, 설계 #797)
 ///
@@ -85,6 +86,8 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
         _editCards(routine);
       case RoutineSheetAction.more:
         await _openMenuSheet(routine);
+      case RoutineSheetAction.editReward:
+        await openRoutineRewardEditor(context, ref, routine);
       case RoutineSheetAction.export:
         openCardExport(context, routine);
       case RoutineSheetAction.rerun || null:

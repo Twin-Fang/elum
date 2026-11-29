@@ -1360,10 +1360,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get draftRoutinesTitle => 'Drafts';
 
   @override
-  String get draftRoutinesDeleteHint =>
-      'Swipe left or press and hold to delete';
-
-  @override
   String get draftRoutinesLoadFailedFallback => 'Couldn\'t load drafts';
 
   @override
@@ -1943,6 +1939,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineDetailRewardEditLabel => 'Edit reward';
 
   @override
+  String get routineDetailRewardAdd => 'Set a reward';
+
+  @override
+  String get routineDetailRewardLabel => 'Reward';
+
+  @override
+  String get routineDetailRepeatLabel => 'Repeat';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '$done/$total done today';
   }
@@ -1957,9 +1962,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => 'Tap to see the card bigger';
-
-  @override
-  String get routineDetailNoReward => 'No reward after this routine';
 
   @override
   String get rewardInputHint => 'e.g. 10 minutes of videos';
@@ -2960,10 +2962,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineGroupCreateGroup => 'New bundle';
-
-  @override
-  String get routineGroupCreateGroupDescription =>
-      'Gather several routines in one folder (e.g. School morning)';
 
   @override
   String get routineGroupChooseTitle => 'Which bundle?';
@@ -4719,7 +4717,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklyReportNextWeekUpsell => 'Get next week\'s report too';
 
   @override
-  String get routineScheduleRowOff => 'Set days and time';
+  String get routineScheduleRowOff => 'Set repeat';
 
   @override
   String get routineScheduleRowLabel => 'Repeat days and time';
@@ -4739,7 +4737,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineScheduleWeekendOnly => 'Weekends';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => ', ';
 
   @override
   String get routineSchedulePaused => 'Repeat paused';
@@ -4749,7 +4747,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Repeating is paused for now. Your days and time are saved and will run again with Pro';
 
   @override
-  String get routineScheduleSheetTitle => 'When should it happen?';
+  String get routineScheduleSheetTitle => 'Set repeat';
 
   @override
   String get routineScheduleSheetBody =>

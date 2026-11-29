@@ -109,18 +109,11 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                     )
                   : ListView.separated(
                       padding: EdgeInsets.only(bottom: space.xl),
-                      // 첫 줄은 지우는 법 안내 (밀기 · 길게 누르기가 숨은 동작이라)
-                      itemCount: list.length + 1,
+                      itemCount: list.length,
                       // 시안 — 줄과 줄 사이 8 (131 + 68 → 207)
                       separatorBuilder: (_, _) => SizedBox(height: 8.h),
                       itemBuilder: (context, i) {
-                        if (i == 0) {
-                          return Text(
-                            context.l10n.draftRoutinesDeleteHint,
-                            style: context.typo.creditBody.copyWith(color: context.colors.textSecondary),
-                          );
-                        }
-                        final routine = list[i - 1];
+                        final routine = list[i];
                         return RoutineSwipeActions(
                           isOpen: _openId == routine.id,
                           onOpenChanged: (open) => setState(

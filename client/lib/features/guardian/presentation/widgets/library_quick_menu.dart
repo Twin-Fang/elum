@@ -198,7 +198,6 @@ List<ElumQuickMenuItem<T>> toQuickMenuItems<T>(List<QuickMenuRow<T>> rows) => [
       icon: row.icon,
       label: row.label,
       isDanger: row.isDanger,
-      description: row.description,
       shouldShowProBadge: row.shouldShowProBadge,
     ),
 ];

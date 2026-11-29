@@ -1274,9 +1274,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get draftRoutinesTitle => '下書き';
 
   @override
-  String get draftRoutinesDeleteHint => '左にスワイプするか長押しで削除できます';
-
-  @override
   String get draftRoutinesLoadFailedFallback => '下書きを読み込めませんでした';
 
   @override
@@ -1833,6 +1830,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineDetailRewardEditLabel => 'ごほうびを直す';
 
   @override
+  String get routineDetailRewardAdd => 'ごほうびを決める';
+
+  @override
+  String get routineDetailRewardLabel => 'ごほうび';
+
+  @override
+  String get routineDetailRepeatLabel => 'くり返し';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '今日 $done/$total できました';
   }
@@ -1847,9 +1853,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => 'タップしてカードを大きく見る';
-
-  @override
-  String get routineDetailNoReward => '日課のあとのごほうびはありません';
 
   @override
   String get rewardInputHint => '例）動画を10分見る';
@@ -2810,10 +2813,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get routineGroupCreateGroup => '新しいグループを作る';
-
-  @override
-  String get routineGroupCreateGroupDescription =>
-      'いくつかの日課をひとつのフォルダにまとめます（例：朝の登校）';
 
   @override
   String get routineGroupChooseTitle => 'どのグループに入れますか？';
@@ -4497,7 +4496,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineScheduleWeekendOnly => '週末';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => '、';
 
   @override
   String get routineSchedulePaused => 'くり返しお休み中';
