@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../app/elumi_care_settings_group.dart';
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/router/pop_or_home.dart';
@@ -20,10 +22,11 @@ import '../../member/application/member_providers.dart';
 import '../../member/application/elumi_info_editor.dart';
 import '../../member/domain/elumi_nickname_policy.dart';
 import '../../subscription/application/plan_paywall_entry.dart';
+import '../application/profile_session.dart';
 import '../domain/profile_summary.dart';
 import 'widgets/elumi_choice_sheets.dart';
 
-/// 이룸이 정보 고치기: 캐릭터 배지 > 이름·캐릭터·그림 방식 줄 > 줄마다 시트로 바꾸기 (#660)
+/// 이룸이 정보 고치기: 캐릭터 배지 > 이름·캐릭터·그림 방식 줄(시트로 바꾸기, #660) > 함께 돌보기 묶음(기기 연결·함께하는 사람·AI 메모리, #1463)
 ///
 /// 내정보 이룸이 줄의 연필에서 들어옴. 고른 이룸이가 아니어도 [profileId] 이룸이에 저장
 class ElumiInfoScreen extends ConsumerStatefulWidget {
@@ -35,8 +38,8 @@ class ElumiInfoScreen extends ConsumerStatefulWidget {
   ConsumerState<ElumiInfoScreen> createState() => _ElumiInfoScreenState();
 }
 
-/// 저장 중인 줄 (그 줄에만 스피너)
-enum _ElumiInfoField { name, character, imageStyle }
+/// 저장 중인 줄 (그 줄에만 스피너). switchProfile: 이 이룸이로 바꾸는 중
+enum _ElumiInfoField { name, character, imageStyle, switchProfile }
 
 class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
     with BusyStateMixin<ElumiInfoScreen> {
@@ -46,6 +49,9 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
 
   /// 첫 줄 위치: 설정 묶음 화면과 같은 자리
   static const _contentTop = 24.0;
+
+  /// 묶음 사이 (설정 묶음과 같음)
+  static const _groupGap = 16.0;
 
   ElumiInfoEditor get _editor => ref.read(elumiInfoEditorProvider);
 
@@ -117,6 +123,16 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
       fallback: context.l10n.elumiInfoSaveFailedFallback,
       fallbackCode: 'E-ELUMI-SAVE',
     );
+  }
+
+  /// 이 이룸이로 바꾸기 > `함께 돌보기` 줄이 이 이룸이 기준으로 나타남 (화면은 그대로)
+  Future<void> _switchToThisElumi(ProfileSummary profile) async {
+    final switched = await runBusy(() async {
+      await ref.read(profileSessionProvider.notifier).select(profile);
+      return true;
+    }, key: _ElumiInfoField.switchProfile);
+    if (switched == null || !mounted) return;
+    showElumToastOn(ScaffoldMessenger.maybeOf(context), context.l10n.profileSwitchChanged);
   }
 
   /// 모르는 캐릭터 값이면 첫 캐릭터 (화면이 죽지 않게)
@@ -191,8 +207,28 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
               ),
             ],
           ),
+          SizedBox(height: _groupGap.h),
+          _careGroup(profile),
         ],
       ),
+    );
+  }
+
+  /// 기기 연결·함께하는 사람·AI 메모리: 지금 보는 이룸이면 바로, 아니면 이 이룸이로 바꾸는 줄 하나
+  Widget _careGroup(ProfileSummary profile) {
+    final isActiveProfile = ref.watch(activeProfileProvider)?.id == profile.id;
+    if (isActiveProfile) return ElumiCareSettingsGroup(isBusy: busy);
+    return SettingsGroup(
+      header: context.l10n.elumiInfoCareHeader,
+      footer: context.l10n.elumiInfoCareOnlyActiveFooter,
+      children: [
+        SettingsTile(
+          label: context.l10n.elumiInfoSwitchToThis,
+          leadingIllustrationAsset: AppAssets.featureIconSwitchElumi,
+          loading: isBusy(_ElumiInfoField.switchProfile),
+          onTap: busy ? null : () => _switchToThisElumi(profile),
+        ),
+      ],
     );
   }
 

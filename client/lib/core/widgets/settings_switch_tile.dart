@@ -16,6 +16,7 @@ class SettingsSwitchTile extends StatelessWidget {
     required this.value,
     required this.onChanged,
     this.isInCard = true,
+    this.leadingIllustrationAsset,
   });
 
   final String label;
@@ -24,6 +25,9 @@ class SettingsSwitchTile extends StatelessWidget {
 
   /// 흰 묶음 카드 안의 줄이다 (Figma `1532:7501`). 줄 높이·여백·글자는 [SettingsTile] 의 같은 모양을 따르고 토글은 시안 모양을 쓴다.
   final bool isInCard;
+
+  /// 이름 왼쪽 작은 3D 그림 ([SettingsTile.leadingIllustrationAsset] 과 같은 자리). null 이면 없음
+  final String? leadingIllustrationAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +53,10 @@ class SettingsSwitchTile extends StatelessWidget {
                   : EdgeInsets.symmetric(horizontal: SettingsTile.padH.w),
               child: Row(
                 children: [
+                  if (leadingIllustrationAsset != null) ...[
+                    SettingsLeadingIllustration(asset: leadingIllustrationAsset),
+                    SizedBox(width: SettingsTile.leadingIllustrationGap.w),
+                  ],
                   Expanded(
                     // 줄이 늘어날 때 위아래가 붙지 않게 글에만 여백을 둔다.
                     child: Padding(

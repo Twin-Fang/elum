@@ -1347,8 +1347,6 @@
   "guardianSettingsProfileSwitch": "이룸이 바꾸기",
   "@guardianSettingsProfileSwitch": { "description": "설정 줄 — 연결된 이룸이가 둘 이상일 때 보는 이룸이를 바꾼다" },
 
-  "guardianSettingsImageStyle": "그림 방식",
-  "@guardianSettingsImageStyle": { "description": "설정 줄 — 카드 그림 방식" },
 
   "guardianSettingsHaptic": "카드 체크 진동",
   "@guardianSettingsHaptic": { "description": "설정 줄 — 이룸이가 카드를 체크할 때 진동 켜기/끄기" },
@@ -4152,6 +4150,14 @@
   "@guardianHomeDetailEmptyTitle": {"description": "가로 태블릿 홈 오른쪽 상세 칸: 고른 일과가 없을 때 (#1455)"},
   "cardReviewSaveWithSchedule": "저장하면 {summary}마다 보내요",
   "@cardReviewSaveWithSchedule": {"description": "카드 확인 저장 버튼 둘째 줄: 예약 도구로 고른 반복 (summary 예: 평일 오전 8:00) #1457", "placeholders": {"summary": {"type": "String"}}},
+  "guardianSettingsDeviceElumiScreenHeader": "이 기기의 이룸이 화면",
+  "@guardianSettingsDeviceElumiScreenHeader": {"description": "설정 묶음 머리 글: 진동·칭찬 소리·화면 켜 두기가 이 기기에만 저장됨을 알림 (#1463)"},
+  "elumiInfoCareHeader": "함께 돌보기",
+  "@elumiInfoCareHeader": {"description": "이룸이 정보의 묶음 머리 글: 이룸이 기기 연결, 함께하는 사람, AI 메모리 (#1463)"},
+  "elumiInfoSwitchToThis": "이 이룸이로 바꾸기",
+  "@elumiInfoSwitchToThis": {"description": "지금 보는 이룸이가 아닐 때 함께 돌보기 묶음의 한 줄 (#1463)"},
+  "elumiInfoCareOnlyActiveFooter": "기기 연결, 함께하는 사람, AI 메모리는 지금 보는 이룸이만 바꿀 수 있어요",
+  "@elumiInfoCareOnlyActiveFooter": {"description": "함께 돌보기 묶음 꼬리 설명 (지금 보는 이룸이가 아닐 때, #1463)"},
   "creditPurchaseReason": "꾸러미를 사서 받았어요",
   "@creditPurchaseReason": {"description": "크레딧 꾸러미 구매 뒤 받은 순간 창 한 줄 설명"},
   "feedbackLeaveTitle": "쓴 의견을 지우고 나갈까요?",

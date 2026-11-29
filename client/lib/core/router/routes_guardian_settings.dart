@@ -33,7 +33,7 @@ import '../../features/guardian/domain/guide_tip.dart';
 import '../../features/guardian/presentation/guide/guide_article_screen.dart';
 import '../../features/guardian/presentation/guide/guide_list_screen.dart';
 
-/// 보호자 설정·내정보 하위 화면 (하단 바를 덮음): 결제 확인 암호, 약관, 주간 리포트·계획, 설계 원리 소개, 라이선스, 이야기 차단·내 글,
+/// 보호자 설정·내정보 하위 화면 (하단 바를 덮음). 목록·폼 화면은 태블릿 가운데 560 열 하나 (#1463): 결제 확인 암호, 약관, 주간 리포트·계획, 설계 원리 소개, 라이선스, 이야기 차단·내 글,
 /// 설정, 연결 암호, 임시저장, 그림 방식, AI 메모리, 의견, 알림·알림 설정, 크레딧 내역, 보호자·초대·이룸이 전환·정보, 연결 상태, 암호 바꾸기
 List<RouteBase> guardianSettingsRoutes() => [
   // 결제 직전 보호자 확인: 화면 전환 암호 화면을 그대로 쓰고 맞으면 true 로 닫힌다
@@ -47,7 +47,7 @@ List<RouteBase> guardianSettingsRoutes() => [
   GoRoute(
     path: Routes.guardianTerms,
     pageBuilder: (context, state) =>
-        slidePage(state, const ConsentDocumentListScreen()),
+        slidePage(state, const ConsentDocumentListScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianWeeklyReport,
@@ -91,23 +91,23 @@ List<RouteBase> guardianSettingsRoutes() => [
   GoRoute(
     path: Routes.guardianLicenses,
     pageBuilder: (context, state) =>
-        slidePage(state, const OpenSourceLicensesScreen()),
+        slidePage(state, const OpenSourceLicensesScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianTalkBlocks,
     pageBuilder: (context, state) =>
-        slidePage(state, const TalkBlockedGuardiansScreen()),
+        slidePage(state, const TalkBlockedGuardiansScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianTalkMine,
     pageBuilder: (context, state) =>
-        slidePage(state, const TalkMyPostsScreen()),
+        slidePage(state, const TalkMyPostsScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   // 설정은 내정보 칸 위에 열린다 (하단 바를 덮고 뒤로가기가 있다)
   GoRoute(
     path: Routes.guardianSettings,
     pageBuilder: (context, state) =>
-        slidePage(state, const GuardianSettingsScreen()),
+        slidePage(state, const GuardianSettingsScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.linkCode,
@@ -142,7 +142,7 @@ List<RouteBase> guardianSettingsRoutes() => [
   ),
   GoRoute(
     path: Routes.guardianFeedback,
-    pageBuilder: (context, state) => slidePage(state, const FeedbackScreen()),
+    pageBuilder: (context, state) => slidePage(state, const FeedbackScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianNotifications,
@@ -153,26 +153,27 @@ List<RouteBase> guardianSettingsRoutes() => [
             state.uri.queryParameters[Routes.notificationsTabQuery] ==
             Routes.notificationsNoticeTabValue,
       ),
+      layoutKind: ScreenLayoutKind.contentColumn,
     ),
   ),
   GoRoute(
     path: Routes.guardianNotificationSettings,
     pageBuilder: (context, state) =>
-        slidePage(state, const NotificationSettingsScreen()),
+        slidePage(state, const NotificationSettingsScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianMyCredit,
-    pageBuilder: (context, state) => slidePage(state, const MyCreditScreen()),
+    pageBuilder: (context, state) => slidePage(state, const MyCreditScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianCreditHistory,
     pageBuilder: (context, state) =>
-        slidePage(state, const CreditHistoryScreen()),
+        slidePage(state, const CreditHistoryScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   // 다중 보호자 — 시안이 없는 임시 화면들이다.
   GoRoute(
     path: Routes.guardianPeople,
-    pageBuilder: (context, state) => slidePage(state, const GuardiansScreen()),
+    pageBuilder: (context, state) => slidePage(state, const GuardiansScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianInvite,
@@ -181,7 +182,7 @@ List<RouteBase> guardianSettingsRoutes() => [
   GoRoute(
     path: Routes.guardianProfileSwitch,
     pageBuilder: (context, state) =>
-        slidePage(state, const ProfileSwitchScreen()),
+        slidePage(state, const ProfileSwitchScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianElumiInfo,
@@ -196,7 +197,7 @@ List<RouteBase> guardianSettingsRoutes() => [
   ),
   GoRoute(
     path: Routes.guardianLinkStatus,
-    pageBuilder: (context, state) => slidePage(state, const LinkStatusScreen()),
+    pageBuilder: (context, state) => slidePage(state, const LinkStatusScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianPinChange,

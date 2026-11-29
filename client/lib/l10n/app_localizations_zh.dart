@@ -1472,9 +1472,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianSettingsProfileSwitch => '切换Elumi';
 
   @override
-  String get guardianSettingsImageStyle => '图片方式';
-
-  @override
   String get guardianSettingsHaptic => '勾选卡片时振动';
 
   @override
@@ -5878,6 +5875,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存后每$summary发送';
   }
+
+  @override
+  String get guardianSettingsDeviceElumiScreenHeader => '本设备上的Elumi画面';
+
+  @override
+  String get elumiInfoCareHeader => '一起照顾';
+
+  @override
+  String get elumiInfoSwitchToThis => '切换到这位Elumi';
+
+  @override
+  String get elumiInfoCareOnlyActiveFooter => '设备连接、一起照顾的人和AI记忆只能修改当前查看的Elumi';
 
   @override
   String get creditPurchaseReason => '购买礼包获得';

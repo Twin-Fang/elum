@@ -1619,9 +1619,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guardianSettingsProfileSwitch => 'Cambiar de Elumi';
 
   @override
-  String get guardianSettingsImageStyle => 'Estilo de dibujo';
-
-  @override
   String get guardianSettingsHaptic => 'Vibrar al marcar una tarjeta';
 
   @override
@@ -6376,6 +6373,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return 'Al guardar, se envía: $summary';
   }
+
+  @override
+  String get guardianSettingsDeviceElumiScreenHeader =>
+      'Pantalla de Elumi en este dispositivo';
+
+  @override
+  String get elumiInfoCareHeader => 'Cuidar juntos';
+
+  @override
+  String get elumiInfoSwitchToThis => 'Cambiar a este Elumi';
+
+  @override
+  String get elumiInfoCareOnlyActiveFooter =>
+      'La conexión del dispositivo, los tutores y la memoria de IA solo se pueden cambiar para el Elumi que ves ahora';
 
   @override
   String get creditPurchaseReason => 'Por comprar el paquete';

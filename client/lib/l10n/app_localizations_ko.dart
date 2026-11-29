@@ -1489,9 +1489,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianSettingsProfileSwitch => '이룸이 바꾸기';
 
   @override
-  String get guardianSettingsImageStyle => '그림 방식';
-
-  @override
   String get guardianSettingsHaptic => '카드 체크 진동';
 
   @override
@@ -5942,6 +5939,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '저장하면 $summary마다 보내요';
   }
+
+  @override
+  String get guardianSettingsDeviceElumiScreenHeader => '이 기기의 이룸이 화면';
+
+  @override
+  String get elumiInfoCareHeader => '함께 돌보기';
+
+  @override
+  String get elumiInfoSwitchToThis => '이 이룸이로 바꾸기';
+
+  @override
+  String get elumiInfoCareOnlyActiveFooter =>
+      '기기 연결, 함께하는 사람, AI 메모리는 지금 보는 이룸이만 바꿀 수 있어요';
 
   @override
   String get creditPurchaseReason => '꾸러미를 사서 받았어요';

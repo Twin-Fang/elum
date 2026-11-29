@@ -524,12 +524,32 @@ abstract final class AppAssets {
   static const featureIconHelp = '$_images/feature_icon_help.png';
   static const featureIconFeedbackResolved = '$_images/feature_icon_feedback_resolved.png';
 
+  // 설정·내 정보 줄 3D 그림 (#1463): 256×256 투명 PNG, 한 묶음 안 모든 줄이 그림을 씀
+  static const featureIconPin = '$_images/feature_icon_pin.png';
+  static const featureIconImageStyle = '$_images/feature_icon_image_style.png';
+  static const featureIconAiMemory = '$_images/feature_icon_ai_memory.png';
+  static const featureIconVibration = '$_images/feature_icon_vibration.png';
+  static const featureIconPraiseSound = '$_images/feature_icon_praise_sound.png';
+  static const featureIconScreenAwake = '$_images/feature_icon_screen_awake.png';
+  static const featureIconDocument = '$_images/feature_icon_document.png';
+  static const featureIconFeedback = '$_images/feature_icon_feedback.png';
+  static const featureIconLicense = '$_images/feature_icon_license.png';
+  static const featureIconAppInfo = '$_images/feature_icon_app_info.png';
+  static const featureIconLogout = '$_images/feature_icon_logout.png';
+  static const featureIconPeople = '$_images/feature_icon_people.png';
+  static const featureIconDraft = '$_images/feature_icon_draft.png';
+  static const featureIconHidden = '$_images/feature_icon_hidden.png';
+  static const featureIconSwitchElumi = '$_images/feature_icon_switch_elumi.png';
+
   /// 세트 목록 (개발자 도구 그림 미리 보기가 차례로 펼침)
   static const emptyStateIllustrations = [emptyStateNoRoutines, emptyStateNotLinked, emptyStateReportWeek, emptyStateNoNotifications, emptyStateError, emptyStateOffline];
   static const celebrationIllustrations = [celebrationFirstRoutine, celebrationSentToDevice, celebrationElumiCompleted, celebrationStreak];
   static const featureIcons = [
     featureIconSchedule, featureIconNotification, featureIconReward, featureIconWeeklyReport, featureIconGuide, featureIconLinkDevice,
     featureIconStreak, featureIconStar, featureIconCalendar, featureIconLockScreen, featureIconAdPlay, featureIconHelp,
-    featureIconFeedbackResolved,
+    featureIconFeedbackResolved, featureIconPin, featureIconImageStyle, featureIconAiMemory,
+    featureIconVibration, featureIconPraiseSound, featureIconScreenAwake, featureIconDocument, featureIconFeedback,
+    featureIconLicense, featureIconAppInfo, featureIconLogout, featureIconPeople, featureIconDraft, featureIconHidden,
+    featureIconSwitchElumi,
   ];
 }

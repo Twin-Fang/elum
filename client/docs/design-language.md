@@ -229,6 +229,9 @@ y=131~  흰 묶음 카드 r20 (x=16, 폭 361, 묶음 사이 16)
 - 코드: 상단 `ElumCenteredTitleRow` + `typo.navTitle` · 묶음 `SettingsGroup(hasDividers: false)` · 줄 `SettingsTile` · 토글 `SettingsSwitchTile` · 칩 `ElumLabelChip` · 상단 탭 `ElumSegmentedTabs`
 - 날짜·종류로 묶을 때는 **회색 라벨(600/14) → 8 → 카드들**. 묶음 사이 24.
 - 위험 줄 예: `함께 돌보기 그만두기` 아래 `내가 만든 일과만 사라져요` (`1027:4617`).
+- **줄 그림 (#1463)**: 설정·내 정보·이룸이 설정의 묶음 카드 줄은 **모든 줄이 왼쪽 3D 그림 28**(`AppAssets.featureIcon*`, `leadingIllustrationAsset`)을 쓴다. 위험 줄(회원탈퇴)만 그림 없이 `shouldReserveLeadingSlot` 으로 글 시작선을 맞춘다. 별 그림은 이룸이 보상 전용이라 요금제에 쓰지 않는다.
+- **내 정보와 설정의 몫 (#1463)**: 내 정보 = 나와 내 이룸이 (요금제·크레딧 카드, 닉네임, 이룸이 카드 > 이룸이 정보: 이름·캐릭터·그림 방식·함께 돌보기(기기 연결·함께하는 사람·AI 메모리), 내 기록 바로가기). 설정 = 이 기기·이 앱·계정 (알림·암호, `이 기기의 이룸이 화면`, 안내, 약관 및 정보, 계정). 같은 화면으로 가는 입구를 두 곳에 두지 않는다.
+- 태블릿 폭: 설정 계열 목록·폼 화면은 `ScreenLayoutKind.contentColumn` (가운데 560) 하나.
 
 ### 4-3. 온보딩 · 한 가지 묻는 화면
 
