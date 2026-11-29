@@ -153,22 +153,26 @@ class _ActionCardViewState extends State<ActionCardView> {
     final illustrationAspect = ActionCardView.reviewIllustrationAspect;
     final illustrationToTitle = _reviewIllustrationToTitle;
     final titleToBody = _reviewTitleToBody;
-    final speaker = AppPressable(
-      onTap: widget.onSpeak,
-      scaleDown: AppPressable.scaleIcon,
-      // 읽는 중에 다시 누르면 멈춘다. 흐려지는 것만으로는
-      // 화면 낭독기에 닿지 않아 이름도 함께 바꾼다.
-      semanticLabel: widget.isSpeaking
-          ? context.l10n.cardSpeakStop
-          : context.l10n.cardSpeak,
-      // SVG가 25×25인데 Figma 배치는 24×24다. 크기만 지정하면
-      // 비율이 눌려 아이콘이 찌그러진다 — contain으로 비율을 지킨다.
-      // 정사각형 아이콘이라 가로세로 모두 .w로 맞춘다
-      child: ActionCardSpeakerGlyph(
-        size: _volumeIconSize.w,
-        speaking: widget.isSpeaking,
-      ),
+    final speakerGlyph = ActionCardSpeakerGlyph(
+      size: _volumeIconSize.w,
+      speaking: widget.isSpeaking,
     );
+    // 이룸이 상세: 스피커 + 설명 줄 전체가 누르는 자리 (그림 24 는 손가락에 작음). 줄이 대신 누름을 받음
+    final speaker = childLayout
+        ? speakerGlyph
+        : AppPressable(
+            onTap: widget.onSpeak,
+            scaleDown: AppPressable.scaleIcon,
+            // 읽는 중에 다시 누르면 멈춘다. 흐려지는 것만으로는
+            // 화면 낭독기에 닿지 않아 이름도 함께 바꾼다.
+            semanticLabel: widget.isSpeaking
+                ? context.l10n.cardSpeakStop
+                : context.l10n.cardSpeak,
+            // SVG가 25×25인데 Figma 배치는 24×24다. 크기만 지정하면
+            // 비율이 눌려 아이콘이 찌그러진다 — contain으로 비율을 지킨다.
+            // 정사각형 아이콘이라 가로세로 모두 .w로 맞춘다
+            child: speakerGlyph,
+          );
 
     // 순서를 바꾸면 카드가 새 자리 색을 입는다. 그대로 두면 카드 한 장이 통째로 한
     // 프레임에 바뀌어 어지럽다 — 배경과 테두리·배지를 [AppMotion.normal] 동안 섞는다.
@@ -212,6 +216,24 @@ class _ActionCardViewState extends State<ActionCardView> {
           );
         },
       ),
+    );
+  }
+
+  /// 스피커 + 설명 줄: 이룸이 상세면 줄 전체를 눌러 읽기 (화면 낭독기는 `소리 듣기, 설명`), 아니면 그대로
+  Widget _speakableRow(
+    BuildContext context, {
+    required bool isSpeakable,
+    required Widget row,
+  }) {
+    if (!isSpeakable) return row;
+    final speakLabel = widget.isSpeaking
+        ? context.l10n.cardSpeakStop
+        : context.l10n.cardSpeak;
+    return AppPressable(
+      onTap: widget.onSpeak,
+      scaleDown: AppPressable.scaleCard,
+      semanticLabel: '$speakLabel, ${widget.card.description}',
+      child: row,
     );
   }
 
@@ -355,27 +377,31 @@ class _ActionCardViewState extends State<ActionCardView> {
                     // 제목 아래 17 — 시안 제목 끝(509) → 설명(535). 토큰(12)을
                     // 쓰면 설명이 5 올라간다.
                     SizedBox(height: titleToBody),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // **스피커를 배지 칸 한가운데에 둔다.** 두 시안 모두 스피커를
-                        // 배지(40) 아래 가운데(x=48)에, 설명을 제목과 같은 x(88)에
-                        // 그린다. 카드 왼끝에 붙이면 설명이 제목보다 왼쪽에서 시작해
-                        // 줄이 안 맞는다.
-                        SizedBox(
-                          width: ActionCardNumberBadge.size.w,
-                          child: Center(child: speaker),
-                        ),
-                        SizedBox(width: space.xs),
-                        Expanded(
-                          child: Text(
-                            widget.card.description,
-                            style: context.typo.cardDescription.copyWith(
-                              color: context.colors.textPrimary,
+                    _speakableRow(
+                      context,
+                      isSpeakable: childLayout,
+                      row: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // **스피커를 배지 칸 한가운데에 둔다.** 두 시안 모두 스피커를
+                          // 배지(40) 아래 가운데(x=48)에, 설명을 제목과 같은 x(88)에
+                          // 그린다. 카드 왼끝에 붙이면 설명이 제목보다 왼쪽에서 시작해
+                          // 줄이 안 맞는다.
+                          SizedBox(
+                            width: ActionCardNumberBadge.size.w,
+                            child: Center(child: speaker),
+                          ),
+                          SizedBox(width: space.xs),
+                          Expanded(
+                            child: Text(
+                              widget.card.description,
+                              style: context.typo.cardDescription.copyWith(
+                                color: context.colors.textPrimary,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),

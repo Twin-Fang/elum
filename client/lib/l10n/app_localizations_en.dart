@@ -527,37 +527,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get elumiSettingsTermsLabel => 'Terms and Privacy Policy';
 
   @override
-  String get elumiSettingsLogoutLabel => 'Log out';
-
-  @override
-  String get elumiSettingsWithdrawLabel => 'Delete account';
-
-  @override
-  String get elumiSettingsLogoutTitle => 'Log out?';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      'This device will be disconnected\nTo use it again, get a\nlink code from a guardian';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => 'Couldn\'t log out';
-
-  @override
-  String get elumiSettingsWithdrawTitle => 'Delete your account?';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      'Only this device is disconnected\nRoutines and stars stay on the guardian\'s device\nTo use it again, get a\nlink code from a guardian';
-
-  @override
-  String get elumiSettingsWithdrawAction => 'Delete account';
-
-  @override
   String get inviteRejectedOnElumiDevice =>
       'This device can\'t accept invites\nOpen it on a guardian\'s device';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => 'Couldn\'t delete the account';
+  String get elumiSettingsDisconnectLabel => 'Disconnect this device';
+
+  @override
+  String get elumiSettingsDisconnectTitle => 'Disconnect this device?';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      'Routines and stars stay on the guardian\'s device\nTo use it again, get a\nlink code from a guardian';
+
+  @override
+  String get elumiSettingsDisconnectAction => 'Disconnect';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => 'Couldn\'t disconnect';
 
   @override
   String get elumiSettingsExitFailedFallback => 'Try again in a moment';
@@ -2054,10 +2041,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childDetailSoundFailedTitle => 'Couldn\'t play the sound';
 
   @override
-  String get childDetailSoundFailedFallback =>
-      'Turn on your device\'s sound and tap again';
-
-  @override
   String get childDetailCheckLabel => 'I did it';
 
   @override
@@ -2100,8 +2083,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineDoneTitle => 'Routine done!';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return 'Made for $name,\nwho finished everything';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return '$name finished everything.\nAmazing!';
   }
 
   @override
@@ -6188,6 +6176,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get modeSwitchToLockScreen =>
       'Only a guardian can change the lock screen card';
+
+  @override
+  String get modeSwitchToDisconnect =>
+      'Only a guardian can disconnect this device';
 
   @override
   String get guideTipActionCardsTitle => 'What are action cards?';

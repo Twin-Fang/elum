@@ -457,35 +457,19 @@
   "elumiSettingsTermsLabel": "약관 및 개인정보처리방침",
   "@elumiSettingsTermsLabel": { "description": "이룸이 설정의 약관 줄" },
 
-  "elumiSettingsLogoutLabel": "로그아웃",
-  "@elumiSettingsLogoutLabel": { "description": "이룸이 설정의 로그아웃 줄" },
-
-  "elumiSettingsWithdrawLabel": "회원탈퇴",
-  "@elumiSettingsWithdrawLabel": { "description": "이룸이 설정의 회원탈퇴 줄" },
-
-  "elumiSettingsLogoutTitle": "로그아웃할까요?",
-  "@elumiSettingsLogoutTitle": { "description": "로그아웃 확인 팝업 제목" },
-
-  "elumiSettingsLogoutMessage": "이 기기의 연결이 끊어져요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요",
-  "@elumiSettingsLogoutMessage": { "description": "로그아웃 확인 팝업 본문" },
-
-  "elumiSettingsLogoutFailTitle": "로그아웃하지 못했어요",
-  "@elumiSettingsLogoutFailTitle": { "description": "로그아웃 실패 팝업 제목" },
-
-  "elumiSettingsWithdrawTitle": "회원탈퇴할까요?",
-  "@elumiSettingsWithdrawTitle": { "description": "회원탈퇴 확인 팝업 제목" },
-
-  "elumiSettingsWithdrawMessage": "이 기기의 연결만 끊어져요\n일과와 별은 보호자 기기에 남고\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요",
-  "@elumiSettingsWithdrawMessage": { "description": "회원탈퇴 확인 팝업 본문" },
-  "elumiSettingsWithdrawAction": "탈퇴하기",
-  "@elumiSettingsWithdrawAction": { "description": "이룸이 화면 회원탈퇴 확인 팝업의 위험 버튼 (행동 이름, #1171)" },
-
   "inviteRejectedOnElumiDevice": "이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어주세요",
   "@inviteRejectedOnElumiDevice": { "description": "이룸이 전용 기기에서 초대 링크를 열었을 때의 토스트" },
 
-  "elumiSettingsWithdrawFailTitle": "탈퇴하지 못했어요",
-  "@elumiSettingsWithdrawFailTitle": { "description": "회원탈퇴 실패 팝업 제목" },
-
+  "elumiSettingsDisconnectLabel": "이 기기 연결 끊기",
+  "@elumiSettingsDisconnectLabel": { "description": "이룸이 설정의 연결 끊기 줄 (비밀암호 확인 뒤, #1531)" },
+  "elumiSettingsDisconnectTitle": "이 기기 연결을 끊을까요?",
+  "@elumiSettingsDisconnectTitle": { "description": "이룸이 기기 연결 끊기 확인 팝업 제목" },
+  "elumiSettingsDisconnectMessage": "일과와 별은 보호자 기기에 남아요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요",
+  "@elumiSettingsDisconnectMessage": { "description": "이룸이 기기 연결 끊기 확인 팝업 본문" },
+  "elumiSettingsDisconnectAction": "연결 끊기",
+  "@elumiSettingsDisconnectAction": { "description": "연결 끊기 확인 팝업의 위험 버튼 (행동 이름, #1171)" },
+  "elumiSettingsDisconnectFailTitle": "연결을 끊지 못했어요",
+  "@elumiSettingsDisconnectFailTitle": { "description": "연결 끊기 실패 안내 제목" },
   "elumiSettingsExitFailedFallback": "잠시 후 다시 시도해주세요",
   "@elumiSettingsExitFailedFallback": { "description": "연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내" },
 
@@ -1771,8 +1755,6 @@
 
   "childDetailSoundFailedTitle": "소리를 재생하지 못했어요",
   "@childDetailSoundFailedTitle": { "description": "카드 읽어 주기(음성)가 실패했을 때 팝업 제목" },
-  "childDetailSoundFailedFallback": "기기 소리를 켜고 다시 눌러주세요",
-  "@childDetailSoundFailedFallback": { "description": "카드 읽어 주기(음성)가 실패했을 때 팝업 본문" },
   "childDetailCheckLabel": "다 했어요",
   "@childDetailCheckLabel": { "description": "카드 상세의 체크 버튼을 낭독기가 읽는 이름" },
 
@@ -1811,10 +1793,15 @@
 
   "routineDoneTitle": "일과를 끝냈어요!",
   "@routineDoneTitle": { "description": "일과를 다 끝냈을 때 한 번 뜨는 화면의 큰 제목" },
-  "routineDoneMessage": "할 일을 모두 해낸\n{name}를 위해 준비했어요",
+  "routineDoneMessage": "할 일을 모두 해낸\n{name}{batchim, select, yes{을} other{를}} 위해 준비했어요",
   "@routineDoneMessage": {
-    "description": "일과 완료 화면 제목 아래 두 줄 안내. name 은 이룸이 호칭이고 조사는 받침과 무관하게 `를`로 고정한다",
-    "placeholders": { "name": { "type": "String" } }
+    "description": "일과 완료 화면 제목 아래 두 줄 안내 (보호자가 정한 보상이 있을 때). name 은 이룸이 호칭, batchim 은 한국어 조사 선택용(yes/no)이라 다른 언어는 쓰지 않는다",
+    "placeholders": { "name": { "type": "String" }, "batchim": { "type": "String" } }
+  },
+  "routineDoneMessageNoReward": "할 일을 모두 해낸\n{name}{batchim, select, yes{이} other{가}} 정말 멋져요",
+  "@routineDoneMessageNoReward": {
+    "description": "일과 완료 화면 두 줄 안내 (보상이 없을 때, #1531). name 은 이룸이 호칭, batchim 은 한국어 조사 선택용",
+    "placeholders": { "name": { "type": "String" }, "batchim": { "type": "String" } }
   },
   "routineDoneButton": "해냈어요!",
   "routineDoneRewardCaption": "오늘의 보상",
@@ -4134,6 +4121,8 @@
   "@lockScreenPermissionMissingValue": {"description": "설정의 잠금화면 카드 줄 오른쪽 값 (켜 두었는데 권한이 빠짐)"},
   "modeSwitchToLockScreen": "잠금화면 카드는 보호자만 바꿀 수 있어요",
   "@modeSwitchToLockScreen": {"description": "이룸이 기기에서 잠금화면 카드 설정 전 보호자 암호 확인 안내"},
+  "modeSwitchToDisconnect": "기기 연결은 보호자만 끊을 수 있어요",
+  "@modeSwitchToDisconnect": { "description": "비밀암호 화면 설명: 이룸이 기기 연결 끊기 전 보호자 확인 (#1531)" },
   "guideTipActionCardsTitle": "행동 카드란?",
   "@guideTipActionCardsTitle": {"description": "보호자 가이드 팁 제목: 사이트 안내 글 action-cards (사이트 글 제목을 줄인 것)"},
   "guideTipActionCardsBody": "한 장에 행동 하나, 3분이면 읽어요",

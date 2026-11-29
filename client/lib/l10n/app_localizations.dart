@@ -944,65 +944,41 @@ abstract class AppLocalizations {
   /// **'약관 및 개인정보처리방침'**
   String get elumiSettingsTermsLabel;
 
-  /// 이룸이 설정의 로그아웃 줄
-  ///
-  /// In ko, this message translates to:
-  /// **'로그아웃'**
-  String get elumiSettingsLogoutLabel;
-
-  /// 이룸이 설정의 회원탈퇴 줄
-  ///
-  /// In ko, this message translates to:
-  /// **'회원탈퇴'**
-  String get elumiSettingsWithdrawLabel;
-
-  /// 로그아웃 확인 팝업 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'로그아웃할까요?'**
-  String get elumiSettingsLogoutTitle;
-
-  /// 로그아웃 확인 팝업 본문
-  ///
-  /// In ko, this message translates to:
-  /// **'이 기기의 연결이 끊어져요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요'**
-  String get elumiSettingsLogoutMessage;
-
-  /// 로그아웃 실패 팝업 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'로그아웃하지 못했어요'**
-  String get elumiSettingsLogoutFailTitle;
-
-  /// 회원탈퇴 확인 팝업 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'회원탈퇴할까요?'**
-  String get elumiSettingsWithdrawTitle;
-
-  /// 회원탈퇴 확인 팝업 본문
-  ///
-  /// In ko, this message translates to:
-  /// **'이 기기의 연결만 끊어져요\n일과와 별은 보호자 기기에 남고\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요'**
-  String get elumiSettingsWithdrawMessage;
-
-  /// 이룸이 화면 회원탈퇴 확인 팝업의 위험 버튼 (행동 이름, #1171)
-  ///
-  /// In ko, this message translates to:
-  /// **'탈퇴하기'**
-  String get elumiSettingsWithdrawAction;
-
   /// 이룸이 전용 기기에서 초대 링크를 열었을 때의 토스트
   ///
   /// In ko, this message translates to:
   /// **'이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어주세요'**
   String get inviteRejectedOnElumiDevice;
 
-  /// 회원탈퇴 실패 팝업 제목
+  /// 이룸이 설정의 연결 끊기 줄 (비밀암호 확인 뒤, #1531)
   ///
   /// In ko, this message translates to:
-  /// **'탈퇴하지 못했어요'**
-  String get elumiSettingsWithdrawFailTitle;
+  /// **'이 기기 연결 끊기'**
+  String get elumiSettingsDisconnectLabel;
+
+  /// 이룸이 기기 연결 끊기 확인 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기 연결을 끊을까요?'**
+  String get elumiSettingsDisconnectTitle;
+
+  /// 이룸이 기기 연결 끊기 확인 팝업 본문
+  ///
+  /// In ko, this message translates to:
+  /// **'일과와 별은 보호자 기기에 남아요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요'**
+  String get elumiSettingsDisconnectMessage;
+
+  /// 연결 끊기 확인 팝업의 위험 버튼 (행동 이름, #1171)
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 끊기'**
+  String get elumiSettingsDisconnectAction;
+
+  /// 연결 끊기 실패 안내 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'연결을 끊지 못했어요'**
+  String get elumiSettingsDisconnectFailTitle;
 
   /// 연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
@@ -3527,12 +3503,6 @@ abstract class AppLocalizations {
   /// **'소리를 재생하지 못했어요'**
   String get childDetailSoundFailedTitle;
 
-  /// 카드 읽어 주기(음성)가 실패했을 때 팝업 본문
-  ///
-  /// In ko, this message translates to:
-  /// **'기기 소리를 켜고 다시 눌러주세요'**
-  String get childDetailSoundFailedFallback;
-
   /// 카드 상세의 체크 버튼을 낭독기가 읽는 이름
   ///
   /// In ko, this message translates to:
@@ -3605,11 +3575,17 @@ abstract class AppLocalizations {
   /// **'일과를 끝냈어요!'**
   String get routineDoneTitle;
 
-  /// 일과 완료 화면 제목 아래 두 줄 안내. name 은 이룸이 호칭이고 조사는 받침과 무관하게 `를`로 고정한다
+  /// 일과 완료 화면 제목 아래 두 줄 안내 (보호자가 정한 보상이 있을 때). name 은 이룸이 호칭, batchim 은 한국어 조사 선택용(yes/no)이라 다른 언어는 쓰지 않는다
   ///
   /// In ko, this message translates to:
-  /// **'할 일을 모두 해낸\n{name}를 위해 준비했어요'**
-  String routineDoneMessage(String name);
+  /// **'할 일을 모두 해낸\n{name}{batchim, select, yes{을} other{를}} 위해 준비했어요'**
+  String routineDoneMessage(String name, String batchim);
+
+  /// 일과 완료 화면 두 줄 안내 (보상이 없을 때, #1531). name 은 이룸이 호칭, batchim 은 한국어 조사 선택용
+  ///
+  /// In ko, this message translates to:
+  /// **'할 일을 모두 해낸\n{name}{batchim, select, yes{이} other{가}} 정말 멋져요'**
+  String routineDoneMessageNoReward(String name, String batchim);
 
   /// 일과 완료 화면 하단 버튼(누르면 이룸이 홈으로)
   ///
@@ -10024,6 +10000,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'잠금화면 카드는 보호자만 바꿀 수 있어요'**
   String get modeSwitchToLockScreen;
+
+  /// 비밀암호 화면 설명: 이룸이 기기 연결 끊기 전 보호자 확인 (#1531)
+  ///
+  /// In ko, this message translates to:
+  /// **'기기 연결은 보호자만 끊을 수 있어요'**
+  String get modeSwitchToDisconnect;
 
   /// 보호자 가이드 팁 제목: 사이트 안내 글 action-cards (사이트 글 제목을 줄인 것)
   ///

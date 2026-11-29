@@ -11,6 +11,7 @@ import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import 'widgets/elumi_lock_card.dart';
+import 'widgets/elumi_lock_fallback_card.dart';
 import 'widgets/guardian_lock_card.dart';
 import 'widgets/lock_screen_frame.dart';
 
@@ -69,8 +70,13 @@ class _LockScreenPageState extends ConsumerState<LockScreenPage> {
       child: Scaffold(
         backgroundColor: context.colors.background,
         body: SafeArea(
+          // 설정을 읽는 동안에도 닫기 x 가 있는 같은 틀 (빈 화면에 갇히지 않게)
           child: mode == null
-              ? const SizedBox.shrink()
+              ? LockScreenFrame(
+                  onClose: () => unawaited(_bridge.dismiss()),
+                  body: const SizedBox.shrink(),
+                  actions: const [],
+                )
               : LockScreenCardView(
                   mode: mode,
                   snapshot: _snapshot,
@@ -129,16 +135,28 @@ class LockScreenCardView extends StatelessWidget {
         ],
       );
     }
+    // 이룸이 카드인데 지금 할 카드가 없음: 보호자 요약(`2/3` 등) 대신 그림 한 장 + 앱 열기
+    if (mode == LockScreenMode.elumi) {
+      return LockScreenFrame(
+        onClose: onClose,
+        body: const ElumiLockFallbackCard(),
+        actions: [
+          ElumButton(
+            label: context.l10n.lockScreenOpenApp,
+            onPressed: onOpenApp,
+          ),
+        ],
+      );
+    }
     return LockScreenFrame(
       onClose: onClose,
       body: GuardianLockCard(snapshot: snapshot, now: now),
       actions: [
         ElumButton(label: context.l10n.lockScreenOpenApp, onPressed: onOpenApp),
-        if (mode == LockScreenMode.guardian)
-          ElumSecondaryButton(
-            label: context.l10n.lockScreenPauseOneHour,
-            onTap: onPauseOneHour,
-          ),
+        ElumSecondaryButton(
+          label: context.l10n.lockScreenPauseOneHour,
+          onTap: onPauseOneHour,
+        ),
       ],
     );
   }

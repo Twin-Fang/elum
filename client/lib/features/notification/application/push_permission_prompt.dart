@@ -76,7 +76,8 @@ class PushPermissionPrompt {
 
   /// 홈 진입 시: 허용이면 토큰 등록만, 꺼져 있고 마지막 안내 뒤 7일 지났으면 안내 시트 > 켜기 (거부 기기는 설정 안내)
   /// 보호자 기기가 이룸이 화면을 보여 주는 중이거나 다른 시트가 떠 있으면 띄우지 않음
-  Future<void> maybeNudge(BuildContext context) async {
+  /// [isFirstAskOnly]: 처음 한 번만 권함 (이룸이 홈: 7일마다 다시 권하지 않고, 거부한 기기에 설정 안내를 띄우지 않음)
+  Future<void> maybeNudge(BuildContext context, {bool isFirstAskOnly = false}) async {
     if (_isAsking) return;
     _isAsking = true;
     try {
@@ -87,6 +88,11 @@ class PushPermissionPrompt {
         return;
       }
       if (!_isNudgeDue()) return;
+      final hasNudgedBefore = _storage.pushPermissionNudgedAt != null;
+      if (isFirstAskOnly &&
+          (hasNudgedBefore || status == PushPermissionStatus.denied)) {
+        return;
+      }
       if (!context.mounted || ModalRoute.of(context)?.isCurrent == false) return;
       final isElumiDevice = _storage.isElumiDevice;
       final l10n = context.l10n;

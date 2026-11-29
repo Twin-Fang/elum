@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/app_pop_in.dart';
 
 /// 일과 완료 화면 보상: 선물 상자가 튀어 오르고 그 아래 "오늘의 보상"과 보상 이름
 /// 시안 보상 칩(`1291:10874`) 자리에 상자 없이 그림과 글자만. 보상이 없으면 화면이 그리지 않음
@@ -59,7 +59,7 @@ class RoutineDoneRewardReveal extends StatelessWidget {
   }
 }
 
-/// 선물 상자: 기다린 뒤 작게 시작해 살짝 커졌다 제자리 (튀어 오르기, 700ms)
+/// 선물 상자: 기다린 뒤 톡 튀어 오름 (공통 AppPopIn, 동작 줄이기·시험용 정지면 바로 끝 모습)
 class _GiftPop extends StatelessWidget {
   const _GiftPop({
     required this.size,
@@ -75,22 +75,6 @@ class _GiftPop extends StatelessWidget {
   Widget build(BuildContext context) {
     final gift = Image.asset(AppAssets.rewardGift, width: size, height: size);
     if (!isMotionOn) return gift;
-
-    // 전체 = 지연 + 튀어 오르기(ambient). 지연 동안은 보이지 않음
-    final totalDuration = delay + AppMotion.ambient;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: totalDuration,
-      curve: Interval(
-        delay.inMilliseconds / totalDuration.inMilliseconds,
-        1,
-        curve: Curves.elasticOut,
-      ),
-      builder: (context, t, child) => Opacity(
-        opacity: t.clamp(0.0, 1.0),
-        child: Transform.scale(scale: 0.4 + 0.6 * t, child: child),
-      ),
-      child: gift,
-    );
+    return AppPopIn(delay: delay, child: gift);
   }
 }
