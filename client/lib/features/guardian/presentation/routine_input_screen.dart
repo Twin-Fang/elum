@@ -11,6 +11,7 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/min_tap_target.dart';
 import '../application/routine_notifier.dart';
@@ -94,6 +95,8 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
     showElumToast(
       context,
       context.l10n.routineInputExampleReplaced,
+      // 되돌리기를 권하는 알림이라 성공 체크 대신 안내
+      state: ElumStateKind.info,
       actionLabel: context.l10n.commonUndo,
       onAction: () {
         if (mounted) _setInput(previousInput);

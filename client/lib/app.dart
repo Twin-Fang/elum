@@ -18,6 +18,7 @@ import 'core/layout/app_text_scale.dart';
 import 'core/network/session_expiry.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/elum_state_icon.dart';
 import 'core/widgets/elum_toast.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/child/application/sync_triggers.dart';
@@ -83,11 +84,16 @@ class _ElumAppState extends ConsumerState<ElumApp> {
     onNotice: (notice) {
       WidgetsBinding.instance
         ..addPostFrameCallback(
-          (_) => showElumToastOn(_messengerKey.currentState, switch (notice) {
-            LinkCodeNotice.alreadyLinked => appL10n.linkRejectedAlreadyLinked,
-            LinkCodeNotice.openOnElumiPhone =>
-              appL10n.linkRejectedOnGuardianPhone,
-          }),
+          (_) => showElumToastOn(
+            _messengerKey.currentState,
+            switch (notice) {
+              LinkCodeNotice.alreadyLinked => appL10n.linkRejectedAlreadyLinked,
+              LinkCodeNotice.openOnElumiPhone =>
+                appL10n.linkRejectedOnGuardianPhone,
+            },
+            // 링크를 받지 않은 이유 안내 (성공 아님)
+            state: ElumStateKind.info,
+          ),
         )
         ..ensureVisualUpdate();
     },
@@ -110,6 +116,7 @@ class _ElumAppState extends ConsumerState<ElumApp> {
           (_) => showElumToastOn(
             _messengerKey.currentState,
             appL10n.inviteRejectedOnElumiDevice,
+            state: ElumStateKind.info,
           ),
         )
         ..ensureVisualUpdate();
@@ -130,6 +137,7 @@ class _ElumAppState extends ConsumerState<ElumApp> {
           (_) => showElumToastOn(
             _messengerKey.currentState,
             appL10n.talkPostLinkRejectedOnElumiDevice,
+            state: ElumStateKind.info,
           ),
         )
         ..ensureVisualUpdate();
