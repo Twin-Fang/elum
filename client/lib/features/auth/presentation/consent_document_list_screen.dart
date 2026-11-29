@@ -11,6 +11,7 @@ import '../data/consent_document_repository.dart';
 import '../domain/consent_bundle.dart';
 import '../domain/consent_documents.dart';
 import 'consent_document_screen.dart';
+import '../../../core/router/app_transitions.dart';
 
 /// 가입한 뒤에도 약관과 개인정보처리방침을 다시 읽는 화면.
 ///
@@ -27,12 +28,11 @@ class ConsentDocumentListScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bundle = ref.watch(consentBundleProvider);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).pop(),
       // 제목은 뒤로가기와 같은 줄에 선다 (Figma `1274:9315`)
       title: context.l10n.consentListTitle,
       // 설정 계열 머리: 뒤로가기 y=67, 줄 x=16
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 스크롤 고정 영역 높이 115 (뒤로가기 하단 107 + 8), 스크롤하는 줄이 제목 아래로 비치지 않게 한다
       child: Padding(
@@ -138,9 +138,7 @@ class _ConsentGroup extends StatelessWidget {
                 isInCard: true,
                 label: item.label,
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => ConsentDocumentScreen(item: item),
-                  ),
+                  slideRoute<void>(ConsentDocumentScreen(item: item)),
                 ),
               ),
           ],

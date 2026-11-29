@@ -2156,11 +2156,107 @@ abstract class AppLocalizations {
   /// **'보상이 왜 필요한가요?'**
   String get rewardWhyTitle;
 
-  /// 보상이 왜 필요한지 설명하는 팝업 본문(세 문장, 줄바꿈 유지)
+  /// 보상 안내 시트 제목 아래 한 줄: 마치면 좋은 일이 생긴다 (ABA 보상 원리, #1550)
   ///
   /// In ko, this message translates to:
-  /// **'일과를 마친 뒤 기다리는 것이 있으면 이룸이가 끝까지 해낼 힘이 생겨요.\n한 달 뒤 선물보다 오늘 바로 줄 수 있는 작은 것이 더 잘 통해요.\n정하지 않아도 일과는 만들 수 있어요.'**
-  String get rewardWhyMessage;
+  /// **'일과를 마치면 좋은 일이 생긴다는 걸 알면 다음에도 해내고 싶어져요'**
+  String get rewardWhyDescription;
+
+  /// 보상 안내 시트 흐름 칸 머리 (보상 > 칭찬 > 스스로, #1550)
+  ///
+  /// In ko, this message translates to:
+  /// **'목표는 보상 없이도 스스로 하는 거예요'**
+  String get rewardWhyJourneyTitle;
+
+  /// 보상 안내 흐름 1칸 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'보상'**
+  String get rewardWhyJourneyReward;
+
+  /// 보상 안내 흐름 1칸 아래 때
+  ///
+  /// In ko, this message translates to:
+  /// **'처음에는'**
+  String get rewardWhyJourneyRewardWhen;
+
+  /// 보상 안내 흐름 2칸 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'칭찬'**
+  String get rewardWhyJourneyPraise;
+
+  /// 보상 안내 흐름 2칸 아래 때
+  ///
+  /// In ko, this message translates to:
+  /// **'익숙해지면'**
+  String get rewardWhyJourneyPraiseWhen;
+
+  /// 보상 안내 흐름 3칸 이름 (목표)
+  ///
+  /// In ko, this message translates to:
+  /// **'스스로'**
+  String get rewardWhyJourneySelf;
+
+  /// 보상 안내 흐름 3칸 아래: 보상 대신 해낸 기쁨이 힘
+  ///
+  /// In ko, this message translates to:
+  /// **'해낸 기쁨으로'**
+  String get rewardWhyJourneySelfWhen;
+
+  /// 보상 안내 단계 3개 위 머리글
+  ///
+  /// In ko, this message translates to:
+  /// **'이렇게 주면 잘 통해요'**
+  String get rewardWhyStepsTitle;
+
+  /// 보상 안내 단계 1 제목 (바로, 마친 뒤에만)
+  ///
+  /// In ko, this message translates to:
+  /// **'끝나면 바로'**
+  String get rewardWhyStepRightAwayTitle;
+
+  /// 보상 안내 단계 1 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'약속한 일과를 마치자마자 줘요. 늦으면 왜 받는지 잊어요'**
+  String get rewardWhyStepRightAwayBody;
+
+  /// 보상 안내 단계 2 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'작게 자주'**
+  String get rewardWhyStepSmallTitle;
+
+  /// 보상 안내 단계 2 설명 (자문 문구)
+  ///
+  /// In ko, this message translates to:
+  /// **'한 달 뒤 선물보다 오늘 줄 수 있는 작은 것이 잘 통해요'**
+  String get rewardWhyStepSmallBody;
+
+  /// 보상 안내 단계 3 제목 (보상 줄이기)
+  ///
+  /// In ko, this message translates to:
+  /// **'점점 칭찬으로'**
+  String get rewardWhyStepPraiseTitle;
+
+  /// 보상 안내 단계 3 설명: 칭찬을 함께 > 보상을 줄임
+  ///
+  /// In ko, this message translates to:
+  /// **'줄 때마다 칭찬도 함께 해요. 익숙해지면 보상을 조금씩 줄여요'**
+  String get rewardWhyStepPraiseBody;
+
+  /// 보상 안내 맨 아래 안심 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'정하지 않아도 일과는 만들 수 있어요'**
+  String get rewardWhyOptionalNote;
+
+  /// 보상 안내 시트 주 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'알겠어요'**
+  String get rewardWhyConfirm;
 
   /// 보상 정하기 화면 큰 제목(줄바꿈은 시안 그대로)
   ///
@@ -4955,6 +5051,18 @@ abstract class AppLocalizations {
   /// **'일과 {count}개'**
   String routineGroupSheetCount(int count);
 
+  /// 묶음 시트: 열어 둔 묶음이 목록에서 사라졌을 때 제목 (#1530)
+  ///
+  /// In ko, this message translates to:
+  /// **'이 묶음을 찾지 못했어요'**
+  String get routineGroupSheetMissingTitle;
+
+  /// 묶음 시트: 열어 둔 묶음이 사라졌을 때 설명 (#1530)
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 기기에서 묶음을 풀었을 수 있어요'**
+  String get routineGroupSheetMissingBody;
+
   /// 일과 묶음 (#807)
   ///
   /// In ko, this message translates to:
@@ -6929,17 +7037,29 @@ abstract class AppLocalizations {
   /// **'되찾을 구독이 없어요'**
   String get planRestoreNothing;
 
-  /// 구매 복원: 되찾을 구독이 없을 때 안내 (iOS)
+  /// 구매 복원: 되찾을 구독이 없을 때 안내 창 한 줄 설명
   ///
   /// In ko, this message translates to:
-  /// **'구독할 때 쓴 Apple ID로 이 기기에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요'**
-  String get planRestoreNothingHintApple;
+  /// **'이렇게 확인해 주세요'**
+  String get planRestoreNothingCheckTitle;
 
-  /// 구매 복원: 되찾을 구독이 없을 때 안내 (Android)
+  /// 구매 복원 없음 단계 1 (iOS)
   ///
   /// In ko, this message translates to:
-  /// **'구독할 때 쓴 Google 계정이 Play 스토어에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요'**
-  String get planRestoreNothingHintGoogle;
+  /// **'구독할 때 쓴 Apple ID로 이 기기에 로그인해요'**
+  String get planRestoreNothingStepApple;
+
+  /// 구매 복원 없음 단계 1 (Android)
+  ///
+  /// In ko, this message translates to:
+  /// **'구독할 때 쓴 Google 계정으로 Play 스토어에 로그인해요'**
+  String get planRestoreNothingStepGoogle;
+
+  /// 구매 복원 없음 단계 2
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸에도 구독할 때와 같은 방법으로 로그인해요'**
+  String get planRestoreNothingStepSameLogin;
 
   /// 구매 복원 실패 팝업 제목
   ///
@@ -9461,11 +9581,23 @@ abstract class AppLocalizations {
   /// **'나중에 할게요'**
   String get onboardingDeviceUsageLater;
 
-  /// 이 기기를 고르면 이룸이 화면을 열기 전에 뜨는 안내 창 본문 (오른쪽 위 캐릭터 배지 > 비밀암호, #1535)
+  /// 이 기기 같이 쓰기 안내 창 한 줄 설명 (아래 단계 2개, #1535)
   ///
   /// In ko, this message translates to:
-  /// **'보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요'**
-  String get onboardingDeviceUsageReturnHint;
+  /// **'보호자 화면으로 돌아올 땐'**
+  String get onboardingDeviceUsageReturnTitle;
+
+  /// 돌아오는 법 단계 1
+  ///
+  /// In ko, this message translates to:
+  /// **'오른쪽 위 캐릭터를 눌러요'**
+  String get onboardingDeviceUsageReturnStepCharacter;
+
+  /// 돌아오는 법 단계 2
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀암호를 넣어요'**
+  String get onboardingDeviceUsageReturnStepPin;
 
   /// 홈 다음에 할 일: 첫 일과 만들기 제목
   ///

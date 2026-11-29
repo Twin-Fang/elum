@@ -15,7 +15,7 @@ import '../../talk/application/talk_my_shared_posts_provider.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_error_view.dart';
-import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/routine.dart';
@@ -40,6 +40,7 @@ import 'widgets/routine_detail_sheet.dart';
 import 'widgets/routine_sent_toast.dart';
 import 'card_export/open_card_export.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_state_body.dart';
 
 /// 하단 바 일과관리 칸: 만들어 둔 원본 일과를 바탕화면 아이콘처럼 모아 둔다 (#805, 설계 #797)
 ///
@@ -172,7 +173,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
   Future<void> _send(Routine routine) async {
     final l10n = context.l10n;
     if (ref.read(sentTodaySourceIdsProvider).contains(routine.id)) {
-      showElumToast(context, l10n.routineLibraryAlreadySent);
+      showElumToast(context, l10n.routineLibraryAlreadySent, state: ElumStateKind.info);
       return;
     }
     // 첫 보내기 판정은 보내기 전에 (보낸 뒤에는 오늘 목록에 새 일과가 섞임)
@@ -201,7 +202,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     // 다른 기기에서 먼저 보냈다 — 실패 팝업이 아니라 안내로 충분하다
     if (failure.server?.code == ServerErrorCode.routineAlreadySentToday) {
       ref.refreshRoutines();
-      showElumToast(context, l10n.routineLibraryAlreadySent);
+      showElumToast(context, l10n.routineLibraryAlreadySent, state: ElumStateKind.info);
       return;
     }
     await showFailure(
@@ -384,7 +385,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
           ..invalidate(routineLibraryProvider)
           ..invalidate(routineGroupsProvider),
       ),
-      _ => const Center(child: ElumSpinner()),
+      _ => const ElumStateBody.loading(),
     };
 
     final scaffold = Scaffold(

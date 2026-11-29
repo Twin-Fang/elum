@@ -1165,8 +1165,55 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rewardWhyTitle => '为什么需要奖励？';
 
   @override
-  String get rewardWhyMessage =>
-      '完成日常后有期待的东西，Elumi就会有坚持到底的力量。\n比起一个月后的礼物，今天就能给的小东西更有效。\n不设置奖励也可以制作日常。';
+  String get rewardWhyDescription => '知道完成后会有好事发生，下次也会想做到';
+
+  @override
+  String get rewardWhyJourneyTitle => '目标是没有奖励也能自己做到';
+
+  @override
+  String get rewardWhyJourneyReward => '奖励';
+
+  @override
+  String get rewardWhyJourneyRewardWhen => '一开始';
+
+  @override
+  String get rewardWhyJourneyPraise => '表扬';
+
+  @override
+  String get rewardWhyJourneyPraiseWhen => '熟悉以后';
+
+  @override
+  String get rewardWhyJourneySelf => '自己做';
+
+  @override
+  String get rewardWhyJourneySelfWhen => '因为做到的喜悦';
+
+  @override
+  String get rewardWhyStepsTitle => '这样给效果更好';
+
+  @override
+  String get rewardWhyStepRightAwayTitle => '完成后马上';
+
+  @override
+  String get rewardWhyStepRightAwayBody => '约定的日常一完成就给。晚了就会忘记为什么得到';
+
+  @override
+  String get rewardWhyStepSmallTitle => '小而常给';
+
+  @override
+  String get rewardWhyStepSmallBody => '比起一个月后的礼物，今天就能给的小东西更有效';
+
+  @override
+  String get rewardWhyStepPraiseTitle => '慢慢换成表扬';
+
+  @override
+  String get rewardWhyStepPraiseBody => '每次给的时候也一起表扬。熟悉以后，慢慢减少奖励';
+
+  @override
+  String get rewardWhyOptionalNote => '不设置奖励也可以制作日常';
+
+  @override
+  String get rewardWhyConfirm => '知道了';
 
   @override
   String get rewardHeadlineTitle => '日常完成后\n要给什么奖励？';
@@ -2738,6 +2785,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get routineGroupSheetMissingTitle => '找不到这个分组';
+
+  @override
+  String get routineGroupSheetMissingBody => '可能已在其他设备上取消分组';
+
+  @override
   String get routineGroupSheetAdd => '放入日常';
 
   @override
@@ -3884,12 +3937,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planRestoreNothing => '没有可以恢复的订阅';
 
   @override
-  String get planRestoreNothingHintApple =>
-      '请确认这台设备登录的是订阅时用的Apple ID。elum也要用订阅时的同一种方式登录';
+  String get planRestoreNothingCheckTitle => '请确认以下几点';
 
   @override
-  String get planRestoreNothingHintGoogle =>
-      '请确认Play商店登录的是订阅时用的Google账号。elum也要用订阅时的同一种方式登录';
+  String get planRestoreNothingStepApple => '用订阅时的Apple ID登录这台设备';
+
+  @override
+  String get planRestoreNothingStepGoogle => '用订阅时的Google账号登录Play商店';
+
+  @override
+  String get planRestoreNothingStepSameLogin => 'elum也用订阅时的同一种方式登录';
 
   @override
   String get planRestoreFailedTitle => '没能恢复购买';
@@ -5464,7 +5521,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingDeviceUsageLater => '以后再说';
 
   @override
-  String get onboardingDeviceUsageReturnHint => '要回到监护人页面，请点右上角的角色并输入密码';
+  String get onboardingDeviceUsageReturnTitle => '要回到监护人页面时';
+
+  @override
+  String get onboardingDeviceUsageReturnStepCharacter => '点右上角的角色';
+
+  @override
+  String get onboardingDeviceUsageReturnStepPin => '输入密码';
 
   @override
   String get homeNextStepMakeTitle => '来做第一个日常吧';

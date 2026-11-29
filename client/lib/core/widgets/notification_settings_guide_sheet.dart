@@ -6,6 +6,7 @@ import '../l10n/l10n_context.dart';
 import '../layout/layout_context_ext.dart';
 import '../layout/window_size_class.dart';
 import 'elum_guide_panel.dart';
+import 'elum_guide_steps.dart';
 import 'elum_secondary_button.dart';
 
 /// 기기 설정에서 알림 켜는 법 안내 (권한을 거부한 기기, #1275): 설정 열기(true) / 나중에(false) / 닫기(null)
@@ -38,11 +39,14 @@ class _NotificationSettingsGuidePanel extends StatelessWidget {
       illustration: ElumGuideIllustration(asset: AppAssets.homeNoticeBell, size: illustrationSize),
       title: l10n.notificationSettingsGuideTitle,
       description: l10n.notificationSettingsGuideBody,
+      // 순서가 있는 단계라 번호 줄 (iOS 1 > 2 > 3, Android 1 > 2)
       content: [
-        ElumGuideFeatureRow(iconAsset: AppAssets.iconSettings, title: l10n.notificationSettingsGuideStepOpen),
-        if (!isAppNotificationPageOpenedDirectly)
-          ElumGuideFeatureRow(iconAsset: AppAssets.iconBell, title: l10n.notificationSettingsGuideStepNotifications),
-        ElumGuideFeatureRow(iconAsset: AppAssets.iconCheck, title: l10n.notificationSettingsGuideStepAllow),
+        for (final (index, stepTitle) in [
+          l10n.notificationSettingsGuideStepOpen,
+          if (!isAppNotificationPageOpenedDirectly) l10n.notificationSettingsGuideStepNotifications,
+          l10n.notificationSettingsGuideStepAllow,
+        ].indexed)
+          ElumGuideStepRow(number: index + 1, title: stepTitle),
       ],
       primaryAction: ElumGuideAction(
         label: l10n.notificationSettingsGuideOpen,

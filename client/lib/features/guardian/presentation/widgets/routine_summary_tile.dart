@@ -232,11 +232,7 @@ class RoutineSummaryTile extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(height: _ringTop.h),
-        // 시안 931:3896: 체크를 타일 바탕색으로 뚫은 모양
-        RoutineProgressRing(
-          progress: progress,
-          doneCheckColor: context.colors.routineTileBg,
-        ),
+        RoutineProgressRing(progress: progress),
         if (hasRerun) ...[
           SizedBox(height: _ringToRerun.h),
           _RerunButton(onTap: onRerun!),

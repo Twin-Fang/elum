@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../domain/routine_stage.dart';
 
 /// 체크 표시 + 문구 한 줄.
@@ -50,14 +50,11 @@ class RoutineLoadingStageRow extends StatelessWidget {
               child: AnimatedSwitcher(
                 duration: AppMotion.normal,
                 child: isDone
-                    ? Container(
-                        key: const ValueKey('done'),
-                        decoration: BoxDecoration(
-                          color: colors.stageDone,
-                          shape: BoxShape.circle,
-                        ),
-                        padding: EdgeInsets.all(5.w),
-                        child: SvgPicture.asset(AppAssets.iconCheck),
+                    // 끝난 단계: 3D 성공 아이콘이 톡 튀고 반짝 (#1551)
+                    ? const ElumStateIcon.success(
+                        key: ValueKey('done'),
+                        size: _dotSize,
+                        isPoppingIn: true,
                       )
                     // 지금 진행 중인 단계는 원이 돌아간다.
                     //
@@ -65,15 +62,12 @@ class RoutineLoadingStageRow extends StatelessWidget {
                     // 그대로 두면 완료도 대기도 아닌 상태가 멈춰 보인다.
                     // 서버 응답이 늦으면 이 단계에 수 초간 머무르므로
                     // 움직임이 있어야 진행 중임이 전달된다.
-                    : SizedBox.square(
+                    : ElumSpinner(
                         key: const ValueKey('pending'),
-                        dimension: _dotSize.w,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 3.w,
-                          // Figma 원의 테두리 색을 그대로 쓴다
-                          color: colors.stagePending,
-                          backgroundColor: Colors.transparent,
-                        ),
+                        size: _dotSize.w,
+                        // Figma 원의 테두리 색을 그대로 쓴다
+                        color: colors.stagePending,
+                        strokeWidth: 3.w,
                       ),
               ),
             ),

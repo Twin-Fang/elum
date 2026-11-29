@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/haptics/child_haptics.dart';
 import '../../../core/l10n/l10n_context.dart';
@@ -11,7 +10,7 @@ import 'widgets/child_night_sky_backdrop.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/app_count_up.dart';
 import '../../../core/widgets/app_pop_in.dart';
-import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/elum_back_button.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../member/application/member_providers.dart';
 
@@ -133,28 +132,13 @@ class ChildStarsScreen extends ConsumerWidget {
             Positioned(
               left: (24 - _backTouchOverhang).w,
               top: 87.h - _backTouchOverhang.w,
-              child: AppPressable(
+              child: ElumBackButton(
                 onTap: () {
                   playChildHaptic(context, ChildHapticKind.tap);
                   context.popOrHome();
                 },
-                scaleDown: AppPressable.scaleIcon,
-                semanticLabel: context.l10n.commonBack,
-                child: SizedBox(
-                  width: _backTouch.w,
-                  height: _backTouch.w,
-                  child: Center(
-                    child: SvgPicture.asset(
-                      AppAssets.iconBack,
-                      width: _backIcon.w,
-                      height: _backIcon.w,
-                      colorFilter: ColorFilter.mode(
-                        colors.surface,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ),
-                ),
+                color: colors.surface,
+                touchSize: _backTouch,
               ),
             ),
           ],

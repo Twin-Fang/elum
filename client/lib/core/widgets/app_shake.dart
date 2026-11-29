@@ -70,7 +70,7 @@ class _AppShakeState extends State<AppShake>
     if (widget.trigger == old.trigger) return;
 
     if (widget.haptic) HapticFeedback.lightImpact();
-    if (MediaQuery.disableAnimationsOf(context)) return;
+    if (AppMotion.isReducedMotionOf(context)) return;
     _controller.forward(from: 0);
   }
 

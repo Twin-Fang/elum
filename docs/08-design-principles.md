@@ -449,7 +449,7 @@ flowchart LR
 | 모양 | 언제 | 부품 |
 | --- | --- | --- |
 | 창 (가운데) | 한 번 읽고 닫는 안내, 받은 순간, 기다림 | `showElumGuideDialog` + `ElumGuidePanel(placement: dialog)` |
-| 시트 (아래) | 고를 길이 둘 이상 (광고, Pro, 꾸러미) | `showElumGuideSheet` + `ElumGuidePanel(placement: sheet)` |
+| 시트 (아래) | 고를 길이 둘 이상 (광고, Pro, 꾸러미), 단계와 그림이 많은 긴 설명 (보상이 왜 필요한가요, #1550) | `showElumGuideSheet` + `ElumGuidePanel(placement: sheet)` |
 | 홈 안내 카드 | 미리 알림, 닫을 수 있음. 홈에는 한 번에 하나 (우선순위는 `app/home_notice_priority.dart` 한 곳) | `HomeNoticeCard` + `HomeNoticeSlot` |
 | 실패 팝업 | 실패. 에러 코드와 붉은 확인 | `showFailure` (안내 창을 실패에 쓰지 않는다) |
 
@@ -460,6 +460,7 @@ flowchart LR
 3. 제목 옆 표지 (있을 때만): 요금제 칩 `PlanTierChip` 처럼 "누구 기준인지"
 4. 한 줄 설명: 한 문장, 회색
 5. 내용 줄: 표 줄 `ElumGuideRow` (아이콘 타일, 항목, 오른쪽 값), 설명 줄 `ElumGuideNote`, 구분선 `ElumGuideDivider`, 고를 길 칸
+   - 순서가 있는 방법은 번호 단계 줄 `ElumGuideStepRow` (번호 또는 3D 그림 타일 + 번호, 굵은 제목, 회색 설명, 왼쪽 정렬)와 머리글 `ElumGuideSectionLabel` (`core/widgets/elum_guide_steps.dart`, #1550). 설명을 가운데 회색 문단으로 늘어놓지 않는다
 6. 주 버튼 1개: 채운 민트 (`ElumGuideAction`)
 7. 보조: 연한 회색 보조 버튼 (`ElumSecondaryButton`, `Pro 알아보기`, 닫기). 밑줄 글자 링크는 쓰지 않는다 (#1401)
 

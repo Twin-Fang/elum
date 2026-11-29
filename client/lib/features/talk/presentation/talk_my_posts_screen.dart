@@ -69,10 +69,9 @@ class _TalkMyPostsScreenState extends ConsumerState<TalkMyPostsScreen> {
     final l10n = context.l10n;
     final myPosts = ref.watch(talkMyPostsControllerProvider);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: l10n.talkMyPostsTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: switch (myPosts) {
         AsyncData(value: final state) when state.items.isEmpty =>

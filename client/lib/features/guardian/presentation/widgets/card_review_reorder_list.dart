@@ -125,8 +125,8 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
   double get _pad => 25.w;
   double get _ext => (widget.cardWidth + widget.cardGap).w;
 
-  double get _easedZoom => Curves.easeOutCubic.transform(_zoom.value);
-  double get _easedLand => Curves.easeOutCubic.transform(_land.value);
+  double get _easedZoom => AppMotion.decelerate.transform(_zoom.value);
+  double get _easedLand => AppMotion.decelerate.transform(_land.value);
 
   /// 지금 줄이 줄어든 비율. 평소 1, 집으면 [_zoomScale] 까지 줄고 놓으면 1 로 돌아온다.
   double get _scale => _landing
@@ -361,7 +361,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
       _scroll.animateTo(
         math.min(to * _ext, _maxScroll(1)),
         duration: AppMotion.normal,
-        curve: Curves.easeOutCubic,
+        curve: AppMotion.decelerate,
       );
     }
   }

@@ -7,6 +7,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_centered_title_row.dart';
+import '../../../../core/widgets/elum_back_button.dart';
 
 /// 이야기 하위 화면 머리 줄 (시안 1783:7473 · 1860:8458): 뒤로 | 가운데 제목 | (있으면) ⋯ · 공유
 /// 공유가 있으면 양옆 칸을 오른쪽 상자 두 개 폭으로 넓혀 제목을 가운데에 둔다 (⋯ x 313 · 공유 x 349). 남의 글도 ⋯ (댓글 ⋯ 와 같은 메뉴)
@@ -81,12 +82,7 @@ class TalkTopBar extends StatelessWidget {
         // 칸이 상자보다 넓을 수 있어 왼쪽에 붙인다
         leading: Align(
           alignment: Alignment.centerLeft,
-          child: _IconBox(
-            asset: AppAssets.iconBack,
-            semanticLabel: l10n.commonBack,
-            color: null,
-            onTap: (_) => onBackPressed(),
-          ),
+          child: ElumBackButton(onTap: onBackPressed),
         ),
         trailing: Row(
           mainAxisAlignment: MainAxisAlignment.end,
@@ -129,7 +125,7 @@ class _IconBox extends StatelessWidget {
   final String asset;
   final String semanticLabel;
 
-  /// null 이면 SVG 원래 색 (뒤로가기)
+  /// null 이면 SVG 원래 색
   final Color? color;
   final ValueChanged<Rect?> onTap;
   final double boxSize;

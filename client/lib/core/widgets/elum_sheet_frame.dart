@@ -32,15 +32,19 @@ class ElumSheetFrame extends StatelessWidget {
   final String? description;
   final Widget child;
 
-  /// 시안 실측 (시트 윗변 기준): 제목 40 · 제목 > 설명 24 · 머리 > 본문 24 · 바닥 22
-  static const _titleTop = 40.0;
-  static const _menuTop = 32.0;
-  static const _titleToDescription = 24.0;
-  static const _headerToBody = 24.0;
-  static const _bottomGap = 22.0;
+  /// 시트 간격 표준 (앱 모든 바닥 시트, 시트 윗변 기준, 시안 1759:9649 · 1869:8838, design-language §4-5): 손잡이 14 > 제목 40 · 메뉴 32 >
+  /// 제목 > 설명 24 · 머리 > 본문 24 · 본문 > 아래 버튼 [bodyToButton] 40 · 바닥 22 + 홈 표시줄. 좌우 16, 제목 · 설명은 24
+  static const titleTop = 40.0;
+  static const menuTop = 32.0;
+  static const titleToDescription = 24.0;
+  static const headerToBody = 24.0;
+  static const bottomGap = 22.0;
+
+  /// 본문 마지막 칸(입력칸 · 고르기 · 목록) > 시트 아래 주 버튼 (시안 칸 > 버튼 40)
+  static const bodyToButton = 40.0;
 
   /// 제목 · 설명이 본문보다 더 들어가는 폭 (24 - 16)
-  static const _textInset = 8.0;
+  static const textInset = 8.0;
 
   @override
   Widget build(BuildContext context) {
@@ -67,9 +71,9 @@ class ElumSheetFrame extends StatelessWidget {
           child: SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(
               space.md.w,
-              (title == null ? _menuTop : _titleTop).h,
+              (title == null ? menuTop : titleTop).h,
               space.md.w,
-              _bottomGap.h + media.padding.bottom,
+              bottomGap.h + media.padding.bottom,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -80,7 +84,7 @@ class ElumSheetFrame extends StatelessWidget {
                   AppReveal(
                     offset: 8,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: _textInset.w),
+                      padding: EdgeInsets.symmetric(horizontal: textInset.w),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -95,7 +99,7 @@ class ElumSheetFrame extends StatelessWidget {
                             ),
                           ),
                           if (description != null) ...[
-                            SizedBox(height: _titleToDescription.h),
+                            SizedBox(height: titleToDescription.h),
                             Text(
                               // 어절 중간에서 꺾이지 않게
                               keepWords(description, locale: context.appLocale),
@@ -109,7 +113,7 @@ class ElumSheetFrame extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: _headerToBody.h),
+                  SizedBox(height: headerToBody.h),
                 ],
                 AppReveal(
                   delay: const Duration(

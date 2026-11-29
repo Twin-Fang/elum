@@ -167,8 +167,8 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
   /// 놓은 뒤 안착 움직임 (null 이면 끄는 중이거나 쉬는 중)
   _LandingPlan? _landing;
 
-  double get _easedLift => Curves.easeOutCubic.transform(_lift.value);
-  double get _easedLand => Curves.easeOutCubic.transform(_land.value);
+  double get _easedLift => AppMotion.decelerate.transform(_lift.value);
+  double get _easedLand => AppMotion.decelerate.transform(_land.value);
 
   @override
   void initState() {

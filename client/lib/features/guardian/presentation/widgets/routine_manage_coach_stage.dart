@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/coach_mark_overlay.dart';
 import '../../../../core/widgets/coach_mark_step.dart';
+import '../../../../core/widgets/elum_overlay_transition.dart';
 import '../../../../shared/models/action_card.dart';
 import '../../../../shared/models/routine.dart';
 import '../../application/library_entries.dart';
@@ -24,14 +24,13 @@ import 'library_routine_tile.dart';
 class RoutineManageCoachStage extends ConsumerStatefulWidget {
   const RoutineManageCoachStage({super.key});
 
-  /// 루트 내비게이터에 올리는 전체 화면 경로 (부드럽게 나타나고 사라진다)
+  /// 루트 내비게이터에 올리는 전체 화면 경로 (팝업과 같은 시간으로 흐려지며 나타나고 사라진다)
   static Route<void> route() => PageRouteBuilder<void>(
     opaque: true,
-    transitionDuration: AppMotion.normal,
-    reverseTransitionDuration: AppMotion.fast,
+    transitionDuration: ElumOverlayTransition.overlayDuration,
+    reverseTransitionDuration: ElumOverlayTransition.overlayDuration,
     pageBuilder: (_, _, _) => const RoutineManageCoachStage(),
-    transitionsBuilder: (_, animation, _, child) =>
-        FadeTransition(opacity: animation, child: child),
+    transitionsBuilder: ElumOverlayTransition.fade,
   );
 
   @override

@@ -12,8 +12,6 @@ import '../../features/onboarding/presentation/name_screen.dart';
 import '../../features/onboarding/presentation/pin_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/profile/presentation/invite_enter_screen.dart';
-import '../layout/adaptive_page_frame.dart';
-import '../layout/screen_layout_kind.dart';
 import '../widgets/login_scene.dart';
 import 'app_transitions.dart';
 import 'routes.dart';
@@ -22,10 +20,11 @@ import 'routes.dart';
 List<RouteBase> entryRoutes() => [
   GoRoute(
     path: Routes.splash,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      backdrop: SplashPlainBackdrop(),
-      child: SplashScreen(),
+    // 로그아웃 등으로 다시 올 때 맥락이 바뀌므로 fade (첫 실행은 전환 없이 바로 뜸)
+    pageBuilder: (context, state) => fadePage(
+      state,
+      const SplashScreen(),
+      backdrop: const SplashPlainBackdrop(),
     ),
   ),
 
@@ -75,8 +74,14 @@ List<RouteBase> entryRoutes() => [
   // 초대 코드 넣기 — 새로 가입한 보호자가 이룸이 등록 대신 들어온다.
   GoRoute(
     path: Routes.inviteEnter,
-    pageBuilder: (context, state) =>
-        slidePage(state, const InviteEnterScreen()),
+    pageBuilder: (context, state) => slidePage(
+      state,
+      InviteEnterScreen(
+        // 설정에서 연 것만 설정 계열 머리 (온보딩 · 초대 링크는 온보딩 머리)
+        isOpenedFromSettings:
+            state.uri.queryParameters[Routes.inviteEnterFromQuery] == Routes.inviteEnterFromSettingsValue,
+      ),
+    ),
   ),
   GoRoute(
     path: Routes.onboardingImageStyle,
