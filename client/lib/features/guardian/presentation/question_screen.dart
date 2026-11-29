@@ -103,7 +103,6 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
       leave: RoutineLeave.discard,
       onBack: context.popOrHome,
       // 시안(`262:4854`)은 CTA를 y=675에 둔다 — 약관·목표와 같은 자리다.
-      pinCtaToFigmaY: true,
       // 흐름 단계 공통: 답을 고르기 전에도 숨기지 않고 꺼진 모양 (다음 길이 있다는 걸 보임, #1456)
       bottomButton: RoutineFlowNextButton(
         // 시안(262:4854) 그대로다. 보상이 앞으로 옮겨 오면서 이 버튼이
@@ -401,6 +400,10 @@ class _OptionChip extends StatelessWidget {
   /// **직접 추가한 칩에만 준다** — 서버 선택지는 지울 대상이 아니다.
   final VoidCallback? onRemove;
 
+  /// X 누름 여백: 글 > X 4 · X > 칩 끝 8 (시안 자리 그대로). 위아래는 space.sm (칩 높이 거의 전체)
+  static const _removeTapInsetStart = 4.0;
+  static const _removeTapInsetEnd = 8.0;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -416,14 +419,8 @@ class _OptionChip extends StatelessWidget {
           child: AnimatedContainer(
             duration: AppMotion.fast,
             curve: AppMotion.standard,
-            // Figma 실측 padding 10×16.
-            // X가 붙으면 오른쪽 여백을 줄여 X가 그 자리를 대신한다.
-            padding: EdgeInsets.only(
-              left: 16.w,
-              right: (onRemove == null ? 16 : 8).w,
-              top: 10.h,
-              bottom: 10.h,
-            ),
+            // Figma 실측 padding 10×16. 위아래 · 오른쪽 여백은 글과 X 가 각자 가짐 (X 누르는 자리가 칩 높이 전체)
+            padding: EdgeInsets.only(left: 16.w),
             decoration: BoxDecoration(
               color: isSelected ? colors.textPrimary : colors.glassChip,
               borderRadius: BorderRadius.circular(space.cardRadius),
@@ -431,12 +428,14 @@ class _OptionChip extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  label,
-                  style: context.typo.chipLabel.copyWith(color: labelColor),
+                Padding(
+                  padding: EdgeInsets.only(top: 10.h, bottom: 10.h, right: (onRemove == null ? 16 : 0).w),
+                  child: Text(
+                    label,
+                    style: context.typo.chipLabel.copyWith(color: labelColor),
+                  ),
                 ),
-                if (onRemove != null) ...[
-                  SizedBox(width: 4.w),
+                if (onRemove != null)
                   // 칩 안의 X 는 칩과 따로 읽혀야 한다. 이름이 없으면 칩 이름만
                   // 들려 누르면 고르는지 지우는지 알 수 없다.
                   Semantics(
@@ -447,17 +446,20 @@ class _OptionChip extends StatelessWidget {
                       key: ValueKey('remove-$label'),
                       onTap: onRemove,
                       scaleDown: AppPressable.scaleIcon,
-                      child: SvgPicture.asset(
-                        AppAssets.iconClose,
-                        width: 16.w,
-                        height: 16.w,
-                        excludeFromSemantics: true,
-                        colorFilter:
-                            ColorFilter.mode(labelColor, BlendMode.srcIn),
+                      // 아이콘만으로는 터치 영역이 좁아 누르기 어렵다 > 칩 높이 거의 전체 + 좌우 여백까지 누름 (약 28×40)
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(_removeTapInsetStart.w, space.sm.h, _removeTapInsetEnd.w, space.sm.h),
+                        child: SvgPicture.asset(
+                          AppAssets.iconClose,
+                          width: 16.w,
+                          height: 16.w,
+                          excludeFromSemantics: true,
+                          colorFilter:
+                              ColorFilter.mode(labelColor, BlendMode.srcIn),
+                        ),
                       ),
                     ),
                   ),
-                ],
               ],
             ),
           ),

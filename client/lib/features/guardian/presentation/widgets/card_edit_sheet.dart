@@ -8,6 +8,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/credit_cost_label.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_sheet_text_field.dart';
 import '../../data/card_photo.dart';
 import 'card_photo_block.dart';
@@ -119,6 +120,8 @@ class CardEditSheet extends StatefulWidget {
     return showElumSheet<({String title, String description})>(
       context: context,
       barrierColor: context.colors.sheetScrim,
+      // 끌어 내리면 묻지 못하고 글이 사라짐 > 끌기 막고 바깥 누르기 · 뒤로가기는 시트가 물어봄
+      isDraggable: false,
       builder: (_) => sheet,
     );
   }
@@ -167,11 +170,40 @@ class _CardEditSheetState extends State<CardEditSheet>
     Navigator.of(context).pop((title: title, description: description));
   }
 
+  /// 처음 글에서 바뀌었는가 (닫을 때 물어볼지)
+  bool get _hasUnsavedText =>
+      _titleController.text.trim() != widget.initialTitle.trim() ||
+      _descriptionController.text.trim() != widget.initialDescription.trim();
+
+  /// 고친 글이 있는데 닫으려 함: `고친 글을 저장할까요?` > 저장하기(저장 가능할 때) · 저장 안 함 · 바깥 누르면 계속 고치기
+  Future<void> _confirmLeave() async {
+    final l10n = context.l10n;
+    final shouldSave = await showElumDialog<bool>(
+      context: context,
+      title: l10n.cardEditLeaveTitle,
+      actions: [
+        ElumDialogAction(label: l10n.cardEditLeaveDiscard, value: false, tone: ElumDialogTone.neutral),
+        if (_canSave) ElumDialogAction(label: l10n.cardEditLeaveSave, value: true),
+      ],
+    );
+    if (!mounted || shouldSave == null) return;
+    if (shouldSave) {
+      await _save();
+      return;
+    }
+    Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
 
-    return GestureDetector(
+    return PopScope(
+      canPop: !_hasUnsavedText || busy,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: GestureDetector(
       // 빈 곳을 누르면 키보드가 내려간다 — 버튼이 키보드 뒤에 있어 내려야 누를 수 있다
       behavior: HitTestBehavior.opaque,
       onTap: dismissKeyboard,
@@ -206,6 +238,7 @@ class _CardEditSheetState extends State<CardEditSheet>
             ],
           ),
         ),
+      ),
       ),
     );
   }

@@ -118,7 +118,6 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
         RoutineInputGuideSheet.show(context);
       },
       // 다른 단계와 같은 CTA 자리 (y=675), 키보드가 올라오면 바로 위로
-      pinCtaToFigmaY: true,
       shouldFollowKeyboard: true,
       bottomButton: Column(
         mainAxisSize: MainAxisSize.min,

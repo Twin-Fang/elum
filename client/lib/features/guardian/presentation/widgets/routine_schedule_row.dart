@@ -24,7 +24,7 @@ class RoutineScheduleRow extends ConsumerWidget {
 
   final Routine routine;
 
-  /// 줄 높이 — 보상 줄(68)과 같다
+  /// 줄 최소 높이 — 보상 줄(68)과 같다 (큰 글자면 늘어남)
   static const rowHeight = 68.0;
 
   static const rowKey = ValueKey('routine.schedule.row');
@@ -57,11 +57,13 @@ class RoutineScheduleRow extends ConsumerWidget {
       key: rowKey,
       onTap: () => RoutineScheduleSheet.show(context, routine),
       semanticLabel: context.l10n.routineScheduleRowLabel,
-      child: Row(
+      child: IntrinsicHeight(
+        child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
             width: _iconBoxWidth.w,
-            height: rowHeight.h,
+            constraints: BoxConstraints(minHeight: rowHeight.h),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: colors.editChipBg,
@@ -81,8 +83,8 @@ class RoutineScheduleRow extends ConsumerWidget {
           SizedBox(width: _iconToCard.w),
           Expanded(
             child: Container(
-              height: rowHeight.h,
-              padding: EdgeInsets.symmetric(horizontal: _cardPaddingH.w),
+              constraints: BoxConstraints(minHeight: rowHeight.h),
+              padding: EdgeInsets.symmetric(horizontal: _cardPaddingH.w, vertical: space.xs.h),
               decoration: BoxDecoration(
                 color: colors.editChipBg,
                 borderRadius: BorderRadius.circular(space.cardRadius.r),
@@ -93,7 +95,7 @@ class RoutineScheduleRow extends ConsumerWidget {
                     child: LabelWithProBadge(
                       label: Text(
                         label,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: typo.sheetStepTitle.copyWith(
                           color: isOn
@@ -110,6 +112,7 @@ class RoutineScheduleRow extends ConsumerWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }

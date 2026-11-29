@@ -941,7 +941,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineLoadingPrepareTitle => '루미가 내용을\n정리하고 있어요';
 
   @override
-  String get routineLoadingGenerateTitle => '루미가 행동카드를\n만들고 있어요';
+  String get routineLoadingGenerateTitle => '루미가 행동 카드를\n만들고 있어요';
 
   @override
   String get routineStageReviewSituation => '적어 주신 상황을 살펴보고 있어요';
@@ -1235,6 +1235,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get draftRoutinesTitle => '임시저장';
 
   @override
+  String get draftRoutinesDeleteHint => '왼쪽으로 밀거나 길게 누르면 지울 수 있어요';
+
+  @override
   String get draftRoutinesLoadFailedFallback => '임시저장을 불러오지 못했어요';
 
   @override
@@ -1315,7 +1318,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardReviewReorderDone => '완료';
 
   @override
-  String get cardReviewSave => '카드 저장하기';
+  String get cardReviewSave => '저장하기';
+
+  @override
+  String get cardReviewSendToElumi => '이룸이에게 보내기';
 
   @override
   String get routineInputTitle => '오늘은 어떤 준비가\n필요한가요?';
@@ -1519,7 +1525,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '한 장에 행동 하나씩, 카드 $count개를 만들었어요',
+      other: '한 장에 행동 하나씩, 카드 $count장을 만들었어요',
     );
     return '$_temp0';
   }
@@ -1537,7 +1543,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardReviewToolReorder => '순서 변경';
 
   @override
-  String get cardReviewToolEdit => '이 카드 수정';
+  String get cardReviewToolEdit => '이 카드 고치기';
 
   @override
   String get cardReviewToolAdd => '카드 추가';
@@ -1591,7 +1597,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardEditAddTitle => '새로운 카드 추가';
 
   @override
-  String get cardEditTitle => '카드 수정';
+  String get cardEditTitle => '카드 고치기';
+
+  @override
+  String get cardEditLeaveTitle => '고친 글을 저장할까요?';
+
+  @override
+  String get cardEditLeaveDiscard => '저장 안 함';
+
+  @override
+  String get cardEditLeaveSave => '저장하기';
 
   @override
   String get cardEditFieldTitle => '제목';
@@ -1738,13 +1753,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get routineLeaveDraftWhenReadyMessage =>
-      '카드가 다 만들어지면 임시저장에 남아요\n내정보에서 이어서 만들 수 있어요';
+      '카드가 다 만들어지면 임시저장에 남아요\n내 정보에서 이어서 만들 수 있어요';
 
   @override
   String get routineLeaveDraftTitle => '임시저장에 두고 나갈까요?';
 
   @override
-  String get routineLeaveDraftMessage => '내정보의 임시저장에서\n이어서 만들 수 있어요';
+  String get routineLeaveDraftMessage => '내 정보의 임시저장에서\n이어서 만들 수 있어요';
+
+  @override
+  String get routineLeaveDraftSavedToast => '임시저장에 남겨 두었어요';
 
   @override
   String get routineLeaveEditTitle => '저장하지 않고 나갈까요?';
@@ -1768,7 +1786,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineDetailRerun => '일과 다시하기';
 
   @override
-  String get routineDetailEdit => '편집하기';
+  String get routineDetailEdit => '카드 고치기';
+
+  @override
+  String get routineDetailRewardEditLabel => '보상 고치기';
 
   @override
   String routineDetailTodayProgress(int done, int total) {
@@ -2277,38 +2298,38 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineTemplateCategorySelfCare => '생활 습관';
 
   @override
-  String get routineTemplateCategorySelfCareHint => '양치 · 세수 · 옷 입기';
+  String get routineTemplateCategorySelfCareHint => '양치, 세수, 옷 입기';
 
   @override
   String get routineTemplateCategoryDailyFlow => '하루 순서';
 
   @override
   String get routineTemplateCategoryDailyFlowHint =>
-      '아침 준비 · 하교 후 · 잠자리 (여러 일을 차례로)';
+      '아침 준비, 하교 후, 잠자리 (여러 일을 차례로)';
 
   @override
   String get routineTemplateCategoryHousehold => '집안일';
 
   @override
-  String get routineTemplateCategoryHouseholdHint => '방 정리 · 그릇 치우기 · 빨래 개기';
+  String get routineTemplateCategoryHouseholdHint => '방 정리, 그릇 치우기, 빨래 개기';
 
   @override
   String get routineTemplateCategoryCommunity => '바깥 활동';
 
   @override
-  String get routineTemplateCategoryCommunityHint => '버스 타기 · 물건 사기 · 병원 가기';
+  String get routineTemplateCategoryCommunityHint => '버스 타기, 물건 사기, 병원 가기';
 
   @override
   String get routineTemplateCategoryLearning => '공부';
 
   @override
-  String get routineTemplateCategoryLearningHint => '숙제 시작 · 이름 쓰기 · 책 읽기';
+  String get routineTemplateCategoryLearningHint => '숙제 시작, 이름 쓰기, 책 읽기';
 
   @override
-  String get routineTemplateCategoryFeelings => '감정·관계';
+  String get routineTemplateCategoryFeelings => '감정과 관계';
 
   @override
-  String get routineTemplateCategoryFeelingsHint => '감정 카드 · 인사 · 차례 기다리기';
+  String get routineTemplateCategoryFeelingsHint => '감정 카드, 인사, 차례 기다리기';
 
   @override
   String get routineTemplateBrushTeethText => '양치하기';
@@ -2565,7 +2586,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineLibraryEmptyTitle => '아직 만든 일과가 없어요';
 
   @override
-  String get routineLibraryEmptyBody => '아래 + 일과 만들기로 첫 일과를 만들어 보세요';
+  String get routineLibraryEmptyBody => '아래 새로 만들기를 눌러 첫 일과를 만들어 보세요';
 
   @override
   String get routineLibraryLoadFailedFallback => '일과를 불러오지 못했어요';
@@ -2844,7 +2865,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get libraryArrangeRemove => '지우기 또는 묶음 풀기';
 
   @override
-  String get routineGroupEditOrder => '편집';
+  String get routineGroupEditOrder => '순서 바꾸기';
 
   @override
   String get routineLibrarySendOnlyThis => '이 일과만 오늘 보내기';
@@ -2874,7 +2895,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardReviewCoachSaveMessage =>
-      '다 고쳤으면 *카드 저장하기*를 눌러요\n누르면 *바로 이룸이에게* 보내요';
+      '다 고쳤으면 *이룸이에게 보내기*를 눌러요\n누르면 *바로* 이룸이 화면에 나와요';
 
   @override
   String get coachHelpLabel => '사용법 보기';
@@ -4706,10 +4727,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get memoryApplyNow => '지금 적용';
 
   @override
-  String get memoryRuleDelete => '삭제';
+  String get memoryRuleDelete => '지우기';
 
   @override
-  String get memoryRuleEdit => '수정';
+  String get routineMemoryDeleteRuleConfirmTitle => '이 규칙을 지울까요?';
+
+  @override
+  String get memoryRuleEdit => '고치기';
 
   @override
   String memoryEvidenceLine(String routine, int month, int day) {
@@ -4723,10 +4747,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get memoryMenuExport => '파일로 내보내기';
 
   @override
-  String get memoryMenuClear => '메모리 모두 지우기';
+  String get memoryMenuClear => 'AI 메모리 모두 지우기';
 
   @override
-  String get memoryExportFailed => '메모리를 내보내지 못했어요';
+  String get memoryExportFailed => 'AI 메모리를 내보내지 못했어요';
 
   @override
   String get memoryObsTitle => 'AI 메모리';
@@ -4764,20 +4788,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get memoryObsDone => '다음 일과부터 이렇게 만들어요';
 
   @override
-  String memoryObsMore(int count) {
-    return 'AI 메모리에서 $count개 더 보기';
-  }
-
-  @override
   String memoryAppliedPill(int count) {
     return 'AI 메모리 규칙 $count개 적용됨';
   }
 
   @override
-  String get routineMemoryAddSheetTitle => '메모 더하기';
+  String get routineMemoryAddSheetTitle => '규칙 직접 적기';
 
   @override
-  String get routineMemoryEditSheetTitle => '메모 고치기';
+  String get routineMemoryEditSheetTitle => '규칙 고치기';
 
   @override
   String get routineMemoryLineHint => '예: \'씻기\' 대신 \'손 닦기\'라고 써요';
@@ -4786,22 +4805,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineMemorySave => '저장하기';
 
   @override
-  String get routineMemoryDeleteLine => '이 줄 지우기';
+  String get routineMemoryDeleteLine => '이 규칙 지우기';
 
   @override
-  String get routineMemoryClearConfirmTitle => '메모를 모두 지울까요?';
+  String get routineMemoryClearConfirmTitle => 'AI 메모리를 모두 지울까요?';
 
   @override
-  String get routineMemoryClearConfirmMessage => '지운 메모는 되돌릴 수 없어요.';
+  String get routineMemoryClearConfirmMessage => '지운 규칙과 기록은 되돌릴 수 없어요';
 
   @override
   String get routineMemoryClearConfirmAction => '모두 지우기';
 
   @override
-  String get routineMemoryLoadFailed => '메모를 불러오지 못했어요';
+  String get routineMemoryLoadFailed => 'AI 메모리를 불러오지 못했어요';
 
   @override
-  String get routineMemorySaveFailedTitle => '메모를 저장하지 못했어요';
+  String get routineMemorySaveFailedTitle => '규칙을 저장하지 못했어요';
 
   @override
   String get routineMemorySaveFailedFallback => '잠시 뒤 다시 해 주세요.';
@@ -4825,7 +4844,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proOnlyFreeAlternativeCardSplit => '지금은 카드를 직접 추가해서 나눌 수 있어요';
 
   @override
-  String get proOnlyFreeAlternativeCardExport => '지금은 기본 디자인으로 인쇄할 수 있어요';
+  String get proOnlyFreeAlternativeCardExport => '지금은 기본 디자인으로 저장할 수 있어요';
 
   @override
   String get proTeaserWeeklyReportBenefit => '한 주 동안 해낸 일과를 한 장으로 정리해 보낼 수 있어요';
@@ -5620,7 +5639,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todayRoutineEmptyTodayTitle => '오늘 보낸 일과가 없어요';
 
   @override
-  String get todayRoutineEmptyTodayBody => '만들어 둔 일과를 일과관리에서 바로 보낼 수 있어요';
+  String get todayRoutineEmptyTodayBody => '만들어 둔 일과를 일과 관리에서 바로 보낼 수 있어요';
 
   @override
   String get notificationEmptyBody => '이룸이가 일과를 끝내면 여기로 알려 드려요';
@@ -5935,7 +5954,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String guardianHomeElumiTodayProgressSemantics(int done, int total) {
-    return '이룸이가 오늘 일과 $total개 중 $done개를 마쳤어요. 누르면 이룸이 화면으로 가요';
+    return '이룸이가 오늘 일과 $total개 중 $done개를 마쳤어요. 누르면 지금 할 일과를 자세히 봐요';
   }
 
   @override

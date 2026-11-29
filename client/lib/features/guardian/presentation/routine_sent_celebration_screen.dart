@@ -16,7 +16,7 @@ import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../link/application/linked_device_check.dart';
 import '../../notification/application/push_permission_prompt.dart';
-import 'memory/routine_memory_observation_sheet.dart';
+import '../application/memory_observation_notice.dart';
 
 /// 첫 일과 보내기 축하: 그림 튐 > 빛 > `이룸이 기기로 보냈어요` > 한 줄 > `이룸이 화면에서 보기` > (기기 없음) 기기 연결하기 > `홈으로`
 /// 이룸이 화면에서 보기는 연결 여부와 무관 (한 기기로 쓰는 보호자도 바로 건네 줌, 돌아올 땐 비밀암호)
@@ -27,15 +27,17 @@ class RoutineSentCelebrationScreen extends ConsumerWidget {
   /// 보낸 일과 id (홈으로 갈 때 AI 메모 확인용, 일과관리에서 보냈으면 null)
   final String? routineId;
 
-  /// 홈으로: 미뤄 둔 알림 권한 안내 · AI 메모 확인을 홈 위에서 (축하 위에 시트가 겹치지 않게)
+  /// 홈으로: 미뤄 둔 알림 권한 안내(시트)는 홈 위에서, AI 메모리 질문은 홈 안내 카드로 (시트 하나만)
   void _goHome(BuildContext context, WidgetRef ref) {
     final rootContext = Navigator.of(context, rootNavigator: true).context;
     final pushPermissionPrompt = ref.read(pushPermissionPromptProvider);
+    final memoryObservationNotice = ref.read(memoryObservationNoticeProvider.notifier);
     context.go(Routes.guardian);
     // 맨 위 네비게이터는 이 화면보다 오래 살고, 두 함수 모두 mounted 를 다시 확인함
     unawaited(pushPermissionPrompt.maybeAsk(rootContext));
     final sentRoutineId = routineId;
-    if (sentRoutineId != null) unawaited(showMemoryObservationsAfterSend(rootContext, sentRoutineId));
+    // AI 메모리 질문은 시트가 아니라 홈 안내 카드 한 장 (알림 권한 안내와 겹치지 않게)
+    if (sentRoutineId != null) unawaited(memoryObservationNotice.watchAfterSend(sentRoutineId));
   }
 
   /// 기기 연결: 연결 화면에서 돌아오면 상태를 다시 받아 다음 행동을 바꿈

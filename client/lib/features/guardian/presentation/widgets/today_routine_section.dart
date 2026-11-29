@@ -14,6 +14,7 @@ import '../../../child/application/child_routine_notifier.dart';
 import '../../application/home_coach_notifier.dart';
 import '../../application/routine_notifier.dart';
 import '../../../../shared/models/routine.dart';
+import 'elumi_today_progress_pill.dart';
 import 'empty_routines.dart';
 import 'grey_tile_shell.dart';
 import 'routine_loading_tile.dart';
@@ -251,8 +252,16 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
     _edit(routine);
   }
 
+  /// 진행 칩: 아직 다 안 끝낸 첫 일과 (다 끝냈으면 첫 일과) 상세 열기
+  void _openCurrentRoutine() {
+    final routines = _applyOrder(ref.read(homeRoutinesProvider));
+    final current = routines.where((routine) => !_isFinished(routine)).firstOrNull ?? routines.firstOrNull;
+    if (current != null) _selectOrOpenSheet(current);
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(elumiTodayProgressTapCountProvider, (_, _) => _openCurrentRoutine());
     final routines = _applyOrder(ref.watch(homeRoutinesProvider));
 
     if (routines.isEmpty) {
@@ -413,7 +422,8 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
                   (isDemoSwipeOpen && routine.id == coachId),
               onOpenChanged: (open) =>
                   setState(() => _openId = open ? routine.id : null),
-              onDelete: () => _delete(routine),
+              // 이룸이가 시작한 일과는 수정만 (서버가 지우지 않음, 누른 뒤 거절 안내 대신 처음부터 안 보임)
+              onDelete: _hasStarted(routine) ? null : () => _delete(routine),
               onEdit: () => _edit(routine),
               child: RoutineSummaryTile(
                 routine: routine,

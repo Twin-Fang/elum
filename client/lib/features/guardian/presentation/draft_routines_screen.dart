@@ -7,6 +7,7 @@ import '../../ads/presentation/ad_bottom_strip_slot.dart';
 import '../../../core/config/ad_ids.dart';
 import '../../../core/l10n/content_locale.dart';
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_error_view.dart';
@@ -25,7 +26,6 @@ import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/assets/app_assets.dart';
-import '../../../core/theme/app_motion.dart';
 
 /// 임시저장 — 만들다 만 일과를 이어서 만든다 (Figma `설정_임시저장` 1045:4910 ·
 /// 밀어서 삭제 `설정_임시저장_삭제` 1274:9262).
@@ -109,11 +109,18 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                     )
                   : ListView.separated(
                       padding: EdgeInsets.only(bottom: space.xl),
-                      itemCount: list.length,
+                      // 첫 줄은 지우는 법 안내 (밀기 · 길게 누르기가 숨은 동작이라)
+                      itemCount: list.length + 1,
                       // 시안 — 줄과 줄 사이 8 (131 + 68 → 207)
                       separatorBuilder: (_, _) => SizedBox(height: 8.h),
                       itemBuilder: (context, i) {
-                        final routine = list[i];
+                        if (i == 0) {
+                          return Text(
+                            context.l10n.draftRoutinesDeleteHint,
+                            style: context.typo.creditBody.copyWith(color: context.colors.textSecondary),
+                          );
+                        }
+                        final routine = list[i - 1];
                         return RoutineSwipeActions(
                           isOpen: _openId == routine.id,
                           onOpenChanged: (open) => setState(
@@ -133,6 +140,8 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                             onTap: () => _openId == routine.id
                                 ? setState(() => _openId = null)
                                 : _resume(context, ref, routine),
+                            // 길게 누르면 지우기 확인 (밀기를 모르는 보호자 길)
+                            onLongPress: () => _delete(routine),
                           ),
                         );
                       },
@@ -207,12 +216,14 @@ class _DraftTile extends StatelessWidget {
   const _DraftTile({
     required this.routine,
     required this.onTap,
+    required this.onLongPress,
     this.highlighted = false,
     this.deleting = false,
   });
 
   final Routine routine;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
 
   /// 서버에서 지우는 중이다. 누를 수 없고 `이어서` 자리에 스피너가 선다.
   final bool deleting;
@@ -220,7 +231,7 @@ class _DraftTile extends StatelessWidget {
   /// 밀려 열려 있다. 줄이 한 단계 어두워진다 (`#D7D3D1`).
   final bool highlighted;
 
-  /// Figma 실측 — 줄 높이 68 · 글 왼쪽 18 · 제목과 보상 줄 8.
+  /// Figma 실측 — 줄 최소 높이 68 · 글 왼쪽 18 · 제목과 보상 줄 8.
   /// 글 두 줄(16+8+13)이 68 한가운데 서면 제목 윗변이 시안 y=16 이다.
   static const _height = 68.0;
   static const _padLeft = 18.0;
@@ -251,10 +262,13 @@ class _DraftTile extends StatelessWidget {
 
     return AppPressable(
       onTap: deleting ? null : onTap,
+      onLongPress: deleting ? null : onLongPress,
       scaleDown: AppPressable.scaleCard,
       child: AnimatedContainer(
         duration: AppMotion.instant,
-        height: _height.h,
+        // 최소 68 (큰 글자면 늘어남)
+        constraints: BoxConstraints(minHeight: _height.h),
+        padding: EdgeInsets.symmetric(vertical: space.xs.h),
         decoration: BoxDecoration(
           color: highlighted ? colors.routineTileSwiped : colors.routineTileBg,
           borderRadius: BorderRadius.circular(space.cardRadius),

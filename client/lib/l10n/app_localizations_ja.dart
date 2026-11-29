@@ -1226,6 +1226,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get draftRoutinesTitle => '下書き';
 
   @override
+  String get draftRoutinesDeleteHint => '左にスワイプするか長押しで削除できます';
+
+  @override
   String get draftRoutinesLoadFailedFallback => '下書きを読み込めませんでした';
 
   @override
@@ -1305,7 +1308,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardReviewReorderDone => '完了';
 
   @override
-  String get cardReviewSave => 'カードを保存する';
+  String get cardReviewSave => '保存する';
+
+  @override
+  String get cardReviewSendToElumi => 'Elumiに送る';
 
   @override
   String get routineInputTitle => '今日はどんな準備が\n必要ですか？';
@@ -1587,6 +1593,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardEditTitle => 'カードを編集';
 
   @override
+  String get cardEditLeaveTitle => '直した内容を保存しますか？';
+
+  @override
+  String get cardEditLeaveDiscard => '保存しない';
+
+  @override
+  String get cardEditLeaveSave => '保存する';
+
+  @override
   String get cardEditFieldTitle => 'タイトル';
 
   @override
@@ -1740,6 +1755,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineLeaveDraftMessage => 'マイ情報の下書きから\n続きを作れます';
 
   @override
+  String get routineLeaveDraftSavedToast => '下書きに残しました';
+
+  @override
   String get routineLeaveEditTitle => '保存せずに出ますか？';
 
   @override
@@ -1762,6 +1780,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get routineDetailEdit => '編集する';
+
+  @override
+  String get routineDetailRewardEditLabel => 'ごほうびを直す';
 
   @override
   String routineDetailTodayProgress(int done, int total) {
@@ -2859,7 +2880,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardReviewCoachSaveMessage =>
-      '直し終わったら*カードを保存*をタップ\nタップすると*すぐElumiへ*送ります';
+      '直し終わったら*Elumiに送る*をタップ\nタップすると*すぐ*Elumiの画面に出ます';
 
   @override
   String get coachHelpLabel => '使い方を見る';
@@ -4687,6 +4708,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get memoryRuleDelete => '削除';
 
   @override
+  String get routineMemoryDeleteRuleConfirmTitle => 'このルールを削除しますか？';
+
+  @override
   String get memoryRuleEdit => '編集';
 
   @override
@@ -4740,11 +4764,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get memoryObsDone => '次の日課からこのように作ります';
-
-  @override
-  String memoryObsMore(int count) {
-    return 'AIメモリーでさらに$count個見る';
-  }
 
   @override
   String memoryAppliedPill(int count) {
@@ -4803,7 +4822,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proOnlyFreeAlternativeCardSplit => '今はカードを自分で足して分けられます';
 
   @override
-  String get proOnlyFreeAlternativeCardExport => '今は基本のデザインで印刷できます';
+  String get proOnlyFreeAlternativeCardExport => '今は基本のデザインで保存できます';
 
   @override
   String get proTeaserWeeklyReportBenefit => '1週間でできた日課を1枚にまとめて送れます';

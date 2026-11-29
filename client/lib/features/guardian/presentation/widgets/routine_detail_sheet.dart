@@ -150,9 +150,6 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
   /// 단계가 많으면 지금처럼 목록이 안에서 스크롤된다.
   static const _heightRatio = 0.72;
 
-  /// 떠 있는 버튼 뒤 그라데이션 높이 (시안 1274:8309, 시트 바닥에서 위로)
-  static const _buttonFadeHeight = 138.0;
-
   /// 지금 끌고 있는 줄. 끌기가 시작되면 그 줄은 목록에서 빠지고 시트 위에 뜬
   /// 사본으로 다시 그려지는데, 들린 상태를 넘겨주지 않으면 잡았다 놓는 사이에
   /// 그림자가 한 번 꺼졌다 켜진다.
@@ -168,6 +165,10 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
   /// 지난 일과는 원래 고치지 않는다([RoutineDetailSheet.isPast]). 다 끝낸 일과도 같다.
   bool get _canEdit =>
       !widget.isPast && !widget.isFinished && widget.routine.isEditableByMe;
+
+  /// 보상 줄에서 고치기로 갈 수 있는가: 일과관리 원본은 내가 만든 것, 오늘 일과는 [_canEdit]
+  bool get _canOpenEditFromRows =>
+      widget.isLibrary ? widget.routine.isEditableByMe : _canEdit;
 
   /// 버튼 결과 전달: 화면 칸이면 받는 쪽에, 시트면 닫으며 돌려줌
   void _finish(RoutineSheetAction action) {
@@ -233,7 +234,11 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
   /// 보상 줄 + (일과관리 원본) 요일·시각 줄 + (숨김) 알림 줄
   Widget _buildSettingRows() => Column(
     children: [
-      RoutineDetailRewardRow(routine: widget.routine),
+      // 고칠 수 있는 일과면 보상 줄도 눌림 > 아래 고치기 버튼과 같은 길 (보기만 하는 일과는 `>` 없음)
+      RoutineDetailRewardRow(
+        routine: widget.routine,
+        onTap: _canOpenEditFromRows ? () => _finish(RoutineSheetAction.edit) : null,
+      ),
       // 요일·시각 반복 (#782): 일과관리 원본만, Pro 이거나 정해 둔 예약이 있을 때 (멈춤 안내)
       if (widget.isLibrary && ref.watch(canShowRoutineScheduleProvider)) ...[
         SizedBox(height: 8.h),
@@ -247,18 +252,40 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
     ],
   );
 
+  /// 아래 버튼: 일과관리 원본 `카드 고치기` · `오늘 보내기`, 지난 일과 `다시하기`, 오늘 일과 `편집하기` (끝낸 일과는 꺼짐)
+  Widget _buildBottomAction(BuildContext context) {
+    if (widget.isLibrary) {
+      return _LibraryActions(
+        isEditable: widget.routine.isEditableByMe,
+        isInGroup: widget.isInGroup,
+        onAction: _finish,
+      );
+    }
+    final l10n = context.l10n;
+    return ElumButton(
+      label: widget.isPast
+          ? l10n.routineDetailRerun
+          : _finishedToday
+          ? l10n.routineDetailFinishedToday
+          : l10n.routineDetailEdit,
+      labelStyle: context.typo.sheetActionLabel,
+      // 다 끝낸 오늘 일과는 눌리지 않는다. 지난 일과의 `다시하기`는 그대로 둔다.
+      onPressed: _finishedToday
+          ? null
+          : () => _finish(widget.isPast ? RoutineSheetAction.rerun : RoutineSheetAction.edit),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final space = context.space;
-    final typo = context.typo;
     final height = MediaQuery.sizeOf(context).height * _heightRatio;
 
-    // 떠 있는 버튼 자리. 시안(963:4448) 버튼은 y492~558 이고 시트가 614 라
+    // 아래 버튼 칸 바닥 여백. 시안(963:4448) 버튼은 y492~558 이고 시트가 614 라
     // **아래가 56**이다. 안전영역을 더하지 않는다 — 시트가 이미 화면 바닥까지
     // 내려와 있고 시안의 56 안에 홈 인디케이터 자리가 들어 있다.
     final buttonBottom = 56.h;
-    final buttonHeight = 66.h;
 
     return ElumSheetSurface(
       height: height,
@@ -269,12 +296,8 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
       // 때문에, 자르지 않으면 그 사각형이 둥근 모서리를 덮어 상단이 각져 보인다.
       // 시안(`980:4891`)은 헤더 배경 자체에 `[20,20,0,0]`을 준다.
       clipBehavior: Clip.antiAlias,
-      // **버튼은 목록 위에 떠 있다**. 버튼 칸을 따로 자르면
-      // 목록이 버튼 위에서 끝난다. 시안은 버튼을 시트 바닥 위에 띄우고
-      // 목록이 그 뒤로 지나가게 그렸다.
-      child: Stack(
-        children: [
-          Column(
+      // 머리 > 목록(스크롤) > 아래 버튼 칸(불투명). 목록은 버튼 위에서 끝남 (버튼 뒤 비침 없음, #1458)
+      child: Column(
             children: [
               // --- 고정: 핸들바 + 제목 (덤프의 `스크롤 시 fix 영역`) ---
               RoutineDetailHeader(
@@ -410,77 +433,24 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
                           ],
                         ),
                       ),
-                      // 아래 여백은 떠 있는 버튼 높이만큼 더 준다. 끝까지 스크롤했을 때 마지막 단계가 버튼에 가리면 안 된다
-                      SliverToBoxAdapter(
-                        child: SizedBox(
-                          height: buttonBottom + buttonHeight + space.md,
-                        ),
-                      ),
+                      SliverToBoxAdapter(child: SizedBox(height: space.md.h)),
                     ],
                   ),
                 ),
               ),
-            ],
-          ),
 
-          // --- 떠 있는: 편집하기 · 다시하기 (목록이 길어져도 밀려나지 않는다) ---
-          // 남이 만든 일과는 버튼이 없다 — 편집하기를 눌러도 서버가 403 으로 막는다.
-          // 일과관리 원본은 남이 만든 것이어도 보낼 수 있어 버튼을 둔다
-          if (widget.isLibrary ||
-              widget.isPast ||
-              widget.routine.isEditableByMe) ...[
-            // 버튼 뒤 배경 (시안 1274:8309): 시트 바닥 138, 투명 > 시트 배경색.
-            // 버튼 뒤로 지나가는 목록 글자가 버튼과 겹쳐 읽히지 않게 흐린다. 터치는 목록으로 통과
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: _buttonFadeHeight.h,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        colors.background.withValues(alpha: 0),
-                        colors.background,
-                      ],
-                    ),
+              // --- 아래 버튼 칸: 편집하기 · 다시하기 · (일과관리) 카드 고치기 · 오늘 보내기 ---
+              // 남이 만든 일과는 버튼이 없다 — 편집하기를 눌러도 서버가 403 으로 막는다.
+              // 일과관리 원본은 남이 만든 것이어도 보낼 수 있어 버튼을 둔다
+              if (widget.isLibrary || widget.isPast || widget.routine.isEditableByMe)
+                ColoredBox(
+                  color: colors.background,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(16.w, space.sm.h, 16.w, buttonBottom),
+                    child: _buildBottomAction(context),
                   ),
                 ),
-              ),
-            ),
-            Positioned(
-              left: 16.w,
-              right: 16.w,
-              bottom: buttonBottom,
-              height: buttonHeight,
-              child: widget.isLibrary
-                  ? _LibraryActions(
-                      isEditable: widget.routine.isEditableByMe,
-                      isInGroup: widget.isInGroup,
-                      onAction: _finish,
-                    )
-                  : ElumButton(
-                      label: widget.isPast
-                          ? context.l10n.routineDetailRerun
-                          : _finishedToday
-                          ? context.l10n.routineDetailFinishedToday
-                          : context.l10n.routineDetailEdit,
-                      labelStyle: typo.sheetActionLabel,
-                      // 다 끝낸 오늘 일과는 눌리지 않는다. 지난 일과의 `다시하기`는 그대로 둔다.
-                      onPressed: _finishedToday
-                          ? null
-                          : () => _finish(
-                              widget.isPast
-                                  ? RoutineSheetAction.rerun
-                                  : RoutineSheetAction.edit,
-                            ),
-                    ),
-            ),
-          ],
-        ],
+            ],
       ),
     );
   }
@@ -503,7 +473,7 @@ class _StepItemKey extends GlobalObjectKey {
   int get hashCode => Object.hash(id, sheet);
 }
 
-/// 일과관리 원본의 아래 버튼 두 개: `카드 고치기`(보조, 웜그레이 + 남색 글) · 사이 4 · `오늘 보내기`(주)
+/// 일과관리 원본의 아래 버튼 두 개: `카드 고치기`(보조, 웜그레이 + 남색 글) · 사이 8 · `오늘 보내기`(주)
 ///
 /// 남이 만든 원본은 고치지 못하므로 보내기 하나만 둔다 — 보내기는 누구나 할 수 있다.
 class _LibraryActions extends StatelessWidget {
@@ -512,9 +482,6 @@ class _LibraryActions extends StatelessWidget {
   final bool isEditable;
   final bool isInGroup;
   final ValueChanged<RoutineSheetAction> onAction;
-
-  /// 두 버튼 사이 (시트 버튼 둘 결)
-  static const _buttonGap = 4.0;
 
   @override
   Widget build(BuildContext context) {
@@ -540,7 +507,7 @@ class _LibraryActions extends StatelessWidget {
             onPressed: () => onAction(RoutineSheetAction.edit),
           ),
         ),
-        SizedBox(width: _buttonGap.w),
+        SizedBox(width: context.space.xs.w),
         Expanded(flex: 3, child: sendButton),
       ],
     );

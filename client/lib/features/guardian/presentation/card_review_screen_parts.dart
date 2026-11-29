@@ -6,8 +6,11 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
   Widget _buildSaveButton() => KeyedSubtree(
     key: _coachKeys.save,
     child: ElumButton(
+      // 임시저장(아직 안 보냄)은 `이룸이에게 보내기`, 이미 보낸 일과 고치기는 `저장하기`
       label: _reorderMode
           ? context.l10n.cardReviewReorderDone
+          : _isDraftRoutine
+          ? context.l10n.cardReviewSendToElumi
           : context.l10n.cardReviewSave,
       onPressed: _reorderMode ? _finishReorder : _save,
       loading: busy,
@@ -18,6 +21,10 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
       },
     ),
   );
+
+  /// 아직 보내지 않은 임시저장 일과인가 (저장하면 바로 이룸이에게 감)
+  bool get _isDraftRoutine =>
+      ref.watch(routineFlowProvider).routine?.status == _CardReviewScreenState._draftStatus;
 
   /// 제목 · 안내 + (AI 메모리 규칙이 적용됐으면) 작은 알약
   Widget _buildHeadingBlock(Routine? routine) {
@@ -77,12 +84,15 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
               ? () => _confirmRemove(cards[index])
               : null,
         );
-        // 카드가 도착하면 한 장씩 톡 튀어나옴 (처음 그려질 때 한 번)
-        final card = AppPopIn(
-          key: ValueKey('pop-${cards[index].id}'),
-          delay: AppMotion.staggerDelayOf(index),
-          child: cardBody,
-        );
+        // 카드가 도착하면 한 장씩 톡 튀어나옴 (카드마다 처음 한 번, 넘겨 다시 그려질 때는 그대로)
+        final isFirstAppearance = _poppedCardIds.add(cards[index].id);
+        final card = isFirstAppearance
+            ? AppPopIn(
+                key: ValueKey('pop-${cards[index].id}'),
+                delay: AppMotion.staggerDelayOf(index),
+                child: cardBody,
+              )
+            : cardBody;
         return Padding(
           padding: EdgeInsets.symmetric(
             horizontal: (CardReviewScreen._cardGap / 2).w,
@@ -143,6 +153,7 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
     // 홈으로 가면 이 화면이 사라지므로 맨 위 네비게이터 컨텍스트와 안내 객체를 먼저 잡는다
     final rootContext = Navigator.of(context, rootNavigator: true).context;
     final pushPermissionPrompt = ref.read(pushPermissionPromptProvider);
+    final memoryObservationNotice = ref.read(memoryObservationNoticeProvider.notifier);
     final messenger = ScaffoldMessenger.maybeOf(context);
     final sentMessage = context.l10n.routineSentTitle;
     context.go(Routes.guardian);
@@ -152,9 +163,8 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
     // 맨 위 네비게이터는 이 화면보다 오래 살고, maybeAsk 가 mounted 를 다시 확인함
     // ignore: use_build_context_synchronously
     unawaited(pushPermissionPrompt.maybeAsk(rootContext));
-    // 고쳐서 보냈으면 AI 메모리가 찾은 수정을 물어봄 (Pro + 켜짐일 때만, 실패해도 조용히)
-    // ignore: use_build_context_synchronously
-    if (savedRoutineId != null) unawaited(showMemoryObservationsAfterSend(rootContext, savedRoutineId));
+    // 고쳐서 보냈으면 AI 메모리가 찾은 수정을 홈 안내 카드로 물어봄 (Pro + 켜짐일 때만)
+    if (savedRoutineId != null) unawaited(memoryObservationNotice.watchAfterSend(savedRoutineId));
   }
 
   /// 도구 줄: 순서 변경 · 이 카드 수정 · 카드 추가 · (예약). 크기는 폰 · 태블릿 세로 · 가로

@@ -35,6 +35,8 @@ Future<GroupSheetResult?> showRoutineGroupSheet(
 }) {
   return showElumSheet<GroupSheetResult>(
     context: context,
+    // 가로 태블릿은 일과 상세와 같은 옆 패널 (바닥 시트가 가운데 따로 뜨지 않게)
+    isSidePanelOnWideTablet: true,
     builder: (_) =>
         _RoutineGroupSheet(groupId: groupId, startsEditing: startsEditing),
   );
@@ -119,9 +121,6 @@ class _RoutineGroupSheetState extends ConsumerState<_RoutineGroupSheet> {
   /// 왼쪽 번호 칸 폭 · 번호 칸 ↔ 카드
   static const _badgeWidth = 40.0;
   static const _badgeToCard = 4.0;
-
-  /// 아래 두 버튼 사이 (시트 버튼 둘 결)
-  static const _buttonGap = 4.0;
 
   void _close(GroupSheetAction action, [Routine? routine]) =>
       Navigator.of(context).pop((action: action, routine: routine));
@@ -347,7 +346,7 @@ class _RoutineGroupSheetState extends ConsumerState<_RoutineGroupSheet> {
           ),
         ),
         SizedBox(height: space.sm.h),
-        // 일과 넣기(보조, 웜그레이 + 남색 글) · 사이 4 · 오늘 보내기
+        // 일과 넣기(보조, 웜그레이 + 남색 글) · 사이 8 · 오늘 보내기
         Row(
           children: [
             Expanded(
@@ -361,7 +360,7 @@ class _RoutineGroupSheetState extends ConsumerState<_RoutineGroupSheet> {
                     : () => _close(GroupSheetAction.addRoutines),
               ),
             ),
-            SizedBox(width: _buttonGap.w),
+            SizedBox(width: space.xs.w),
             Expanded(
               flex: 3,
               child: ElumButton(

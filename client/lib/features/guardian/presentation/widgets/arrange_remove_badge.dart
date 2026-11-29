@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/min_tap_target.dart';
 
 /// 정리 상태의 ⊖ (회색 원 + 흰 −): 일과관리 격자와 묶음 열기가 같은 모양을 쓴다 (시안)
 class ArrangeRemoveBadge extends StatelessWidget {
@@ -22,6 +23,9 @@ class ArrangeRemoveBadge extends StatelessWidget {
   static const size = 22.0;
   static const _iconSize = 16.0;
 
+  /// 원 둘레 누름 여백: 누르는 자리 44 (보이는 원은 22 그대로). 놓는 쪽은 이만큼 바깥으로 당겨 둠
+  static const touchPadding = (MinTapTarget.minimumSize - size) / 2;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -29,7 +33,9 @@ class ArrangeRemoveBadge extends StatelessWidget {
       onTap: onTap,
       scaleDown: AppPressable.scaleIcon,
       semanticLabel: semanticLabel,
-      child: Container(
+      child: Padding(
+        padding: EdgeInsets.all(touchPadding.w),
+        child: Container(
         width: size.w,
         height: size.w,
         decoration: BoxDecoration(
@@ -44,6 +50,7 @@ class ArrangeRemoveBadge extends StatelessWidget {
           excludeFromSemantics: true,
           colorFilter: ColorFilter.mode(colors.surface, BlendMode.srcIn),
         ),
+      ),
       ),
     );
   }

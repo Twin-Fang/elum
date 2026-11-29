@@ -296,7 +296,6 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
         leave: RoutineLeave.discard,
         // 버튼은 다른 흐름 화면처럼 시안 자리(y=675)에 고정한다.
         // 크레딧 부족·진행 중·동결은 다시 해도 같다 — 홈으로가 주 버튼이다.
-        pinCtaToFigmaY: true,
         bottomButton: ElumButton(
           label: needsBetterInput
               ? context.l10n.routineLoadingEditInput

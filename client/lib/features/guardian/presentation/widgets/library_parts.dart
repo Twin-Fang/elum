@@ -65,7 +65,7 @@ class LibraryManageHeader extends ConsumerWidget {
             ),
           ),
         ),
-        SizedBox(width: space.xs.w),
+        // `?` 누름 영역 40 안에 그림 둘레 10 이 있어 따로 띄우지 않음
         CoachHelpButton(
           onTap: () => ref
               .read(routineManageCoachProvider.notifier)
@@ -154,10 +154,14 @@ class CreateRoutineFab extends StatelessWidget {
   const CreateRoutineFab({
     required this.isBusy,
     required this.onTap,
+    this.isLoading = false,
     this.isArranging = false,
   });
 
   final bool isBusy;
+
+  /// 이 버튼이 시작한 일(새 일과 크레딧 확인)을 기다리는 중
+  final bool isLoading;
   final VoidCallback onTap;
 
   /// 정리 상태면 `+ 새로 만들기` 대신 `완료`가 된다 (#837)
@@ -171,14 +175,14 @@ class CreateRoutineFab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconSize = ElumFloatingPillButton.iconSize.w;
     return ElumFloatingPillButton(
       label: isArranging
           ? context.l10n.libraryArrangeDone
           : context.l10n.routineLibraryCreate,
+      // 동작 중에는 눌리지 않음. 스피너는 만들기 확인 중일 때만 (다른 동작의 바쁨 표시는 목록 위)
       onTap: isBusy ? null : onTap,
-      leading: isBusy
-          ? ElumSpinner(size: iconSize, color: context.colors.buttonEnabledText)
+      leading: isLoading
+          ? ElumSpinner(size: ElumFloatingPillButton.iconSize.w, color: context.colors.buttonEnabledText)
           : isArranging
           ? null
           : const ElumFloatingPillPlusIcon(),

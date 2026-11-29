@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
+import '../../../../core/widgets/elum_toast.dart';
 import 'aurora_background.dart';
 import 'routine_flow_backdrop.dart';
 import '../../application/routine_providers.dart';
@@ -31,18 +32,20 @@ class RoutineFlowScaffold extends ConsumerWidget {
     required this.child,
     this.onBack,
     this.bottomButton,
-    this.pinCtaToFigmaY = false,
     this.aurora = AuroraTone.input,
     this.leave,
     this.backLeavesFlow = false,
     this.belowButton,
     this.topBar,
     this.showDraftAction = false,
-    this.bottomFigmaInset,
     this.onHelp,
     this.shouldIgnoreSystemBack = false,
     this.shouldFollowKeyboard = false,
+    this.isHomeVisible = true,
   });
+
+  /// 상단바 홈을 그리는가. 카드 확인은 임시저장 그림 버튼과 같은 길이라 홈을 빼고 하나만 둠
+  final bool isHomeVisible;
 
   final Widget child;
 
@@ -52,12 +55,6 @@ class RoutineFlowScaffold extends ConsumerWidget {
   /// 하단 고정 CTA. 로딩 화면에는 없다.
   final Widget? bottomButton;
 
-  /// CTA를 **시안 자리(y=675)에 고정**할지.
-  ///
-  /// 기본은 화면 바닥에 붙인다 — 카드확인처럼 내용이 길어 CTA가 아래로 내려오는
-  /// 화면이 그렇다. 추가질문(`262:4854`)은 시안이 `y=675`로, 약관·목표와 같은
-  /// 앱 표준 자리다. 바닥에 붙여 두어 **66 아래**에 있었다.
-  final bool pinCtaToFigmaY;
 
   /// 배경 글로우의 색. **Figma에 Gradient가 없는 화면은 [AuroraTone.none]으로 끈다.**
   ///
@@ -79,21 +76,11 @@ class RoutineFlowScaffold extends ConsumerWidget {
 
   /// 상단바 오른쪽에 `임시저장` 을 둔다 (시안 1173:5589).
   ///
-  /// 누르면 홈 버튼과 같다 — [leave] 로 묻고 나간다. 임시저장은 이미 서버에 남아 있어
+  /// 누르면 홈 버튼과 같다 — [leave] 로 나간다 (임시저장 일과는 묻지 않고 토스트). 임시저장은 이미 서버에 남아 있어
   /// 저장 동작이 따로 없고, 그래서 나가기와 같은 길로 보낸다.
   final bool showDraftAction;
 
-  /// CTA 아래 여백을 **프레임 바닥(852)에서** 잰 값으로 준다. null 이면 기본 여백이다.
-  ///
-  /// 카드확인(시안 1173:5541)은 저장 버튼이 y=730~796 이라 바닥에서 56 이다.
-  /// `pinCtaToFigmaY` 는 CTA 윗변을 고정하지만 이 화면은 내용이 길어 **바닥 기준**이 맞다.
-  /// 기기 홈 인디케이터만큼은 뺀다(안전영역이 이미 그만큼 먹었다).
-  final double? bottomFigmaInset;
-
-  /// CTA **아래**에 붙는 빠져나가는 길 (`나중에 할게요`). [ElumScaffold]와 같은 자리다.
-  ///
-  /// [pinCtaToFigmaY]와 함께 쓰면 CTA는 시안 자리(y=675)에 그대로 서고, 이 줄이
-  /// 그 아래 24(y=765)에 붙는다.
+  /// CTA **아래**에 붙는 빠져나가는 길 (`나중에 할게요`). [ElumScaffold]와 같은 자리 (CTA 아래 12, 마지막 버튼 아래 22)
   final Widget? belowButton;
 
   /// 상단바 `?` (사용법 다시 보기). null 이면 없다
@@ -110,8 +97,6 @@ class RoutineFlowScaffold extends ConsumerWidget {
   /// CTA 하단(741) ↔ 보조 버튼(753) 간격 (`ElumScaffold`와 같다, #1401)
   static const _belowGap = 12.0;
 
-  /// 보조 버튼 하단(801)에서 프레임 하단(852)까지 (CTA 자리 675 그대로)
-  static const _belowBottom = 51.0;
 
   /// 여기서 흐름을 떠나면 무엇이 남는가 — 나가기 전에 그것을 말하고 묻는다.
   /// null 이면 잃을 것이 없어 묻지 않는다.
@@ -151,6 +136,12 @@ class RoutineFlowScaffold extends ConsumerWidget {
     final kind = leave;
     if (kind == null || (back && !backLeavesFlow)) return true;
     final container = ProviderScope.containerOf(context, listen: false);
+    // 이미 임시저장에 있는 카드 확인은 묻지 않고 나감 + 토스트 (잃는 것 없음)
+    if (kind == RoutineLeave.draft) {
+      showElumToast(context, context.l10n.routineLeaveDraftSavedToast);
+      WidgetsBinding.instance.addPostFrameCallback((_) => container.refreshRoutines());
+      return true;
+    }
     final ok = await confirmLeaveRoutineFlow(context, kind);
     if (ok && kind != RoutineLeave.discard) {
       WidgetsBinding.instance.addPostFrameCallback(
@@ -214,38 +205,53 @@ class RoutineFlowScaffold extends ConsumerWidget {
                               dismissKeyboard();
                               onBack!();
                             },
-                      onHome: () async {
-                        final ok = await _mayLeave(context, ref, back: false);
-                        if (ok && context.mounted) context.go(Routes.guardian);
-                      },
+                      onHome: isHomeVisible
+                          ? () async {
+                              final ok = await _mayLeave(context, ref, back: false);
+                              if (ok && context.mounted) context.go(Routes.guardian);
+                            }
+                          : null,
                     ),
-                Expanded(child: child),
+                // 버튼 띠가 있으면 본문이 띠 위 16 그라데이션 밑으로 흐려지며 지나감 (ElumScaffold 와 같은 띠, design-language §4-9)
+                Expanded(
+                  child: bottomButton == null
+                      ? child
+                      : Stack(
+                          children: [
+                            Positioned.fill(child: child),
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              bottom: 0,
+                              height: ElumScaffold.bottomFadeHeight.h,
+                              child: IgnorePointer(
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        context.colors.background.withValues(alpha: 0),
+                                        context.colors.background,
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                ),
                 if (bottomButton != null)
                   Padding(
                     padding: EdgeInsets.fromLTRB(
                       space.buttonMarginH,
-                      space.md,
+                      0,
                       space.buttonMarginH,
-                      // 시안 자리에 고정할 때는 `ElumScaffold`와 같은 식으로
-                      // 역산한다 — 프레임 하단(852)에서 CTA 하단(741)까지 111을
-                      // 두되 기기 홈인디케이터만큼은 뺀다. 아래에 보조 동작이
-                      // 붙으면 그 버튼 하단(801)부터 잰다.
-                      // (키보드를 따라가는 화면은 키보드가 있을 때 키보드 바로 위)
-                      shouldFollowKeyboard &&
-                              MediaQuery.viewInsetsOf(context).bottom > 0
+                      // 마지막 버튼 아래: 홈 표시줄 위 22 (앱 공통 버튼 띠). 키보드를 따라가는 화면은 키보드 바로 위
+                      shouldFollowKeyboard && MediaQuery.viewInsetsOf(context).bottom > 0
                           ? MediaQuery.viewInsetsOf(context).bottom + space.sm
-                          : bottomFigmaInset != null
-                          ? (bottomFigmaInset!.h -
-                                    MediaQuery.paddingOf(context).bottom)
-                                .clamp(0.0, double.infinity)
-                          : pinCtaToFigmaY
-                          ? ((belowButton == null
-                                            ? 852 - space.ctaTop - space.buttonH
-                                            : _belowBottom)
-                                        .h -
-                                    MediaQuery.paddingOf(context).bottom)
-                                .clamp(0.0, double.infinity)
-                          : space.lg,
+                          : ElumScaffold.bottomButtonToSafeArea.h,
                     ),
                     child: belowButton == null
                         ? bottomButton

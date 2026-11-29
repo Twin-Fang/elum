@@ -1347,6 +1347,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get draftRoutinesTitle => 'Borradores';
 
   @override
+  String get draftRoutinesDeleteHint =>
+      'Desliza a la izquierda o mantén pulsado para borrar';
+
+  @override
   String get draftRoutinesLoadFailedFallback =>
       'No se pudieron cargar los borradores';
 
@@ -1432,7 +1436,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardReviewReorderDone => 'Listo';
 
   @override
-  String get cardReviewSave => 'Guardar tarjetas';
+  String get cardReviewSave => 'Guardar';
+
+  @override
+  String get cardReviewSendToElumi => 'Enviar a Elumi';
 
   @override
   String get routineInputTitle => '¿Qué hace falta\nhoy?';
@@ -1730,6 +1737,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardEditTitle => 'Editar tarjeta';
 
   @override
+  String get cardEditLeaveTitle => '¿Guardar los cambios?';
+
+  @override
+  String get cardEditLeaveDiscard => 'No guardar';
+
+  @override
+  String get cardEditLeaveSave => 'Guardar';
+
+  @override
   String get cardEditFieldTitle => 'Título';
 
   @override
@@ -1890,6 +1906,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Puedes seguir desde\nBorradores en Mi información';
 
   @override
+  String get routineLeaveDraftSavedToast => 'Guardada como borrador';
+
+  @override
   String get routineLeaveEditTitle => '¿Salir sin guardar?';
 
   @override
@@ -1914,6 +1933,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get routineDetailEdit => 'Editar';
+
+  @override
+  String get routineDetailRewardEditLabel => 'Editar premio';
 
   @override
   String routineDetailTodayProgress(int done, int total) {
@@ -3081,7 +3103,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardReviewCoachSaveMessage =>
-      'Cuando termines, toca *Guardar tarjetas*\nSe envía a *Elumi enseguida*';
+      'Cuando termines, toca *Enviar a Elumi*\nAparece en *la pantalla de Elumi enseguida*';
 
   @override
   String get coachHelpLabel => 'Cómo se usa';
@@ -5034,6 +5056,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memoryRuleDelete => 'Eliminar';
 
   @override
+  String get routineMemoryDeleteRuleConfirmTitle => '¿Borrar esta regla?';
+
+  @override
   String get memoryRuleEdit => 'Editar';
 
   @override
@@ -5087,11 +5112,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get memoryObsDone => 'Desde la próxima rutina lo haremos así';
-
-  @override
-  String memoryObsMore(int count) {
-    return 'Ver $count más en la memoria de IA';
-  }
 
   @override
   String memoryAppliedPill(int count) {
@@ -5165,7 +5185,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get proOnlyFreeAlternativeCardExport =>
-      'Por ahora puedes imprimir con el diseño básico';
+      'Por ahora puedes guardar con el diseño básico';
 
   @override
   String get proTeaserWeeklyReportBenefit =>

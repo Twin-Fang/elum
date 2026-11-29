@@ -7,6 +7,7 @@ import '../../../../core/network/app_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_error_code_text.dart';
 import '../../../../core/widgets/elum_sheet_action_row.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
 import '../../../../core/widgets/elum_spinner.dart';
@@ -223,15 +224,23 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
   Widget _failedFrame(BuildContext context) {
     final l10n = context.l10n;
     final failure = _failure ?? const AppFailure(fault: NetworkFault.app);
+    // 에러 코드는 본문 크기가 아니라 앱 공통 작은 회색 한 줄
     return ElumSheetFrame(
       title: failure.bodyOr(l10n.cardSplitFailedFallback),
-      description: failure.badgeOr(cardSplitErrorCode),
-      child: ElumSheetActionRow(
-        cancelLabel: l10n.commonClose,
-        onCancel: () => Navigator.of(context).pop(),
-        confirmLabel: l10n.cardSplitRetry,
-        onConfirm: _retry,
-        isLoading: _isApplying,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ElumErrorCodeText(failure.badgeOr(cardSplitErrorCode), textAlign: TextAlign.start),
+          SizedBox(height: context.space.md.h),
+          ElumSheetActionRow(
+            cancelLabel: l10n.commonClose,
+            onCancel: () => Navigator.of(context).pop(),
+            confirmLabel: l10n.cardSplitRetry,
+            onConfirm: _retry,
+            isLoading: _isApplying,
+          ),
+        ],
       ),
     );
   }

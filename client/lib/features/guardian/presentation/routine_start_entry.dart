@@ -34,12 +34,25 @@ class _StartRoutineButtonState extends ConsumerState<StartRoutineButton>
   /// 이번 주 크레딧을 다 썼으면 들어가지 않고 알린다 — 입력·질문·보상까지
   /// 다 적은 뒤 마지막에 막히면 적은 것이 헛수고가 된다.
   Future<void> _startRoutine() async {
-    // 확인하는 동안만 잠근다. 결과가 null 일 수 있어 기록으로 감싸 건너뛴 경우와 가른다.
-    final check = await runBusy(
-      () async => (blocked: await creditBlocksRoutineStart(ref)),
-    );
-    if (check == null || !mounted) return;
-    await continueRoutineStart(context, ref, check.blocked);
+    // 확인하는 동안 버튼 스피너 (잠금은 [startRoutineCreation] 이 앱 전체에 하나)
+    await runBusy(() => startRoutineCreation(context, ref));
+  }
+}
+
+/// 일과 만들기 시작 중인가 (홈 버튼 · 권유 카드 · 다음에 할 일 · 일과관리가 함께 쓰는 잠금)
+bool _isRoutineStartRunning = false;
+
+/// 일과 만들기 시작 한 길: 잠금 > 크레딧 확인 > 입력 화면 (연타 · 여러 입구를 번갈아 눌러도 입력 화면 한 장)
+Future<void> startRoutineCreation(BuildContext context, WidgetRef ref) async {
+  if (_isRoutineStartRunning) return;
+  _isRoutineStartRunning = true;
+  try {
+    final blocked = await creditBlocksRoutineStart(ref);
+    if (!context.mounted) return;
+    await continueRoutineStart(context, ref, blocked);
+  } finally {
+    // 성공 · 실패 공통
+    _isRoutineStartRunning = false;
   }
 }
 

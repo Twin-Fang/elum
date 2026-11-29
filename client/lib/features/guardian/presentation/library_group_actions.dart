@@ -17,6 +17,7 @@ import '../domain/routine_group.dart';
 import 'widgets/library_entry_grid.dart' show LibraryMenuAnchor;
 import 'widgets/anchored_quick_menu.dart' show QuickMenuRow;
 import 'widgets/library_quick_menu.dart';
+import 'widgets/routine_detail_sheet.dart' show RoutineSheetAction;
 import 'widgets/routine_group_picker_sheet.dart';
 import 'widgets/routine_group_sheet.dart';
 import '../../../core/widgets/routine_rename_sheet.dart';
@@ -27,7 +28,8 @@ import '../../../core/widgets/routine_rename_sheet.dart';
 mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
     on ConsumerState<T>, BusyStateMixin<T> {
   /// 묶음 안 일과를 눌렀을 때 — 낱개 상세와 같은 길
-  Future<void> openRoutineDetail(Routine routine, {bool isInGroup = false});
+  /// 상세 시트 열기. 닫기만 했으면 null (묶음에서 열었으면 묶음으로 돌아옴)
+  Future<RoutineSheetAction?> openRoutineDetail(Routine routine, {bool isInGroup = false});
 
   /// 새 일과 만들기 흐름 (크레딧 확인 포함)
   Future<void> startCreateRoutine();
@@ -60,15 +62,25 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
     switch (sheetResult.action) {
       case GroupSheetAction.send:
         await _sendGroup(entry);
+      // 일과 넣기 · 안의 일과 보기가 끝나면 묶음 시트로 돌아옴 (다른 화면으로 넘어간 동작은 제외)
       case GroupSheetAction.addRoutines:
         await _pickIntoGroup(entry.group);
+        await _reopenGroup(entry.group.id);
       case GroupSheetAction.openRoutine:
         if (sheetResult.routine case final routine?) {
-          await openRoutineDetail(routine, isInGroup: true);
+          final detailAction = await openRoutineDetail(routine, isInGroup: true);
+          if (detailAction == null) await _reopenGroup(entry.group.id);
         }
       case GroupSheetAction.ungroupedEmpty:
         showElumToast(context, context.l10n.routineGroupUngroupedEmpty);
     }
+  }
+
+  /// 묶음 시트 다시 열기 (목록에 그 묶음이 아직 있을 때만)
+  Future<void> _reopenGroup(String groupId) async {
+    if (!mounted) return;
+    final entry = _groupEntries.where((groupEntry) => groupEntry.group.id == groupId).firstOrNull;
+    if (entry != null) await openGroup(entry);
   }
 
   Future<void> openGroupMenu(
@@ -242,18 +254,18 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
     );
   }
 
+  /// 묶음 이름: 시트 안 저장 (실패하면 시트와 입력이 남음)
   Future<void> _renameGroup(RoutineGroup group) async {
-    final name = await showRoutineRenameSheet(
+    await showRoutineRenameSheet(
       context,
       currentTitle: group.name,
       maxLength: RoutineGroup.nameMaxLength,
       hintText: context.l10n.routineGroupNameHint,
-    );
-    if (!mounted || name == null) return;
-    await _run(
-      () => _failureOf(_groups.rename(group, name)),
-      success: context.l10n.routineLibraryRenamed,
-      code: 'E-GRP-RENAME',
+      onSave: (name) => _run(
+        () => _failureOf(_groups.rename(group, name)),
+        success: context.l10n.routineLibraryRenamed,
+        code: 'E-GRP-RENAME',
+      ),
     );
   }
 
@@ -291,17 +303,17 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
   Future<AppFailure?> _failureOf<R>(Future<Attempt<R>> call) async =>
       (await call).failure;
 
-  /// 묶음 동작 공통: 잠금 > 실행 > 성공 토스트 / 실패 팝업
-  Future<void> _run(
+  /// 묶음 동작 공통: 잠금 > 실행 > 성공 토스트 / 실패 팝업. 성공이면 true
+  Future<bool> _run(
     Future<AppFailure?> Function() task, {
     required String success,
     required String code,
   }) async {
     final outcome = await runBusy(() async => (failure: await task()));
-    if (outcome == null || !mounted) return;
+    if (outcome == null || !mounted) return false;
     if (outcome.failure == null) {
       showElumToast(context, success);
-      return;
+      return true;
     }
     await showFailure(
       context,
@@ -310,5 +322,6 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
       fallback: context.l10n.routineLibraryActionFailedFallback,
       fallbackCode: code,
     );
+    return false;
   }
 }
