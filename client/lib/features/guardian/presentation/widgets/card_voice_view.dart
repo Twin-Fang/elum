@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/app_text_scale.dart';
+import '../../../../core/text/keep_words.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_row_card.dart';
 import '../../data/guardian_voice_api.dart';
@@ -233,7 +234,9 @@ class CardVoiceView extends StatelessWidget {
   }
 
   Widget _title(BuildContext context, String text) => Text(
-        text,
+        // 어절 중간(숫자와 초 사이)에서 꺾이지 않게
+        keepWords(text, locale: context.appLocale),
+        semanticsLabel: text,
         style: context.typo.body.copyWith(color: context.colors.textPrimary, fontWeight: FontWeight.w600),
       );
 }

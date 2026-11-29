@@ -48,14 +48,17 @@ class CardAddPicturePicker extends StatelessWidget {
         ],
       );
     }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var index = 0; index < tiles.length; index++) ...[
-          if (index > 0) SizedBox(width: _tileGap.w),
-          Expanded(child: tiles[index]),
+    // 칸 높이를 가장 큰 칸에 맞춤 (시트 스크롤 안이라 높이 한도가 없음)
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var index = 0; index < tiles.length; index++) ...[
+            if (index > 0) SizedBox(width: _tileGap.w),
+            Expanded(child: tiles[index]),
+          ],
         ],
-      ],
+      ),
     );
   }
 }
