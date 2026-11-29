@@ -81,6 +81,9 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
   /// 이룸이 휴대폰이 암호를 넣으면 **여기서 바로 알아야** 한다.
   Timer? _poller;
 
+  // 연결 상태를 묻는 중인가 (응답이 3초보다 느리면 다음 박자는 건너뜀, 요청이 쌓이지 않게)
+  bool _isPollingStatus = false;
+
   bool _linked = false;
 
   /// 성공 팝업을 두 번 띄우지 않는다. 폴링이 한 박자 늦게 또 돌 수 있다.
@@ -190,7 +193,12 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
     // 3초는 서버에 부담이 크지 않으면서 사람이 기다린다고 느끼지 않는 간격이다.
     _poller = Timer.periodic(const Duration(seconds: 3), (t) async {
       if (!mounted) return t.cancel();
-      final attempt = await ref.read(linkCodeControllerProvider).statusResult();
+      if (_isPollingStatus) return;
+      _isPollingStatus = true;
+      final attempt = await ref
+          .read(linkCodeControllerProvider)
+          .statusResult()
+          .whenComplete(() => _isPollingStatus = false);
       if (!mounted) return;
       // 못 물었으면 이번 박자는 건너뛴다 — 실패를 `연결 없음`으로 읽으면 안 된다.
       if (!attempt.isOk) return;

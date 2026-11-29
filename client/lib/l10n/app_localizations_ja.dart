@@ -963,36 +963,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineStageOrderSteps => '順番を整理しています';
 
   @override
-  String get suggestionRainyText => '雨の日の登校';
-
-  @override
-  String get suggestionRainyPrompt => '雨の日に傘を持って学校へ行くしたくをしたいです';
-
-  @override
-  String get suggestionHospitalText => '病院へ行く準備';
-
-  @override
-  String get suggestionHospitalPrompt => 'Elumiと一緒に病院へ行くので、怖がらないように準備したいです';
-
-  @override
-  String get suggestionTripText => '校外学習の準備';
-
-  @override
-  String get suggestionTripPrompt => '校外学習の日の朝に持っていく物を順番に伝えたいです';
-
-  @override
-  String get suggestionNewPlaceText => '初めての場所へ行く';
-
-  @override
-  String get suggestionNewPlacePrompt => '初めての場所へ行く前に、Elumiが心の準備をできるよう手伝いたいです';
-
-  @override
-  String get suggestionAfterSchoolText => '夏休みの放課後教室の準備';
-
-  @override
-  String get suggestionAfterSchoolPrompt => '休み中の放課後教室へ行く準備を順番に伝えたいです';
-
-  @override
   String get guardianHomeTodayRoutine => '今日の日課';
 
   @override
@@ -1354,10 +1324,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineInputTitle => '今日はどんな準備が\n必要ですか？';
 
   @override
-  String get routineInputSubtitle => 'AIアシスタントのルミが小さな行動のステップに分けます';
+  String get routineInputHint => 'ふだん話すように入力してください';
 
   @override
-  String get routineInputHint => 'ふだん話すように入力してください';
+  String get routineInputGuideTitle => '書き方のコツ';
+
+  @override
+  String get routineInputExampleReplaced => '例に置き換えました';
+
+  @override
+  String get commonUndo => '元に戻す';
 
   @override
   String get routineInputPrivacyNotice => '名前・学校・病院・診断名などの個人情報は書かないでください';
@@ -2283,7 +2259,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateOpen => '例の日課を見てみる';
+  String get routineTemplateOpen => '例を見る';
 
   @override
   String get routineImageStylePillLabel => 'カードの絵';
@@ -3485,6 +3461,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => '受け取ったルーティン';
+
+  @override
+  String get talkReportDescription => '運営チームが確認し、ルールに合わない場合は非表示にします';
+
+  @override
+  String get talkCommentDeleteDone => 'コメントを削除しました';
+
+  @override
+  String get talkImportAgainHint => 'すでに追加したルーティンです。完了を押すともう1つ追加されます';
+
+  @override
+  String get talkShareDiscardTitle => '書いた内容を消しますか？';
+
+  @override
+  String get talkShareDiscardMessage => '今戻ると、書いたタイトルと内容が消えます';
+
+  @override
+  String get talkShareDiscardAction => '消す';
+
+  @override
+  String get talkShareTitleRenameGuide => '変更すると日課管理の名前も変わります';
+
+  @override
+  String get talkSharePickEmptyAction => '日課管理へ';
 
   @override
   String get timeAgoJustNow => 'たった今';

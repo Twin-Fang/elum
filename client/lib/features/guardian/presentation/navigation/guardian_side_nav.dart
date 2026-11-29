@@ -10,6 +10,7 @@ import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/character_badge.dart';
+import '../../../../shared/utils/image_decode_size.dart';
 import '../../application/guardian_child_identity.dart';
 import '../widgets/notification_bell_button.dart';
 import 'guardian_bottom_nav.dart';
@@ -130,6 +131,8 @@ class _ChildCard extends StatelessWidget {
               AppAssets.guardianProfileLumi,
               width: GuardianSideNav._badgeSize.w,
               height: GuardianSideNav._badgeSize.w,
+              // 옆 메뉴에 늘 떠 있어 그리는 크기만큼만 디코딩 (원본 1254px)
+              cacheWidth: ImageDecodeSize.pixelsFor(context, GuardianSideNav._badgeSize.w),
             ),
             SizedBox(width: space.xs.w),
             Expanded(

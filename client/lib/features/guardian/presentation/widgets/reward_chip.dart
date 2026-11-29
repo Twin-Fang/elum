@@ -81,6 +81,7 @@ class RewardInputField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onChanged,
+    this.focusNode,
   });
 
   /// 보상 문구 최대 길이. 이룸이 화면 배너 한 줄에 들어가야 한다.
@@ -97,6 +98,9 @@ class RewardInputField extends StatelessWidget {
 
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
+
+  /// 화면이 쥐는 포커스 (꺼진 `다음`을 누르면 이 칸에 커서). null 이면 칸이 알아서
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -124,6 +128,7 @@ class RewardInputField extends StatelessWidget {
           ),
           child: TextField(
             controller: controller,
+            focusNode: focusNode,
             onChanged: onChanged,
             // 글자 수 표시(`12/30`)는 시안에 없다 — 세지 않고 막기만 한다.
             inputFormatters: [LengthLimitingTextInputFormatter(maxLength)],

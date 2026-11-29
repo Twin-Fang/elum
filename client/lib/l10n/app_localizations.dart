@@ -1772,66 +1772,6 @@ abstract class AppLocalizations {
   /// **'순서를 정리하고 있어요'**
   String get routineStageOrderSteps;
 
-  /// 서버가 죽었을 때의 추천 칩 1 글
-  ///
-  /// In ko, this message translates to:
-  /// **'비 오는 날 등교'**
-  String get suggestionRainyText;
-
-  /// 추천 칩 1 이 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'비 오는 날 우산 챙겨서 학교 가는 준비를 하고 싶어요'**
-  String get suggestionRainyPrompt;
-
-  /// 추천 칩 2 글
-  ///
-  /// In ko, this message translates to:
-  /// **'병원 방문 준비'**
-  String get suggestionHospitalText;
-
-  /// 추천 칩 2 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'이룸이와 함께 병원에 가야 하는데 무서워하지 않게 준비하고 싶어요'**
-  String get suggestionHospitalPrompt;
-
-  /// 추천 칩 3 글
-  ///
-  /// In ko, this message translates to:
-  /// **'체험학습 준비'**
-  String get suggestionTripText;
-
-  /// 추천 칩 3 이 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'체험학습 가는 날 아침에 챙길 것들을 순서대로 알려주고 싶어요'**
-  String get suggestionTripPrompt;
-
-  /// 추천 칩 4 글
-  ///
-  /// In ko, this message translates to:
-  /// **'새로운 장소 방문'**
-  String get suggestionNewPlaceText;
-
-  /// 추천 칩 4 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'처음 가보는 장소에 가기 전에 이룸이가 마음의 준비를 하게 돕고 싶어요'**
-  String get suggestionNewPlacePrompt;
-
-  /// 추천 칩 5 글
-  ///
-  /// In ko, this message translates to:
-  /// **'여름방학 방과후 수업 준비'**
-  String get suggestionAfterSchoolText;
-
-  /// 추천 칩 5 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'방학 중 방과후 수업에 갈 준비를 순서대로 알려주고 싶어요'**
-  String get suggestionAfterSchoolPrompt;
-
   /// 보호자 홈의 오늘 일과 구역 제목
   ///
   /// In ko, this message translates to:
@@ -2510,22 +2450,34 @@ abstract class AppLocalizations {
   /// **'오늘은 어떤 준비가\n필요한가요?'**
   String get routineInputTitle;
 
-  /// 일과 입력 화면 부제. 제목 위 루미 얼굴과 함께 루미가 누구인지 처음 소개하는 줄 — 온보딩 캐릭터(루루 등)와 헷갈리지 않게 'AI 도우미'를 붙인다 (#1297)
-  ///
-  /// In ko, this message translates to:
-  /// **'AI 도우미 루미가 작은 행동 단계로 나눠 줄게요'**
-  String get routineInputSubtitle;
-
   /// 일과 입력창 안내 글(포커스가 없을 때)
   ///
   /// In ko, this message translates to:
   /// **'평소 이야기하듯 입력해주세요'**
   String get routineInputHint;
 
+  /// 일과 입력 머리 ? 시트 제목: 쓰는 요령 안내 글 두 편 (#1456)
+  ///
+  /// In ko, this message translates to:
+  /// **'이렇게 적으면 좋아요'**
+  String get routineInputGuideTitle;
+
+  /// 적어 둔 글을 예시 일과로 바꾼 뒤 토스트, 옆에 되돌리기 (#1456)
+  ///
+  /// In ko, this message translates to:
+  /// **'예시로 바꿨어요'**
+  String get routineInputExampleReplaced;
+
+  /// 토스트 옆 글자 버튼: 방금 바꾼 것을 원래대로
+  ///
+  /// In ko, this message translates to:
+  /// **'되돌리기'**
+  String get commonUndo;
+
   /// 일과 입력칸 아래 개인정보 안내 (서비스 원칙 2, #1297). 적은 글은 가공 없이 AI 로 가므로 '가린다'·'지운다'고 쓰지 않는다 (#377)
   ///
   /// In ko, this message translates to:
-  /// **'이름·학교·병원·진단명 같은 개인정보는 적지 말아 주세요'**
+  /// **'이름, 학교, 병원, 진단명 같은 개인정보는 적지 말아 주세요'**
   String get routineInputPrivacyNotice;
 
   /// 로그아웃 확인 팝업 제목
@@ -4127,10 +4079,10 @@ abstract class AppLocalizations {
   /// **'{routineTitle} 할 시간이에요'**
   String reminderNotificationBody(String routineTitle);
 
-  /// 일과 만들기 화면 — 카테고리별 예시 일과 시트를 여는 버튼 (#777)
+  /// 일과 입력칸 안 오른쪽 아래 작은 알약: 카테고리별 예시 일과 시트를 연다 (#777, #1456)
   ///
   /// In ko, this message translates to:
-  /// **'예시 일과 둘러보기'**
+  /// **'예시 보기'**
   String get routineTemplateOpen;
 
   /// 일과 만들기 입력칸 아래 그림 방식 알약의 앞 글자 #1287
@@ -6262,6 +6214,54 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'받은 일과'**
   String get talkLinkReceivedTitle;
+
+  /// 신고 시트 설명: 신고 뒤 처리
+  ///
+  /// In ko, this message translates to:
+  /// **'운영자가 확인하고 규칙에 맞지 않으면 가려요'**
+  String get talkReportDescription;
+
+  /// 댓글 지운 뒤 토스트
+  ///
+  /// In ko, this message translates to:
+  /// **'댓글을 지웠어요'**
+  String get talkCommentDeleteDone;
+
+  /// 이미 가져온 글을 다시 가져올 때 시트 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요'**
+  String get talkImportAgainHint;
+
+  /// 올리기 중 뒤로 갈 때 확인 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'적은 내용을 지울까요?'**
+  String get talkShareDiscardTitle;
+
+  /// 올리기 중 뒤로 갈 때 확인 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 돌아가면 적은 제목과 내용이 사라져요'**
+  String get talkShareDiscardMessage;
+
+  /// 올리기 중 뒤로 갈 때 확인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지우기'**
+  String get talkShareDiscardAction;
+
+  /// 올리기 제목 칸 아래 안내 (일과 이름도 바뀜)
+  ///
+  /// In ko, this message translates to:
+  /// **'고치면 일과 관리의 일과 이름도 함께 바뀌어요'**
+  String get talkShareTitleRenameGuide;
+
+  /// 올릴 일과 없음 빈 상태 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'일과 관리로 가기'**
+  String get talkSharePickEmptyAction;
 
   /// 1분이 안 지난 시각 표기
   ///

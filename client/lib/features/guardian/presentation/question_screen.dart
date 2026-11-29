@@ -13,7 +13,7 @@ import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_button.dart';
+import 'widgets/routine_flow_next_button.dart';
 import '../../../shared/models/routine.dart';
 import '../application/routine_notifier.dart';
 import 'widgets/aurora_background.dart';
@@ -104,17 +104,15 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
       onBack: context.popOrHome,
       // 시안(`262:4854`)은 CTA를 y=675에 둔다 — 약관·목표와 같은 자리다.
       pinCtaToFigmaY: true,
-      // 답을 하나라도 골랐을 때만 CTA가 나타난다 (Figma 262:4854)
-      bottomButton: state.answers.isEmpty
-          ? null
-          : ElumButton(
-              // 시안(262:4854) 그대로다. 보상이 앞으로 옮겨 오면서 이 버튼이
-              // 여는 것이 정말로 카드 생성이 됐다 — 규칙(바로 다음 화면 이름)과도 맞는다.
-              label: context.l10n.questionMakeCards,
-              onPressed: _makeCards,
-            ),
+      // 흐름 단계 공통: 답을 고르기 전에도 숨기지 않고 꺼진 모양 (다음 길이 있다는 걸 보임, #1456)
+      bottomButton: RoutineFlowNextButton(
+        // 시안(262:4854) 그대로다. 보상이 앞으로 옮겨 오면서 이 버튼이
+        // 여는 것이 정말로 카드 생성이 됐다 — 규칙(바로 다음 화면 이름)과도 맞는다.
+        label: context.l10n.questionMakeCards,
+        onPressed: state.answers.isEmpty ? null : _makeCards,
+      ),
       // 누르기 전에 쓸 크레딧 · 남은 크레딧 (모자라면 생성 화면이 크레딧 더 받기 시트로 이어 줌)
-      belowButton: state.answers.isEmpty ? null : const RoutineCreateCostLine(),
+      belowButton: const RoutineCreateCostLine(),
       child: SingleChildScrollView(
         child: Column(
           children: [

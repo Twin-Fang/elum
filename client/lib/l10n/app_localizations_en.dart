@@ -1018,42 +1018,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineStageOrderSteps => 'Putting the steps in order';
 
   @override
-  String get suggestionRainyText => 'Going to school on a rainy day';
-
-  @override
-  String get suggestionRainyPrompt =>
-      'I want to get ready to go to school with an umbrella on a rainy day';
-
-  @override
-  String get suggestionHospitalText => 'Getting ready for a hospital visit';
-
-  @override
-  String get suggestionHospitalPrompt =>
-      'We have to go to the hospital and I want to prepare so Elumi isn\'t scared';
-
-  @override
-  String get suggestionTripText => 'Getting ready for a field trip';
-
-  @override
-  String get suggestionTripPrompt =>
-      'I want to list what to pack in order on the morning of a field trip';
-
-  @override
-  String get suggestionNewPlaceText => 'Visiting a new place';
-
-  @override
-  String get suggestionNewPlacePrompt =>
-      'I want to help Elumi feel ready before going somewhere new';
-
-  @override
-  String get suggestionAfterSchoolText =>
-      'Getting ready for summer after-school class';
-
-  @override
-  String get suggestionAfterSchoolPrompt =>
-      'I want to list the steps to get ready for after-school class during vacation, in order';
-
-  @override
   String get guardianHomeTodayRoutine => 'Today\'s routine';
 
   @override
@@ -1444,11 +1408,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineInputTitle => 'What does today\nneed?';
 
   @override
-  String get routineInputSubtitle =>
-      'Lumi, your AI helper, breaks it into small steps';
+  String get routineInputHint => 'Write it the way you\'d say it';
 
   @override
-  String get routineInputHint => 'Write it the way you\'d say it';
+  String get routineInputGuideTitle => 'Tips for writing it';
+
+  @override
+  String get routineInputExampleReplaced => 'Replaced with the example';
+
+  @override
+  String get commonUndo => 'Undo';
 
   @override
   String get routineInputPrivacyNotice =>
@@ -2421,7 +2390,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateOpen => 'Browse example routines';
+  String get routineTemplateOpen => 'See examples';
 
   @override
   String get routineImageStylePillLabel => 'Card pictures';
@@ -3671,6 +3640,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => 'Shared routine';
+
+  @override
+  String get talkReportDescription =>
+      'Our team will review it and hide it if it breaks the rules';
+
+  @override
+  String get talkCommentDeleteDone => 'Comment deleted';
+
+  @override
+  String get talkImportAgainHint =>
+      'You already added this routine. Tapping Done adds another copy';
+
+  @override
+  String get talkShareDiscardTitle => 'Discard what you wrote?';
+
+  @override
+  String get talkShareDiscardMessage =>
+      'If you go back now, the title and text you wrote will be lost';
+
+  @override
+  String get talkShareDiscardAction => 'Discard';
+
+  @override
+  String get talkShareTitleRenameGuide =>
+      'Changing it also renames the routine in Routines';
+
+  @override
+  String get talkSharePickEmptyAction => 'Go to Routines';
 
   @override
   String get timeAgoJustNow => 'Just now';
