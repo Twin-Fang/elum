@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/widgets/app_pop_in.dart';
+import '../../../../shared/utils/image_decode_size.dart';
 
 /// 일과 만들기 단계 머리 3D 그림 (64, 톡 튐): 입력 루미 얼굴 · 질문 전구 · 보상 별이 같은 자리 · 같은 크기
 class RoutineFlowStepIcon extends StatelessWidget {
@@ -25,6 +26,8 @@ class RoutineFlowStepIcon extends StatelessWidget {
       illustrationAsset,
       width: size.w,
       height: size.w,
+      // 그리는 크기만큼만 디코딩 (루미 얼굴 원본 1254px 는 풀면 약 6MB)
+      cacheWidth: ImageDecodeSize.pixelsFor(context, size.w),
       fit: BoxFit.contain,
       excludeFromSemantics: true,
     ),
