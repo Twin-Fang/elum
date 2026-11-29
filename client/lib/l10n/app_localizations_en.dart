@@ -5318,6 +5318,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Want to try again? No credits were used';
 
   @override
+  String get cardRedrawResultLostTitle => 'Couldn\'t get the new picture';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      'The picture wasn\'t made, so no credits were used. Want to try again?';
+
+  @override
+  String get cardRedrawReadyAwayToast =>
+      'The new picture is ready. Open the card to choose it';
+
+  @override
   String get cardCandidateFailedFallback =>
       'The new picture was already drawn, so used credits aren\'t returned. Please try again in a moment';
 

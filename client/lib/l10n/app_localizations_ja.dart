@@ -5026,6 +5026,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardRedrawFailedFallback => 'もう一度やってみましょうか？クレジットは使っていません';
 
   @override
+  String get cardRedrawResultLostTitle => '新しい絵を受け取れませんでした';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      '絵ができなかったので、クレジットは使っていません。もう一度やってみましょうか？';
+
+  @override
+  String get cardRedrawReadyAwayToast => '新しい絵ができました。カードを開くと選べます';
+
+  @override
   String get cardCandidateFailedFallback =>
       '新しい絵はすでに描いたので、使ったクレジットは戻りません。少し待ってから、もう一度お試しください';
 
