@@ -8,7 +8,9 @@ import '../../../core/network/app_failure.dart';
 import '../../../core/network/server_error_code.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_error_code_text.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
@@ -96,7 +98,25 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
         .refresh();
   }
 
-  /// 머리 ⋯·신고: 남의 글은 늘, 내 글은 공개 글만 (내 링크 글은 일과관리에서 끈다)
+  /// 댓글 보내기 > 보냈으면 새 댓글(목록 맨 끝)이 보이게 끝까지 내려간다 (입력줄이 목록 위라 그냥 두면 화면 밖에 붙음)
+  Future<bool> _sendCommentAndReveal(String body) async {
+    final isSent = await _actions.sendComment(body);
+    if (isSent) WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToEnd());
+    return isSent;
+  }
+
+  /// 스크롤 끝으로 (동작 줄이기면 바로 이동, 스크롤이 없으면 무시)
+  void _scrollToEnd() {
+    if (!mounted || !_scrollController.hasClients) return;
+    final end = _scrollController.position.maxScrollExtent;
+    if (AppMotion.isReducedMotionOf(context)) {
+      _scrollController.jumpTo(end);
+      return;
+    }
+    _scrollController.animateTo(end, duration: AppMotion.normal, curve: AppMotion.decelerate);
+  }
+
+  /// 머리 ⋯: 남의 글은 늘, 내 글은 공개 글만 (내 링크 글은 일과관리에서 끈다)
   bool _isMoreVisible(TalkPostDetail? post) =>
       post != null && (!post.isMine || !post.isLinkOnly);
 
@@ -130,8 +150,7 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
                   : context.l10n.talkTitle,
               onBackPressed: context.popOrHome,
               isMoreVisible: _isMoreVisible(post),
-              // 남의 글은 신고 깃발(신고 · 숨기기), 내 글은 ⋯(고치기 · 내리기)
-              shouldShowReportIcon: post != null && !post.isMine,
+              // 남의 글은 신고 · 숨기기, 내 글은 고치기 · 내리기
               onMorePressed: post == null
                   ? null
                   : () => _actions.openPostMenu(post),
@@ -165,8 +184,12 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
             if (post != null && !_isKeyboardVisible(context))
               _ImportBar(
                 isImported: post.isImportedByMe,
-                onPressed: () =>
-                    showTalkImportSheet(context, ref, post.toSummary()),
+                onPressed: () => showTalkImportSheet(
+                  context,
+                  ref,
+                  post.toSummary(),
+                  isAlreadyImported: post.isImportedByMe,
+                ),
               ),
           ],
         ),
@@ -213,7 +236,7 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
       TalkCommentList(
         commentCount: post.commentCount,
         comments: comments,
-        inputField: TalkCommentInput(onSubmit: _actions.sendComment),
+        inputField: TalkCommentInput(onSubmit: _sendCommentAndReveal),
         onCommentMenuRequested: _actions.openCommentMenu,
         onRetryPressed: () =>
             ref.invalidate(talkCommentControllerProvider(widget.postId)),
@@ -300,15 +323,7 @@ class _GoneBody extends StatelessWidget {
             ),
           ),
           SizedBox(height: _lineToLink.h),
-          Center(
-            child: Text(
-              errorCode,
-              // 에러 화면 코드 줄과 같은 결
-              style: context.typo.promptBody.copyWith(
-                color: context.colors.promptMuted,
-              ),
-            ),
-          ),
+          ElumErrorCodeText(errorCode),
         ],
       ),
     );

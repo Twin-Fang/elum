@@ -18,9 +18,12 @@ void showTalkImportDoneToast(
   message,
   actionLabel: actionLabel,
   onAction: onAction,
-  picture: _hasPicture(firstStep) ? TalkStepImage(postId: postId, step: firstStep!) : null,
+  picture: _pictureOf(postId, firstStep),
 );
 
-/// 올린 그림·예시 그림·픽토그램 중 하나라도 있는 카드인가
-bool _hasPicture(TalkStep? step) =>
-    step != null && (step.hasImage || step.pictogramId != null || step.exampleImageId != null);
+/// 첫 카드 그림 (올린 그림·예시 그림·픽토그램이 하나도 없으면 null: 글자만)
+Widget? _pictureOf(String postId, TalkStep? step) {
+  if (step == null) return null;
+  final hasPicture = step.hasImage || step.pictogramId != null || step.exampleImageId != null;
+  return hasPicture ? TalkStepImage(postId: postId, step: step) : null;
+}

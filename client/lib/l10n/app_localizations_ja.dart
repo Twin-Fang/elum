@@ -3490,6 +3490,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkLinkReceivedTitle => '受け取ったルーティン';
 
   @override
+  String get talkReportDescription => '運営チームが確認し、ルールに合わない場合は非表示にします';
+
+  @override
+  String get talkCommentDeleteDone => 'コメントを削除しました';
+
+  @override
+  String get talkImportAgainHint => 'すでに追加したルーティンです。完了を押すともう1つ追加されます';
+
+  @override
+  String get talkShareDiscardTitle => '書いた内容を消しますか？';
+
+  @override
+  String get talkShareDiscardMessage => '今戻ると、書いたタイトルと内容が消えます';
+
+  @override
+  String get talkShareDiscardAction => '消す';
+
+  @override
+  String get talkShareTitleRenameGuide => '変更すると日課管理の名前も変わります';
+
+  @override
+  String get talkSharePickEmptyAction => '日課管理へ';
+
+  @override
   String get timeAgoJustNow => 'たった今';
 
   @override
