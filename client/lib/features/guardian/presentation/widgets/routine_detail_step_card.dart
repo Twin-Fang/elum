@@ -11,6 +11,7 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../shared/models/action_card.dart';
 import 'card_image.dart';
+import '../../../../core/widgets/app_pressable.dart';
 
 /// 단계 카드 — 그림 + 제목·설명 + 순서 손잡이. 순서 바꾸기는 이 카드만 옮긴다.
 ///
@@ -178,10 +179,10 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
                       ),
                       SizedBox(width: context.space.sm.w),
                       Expanded(
-                        child: GestureDetector(
-                          // 글자 사이 빈 곳도 눌리게 한다. 손잡이는 이 바깥이라 끌기와 겹치지 않는다.
-                          behavior: HitTestBehavior.opaque,
+                        child: AppPressable(
+                          // 글자 사이 빈 곳도 눌리게 한다(opaque). 손잡이는 이 바깥이라 끌기와 겹치지 않는다.
                           onTap: widget.onOpen,
+                          scaleDown: AppPressable.scaleCard,
                           child: Semantics(
                             button: widget.onOpen != null,
                             hint: context.l10n.routineDetailOpenHint,

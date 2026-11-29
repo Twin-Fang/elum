@@ -3017,6 +3017,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get routineGroupSheetMissingTitle => 'No encontramos este grupo';
+
+  @override
+  String get routineGroupSheetMissingBody =>
+      'Puede que se haya desagrupado en otro dispositivo';
+
+  @override
   String get routineGroupSheetAdd => 'Añadir rutinas';
 
   @override

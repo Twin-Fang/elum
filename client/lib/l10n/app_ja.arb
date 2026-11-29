@@ -819,6 +819,8 @@
   "routineGroupCreateGroupDescription": "いくつかの日課をひとつのフォルダにまとめます（例：朝の登校）",
   "routineGroupChooseTitle": "どのグループに入れますか？",
   "routineGroupSheetCount": "日課 {count}件",
+  "routineGroupSheetMissingTitle": "このまとめが見つかりません",
+  "routineGroupSheetMissingBody": "別の機器でまとめを解除したかもしれません",
   "routineGroupSheetAdd": "日課を入れる",
   "routineGroupSheetRemove": "{title}をグループから外す",
   "routineGroupCreated": "グループを作りました",

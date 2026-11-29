@@ -2785,6 +2785,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get routineGroupSheetMissingTitle => '找不到这个分组';
+
+  @override
+  String get routineGroupSheetMissingBody => '可能已在其他设备上取消分组';
+
+  @override
   String get routineGroupSheetAdd => '放入日常';
 
   @override

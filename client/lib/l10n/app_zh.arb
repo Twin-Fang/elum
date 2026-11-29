@@ -819,6 +819,8 @@
   "routineGroupCreateGroupDescription": "把几个日常放进一个文件夹 (例如:早上上学)",
   "routineGroupChooseTitle": "要放入哪个分组？",
   "routineGroupSheetCount": "{count}个日常",
+  "routineGroupSheetMissingTitle": "找不到这个分组",
+  "routineGroupSheetMissingBody": "可能已在其他设备上取消分组",
   "routineGroupSheetAdd": "放入日常",
   "routineGroupSheetRemove": "把{title}移出分组",
   "routineGroupCreated": "已新建分组",

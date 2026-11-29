@@ -178,7 +178,7 @@ class _CardEditSheetState extends State<CardEditSheet>
       // 손잡이는 시트 면이 그린다 — 시안은 굵기 4 선의 **가운데**가 y=16 이라 윗변은 14 다
       child: ElumSheetSurface(
         animationDuration: AppMotion.fast,
-        animationCurve: Curves.easeOut,
+        animationCurve: AppMotion.entry,
         // 키보드: 시트가 y82 까지 자라고 버튼은 바닥(키보드 뒤). 그 외: 내용 높이
         height: keyboardOpen ? (852 - CardEditSheet._keyboardTop).h : null,
         child: Padding(

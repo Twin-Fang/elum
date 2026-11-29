@@ -63,11 +63,10 @@ class _ProfileSwitchScreenState extends ConsumerState<ProfileSwitchScreen>
     final async = ref.watch(memberProvider);
     final active = ref.watch(activeProfileProvider);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       isBackEnabled: !busy,
       title: context.l10n.profileSwitchTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: _content(async, active),
     );

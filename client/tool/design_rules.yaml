@@ -152,6 +152,15 @@ restricted_patterns:
       lib/core/widgets/elum_dialog.dart: "아이콘 정의"
       lib/core/widgets/show_failure.dart: "실패만 붉은 !"
       lib/core/widgets/elum_danger_confirm_dialog.dart: "위험 확인의 ! · 휴지통"
+  # 동작 줄이기 판정은 AppMotion.isReducedMotionOf 한 곳 (#1530): 화면마다 MediaQuery 를 직접 읽으면 판정 기준이 갈라짐
+  reduced-motion-check:
+    pattern: 'MediaQuery\.(maybeD|d)isableAnimationsOf'
+    allowed:
+      lib/core/theme/app_motion.dart: "판정 원본"
+  # 화면 열기는 경로(slidePage · fadePage)나 slideRoute 로만 (#1530): 플랫폼 기본 전환은 이웃 화면과 움직임이 다르고 태블릿 가운데 열에 안 담김
+  platform-page-route:
+    pattern: '\b(MaterialPageRoute|CupertinoPageRoute)\b'
+    allowed: {}
   # 밑줄 글자 링크 금지 (#1401: 회색 밑줄 링크가 싸 보임) > 보조 동작은 ElumSecondaryButton (폭 가득 · isCompact)
   #   스토어 필수 바닥 링크(약관 · 개인정보 · 구매 복원)는 PlanLinksRow 의 작은 글자 + 세로선 (밑줄 없음)
   text-underline:

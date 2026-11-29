@@ -64,7 +64,7 @@ class _RoutineDoneLumiMotionState extends State<RoutineDoneLumiMotion>
   );
 
   bool get _isMotionOn =>
-      widget.isMotionEnabled && !MediaQuery.disableAnimationsOf(context);
+      widget.isMotionEnabled && !AppMotion.isReducedMotionOf(context);
 
   @override
   void didChangeDependencies() {

@@ -2817,6 +2817,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get routineGroupSheetMissingTitle => '이 묶음을 찾지 못했어요';
+
+  @override
+  String get routineGroupSheetMissingBody => '다른 기기에서 묶음을 풀었을 수 있어요';
+
+  @override
   String get routineGroupSheetAdd => '일과 넣기';
 
   @override

@@ -183,7 +183,7 @@ class _PinVerifyingPulseState extends State<PinVerifyingPulse>
   @override
   Widget build(BuildContext context) {
     if (!widget.isVerifying) return widget.child;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (AppMotion.isReducedMotionOf(context)) {
       return Opacity(opacity: _dimmestOpacity, child: widget.child);
     }
     return FadeTransition(

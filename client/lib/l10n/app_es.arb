@@ -819,6 +819,8 @@
   "routineGroupCreateGroupDescription": "Junta varias rutinas en una carpeta (p. ej., Mañana de escuela)",
   "routineGroupChooseTitle": "¿En qué grupo?",
   "routineGroupSheetCount": "{count} rutinas",
+  "routineGroupSheetMissingTitle": "No encontramos este grupo",
+  "routineGroupSheetMissingBody": "Puede que se haya desagrupado en otro dispositivo",
   "routineGroupSheetAdd": "Añadir rutinas",
   "routineGroupSheetRemove": "Sacar {title} del grupo",
   "routineGroupCreated": "Creaste el grupo",

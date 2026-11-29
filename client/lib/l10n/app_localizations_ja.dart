@@ -2803,6 +2803,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get routineGroupSheetMissingTitle => 'このまとめが見つかりません';
+
+  @override
+  String get routineGroupSheetMissingBody => '別の機器でまとめを解除したかもしれません';
+
+  @override
   String get routineGroupSheetAdd => '日課を入れる';
 
   @override

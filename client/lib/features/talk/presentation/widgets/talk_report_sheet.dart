@@ -79,7 +79,7 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
 
   /// 사유 줄 사이 · 마지막 줄 > 버튼
   static const _choiceGap = 8.0;
-  static const _choicesToButton = 24.0;
+  static const _choicesToButton = ElumSheetFrame.bodyToButton;
 
   @override
   Widget build(BuildContext context) {

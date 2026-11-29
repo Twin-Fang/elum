@@ -759,6 +759,8 @@
   "routineGroupCreateGroupDescription": "Gather several routines in one folder (e.g. School morning)",
   "routineGroupChooseTitle": "Which bundle?",
   "routineGroupSheetCount": "{count} routines",
+  "routineGroupSheetMissingTitle": "We couldn't find this group",
+  "routineGroupSheetMissingBody": "It may have been ungrouped on another device",
   "routineGroupSheetAdd": "Add routines",
   "routineGroupSheetRemove": "Remove {title} from bundle",
   "routineGroupCreated": "Bundle created",
