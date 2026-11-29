@@ -14,12 +14,13 @@ class RoutineStepApi {
 
   final Dio _dio;
 
-  /// 카드 1장 추가: 그림 방식대로 그림 요청 포함 (#868)
+  /// 카드 1장 추가: [shouldGenerateImage] 면 그림 방식대로 그림 요청 포함 (#868), 아니면 카드만 (#1549)
   /// 그림 여부는 서버가 이룸이 그림 방식으로 판단 (기본 그림이면 건너뜀, 크레딧 부족이면 카드만 저장)
   Future<StepAddResult> addStep(
     Routine routine, {
     required String title,
     required String description,
+    bool shouldGenerateImage = true,
   }) async {
     // 제목·설명은 보호자가 쓴 글이라 로그에 남기지 않는다 (docs 원칙 5번)
     AppLogger.repositoryCall('RoutineRepository', 'addStep', {
@@ -47,7 +48,7 @@ class RoutineStepApi {
         data: {
           'title': title,
           'description': description,
-          'generateImage': true,
+          'generateImage': shouldGenerateImage,
         },
       );
       final body = response.data;

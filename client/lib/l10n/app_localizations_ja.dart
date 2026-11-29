@@ -4589,9 +4589,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianVoiceSaving => '録音を保存しています';
 
   @override
-  String get guardianVoiceSaved => '録音しました';
-
-  @override
   String get guardianVoicePlay => '聞く';
 
   @override
@@ -4638,12 +4635,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => '録音を消せませんでした';
-
-  @override
-  String get guardianVoiceRecordChip => '録音';
-
-  @override
-  String get guardianVoicePlanEndedHint => 'Proが終わっても録音は残してあります';
 
   @override
   String get guardianSettingsRoutineMemory => 'AIメモリー';
@@ -5024,6 +5015,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardRedrawFailedFallback => 'もう一度やってみましょうか？クレジットは使っていません';
+
+  @override
+  String get cardRedrawResultLostTitle => '新しい絵を受け取れませんでした';
+
+  @override
+  String get cardRedrawResultLostFallback =>
+      '絵ができなかったので、クレジットは使っていません。もう一度やってみましょうか？';
+
+  @override
+  String get cardRedrawReadyAwayToast => '新しい絵ができました。カードを開くと選べます';
 
   @override
   String get cardCandidateFailedFallback =>
@@ -6028,4 +6029,35 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => 'Elumi画面を開く';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'わたしの声';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'わたしの声 $seconds秒';
+  }
+
+  @override
+  String get cardAddPictureLabel => '絵';
+
+  @override
+  String get cardAddPictureAi => 'AIで描く';
+
+  @override
+  String get cardAddPicturePhoto => '写真を入れる';
+
+  @override
+  String get cardAddPictureLater => 'あとで';
+
+  @override
+  String get cardAddPicturePhotoNote => 'カードを追加するとすぐに写真を選べます';
+
+  @override
+  String get cardAddPictureLaterNote => '直すからいつでも絵を入れられます';
 }

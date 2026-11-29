@@ -2984,13 +2984,13 @@ abstract class AppLocalizations {
   /// 카드 수정 시트가 추가 모드일 때 제목
   ///
   /// In ko, this message translates to:
-  /// **'새로운 카드 추가'**
+  /// **'카드 추가하기'**
   String get cardEditAddTitle;
 
   /// 카드 수정 시트가 수정 모드일 때 제목
   ///
   /// In ko, this message translates to:
-  /// **'카드 수정'**
+  /// **'카드 고치기'**
   String get cardEditTitle;
 
   /// 카드 수정 시트의 제목 입력칸 이름
@@ -3002,7 +3002,7 @@ abstract class AppLocalizations {
   /// 카드 수정 시트 제목 입력칸 안내 글
   ///
   /// In ko, this message translates to:
-  /// **'카드 제목을 적어주세요'**
+  /// **'카드 제목을 적어 주세요'**
   String get cardEditTitleHint;
 
   /// 카드 수정 시트의 설명 입력칸 이름
@@ -3014,7 +3014,7 @@ abstract class AppLocalizations {
   /// 카드 수정 시트 설명 입력칸 안내 글
   ///
   /// In ko, this message translates to:
-  /// **'카드 설명을 적어주세요'**
+  /// **'카드 설명을 적어 주세요'**
   String get cardEditDescriptionHint;
 
   /// 카드 수정 시트가 추가 모드일 때 아래 버튼
@@ -7961,12 +7961,6 @@ abstract class AppLocalizations {
   /// **'녹음을 저장하고 있어요'**
   String get guardianVoiceSaving;
 
-  /// 녹음이 있을 때 칸 글자 — 이룸이 화면에서 이 녹음이 나온다는 뜻
-  ///
-  /// In ko, this message translates to:
-  /// **'녹음했어요'**
-  String get guardianVoiceSaved;
-
   /// 녹음 미리 듣기 버튼 글자와 낭독 이름
   ///
   /// In ko, this message translates to:
@@ -8062,18 +8056,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'녹음을 지우지 못했어요'**
   String get guardianVoiceDeleteFailed;
-
-  /// 녹음 전 보호자 목소리 칸의 녹음 시작 버튼 글자와 낭독 이름
-  ///
-  /// In ko, this message translates to:
-  /// **'녹음'**
-  String get guardianVoiceRecordChip;
-
-  /// Pro 가 끝났는데 녹음이 남아 있을 때 칸 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'Pro가 끝나도 녹음은 남겨 뒀어요'**
-  String get guardianVoicePlanEndedHint;
 
   /// 설정 줄 — 이룸이별 AI 메모 화면으로 (Pro)
   ///
@@ -8710,6 +8692,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'다시 해 볼까요? 크레딧은 쓰지 않았어요'**
   String get cardRedrawFailedFallback;
+
+  /// 다시 그리기 응답을 놓친 뒤 서버에서도 새 그림을 찾지 못했을 때 실패 팝업 제목 (#1553)
+  ///
+  /// In ko, this message translates to:
+  /// **'새 그림을 받지 못했어요'**
+  String get cardRedrawResultLostTitle;
+
+  /// 결과 놓침 실패 팝업 안내 (후보가 없으면 서버가 정산하지 않음)
+  ///
+  /// In ko, this message translates to:
+  /// **'그림이 만들어지지 않아 크레딧은 쓰지 않았어요. 다시 해 볼까요?'**
+  String get cardRedrawResultLostFallback;
+
+  /// 카드 수정 창을 닫은 사이 다시 그리기가 끝났을 때 토스트 (#1553)
+  ///
+  /// In ko, this message translates to:
+  /// **'새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요'**
+  String get cardRedrawReadyAwayToast;
 
   /// 새 그림을 그린 뒤 받기·바꾸기 실패 팝업 기본 안내 (그리기는 끝나 크레딧을 이미 씀)
   ///
@@ -10372,6 +10372,60 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이룸이 화면 열기'**
   String get onboardingDeviceUsageThisConfirmAction;
+
+  /// 카드 시트 입력칸 글자 수 (지금 / 한도)
+  ///
+  /// In ko, this message translates to:
+  /// **'{count} / {max}'**
+  String cardSheetFieldCounter(int count, int max);
+
+  /// 녹음됨 칸 파형 아래 글 (길이를 모를 때)
+  ///
+  /// In ko, this message translates to:
+  /// **'내 목소리'**
+  String get guardianVoiceMine;
+
+  /// 녹음됨 칸 파형 아래 글. seconds 는 녹음 길이
+  ///
+  /// In ko, this message translates to:
+  /// **'내 목소리 {seconds}초'**
+  String guardianVoiceMineSeconds(int seconds);
+
+  /// 카드 추가하기 시트 그림 고르기 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'그림'**
+  String get cardAddPictureLabel;
+
+  /// 카드 추가하기 그림 고르기: AI 가 그림
+  ///
+  /// In ko, this message translates to:
+  /// **'AI로 그리기'**
+  String get cardAddPictureAi;
+
+  /// 카드 추가하기 그림 고르기: 추가 뒤 사진 고르기
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 넣기'**
+  String get cardAddPicturePhoto;
+
+  /// 카드 추가하기 그림 고르기: 그림 없이 추가
+  ///
+  /// In ko, this message translates to:
+  /// **'나중에'**
+  String get cardAddPictureLater;
+
+  /// 카드 추가하기: 사진 넣기를 골랐을 때 안내 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'카드를 추가하면 바로 사진을 고를 수 있어요'**
+  String get cardAddPicturePhotoNote;
+
+  /// 카드 추가하기: 나중에를 골랐을 때 안내 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'고치기에서 언제든 그림을 넣을 수 있어요'**
+  String get cardAddPictureLaterNote;
 }
 
 class _AppLocalizationsDelegate
