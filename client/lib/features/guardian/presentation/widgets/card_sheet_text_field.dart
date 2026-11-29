@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/keep_visible_while_typing.dart';
 
 /// 카드 시트 입력칸 (고치기 · 추가 · 다시 그리기 공통, 시안 `card-edit-options` #1549)
 /// 진한 라벨 > 흰 칸 r20 · 누르는 동안 민트 테두리 · 한도 가까우면 오른쪽에 글자 수
@@ -88,10 +89,15 @@ class _CardSheetTextFieldState extends State<CardSheetTextField> {
 
   bool get _isCounterShown =>
       widget.isCounterAlwaysShown ||
-      widget.controller.text.characters.length >= widget.maxLength * CardSheetTextField._counterShownRatio;
+      widget.controller.text.characters.length >=
+          widget.maxLength * CardSheetTextField._counterShownRatio;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      // 칸 전체(테두리, 아래 안내)가 키보드, 하단 버튼 띠에 가리지 않게 (#1567)
+      KeepVisibleWhileTyping(child: _buildField(context));
+
+  Widget _buildField(BuildContext context) {
     final colors = context.colors;
     final typo = context.typo;
     final space = context.space;
@@ -105,13 +111,18 @@ class _CardSheetTextFieldState extends State<CardSheetTextField> {
       children: [
         // 라벨 줄: 이름(진하게) + 글자 수
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: CardSheetTextField._labelInset.w),
+          padding: EdgeInsets.symmetric(
+            horizontal: CardSheetTextField._labelInset.w,
+          ),
           child: Row(
             children: [
               Expanded(
                 child: Text(
                   widget.label,
-                  style: typo.sheetFieldLabel.copyWith(color: colors.textPrimary, fontWeight: FontWeight.w600),
+                  style: typo.sheetFieldLabel.copyWith(
+                    color: colors.textPrimary,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               if (_isCounterShown)
@@ -147,9 +158,12 @@ class _CardSheetTextFieldState extends State<CardSheetTextField> {
             minLines: 1,
             maxLines: widget.maxLines,
             textInputAction:
-                widget.maxLines == 1 || widget.shouldBlockLineBreaks ? TextInputAction.done : TextInputAction.newline,
+                widget.maxLines == 1 || widget.shouldBlockLineBreaks
+                ? TextInputAction.done
+                : TextInputAction.newline,
             inputFormatters: [
-              if (widget.shouldBlockLineBreaks) FilteringTextInputFormatter.deny(RegExp(r'\n')),
+              if (widget.shouldBlockLineBreaks)
+                FilteringTextInputFormatter.deny(RegExp(r'\n')),
               LengthLimitingTextInputFormatter(widget.maxLength),
             ],
             style: textStyle.copyWith(color: colors.textPrimary),

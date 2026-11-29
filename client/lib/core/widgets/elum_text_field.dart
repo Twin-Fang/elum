@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
+import 'keep_visible_while_typing.dart';
 
 /// 입력 필드. Figma 기준 344×68 / radius 20 / 흰 배경 + 1px 테두리.
 ///
@@ -62,7 +63,11 @@ class ElumTextField extends StatelessWidget {
   TextAlign get resolvedTextAlign => explicitTextAlign ?? TextAlign.start;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      // 칸 전체(테두리, 아래 안내)가 키보드, 하단 버튼 띠에 가리지 않게 (#1567)
+      KeepVisibleWhileTyping(child: _buildField(context));
+
+  Widget _buildField(BuildContext context) {
     final colors = context.colors;
     final space = context.space;
     final textStyle = inputStyle ?? context.typo.input;
