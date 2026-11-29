@@ -884,12 +884,6 @@ abstract class AppLocalizations {
   /// **'암호 넣기'**
   String get pinInputSemanticLabel;
 
-  /// 비밀암호를 두 번 맞춘 뒤 나타나는 확정 버튼
-  ///
-  /// In ko, this message translates to:
-  /// **'시작하기'**
-  String get pinStartButton;
-
   /// 이룸이 만들기 실패 팝업 제목
   ///
   /// In ko, this message translates to:
@@ -1754,66 +1748,6 @@ abstract class AppLocalizations {
   /// **'순서를 정리하고 있어요'**
   String get routineStageOrderSteps;
 
-  /// 서버가 죽었을 때의 추천 칩 1 글
-  ///
-  /// In ko, this message translates to:
-  /// **'비 오는 날 등교'**
-  String get suggestionRainyText;
-
-  /// 추천 칩 1 이 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'비 오는 날 우산 챙겨서 학교 가는 준비를 하고 싶어요'**
-  String get suggestionRainyPrompt;
-
-  /// 추천 칩 2 글
-  ///
-  /// In ko, this message translates to:
-  /// **'병원 방문 준비'**
-  String get suggestionHospitalText;
-
-  /// 추천 칩 2 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'이룸이와 함께 병원에 가야 하는데 무서워하지 않게 준비하고 싶어요'**
-  String get suggestionHospitalPrompt;
-
-  /// 추천 칩 3 글
-  ///
-  /// In ko, this message translates to:
-  /// **'체험학습 준비'**
-  String get suggestionTripText;
-
-  /// 추천 칩 3 이 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'체험학습 가는 날 아침에 챙길 것들을 순서대로 알려주고 싶어요'**
-  String get suggestionTripPrompt;
-
-  /// 추천 칩 4 글
-  ///
-  /// In ko, this message translates to:
-  /// **'새로운 장소 방문'**
-  String get suggestionNewPlaceText;
-
-  /// 추천 칩 4 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'처음 가보는 장소에 가기 전에 이룸이가 마음의 준비를 하게 돕고 싶어요'**
-  String get suggestionNewPlacePrompt;
-
-  /// 추천 칩 5 글
-  ///
-  /// In ko, this message translates to:
-  /// **'여름방학 방과후 수업 준비'**
-  String get suggestionAfterSchoolText;
-
-  /// 추천 칩 5 가 입력창에 채우는 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'방학 중 방과후 수업에 갈 준비를 순서대로 알려주고 싶어요'**
-  String get suggestionAfterSchoolPrompt;
-
   /// 보호자 홈의 오늘 일과 구역 제목
   ///
   /// In ko, this message translates to:
@@ -2492,22 +2426,34 @@ abstract class AppLocalizations {
   /// **'오늘은 어떤 준비가\n필요한가요?'**
   String get routineInputTitle;
 
-  /// 일과 입력 화면 부제. 제목 위 루미 얼굴과 함께 루미가 누구인지 처음 소개하는 줄 — 온보딩 캐릭터(루루 등)와 헷갈리지 않게 'AI 도우미'를 붙인다 (#1297)
-  ///
-  /// In ko, this message translates to:
-  /// **'AI 도우미 루미가 작은 행동 단계로 나눠 줄게요'**
-  String get routineInputSubtitle;
-
   /// 일과 입력창 안내 글(포커스가 없을 때)
   ///
   /// In ko, this message translates to:
   /// **'평소 이야기하듯 입력해주세요'**
   String get routineInputHint;
 
+  /// 일과 입력 머리 ? 시트 제목: 쓰는 요령 안내 글 두 편 (#1456)
+  ///
+  /// In ko, this message translates to:
+  /// **'이렇게 적으면 좋아요'**
+  String get routineInputGuideTitle;
+
+  /// 적어 둔 글을 예시 일과로 바꾼 뒤 토스트, 옆에 되돌리기 (#1456)
+  ///
+  /// In ko, this message translates to:
+  /// **'예시로 바꿨어요'**
+  String get routineInputExampleReplaced;
+
+  /// 토스트 옆 글자 버튼: 방금 바꾼 것을 원래대로
+  ///
+  /// In ko, this message translates to:
+  /// **'되돌리기'**
+  String get commonUndo;
+
   /// 일과 입력칸 아래 개인정보 안내 (서비스 원칙 2, #1297). 적은 글은 가공 없이 AI 로 가므로 '가린다'·'지운다'고 쓰지 않는다 (#377)
   ///
   /// In ko, this message translates to:
-  /// **'이름·학교·병원·진단명 같은 개인정보는 적지 말아 주세요'**
+  /// **'이름, 학교, 병원, 진단명 같은 개인정보는 적지 말아 주세요'**
   String get routineInputPrivacyNotice;
 
   /// 로그아웃 확인 팝업 제목
@@ -4109,10 +4055,10 @@ abstract class AppLocalizations {
   /// **'{routineTitle} 할 시간이에요'**
   String reminderNotificationBody(String routineTitle);
 
-  /// 일과 만들기 화면 — 카테고리별 예시 일과 시트를 여는 버튼 (#777)
+  /// 일과 입력칸 안 오른쪽 아래 작은 알약: 카테고리별 예시 일과 시트를 연다 (#777, #1456)
   ///
   /// In ko, this message translates to:
-  /// **'예시 일과 둘러보기'**
+  /// **'예시 보기'**
   String get routineTemplateOpen;
 
   /// 일과 만들기 입력칸 아래 그림 방식 알약의 앞 글자 #1287
@@ -6244,6 +6190,54 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'받은 일과'**
   String get talkLinkReceivedTitle;
+
+  /// 신고 시트 설명: 신고 뒤 처리
+  ///
+  /// In ko, this message translates to:
+  /// **'운영자가 확인하고 규칙에 맞지 않으면 가려요'**
+  String get talkReportDescription;
+
+  /// 댓글 지운 뒤 토스트
+  ///
+  /// In ko, this message translates to:
+  /// **'댓글을 지웠어요'**
+  String get talkCommentDeleteDone;
+
+  /// 이미 가져온 글을 다시 가져올 때 시트 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요'**
+  String get talkImportAgainHint;
+
+  /// 올리기 중 뒤로 갈 때 확인 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'적은 내용을 지울까요?'**
+  String get talkShareDiscardTitle;
+
+  /// 올리기 중 뒤로 갈 때 확인 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 돌아가면 적은 제목과 내용이 사라져요'**
+  String get talkShareDiscardMessage;
+
+  /// 올리기 중 뒤로 갈 때 확인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지우기'**
+  String get talkShareDiscardAction;
+
+  /// 올리기 제목 칸 아래 안내 (일과 이름도 바뀜)
+  ///
+  /// In ko, this message translates to:
+  /// **'고치면 일과 관리의 일과 이름도 함께 바뀌어요'**
+  String get talkShareTitleRenameGuide;
+
+  /// 올릴 일과 없음 빈 상태 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'일과 관리로 가기'**
+  String get talkSharePickEmptyAction;
 
   /// 1분이 안 지난 시각 표기
   ///
@@ -9272,7 +9266,7 @@ abstract class AppLocalizations {
   /// ABA 소개 화면 제목 아래 한 줄. 치료·효과 표현 금지, 기관 이름 금지
   ///
   /// In ko, this message translates to:
-  /// **'응용행동분석(ABA) 원리로 만들었어요'**
+  /// **'행동을 돕는 원리(ABA)로 만들었어요'**
   String get abaIntroSubtitle;
 
   /// ABA 원리 칸 1 제목 (작게 나누기 그림). 소개 사이트 home.aba 와 같은 말
@@ -9334,12 +9328,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'일과와 보상은 보호자님이 정하고, 이룸은 곁에서 도와요'**
   String get abaIntroGuardianBody;
-
-  /// ABA 소개 화면(온보딩) 주 버튼 > 이룸이 이름 입력으로
-  ///
-  /// In ko, this message translates to:
-  /// **'시작하기'**
-  String get abaIntroStart;
 
   /// 설정 > 약관 및 정보 줄, ABA 소개 화면 다시 보기 (화면 제목으로도 씀)
   ///
@@ -9437,11 +9425,11 @@ abstract class AppLocalizations {
   /// **'홈으로'**
   String get commonGoHome;
 
-  /// 온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기)
+  /// 온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기). name 은 이룸이 호칭, batchim 은 받침 있는 이름 뒤 '이' 선택용(yes/no, #1535)
   ///
   /// In ko, this message translates to:
-  /// **'이룸이는 어느 기기로\n쓰나요?'**
-  String get onboardingDeviceUsageTitle;
+  /// **'{name}{batchim, select, yes{이는} other{는}} 어느 기기로\n쓰나요?'**
+  String onboardingDeviceUsageTitle(String name, String batchim);
 
   /// 온보딩 기기 고르기 설명 한 줄
   ///
@@ -9488,13 +9476,13 @@ abstract class AppLocalizations {
   /// 기기 고르기 건너뛰기 글자 (보호자 홈으로)
   ///
   /// In ko, this message translates to:
-  /// **'나중에 정할게요'**
+  /// **'나중에 할게요'**
   String get onboardingDeviceUsageLater;
 
-  /// 이 기기를 고르고 이룸이 화면이 열릴 때 뜨는 토스트 (오른쪽 위 캐릭터 배지 > 비밀암호)
+  /// 이 기기를 고르면 이룸이 화면을 열기 전에 뜨는 안내 창 본문 (오른쪽 위 캐릭터 배지 > 비밀암호, #1535)
   ///
   /// In ko, this message translates to:
-  /// **'보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 눌러요'**
+  /// **'보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요'**
   String get onboardingDeviceUsageReturnHint;
 
   /// 홈 다음에 할 일: 첫 일과 만들기 제목
@@ -10168,6 +10156,42 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'저장하면 {summary}마다 보내요'**
   String cardReviewSaveWithSchedule(String summary);
+
+  /// 약관 화면 뒤로가기 확인 창 제목 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 계정으로 로그인할까요?'**
+  String get consentLeaveTitle;
+
+  /// 약관 화면 뒤로가기 확인 창 본문 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'약관 동의를 마치지 않고 로그인 화면으로 돌아가요'**
+  String get consentLeaveMessage;
+
+  /// 약관 화면 뒤로가기 확인 창 주 버튼: 로그아웃 후 로그인 화면 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'로그인 화면으로'**
+  String get consentLeaveAction;
+
+  /// 온보딩 단계 점을 낭독기가 읽는 이름 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'{total}단계 중 {current}단계'**
+  String onboardingStepLabel(int current, int total);
+
+  /// 기기 고르기에서 이 기기를 고른 뒤 이룸이 화면을 열기 전 안내 창 제목 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸이 화면을 열게요'**
+  String get onboardingDeviceUsageThisConfirmTitle;
+
+  /// 위 안내 창 주 버튼 (#1535)
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸이 화면 열기'**
+  String get onboardingDeviceUsageThisConfirmAction;
 }
 
 class _AppLocalizationsDelegate

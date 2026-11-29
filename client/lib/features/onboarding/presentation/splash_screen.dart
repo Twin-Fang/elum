@@ -10,7 +10,9 @@ import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/app_destination.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/login_scene.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../application/splash_controller.dart';
@@ -49,7 +51,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   /// 연출이 자리를 잡을 만큼만 기다린다. 더 길면 기다리는 화면이 된다.
   static const _autoAdvanceAfter = Duration(milliseconds: 1700);
 
+  /// 넘어가기 직전 로고가 로그인 로고 자리로 올라가기 시작하는 때 (이동 시간만큼 앞당김, #1535)
+  static final _logoRaiseAfter = _autoAdvanceAfter - AppMotion.slow;
+
   Timer? _advance;
+  Timer? _logoRaise;
+
+  /// 로고가 로그인 로고 자리로 올라갔는가: 로그인으로 갈 때만 켬 (로고 두 개가 겹쳐 보이지 않게)
+  bool _isLogoRaised = false;
 
   /// 라우터 이동에 실패했는가: 켜지면 로고 대신 에러 코드와 재시도를 보임
   bool _hasNavigationFailed = false;
@@ -88,6 +97,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       //
       // 누를 것이 하나뿐인 버튼은 다음에 뭐가 나오는지 말해 주지 않으면서
       // 한 번 더 누르게만 만들므로 두지 않는다.
+      if (_destination() == Routes.login) {
+        _logoRaise = Timer(_logoRaiseAfter, () {
+          if (mounted) setState(() => _isLogoRaised = true);
+        });
+      }
       _advance = Timer(_autoAdvanceAfter, () {
         if (!mounted) return;
         _goTo(_destination());
@@ -121,6 +135,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void dispose() {
     _advance?.cancel();
+    _logoRaise?.cancel();
     super.dispose();
   }
 
@@ -136,7 +151,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         ),
       );
     }
-    return const Scaffold(body: _SplashCanvas());
+    return Scaffold(body: _SplashCanvas(isLogoRaised: _isLogoRaised));
   }
 }
 
@@ -147,8 +162,12 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 ///
 /// **등장 연출을 걸지 않는다.** 머무는 시간이 짧아 페이드를 넣으면 로고가 다 뜨기도
 /// 전에 화면이 넘어간다.
+/// 로그인으로 넘어가기 직전에는 로고가 로그인 화면 로고 자리로 올라감 > fade 동안 로고가 한 자리에 하나로 보임 (#1535)
 class _SplashCanvas extends StatelessWidget {
-  const _SplashCanvas();
+  const _SplashCanvas({required this.isLogoRaised});
+
+  /// 로고가 로그인 로고 자리(LoginSceneLayout.logoTop)로 올라갔는가
+  final bool isLogoRaised;
 
   /// 로고 자리 — 시안 실측 (115, 396) 164×60.
   static const _logoLeft = 115.0;
@@ -166,9 +185,11 @@ class _SplashCanvas extends StatelessWidget {
       color: context.colors.splashPlain,
       child: Stack(
         children: [
-          Positioned(
+          AnimatedPositioned(
+            duration: AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.slow,
+            curve: AppMotion.decelerate,
             left: _logoLeft.w,
-            top: _logoTop.h,
+            top: (isLogoRaised ? LoginSceneLayout.ofThisPlatform.logoTop : _logoTop).h,
             child: SvgPicture.asset(
               AppAssets.logo,
               width: _logoWidth.w,

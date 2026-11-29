@@ -41,7 +41,8 @@ import '../../guardian/application/routine_providers.dart';
 /// 폴백(전체 조회)으로 내려올 수도 있으므로 **승인 여부를 한 번 더 거른다**
 /// (docs 원칙 3번). 방금 만든 일과도 승인 전이면 목록에 없다.
 final childRoutinesProvider = Provider<List<Routine>>((ref) {
-  final current = ref.watch(routineFlowProvider).routine;
+  // 흐름의 일과만 구독 (입력 글자마다 바뀌는 rawInput 등에는 다시 계산하지 않음)
+  final current = ref.watch(routineFlowProvider.select((flow) => flow.routine));
   // `.value`는 재조회 중에도 직전 목록을 유지한다 — 동기화 뒤 깜빡임 방지
   final fetched = ref.watch(todayRoutinesProvider).value ?? const <Routine>[];
   // 보호자 화면에서 만들었던 옛 일과가 남아 있어도 서버의 최신 완료 상태를 가리지 않는다.

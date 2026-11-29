@@ -36,8 +36,7 @@ class RewardStar extends StatefulWidget {
   State<RewardStar> createState() => _RewardStarState();
 }
 
-class _RewardStarState extends State<RewardStar>
-    with TickerProviderStateMixin {
+class _RewardStarState extends State<RewardStar> with TickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: RewardStar.popDuration,
@@ -76,57 +75,62 @@ class _RewardStarState extends State<RewardStar>
     final colors = context.colors;
 
     // 별은 정사각형이라 가로세로 모두 .w
-    return SizedBox(
-      width: RewardStar.mainSize.w,
-      height: RewardStar.mainSize.w,
-      child: AnimatedBuilder(
-        animation: Listenable.merge([_controller, _floatController]),
-        builder: (context, _) {
-          // elasticOut이라 1을 넘겼다가 돌아온다 — 터지는 느낌이 난다
-          final t = AppMotion.springOut.transform(_controller.value);
-          // 둥둥 뜨는 정도. 접근성 설정 시 0으로 고정해 흔들림이 없다.
-          final floatT = _reduceMotion ? 0.0 : _floatController.value;
+    // 둥둥 뜨는 연출이 계속 돌아 별만 다시 칠하게 격리 (보상 화면 캐릭터·글은 그대로)
+    return RepaintBoundary(
+      child: SizedBox(
+        width: RewardStar.mainSize.w,
+        height: RewardStar.mainSize.w,
+        child: AnimatedBuilder(
+          animation: Listenable.merge([_controller, _floatController]),
+          builder: (context, _) {
+            // elasticOut이라 1을 넘겼다가 돌아온다 — 터지는 느낌이 난다
+            final t = AppMotion.springOut.transform(_controller.value);
+            // 둥둥 뜨는 정도. 접근성 설정 시 0으로 고정해 흔들림이 없다.
+            final floatT = _reduceMotion ? 0.0 : _floatController.value;
 
-          return Stack(
-            alignment: Alignment.center,
-            children: [
-              Transform.translate(
-                offset: _floatOffset(floatT, amplitude: 14.h, phase: 0),
-                child: Transform.scale(
-                  scale: t,
-                  child: _Star(
-                    size: RewardStar.mainSize.w,
-                    glow: colors.rewardStarGlow,
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                Transform.translate(
+                  offset: _floatOffset(floatT, amplitude: 14.h, phase: 0),
+                  child: Transform.scale(
+                    scale: t,
+                    child: _Star(
+                      size: RewardStar.mainSize.w,
+                      glow: colors.rewardStarGlow,
+                    ),
                   ),
                 ),
-              ),
-              // 작은 별들은 큰 별이 자리잡은 뒤 나타난다.
-              //
-              // 자리는 시안 노드 좌표(초록 76.7,308.9 · 보라 256.8,172.7)를 큰 별
-              // 본체 중심(196.2, 245.5)에서 뺀 값이다. 에셋 전체 중심이 본체 중심보다
-              // 5.7 아래라 그만큼 올려 준다 — 후광이 위아래로 고르게 붙지 않아서다.
-              // 크기도 노드 값이 아니라 **에셋 크기**를 쓴다 (그림자 여백 포함).
-              _Satellite(
-                progress: _controller.value,
-                begin: 0.5,
-                offset: Offset(-100.5.w, 76.8.h) +
-                    _floatOffset(floatT, amplitude: 10.h, phase: math.pi / 3),
-                size: 48.7.w,
-                asset: AppAssets.rewardStarGreen,
-                glow: colors.starDecoGlowGreen,
-              ),
-              _Satellite(
-                progress: _controller.value,
-                begin: 0.7,
-                offset: Offset(75.8.w, -63.3.h) +
-                    _floatOffset(floatT, amplitude: 10.h, phase: math.pi),
-                size: 38.7.w,
-                asset: AppAssets.rewardStarPurple,
-                glow: colors.starDecoGlowPurple,
-              ),
-            ],
-          );
-        },
+                // 작은 별들은 큰 별이 자리잡은 뒤 나타난다.
+                //
+                // 자리는 시안 노드 좌표(초록 76.7,308.9 · 보라 256.8,172.7)를 큰 별
+                // 본체 중심(196.2, 245.5)에서 뺀 값이다. 에셋 전체 중심이 본체 중심보다
+                // 5.7 아래라 그만큼 올려 준다 — 후광이 위아래로 고르게 붙지 않아서다.
+                // 크기도 노드 값이 아니라 **에셋 크기**를 쓴다 (그림자 여백 포함).
+                _Satellite(
+                  progress: _controller.value,
+                  begin: 0.5,
+                  offset:
+                      Offset(-100.5.w, 76.8.h) +
+                      _floatOffset(floatT, amplitude: 10.h, phase: math.pi / 3),
+                  size: 48.7.w,
+                  asset: AppAssets.rewardStarGreen,
+                  glow: colors.starDecoGlowGreen,
+                ),
+                _Satellite(
+                  progress: _controller.value,
+                  begin: 0.7,
+                  offset:
+                      Offset(75.8.w, -63.3.h) +
+                      _floatOffset(floatT, amplitude: 10.h, phase: math.pi),
+                  size: 38.7.w,
+                  asset: AppAssets.rewardStarPurple,
+                  glow: colors.starDecoGlowPurple,
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }
@@ -135,7 +139,11 @@ class _RewardStarState extends State<RewardStar>
   /// 이어지되, 0~-amplitude 구간만 쓴다 — 아래로 내려가면 별 밑에 앉은
   /// 캐릭터(_RewardHero._charFrame)와 겹치기 때문에 기준 자리보다
   /// 아래로는 절대 내려가지 않는다.
-  Offset _floatOffset(double t, {required double amplitude, required double phase}) {
+  Offset _floatOffset(
+    double t, {
+    required double amplitude,
+    required double phase,
+  }) {
     final wave = (math.sin(t * 2 * math.pi + phase) - 1) / 2; // 0 ~ -1
     return Offset(0, wave * amplitude);
   }

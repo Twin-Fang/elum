@@ -9,6 +9,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_check_circle.dart';
+import '../../../../core/widgets/kept_text.dart';
 import '../../domain/consent_documents.dart';
 
 /// 약관 항목 한 줄 (Figma `726:5066` 외).
@@ -30,7 +31,7 @@ class ConsentRow extends StatelessWidget {
     required this.onOpen,
   });
 
-  /// Figma 실측 — 항목 높이 50 고정 (y차 58에서 간격 8을 뺀 값)
+  /// Figma 실측 — 항목 높이 50 (y차 58에서 간격 8을 뺀 값). 최소 높이: 큰 글자에서 제목 두 줄이 들어가게 늘어남 (#1535)
   static const height = 50.0;
 
   /// 항목 사이 간격 (y차 58 - 높이 50)
@@ -65,89 +66,98 @@ class ConsentRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    return SizedBox(
-      height: height.h,
-      child: Row(
-        children: [
-          // 체크 + 배지를 한 덩어리로 누른다 (88×50). 체크(20)만 받으면 좁다.
-          // 낭독기: 약관 이름 + 배지(필수·선택) + 켜짐 상태. 없으면 "필수"만 들려 어느 약관인지 모른다
-          Semantics(
-            container: true,
-            button: true,
-            checked: isChecked,
-            label: item.label,
-            child: AppPressable(
-              onTap: onToggle,
-              child: SizedBox(
-                width: (_checkLeft + _checkSize + _checkToBadge + _badgeSlot).w,
-                height: double.infinity,
-                child: Row(
-                  children: [
-                    SizedBox(width: _checkLeft.w),
-                    ElumCheckCircle(isChecked: isChecked, size: _checkSize),
-                    SizedBox(width: _checkToBadge.w),
-                    SizedBox(
-                      width: _badgeSlot.w,
-                      child: Text(
-                        item.required
-                            ? context.l10n.consentRequiredTag
-                            : context.l10n.consentOptionalTag,
-                        maxLines: 1,
-                        softWrap: false,
-                        // 필수는 포인트색으로 눈에 걸리게, 선택은 보조색으로 물러난다
-                        style: context.typo.consentBadge.copyWith(
-                          color: item.required
-                              ? colors.checkDone
-                              : colors.textSecondary,
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: height.h),
+      // 두 탭 영역이 줄 높이를 함께 채우도록 (늘어난 높이도 누를 수 있음)
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 체크 + 배지를 한 덩어리로 누른다 (88×50). 체크(20)만 받으면 좁다.
+            // 낭독기: 약관 이름 + 배지(필수·선택) + 켜짐 상태. 없으면 "필수"만 들려 어느 약관인지 모른다
+            Semantics(
+              container: true,
+              button: true,
+              checked: isChecked,
+              label: item.label,
+              child: AppPressable(
+                onTap: onToggle,
+                child: ConstrainedBox(
+                  // 배지 칸은 최소 폭: 큰 글자에서 `필수` 가 넓어지면 칸이 따라 늘어남
+                  constraints: BoxConstraints(
+                    minWidth:
+                        (_checkLeft + _checkSize + _checkToBadge + _badgeSlot)
+                            .w,
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(width: _checkLeft.w),
+                      ElumCheckCircle(isChecked: isChecked, size: _checkSize),
+                      SizedBox(width: _checkToBadge.w),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(minWidth: _badgeSlot.w),
+                        child: Text(
+                          item.required
+                              ? context.l10n.consentRequiredTag
+                              : context.l10n.consentOptionalTag,
+                          maxLines: 1,
+                          softWrap: false,
+                          // 필수는 포인트색으로 눈에 걸리게, 선택은 보조색으로 물러난다
+                          style: context.typo.consentBadge.copyWith(
+                            color: item.required
+                                ? colors.checkDone
+                                : colors.textSecondary,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          Expanded(
-            child: AppPressable(
-              onTap: onOpen,
-              child: SizedBox(
-                height: double.infinity,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        item.label,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        // Figma가 #000000이다. textPrimary(#242634)가 아니다.
-                        style: context.typo.consentLabel.copyWith(
-                          color: colors.chipLabel,
-                          height: 1.3,
+            Expanded(
+              child: AppPressable(
+                onTap: onOpen,
+                child: Padding(
+                  // 늘어난 줄에서 제목이 가장자리에 붙지 않게
+                  padding: EdgeInsets.symmetric(vertical: context.space.xs.h),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        // 큰 글자에서 낱말 중간에서 꺾이지 않게
+                        child: KeptText(
+                          item.label,
+                          // Figma가 #000000이다. textPrimary(#242634)가 아니다.
+                          style: context.typo.consentLabel.copyWith(
+                            color: colors.chipLabel,
+                            height: 1.3,
+                          ),
                         ),
                       ),
-                    ),
-                    // Material 아이콘은 형태가 다르다 — 시안과 같은 SVG를 쓴다
-                    // (`fi-br-angle-small-up` 356:4862). 원본이 아래를 보므로
-                    // 반시계 90°를 돌려 `>`로 만든다.
-                    Transform.rotate(
-                      angle: -math.pi / 2,
-                      child: SvgPicture.asset(
-                        AppAssets.iconAngleSmall,
-                        width: _arrowSize.w,
-                        height: _arrowSize.w,
-                        colorFilter: ColorFilter.mode(
-                          colors.textSecondary,
-                          BlendMode.srcIn,
+                      // Material 아이콘은 형태가 다르다 — 시안과 같은 SVG를 쓴다
+                      // (`fi-br-angle-small-up` 356:4862). 원본이 아래를 보므로
+                      // 반시계 90°를 돌려 `>`로 만든다.
+                      Transform.rotate(
+                        angle: -math.pi / 2,
+                        child: SvgPicture.asset(
+                          AppAssets.iconAngleSmall,
+                          width: _arrowSize.w,
+                          height: _arrowSize.w,
+                          colorFilter: ColorFilter.mode(
+                            colors.textSecondary,
+                            BlendMode.srcIn,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(width: _arrowRight.w),
-                  ],
+                      SizedBox(width: _arrowRight.w),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

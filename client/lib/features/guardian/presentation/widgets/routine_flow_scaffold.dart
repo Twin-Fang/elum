@@ -18,7 +18,7 @@ import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
 
 /// 일과 만들기 흐름의 공통 뼈대.
 ///
-/// 흐름 화면(로딩·추가질문·보상·카드확인)이 같은 상단 버튼을 공유한다.
+/// 흐름 화면(입력·로딩·추가질문·보상·카드확인)이 같은 상단 버튼을 공유한다.
 /// 배경은 흐름이 **한 장**([RoutineFlowBackdrop])을 함께 쓰고, 여기서는 그 위에
 /// 투명하게 선다. 화면마다 [AuroraBackground]를 그리면 전환마다 새로
 /// 만들어져 움직임이 튀고, 색이 다른 화면이 경계선째 밀려 들어온다.
@@ -41,6 +41,7 @@ class RoutineFlowScaffold extends ConsumerWidget {
     this.bottomFigmaInset,
     this.onHelp,
     this.shouldIgnoreSystemBack = false,
+    this.shouldFollowKeyboard = false,
   });
 
   final Widget child;
@@ -48,7 +49,7 @@ class RoutineFlowScaffold extends ConsumerWidget {
   /// null이면 뒤로가기를 그리지 않는다 (되돌릴 수 없는 단계)
   final VoidCallback? onBack;
 
-  /// 하단 고정 CTA. 입력·로딩 화면에는 없다.
+  /// 하단 고정 CTA. 로딩 화면에는 없다.
   final Widget? bottomButton;
 
   /// CTA를 **시안 자리(y=675)에 고정**할지.
@@ -101,6 +102,10 @@ class RoutineFlowScaffold extends ConsumerWidget {
   /// 시스템 뒤로가기를 이 뼈대가 무시하는가 (나가기 확인도 띄우지 않음).
   /// 코치마크가 떠 있을 때: 뒤로가기는 코치마크의 PopScope 가 받아 안내만 닫는다
   final bool shouldIgnoreSystemBack;
+
+  /// 키보드가 올라오면 하단 CTA 줄이 키보드 바로 위로 따라 올라가는가 (일과 입력)
+  /// 배경은 키보드에 밀리지 않게 스캐폴드가 늘지 않으므로 CTA 아래 여백으로 띄움
+  final bool shouldFollowKeyboard;
 
   /// CTA 하단(741) ↔ 보조 버튼(753) 간격 (`ElumScaffold`와 같다, #1401)
   static const _belowGap = 12.0;
@@ -225,7 +230,11 @@ class RoutineFlowScaffold extends ConsumerWidget {
                       // 역산한다 — 프레임 하단(852)에서 CTA 하단(741)까지 111을
                       // 두되 기기 홈인디케이터만큼은 뺀다. 아래에 보조 동작이
                       // 붙으면 그 버튼 하단(801)부터 잰다.
-                      bottomFigmaInset != null
+                      // (키보드를 따라가는 화면은 키보드가 있을 때 키보드 바로 위)
+                      shouldFollowKeyboard &&
+                              MediaQuery.viewInsetsOf(context).bottom > 0
+                          ? MediaQuery.viewInsetsOf(context).bottom + space.sm
+                          : bottomFigmaInset != null
                           ? (bottomFigmaInset!.h -
                                     MediaQuery.paddingOf(context).bottom)
                                 .clamp(0.0, double.infinity)
@@ -259,10 +268,6 @@ class RoutineFlowScaffold extends ConsumerWidget {
   }
 }
 
-/// 일과 만들기에서 나가도 되는지 묻는다.
-///
-/// 이 스캐폴드를 쓰지 않는 화면(일과 입력)도 같은 문구·같은 무게를 써야 하므로
-/// 함수로 뺐다. 화면마다 따로 쓰면 문구가 어긋난다.
 /// 화면을 닫기 직전에 키보드를 내린다.
 ///
 /// **iOS는 입력칸이 포커스를 쥔 채 라우트가 닫히면 키보드를 그대로 둔다.** 홈으로
@@ -292,6 +297,7 @@ void leaveRoutineFlow(BuildContext context) {
   }
 }
 
+/// 일과 만들기에서 나가도 되는지 묻는다 (흐름 화면 전부 같은 문구·같은 무게)
 Future<bool> confirmLeaveRoutineFlow(
   BuildContext context, [
   RoutineLeave kind = RoutineLeave.discard,

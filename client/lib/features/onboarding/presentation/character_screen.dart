@@ -11,6 +11,8 @@ import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/selectable_group.dart';
 import '../application/onboarding_notifier.dart';
+import '../domain/onboarding_step.dart';
+import 'widgets/onboarding_step_dots.dart';
 import '../../../shared/models/character.dart';
 import '../../../core/widgets/character_card.dart';
 import '../../../core/router/pop_or_home.dart';
@@ -58,6 +60,7 @@ class CharacterScreen extends ConsumerWidget {
 
     return ElumScaffold(
       onBack: context.popOrHome,
+      headerCenter: const OnboardingStepDots(step: OnboardingStep.character),
       // Figma 카드가 x=16에서 시작한다 — 기본 24를 쓰면 카드가 8씩 좁아진다
       horizontalPadding: _cardMarginH,
       bottomButton: ElumButton(
@@ -72,9 +75,7 @@ class CharacterScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: _headerExtraInset,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: _headerExtraInset.w),
               child: ElumHeader(
                 shouldRevealOnEnter: true,
                 title: context.l10n.onboardingCharacterTitle(
@@ -94,7 +95,7 @@ class CharacterScreen extends ConsumerWidget {
                   Expanded(child: group.buildItem(context, character)),
                   // Figma 카드 x=16/201, 폭 176 → 사이 간격 9
                   if (character != CardCharacter.values.last)
-                    SizedBox(width: _cardGap),
+                    SizedBox(width: _cardGap.w),
                 ],
               ],
             ),
@@ -127,7 +128,7 @@ class CharacterScreen extends ConsumerWidget {
                       ),
                     ),
                     if (character != CardCharacter.values.last)
-                      SizedBox(width: _cardGap),
+                      SizedBox(width: _cardGap.w),
                   ],
                 ],
               ),

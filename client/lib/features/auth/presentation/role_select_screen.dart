@@ -4,12 +4,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/l10n_context.dart';
-import '../../../core/widgets/app_pressable.dart';
+import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_header.dart';
+import '../../../core/widgets/elum_choice_card.dart';
 import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/selectable_group.dart';
 import '../domain/app_role.dart';
-import 'widgets/role_card.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../application/role_select_controller.dart';
 import '../../../core/router/routes.dart';
@@ -88,15 +89,31 @@ class _RoleSelectScreenState extends ConsumerState<RoleSelectScreen> {
               // 디자이너와 화면이 어긋나 매번 대조해야 한다.
               description: context.l10n.roleSelectDescription,
               hasBackButton: context.canPop(),
+              shouldRevealOnEnter: true,
             ),
             SizedBox(height: _headerToCards.h),
-            for (final role in AppRole.values) ...[
-              AppPressable(
-                onTap: () => setState(() => _selected = role),
-                child: RoleCard(role: role, selected: _selected == role),
+            // 둘 중 하나 (낭독기: 라디오 · 제목과 설명). 제목 색: 보호자 민트, 이룸이 주황
+            SelectableGroup<AppRole>(
+              items: AppRole.values,
+              selected: {?_selected},
+              allowDeselect: false,
+              asRadio: true,
+              gap: _cardGap.h,
+              onChanged: (next) {
+                if (next.isNotEmpty) setState(() => _selected = next.first);
+              },
+              semanticLabelOf: (role) => '${role.label}, ${role.description}',
+              itemBuilder: (context, role, isSelected) => ElumChoiceCard(
+                highlightedWord: role.roleWord,
+                titleSuffix: role.labelSuffix,
+                description: role.description,
+                highlightColor: switch (role) {
+                  AppRole.guardian => context.colors.checkDone,
+                  AppRole.elumi => context.colors.roleElumi,
+                },
+                isSelected: isSelected,
               ),
-              if (role != AppRole.values.last) SizedBox(height: _cardGap.h),
-            ],
+            ),
           ],
         ),
       ),

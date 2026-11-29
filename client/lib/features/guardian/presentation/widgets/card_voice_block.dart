@@ -70,12 +70,15 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
     super.dispose();
   }
 
-  String? _voiceKey() {
-    for (final step in ref.watch(routineFlowProvider).routine?.steps ?? const []) {
-      if (step.id == widget.stepId) return step.guardianVoicePath;
-    }
-    return null;
-  }
+  // 이 카드의 목소리 열쇠만 구독 (다른 카드·흐름 상태가 바뀌어도 다시 그리지 않음)
+  String? _voiceKey() => ref.watch(
+    routineFlowProvider.select((flow) {
+      for (final step in flow.routine?.steps ?? const []) {
+        if (step.id == widget.stepId) return step.guardianVoicePath;
+      }
+      return null;
+    }),
+  );
 
   GuardianVoiceController get _controller => ref.read(guardianVoiceControllerProvider);
 

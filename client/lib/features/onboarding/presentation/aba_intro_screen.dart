@@ -14,7 +14,7 @@ import '../../../core/widgets/elum_scaffold.dart';
 import 'widgets/aba_intro_parts.dart';
 
 /// 이룸 설계 원리(ABA) 소개: 루미 그림 > 제목 > 원리 칸 2x2 > 보호자 상자 (소개 사이트 ABA 4가지와 같은 그림·말)
-/// 들어오는 곳 2개: 온보딩(역할 선택 > 이 화면 > 이름 입력, `시작하기`) · 설정 다시 보기(제목 줄 + 뒤로가기만)
+/// 들어오는 곳 2개: 온보딩(역할 선택 > 이 화면 > 이름 입력, `다음`) · 설정 다시 보기(제목 줄 + 뒤로가기만)
 class AbaIntroScreen extends StatelessWidget {
   const AbaIntroScreen({super.key, required this.isFromSettings});
 
@@ -42,7 +42,8 @@ class AbaIntroScreen extends StatelessWidget {
       horizontalPadding: space.md,
       bottomButton: isFromSettings
           ? null
-          : ElumButton(label: l10n.abaIntroStart, onPressed: () => context.push(Routes.onboardingName)),
+          // `시작하기` 는 실제로 끝나는 연결 코드 화면에만 > 여기는 `다음` (#1535)
+          : ElumButton(label: l10n.commonNext, onPressed: () => context.push(Routes.onboardingName)),
       // 보통 글자 폰은 한 화면, 큰 글자·작은 화면은 스크롤 (남는 높이는 위아래로 나눠 가운데)
       child: LayoutBuilder(
         builder: (context, constraints) => SingleChildScrollView(
