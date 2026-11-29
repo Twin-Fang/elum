@@ -41,6 +41,11 @@ Future<T?> showElumSheet<T>({
   );
 }
 
+/// 창 기준 상태 표시줄 높이 (시트 높이 상한 계산용)
+/// 바닥 시트 라우트가 안쪽 MediaQuery 의 top 을 padding · viewPadding 모두 0 으로 지워서 창에서 직접 읽는다
+double statusBarHeightOfWindow(BuildContext context) =>
+    MediaQueryData.fromView(View.of(context)).viewPadding.top;
+
 /// 옆 패널로 열 창인가: 가로 태블릿이고 높이가 넉넉할 때 (분할 보기처럼 낮으면 시트)
 bool shouldUseSidePanel(BuildContext context) {
   final metrics = context.layoutMetrics;
