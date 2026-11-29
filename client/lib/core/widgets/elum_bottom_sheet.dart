@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../layout/layout_context_ext.dart';
 import '../theme/app_motion.dart';
 import '../theme/theme_context_ext.dart';
+import 'elum_overlay_transition.dart';
 
 /// 바닥에서 올라오는 시트를 연다.
 ///
@@ -34,6 +35,8 @@ Future<T?> showElumSheet<T>({
     constraints: BoxConstraints(maxWidth: context.layout.sheetMaxWidth.w),
     backgroundColor: Colors.transparent,
     barrierColor: barrierColor ?? context.colors.sheetScrim,
+    // 팝업 · 옆 패널과 같은 시간 (Flutter 기본은 들어올 때 250 · 나갈 때 200)
+    sheetAnimationStyle: ElumOverlayTransition.sheetAnimationStyleOf(context),
     builder: builder,
   );
 }
@@ -44,7 +47,7 @@ bool shouldUseSidePanel(BuildContext context) {
   return metrics.hasTwoPanes;
 }
 
-/// 오른쪽에서 밀려 나오는 옆 패널 (높이 전체, 폭 토큰). 바깥을 누르면 닫힌다
+/// 오른쪽에서 밀려 나오는 옆 패널 (높이 전체, 폭 토큰). 바깥을 누르면 닫힌다 (움직임은 팝업과 같은 계열)
 Future<T?> _showElumSidePanel<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -56,7 +59,7 @@ Future<T?> _showElumSidePanel<T>({
     barrierDismissible: true,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor ?? context.colors.sheetScrim,
-    transitionDuration: AppMotion.normal,
+    transitionDuration: ElumOverlayTransition.overlayDuration,
     pageBuilder: (dialogContext, animation, secondaryAnimation) => Align(
       alignment: Alignment.centerRight,
       child: SizedBox(
@@ -71,19 +74,7 @@ Future<T?> _showElumSidePanel<T>({
         ),
       ),
     ),
-    transitionBuilder: (context, animation, secondaryAnimation, child) {
-      final curved = CurvedAnimation(
-        parent: animation,
-        curve: AppMotion.standard,
-      );
-      return SlideTransition(
-        position: Tween(
-          begin: const Offset(1, 0),
-          end: Offset.zero,
-        ).animate(curved),
-        child: child,
-      );
-    },
+    transitionBuilder: ElumOverlayTransition.slideFromRight,
   );
 }
 
@@ -159,7 +150,7 @@ class ElumSheetSurface extends StatelessWidget {
     this.padding,
     this.clipBehavior = Clip.none,
     this.animationDuration,
-    this.animationCurve = Curves.linear,
+    this.animationCurve = AppMotion.standard,
   });
 
   final Widget child;

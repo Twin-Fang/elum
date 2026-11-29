@@ -17,6 +17,7 @@ import 'consent_document_screen.dart';
 import 'widgets/consent_all_agree_button.dart';
 import 'widgets/consent_row.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/router/app_transitions.dart';
 
 /// 약관 동의 화면. 로그인 직후, 이룸이 정보를 받기 전에 선다.
 ///
@@ -223,9 +224,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
                   if (!_checked.remove(item.key)) _checked.add(item.key);
                 }),
                 onOpen: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => ConsentDocumentScreen(item: item),
-                  ),
+                  slideRoute<void>(ConsentDocumentScreen(item: item)),
                 ),
               ),
               SizedBox(height: ConsentRow.gap.h),

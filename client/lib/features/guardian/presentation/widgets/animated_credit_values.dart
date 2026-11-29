@@ -103,7 +103,7 @@ class _AnimatedCreditValuesState extends ConsumerState<AnimatedCreditValues>
   /// 보일 때만 출발: 숨은 탭(TickerMode 꺼짐)이면 다음 기회로 미룸
   void _startIfVisible() {
     if (!_hasPendingChange) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (AppMotion.isReducedMotionOf(context)) {
       _hasPendingChange = false;
       _controller.value = 1;
       _rememberShown();

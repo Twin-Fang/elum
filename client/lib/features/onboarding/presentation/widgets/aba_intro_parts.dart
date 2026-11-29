@@ -168,7 +168,7 @@ class _BobbingIllustrationState extends State<_BobbingIllustration> with SingleT
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final isMotionReduced = MediaQuery.disableAnimationsOf(context);
+    final isMotionReduced = AppMotion.isReducedMotionOf(context);
     if (isMotionReduced) {
       _controller.stop();
     } else if (!_controller.isAnimating) {

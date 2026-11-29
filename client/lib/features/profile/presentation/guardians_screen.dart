@@ -189,11 +189,10 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
     // 다른 보호자의 이름 변경·합류·나가기가 푸시로 오지 않는다 — 화면이 떠 있는 동안 주기로 다시 받는다.
     return PeriodicRefresh(
       onRefresh: _refreshGuardians,
-      child: ElumScaffold(
+      child: ElumScaffold.subPage(
         onBack: context.popOrHome,
         isBackEnabled: !busy,
         title: context.l10n.guardiansTitle,
-        backTop: ElumScaffold.settingsBackTop,
         horizontalPadding: 16,
         child: SingleChildScrollView(
           child: Column(
@@ -323,7 +322,7 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           ),
           SettingsTile(
             label: context.l10n.guardiansEnterCodeAction,
-            onTap: busy ? null : () => context.push(Routes.inviteEnter),
+            onTap: busy ? null : () => context.push(Routes.inviteEnterFromSettings),
           ),
         ],
       ),

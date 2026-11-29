@@ -13,6 +13,11 @@ abstract final class AppMotion {
   // 업계 기준(Material·NN/g)은 100~300ms, 복잡한 것도 500ms를 넘기지 않는다.
   // "눈에 잡힐 만큼 길되, 흐름을 방해하지 않을 만큼 짧게."
 
+  /// 누르는 즉시 바뀌는 작은 상태 (스위치 손잡이 · 줄 눌림 바탕 · 머리 그림자)
+  ///
+  /// [fast](200)보다 짧다. 손가락을 떼기 전에 끝나야 "눌러서 바뀌었다"로 읽힌다.
+  static const instant = Duration(milliseconds: 150);
+
   /// 기본 UI 전환·선택 상태 변경
   static const fast = Duration(milliseconds: 200);
 
@@ -67,6 +72,11 @@ abstract final class AppMotion {
   /// 안내를 읽는 동안 되풀이되는 장면이라 조작 하나(누름 > 결과)가 보일 만큼 느리다.
   /// 눌러서 기다리게 하는 전환이 아니므로 [emphasis](500) 상한 밖에 둔다.
   static const coachDemoLoop = Duration(seconds: 4);
+
+  /// 코치마크 화살표가 대상 쪽으로 한 번 오가는 시간 (반복, 동작 줄이기면 멈춤)
+  ///
+  /// 눌러서 기다리게 하는 전환이 아니라 [emphasis](500) 상한 밖. 더 빠르면 재촉하는 것처럼 보인다.
+  static const coachArrowLoop = Duration(milliseconds: 900);
 
   /// 보호자 칸 아이콘 고름 동작 한 번 (홈 튐 · 일과 관리 체크 · 말풍선 흔들 · 고개 쏙).
   ///

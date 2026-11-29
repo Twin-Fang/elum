@@ -12,12 +12,12 @@ import '../application/open_source_license_providers.dart';
 import '../domain/open_source_license.dart';
 import 'license_failure_code.dart';
 import 'license_text_screen.dart';
+import '../../../core/router/app_transitions.dart';
 
 /// 프로그램 라이선스 목록: 패키지 이름 + 종류 > 전문 (수백 건이라 보이는 줄만 그림)
 class SoftwareLicensesScreen extends ConsumerWidget {
   const SoftwareLicensesScreen({super.key});
 
-  static const _backTop = ElumScaffold.settingsBackTop;
   static const _horizontalPadding = 16.0;
   static const _headToBody = 24.0;
 
@@ -25,10 +25,9 @@ class SoftwareLicensesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final softwareLicenses = ref.watch(softwareLicensesProvider);
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).pop(),
       title: l10n.licenseGroupSoftware,
-      backTop: _backTop,
       horizontalPadding: _horizontalPadding,
       child: Padding(
         padding: EdgeInsets.only(top: _headToBody.h),
@@ -75,11 +74,8 @@ class _LicenseList extends StatelessWidget {
               valueText: license.licenseTypeLabel.isEmpty ? null : license.licenseTypeLabel,
               showChevronWithValue: true,
               onTap: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => LicenseTextScreen(
-                    name: license.name,
-                    fullText: license.fullText,
-                  ),
+                slideRoute<void>(
+                  LicenseTextScreen(name: license.name, fullText: license.fullText),
                 ),
               ),
             ),

@@ -157,7 +157,7 @@ Widget dragToGroupDemo(
 }) => buildCoachDemoLoop(
   endScene: 0.8,
   builder: (context, t) {
-    final move = Curves.easeInOut.transform(coachDemoPhase(t, 0.25, 0.6));
+    final move = AppMotion.standard.transform(coachDemoPhase(t, 0.25, 0.6));
     final lift = coachDemoPhase(t, 0.15, 0.25);
     final drop = coachDemoPhase(t, 0.6, 0.7);
     // 칸 전체가 아니라 실제 칸의 그림 자리(가운데 위)만 움직인다

@@ -32,10 +32,9 @@ class TalkBlockedGuardiansScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final blocks = ref.watch(talkBlocksControllerProvider);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: l10n.talkBlockedGuardiansTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: switch (blocks) {
         // 0명: 화면 한 장 빈 상태 (내가 쓴 글과 같은 모양)

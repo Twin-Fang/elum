@@ -237,6 +237,8 @@ class _ModeSwitchScreenState extends ConsumerState<ModeSwitchScreen> {
         onBack: context.popOrHome,
         bottomButton: ElumButton(
           label: context.l10n.modeSwitchBlockedBack,
+          // 이룸이 진동 스위치를 따르는 진동만 울린다
+          hasTapHaptic: false,
           onPressed: () {
             playChildHaptic(context, ChildHapticKind.tap);
             context.popOrHome();
