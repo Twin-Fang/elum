@@ -7,8 +7,7 @@ import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_pressable.dart';
-import '../../../../core/widgets/character_badge.dart';
+import '../../../../core/widgets/elumi_profile_card.dart';
 import '../../../../core/widgets/elum_label_chip.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../../../core/widgets/settings_tile.dart';
@@ -72,65 +71,30 @@ class _ElumiCard extends StatelessWidget {
   final bool isActive;
   final VoidCallback onTap;
 
-  /// 시안 실측 (카드 높이 88): 왼쪽·위아래 20, 오른쪽 16, 캐릭터 48, 캐릭터와 이름 사이 12
-  static const _padLeft = 20.0;
-  static const _padRight = 16.0;
-  static const _padV = 20.0;
-  static const _badgeSize = 48.0;
-  static const _badgeToName = 12.0;
-
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final space = context.space;
-    // 캐릭터를 모르는 값이면 첫 캐릭터로 둔다 (화면이 죽지 않게)
-    final character =
-        CardCharacter.fromApiValue(profile.character) ??
-        CardCharacter.values.first;
-
-    return AppPressable(
-      onTap: onTap,
+    return ElumiProfileCard(
+      // 캐릭터를 모르는 값이면 첫 캐릭터로 둔다 (화면이 죽지 않게)
+      character: CardCharacter.fromApiValue(profile.character) ?? CardCharacter.values.first,
+      name: profile.displayName,
       semanticLabel: context.l10n.elumiInfoEditLabel(profile.displayName),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.settingsGroupBg,
-          borderRadius: BorderRadius.circular(space.cardRadius.r),
-        ),
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            _padLeft.w,
-            _padV.h,
-            _padRight.w,
-            _padV.h,
-          ),
-          child: Row(
-            children: [
-              CharacterBadge(character: character, badgeSize: _badgeSize),
-              SizedBox(width: _badgeToName.w),
-              Expanded(
-                child: Text(
-                  profile.displayName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.typo.myInfoElumiName.copyWith(
-                    color: colors.textPrimary,
-                  ),
-                ),
-              ),
-              if (isActive) ...[
-                // 보호자 칩과 같은 민트 칩 (보라는 크레딧 숫자 전용)
-                ElumLabelChip(
-                  label: context.l10n.guardianMyInfoActiveBadge,
-                  background: colors.peopleGuardianChipBg,
-                  foreground: colors.peopleGuardianChipText,
-                  border: colors.peopleGuardianChipBorder,
-                ),
-                SizedBox(width: space.xs.w),
-              ],
-              const SettingsCardChevron(),
-            ],
-          ),
-        ),
+      onTap: onTap,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (isActive) ...[
+            // 보호자 칩과 같은 민트 칩 (보라는 크레딧 숫자 전용)
+            ElumLabelChip(
+              label: context.l10n.guardianMyInfoActiveBadge,
+              background: colors.peopleGuardianChipBg,
+              foreground: colors.peopleGuardianChipText,
+              border: colors.peopleGuardianChipBorder,
+            ),
+            SizedBox(width: context.space.xs.w),
+          ],
+          const SettingsCardChevron(),
+        ],
       ),
     );
   }

@@ -19,7 +19,7 @@ import '../data/profile_repository.dart';
 import '../domain/guardian_member.dart';
 import 'guardian_edit_sheet.dart';
 import 'widgets/guardian_person_row.dart';
-import 'widgets/people_action_row.dart';
+import '../../../core/widgets/settings_tile.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/settings_group.dart';
@@ -317,11 +317,11 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
       SettingsGroup(
         header: context.l10n.guardiansInviteHeader,
         children: [
-          PeopleActionRow(
+          SettingsTile(
             label: context.l10n.guardiansInviteAction,
             onTap: busy ? null : () => context.push(Routes.guardianInvite),
           ),
-          PeopleActionRow(
+          SettingsTile(
             label: context.l10n.guardiansEnterCodeAction,
             onTap: busy ? null : () => context.push(Routes.inviteEnter),
           ),
@@ -332,16 +332,15 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
       // 모르므로 누를 수 없고, 혼자인지 모르므로 무엇이 사라지는지도 말하지 않음
       SettingsGroup(
         children: [
-          PeopleActionRow(
+          SettingsTile(
             label: context.l10n.guardiansLeaveAction,
             subtitle: hasGuardians
                 ? (isAlone
                       ? context.l10n.guardiansLeaveHintAlone
                       : context.l10n.guardiansLeaveHintWithOthers)
                 : null,
-            isDestructive: true,
-            isLoading: isBusy(_leaveKey),
-            startInset: PeopleActionRow.compactStartInset,
+            destructive: true,
+            loading: isBusy(_leaveKey),
             onTap: (busy || guardians == null || guardians.isEmpty)
                 ? null
                 : () => _leave(profileId, profileName, guardians),
