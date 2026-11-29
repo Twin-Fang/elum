@@ -372,9 +372,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get imageStyleRealisticDescription => 'Parecen cosas de verdad';
 
   @override
-  String get imageStyleCreditLabel => 'Créditos';
-
-  @override
   String imageStyleCreditRoutine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -396,6 +393,23 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: '$count por imagen',
       one: '$count por imagen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => 'En uso';
+
+  @override
+  String get imageStyleCostNoteFree => 'El texto de la rutina no usa créditos';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cada rutina usa $count créditos',
+      one: 'Cada rutina usa 1 crédito',
     );
     return '$_temp0';
   }
@@ -3185,9 +3199,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => 'Cambiar el estilo de imagen';
-
-  @override
-  String get elumiInfoSave => 'Guardar';
 
   @override
   String get elumiInfoSaved => 'Guardado';
