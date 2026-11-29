@@ -181,6 +181,11 @@ abstract final class AppAssets {
   /// 일과 완료 화면 보상 선물 상자 (이미지 하네스 3D, 소개 사이트 보상 칸과 같은 그림)
   static const rewardGift = '$_images/reward_gift.png';
 
+  /// 보상 안내 시트 단계 그림 3장 (이미지 하네스 3D 256, #1550): 끝나면 바로 · 작게 자주 · 칭찬
+  static const rewardWhyRightAway = '$_images/reward_why_right_away.png';
+  static const rewardWhySmallOften = '$_images/reward_why_small_often.png';
+  static const rewardWhyPraise = '$_images/reward_why_praise.png';
+
   /// 일과 카드 생성 실패 화면의 루미 (빈 카드를 들고 고개를 기울임, 투명 배경).
   static const cardCreationFailedLumi = '$_images/card_creation_failed_lumi.png';
 
@@ -531,6 +536,8 @@ abstract final class AppAssets {
   static const featureIconDraft = '$_images/feature_icon_draft.png';
   static const featureIconHidden = '$_images/feature_icon_hidden.png';
   static const featureIconSwitchElumi = '$_images/feature_icon_switch_elumi.png';
+  static const featureIconName = '$_images/feature_icon_name.png';
+  static const featureIconCharacter = '$_images/feature_icon_character.png';
 
   /// 세트 목록 (개발자 도구 그림 미리 보기가 차례로 펼침)
   static const emptyStateIllustrations = [emptyStateNoRoutines, emptyStateNotLinked, emptyStateReportWeek, emptyStateNoNotifications, emptyStateError, emptyStateOffline];
@@ -541,6 +548,6 @@ abstract final class AppAssets {
     featureIconFeedbackResolved, featureIconPin, featureIconImageStyle, featureIconAiMemory,
     featureIconVibration, featureIconPraiseSound, featureIconScreenAwake, featureIconDocument, featureIconFeedback,
     featureIconLicense, featureIconAppInfo, featureIconLogout, featureIconPeople, featureIconDraft, featureIconHidden,
-    featureIconSwitchElumi,
+    featureIconSwitchElumi, featureIconName, featureIconCharacter,
   ];
 }

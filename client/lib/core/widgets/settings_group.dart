@@ -34,6 +34,8 @@ class SettingsGroup extends StatelessWidget {
       color: colors.settingsGroupLabel,
       height: 1.4,
     );
+    // 머리 글은 안쪽 줄 이름보다 위계가 높아야 함 > 흐린 회색 대신 본문 진하기 (꼬리 설명만 회색, #1463)
+    final headerStyle = labelStyle.copyWith(color: colors.textPrimary);
     final header = this.header;
     final footer = this.footer;
 
@@ -43,7 +45,7 @@ class SettingsGroup extends StatelessWidget {
         if (header != null)
           Padding(
             padding: EdgeInsets.fromLTRB(SettingsTile.padH.w, 0, SettingsTile.padH.w, _labelGap.h),
-            child: Text(header, style: labelStyle),
+            child: Text(header, style: headerStyle),
           ),
         // 눌림 반응·스피너가 둥근 모서리 밖으로 새지 않게 자른다.
         ClipRRect(
