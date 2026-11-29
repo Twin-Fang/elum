@@ -50,11 +50,11 @@ class RoutineLoadingStageRow extends StatelessWidget {
               child: AnimatedSwitcher(
                 duration: AppMotion.normal,
                 child: isDone
-                    // 끝난 단계: 3D 성공 아이콘이 톡 튀고 반짝 (#1551)
-                    ? const ElumStateIcon.success(
-                        key: ValueKey('done'),
+                    // 끝난 단계: 진한 회색 원 + 흰 체크
+                    ? ElumStateIcon.success(
+                        key: const ValueKey('done'),
                         size: _dotSize,
-                        isPoppingIn: true,
+                        discColor: colors.stageDone,
                       )
                     // 지금 진행 중인 단계는 원이 돌아간다.
                     //
