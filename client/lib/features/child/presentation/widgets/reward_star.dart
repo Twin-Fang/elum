@@ -49,13 +49,13 @@ class _RewardStarState extends State<RewardStar> with TickerProviderStateMixin {
     duration: AppMotion.float,
   )..repeat();
 
-  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+  bool get _isReducedMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // 동작 줄이기를 켰으면 애니메이션 없이 최종 상태로 둔다
-    if (_reduceMotion) {
+    if (_isReducedMotion) {
       _controller.value = 1;
       _floatController.stop();
     } else if (!_controller.isAnimating && _controller.value == 0) {
@@ -86,7 +86,7 @@ class _RewardStarState extends State<RewardStar> with TickerProviderStateMixin {
             // elasticOut이라 1을 넘겼다가 돌아온다 — 터지는 느낌이 난다
             final t = AppMotion.springOut.transform(_controller.value);
             // 둥둥 뜨는 정도. 접근성 설정 시 0으로 고정해 흔들림이 없다.
-            final floatT = _reduceMotion ? 0.0 : _floatController.value;
+            final floatT = _isReducedMotion ? 0.0 : _floatController.value;
 
             return Stack(
               alignment: Alignment.center,

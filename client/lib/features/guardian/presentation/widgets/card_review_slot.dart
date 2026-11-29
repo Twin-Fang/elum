@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../shared/models/action_card.dart';
+import '../../../../core/theme/app_motion.dart';
 
 /// 순서 변경 줄의 카드 한 칸: 길게 눌러 집기 + 접근성 이동 동작 + 열리고 닫히는 폭
 /// 집힌 카드의 칸은 닫히고, 들어올 자리 앞 칸은 카드 한 장 폭만큼 더 벌어짐
@@ -94,7 +95,7 @@ class CardReviewSlot extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween(end: open + (hasGapBefore ? 1 : 0)),
       duration: slotDuration,
-      curve: Curves.easeOutCubic,
+      curve: AppMotion.decelerate,
       builder: (context, f, content) => SizedBox(
         width: extent * scale * f,
         // 카드는 자리의 오른쪽 끝에 붙는다 — 벌어진 틈이 카드 **앞**에 생긴다

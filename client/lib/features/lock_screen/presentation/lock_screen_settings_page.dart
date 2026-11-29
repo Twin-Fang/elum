@@ -137,10 +137,9 @@ class _LockScreenSettingsPageState
     final isEnabled = lockScreenState?.settings.isEnabled ?? false;
     final isPermissionMissing = lockScreenState?.isPermissionMissing ?? false;
     final isFinished = _hasEnabledHere && isEnabled && _currentStep == null;
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: context.l10n.lockScreenSettingsTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       bottomButton: isFinished
           ? ElumButton(

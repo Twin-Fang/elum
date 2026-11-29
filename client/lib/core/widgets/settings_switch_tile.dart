@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 import 'settings_tile.dart';
+import '../theme/app_motion.dart';
 
 /// 설정 목록의 켜고 끄는 한 줄.
 ///
@@ -98,7 +99,7 @@ class SettingsToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 150),
+      duration: AppMotion.instant,
       width: width.w,
       height: height.h,
       padding: EdgeInsets.all(_inset.w),
@@ -107,7 +108,7 @@ class SettingsToggle extends StatelessWidget {
         borderRadius: BorderRadius.circular((height / 2).r),
       ),
       child: AnimatedAlign(
-        duration: const Duration(milliseconds: 150),
+        duration: AppMotion.instant,
         alignment: isOn ? Alignment.centerRight : Alignment.centerLeft,
         child: Container(
           width: _thumb.w,

@@ -23,6 +23,7 @@ class ElumButton extends StatelessWidget {
     this.loading = false,
     this.size = ElumButtonSize.regular,
     this.caption,
+    this.hasTapHaptic = true,
   });
 
   final String label;
@@ -48,6 +49,9 @@ class ElumButton extends StatelessWidget {
   /// 그대로 두면 보호자는 반응이 없는 줄 알고 다시 눌러 같은 요청이 두 번 간다.
   final bool loading;
 
+  /// 누를 때 가벼운 선택 진동. 이룸이 화면은 끄고 이룸이 진동(`playChildHaptic`)을 따로 울린다
+  final bool hasTapHaptic;
+
   /// 높이: regular 66 (화면 하단) · small 48 (안내 카드 안, 글자 linkLater)
   final ElumButtonSize size;
 
@@ -67,6 +71,7 @@ class ElumButton extends StatelessWidget {
       enabled: isEnabled,
       child: AppPressable(
         onTap: loading ? null : onPressed,
+        hasTapHaptic: hasTapHaptic,
         child: Container(
           width: double.infinity,
           constraints: BoxConstraints(minHeight: _minHeight(context).h),

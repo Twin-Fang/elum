@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_motion.dart';
 
 /// 순서 변경 줄 맨 끝의 틈: 카드가 줄 끝에 들어올 때만 카드 한 장 폭으로 열림
 class CardReviewGapSpacer extends StatelessWidget {
@@ -21,7 +22,7 @@ class CardReviewGapSpacer extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       tween: Tween(end: isOpen ? 1.0 : 0.0),
       duration: slotDuration,
-      curve: Curves.easeOutCubic,
+      curve: AppMotion.decelerate,
       builder: (context, openRatio, _) =>
           SizedBox(width: fullWidth * openRatio),
     );

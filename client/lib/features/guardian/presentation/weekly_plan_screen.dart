@@ -29,8 +29,7 @@ import '../../subscription/domain/plan_benefit.dart';
 class WeeklyPlanScreen extends ConsumerWidget {
   const WeeklyPlanScreen({super.key});
 
-  /// 제목 줄 y (알림 설정 화면과 같은 하위 화면 결) · 머리 > 첫 묶음 24 · 요일 묶음 사이 24 · 라벨 > 줄 8 · 줄 사이 8
-  static const _titleRowTop = ElumScaffold.settingsBackTop;
+  /// 머리 > 첫 묶음 24 · 요일 묶음 사이 24 · 라벨 > 줄 8 · 줄 사이 8
   static const _topGap = 24.0;
   static const _sectionGap = 24.0;
 
@@ -68,10 +67,9 @@ class WeeklyPlanScreen extends ConsumerWidget {
       _ => const ElumStateBody.loading(),
     };
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: context.l10n.weeklyPlanTitle,
-      backTop: _titleRowTop,
       child: body,
     );
   }

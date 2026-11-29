@@ -74,11 +74,10 @@ class _ImageStyleSettingsScreenState
     // 캐릭터 예시에는 온보딩에서 고른 친구를 그린다 (없으면 고양이)
     final character = profile.cardCharacter ?? CardCharacter.cat;
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: context.l10n.imageStyleTitle,
       // 설정 묶음 시안(1022:4467)과 같은 머리 — 뒤로가기 y=67, 좌우 16
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 글자를 키우면 카드 넷이 한 화면을 넘는다 — 스크롤로 끝까지 볼 수 있게 한다
       child: SingleChildScrollView(

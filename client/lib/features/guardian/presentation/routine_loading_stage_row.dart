@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_spinner.dart';
 import '../../../core/widgets/elum_state_icon.dart';
 import '../domain/routine_stage.dart';
 
@@ -61,15 +62,12 @@ class RoutineLoadingStageRow extends StatelessWidget {
                     // 그대로 두면 완료도 대기도 아닌 상태가 멈춰 보인다.
                     // 서버 응답이 늦으면 이 단계에 수 초간 머무르므로
                     // 움직임이 있어야 진행 중임이 전달된다.
-                    : SizedBox.square(
+                    : ElumSpinner(
                         key: const ValueKey('pending'),
-                        dimension: _dotSize.w,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 3.w,
-                          // Figma 원의 테두리 색을 그대로 쓴다
-                          color: colors.stagePending,
-                          backgroundColor: Colors.transparent,
-                        ),
+                        size: _dotSize.w,
+                        // Figma 원의 테두리 색을 그대로 쓴다
+                        color: colors.stagePending,
+                        strokeWidth: 3.w,
                       ),
               ),
             ),

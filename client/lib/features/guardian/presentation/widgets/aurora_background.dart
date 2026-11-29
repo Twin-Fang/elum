@@ -249,7 +249,7 @@ class _AuroraBackgroundState extends State<AuroraBackground>
   /// 보이지 않아도 컨트롤러가 돌면 배터리를 쓴다. 정지만 하는 게 아니라
   /// 아예 시작하지 않는다. (docs/motion.md 접근성)
   void _syncWithAccessibility() {
-    final shouldRun = !MediaQuery.disableAnimationsOf(context);
+    final shouldRun = !AppMotion.isReducedMotionOf(context);
     if (shouldRun == _isRunning) return;
 
     _isRunning = shouldRun;
@@ -276,7 +276,7 @@ class _AuroraBackgroundState extends State<AuroraBackground>
   @override
   Widget build(BuildContext context) {
     // 동작 줄이기면 색도 즉시 바꾼다 — 번지는 700ms 동안 화면이 계속 변한다.
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = AppMotion.isReducedMotionOf(context);
 
     // 배경만 다시 그리게 격리한다. 이게 없으면 원이 움직일 때마다
     // 위에 얹힌 텍스트·칩까지 재페인트된다.

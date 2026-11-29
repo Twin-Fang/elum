@@ -168,6 +168,13 @@ abstract final class Routes {
   /// 설정에서 들어온다. 임시 화면이다.
   static const inviteEnter = '/onboarding/invite';
 
+  /// [inviteEnter] 의 진입 쿼리: `from=settings` 이면 설정 계열 머리(가운데 제목 · 뒤로가기 y67)
+  static const inviteEnterFromQuery = 'from';
+  static const inviteEnterFromSettingsValue = 'settings';
+
+  /// 설정(함께하는 사람)에서 여는 초대 코드 넣기
+  static const inviteEnterFromSettings = '$inviteEnter?$inviteEnterFromQuery=$inviteEnterFromSettingsValue';
+
   /// 이룸이 휴대폰 연결 상태·끊기 (명세 §8-5). 연결된 뒤에만 설정에서 들어온다.
   static const guardianLinkStatus = '/guardian/settings/link-status';
   static const routineInput = '/guardian/routine/input';

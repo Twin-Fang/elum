@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../l10n/l10n_context.dart';
 import '../assets/app_assets.dart';
+import '../theme/app_motion.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_reveal.dart';
 
@@ -176,7 +177,7 @@ class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = AppMotion.isReducedMotionOf(context);
     if (!reduceMotion && !_idleStarted) {
       _idleStarted = true;
       _float.repeat(reverse: true);

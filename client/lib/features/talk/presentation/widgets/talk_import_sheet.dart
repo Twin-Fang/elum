@@ -158,10 +158,10 @@ class _TalkImportSheetState extends ConsumerState<TalkImportSheet> {
     router.push(Routes.linkCode);
   }
 
-  /// 고르기 줄 사이 · 구역 사이 · 마지막 구역 > 버튼 (시안 격자 > 버튼 16, 구역 사이 40: design-language 구역 간격)
+  /// 고르기 줄 사이 · 구역 사이 · 마지막 구역 > 버튼 (구역 사이 40: design-language 구역 간격, 버튼 위는 시트 간격 표준)
   static const _choiceGap = 8.0;
   static const _sectionGap = 40.0;
-  static const _sectionsToButton = 16.0;
+  static const _sectionsToButton = ElumSheetFrame.bodyToButton;
 
   @override
   Widget build(BuildContext context) {

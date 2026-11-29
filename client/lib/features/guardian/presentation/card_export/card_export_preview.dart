@@ -13,6 +13,7 @@ import '../../application/card_export_pictures.dart';
 import '../../data/card_export_files.dart';
 import '../../domain/card_export_options.dart';
 import 'print_sheets.dart';
+import '../../../../core/widgets/app_pressable.dart';
 
 /// 카드 저장 미리 보기: (Pro 미리 보기) > 머리 > 종이 밖 안내 > 지면 한 장씩 옆으로 넘김 > 쪽 점 (#1461)
 ///
@@ -228,8 +229,9 @@ class _PreviewSheet extends StatelessWidget {
     return Semantics(
       button: true,
       selected: !isExcluded,
-      child: GestureDetector(
+      child: AppPressable(
         onTap: onToggle,
+        scaleDown: AppPressable.scaleCard,
         child: AspectRatio(
           aspectRatio: sheet.size.aspectRatio,
           child: Stack(

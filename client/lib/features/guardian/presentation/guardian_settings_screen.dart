@@ -22,7 +22,6 @@ import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_switch_tile.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../../auth/application/auth_session_controller.dart';
-import '../../auth/presentation/consent_document_list_screen.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../credit/application/withdraw_credit_loss.dart';
@@ -205,11 +204,8 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
               leadingIllustrationAsset: AppAssets.featureIconDocument,
               onTap: busy
                   ? null
-                  : () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const ConsentDocumentListScreen(),
-                      ),
-                    ),
+                  // 요금제 화면과 같은 경로로 연다 (같은 화면을 같은 전환으로)
+                  : () => context.push(Routes.guardianTerms),
             ),
             SettingsTile(
               label: context.l10n.guardianSettingsFeedback,

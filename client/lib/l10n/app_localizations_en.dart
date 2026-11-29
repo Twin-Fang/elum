@@ -2899,6 +2899,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get routineGroupSheetMissingTitle => 'We couldn\'t find this group';
+
+  @override
+  String get routineGroupSheetMissingBody =>
+      'It may have been ungrouped on another device';
+
+  @override
   String get routineGroupSheetAdd => 'Add routines';
 
   @override

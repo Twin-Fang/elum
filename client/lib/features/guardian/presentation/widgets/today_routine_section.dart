@@ -33,6 +33,7 @@ import '../../application/home_routines.dart';
 import '../../../../core/router/routes.dart';
 import '../card_export/open_card_export.dart';
 import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../../core/theme/app_motion.dart';
 
 // (참고) 제목 fallback은 Routine.displayTitle이 처리한다.
 
@@ -347,7 +348,7 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
         AnimatedBuilder(
           animation: animation,
           builder: (context, inner) {
-            final lift = Curves.easeOut.transform(animation.value);
+            final lift = AppMotion.entry.transform(animation.value);
             return Transform.scale(
               scale: 1 + _liftScale * lift,
               child: Material(type: MaterialType.transparency, child: inner),
