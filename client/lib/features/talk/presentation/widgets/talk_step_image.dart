@@ -6,6 +6,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../application/talk_step_image_provider.dart';
 import '../../domain/talk_post.dart';
 import '../../../../shared/example_card_image/bundled_card_art.dart';
+import '../../../../shared/utils/image_decode_size.dart';
 
 /// 글 카드 한 장의 그림: 올린 그림 > 예시 이미지 > 픽토그램 > 빈 칸
 /// 흐리게 올린 그림은 서버가 이미 흐리게 만들어 보내므로 앱은 가공하지 않음
@@ -38,11 +39,14 @@ class TalkStepImage extends ConsumerWidget {
       ),
       AsyncData(value: final bytes?) => SizedBox.expand(
         key: ValueKey('ready|$postId|${step.stepOrder}'),
-        child: Image.memory(
-          bytes,
-          fit: BoxFit.cover,
-          // 깨진 바이트도 앱을 죽이지 않고 번들 그림으로 대체
-          errorBuilder: (context, _, _) => _bundledArtOrEmpty(context),
+        // 칸 크기만큼만 디코딩 (이야기 목록에 그림이 여러 장)
+        child: LayoutBuilder(
+          builder: (context, constraints) => Image(
+            image: ImageDecodeSize.coverProvider(context, MemoryImage(bytes), constraints),
+            fit: BoxFit.cover,
+            // 깨진 바이트도 앱을 죽이지 않고 번들 그림으로 대체
+            errorBuilder: (context, _, _) => _bundledArtOrEmpty(context),
+          ),
         ),
       ),
       _ => KeyedSubtree(

@@ -461,9 +461,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinInputSemanticLabel => '암호 넣기';
 
   @override
-  String get pinStartButton => '시작하기';
-
-  @override
   String get pinProfileCreateFailedTitle => '이룸이를 만들지 못했어요';
 
   @override
@@ -965,37 +962,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineStageOrderSteps => '순서를 정리하고 있어요';
 
   @override
-  String get suggestionRainyText => '비 오는 날 등교';
-
-  @override
-  String get suggestionRainyPrompt => '비 오는 날 우산 챙겨서 학교 가는 준비를 하고 싶어요';
-
-  @override
-  String get suggestionHospitalText => '병원 방문 준비';
-
-  @override
-  String get suggestionHospitalPrompt => '이룸이와 함께 병원에 가야 하는데 무서워하지 않게 준비하고 싶어요';
-
-  @override
-  String get suggestionTripText => '체험학습 준비';
-
-  @override
-  String get suggestionTripPrompt => '체험학습 가는 날 아침에 챙길 것들을 순서대로 알려주고 싶어요';
-
-  @override
-  String get suggestionNewPlaceText => '새로운 장소 방문';
-
-  @override
-  String get suggestionNewPlacePrompt =>
-      '처음 가보는 장소에 가기 전에 이룸이가 마음의 준비를 하게 돕고 싶어요';
-
-  @override
-  String get suggestionAfterSchoolText => '여름방학 방과후 수업 준비';
-
-  @override
-  String get suggestionAfterSchoolPrompt => '방학 중 방과후 수업에 갈 준비를 순서대로 알려주고 싶어요';
-
-  @override
   String get guardianHomeTodayRoutine => '오늘 일과';
 
   @override
@@ -1355,13 +1321,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineInputTitle => '오늘은 어떤 준비가\n필요한가요?';
 
   @override
-  String get routineInputSubtitle => 'AI 도우미 루미가 작은 행동 단계로 나눠 줄게요';
-
-  @override
   String get routineInputHint => '평소 이야기하듯 입력해주세요';
 
   @override
-  String get routineInputPrivacyNotice => '이름·학교·병원·진단명 같은 개인정보는 적지 말아 주세요';
+  String get routineInputGuideTitle => '이렇게 적으면 좋아요';
+
+  @override
+  String get routineInputExampleReplaced => '예시로 바꿨어요';
+
+  @override
+  String get commonUndo => '되돌리기';
+
+  @override
+  String get routineInputPrivacyNotice => '이름, 학교, 병원, 진단명 같은 개인정보는 적지 말아 주세요';
 
   @override
   String get guardianSettingsLogoutConfirmTitle => '로그아웃할까요?';
@@ -2281,7 +2253,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateOpen => '예시 일과 둘러보기';
+  String get routineTemplateOpen => '예시 보기';
 
   @override
   String get routineImageStylePillLabel => '카드 그림';
@@ -3488,6 +3460,30 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => '받은 일과';
+
+  @override
+  String get talkReportDescription => '운영자가 확인하고 규칙에 맞지 않으면 가려요';
+
+  @override
+  String get talkCommentDeleteDone => '댓글을 지웠어요';
+
+  @override
+  String get talkImportAgainHint => '이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요';
+
+  @override
+  String get talkShareDiscardTitle => '적은 내용을 지울까요?';
+
+  @override
+  String get talkShareDiscardMessage => '지금 돌아가면 적은 제목과 내용이 사라져요';
+
+  @override
+  String get talkShareDiscardAction => '지우기';
+
+  @override
+  String get talkShareTitleRenameGuide => '고치면 일과 관리의 일과 이름도 함께 바뀌어요';
+
+  @override
+  String get talkSharePickEmptyAction => '일과 관리로 가기';
 
   @override
   String get timeAgoJustNow => '방금 전';
@@ -5416,7 +5412,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get abaIntroTitle => '준비는 간편하게,\n일상은 스스로';
 
   @override
-  String get abaIntroSubtitle => '응용행동분석(ABA) 원리로 만들었어요';
+  String get abaIntroSubtitle => '행동을 돕는 원리(ABA)로 만들었어요';
 
   @override
   String get abaIntroStepsTitle => '작게 나눠요';
@@ -5447,9 +5443,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get abaIntroGuardianBody => '일과와 보상은 보호자님이 정하고, 이룸은 곁에서 도와요';
-
-  @override
-  String get abaIntroStart => '시작하기';
 
   @override
   String get guardianSettingsAboutElum => '이룸은 이렇게 만들었어요';
@@ -5500,7 +5493,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonGoHome => '홈으로';
 
   @override
-  String get onboardingDeviceUsageTitle => '이룸이는 어느 기기로\n쓰나요?';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '이는', 'other': '는'});
+    return '$name$_temp0 어느 기기로\n쓰나요?';
+  }
 
   @override
   String get onboardingDeviceUsageDescription => '나중에 설정에서 기기를 연결할 수도 있어요';
@@ -5524,10 +5520,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingDeviceUsageThisDescription => '보호자 화면과 바꿔 가며 써요';
 
   @override
-  String get onboardingDeviceUsageLater => '나중에 정할게요';
+  String get onboardingDeviceUsageLater => '나중에 할게요';
 
   @override
-  String get onboardingDeviceUsageReturnHint => '보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 눌러요';
+  String get onboardingDeviceUsageReturnHint =>
+      '보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요';
 
   @override
   String get homeNextStepMakeTitle => '첫 일과를 만들어 볼까요?';
@@ -5962,4 +5959,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myCreditDisabledTitle => '지금은 크레딧 없이 쓸 수 있어요';
+
+  @override
+  String get consentLeaveTitle => '다른 계정으로 로그인할까요?';
+
+  @override
+  String get consentLeaveMessage => '약관 동의를 마치지 않고 로그인 화면으로 돌아가요';
+
+  @override
+  String get consentLeaveAction => '로그인 화면으로';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return '$total단계 중 $current단계';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle => '이룸이 화면을 열게요';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => '이룸이 화면 열기';
 }

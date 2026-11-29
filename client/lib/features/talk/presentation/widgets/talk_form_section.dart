@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theme/theme_context_ext.dart';
 
-/// 이야기 폼 구역: 구역 이름(회색, 기본 600/14 · 올리기 · 고치기 500/16) > 내용
+/// 이야기 폼 구역: 구역 이름(회색, 기본 600/14 · 올리기 · 고치기 500/16) > 내용 > (있으면) 회색 안내 한 줄
 /// 올리기 · 고치기 · 가져오기 시트가 함께 쓴다
 class TalkFormSection extends StatelessWidget {
   const TalkFormSection({
@@ -12,6 +12,7 @@ class TalkFormSection extends StatelessWidget {
     required this.child,
     this.labelStyle,
     this.labelToChildSpacing = defaultLabelToChildSpacing,
+    this.guide,
   });
 
   final String label;
@@ -22,6 +23,12 @@ class TalkFormSection extends StatelessWidget {
 
   /// 이름 > 내용
   final double labelToChildSpacing;
+
+  /// 내용 아래 회색 안내 (없으면 자리도 없다)
+  final String? guide;
+
+  /// 내용 > 안내
+  static const _childToGuide = 8.0;
 
   static const defaultLabelToChildSpacing = 12.0;
 
@@ -48,6 +55,18 @@ class TalkFormSection extends StatelessWidget {
         ),
         SizedBox(height: labelToChildSpacing.h),
         child,
+        if (guide case final guide?) ...[
+          SizedBox(height: _childToGuide.h),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: _labelInset.w),
+            child: Text(
+              guide,
+              style: context.typo.talkGuide.copyWith(
+                color: context.colors.talkMetaText,
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

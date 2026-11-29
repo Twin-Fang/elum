@@ -18,7 +18,7 @@ mixin CardReviewScheduleSend<T extends ConsumerStatefulWidget>
 
   /// 예약 도구를 보이는가 (조건 2개: 보낸 복사본이 아닌 원본 일과, Pro 이거나 Pro 판매 중)
   bool get shouldShowScheduleTool {
-    final routine = ref.watch(routineFlowProvider).routine;
+    final routine = ref.watch(routineFlowProvider.select((flow) => flow.routine));
     final isOriginalRoutine = routine != null && routine.sourceRoutineId == null;
     return isOriginalRoutine &&
         ref.watch(planAccessProvider).shouldShowEntryFor(PlanBenefit.routineSchedule);

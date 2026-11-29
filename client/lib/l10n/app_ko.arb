@@ -72,11 +72,6 @@
   "creditBlockedBusy": "이미 일과를 만들고 있어요.\n다 만든 뒤에 새 일과를 만들 수 있어요",
   "@creditBlockedBusy": { "description": "AI 일과를 만드는 중에 새로 만들려 할 때의 팝업 문장" },
 
-
-
-
-
-
   "adRewardPreparing": "광고를 준비하고 있어요",
   "@adRewardPreparing": { "description": "광고를 불러오는 동안의 대기 팝업" },
   "adRewardConfirming": "크레딧을 확인하고 있어요",
@@ -423,9 +418,6 @@
 
   "pinInputSemanticLabel": "암호 넣기",
   "@pinInputSemanticLabel": { "description": "암호 점 영역을 화면 낭독기가 읽는 이름" },
-
-  "pinStartButton": "시작하기",
-  "@pinStartButton": { "description": "비밀암호를 두 번 맞춘 뒤 나타나는 확정 버튼" },
 
   "pinProfileCreateFailedTitle": "이룸이를 만들지 못했어요",
   "@pinProfileCreateFailedTitle": { "description": "이룸이 만들기 실패 팝업 제목" },
@@ -884,36 +876,6 @@
   "routineStageOrderSteps": "순서를 정리하고 있어요",
   "@routineStageOrderSteps": { "description": "생성 로딩 체크리스트 3" },
 
-  "suggestionRainyText": "비 오는 날 등교",
-  "@suggestionRainyText": { "description": "서버가 죽었을 때의 추천 칩 1 글" },
-
-  "suggestionRainyPrompt": "비 오는 날 우산 챙겨서 학교 가는 준비를 하고 싶어요",
-  "@suggestionRainyPrompt": { "description": "추천 칩 1 이 입력창에 채우는 문장" },
-
-  "suggestionHospitalText": "병원 방문 준비",
-  "@suggestionHospitalText": { "description": "추천 칩 2 글" },
-
-  "suggestionHospitalPrompt": "이룸이와 함께 병원에 가야 하는데 무서워하지 않게 준비하고 싶어요",
-  "@suggestionHospitalPrompt": { "description": "추천 칩 2 가 입력창에 채우는 문장" },
-
-  "suggestionTripText": "체험학습 준비",
-  "@suggestionTripText": { "description": "추천 칩 3 글" },
-
-  "suggestionTripPrompt": "체험학습 가는 날 아침에 챙길 것들을 순서대로 알려주고 싶어요",
-  "@suggestionTripPrompt": { "description": "추천 칩 3 이 입력창에 채우는 문장" },
-
-  "suggestionNewPlaceText": "새로운 장소 방문",
-  "@suggestionNewPlaceText": { "description": "추천 칩 4 글" },
-
-  "suggestionNewPlacePrompt": "처음 가보는 장소에 가기 전에 이룸이가 마음의 준비를 하게 돕고 싶어요",
-  "@suggestionNewPlacePrompt": { "description": "추천 칩 4 가 입력창에 채우는 문장" },
-
-  "suggestionAfterSchoolText": "여름방학 방과후 수업 준비",
-  "@suggestionAfterSchoolText": { "description": "추천 칩 5 글" },
-
-  "suggestionAfterSchoolPrompt": "방학 중 방과후 수업에 갈 준비를 순서대로 알려주고 싶어요",
-  "@suggestionAfterSchoolPrompt": { "description": "추천 칩 5 가 입력창에 채우는 문장" },
-
   "guardianHomeTodayRoutine": "오늘 일과",
   "@guardianHomeTodayRoutine": { "description": "보호자 홈의 오늘 일과 구역 제목" },
 
@@ -1245,13 +1207,19 @@
   "routineInputTitle": "오늘은 어떤 준비가\n필요한가요?",
   "@routineInputTitle": { "description": "일과 입력 화면 큰 제목(줄바꿈은 디자인이 정한 대로)" },
 
-  "routineInputSubtitle": "AI 도우미 루미가 작은 행동 단계로 나눠 줄게요",
-  "@routineInputSubtitle": { "description": "일과 입력 화면 부제. 제목 위 루미 얼굴과 함께 루미가 누구인지 처음 소개하는 줄 — 온보딩 캐릭터(루루 등)와 헷갈리지 않게 'AI 도우미'를 붙인다 (#1297)" },
-
   "routineInputHint": "평소 이야기하듯 입력해주세요",
   "@routineInputHint": { "description": "일과 입력창 안내 글(포커스가 없을 때)" },
 
-  "routineInputPrivacyNotice": "이름·학교·병원·진단명 같은 개인정보는 적지 말아 주세요",
+  "routineInputGuideTitle": "이렇게 적으면 좋아요",
+  "@routineInputGuideTitle": { "description": "일과 입력 머리 ? 시트 제목: 쓰는 요령 안내 글 두 편 (#1456)" },
+
+  "routineInputExampleReplaced": "예시로 바꿨어요",
+  "@routineInputExampleReplaced": { "description": "적어 둔 글을 예시 일과로 바꾼 뒤 토스트, 옆에 되돌리기 (#1456)" },
+
+  "commonUndo": "되돌리기",
+  "@commonUndo": { "description": "토스트 옆 글자 버튼: 방금 바꾼 것을 원래대로" },
+
+  "routineInputPrivacyNotice": "이름, 학교, 병원, 진단명 같은 개인정보는 적지 말아 주세요",
   "@routineInputPrivacyNotice": { "description": "일과 입력칸 아래 개인정보 안내 (서비스 원칙 2, #1297). 적은 글은 가공 없이 AI 로 가므로 '가린다'·'지운다'고 쓰지 않는다 (#377)" },
 
   "guardianSettingsLogoutConfirmTitle": "로그아웃할까요?",
@@ -1585,11 +1553,6 @@
 
   "aiCreditResetLine": "{reset}에 다시 채워져요",
   "@aiCreditResetLine": {"description": "AI 크레딧이 다시 채워지는 시각 줄. reset 은 시각 문구(예: 9월 28일(월) 0시)", "placeholders": {"reset": {"type": "String"}}},
-
-
-
-
-
 
   "routineCreateButton": "새로운 일과 만들기",
   "@routineCreateButton": {"description": "보호자 홈의 새 일과 만들기 버튼"},
@@ -2008,8 +1971,8 @@
   "@reminderNotificationTitle": { "description": "일과 알림 제목 — 앱 이름" },
   "reminderNotificationBody": "{routineTitle} 할 시간이에요",
   "@reminderNotificationBody": { "description": "일과 알림 본문. routineTitle 은 일과 제목 (예: 양치하기)", "placeholders": { "routineTitle": { "type": "String" } } },
-  "routineTemplateOpen": "예시 일과 둘러보기",
-  "@routineTemplateOpen": { "description": "일과 만들기 화면 — 카테고리별 예시 일과 시트를 여는 버튼 (#777)" },
+  "routineTemplateOpen": "예시 보기",
+  "@routineTemplateOpen": { "description": "일과 입력칸 안 오른쪽 아래 작은 알약: 카테고리별 예시 일과 시트를 연다 (#777, #1456)" },
   "routineImageStylePillLabel": "카드 그림",
   "@routineImageStylePillLabel": {"description": "일과 만들기 입력칸 아래 그림 방식 알약의 앞 글자 #1287"},
   "routineImageStylePillSemantics": "카드 그림 방식 {style}, 눌러서 바꾸기",
@@ -2775,6 +2738,22 @@
   "@talkLinkTurnOffFailedTitle": {"description": "링크 끄기 실패 팝업 제목"},
   "talkLinkReceivedTitle": "받은 일과",
   "@talkLinkReceivedTitle": {"description": "링크로 받은 일과 상세 화면의 머리 제목"},
+  "talkReportDescription": "운영자가 확인하고 규칙에 맞지 않으면 가려요",
+  "@talkReportDescription": {"description": "신고 시트 설명: 신고 뒤 처리"},
+  "talkCommentDeleteDone": "댓글을 지웠어요",
+  "@talkCommentDeleteDone": {"description": "댓글 지운 뒤 토스트"},
+  "talkImportAgainHint": "이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요",
+  "@talkImportAgainHint": {"description": "이미 가져온 글을 다시 가져올 때 시트 설명"},
+  "talkShareDiscardTitle": "적은 내용을 지울까요?",
+  "@talkShareDiscardTitle": {"description": "올리기 중 뒤로 갈 때 확인 제목"},
+  "talkShareDiscardMessage": "지금 돌아가면 적은 제목과 내용이 사라져요",
+  "@talkShareDiscardMessage": {"description": "올리기 중 뒤로 갈 때 확인 설명"},
+  "talkShareDiscardAction": "지우기",
+  "@talkShareDiscardAction": {"description": "올리기 중 뒤로 갈 때 확인 버튼"},
+  "talkShareTitleRenameGuide": "고치면 일과 관리의 일과 이름도 함께 바뀌어요",
+  "@talkShareTitleRenameGuide": {"description": "올리기 제목 칸 아래 안내 (일과 이름도 바뀜)"},
+  "talkSharePickEmptyAction": "일과 관리로 가기",
+  "@talkSharePickEmptyAction": {"description": "올릴 일과 없음 빈 상태 버튼"},
   "timeAgoJustNow": "방금 전",
   "@timeAgoJustNow": { "description": "1분이 안 지난 시각 표기" },
   "timeAgoMinutes": "{count, plural, other{{count}분 전}}",
@@ -3844,7 +3823,7 @@
   "@myCreditGuideLink": {"description": "내 크레딧 맨 아래 글자 버튼 (크레딧 안내 창)"},
   "abaIntroTitle": "준비는 간편하게,\n일상은 스스로",
   "@abaIntroTitle": {"description": "ABA 소개 화면 제목 (온보딩 역할 선택 다음, 설정 다시 보기). 두 줄, 이모지 없음"},
-  "abaIntroSubtitle": "응용행동분석(ABA) 원리로 만들었어요",
+  "abaIntroSubtitle": "행동을 돕는 원리(ABA)로 만들었어요",
   "@abaIntroSubtitle": {"description": "ABA 소개 화면 제목 아래 한 줄. 치료·효과 표현 금지, 기관 이름 금지"},
   "abaIntroStepsTitle": "작게 나눠요",
   "@abaIntroStepsTitle": {"description": "ABA 원리 칸 1 제목 (작게 나누기 그림). 소개 사이트 home.aba 와 같은 말"},
@@ -3866,8 +3845,6 @@
   "@abaIntroGuardianTitle": {"description": "ABA 소개 아래 민트 상자 제목"},
   "abaIntroGuardianBody": "일과와 보상은 보호자님이 정하고, 이룸은 곁에서 도와요",
   "@abaIntroGuardianBody": {"description": "ABA 소개 아래 민트 상자 설명"},
-  "abaIntroStart": "시작하기",
-  "@abaIntroStart": {"description": "ABA 소개 화면(온보딩) 주 버튼 > 이룸이 이름 입력으로"},
   "guardianSettingsAboutElum": "이룸은 이렇게 만들었어요",
   "@guardianSettingsAboutElum": {"description": "설정 > 약관 및 정보 줄, ABA 소개 화면 다시 보기 (화면 제목으로도 씀)"},
   "notificationIntroTitle": "알림을 꼭 켜 주세요",
@@ -3902,8 +3879,8 @@
   "commonGoHome": "홈으로",
   "@commonGoHome": {"description": "축하·안내 화면에서 보호자 홈으로 가는 버튼"},
 
-  "onboardingDeviceUsageTitle": "이룸이는 어느 기기로\n쓰나요?",
-  "@onboardingDeviceUsageTitle": {"description": "온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기)"},
+  "onboardingDeviceUsageTitle": "{name}{batchim, select, yes{이는} other{는}} 어느 기기로\n쓰나요?",
+  "@onboardingDeviceUsageTitle": {"description": "온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기). name 은 이룸이 호칭, batchim 은 받침 있는 이름 뒤 '이' 선택용(yes/no, #1535)", "placeholders": {"name": {"type": "String"}, "batchim": {"type": "String"}}},
 
   "onboardingDeviceUsageDescription": "나중에 설정에서 기기를 연결할 수도 있어요",
   "@onboardingDeviceUsageDescription": {"description": "온보딩 기기 고르기 설명 한 줄"},
@@ -3926,11 +3903,11 @@
   "onboardingDeviceUsageThisDescription": "보호자 화면과 바꿔 가며 써요",
   "@onboardingDeviceUsageThisDescription": {"description": "기기 고르기 카드 2 설명 (고르면 이룸이 화면이 열림)"},
 
-  "onboardingDeviceUsageLater": "나중에 정할게요",
+  "onboardingDeviceUsageLater": "나중에 할게요",
   "@onboardingDeviceUsageLater": {"description": "기기 고르기 건너뛰기 글자 (보호자 홈으로)"},
 
-  "onboardingDeviceUsageReturnHint": "보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 눌러요",
-  "@onboardingDeviceUsageReturnHint": {"description": "이 기기를 고르고 이룸이 화면이 열릴 때 뜨는 토스트 (오른쪽 위 캐릭터 배지 > 비밀암호)"},
+  "onboardingDeviceUsageReturnHint": "보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 누르고 비밀암호를 넣어요",
+  "@onboardingDeviceUsageReturnHint": {"description": "이 기기를 고르면 이룸이 화면을 열기 전에 뜨는 안내 창 본문 (오른쪽 위 캐릭터 배지 > 비밀암호, #1535)"},
 
   "homeNextStepMakeTitle": "첫 일과를 만들어 볼까요?",
   "@homeNextStepMakeTitle": {"description": "홈 다음에 할 일: 첫 일과 만들기 제목"},
@@ -4192,5 +4169,23 @@
   "inviteEnterSettingsTitle": "초대 코드 넣기",
   "@inviteEnterSettingsTitle": {"description": "설정 > 함께하는 사람에서 연 초대 코드 넣기 화면 가운데 제목"},
   "myCreditDisabledTitle": "지금은 크레딧 없이 쓸 수 있어요",
-  "@myCreditDisabledTitle": {"description": "내 크레딧 화면: 크레딧 제도가 꺼져 있을 때 빈 상태 한 줄"}
+  "@myCreditDisabledTitle": {"description": "내 크레딧 화면: 크레딧 제도가 꺼져 있을 때 빈 상태 한 줄"},
+
+  "consentLeaveTitle": "다른 계정으로 로그인할까요?",
+  "@consentLeaveTitle": {"description": "약관 화면 뒤로가기 확인 창 제목 (#1535)"},
+
+  "consentLeaveMessage": "약관 동의를 마치지 않고 로그인 화면으로 돌아가요",
+  "@consentLeaveMessage": {"description": "약관 화면 뒤로가기 확인 창 본문 (#1535)"},
+
+  "consentLeaveAction": "로그인 화면으로",
+  "@consentLeaveAction": {"description": "약관 화면 뒤로가기 확인 창 주 버튼: 로그아웃 후 로그인 화면 (#1535)"},
+
+  "onboardingStepLabel": "{total}단계 중 {current}단계",
+  "@onboardingStepLabel": {"description": "온보딩 단계 점을 낭독기가 읽는 이름 (#1535)", "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+
+  "onboardingDeviceUsageThisConfirmTitle": "이룸이 화면을 열게요",
+  "@onboardingDeviceUsageThisConfirmTitle": {"description": "기기 고르기에서 이 기기를 고른 뒤 이룸이 화면을 열기 전 안내 창 제목 (#1535)"},
+
+  "onboardingDeviceUsageThisConfirmAction": "이룸이 화면 열기",
+  "@onboardingDeviceUsageThisConfirmAction": {"description": "위 안내 창 주 버튼 (#1535)"}
 }
