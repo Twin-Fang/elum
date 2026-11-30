@@ -138,20 +138,19 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
       },
       // 다른 단계와 같은 CTA 자리 (y=675), 키보드가 올라오면 바로 위로
       shouldFollowKeyboard: true,
-      bottomButton: Column(
+      // 이번 일과의 그림 방식: 만들 때 쓰는 값이라 주 버튼 바로 위 (키보드가 열리면 접힘)
+      aboveButton: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 이번 일과의 그림 방식: 만들 때 쓰는 값이라 주 버튼 바로 위 (#1287, #1456)
           const Center(child: RoutineImageStylePill()),
           SizedBox(height: space.sm),
-          RoutineFlowNextButton(
-            key: RoutineInputScreen.sendButtonKey,
-            label: context.l10n.commonNext,
-            onPressed: canSubmit ? _next : null,
-            onPressedWhileDisabled: _focusInput,
-          ),
         ],
+      ),
+      bottomButton: RoutineFlowNextButton(
+        key: RoutineInputScreen.sendButtonKey,
+        label: context.l10n.commonNext,
+        onPressed: canSubmit ? _next : null,
+        onPressedWhileDisabled: _focusInput,
       ),
       // 내용은 스크롤 칸 안, 버튼 줄은 그 아래 따로 (버튼이 내용을 덮지 않음)
       // 키보드로 본문이 줄어 올라간 글이 상단바 밑에서 싹둑 잘려 보이지 않게 윗변을 흐림
@@ -160,15 +159,12 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
         child: Column(
           children: [
             // 단계 그림 자리: 보상·추가 질문과 같은 높이 (상단바 111 아래)
-            SizedBox(
-              height:
+            RoutineFlowStepIcon(
+              illustrationAsset: AppAssets.guardianProfileLumi,
+              topGap:
                   _RoutineInputLayout.topBarToLumiFace -
                   RoutineFlowStepIcon.extraHeightOverLumiFace.h,
             ),
-            const RoutineFlowStepIcon(
-              illustrationAsset: AppAssets.guardianProfileLumi,
-            ),
-            SizedBox(height: _RoutineInputLayout.lumiFaceToTitle),
             Text(
               // 줄바꿈 위치는 디자인이 정한 대로다
               context.l10n.routineInputTitle,
@@ -272,9 +268,6 @@ class _RoutineInputLayout {
   /// 상단바(약 111) 아래 > 루미 얼굴: 보상(1082:4709)과 같은 제목 높이 (#1297)
   /// 뒤로가기 줄(8 + 40) 아래 66 이던 값을 흐름 상단바(16 + 24 + 12) 기준으로 옮김
   static double get topBarToLumiFace => 62.h;
-
-  /// 루미 얼굴 → 제목 — 시안 간격 24.
-  static double get lumiFaceToTitle => 24.h;
 
   /// 제목 끝 > 입력칸 (부제를 뺀 자리, #1456)
   static double get titleToInput => 32.h;

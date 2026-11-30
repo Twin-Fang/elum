@@ -241,8 +241,8 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
       // 시안은 CTA를 y=675에 둔다 — 약관·목표·추가질문과 같은 자리다.
       // 키보드가 올라오면 다음 버튼도 키보드 바로 위로 (보상 칸을 적다가 바로 누름, 본문은 그만큼 줄어듦)
       shouldFollowKeyboard: true,
-      // 크레딧 경고 띠는 두지 않는다. 도움말은 버튼 곁에 남긴다.
-      bottomButton: Column(
+      // 크레딧 경고 띠는 두지 않는다. 도움말은 버튼 곁에 남긴다 (키보드가 열리면 접힘).
+      aboveButton: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -258,14 +258,14 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
           ),
           // 도움말 하단(659) → CTA(675)
           SizedBox(height: _RewardLayout.helpToCta),
-          // 흐름 단계 공통: 비면 꺼진 모양, 누르면 보상 칸에 커서 (#1456)
-          RoutineFlowNextButton(
-            // 고치기: 서버에 저장하고 돌아감 / 만들기: 다음 단계
-            label: widget.fromReview ? context.l10n.commonSave : context.l10n.commonNext,
-            onPressed: _rewardText.isEmpty ? null : _next,
-            onPressedWhileDisabled: _rewardFocusNode.requestFocus,
-          ),
         ],
+      ),
+      // 흐름 단계 공통: 비면 꺼진 모양, 누르면 보상 칸에 커서 (#1456)
+      bottomButton: RoutineFlowNextButton(
+        // 고치기: 서버에 저장하고 돌아감 / 만들기: 다음 단계
+        label: widget.fromReview ? context.l10n.commonSave : context.l10n.commonNext,
+        onPressed: _rewardText.isEmpty ? null : _next,
+        onPressedWhileDisabled: _rewardFocusNode.requestFocus,
       ),
       // `나중에 할게요` — CTA 아래 빠져나가는 길 (시안 `1082:4764`)
       // 주 버튼과 같은 무게로 두지 않는다 — 연한 보조 버튼이라 주 동작이 흐려지지 않음
@@ -280,9 +280,10 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
         child: Column(
           children: [
             // 단계 그림: 별 3D (반짝임 자리, 제목 높이 그대로 · 선물 그림은 아래 가이드 팁이 씀)
-            SizedBox(height: _RewardLayout.topToSparkles - RoutineFlowStepIcon.extraHeightOverSparkles.h),
-            const RoutineFlowStepIcon(illustrationAsset: AppAssets.featureIconStar),
-            SizedBox(height: _RewardLayout.sparklesToTitle),
+            RoutineFlowStepIcon(
+              illustrationAsset: AppAssets.featureIconStar,
+              topGap: _RewardLayout.topToSparkles - RoutineFlowStepIcon.extraHeightOverSparkles.h,
+            ),
             const _Headline(),
             SizedBox(height: _RewardLayout.bodyToInput),
             Padding(
@@ -340,9 +341,6 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
 class _RewardLayout {
   /// 상단바 끝(111) → 반짝임(185).
   static double get topToSparkles => 74.h;
-
-  /// 반짝임 끝(221) → 제목(245).
-  static double get sparklesToTitle => 24.h;
 
   /// 제목 끝(311) → 부제(323).
   static double get titleToBody => 12.h;
