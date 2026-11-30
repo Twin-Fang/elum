@@ -9,6 +9,7 @@ import '../../../core/widgets/elum_check_row.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_multiline_text_field.dart';
 import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../application/feedback_sender.dart';
@@ -115,7 +116,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
               ? null
               : () {
                   _messageFocusNode.requestFocus();
-                  showElumToast(context, l10n.feedbackEmptyToast);
+                  showElumToast(context, l10n.feedbackEmptyToast, state: ElumStateKind.info);
                 },
         ),
         // 글자를 키우거나 키보드가 올라와 좁아져도 넘치지 않게 스크롤로 둔다

@@ -11,6 +11,7 @@ import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/action_card.dart';
@@ -273,7 +274,7 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
     } else {
       return;
     }
-    showElumToast(context, message);
+    showElumToast(context, message, state: ElumStateKind.info);
   }
 
   bool _hasBottomButton(_ShareStage stage) =>

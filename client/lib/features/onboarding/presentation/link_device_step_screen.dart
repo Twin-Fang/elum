@@ -9,6 +9,7 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_choice_card.dart';
@@ -49,7 +50,7 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
   void _onNextWithoutChoice() {
     if (_isLeaving) return;
     setState(() => _missingChoiceCount++);
-    showElumToast(context, context.l10n.onboardingChooseOneToast);
+    showElumToast(context, context.l10n.onboardingChooseOneToast, state: ElumStateKind.info);
   }
 
   /// 다음 자리로 옮기는 중 (두 번 누름 무시)

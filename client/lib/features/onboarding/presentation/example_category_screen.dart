@@ -9,6 +9,7 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_header.dart';
@@ -46,7 +47,7 @@ class ExampleCategoryScreen extends ConsumerWidget {
             ? () => context.push(Routes.onboardingCharacter)
             : null,
         onPressedWhileDisabled: () =>
-            showElumToast(context, context.l10n.onboardingExampleChooseOrSkipToast),
+            showElumToast(context, context.l10n.onboardingExampleChooseOrSkipToast, state: ElumStateKind.info),
       ),
       // 건너뛰기 — 연결 암호 화면의 "나중에 하기"와 같은 보조 버튼
       belowButton: ElumSecondaryButton(

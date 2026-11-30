@@ -10,6 +10,7 @@ import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_text_field.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../member/domain/elumi_nickname_policy.dart';
 import '../application/name_controller.dart';
@@ -64,7 +65,7 @@ class _NameScreenState extends ConsumerState<NameScreen> {
   /// 이름 없이 `다음`: 빈 칸으로 커서 + 무엇이 빠졌는지 한 줄
   void _onSubmitWithoutName() {
     _nameFocusNode.requestFocus();
-    showElumToast(context, context.l10n.onboardingNameRequiredToast);
+    showElumToast(context, context.l10n.onboardingNameRequiredToast, state: ElumStateKind.info);
   }
 
   /// 돌아갈 화면이 있으면 pop. 없으면 고른 역할을 지우고 역할 선택으로 간다.
