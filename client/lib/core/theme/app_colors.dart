@@ -411,7 +411,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 팝업 제목. 앱 본문색(#242634)이 아니라 시안 그대로 순검정이다.
   final Color dialogTitleText;
 
-  /// 팝업의 보조 버튼(취소). 진회색 바탕에 **흰 글자**다.
+  /// 팝업의 보조 버튼(취소). 연한 회색 바탕에 진한 글자 (흰 글자는 대비 1.5:1 이라 안 읽힘)
   final Color dialogNeutral;
   final Color dialogNeutralText;
 
@@ -1370,7 +1370,8 @@ class AppColors extends ThemeExtension<AppColors> {
     // Figma 931:4878 `팝업` 컴포넌트셋 (variant 삭제) 실측
     dialogTitleText: Color(0xFF000000),
     dialogNeutral: Color(0xFFD7D3D1),
-    dialogNeutralText: Color(0xFFFFFFFF),
+    // 취소 글자: 시안의 흰색은 연회색 위에서 안 읽혀 본문색 (대비 약 10:1)
+    dialogNeutralText: Color(0xFF242634),
     dialogDanger: Color(0xFFDA5050),
     // 팔레트의 코랄(#EB9B73)과 같은 난색 계열로 낮춰 잡았다. 배경 대비 4.7:1,
     // 흰 글씨 대비 5.4:1 — 작은 글씨에도 읽히면서 경고로 보인다.

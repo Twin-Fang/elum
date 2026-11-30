@@ -128,6 +128,12 @@ abstract class AppLocalizations {
   /// **'취소'**
   String get commonCancel;
 
+  /// 고친 값을 저장하는 주 버튼 (보상 고치기 등)
+  ///
+  /// In ko, this message translates to:
+  /// **'저장하기'**
+  String get commonSave;
+
   /// 팝업·시트의 닫기 버튼
   ///
   /// In ko, this message translates to:
@@ -3880,6 +3886,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'내 크레딧'**
   String get myCreditTitle;
+
+  /// 내 크레딧에서 바로 보이는 최근 내역 위 작은 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'최근 사용'**
+  String get myCreditRecentLabel;
 
   /// 내 크레딧 종류 이름: 매주 채워지는 크레딧
   ///

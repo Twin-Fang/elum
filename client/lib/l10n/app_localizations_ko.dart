@@ -21,6 +21,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get commonCancel => '취소';
 
   @override
+  String get commonSave => '저장하기';
+
+  @override
   String get commonClose => '닫기';
 
   @override
@@ -2152,6 +2155,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myCreditTitle => '내 크레딧';
+
+  @override
+  String get myCreditRecentLabel => '최근 사용';
 
   @override
   String get myCreditKindPeriodicWeek => '주간';

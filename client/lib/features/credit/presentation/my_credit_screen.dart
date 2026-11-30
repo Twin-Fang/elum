@@ -24,9 +24,10 @@ import 'credit_purchase_actions.dart';
 import 'widgets/my_credit_balance_card.dart';
 import 'widgets/my_credit_menu_group.dart';
 import 'widgets/my_credit_pack_section.dart';
+import 'widgets/my_credit_recent_usage.dart';
 import 'widgets/my_credit_subscribe_card.dart';
 
-/// 내 크레딧: 위 카드 하나(잔액 · 막대 · 채워지는 때 · 종류 · 다시 그리기) > 꾸러미 > (Free) 구독 카드 > 보조 동작 묶음(사용 내역 · 쓰는 법 · 프로모션 코드 · 구매 복원) (#1427)
+/// 내 크레딧: 위 카드 하나(잔액 · 막대 · 채워지는 때 · 종류 · 다시 그리기) > 꾸러미 > (Free) 구독 카드 > 최근 사용 3줄 > 보조 동작 묶음(사용 내역 · 쓰는 법 · 프로모션 코드 · 구매 복원)
 /// 상태 4개: 불러오는 중 · 실패(다시 시도 + 코드) · 꺼짐(빈 상태 한 줄) · 정상 (꾸러미 실패와 무관하게 잔액은 보임)
 class MyCreditScreen extends ConsumerWidget {
   const MyCreditScreen({super.key});
@@ -120,8 +121,10 @@ class _Body extends ConsumerWidget {
               ],
             )),
           ],
+          // 간격은 구역 안에 있어 내역이 없으면 자리째 사라짐
+          stagger(3, const MyCreditRecentUsage()),
           SizedBox(height: _sectionGap.h),
-          stagger(3, MyCreditMenuGroup(summary: summary)),
+          stagger(4, MyCreditMenuGroup(summary: summary)),
           SizedBox(height: _bottomGap.h),
         ],
       ),

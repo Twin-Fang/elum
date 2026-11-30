@@ -49,7 +49,7 @@ class ElumButton extends StatelessWidget {
   /// 문구 글자 재정의 (시트 안 버튼은 시안이 Pretendard 로 씀). null 이면 `button`.
   final TextStyle? labelStyle;
 
-  /// 서버 응답을 기다리는 중. 누를 수 없고 오른쪽에 스피너가 돈다.
+  /// 서버 응답을 기다리는 중. 누를 수 없고 문구 오른쪽에 스피너가 돈다 (문구와 함께 가운데).
   ///
   /// 그대로 두면 보호자는 반응이 없는 줄 알고 다시 눌러 같은 요청이 두 번 간다.
   final bool loading;
@@ -70,7 +70,7 @@ class ElumButton extends StatelessWidget {
     // ripple 대신 scale로 통일해 앱 전체 터치 피드백을 맞춘다.
     // 시안 높이는 최소값. 큰 글자로 문구가 줄바꿈되면 버튼이 늘어난다 (기본 크기에서는 66 그대로)
     // 낭독기: 버튼 역할 · 누를 수 있는지 (container 로 아래 탭 동작을 이 노드에 모은다)
-    final button = Semantics(
+    return Semantics(
       container: true,
       button: true,
       enabled: isEnabled,
@@ -94,27 +94,31 @@ class ElumButton extends StatelessWidget {
                 : null,
           ),
           alignment: Alignment.center,
-          child: _labelWithCaption(context, isEnabled),
+          child: loading ? _labelWithSpinner(context, isEnabled) : _labelWithCaption(context, isEnabled),
         ),
       ),
     );
-    if (!loading) return button;
+  }
 
-    // 문구는 그대로 두고 오른쪽에 스피너만 얹는다 — 무엇을 하는 중인지 문구가 말해 준다.
-    return Stack(
-      alignment: Alignment.centerRight,
+  /// 문구는 그대로 두고 오른쪽에 스피너를 붙인다 — 무엇을 하는 중인지 문구가 말해 준다.
+  /// 좁은 버튼에서 스피너가 글자 끝을 덮지 않게 둘을 한 줄로 가운데 둔다
+  Widget _labelWithSpinner(BuildContext context, bool isEnabled) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        button,
-        Padding(
-          padding: EdgeInsets.only(right: 24.w),
-          child: ElumSpinner(
-            size: 22.w,
-            color: labelColor ?? colors.buttonEnabledText,
-          ),
+        Flexible(child: _labelWithCaption(context, isEnabled)),
+        SizedBox(width: _labelToSpinner.w),
+        ElumSpinner(
+          size: _spinnerSize.w,
+          color: labelColor ?? context.colors.buttonEnabledText,
         ),
       ],
     );
   }
+
+  /// 문구 > 스피너 사이 · 스피너 크기
+  static const _labelToSpinner = 10.0;
+  static const _spinnerSize = 22.0;
 
   /// 이름 (+ 둘째 줄 작은 글: 이름 색을 옅게)
   Widget _labelWithCaption(BuildContext context, bool isEnabled) {

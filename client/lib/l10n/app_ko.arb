@@ -12,6 +12,9 @@
   "commonCancel": "취소",
   "@commonCancel": { "description": "팝업·시트의 취소 버튼" },
 
+  "commonSave": "저장하기",
+  "@commonSave": { "description": "고친 값을 저장하는 주 버튼 (보상 고치기 등)" },
+
   "commonClose": "닫기",
   "@commonClose": { "description": "팝업·시트의 닫기 버튼" },
 
@@ -1890,6 +1893,8 @@
 
   "myCreditTitle": "내 크레딧",
   "@myCreditTitle": {"description": "내 크레딧 화면 제목 · 설정의 요금제 묶음 아래 줄 이름"},
+  "myCreditRecentLabel": "최근 사용",
+  "@myCreditRecentLabel": {"description": "내 크레딧에서 바로 보이는 최근 내역 위 작은 제목"},
   "myCreditKindPeriodicWeek": "주간",
   "@myCreditKindPeriodicWeek": {"description": "내 크레딧 종류 이름: 매주 채워지는 크레딧"},
   "myCreditKindPeriodicMonth": "월간",

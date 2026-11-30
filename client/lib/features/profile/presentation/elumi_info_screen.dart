@@ -94,14 +94,17 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
     await _save(
       _ElumiInfoField.imageStyle,
       () => _editor.changeImageStyle(profile.id, style),
+      successMessage: context.l10n.imageStyleChangedSnack,
     );
   }
 
   /// 저장 공통: 진행 중이면 무시 > 저장 > 성공 알림 / 실패 팝업 (에러 코드 포함)
+  /// [successMessage] 가 없으면 `저장했어요`
   Future<void> _save(
     _ElumiInfoField field,
-    Future<AppFailure?> Function() save,
-  ) async {
+    Future<AppFailure?> Function() save, {
+    String? successMessage,
+  }) async {
     // 결과가 null(성공)과 구분되도록 레코드로 감쌈. 바깥이 null 이면 이미 저장 중
     final saveAttempt = await runBusy(() async => (await save(),), key: field);
     if (saveAttempt == null || !mounted) return;
@@ -109,7 +112,7 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
     if (failure == null) {
       showElumToastOn(
         ScaffoldMessenger.maybeOf(context),
-        context.l10n.elumiInfoSaved,
+        successMessage ?? context.l10n.elumiInfoSaved,
       );
       return;
     }
