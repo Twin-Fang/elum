@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../core/widgets/home_notice_card.dart';
+import '../features/guardian/presentation/memory/memory_observation_notice_card.dart';
+import '../features/guardian/presentation/widgets/home_next_step_card.dart';
 import '../features/notification/application/device_notification_permission_controller.dart';
 import 'home_auto_send_upsell.dart';
 import 'home_auto_send_upsell_card.dart';
@@ -12,14 +14,14 @@ import 'home_notice_priority.dart';
 import 'home_suggestion_card.dart';
 import 'low_credit_notice_card.dart';
 
-/// 보호자 홈 안내 카드 자리 (한 번에 하나): 우선순위 [homeNoticeChoiceProvider] > 종류별 카드 > 나타남·접힘 전환
+/// 보호자 홈 안내 카드 자리 (한 번에 하나, 다음에 할 일 · AI 메모리 질문 포함): 우선순위 [homeNoticeChoiceProvider] > 종류별 카드 > 나타남·접힘 전환
 ///
 /// 보인 순간 기록 2개: 권유 카드 하루 1개 기록, 자동 보내기 안내 처음 보인 날.
 /// 앱이 다시 앞으로 오면 기기 알림 권한을 다시 읽음 (켜졌으면 알림 꺼짐 카드가 바로 사라짐)
 class HomeNoticeSlot extends ConsumerStatefulWidget {
   const HomeNoticeSlot({super.key, required this.onCreateRoutine, required this.bottomGap});
 
-  /// 일과 만들기 시작 (권유 카드 `일과 더 만들기`)
+  /// 일과 만들기 시작 (권유 카드 `일과 더 만들기` · 다음에 할 일 `만들기`)
   final Future<void> Function() onCreateRoutine;
 
   /// 카드 아래 간격 (카드가 보일 때만)
@@ -65,6 +67,8 @@ class _HomeNoticeSlotState extends ConsumerState<HomeNoticeSlot> with WidgetsBin
   }
 
   Widget _cardOf(HomeNoticeKind kind) => switch (kind) {
+    HomeNoticeKind.memoryObservation => const MemoryObservationNoticeCard(),
+    HomeNoticeKind.nextStep => HomeNextStepCard(onCreateRoutine: widget.onCreateRoutine, bottomGap: 0),
     HomeNoticeKind.lowCredit => const LowCreditNoticeCard(),
     HomeNoticeKind.suggestion => HomeSuggestionCard(onCreateRoutine: widget.onCreateRoutine),
     HomeNoticeKind.autoSendUpsell => const HomeAutoSendUpsellCard(),

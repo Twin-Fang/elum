@@ -10,6 +10,7 @@ import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/min_tap_target.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/reward_preset.dart';
@@ -182,7 +183,6 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
       // 시안은 CTA를 y=675에 둔다 — 약관·목표·추가질문과 같은 자리다.
       // 직접 입력 칸이 키보드에 가리지 않게 본문만 줄임 (#1567)
       shouldBodyAvoidKeyboard: true,
-      pinCtaToFigmaY: true,
       // 크레딧 경고 띠는 두지 않는다. 도움말은 버튼 곁에 남긴다.
       bottomButton: Column(
         mainAxisSize: MainAxisSize.min,
@@ -372,10 +372,11 @@ class _HelpLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.colors.linkLaterLabel;
 
+    // 보이는 글 17 높이, 누르는 자리는 최소 44
     return AppPressable(
       onTap: onTap,
       semanticLabel: context.l10n.rewardWhyTitle,
-      child: Row(
+      child: MinTapTarget(child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
@@ -397,7 +398,7 @@ class _HelpLink extends StatelessWidget {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }

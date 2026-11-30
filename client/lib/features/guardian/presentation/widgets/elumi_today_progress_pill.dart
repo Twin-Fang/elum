@@ -2,16 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../application/home_routines.dart';
 
-/// 보호자 홈 `오늘 일과` 제목 오른쪽 이룸이 진행 칩: 체크 + `이룸이 오늘 2/5` > 누르면 이룸이 화면 (#1455)
+/// 진행 칩을 누른 횟수: 오늘 일과 칸이 듣고 지금 할 차례인 일과 상세를 엶 (이룸이 화면으로 바꾸지 않음, 돌아올 때 비밀암호가 필요해서)
+final elumiTodayProgressTapCountProvider = NotifierProvider<ElumiTodayProgressTapCountNotifier, int>(
+  ElumiTodayProgressTapCountNotifier.new,
+);
+
+class ElumiTodayProgressTapCountNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void recordTap() => state++;
+}
+
+/// 보호자 홈 `오늘 일과` 제목 오른쪽 이룸이 진행 칩: 체크 + `이룸이 오늘 2/5` > 누르면 지금 할 차례인 일과 상세 (#1455)
 /// 오늘 일과가 없으면 자리 없음. 큰 글자에서는 줄어들어 한 줄 유지
 class ElumiTodayProgressPill extends ConsumerWidget {
   const ElumiTodayProgressPill({super.key});
@@ -30,7 +40,7 @@ class ElumiTodayProgressPill extends ConsumerWidget {
     final l10n = context.l10n;
     final isAllFinished = todayProgress.finishedRoutineCount == todayProgress.totalRoutineCount;
     return AppPressable(
-      onTap: () => context.go(Routes.child),
+      onTap: () => ref.read(elumiTodayProgressTapCountProvider.notifier).recordTap(),
       scaleDown: AppPressable.scaleIcon,
       semanticLabel: l10n.guardianHomeElumiTodayProgressSemantics(
         todayProgress.finishedRoutineCount,

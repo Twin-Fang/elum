@@ -131,17 +131,22 @@ class _PastRoutineSectionState extends ConsumerState<PastRoutineSection> {
           : const GreyTileShell(child: EmptyPastLabel());
     }
 
+    // 같은 이름이 두 줄 이상이면 그 줄들만 날짜를 붙여 구분 (다시하기 · 같은 일과를 다른 날 보낸 경우)
+    final titleCounts = <String, int>{};
+    for (final routine in routines) {
+      titleCounts.update(routine.displayTitle, (count) => count + 1, ifAbsent: () => 1);
+    }
     return Column(
       children: [
         for (final (index, routine) in routines.indexed) ...[
           if (index > 0) SizedBox(height: routineTileGap.h),
           Builder(
             builder: (context) {
-              // **날짜와 다시하기를 붙이지 않는다.** 시안(931:3896)에서 둘 다
-              // 빠졌다 — 지난 일과도 오늘 일과와 같은 68 짜리 줄이다.
-              // 다시하기는 줄을 눌러 여는 시트 안에 있다.
+              // 다시하기는 붙이지 않는다 (시안 931:3896, 줄을 눌러 여는 시트 안에 있다).
+              // 날짜는 같은 이름이 겹칠 때만 (그 밖에는 시안대로 68 짜리 줄)
               return RoutineSummaryTile(
                 routine: routine,
+                showDate: (titleCounts[routine.displayTitle] ?? 0) > 1,
                 // 지난 일과는 서버가 셈해 둔 값이 기준이다. 기기 기록은 오늘 것만 있다.
                 progress: routine.progressPercent / 100,
                 creatorName: shouldShowCreator

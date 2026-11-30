@@ -5,18 +5,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/share_origin.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/router/pop_or_home.dart';
 import '../../../../core/theme/app_effects.dart';
+import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
-import '../../../../core/widgets/elum_bottom_sheet.dart';
+import '../../../../core/widgets/app_reveal.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../../core/widgets/elum_error_view.dart';
+import '../../../../core/widgets/elum_quick_menu_sheet.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
-import '../../../../core/widgets/elum_sheet_frame.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/widgets/min_tap_target.dart';
 import '../../../../core/widgets/pro_teaser.dart';
@@ -60,6 +63,8 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
     final access = ref.watch(planAccessProvider);
     return ElumScaffold(
       onBack: context.popOrHome,
+      // 머리 제목: 설정에서 누른 이름 그대로 (어느 화면인지 바로 보이게)
+      title: context.l10n.guardianSettingsRoutineMemory,
       backTop: _titleRowTop,
       horizontalPadding: 16,
       child: access.shouldShowTeaserFor(PlanBenefit.routineMemory) ? _proTeaser(context) : _memoryBody(context),
@@ -106,10 +111,19 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.only(top: _topGap.h, bottom: _sectionGap.h),
+        // 들어올 때 차례로 떠오름 (메뉴 > 머리 카드 > 목록)
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Align(alignment: Alignment.centerRight, child: _MenuButton(onTap: () => _openMenu(context, memory))),
+          children: revealInOrder([
+            // 메뉴: 앱 머리 줄 바로 가기와 같은 동그라미 ⋯ (#1458)
+            Align(
+              alignment: Alignment.centerRight,
+              child: ElumCircleIconButton(
+                iconAsset: AppAssets.iconMenuDots,
+                semanticLabel: l10n.memoryMenuLabel,
+                onTap: () => _openMenu(context, memory),
+              ),
+            ),
             RoutineMemoryHeroCard(
               elumiName: elumiName,
               memory: memory,
@@ -120,7 +134,14 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
             // 자동 찾기가 꺼져 있으면 목록은 흐리게 (읽고 고칠 수는 있음)
             Opacity(
               opacity: memory.isEnabled ? 1 : AppEffects.inactiveContentOpacity,
-              child: memory.hasNothing ? _EmptyBody() : _list(context, memory),
+              // 탭을 바꾸면 목록이 툭 바뀌지 않고 짧게 겹쳐 바뀜 (동작 줄이기면 바로)
+              child: AnimatedSwitcher(
+                duration: AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast,
+                child: KeyedSubtree(
+                  key: ValueKey(_tab),
+                  child: memory.hasNothing ? _EmptyBody() : _list(context, memory),
+                ),
+              ),
             ),
             if (_tab == RoutineMemoryTab.applied) ...[
               SizedBox(height: space.sm.h),
@@ -135,7 +156,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
             ],
             SizedBox(height: space.md.h),
             _autoFindSwitch(context, memory, controller),
-          ],
+          ]),
         ),
       ),
     );
@@ -226,6 +247,14 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
     );
   }
 
+  /// 규칙 지우기 확인 (되돌릴 수 없음): 휴지통 + 붉은 `지우기`
+  Future<bool> _confirmDeleteRule(BuildContext context) => confirmDangerousAction(
+    context,
+    icon: ElumDangerIcon.trash,
+    title: context.l10n.routineMemoryDeleteRuleConfirmTitle,
+    actionLabel: context.l10n.memoryRuleDelete,
+  );
+
   Future<void> _openRuleSheet(BuildContext context, MemoryRule rule, RoutineMemoryController controller) async {
     final action = await showMemoryRuleSheet(context, rule);
     if (action == null || !context.mounted) return;
@@ -233,7 +262,8 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
       case MemoryRuleSheetAction.applyNow:
         await _runSave(context, () => controller.setRuleStatus(rule.id, MemoryRuleStatus.active));
       case MemoryRuleSheetAction.delete:
-        await _runSave(context, () => controller.deleteRule(rule.id));
+        final isDeleteConfirmed = await _confirmDeleteRule(context);
+        if (isDeleteConfirmed && context.mounted) await _runSave(context, () => controller.deleteRule(rule.id));
       case MemoryRuleSheetAction.edit:
         final edited = await showRoutineMemoryLineSheet(context, currentText: rule.summary);
         if (!context.mounted) return;
@@ -241,7 +271,8 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
           case RoutineMemoryLineSaved(:final text):
             await _runSave(context, () => controller.editRuleText(rule.id, text));
           case RoutineMemoryLineDeleted():
-            await _runSave(context, () => controller.deleteRule(rule.id));
+            final isDeleteConfirmed = await _confirmDeleteRule(context);
+        if (isDeleteConfirmed && context.mounted) await _runSave(context, () => controller.deleteRule(rule.id));
           case null:
             return;
         }
@@ -254,21 +285,20 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
     await _runSave(context, () => controller.addRule(lineSheetResult.text));
   }
 
-  /// 오른쪽 위 `···` 메뉴: 파일로 내보내기 · 메모리 모두 지우기 (파일에서 가져오기는 파일 고르기 패키지가 없어 뺌)
+  /// 오른쪽 위 ⋯ 메뉴 (공통 빠른 메뉴 시트): 파일로 내보내기 · 메모리 모두 지우기 (파일에서 가져오기는 파일 고르기 패키지가 없어 뺌)
   Future<void> _openMenu(BuildContext context, RoutineMemory memory) async {
     final l10n = context.l10n;
-    final choice = await showElumSheet<_MenuChoice>(
-      context: context,
-      builder: (sheetContext) => ElumSheetFrame(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _MenuRow(label: l10n.memoryMenuExport, onTap: () => Navigator.of(sheetContext).pop(_MenuChoice.export)),
-            _MenuRow(label: l10n.memoryMenuClear, isDanger: true, onTap: () => Navigator.of(sheetContext).pop(_MenuChoice.clear)),
-          ],
+    final choice = await showElumQuickMenuSheet<_MenuChoice>(
+      context,
+      items: [
+        ElumQuickMenuItem(returnValue: _MenuChoice.export, icon: AppAssets.iconDownload, label: l10n.memoryMenuExport),
+        ElumQuickMenuItem(
+          returnValue: _MenuChoice.clear,
+          icon: AppAssets.iconTrash,
+          label: l10n.memoryMenuClear,
+          isDanger: true,
         ),
-      ),
+      ],
     );
     if (choice == null || !context.mounted) return;
     switch (choice) {
@@ -325,52 +355,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
 
 enum _MenuChoice { export, clear }
 
-class _MenuButton extends StatelessWidget {
-  const _MenuButton({required this.onTap});
 
-  final VoidCallback onTap;
-
-  static const _size = 36.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return MinTapTarget(
-      child: AppPressable(
-        onTap: onTap,
-        semanticLabel: context.l10n.memoryMenuLabel,
-        child: DecoratedBox(
-          decoration: BoxDecoration(color: colors.buttonNeutral, shape: BoxShape.circle),
-          child: SizedBox(
-            width: _size.w,
-            height: _size.w,
-            child: Center(child: Text('···', style: context.typo.settingsGroupLabel.copyWith(color: colors.textPrimary))),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _MenuRow extends StatelessWidget {
-  const _MenuRow({required this.label, required this.onTap, this.isDanger = false});
-
-  final String label;
-  final VoidCallback onTap;
-  final bool isDanger;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return AppPressable(
-      onTap: onTap,
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: context.space.sm.h, horizontal: context.space.xs.w),
-        child: Text(label, style: context.typo.settingsTileLabel.copyWith(color: isDanger ? colors.dangerText : colors.textPrimary)),
-      ),
-    );
-  }
-}
 
 /// 규칙·기록이 하나도 없음: 그림 + 안내
 class _EmptyBody extends StatelessWidget {

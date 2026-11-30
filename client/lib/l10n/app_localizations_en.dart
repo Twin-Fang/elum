@@ -1473,7 +1473,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardReviewReorderDone => 'Done';
 
   @override
-  String get cardReviewSave => 'Save cards';
+  String get cardReviewSave => 'Save';
+
+  @override
+  String get cardReviewSendToElumi => 'Send to Elumi';
 
   @override
   String get routineInputTitle => 'What does today\nneed?';
@@ -1767,6 +1770,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardEditTitle => 'Edit card';
 
   @override
+  String get cardEditLeaveTitle => 'Save your changes?';
+
+  @override
+  String get cardEditLeaveDiscard => 'Don\'t save';
+
+  @override
+  String get cardEditLeaveSave => 'Save';
+
+  @override
   String get cardEditFieldTitle => 'Title';
 
   @override
@@ -1926,6 +1938,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can continue from\nDrafts in My info';
 
   @override
+  String get routineLeaveDraftSavedToast => 'Kept as a draft';
+
+  @override
   String get routineLeaveEditTitle => 'Leave without saving?';
 
   @override
@@ -1951,6 +1966,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineDetailEdit => 'Edit';
 
   @override
+  String get routineDetailRewardEditLabel => 'Edit reward';
+
+  @override
+  String get routineDetailRewardAdd => 'Set a reward';
+
+  @override
+  String get routineDetailRewardLabel => 'Reward';
+
+  @override
+  String get routineDetailRepeatLabel => 'Repeat';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '$done/$total done today';
   }
@@ -1965,9 +1992,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => 'Tap to see the card bigger';
-
-  @override
-  String get routineDetailNoReward => 'No reward after this routine';
 
   @override
   String get rewardInputHint => 'e.g. 10 minutes of videos';
@@ -2954,10 +2978,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineGroupCreateGroup => 'New bundle';
 
   @override
-  String get routineGroupCreateGroupDescription =>
-      'Gather several routines in one folder (e.g. School morning)';
-
-  @override
   String get routineGroupChooseTitle => 'Which bundle?';
 
   @override
@@ -3082,7 +3102,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardReviewCoachSaveMessage =>
-      'When you\'re done, tap *Save cards*\nIt goes to *Elumi right away*';
+      'When you\'re done, tap *Send to Elumi*\nIt shows on *Elumi\'s screen right away*';
 
   @override
   String get coachHelpLabel => 'How to use';
@@ -4680,7 +4700,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklyReportNextWeekUpsell => 'Get next week\'s report too';
 
   @override
-  String get routineScheduleRowOff => 'Set days and time';
+  String get routineScheduleRowOff => 'Set repeat';
 
   @override
   String get routineScheduleRowLabel => 'Repeat days and time';
@@ -4700,7 +4720,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineScheduleWeekendOnly => 'Weekends';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => ', ';
 
   @override
   String get routineSchedulePaused => 'Repeat paused';
@@ -4710,7 +4730,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Repeating is paused for now. Your days and time are saved and will run again with Pro';
 
   @override
-  String get routineScheduleSheetTitle => 'When should it happen?';
+  String get routineScheduleSheetTitle => 'Set repeat';
 
   @override
   String get routineScheduleSheetBody =>
@@ -4980,6 +5000,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get memoryRuleDelete => 'Delete';
 
   @override
+  String get routineMemoryDeleteRuleConfirmTitle => 'Delete this rule?';
+
+  @override
   String get memoryRuleEdit => 'Edit';
 
   @override
@@ -5033,11 +5056,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memoryObsDone => 'From the next routine, we\'ll make it this way';
-
-  @override
-  String memoryObsMore(int count) {
-    return 'See $count more in AI memory';
-  }
 
   @override
   String memoryAppliedPill(int count) {

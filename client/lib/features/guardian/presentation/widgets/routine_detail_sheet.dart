@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/layout/app_text_scale.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/reorder_finger_follow.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
@@ -55,6 +57,9 @@ enum RoutineSheetAction {
 
   /// 카드 저장하기 화면을 연다 (#1073). 화면은 부르는 쪽이 민다
   export,
+
+  /// 보상 줄 > 보상 고치기 화면 (#1536). 화면은 부르는 쪽이 민다 ([openRoutineRewardEditor])
+  editReward,
 }
 
 class RoutineDetailSheet extends ConsumerStatefulWidget {
@@ -150,9 +155,6 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
   /// 단계가 많으면 지금처럼 목록이 안에서 스크롤된다.
   static const _heightRatio = 0.72;
 
-  /// 떠 있는 버튼 뒤 그라데이션 높이 (시안 1274:8309, 시트 바닥에서 위로)
-  static const _buttonFadeHeight = 138.0;
-
   /// 지금 끌고 있는 줄. 끌기가 시작되면 그 줄은 목록에서 빠지고 시트 위에 뜬
   /// 사본으로 다시 그려지는데, 들린 상태를 넘겨주지 않으면 잡았다 놓는 사이에
   /// 그림자가 한 번 꺼졌다 켜진다.
@@ -168,6 +170,10 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
   /// 지난 일과는 원래 고치지 않는다([RoutineDetailSheet.isPast]). 다 끝낸 일과도 같다.
   bool get _canEdit =>
       !widget.isPast && !widget.isFinished && widget.routine.isEditableByMe;
+
+  /// 보상 줄에서 보상 고치기로 갈 수 있는가: 일과관리 원본은 내가 만든 것, 오늘 일과는 [_canEdit]
+  bool get _canOpenEditFromRows =>
+      widget.isLibrary ? widget.routine.isEditableByMe : _canEdit;
 
   /// 버튼 결과 전달: 화면 칸이면 받는 쪽에, 시트면 닫으며 돌려줌
   void _finish(RoutineSheetAction action) {
@@ -230,35 +236,185 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
         : l10n.routineDetailTodayProgress(doneCount, _steps.length);
   }
 
-  /// 보상 줄 + (일과관리 원본) 요일·시각 줄 + (숨김) 알림 줄
-  Widget _buildSettingRows() => Column(
-    children: [
-      RoutineDetailRewardRow(routine: widget.routine),
-      // 요일·시각 반복 (#782): 일과관리 원본만, Pro 이거나 정해 둔 예약이 있을 때 (멈춤 안내)
-      if (widget.isLibrary && ref.watch(canShowRoutineScheduleProvider)) ...[
-        SizedBox(height: 8.h),
-        RoutineScheduleRow(routine: widget.routine),
-      ],
+  /// 보상 줄 + (일과관리 원본) 반복 줄 + (숨김) 알림 줄. 줄 사이 8
+  Widget _buildSettingRows() {
+    // 고칠 수 없는데 정한 보상도 없으면 줄이 없음 (`보상 정하기`를 눌러도 못 정함)
+    final isRewardRowVisible = widget.routine.hasReward || _canOpenEditFromRows;
+    final rows = <Widget>[
+      // 고칠 수 있는 일과면 보상 줄이 눌림 > 보상 고치기 화면 (보기만 하는 일과는 `>` 없음)
+      if (isRewardRowVisible)
+        RoutineDetailRewardRow(
+          routine: widget.routine,
+          onTap: _canOpenEditFromRows ? () => _finish(RoutineSheetAction.editReward) : null,
+        ),
+      // 반복 (#782): 일과관리 원본만, Pro 이거나 정해 둔 예약이 있을 때 (멈춤 안내)
+      if (widget.isLibrary && ref.watch(canShowRoutineScheduleProvider)) RoutineScheduleRow(routine: widget.routine),
       // 일과 알림 (#777): 설계 확정 전까지 숨김. 오늘 일과만, 지난 일과는 `다시하기` 뒤 새 일과에 건다
-      if (_isReminderRowVisible && !widget.isPast) ...[
-        SizedBox(height: 8.h),
-        RoutineReminderRow(routine: widget.routine),
+      if (_isReminderRowVisible && !widget.isPast) RoutineReminderRow(routine: widget.routine),
+    ];
+    return Column(
+      children: [
+        for (final (index, row) in rows.indexed) ...[
+          if (index > 0) SizedBox(height: 8.h),
+          row,
+        ],
       ],
-    ],
-  );
+    );
+  }
+
+  /// 단계 목록 (보상 · 반복 줄 > 번호 칸 | 카드). 들린 카드를 가로로도 손가락에 붙인다
+  Widget _buildStepList(BuildContext context) {
+    final space = context.space;
+    return ReorderFingerFollow(
+      builder: (context, follow) => CustomScrollView(
+        slivers: [
+          // 이야기에서 가져온 일과면 맨 위에 원래 글 안내
+          // 위는 제목 영역 여백(약 22) 그대로, 아래는 카드 목록 위 여백(8)과 합쳐 16
+          if (widget.routine.talkPostId case final talkPostId?)
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(
+                16.w,
+                0,
+                16.w,
+                context.space.xs.h,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: RoutineDetailTalkBanner(postId: talkPostId),
+              ),
+            ),
+          // 보상 · 반복 줄은 단계 위 (처음부터 보이게, 아래 버튼에 가리지 않게 #1298)
+          SliverPadding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            sliver: SliverToBoxAdapter(
+              child: _buildSettingRows(),
+            ),
+          ),
+          SliverPadding(
+            // 시안(956:4084) 헤더가 68 에서 끝나고 첫 단계가 76 에서 시작한다.
+            padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
+            // **번호 칸과 카드 칸을 나란히 따로 둔다**.
+            //
+            // 한 줄로 묶으면 오래 누를 때 번호까지 들리고
+            // 끄는 동안 번호가 카드를 따라 미끄러진다. 번호는 몇 번째 자리인가를
+            // 뜻하므로 제자리에 두고 **카드만** 순서 바꾸기에 올린다. 시안도
+            // 번호(`1번`~`4번`, x=16)와 카드 묶음(`행동단계`, x=60)을 따로 그렸다.
+            //
+            // 한 스크롤 안에 두어야 같이 스크롤되고, 끌면서 가장자리에 닿았을 때의
+            // 자동 스크롤도 이 목록 하나로 돈다.
+            sliver: SliverCrossAxisGroup(
+              slivers: [
+                SliverConstrainedCrossAxis(
+                  // 뱃지 40 + 카드와의 틈 4
+                  maxExtent: 44.w,
+                  sliver: SliverList.builder(
+                    itemCount: _steps.length,
+                    itemBuilder: (context, index) => Padding(
+                      padding: EdgeInsets.only(
+                        right: 4.w,
+                        bottom: 8.h,
+                      ),
+                      child: RoutineDetailStepBadge(index: index),
+                    ),
+                  ),
+                ),
+                SliverReorderableList(
+                  // 기본 프록시는 시트 밖 화면 위로 떠올라 엉뚱한 자리에 그려진다.
+                  // 들어올림은 카드가 직접 그리므로 여기서는 자리만 잡아 준다.
+                  proxyDecorator: (child, index, animation) =>
+                      follow.decorate(
+                        Material(
+                          color: Colors.transparent,
+                          child: child,
+                        ),
+                      ),
+                  itemCount: _steps.length,
+                  // 지난 일과는 자리를 바꿔도 의미가 없으므로 받기만 하고 버린다.
+                  // 남이 만든 일과도 카드 순서는 만든 사람의 몫이라 같다.
+                  onReorder: _canEdit ? _reorder : (_, _) {},
+                  onReorderStart: (index) {
+                    follow.start();
+                    setState(() => _draggingIndex = index);
+                  },
+                  onReorderEnd: (_) {
+                    follow.end();
+                    setState(() => _draggingIndex = null);
+                  },
+                  itemBuilder: (context, index) {
+                    final step = _steps[index];
+                    // **전역 키로 한 번 더 감싼다.** 끌기가 시작되면 목록은 이
+                    // 카드를 빼고 시트 위의 사본으로 다시 그린다. 전역 키가 없으면
+                    // 그때 카드 상태가 버려져, 손을 떼는 순간 이미 사라진 들어올림
+                    // 애니메이션을 되돌리려다 오류가 난다. `ReorderableListView`는
+                    // 이 일을 안에서 해 주지만 `SliverReorderableList`는 하지 않는다.
+                    return KeyedSubtree(
+                      key: ValueKey(step.id),
+                      child: KeyedSubtree(
+                        key: _StepItemKey(step.id, this),
+                        child: Padding(
+                          padding: EdgeInsets.only(bottom: 8.h),
+                          child: RoutineDetailStepCard(
+                            step: step,
+                            index: index,
+                            routineId: widget.routine.id,
+                            language: widget.routine.language,
+                            dragging: _draggingIndex == index,
+                            // 손잡이를 아예 그리지 않는다 (시안 980:4777)
+                            reorderable: _canEdit,
+                            // 카드를 눌러 크게 본다 (시안 1274:8864)
+                            onOpen: () => StepCardViewer.show(
+                              context,
+                              cards: _steps,
+                              initialIndex: index,
+                              routineId: widget.routine.id,
+                              language: widget.routine.language,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+          SliverToBoxAdapter(child: SizedBox(height: space.md.h)),
+        ],
+      ),
+    );
+  }
+
+  /// 아래 버튼: 일과관리 원본 `카드 고치기` · `오늘 보내기`, 지난 일과 `다시하기`, 오늘 일과 `편집하기` (끝낸 일과는 꺼짐)
+  Widget _buildBottomAction(BuildContext context) {
+    if (widget.isLibrary) {
+      return _LibraryActions(
+        isEditable: widget.routine.isEditableByMe,
+        isInGroup: widget.isInGroup,
+        onAction: _finish,
+      );
+    }
+    final l10n = context.l10n;
+    return ElumButton(
+      label: widget.isPast
+          ? l10n.routineDetailRerun
+          : _finishedToday
+          ? l10n.routineDetailFinishedToday
+          : l10n.routineDetailEdit,
+      labelStyle: context.typo.sheetActionLabel,
+      // 다 끝낸 오늘 일과는 눌리지 않는다. 지난 일과의 `다시하기`는 그대로 둔다.
+      onPressed: _finishedToday
+          ? null
+          : () => _finish(widget.isPast ? RoutineSheetAction.rerun : RoutineSheetAction.edit),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final space = context.space;
-    final typo = context.typo;
     final height = MediaQuery.sizeOf(context).height * _heightRatio;
 
-    // 떠 있는 버튼 자리. 시안(963:4448) 버튼은 y492~558 이고 시트가 614 라
-    // **아래가 56**이다. 안전영역을 더하지 않는다 — 시트가 이미 화면 바닥까지
-    // 내려와 있고 시안의 56 안에 홈 인디케이터 자리가 들어 있다.
-    final buttonBottom = 56.h;
-    final buttonHeight = 66.h;
+    // 아래 버튼 칸: 앱 공통 버튼 띠 (마지막 버튼 아래 홈 표시줄 위 22, 띠 위 16 흐림)
+    final hasBottomAction = widget.isLibrary || widget.isPast || widget.routine.isEditableByMe;
+    final buttonBottom = ElumScaffold.bottomButtonToSafeArea.h + MediaQuery.paddingOf(context).bottom;
 
     return ElumSheetSurface(
       height: height,
@@ -269,12 +425,8 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
       // 때문에, 자르지 않으면 그 사각형이 둥근 모서리를 덮어 상단이 각져 보인다.
       // 시안(`980:4891`)은 헤더 배경 자체에 `[20,20,0,0]`을 준다.
       clipBehavior: Clip.antiAlias,
-      // **버튼은 목록 위에 떠 있다**. 버튼 칸을 따로 자르면
-      // 목록이 버튼 위에서 끝난다. 시안은 버튼을 시트 바닥 위에 띄우고
-      // 목록이 그 뒤로 지나가게 그렸다.
-      child: Stack(
-        children: [
-          Column(
+      // 머리 > 목록(스크롤) > 아래 버튼 칸(불투명). 목록은 버튼 위에서 끝남 (버튼 뒤 비침 없음, #1458)
+      child: Column(
             children: [
               // --- 고정: 핸들바 + 제목 (덤프의 `스크롤 시 fix 영역`) ---
               RoutineDetailHeader(
@@ -295,192 +447,45 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
                     : () => _finish(RoutineSheetAction.export),
               ),
 
-              // --- 스크롤: 단계 + 보상 ---
+              // --- 스크롤: 단계 + 보상 (버튼 띠 위 16 은 바탕색으로 흐려지며 버튼 밑으로 지나감) ---
               Expanded(
-                // 들린 카드를 가로로도 손가락에 붙인다
-                child: ReorderFingerFollow(
-                  builder: (context, follow) => CustomScrollView(
-                    slivers: [
-                      // 이야기에서 가져온 일과면 맨 위에 원래 글 안내
-                      // 위는 제목 영역 여백(약 22) 그대로, 아래는 카드 목록 위 여백(8)과 합쳐 16
-                      if (widget.routine.talkPostId case final talkPostId?)
-                        SliverPadding(
-                          padding: EdgeInsets.fromLTRB(
-                            16.w,
-                            0,
-                            16.w,
-                            context.space.xs.h,
-                          ),
-                          sliver: SliverToBoxAdapter(
-                            child: RoutineDetailTalkBanner(postId: talkPostId),
-                          ),
-                        ),
-                      // 보상 · 요일·시각 줄은 단계 위 (처음부터 보이게, 아래 버튼에 가리지 않게 #1298)
-                      SliverPadding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        sliver: SliverToBoxAdapter(
-                          child: _buildSettingRows(),
-                        ),
-                      ),
-                      SliverPadding(
-                        // 시안(956:4084) 헤더가 68 에서 끝나고 첫 단계가 76 에서 시작한다.
-                        padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
-                        // **번호 칸과 카드 칸을 나란히 따로 둔다**.
-                        //
-                        // 한 줄로 묶으면 오래 누를 때 번호까지 들리고
-                        // 끄는 동안 번호가 카드를 따라 미끄러진다. 번호는 몇 번째 자리인가를
-                        // 뜻하므로 제자리에 두고 **카드만** 순서 바꾸기에 올린다. 시안도
-                        // 번호(`1번`~`4번`, x=16)와 카드 묶음(`행동단계`, x=60)을 따로 그렸다.
-                        //
-                        // 한 스크롤 안에 두어야 같이 스크롤되고, 끌면서 가장자리에 닿았을 때의
-                        // 자동 스크롤도 이 목록 하나로 돈다.
-                        sliver: SliverCrossAxisGroup(
-                          slivers: [
-                            SliverConstrainedCrossAxis(
-                              // 뱃지 40 + 카드와의 틈 4
-                              maxExtent: 44.w,
-                              sliver: SliverList.builder(
-                                itemCount: _steps.length,
-                                itemBuilder: (context, index) => Padding(
-                                  padding: EdgeInsets.only(
-                                    right: 4.w,
-                                    bottom: 8.h,
-                                  ),
-                                  child: RoutineDetailStepBadge(index: index),
-                                ),
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: _buildStepList(context)),
+                    if (hasBottomAction)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: ElumScaffold.bottomFadeHeight.h,
+                        child: IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [colors.background.withValues(alpha: 0), colors.background],
                               ),
                             ),
-                            SliverReorderableList(
-                              // 기본 프록시는 시트 밖 화면 위로 떠올라 엉뚱한 자리에 그려진다.
-                              // 들어올림은 카드가 직접 그리므로 여기서는 자리만 잡아 준다.
-                              proxyDecorator: (child, index, animation) =>
-                                  follow.decorate(
-                                    Material(
-                                      color: Colors.transparent,
-                                      child: child,
-                                    ),
-                                  ),
-                              itemCount: _steps.length,
-                              // 지난 일과는 자리를 바꿔도 의미가 없으므로 받기만 하고 버린다.
-                              // 남이 만든 일과도 카드 순서는 만든 사람의 몫이라 같다.
-                              onReorder: _canEdit ? _reorder : (_, _) {},
-                              onReorderStart: (index) {
-                                follow.start();
-                                setState(() => _draggingIndex = index);
-                              },
-                              onReorderEnd: (_) {
-                                follow.end();
-                                setState(() => _draggingIndex = null);
-                              },
-                              itemBuilder: (context, index) {
-                                final step = _steps[index];
-                                // **전역 키로 한 번 더 감싼다.** 끌기가 시작되면 목록은 이
-                                // 카드를 빼고 시트 위의 사본으로 다시 그린다. 전역 키가 없으면
-                                // 그때 카드 상태가 버려져, 손을 떼는 순간 이미 사라진 들어올림
-                                // 애니메이션을 되돌리려다 오류가 난다. `ReorderableListView`는
-                                // 이 일을 안에서 해 주지만 `SliverReorderableList`는 하지 않는다.
-                                return KeyedSubtree(
-                                  key: ValueKey(step.id),
-                                  child: KeyedSubtree(
-                                    key: _StepItemKey(step.id, this),
-                                    child: Padding(
-                                      padding: EdgeInsets.only(bottom: 8.h),
-                                      child: RoutineDetailStepCard(
-                                        step: step,
-                                        index: index,
-                                        routineId: widget.routine.id,
-                                        language: widget.routine.language,
-                                        dragging: _draggingIndex == index,
-                                        // 손잡이를 아예 그리지 않는다 (시안 980:4777)
-                                        reorderable: _canEdit,
-                                        // 카드를 눌러 크게 본다 (시안 1274:8864)
-                                        onOpen: () => StepCardViewer.show(
-                                          context,
-                                          cards: _steps,
-                                          initialIndex: index,
-                                          routineId: widget.routine.id,
-                                          language: widget.routine.language,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
+                          ),
                         ),
                       ),
-                      // 아래 여백은 떠 있는 버튼 높이만큼 더 준다. 끝까지 스크롤했을 때 마지막 단계가 버튼에 가리면 안 된다
-                      SliverToBoxAdapter(
-                        child: SizedBox(
-                          height: buttonBottom + buttonHeight + space.md,
-                        ),
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
               ),
-            ],
-          ),
 
-          // --- 떠 있는: 편집하기 · 다시하기 (목록이 길어져도 밀려나지 않는다) ---
-          // 남이 만든 일과는 버튼이 없다 — 편집하기를 눌러도 서버가 403 으로 막는다.
-          // 일과관리 원본은 남이 만든 것이어도 보낼 수 있어 버튼을 둔다
-          if (widget.isLibrary ||
-              widget.isPast ||
-              widget.routine.isEditableByMe) ...[
-            // 버튼 뒤 배경 (시안 1274:8309): 시트 바닥 138, 투명 > 시트 배경색.
-            // 버튼 뒤로 지나가는 목록 글자가 버튼과 겹쳐 읽히지 않게 흐린다. 터치는 목록으로 통과
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: _buttonFadeHeight.h,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        colors.background.withValues(alpha: 0),
-                        colors.background,
-                      ],
-                    ),
+              // --- 아래 버튼 칸: 편집하기 · 다시하기 · (일과관리) 카드 고치기 · 오늘 보내기 ---
+              // 남이 만든 일과는 버튼이 없다 — 편집하기를 눌러도 서버가 403 으로 막는다.
+              // 일과관리 원본은 남이 만든 것이어도 보낼 수 있어 버튼을 둔다
+              if (hasBottomAction)
+                ColoredBox(
+                  color: colors.background,
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, buttonBottom),
+                    child: _buildBottomAction(context),
                   ),
                 ),
-              ),
-            ),
-            Positioned(
-              left: 16.w,
-              right: 16.w,
-              bottom: buttonBottom,
-              height: buttonHeight,
-              child: widget.isLibrary
-                  ? _LibraryActions(
-                      isEditable: widget.routine.isEditableByMe,
-                      isInGroup: widget.isInGroup,
-                      onAction: _finish,
-                    )
-                  : ElumButton(
-                      label: widget.isPast
-                          ? context.l10n.routineDetailRerun
-                          : _finishedToday
-                          ? context.l10n.routineDetailFinishedToday
-                          : context.l10n.routineDetailEdit,
-                      labelStyle: typo.sheetActionLabel,
-                      // 다 끝낸 오늘 일과는 눌리지 않는다. 지난 일과의 `다시하기`는 그대로 둔다.
-                      onPressed: _finishedToday
-                          ? null
-                          : () => _finish(
-                              widget.isPast
-                                  ? RoutineSheetAction.rerun
-                                  : RoutineSheetAction.edit,
-                            ),
-                    ),
-            ),
-          ],
-        ],
+            ],
       ),
     );
   }
@@ -503,7 +508,8 @@ class _StepItemKey extends GlobalObjectKey {
   int get hashCode => Object.hash(id, sheet);
 }
 
-/// 일과관리 원본의 아래 버튼 두 개: `카드 고치기`(보조, 웜그레이 + 남색 글) · 사이 4 · `오늘 보내기`(주)
+/// 일과관리 원본의 아래 버튼 두 개: `카드 고치기`(보조, 웜그레이 + 남색 글) · 사이 8 · `오늘 보내기`(주)
+/// 큰 글자면 위 `오늘 보내기`, 아래 `카드 고치기` 전체 폭
 ///
 /// 남이 만든 원본은 고치지 못하므로 보내기 하나만 둔다 — 보내기는 누구나 할 수 있다.
 class _LibraryActions extends StatelessWidget {
@@ -512,9 +518,6 @@ class _LibraryActions extends StatelessWidget {
   final bool isEditable;
   final bool isInGroup;
   final ValueChanged<RoutineSheetAction> onAction;
-
-  /// 두 버튼 사이 (시트 버튼 둘 결)
-  static const _buttonGap = 4.0;
 
   @override
   Widget build(BuildContext context) {
@@ -528,19 +531,25 @@ class _LibraryActions extends StatelessWidget {
       onPressed: () => onAction(RoutineSheetAction.send),
     );
     if (!isEditable) return sendButton;
+    final editButton = ElumButton(
+      label: context.l10n.routineLibraryEditCards,
+      labelStyle: labelStyle,
+      backgroundColor: colors.buttonNeutral,
+      labelColor: colors.buttonNeutralText,
+      onPressed: () => onAction(RoutineSheetAction.edit),
+    );
+    // 큰 글자: 위 보내기 · 아래 카드 고치기 전체 폭 (옆에 두면 `카드 고치`/`기`로 꺾임)
+    if (AppTextScale.isLargeTextOf(context)) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [sendButton, SizedBox(height: context.space.xs.h), editButton],
+      );
+    }
     return Row(
       children: [
-        Expanded(
-          flex: 2,
-          child: ElumButton(
-            label: context.l10n.routineLibraryEditCards,
-            labelStyle: labelStyle,
-            backgroundColor: colors.buttonNeutral,
-            labelColor: colors.buttonNeutralText,
-            onPressed: () => onAction(RoutineSheetAction.edit),
-          ),
-        ),
-        SizedBox(width: _buttonGap.w),
+        Expanded(flex: 2, child: editButton),
+        SizedBox(width: context.space.xs.w),
         Expanded(flex: 3, child: sendButton),
       ],
     );

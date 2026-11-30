@@ -435,9 +435,6 @@ abstract final class AppAssets {
   /// 숫자는 SVG에 없다 — 코드에서 겹쳐 그린다.
   static const starBadge = '$_images/star_badge.svg';
 
-  /// 일과 시트 보상 뱃지 안의 별 (Figma 963:4442, 25×24).
-  static const rewardBadgeStar = '$_images/reward_badge_star.svg';
-
   /// 아이_별 화면 가운데 큰 별. Figma 364:8282 `Group 46` · 실제 264×255.
   ///
   /// **PNG인 이유** ⚠️ — 이 별은 세 겹(후광·그림자·안쪽 하이라이트)으로 되어 있고

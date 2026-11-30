@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/layout/tablet_two_pane.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/app_reveal.dart';
 
 /// 보호자 홈 가로 태블릿 본문: 왼쪽(인사말 · 새 일과 만들기 · 오늘 · 지난 일과, 스크롤) | 오른쪽(고른 일과 상세) (#1455)
 ///
@@ -53,16 +54,17 @@ class GuardianHomeLandscapeBody extends StatelessWidget {
           controller: listController,
           physics: listPhysics,
           padding: EdgeInsets.only(top: _paneTop.h, bottom: space.xl),
+          // 폰 홈과 같은 차례 등장: 인사 > 만들기 버튼 > 본문 (본문 칸은 안에서 다시 차례로)
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+            children: revealInOrder([
               // 인사말은 머리말 안쪽 여백만큼 당겨 버튼·목록과 왼쪽 끝을 맞춤
               Transform.translate(offset: Offset(-space.screenH.w, 0), child: greeting),
               SizedBox(height: _greetingToButton.h),
               createButton,
               SizedBox(height: _buttonToSections.h),
               sections,
-            ],
+            ]),
           ),
         ),
       ),

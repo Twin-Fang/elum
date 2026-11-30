@@ -8,6 +8,7 @@ import '../../ads/presentation/ad_bottom_strip_slot.dart';
 import '../../../core/config/ad_ids.dart';
 import '../../../core/l10n/content_locale.dart';
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_error_view.dart';
@@ -27,7 +28,6 @@ import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/assets/app_assets.dart';
-import '../../../core/theme/app_motion.dart';
 
 /// 임시저장 — 만들다 만 일과를 이어서 만든다 (Figma `설정_임시저장` 1045:4910 ·
 /// 밀어서 삭제 `설정_임시저장_삭제` 1274:9262).
@@ -136,6 +136,8 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                             onTap: () => _openId == routine.id
                                 ? setState(() => _openId = null)
                                 : _resume(context, ref, routine),
+                            // 길게 누르면 지우기 확인 (밀기를 모르는 보호자 길)
+                            onLongPress: () => _delete(routine),
                           ),
                         );
                       },
@@ -211,12 +213,14 @@ class _DraftTile extends StatelessWidget {
     required this.routine,
     required this.onTap,
     required this.onDeletePressed,
+    required this.onLongPress,
     this.highlighted = false,
     this.deleting = false,
   });
 
   final Routine routine;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
 
   /// 보이는 지우기 (밀어서 지우기와 같은 확인 창)
   final VoidCallback onDeletePressed;
@@ -267,10 +271,13 @@ class _DraftTile extends StatelessWidget {
 
     return AppPressable(
       onTap: deleting ? null : onTap,
+      onLongPress: deleting ? null : onLongPress,
       scaleDown: AppPressable.scaleCard,
       child: AnimatedContainer(
         duration: AppMotion.instant,
-        height: _height.h,
+        // 최소 68 (큰 글자면 늘어남)
+        constraints: BoxConstraints(minHeight: _height.h),
+        padding: EdgeInsets.symmetric(vertical: space.xs.h),
         decoration: BoxDecoration(
           color: highlighted ? colors.routineTileSwiped : colors.routineTileBg,
           borderRadius: BorderRadius.circular(space.cardRadius),
