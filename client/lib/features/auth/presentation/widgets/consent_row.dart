@@ -50,6 +50,9 @@ class ConsentRow extends StatelessWidget {
   /// 그보다 넓어 **`필`/`수`로 줄바꿈된다.** 자리를 38로 잡아 한 줄로 둔다.
   static const _badgeSlot = 38.0;
 
+  /// 배지 > 약관 이름 최소 간격 (배지 칸 38 안에서 떼어 기본 크기 자리는 그대로)
+  static const _badgeToLabelMin = 8.0;
+
   /// 화살표 상자 (24×24) 오른쪽 여백. Figma 상자 x=303, 줄 폭 344 → 344-303-24=17.
   /// 끝에 붙여 두면 19가 밖으로 나간다.
   static const _arrowRight = 17.0;
@@ -96,7 +99,7 @@ class ConsentRow extends StatelessWidget {
                       ElumCheckCircle(isChecked: isChecked, size: _checkSize),
                       SizedBox(width: _checkToBadge.w),
                       ConstrainedBox(
-                        constraints: BoxConstraints(minWidth: _badgeSlot.w),
+                        constraints: BoxConstraints(minWidth: (_badgeSlot - _badgeToLabelMin).w),
                         child: Text(
                           item.required
                               ? context.l10n.consentRequiredTag
@@ -111,6 +114,8 @@ class ConsentRow extends StatelessWidget {
                           ),
                         ),
                       ),
+                      // 큰 글자로 배지가 칸을 넘쳐도 약관 이름과 붙지 않게
+                      SizedBox(width: _badgeToLabelMin.w),
                     ],
                   ),
                 ),

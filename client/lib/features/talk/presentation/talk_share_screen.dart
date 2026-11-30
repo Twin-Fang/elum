@@ -245,6 +245,7 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
                         onPressed: stage == _ShareStage.pickPhotos
                             ? (state.hasChosenAllPhotos ? _goToDetails : null)
                             : (state.canSubmit ? _submit : null),
+                        onPressedWhileDisabled: () => _explainMissing(state, stage),
                       ),
                     ),
                 ],
@@ -254,6 +255,25 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
         ),
       ),
     );
+  }
+
+  /// 꺼진 버튼을 누르면 빠진 것 한 줄 (사진 고르기 > 제목 > 분류 순)
+  void _explainMissing(TalkShareState state, _ShareStage stage) {
+    if (state.isSubmitting) return;
+    final l10n = context.l10n;
+    final String message;
+    if (!state.hasChosenAllPhotos) {
+      message = l10n.talkShareMissingPhotoChoice;
+    } else if (stage == _ShareStage.pickPhotos) {
+      return;
+    } else if (state.title.trim().isEmpty) {
+      message = l10n.talkShareMissingTitle;
+    } else if (state.category == null) {
+      message = l10n.talkShareMissingCategory;
+    } else {
+      return;
+    }
+    showElumToast(context, message);
   }
 
   bool _hasBottomButton(_ShareStage stage) =>

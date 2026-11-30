@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
+import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_dialog.dart';
@@ -310,17 +311,29 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
               // 서면서 머리가 107에서 끝나기 때문이다.
               titleY: fromSettings ? _settingsTitleY : null,
               title: context.l10n.linkCodeAskTitle(_elumiName, batchimOf(_elumiName)),
-              // 서버가 이유를 알려줬으면 그 문구가 기본 문구를 이긴다.
+              // 코드를 한 번도 못 받았으면 설명은 그대로 두고 아래 코드 자리에 실패 + 다시 시도 (막다른 길 없게)
+              // 받아 둔 코드가 있는데 새로 받기만 실패했으면 설명 자리에 이유 (서버 문구가 기본 문구를 이김)
               description:
-                  _issueFailure?.describe(
-                    context.l10n.linkCodeIssueFailedFallback,
-                    'E-LINK-NEW',
-                  ) ??
+                  (issued == null
+                      ? null
+                      : _issueFailure?.describe(
+                          context.l10n.linkCodeIssueFailedFallback,
+                          'E-LINK-NEW',
+                        )) ??
                   context.l10n.linkCodeEnterHint(_elumiName, batchimOf(_elumiName)),
             ),
             IssuedCodePanel(
               loading: _loading,
               issued: issued,
+              replacement: issued == null && _issueFailure != null
+                  ? ElumErrorView.failure(
+                      _issueFailure,
+                      fallback: context.l10n.linkCodeIssueFailedFallback,
+                      fallbackCode: 'E-LINK-NEW',
+                      onRetry: () => _issue(force: true),
+                      compact: true,
+                    )
+                  : null,
               isRenewing: _isRenewing,
               // 연결되면 복사하기도 타이머도 사라진다: 더 기다릴 이유가 없다.
               showStatus: !_linked,

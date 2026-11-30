@@ -26,6 +26,7 @@ class FeedbackScreen extends ConsumerStatefulWidget {
 
 class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   final _controller = TextEditingController();
+  final _messageFocusNode = FocusNode();
   bool _includeLog = true;
   bool _sending = false;
 
@@ -35,6 +36,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   @override
   void dispose() {
     _controller.dispose();
+    _messageFocusNode.dispose();
     super.dispose();
   }
 
@@ -108,6 +110,13 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           label: l10n.feedbackSend,
           loading: _sending,
           onPressed: _canSend ? _send : null,
+          // 빈 글로 누름: 글 칸으로 커서 + 한 줄
+          onPressedWhileDisabled: _sending
+              ? null
+              : () {
+                  _messageFocusNode.requestFocus();
+                  showElumToast(context, l10n.feedbackEmptyToast);
+                },
         ),
         // 글자를 키우거나 키보드가 올라와 좁아져도 넘치지 않게 스크롤로 둔다
         child: SingleChildScrollView(
@@ -117,6 +126,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
               SizedBox(height: 24.h),
               ElumMultilineTextField(
                 controller: _controller,
+                focusNode: _messageFocusNode,
                 hintText: l10n.feedbackHint,
                 maxLength: FeedbackSender.maxMessageLength,
                 enabled: !_sending,

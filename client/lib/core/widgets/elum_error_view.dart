@@ -62,9 +62,6 @@ class ElumErrorView extends StatelessWidget {
   /// 서버에 닿지 못한 실패인가 (오프라인 · 시간 초과): 전체 화면 그림이 오프라인 그림으로 바뀜
   final bool isUnreachable;
 
-  /// 전체 화면 좌우 여백
-  static const _screenHorizontalPadding = 32.0;
-
   /// 잡은 예외에서 바로 만든다 — **문구·코드 판정을 [AppFailure] 에 맡긴다.**
   ///
   /// `message` 를 손으로 적으면 서버가 이유를 알려줘도 앱 문구가 덮어쓴다.
@@ -147,17 +144,15 @@ class ElumErrorView extends StatelessWidget {
     }
 
     // 화면 한 장: 빈 상태와 같은 모양 (오류 · 오프라인 3D 그림 > 무엇이 안 됐는지 > 할 일 > 버튼 > 코드)
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: _screenHorizontalPadding.w),
-      child: ElumEmptyState(
-        illustrationAsset: isUnreachable ? AppAssets.emptyStateOffline : AppAssets.emptyStateError,
-        title: message,
-        body: description ?? context.l10n.commonRetryLater,
-        actionLabel: onRetry == null ? null : actionLabel ?? context.l10n.commonRetry,
-        onAction: onRetry,
-        isActionLoading: isRetrying,
-        errorCode: errorCode,
-      ),
+    // 좌우 여백은 빈 상태와 같게 화면 여백만 (버튼 폭이 빈 상태 버튼과 같아지게)
+    return ElumEmptyState(
+      illustrationAsset: isUnreachable ? AppAssets.emptyStateOffline : AppAssets.emptyStateError,
+      title: message,
+      body: description ?? context.l10n.commonRetryLater,
+      actionLabel: onRetry == null ? null : actionLabel ?? context.l10n.commonRetry,
+      onAction: onRetry,
+      isActionLoading: isRetrying,
+      errorCode: errorCode,
     );
   }
 }

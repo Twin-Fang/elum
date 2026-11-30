@@ -14,13 +14,9 @@ class NotificationSettingRows extends ConsumerWidget {
   const NotificationSettingRows({
     super.key,
     required this.settings,
-    this.isShownAllOff = false,
   });
 
   final NotificationSettings settings;
-
-  /// 저장값과 무관하게 전부 꺼진 모양으로 그림 (기기 알림 꺼짐)
-  final bool isShownAllOff;
 
   /// 두 카드 사이 간격
   static const _groupGap = 16.0;
@@ -52,7 +48,7 @@ class NotificationSettingRows extends ConsumerWidget {
       SettingsSwitchTile(
         isInCard: true,
         label: _labelOf(context.l10n, field),
-        value: !isShownAllOff && settings.valueOf(field),
+        value: settings.valueOf(field),
         onChanged: (isOn) => _onSettingToggled(context, ref, field, isOn),
       );
 

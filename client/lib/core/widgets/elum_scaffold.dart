@@ -40,6 +40,7 @@ class ElumScaffold extends StatelessWidget {
     this.backTop,
     this.horizontalPadding,
     this.isBottomButtonAboveKeyboard = false,
+    this.isTopScrollFaded = false,
   }) : assert(
          bottomBanner == null || (bottomButton == null && belowButton == null),
          '하단 고정 버튼과 배너를 함께 쓰면 버튼을 가린다 — 배너는 버튼이 없는 화면에만 둔다',
@@ -59,6 +60,7 @@ class ElumScaffold extends StatelessWidget {
     this.isBackEnabled = true,
     this.horizontalPadding,
     this.isBottomButtonAboveKeyboard = false,
+    this.isTopScrollFaded = false,
   }) : isBackButtonVisible = true,
        headerCenter = null,
        backTop = settingsBackTop,
@@ -126,6 +128,11 @@ class ElumScaffold extends StatelessWidget {
   /// 화면만 켠다. 본문 높이는 그만큼 줄어드므로 본문이 짧은 화면에만 쓴다
   final bool isBottomButtonAboveKeyboard;
 
+  /// 머리 줄 아래 본문 윗변을 바탕색으로 흐리게 (긴 목록이 머리 줄 밑에서 반쯤 잘린 채 보이지 않게, ux-standard §2)
+  ///
+  /// 첫 내용이 윗변에서 [topFadeHeight] 이상 떨어진 스크롤 화면만 켠다 (가만히 있을 때 첫 줄이 흐려지지 않게)
+  final bool isTopScrollFaded;
+
   /// Figma 뒤로가기 컴포넌트(`976:4549`) — **40×40 상자가 x=16, y=79** 에 놓인다.
   ///
   /// 상자 안에서 24×24 아이콘이 가운데에 오므로 획은 (24, 87)에서 시작한다.
@@ -141,6 +148,9 @@ class ElumScaffold extends StatelessWidget {
   /// 화면 아래 주 버튼 띠 표준 (앱 모든 화면, design-language §4-9): 본문이 띠 위 [bottomFadeHeight] 그라데이션 밑으로 흐려지며
   /// 지나가고, 마지막 버튼 아래는 홈 표시줄 위 [bottomButtonToSafeArea] (시안 1870:9443 바닥 56 - 홈 표시줄 34, 시트 바닥 22 와 같음)
   static const bottomFadeHeight = 16.0;
+
+  /// 머리 줄 아래 흐림 높이 ([isTopScrollFaded]): 설정 계열 첫 내용까지 거리(뒤로가기 줄 아래 24)와 같음
+  static const topFadeHeight = 24.0;
   static const bottomButtonToSafeArea = 22.0;
 
   /// 주 버튼 ↔ 보조 버튼 간격 (보조 버튼 판 48 과 한 묶음으로 12)
@@ -260,11 +270,34 @@ class ElumScaffold extends StatelessWidget {
                     consumedTop: onBack != null
                         ? (backTop ?? _backBoxY) + _backBoxSize
                         : 0,
-                    child: hasBottomBar
+                    child: hasBottomBar || isTopScrollFaded
                         ? Stack(
                             children: [
                               Positioned.fill(child: child),
+                              // 머리 줄 아래: 올라간 본문이 바탕색으로 흐려지며 사라짐 (누름은 본문으로 통과)
+                              if (isTopScrollFaded)
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  top: 0,
+                                  height: topFadeHeight.h,
+                                  child: IgnorePointer(
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topCenter,
+                                          end: Alignment.bottomCenter,
+                                          colors: [
+                                            context.colors.background,
+                                            context.colors.background.withValues(alpha: 0),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               // 버튼 띠 위: 본문이 바탕색으로 흐려지며 버튼 밑으로 지나감 (누름은 본문으로 통과)
+                              if (hasBottomBar)
                               Positioned(
                                 left: 0,
                                 right: 0,

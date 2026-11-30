@@ -10,6 +10,7 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
 import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/router/routes.dart';
 import '../application/elumi_display_name.dart';
@@ -75,6 +76,11 @@ class RoutineDoneScreen extends ConsumerWidget {
               ),
               Column(
                 children: [
+                  // 큰 글자에서 글이 길어지면 위쪽만 스크롤 (버튼은 아래 고정, 겹치지 않게)
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
                   // **`Spacer`가 아니다.** 남는 자리를 나누면 화면 높이에 따라 글자가
                   // 오르내려 시안과 어긋난다 (보상 화면과 같은 이유).
                   SizedBox(height: _y(395)),
@@ -97,7 +103,7 @@ class RoutineDoneScreen extends ConsumerWidget {
                       isMotionOn: isMotionOn,
                       delay: AppMotion.emphasis + AppMotion.sceneStagger,
                       // 보상이 있으면 `○○을 위해 준비했어요`, 없으면 `○○이 정말 멋져요` (조사는 받침에 맞춤)
-                      child: Text(
+                      child: KeptText(
                         reward == null
                             ? context.l10n.routineDoneMessageNoReward(
                                 childName,
@@ -136,7 +142,10 @@ class RoutineDoneScreen extends ConsumerWidget {
                       ),
                     ),
                   ],
-                  const Spacer(),
+                        ],
+                      ),
+                    ),
+                  ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(
                       space.buttonMarginH,

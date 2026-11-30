@@ -2133,9 +2133,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myCreditTitle => 'マイクレジット';
 
   @override
-  String get planFreeBadge => 'FREE';
-
-  @override
   String get myCreditKindPeriodicWeek => '週間';
 
   @override
@@ -2601,10 +2598,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String guardianMyInfoJoinedOn(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat(
-      'y. MM. dd',
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString に登録';
@@ -2617,7 +2611,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianNicknameEditLabel => 'ニックネームを変える';
 
   @override
-  String get guardianNicknameSheetTitle => '自分の名前を変更する';
+  String get guardianNicknameSheetTitle => 'ニックネームを変える';
 
   @override
   String get guardianNicknameSheetDescription =>
@@ -2761,25 +2755,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get exampleCategoryMorningEvening => '朝・夜のしたく';
 
   @override
-  String get exampleCategoryMorningEveningHint => '洗面、着替え、寝る準備';
-
-  @override
   String get exampleCategorySchoolStudy => '学校・勉強';
-
-  @override
-  String get exampleCategorySchoolStudyHint => '登校のしたく、宿題';
 
   @override
   String get exampleCategoryHouseSelf => '家事・自分でする';
 
   @override
-  String get exampleCategoryHouseSelfHint => '片づけ、食卓の準備';
-
-  @override
   String get exampleCategoryOutside => '外でやってみる';
-
-  @override
-  String get exampleCategoryOutsideHint => 'バスに乗る、買い物';
 
   @override
   String get exampleRoutinesFailed => '例の日課を入れられませんでした';
@@ -5255,13 +5237,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planBenefitCardSplit => 'カード1枚をより小さく分けます';
 
   @override
-  String get creditTopUpTitleExhausted => '🎟️ 今週のクレジットを使い切りました';
+  String get creditTopUpTitleExhausted => '今週のクレジットを使い切りました';
 
   @override
-  String get creditTopUpTitleExhaustedMonth => '🎟️ 今月のクレジットを使い切りました';
+  String get creditTopUpTitleExhaustedMonth => '今月のクレジットを使い切りました';
 
   @override
-  String get creditTopUpTitleShort => '🎟️ クレジットが少し足りません';
+  String get creditTopUpTitleShort => 'クレジットが少し足りません';
 
   @override
   String creditTopUpRefillAt(String reset) {
@@ -5332,13 +5314,13 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '🎟️ クレジットを$count個もらいました',
+      other: 'クレジットを$count個もらいました',
     );
     return '$_temp0';
   }
 
   @override
-  String get creditRewardTitleNoCount => '🎟️ クレジットをもらいました';
+  String get creditRewardTitleNoCount => 'クレジットをもらいました';
 
   @override
   String get creditRewardReason => '広告を最後まで見たのでもらえました';
@@ -5356,7 +5338,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lowCreditNoticeAction => '広告を見てもらう';
 
   @override
-  String get creditGuideTitle => '🎟️ クレジットの使い方';
+  String get creditGuideTitle => 'クレジットの使い方';
 
   @override
   String get creditGuideBasis => 'あなたのプランの基準です';
@@ -6040,6 +6022,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => 'Elumi画面を開く';
+
+  @override
+  String get onboardingNameRequiredToast => 'Elumiの呼び名を入力してください';
+
+  @override
+  String get onboardingChooseOneToast => '1つ選んでください';
+
+  @override
+  String get onboardingExampleChooseOrSkipToast => '1つ以上選ぶか、スキップを押してください';
+
+  @override
+  String get consentRequiredToast => '必須項目すべてに同意してください';
+
+  @override
+  String get talkShareMissingPhotoChoice => '写真カードごとに「ぼかす」か「そのまま」を選んでください';
+
+  @override
+  String get talkShareMissingTitle => '日課のタイトルを入力してください';
+
+  @override
+  String get talkShareMissingCategory => 'カテゴリを1つ選んでください';
+
+  @override
+  String get feedbackEmptyToast => '先にご意見を入力してください';
+
+  @override
+  String get guardianNicknameEmptyHint => '新しいニックネームを入力してください';
+
+  @override
+  String get guardianNicknameUnchangedHint =>
+      '今のニックネームと同じです。新しいニックネームを入力してください';
 
   @override
   String cardSheetFieldCounter(int count, int max) {

@@ -259,12 +259,16 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
         onPressed: _typed.length == LinkCode.length && !_sending && !_locked
             ? _submit
             : null,
+        // 여섯 칸을 다 채우기 전에 누름: 칸으로 커서 (빈 칸이 어디인지 보이게)
+        onPressedWhileDisabled: _sending || _locked ? null : _openKeyboard,
       ),
-      child: Column(
+      // 큰 글자에서 안내가 길어지면 스크롤 (머리 영역은 최소 높이로 두어 기본 크기 자리는 그대로)
+      child: SingleChildScrollView(
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: _headerRegionHeight.h,
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: _headerRegionHeight.h),
             child: ElumHeader(
               title: l10n.linkEnterTitle,
               // 틀린 암호 안내가 있으면 그것이 먼저다 — 지금 일어난 일이다.
@@ -294,6 +298,7 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
             },
           ),
         ],
+        ),
       ),
     );
   }

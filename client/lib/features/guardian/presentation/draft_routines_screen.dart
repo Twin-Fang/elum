@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../ads/presentation/ad_bottom_strip_slot.dart';
@@ -17,6 +18,7 @@ import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/routine.dart';
 import '../application/routine_notifier.dart';
 import 'widgets/routine_swipe_actions.dart';
+import 'widgets/library_routine_tile.dart' show RoutineThumbnailBox;
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/widgets/elum_spinner.dart';
@@ -129,6 +131,7 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                             routine: routine,
                             highlighted: _openId == routine.id,
                             deleting: isBusy(routine.id),
+                            onDeletePressed: () => _delete(routine),
                             // 열려 있을 때 누르면 이어서가 아니라 닫는다
                             onTap: () => _openId == routine.id
                                 ? setState(() => _openId = null)
@@ -209,6 +212,7 @@ class _DraftTile extends StatelessWidget {
   const _DraftTile({
     required this.routine,
     required this.onTap,
+    required this.onDeletePressed,
     required this.onLongPress,
     this.highlighted = false,
     this.deleting = false,
@@ -218,16 +222,28 @@ class _DraftTile extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onLongPress;
 
+  /// 보이는 지우기 (밀어서 지우기와 같은 확인 창)
+  final VoidCallback onDeletePressed;
+
   /// 서버에서 지우는 중이다. 누를 수 없고 `이어서` 자리에 스피너가 선다.
   final bool deleting;
 
   /// 밀려 열려 있다. 줄이 한 단계 어두워진다 (`#D7D3D1`).
   final bool highlighted;
 
-  /// Figma 실측 — 줄 최소 높이 68 · 글 왼쪽 18 · 제목과 보상 줄 8.
+  /// 줄 높이 68 · 제목과 보상 줄 8
   /// 글 두 줄(16+8+13)이 68 한가운데 서면 제목 윗변이 시안 y=16 이다.
   static const _height = 68.0;
-  static const _padLeft = 18.0;
+
+  /// 첫 카드 그림 칸 (홈 일과 줄과 같은 52 · 모서리 12 · 둘레 8 · 그림 > 글 8)
+  static const _thumbnailSize = 52.0;
+  static const _thumbnailRadius = 12.0;
+  static const _thumbnailInset = 8.0;
+  static const _thumbnailToText = 8.0;
+
+  /// 지우기 그림 20 · 누를 자리 44
+  static const _deleteIconSize = 20.0;
+  static const _deleteTouchSize = 44.0;
   static const _titleToMeta = 8.0;
 
   /// `완료 시`(18~55)와 보상(61~) 사이
@@ -243,7 +259,7 @@ class _DraftTile extends StatelessWidget {
     final space = context.space;
     // 보상을 안 정했으면 줄을 감추지 않고 `보상 아직 안 정했어요` 라 적는다 (시안 1274:9276, 말머리 없이 #1169).
     final reward = routine.hasReward
-        ? routine.rewardDisplay
+        ? routine.rewardText.trim()
         : context.l10n.draftRoutinesRewardUnset;
 
     final rewardText = Text(
@@ -268,7 +284,16 @@ class _DraftTile extends StatelessWidget {
         ),
         child: Row(
           children: [
-            SizedBox(width: _padLeft.w),
+            // 첫 카드 그림 (홈 일과 줄과 같은 칸)
+            Padding(
+              padding: EdgeInsets.all(_thumbnailInset.w),
+              child: RoutineThumbnailBox(
+                routine: routine,
+                size: _thumbnailSize,
+                radius: _thumbnailRadius,
+              ),
+            ),
+            SizedBox(width: (_thumbnailToText - _thumbnailInset).w),
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -333,7 +358,25 @@ class _DraftTile extends StatelessWidget {
                   ),
                 ),
               ),
-            SizedBox(width: _padRight.w),
+            // 보이는 지우기 (밀지 않아도 찾을 수 있게)
+            AppPressable(
+              onTap: deleting ? null : onDeletePressed,
+              scaleDown: AppPressable.scaleIcon,
+              semanticLabel: context.l10n.draftRoutinesDeleteLabel,
+              child: SizedBox.square(
+                dimension: _deleteTouchSize.w,
+                child: Center(
+                  child: SvgPicture.asset(
+                    AppAssets.iconTrash,
+                    width: _deleteIconSize.w,
+                    height: _deleteIconSize.w,
+                    excludeFromSemantics: true,
+                    colorFilter: ColorFilter.mode(colors.routineTileLabel, BlendMode.srcIn),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: (_padRight - _thumbnailInset).w),
           ],
         ),
       ),

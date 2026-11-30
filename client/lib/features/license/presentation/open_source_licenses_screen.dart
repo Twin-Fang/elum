@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/widgets/kept_text.dart';
+
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_scaffold.dart';
@@ -42,7 +44,8 @@ class OpenSourceLicensesScreen extends StatelessWidget {
             // 묶음 제목과 같은 시작선
             Padding(
               padding: EdgeInsets.symmetric(horizontal: _guideInset.w),
-              child: Text(
+              // 낱말 중간에서 줄이 바뀌지 않게 어절 단위로
+              child: KeptText(
                 l10n.licenseScreenGuide,
                 style: context.typo.body.copyWith(
                   color: context.colors.textSecondary,

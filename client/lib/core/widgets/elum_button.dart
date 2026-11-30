@@ -83,10 +83,15 @@ class ElumButton extends StatelessWidget {
           constraints: BoxConstraints(minHeight: _minHeight(context).h),
           padding: EdgeInsets.symmetric(vertical: space.xs.h),
           decoration: BoxDecoration(
+            // 보내는 중은 주 버튼 모양 그대로 (꺼짐 판으로 바뀌면 실패한 줄 앎), 꺼짐만 밝은 판
             color:
                 backgroundColor ??
-                (isEnabled ? colors.buttonEnabled : colors.buttonDisabled),
+                (isEnabled || loading ? colors.buttonEnabled : colors.buttonDisabled),
             borderRadius: BorderRadius.circular(space.buttonRadius.r),
+            // 꺼짐: 테두리로 채운 보조 버튼과 구분
+            border: !isEnabled && !loading && backgroundColor == null
+                ? Border.all(color: colors.buttonDisabledBorder, width: context.space.borderWidth)
+                : null,
           ),
           alignment: Alignment.center,
           child: _labelWithCaption(context, isEnabled),
@@ -104,7 +109,7 @@ class ElumButton extends StatelessWidget {
           padding: EdgeInsets.only(right: 24.w),
           child: ElumSpinner(
             size: 22.w,
-            color: labelColor ?? colors.buttonDisabledText,
+            color: labelColor ?? colors.buttonEnabledText,
           ),
         ),
       ],
@@ -114,7 +119,7 @@ class ElumButton extends StatelessWidget {
   /// 이름 (+ 둘째 줄 작은 글: 이름 색을 옅게)
   Widget _labelWithCaption(BuildContext context, bool isEnabled) {
     final colors = context.colors;
-    final textColor = labelColor ?? (isEnabled ? colors.buttonEnabledText : colors.buttonDisabledText);
+    final textColor = labelColor ?? (isEnabled || loading ? colors.buttonEnabledText : colors.buttonDisabledText);
     final labelText = Text(
       label,
       textAlign: TextAlign.center,

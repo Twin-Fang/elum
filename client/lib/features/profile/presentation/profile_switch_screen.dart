@@ -72,6 +72,7 @@ class _ProfileSwitchScreenState extends ConsumerState<ProfileSwitchScreen>
     );
   }
 
+  // 화면 한 장 실패는 다른 하위 화면과 같은 큰 모양 (작은 줄 모양은 구역 안 실패용)
   Widget _content(AsyncValue<Member?> async, ProfileSummary? active) {
     if (async.hasError && async.value == null) {
       return ElumStateBody(
@@ -80,7 +81,6 @@ class _ProfileSwitchScreenState extends ConsumerState<ProfileSwitchScreen>
           fallback: context.l10n.profileSwitchLoadFailedFallback,
           fallbackCode: 'E-PRO-LOAD',
           onRetry: () => ref.invalidate(memberProvider),
-          compact: true,
         ),
       );
     }
@@ -96,7 +96,6 @@ class _ProfileSwitchScreenState extends ConsumerState<ProfileSwitchScreen>
           message: context.l10n.profileSwitchLoadFailedMessage,
           errorCode: 'E-PRO-LOAD',
           onRetry: () => ref.invalidate(memberProvider),
-          compact: true,
         ),
       );
     }
