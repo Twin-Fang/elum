@@ -1207,6 +1207,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rewardSaveFailedFallback => '잠시 후 다시 시도해주세요';
 
   @override
+  String get rewardRemoveLabel => '보상 없애기';
+
+  @override
+  String get rewardRemoveConfirmTitle => '보상을 없앨까요?';
+
+  @override
+  String get rewardRemoveConfirmAction => '없애기';
+
+  @override
+  String get rewardRemovedToast => '보상을 없앴어요';
+
+  @override
+  String get rewardRemoveFailedTitle => '보상을 없애지 못했어요';
+
+  @override
   String get rewardWhyTitle => '보상이 왜 필요한가요?';
 
   @override

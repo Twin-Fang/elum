@@ -1191,6 +1191,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rewardSaveFailedFallback => '请稍后再试';
 
   @override
+  String get rewardRemoveLabel => '取消奖励';
+
+  @override
+  String get rewardRemoveConfirmTitle => '要取消奖励吗？';
+
+  @override
+  String get rewardRemoveConfirmAction => '取消奖励';
+
+  @override
+  String get rewardRemovedToast => '已取消奖励';
+
+  @override
+  String get rewardRemoveFailedTitle => '没能取消奖励';
+
+  @override
   String get rewardWhyTitle => '为什么需要奖励？';
 
   @override

@@ -8,8 +8,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/network/app_failure.dart';
+import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/min_tap_target.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/show_failure.dart';
@@ -20,6 +24,7 @@ import '../domain/guide_tip.dart';
 import 'widgets/aurora_background.dart';
 import 'widgets/guide_tip_card.dart';
 import 'widgets/reward_chip.dart';
+import 'widgets/reward_remove_row.dart';
 import 'widgets/reward_why_sheet.dart';
 import 'widgets/routine_flow_next_button.dart';
 import 'widgets/routine_flow_step_icon.dart';
@@ -58,7 +63,7 @@ class RewardSetupScreen extends ConsumerStatefulWidget {
 }
 
 class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
-    with LeaveOnceMixin {
+    with LeaveOnceMixin, BusyStateMixin<RewardSetupScreen> {
   /// 보상 문구. **이 화면의 주인공이다** — 보호자가 자기 말로 적는다.
   final _controller = TextEditingController();
 
@@ -72,6 +77,14 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
   /// 시안이 그린 칩은 넷이다 (2·2). 서버도 넷까지 준다.
   static const _maxChips = 4;
 
+  /// 일과에 이미 저장된 보상이 있는가 — 고치기 모드에서만 `보상 없애기`를 보인다.
+  bool _hasSavedReward = false;
+
+  /// `보상 없애기` 저장 중 (줄 스피너). 확인 창이 떠 있는 동안의 잠금은 [BusyStateMixin] 이 맡는다.
+  bool _isSavingRewardRemoval = false;
+
+  static const _removeRewardBusyKey = 'removeReward';
+
   @override
   void initState() {
     super.initState();
@@ -80,6 +93,7 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
     final existing = (state.routine?.rewardText ?? '').trim().isNotEmpty
         ? state.routine!.rewardText
         : state.rewardText;
+    _hasSavedReward = widget.fromReview && existing.trim().isNotEmpty;
     if (existing.trim().isEmpty) return;
 
     _controller.text = existing;
@@ -117,7 +131,8 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
   }
 
   /// 두 번 누르면 질문 준비 로딩이 두 장 쌓이고 **AI 호출이 두 번 나간다** (E8).
-  Future<void> _next() => leaveOnce(() async {
+  /// 보상 없애기 확인·저장 중([busy])에는 누르지 않은 것으로 본다 (`_later` 도 같다).
+  Future<void> _next() => busy ? Future<void>.value() : leaveOnce(() async {
     final notifier = ref.read(routineFlowProvider.notifier);
     dismissKeyboard();
 
@@ -150,7 +165,7 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
     unawaited(context.push(Routes.routineMasking));
   });
 
-  Future<void> _later() => leaveOnce(() async {
+  Future<void> _later() => busy ? Future<void>.value() : leaveOnce(() async {
     final notifier = ref.read(routineFlowProvider.notifier);
     dismissKeyboard();
 
@@ -165,6 +180,48 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
     notifier.skipReward();
     unawaited(context.push(Routes.routineMasking));
   });
+
+  /// `보상 없애기`: 확인 > 서버에 보상 없음 저장 > 화면 닫기 + 토스트 (실패하면 화면 유지)
+  Future<void> _removeReward() async {
+    final l10n = context.l10n;
+    // 화면을 닫은 뒤에도 토스트를 띄울 수 있게 앱 공통 알림 자리를 미리 잡음
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final notifier = ref.read(routineFlowProvider.notifier);
+    dismissKeyboard();
+
+    await runBusy(() async {
+      final isConfirmed = await confirmDangerousAction(
+        context,
+        icon: ElumDangerIcon.trash,
+        title: l10n.rewardRemoveConfirmTitle,
+        actionLabel: l10n.rewardRemoveConfirmAction,
+      );
+      if (!isConfirmed || !mounted) return;
+
+      AppFailure? failure;
+      setState(() => _isSavingRewardRemoval = true);
+      try {
+        failure = await notifier.removeRewardFromRoutine();
+      } finally {
+        if (mounted) setState(() => _isSavingRewardRemoval = false);
+      }
+      if (!mounted) return;
+
+      // 서버에 보상이 남아 있으므로 화면을 닫지 않는다 (서버 문구 > 기본 문구)
+      if (failure != null) {
+        await showFailure(
+          context,
+          failure,
+          title: l10n.rewardRemoveFailedTitle,
+          fallback: l10n.rewardSaveFailedFallback,
+          fallbackCode: 'E-REWARD',
+        );
+        return;
+      }
+      context.popOrHome();
+      showElumToastOn(messenger, l10n.rewardRemovedToast);
+    }, key: _removeRewardBusyKey);
+  }
 
   /// `보상이 왜 필요한가요?` (E14): ABA 보상 원리 안내 시트 (#1550)
   Future<void> _explain() => showRewardWhySheet(context);
@@ -249,6 +306,14 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
                 0,
               ),
             ),
+            // 정해 둔 보상이 있을 때만: 주 버튼과 떨어진 맨 아래 별도 묶음
+            if (_hasSavedReward) ...[
+              SizedBox(height: context.space.xl),
+              RewardRemoveRow(
+                onTap: busy ? null : _removeReward,
+                isSaving: _isSavingRewardRemoval,
+              ),
+            ],
             SizedBox(height: context.space.lg),
           ],
         ),

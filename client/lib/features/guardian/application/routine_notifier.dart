@@ -253,6 +253,28 @@ class RoutineFlowNotifier extends Notifier<RoutineFlowState>
     return result.failure;
   }
 
+  /// 정한 보상을 없앤다: 서버에 보상 없음 저장 > 성공했을 때만 흐름의 보상을 비움
+  ///
+  /// [updateRewardOnRoutine] 과 달리 실패하면 흐름을 그대로 둔다 (서버에는 보상이 남아 있음)
+  /// null 이면 성공이다.
+  Future<AppFailure?> removeRewardFromRoutine() async {
+    final routine = state.routine;
+    if (routine == null) return const AppFailure(fault: NetworkFault.app);
+
+    final rewardUpdate = await ref
+        .read(routineRepositoryProvider)
+        .updateReward(routine, rewardText: '');
+    final failure = rewardUpdate.failure;
+    if (failure != null) return failure;
+
+    state = state.copyWith(
+      routine: rewardUpdate.routine,
+      rewardText: '',
+      rewardPresetKey: '',
+    );
+    return null;
+  }
+
   /// 이름 바꾸기가 서버에 저장된 뒤 흐름의 일과 제목만 바꾼다 (고치던 카드·순서는 그대로)
   void applyRenamedTitle(String title) {
     final routine = state.routine;
