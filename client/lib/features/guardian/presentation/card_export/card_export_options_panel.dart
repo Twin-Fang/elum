@@ -17,9 +17,9 @@ typedef CardExportLockedPick = void Function(CardExportOptions previewOptions, C
 /// 잠긴 값의 종류: 모양·배치(`cardExportAllLayouts`) · 디자인(`cardExportAllThemes`)
 enum CardExportLock { layout, theme }
 
-/// 카드 저장 설정: 모양 타일 > 꾸미기(디자인 칩 · 카드 문장 · A4 면 용지 방향 · 오려 쓰는 카드면 장수 · 카드 크기) > (Free) Pro 안내 (#1461)
+/// 카드 저장 옵션 (미리 보기 아래 스크롤 칸): (안내) > 모양 타일 > 디자인 · 용지 방향 · 한 장에 · 카드 문장 > (Free) Pro 안내
 ///
-/// 누르면 바로 바뀜 (고르기 시트 없음). Free 는 카드 한 장씩 · 기본 디자인만, 나머지는 PRO 배지와 함께 보이고 고르면 Pro 미리 보기
+/// 줄 이름은 모두 같은 크기·진하기 (묶음 제목 없음). 누르면 바로 바뀜. Free 는 잠긴 값을 PRO 배지와 함께 보이고 고르면 Pro 미리 보기
 class CardExportOptionsPanel extends StatelessWidget {
   const CardExportOptionsPanel({
     super.key,
@@ -30,9 +30,11 @@ class CardExportOptionsPanel extends StatelessWidget {
     required this.shouldShowProLayouts,
     required this.shouldShowProThemes,
     required this.onLockedPick,
+    this.notices = const [],
     this.onUpsellTap,
   });
 
+  /// 지금 보이는 설정 (Pro 미리 보기 중이면 그 값)
   final CardExportOptions options;
   final ValueChanged<CardExportOptions> onChanged;
 
@@ -50,17 +52,20 @@ class CardExportOptionsPanel extends StatelessWidget {
 
   final CardExportLockedPick onLockedPick;
 
-  /// 아래 Pro 안내의 버튼 (null 이면 안내를 그리지 않음)
+  /// 맨 위 안내 줄 (그림 일부 실패 · 그림 없는 카드)
+  final List<Widget> notices;
+
+  /// 맨 아래 Pro 안내의 버튼 (null 이면 안내를 그리지 않음)
   final VoidCallback? onUpsellTap;
 
-  static const _groupGap = 20.0;
-  static const _headerToContent = 8.0;
-  static const _headerInsetH = 4.0;
+  static const _blockGap = 20.0;
+  static const _labelToContent = 10.0;
+  static const _labelInsetH = 4.0;
+  static const _noticeGap = 6.0;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = context.colors;
     final upsellTap = onUpsellTap;
     final themeChoices = [
       for (final theme in CardDesignTheme.values)
@@ -69,23 +74,21 @@ class CardExportOptionsPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 모양 고르기 (살 수 없는 Free 는 잠긴 모양을 숨겨 카드 한 장씩만 남음 > 줄째 생략)
+        for (final notice in notices) ...[notice, SizedBox(height: _noticeGap.h)],
+        if (notices.isNotEmpty) SizedBox(height: (_blockGap - _noticeGap).h),
+        // 모양 (살 수 없는 Free 는 카드 한 장씩만 남아 줄째 생략)
         if (canUseAllLayouts || shouldShowProLayouts) ...[
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: _headerInsetH.w),
-            child: Text(
-              l10n.cardExportFormatSection,
-              style: context.typo.settingsGroupLabel.copyWith(color: colors.settingsGroupLabel),
-            ),
+            padding: EdgeInsets.symmetric(horizontal: _labelInsetH.w),
+            child: Text(l10n.cardExportFormatSection, style: _rowLabelStyle(context)),
           ),
-          SizedBox(height: _headerToContent.h),
+          SizedBox(height: _labelToContent.h),
           CardExportFormatTiles(selected: options.format, isLocked: _isFormatLocked, onSelected: _onFormatSelected),
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: _blockGap.h),
         ],
         SettingsGroup(
-          header: l10n.cardExportStyleSection,
           children: [
-            // 디자인: 고를 값이 둘 이상일 때만 (살 수 없는 Free 는 기본 하나라 줄째 생략)
+            // 디자인: 고를 값이 둘 이상일 때만
             if (themeChoices.length > 1)
               _ChipRow<CardDesignTheme>(
                 label: l10n.cardExportThemeSection,
@@ -95,12 +98,7 @@ class CardExportOptionsPanel extends StatelessWidget {
                 isLocked: _isThemeLocked,
                 onSelected: _onThemeSelected,
               ),
-            SettingsSwitchTile(
-              label: l10n.cardExportIncludeText,
-              value: options.shouldIncludeText,
-              onChanged: (value) => onChanged(options.copyWith(shouldIncludeText: value)),
-            ),
-            // 배치: 종이 모양일 때만 (카드 한 장씩은 카드 크기 그대로)
+            // 용지 방향: A4 모양일 때만 (카드 한 장씩은 카드 크기 그대로)
             if (options.format.hasPaperLayout)
               _ChipRow<PaperOrientation>(
                 label: l10n.cardExportOrientationRow,
@@ -109,7 +107,7 @@ class CardExportOptionsPanel extends StatelessWidget {
                 labelOf: (orientation) => _orientationLabel(context, orientation),
                 onSelected: (orientation) => onChanged(options.copyWith(orientation: orientation)),
               ),
-            if (options.format == CardExportFormat.cutCards) ...[
+            if (options.format == CardExportFormat.cutCards)
               _ChipRow<CardsPerPage>(
                 label: l10n.cardExportPerPageRow,
                 values: CardsPerPage.values,
@@ -117,23 +115,24 @@ class CardExportOptionsPanel extends StatelessWidget {
                 labelOf: (perPage) => l10n.cardExportPerPage(perPage.count),
                 onSelected: (perPage) => onChanged(options.copyWith(cardsPerPage: perPage)),
               ),
-              _ChipRow<CardSize>(
-                label: l10n.cardExportCardSizeRow,
-                values: CardSize.values,
-                selected: options.cardSize,
-                labelOf: (size) => _cardSizeLabel(context, size),
-                onSelected: (size) => onChanged(options.copyWith(cardSize: size)),
-              ),
-            ],
+            SettingsSwitchTile(
+              label: l10n.cardExportIncludeText,
+              value: options.shouldIncludeText,
+              onChanged: (value) => onChanged(options.copyWith(shouldIncludeText: value)),
+            ),
           ],
         ),
         if (upsellTap != null) ...[
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: _blockGap.h),
           _UpsellCard(onTap: upsellTap),
         ],
       ],
     );
   }
+
+  /// 옵션 줄 이름 글자 (모양 · 묶음 안 줄 공통, 위계 하나)
+  static TextStyle _rowLabelStyle(BuildContext context) =>
+      context.typo.settingsTileLabel.copyWith(color: context.colors.textPrimary);
 
   // 모양 고름: 잠긴 모양이면 Pro 미리 보기, 아니면 설정 변경
   void _onFormatSelected(CardExportFormat format) {
@@ -157,8 +156,6 @@ class CardExportOptionsPanel extends StatelessWidget {
     final l10n = context.l10n;
     return switch (theme) {
       CardDesignTheme.basic => l10n.cardExportThemeBasic,
-      CardDesignTheme.simple => l10n.cardExportThemeSimple,
-      CardDesignTheme.inkSaver => l10n.cardExportThemeInkSaver,
       CardDesignTheme.monochrome => l10n.cardExportThemeMonochrome,
       CardDesignTheme.largeText => l10n.cardExportThemeLargeText,
     };
@@ -168,15 +165,9 @@ class CardExportOptionsPanel extends StatelessWidget {
     PaperOrientation.portrait => context.l10n.cardExportOrientationPortrait,
     PaperOrientation.landscape => context.l10n.cardExportOrientationLandscape,
   };
-
-  static String _cardSizeLabel(BuildContext context, CardSize size) => switch (size) {
-    CardSize.fit => context.l10n.cardExportCardSizeFit,
-    CardSize.medium => context.l10n.cardExportCardSizeMedium,
-    CardSize.small => context.l10n.cardExportCardSizeSmall,
-  };
 }
 
-/// 묶음 안 한 줄: 이름 > 칩 줄 (넘치면 옆으로 밀기). 잠긴 값은 PRO 배지
+/// 묶음 안 한 줄: 이름 > 칩 (넘치면 다음 줄로, 옆으로 밀어 가장자리에서 잘리지 않게). 잠긴 값은 PRO 배지
 class _ChipRow<T> extends StatelessWidget {
   const _ChipRow({
     required this.label,
@@ -196,7 +187,7 @@ class _ChipRow<T> extends StatelessWidget {
   /// 이 값이 잠겼는가 (null 이면 잠긴 값 없음)
   final bool Function(T value)? isLocked;
 
-  /// 칩 줄 좌우: 같은 묶음의 켜고 끄기 줄 글자와 왼쪽을 맞춤
+  /// 좌우: 같은 묶음의 켜고 끄기 줄 글자와 왼쪽을 맞춤
   static const _paddingH = SettingsTile.cardPadLeft;
   static const _paddingV = 14.0;
   static const _labelToChips = 10.0;
@@ -204,33 +195,25 @@ class _ChipRow<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: _paddingV.h),
+      padding: EdgeInsets.symmetric(horizontal: _paddingH.w, vertical: _paddingV.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: _paddingH.w),
-            child: Text(label, style: context.typo.settingsTileLabel.copyWith(color: colors.textPrimary)),
-          ),
+          Text(label, style: CardExportOptionsPanel._rowLabelStyle(context)),
           SizedBox(height: _labelToChips.h),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: _paddingH.w),
-            child: Row(
-              children: [
-                for (final (index, value) in values.indexed) ...[
-                  if (index > 0) SizedBox(width: _chipGap.w),
-                  ElumChoiceChip(
-                    label: labelOf(value),
-                    isSelected: value == selected,
-                    shouldShowProBadge: isLocked?.call(value) ?? false,
-                    onTap: () => onSelected(value),
-                  ),
-                ],
-              ],
-            ),
+          Wrap(
+            spacing: _chipGap.w,
+            runSpacing: _chipGap.h,
+            children: [
+              for (final choice in values)
+                ElumChoiceChip(
+                  label: labelOf(choice),
+                  isSelected: choice == selected,
+                  shouldShowProBadge: isLocked?.call(choice) ?? false,
+                  onTap: () => onSelected(choice),
+                ),
+            ],
           ),
         ],
       ),
@@ -238,14 +221,13 @@ class _ChipRow<T> extends StatelessWidget {
   }
 }
 
-/// Free 아래 Pro 안내 판: 제목 > 한 줄 > 민트 버튼 (요금제 화면)
+/// Free 맨 아래 Pro 안내: 제목 > 한 줄 > 민트 테두리 버튼 (주 버튼은 아래 다운로드 하나)
 class _UpsellCard extends StatelessWidget {
   const _UpsellCard({required this.onTap});
 
   final VoidCallback onTap;
 
-  static const _padding = 16.0;
-  static const _radius = 16.0;
+  static const _padding = 20.0;
 
   @override
   Widget build(BuildContext context) {
@@ -255,16 +237,16 @@ class _UpsellCard extends StatelessWidget {
       padding: EdgeInsets.all(_padding.w),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(_radius.r),
+        borderRadius: BorderRadius.circular(context.space.cardRadius.r),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.cardExportUpsellTitle, style: context.typo.settingsTileLabel.copyWith(color: colors.textPrimary)),
-          SizedBox(height: 4.h),
+          Text(l10n.cardExportUpsellTitle, style: CardExportOptionsPanel._rowLabelStyle(context)),
+          SizedBox(height: context.space.xs.h / 2),
           Text(l10n.cardExportUpsellBody, style: context.typo.caption.copyWith(color: colors.textSecondary)),
-          SizedBox(height: 12.h),
-          ProUpsellButton(style: ProUpsellStyle.filled, onTap: onTap),
+          SizedBox(height: context.space.md.h),
+          ProUpsellButton(style: ProUpsellStyle.outlined, onTap: onTap),
         ],
       ),
     );

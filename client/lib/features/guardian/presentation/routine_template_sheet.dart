@@ -4,11 +4,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/elum_choice_chip.dart';
 import '../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../core/widgets/elum_sheet_frame.dart';
 import '../domain/routine_template.dart';
 import '../domain/routine_template_catalog.dart';
-import '../../../core/widgets/elum_choice_chip.dart';
 
 /// 예시 일과 시트 (#777): 카테고리 고르기 > 예시 고르기 > 고른 예시를 돌려준다
 ///

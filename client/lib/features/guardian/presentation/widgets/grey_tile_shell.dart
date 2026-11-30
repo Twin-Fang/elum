@@ -13,7 +13,7 @@ class GreyTileShell extends StatelessWidget {
 
   final Widget child;
 
-  /// 기본은 일과 한 줄과 같은 68.
+  /// 최소 높이. 기본은 일과 한 줄과 같은 68.
   ///
   /// **실패를 담을 때는 늘린다.** 실패는 무엇이 안 됐는지·무엇을 하면 되는지·
   /// 추적 코드까지 세 줄이라 한 줄 높이에 들어가지 않는다 — 실기기에서
@@ -27,11 +27,13 @@ class GreyTileShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final space = context.space;
 
+    // 높이는 최소값 (큰 글자면 내용만큼 늘어남, 잘리지 않게)
     return AnimatedContainer(
       duration: AppMotion.fast,
       curve: AppMotion.standard,
-      height: (height ?? 68).h,
-      padding: EdgeInsets.symmetric(horizontal: _paddingHorizontal.w),
+      constraints: BoxConstraints(minHeight: (height ?? 68).h),
+      alignment: AlignmentDirectional.centerStart,
+      padding: EdgeInsets.symmetric(horizontal: _paddingHorizontal.w, vertical: space.xs.h),
       decoration: BoxDecoration(
         color: context.colors.routineTileBg,
         borderRadius: BorderRadius.circular(space.cardRadius),

@@ -1,15 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_pressable.dart';
-import '../../../../core/widgets/elum_bottom_sheet.dart';
-import '../../../../core/widgets/elum_sheet_frame.dart';
-import '../../../../core/widgets/pro_badge.dart';
-import '../../../../core/widgets/settings_tile.dart';
+import '../../../../core/widgets/elum_quick_menu_sheet.dart';
 import '../../../../shared/models/routine.dart';
 import 'anchored_quick_menu.dart';
 
@@ -180,141 +173,31 @@ List<QuickMenuRow<GroupMenuAction>> groupMenuRows(BuildContext context) {
   ];
 }
 
-/// 빠른 메뉴 시트 (이야기 ⋯ 메뉴와 같은 결): 제목 > 흰 묶음 판 안 줄 56. 고른 줄의 값을 돌려준다
+/// 빠른 메뉴 시트: 공통 [showElumQuickMenuSheet] 에 일과관리 줄 자료를 넘김. 고른 줄의 값을 돌려준다
 Future<T?> showQuickMenuSheet<T>(
   BuildContext context, {
   required String title,
   required List<QuickMenuRow<T>> rows,
-}) {
-  return showElumSheet<T>(
-    context: context,
-    builder: (_) => ElumSheetFrame(
-      title: title,
-      child: QuickMenuGroup<T>(rows: rows),
-    ),
-  );
-}
+}) => showElumQuickMenuSheet<T>(context, title: title, items: toQuickMenuItems(rows));
 
-/// 흰 묶음 판(r20, 줄 사이 선 없음) 안 메뉴 줄들. 누르면 그 줄의 값으로 시트를 닫는다
+/// 흰 묶음 판 안 메뉴 줄들 (공통 [ElumQuickMenuGroup]). 누르면 그 줄의 값으로 시트를 닫는다
 class QuickMenuGroup<T> extends StatelessWidget {
   const QuickMenuGroup({super.key, required this.rows});
 
   final List<QuickMenuRow<T>> rows;
 
   @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(context.space.cardRadius.r),
-      child: ColoredBox(
-        color: context.colors.settingsGroupBg,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final row in rows)
-              _MenuRow(
-                icon: row.icon,
-                label: row.label,
-                isDanger: row.isDanger,
-                shouldShowProBadge: row.shouldShowProBadge,
-                description: row.description,
-                onTap: () => Navigator.of(context).pop(row.value),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ElumQuickMenuGroup<T>(items: toQuickMenuItems(rows));
 }
 
-/// 메뉴 한 줄 (설정 묶음 줄 결: 높이 56 · 왼쪽 20): 아이콘 20 + 글자(+ Pro 배지), 되돌리기 어려운 동작은 붉게
-class _MenuRow extends StatelessWidget {
-  const _MenuRow({
-    required this.icon,
-    required this.label,
-    required this.isDanger,
-    required this.shouldShowProBadge,
-    required this.onTap,
-    this.description,
-  });
-
-  /// `fi-br` 아이콘 SVG 경로
-  final String icon;
-  final String label;
-  final bool isDanger;
-  final bool shouldShowProBadge;
-  final VoidCallback onTap;
-
-  /// 글자 아래 회색 한 줄 (없으면 자리도 없다)
-  final String? description;
-
-  static const _iconSize = 20.0;
-  static const _iconToLabel = 12.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final labelColor = isDanger
-        ? colors.settingsDestructive
-        : colors.settingsCardLabel;
-    final iconColor = isDanger
-        ? colors.settingsDestructive
-        : colors.settingsGroupLabel;
-    return AppPressable(
-      onTap: onTap,
-      scaleDown: AppPressable.scaleCard,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: SettingsTile.cardHeight.h),
-        child: Padding(
-          padding: EdgeInsets.only(
-            left: SettingsTile.cardPadLeft.w,
-            right: SettingsTile.cardPadRight.w,
-          ),
-          child: Row(
-            children: [
-              SvgPicture.asset(
-                icon,
-                width: _iconSize.w,
-                height: _iconSize.w,
-                excludeFromSemantics: true,
-                colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-              ),
-              SizedBox(width: _iconToLabel.w),
-              Expanded(
-                child: Padding(
-                  // 설명 줄이 있으면 두 줄이라 위아래 여백을 둔다 (한 줄이면 줄 높이가 맡는다)
-                  padding: EdgeInsets.symmetric(
-                    vertical: description == null ? 0 : context.space.sm.h,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      LabelWithProBadge(
-                        label: Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: context.typo.settingsTileLabel.copyWith(
-                            color: labelColor,
-                          ),
-                        ),
-                        shouldShowProBadge: shouldShowProBadge,
-                      ),
-                      if (description case final description?)
-                        Text(
-                          description,
-                          style: context.typo.creditCaption.copyWith(
-                            color: colors.textSecondary,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+/// 일과관리 줄 자료 > 공통 빠른 메뉴 줄 자료 (칸 옆 메뉴와 시트가 같은 줄을 씀)
+List<ElumQuickMenuItem<T>> toQuickMenuItems<T>(List<QuickMenuRow<T>> rows) => [
+  for (final row in rows)
+    ElumQuickMenuItem<T>(
+      returnValue: row.value,
+      icon: row.icon,
+      label: row.label,
+      isDanger: row.isDanger,
+      shouldShowProBadge: row.shouldShowProBadge,
+    ),
+];

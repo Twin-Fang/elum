@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/assets/app_assets.dart';
+import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_circle_icon_button.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
-import 'routine_title_edit_label.dart';
+import '../../../../core/widgets/kept_text.dart';
 
 /// 스크롤해도 남는 머리 부분.
 class RoutineDetailHeader extends StatelessWidget {
@@ -43,8 +43,30 @@ class RoutineDetailHeader extends StatelessWidget {
   /// 제목 아래 진행 한 줄 (`오늘 2/5 했어요`). 없으면 자리도 없다 (#1298)
   final String? progressLabel;
 
-  /// ⋯ 아이콘 한 변
-  static const _moreIconSize = 24.0;
+  /// 동그라미 버튼(누르는 자리 48)과 제목 첫 줄 가운데를 맞추는 위 여백
+  static const _titleTopInset = 10.0;
+
+  /// 제목: 일과 글 언어 + 어절 단위 줄바꿈 (끝 글자 하나만 다음 줄로 넘어가지 않게). 고칠 수 있으면 제목도 눌러 이름 바꾸기
+  Widget _buildTitle(BuildContext context) {
+    final title = Padding(
+      padding: EdgeInsets.only(top: _titleTopInset.h),
+      child: ContentLocale(
+        language: language,
+        child: KeptText(
+          this.title,
+          style: context.typo.sheetTitle.copyWith(color: context.colors.sheetTitleText),
+        ),
+      ),
+    );
+    final onTitleEditTap = this.onTitleEditTap;
+    if (onTitleEditTap == null) return title;
+    return AppPressable(
+      onTap: onTitleEditTap,
+      scaleDown: AppPressable.scaleNone,
+      semanticLabel: context.l10n.routineTitleEdit,
+      child: title,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -66,45 +88,28 @@ class RoutineDetailHeader extends StatelessWidget {
           const Center(child: ElumSheetHandle()),
           // 위 여백에서 줄인 4 를 여기서 되돌린다 — 손잡이만 올라가고 제목·목록은 시안 자리에 그대로 있다
           SizedBox(height: 24.h),
+          // 제목(어절 단위 줄바꿈) + 오른쪽 같은 모양 동그라미 셋: 이름 바꾸기 · 카드 저장하기 ↓ · ⋯ (#1458)
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: RoutineTitleEditLabel(
-                    title: title,
-                    language: language,
-                    style: context.typo.sheetTitle.copyWith(
-                      color: colors.sheetTitleText,
-                    ),
-                    onEditTap: onTitleEditTap,
-                  ),
+              Expanded(child: _buildTitle(context)),
+              if (onTitleEditTap case final onTitleEditTap?)
+                ElumCircleIconButton(
+                  iconAsset: AppAssets.iconPencilEdit,
+                  semanticLabel: context.l10n.routineTitleEdit,
+                  onTap: onTitleEditTap,
                 ),
-              ),
               if (onExportTap case final onExportTap?)
                 ElumCircleIconButton(
                   iconAsset: AppAssets.iconDownload,
                   semanticLabel: context.l10n.cardExportOpen,
                   onTap: onExportTap,
                 ),
-              if (onMoreTap != null)
-                AppPressable(
-                  onTap: onMoreTap,
-                  scaleDown: AppPressable.scaleIcon,
+              if (onMoreTap case final onMoreTap?)
+                ElumCircleIconButton(
+                  iconAsset: AppAssets.iconMenuDots,
                   semanticLabel: context.l10n.routineDetailMore,
-                  child: Padding(
-                    padding: EdgeInsets.all(8.w),
-                    child: SvgPicture.asset(
-                      AppAssets.iconMenuDots,
-                      width: _moreIconSize.w,
-                      height: _moreIconSize.w,
-                      excludeFromSemantics: true,
-                      colorFilter: ColorFilter.mode(
-                        colors.sheetTitleText,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ),
+                  onTap: onMoreTap,
                 ),
             ],
           ),

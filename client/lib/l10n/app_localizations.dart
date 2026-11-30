@@ -1751,7 +1751,7 @@ abstract class AppLocalizations {
   /// 행동카드 생성 로딩의 제목(줄바꿈 위치는 시안대로)
   ///
   /// In ko, this message translates to:
-  /// **'루미가 행동카드를\n만들고 있어요'**
+  /// **'루미가 행동 카드를\n만들고 있어요'**
   String get routineLoadingGenerateTitle;
 
   /// 준비 로딩 체크리스트 1
@@ -2549,8 +2549,14 @@ abstract class AppLocalizations {
   /// 카드 검토 화면 하단 저장 버튼
   ///
   /// In ko, this message translates to:
-  /// **'카드 저장하기'**
+  /// **'저장하기'**
   String get cardReviewSave;
+
+  /// 카드 확인 아래 버튼: 아직 보내지 않은 임시저장 일과 (누르면 바로 이룸이 화면에 감, #1536)
+  ///
+  /// In ko, this message translates to:
+  /// **'이룸이에게 보내기'**
+  String get cardReviewSendToElumi;
 
   /// 일과 입력 화면 큰 제목(줄바꿈은 디자인이 정한 대로)
   ///
@@ -2876,7 +2882,7 @@ abstract class AppLocalizations {
   /// 카드 검토 화면 머리: 한 카드 한 행동 원칙을 함께 알림. count 는 만들어진 카드 수
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{한 장에 행동 하나씩, 카드 {count}개를 만들었어요}}'**
+  /// **'{count, plural, other{한 장에 행동 하나씩, 카드 {count}장을 만들었어요}}'**
   String cardReviewMadeOneAction(int count);
 
   /// 카드 검토 화면 보상 줄의 앞말. 뒤에 보상 글이 이어 붙으므로 끝의 공백을 유지한다
@@ -3016,6 +3022,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'카드 고치기'**
   String get cardEditTitle;
+
+  /// 카드 고치기 시트를 글을 바꾼 채 닫을 때 (#1536)
+  ///
+  /// In ko, this message translates to:
+  /// **'고친 글을 저장할까요?'**
+  String get cardEditLeaveTitle;
+
+  /// 카드 고치기 닫기 확인: 고친 글 버리고 닫기
+  ///
+  /// In ko, this message translates to:
+  /// **'저장 안 함'**
+  String get cardEditLeaveDiscard;
+
+  /// 카드 고치기 닫기 확인: 저장하고 닫기
+  ///
+  /// In ko, this message translates to:
+  /// **'저장하기'**
+  String get cardEditLeaveSave;
 
   /// 카드 수정 시트의 제목 입력칸 이름
   ///
@@ -3290,7 +3314,7 @@ abstract class AppLocalizations {
   /// 카드를 만드는 중에 나가는 팝업 설명
   ///
   /// In ko, this message translates to:
-  /// **'카드가 다 만들어지면 임시저장에 남아요\n내정보에서 이어서 만들 수 있어요'**
+  /// **'카드가 다 만들어지면 임시저장에 남아요\n내 정보에서 이어서 만들 수 있어요'**
   String get routineLeaveDraftWhenReadyMessage;
 
   /// 카드 검토 화면에서 나가는 팝업 제목
@@ -3302,8 +3326,14 @@ abstract class AppLocalizations {
   /// 카드 검토 화면에서 나가는 팝업 설명
   ///
   /// In ko, this message translates to:
-  /// **'내정보의 임시저장에서\n이어서 만들 수 있어요'**
+  /// **'내 정보의 임시저장에서\n이어서 만들 수 있어요'**
   String get routineLeaveDraftMessage;
+
+  /// 카드 확인에서 나갈 때 묻지 않고 띄우는 토스트 (#1536)
+  ///
+  /// In ko, this message translates to:
+  /// **'임시저장에 남겨 두었어요'**
+  String get routineLeaveDraftSavedToast;
 
   /// 저장한 일과를 고치다 나가는 팝업 제목
   ///
@@ -3350,8 +3380,32 @@ abstract class AppLocalizations {
   /// 오늘 일과 상세 시트 아래 버튼
   ///
   /// In ko, this message translates to:
-  /// **'편집하기'**
+  /// **'카드 고치기'**
   String get routineDetailEdit;
+
+  /// 일과 상세 보상 줄 낭독 이름: 누르면 카드 확인으로 (#1536)
+  ///
+  /// In ko, this message translates to:
+  /// **'보상 고치기'**
+  String get routineDetailRewardEditLabel;
+
+  /// 일과 상세 보상 줄: 보상이 없을 때 (누르면 보상 고치기, #1536)
+  ///
+  /// In ko, this message translates to:
+  /// **'보상 정하기'**
+  String get routineDetailRewardAdd;
+
+  /// 일과 상세 보상 줄 이름: 보상이 있을 때 값 위 작은 글
+  ///
+  /// In ko, this message translates to:
+  /// **'보상'**
+  String get routineDetailRewardLabel;
+
+  /// 일과 상세 반복 줄 이름: 반복이 있을 때 값 위 작은 글
+  ///
+  /// In ko, this message translates to:
+  /// **'반복'**
+  String get routineDetailRepeatLabel;
 
   /// 오늘 일과 상세 시트 제목 아래: 이룸이가 끝낸 카드 수 / 전체 카드 수 (#1298)
   ///
@@ -3376,12 +3430,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'눌러서 카드 크게 보기'**
   String get routineDetailOpenHint;
-
-  /// 일과 상세 시트에서 보상을 정하지 않았을 때 보상 줄
-  ///
-  /// In ko, this message translates to:
-  /// **'일과 완료 후 보상이 없어요'**
-  String get routineDetailNoReward;
 
   /// 보상 직접 입력칸 안내 글
   ///
@@ -4658,7 +4706,7 @@ abstract class AppLocalizations {
   /// 일과관리 칸 빈 상태 설명
   ///
   /// In ko, this message translates to:
-  /// **'아래 + 일과 만들기로 첫 일과를 만들어 보세요'**
+  /// **'아래 새로 만들기를 눌러 첫 일과를 만들어 보세요'**
   String get routineLibraryEmptyBody;
 
   /// 일과관리 목록을 못 받았을 때
@@ -5009,12 +5057,6 @@ abstract class AppLocalizations {
   /// **'새 묶음 만들기'**
   String get routineGroupCreateGroup;
 
-  /// 만들기 시트 `새 묶음 만들기` 아래 회색 한 줄: 묶음이 무엇인지 (#1298)
-  ///
-  /// In ko, this message translates to:
-  /// **'여러 일과를 한 폴더에 모아요 (예: 아침 등교)'**
-  String get routineGroupCreateGroupDescription;
-
   /// 일과 묶음 (#807)
   ///
   /// In ko, this message translates to:
@@ -5162,7 +5204,7 @@ abstract class AppLocalizations {
   /// 일과관리 묶음 열기 (#837)
   ///
   /// In ko, this message translates to:
-  /// **'편집'**
+  /// **'순서 바꾸기'**
   String get routineGroupEditOrder;
 
   /// 일과관리 묶음 열기 (#837)
@@ -5210,7 +5252,7 @@ abstract class AppLocalizations {
   /// 카드 검토 코치마크 마지막 단계 — 저장 버튼. 누르면 바로 이룸이에게 보낸다는 것을 알림. 버튼 이름은 cardReviewSave 와 같아야 한다
   ///
   /// In ko, this message translates to:
-  /// **'다 고쳤으면 *카드 저장하기*를 눌러요\n누르면 *바로 이룸이에게* 보내요'**
+  /// **'다 고쳤으면 *이룸이에게 보내기*를 눌러요\n누르면 *바로* 이룸이 화면에 나와요'**
   String get cardReviewCoachSaveMessage;
 
   /// ? 버튼의 낭독 이름 (카드 검토 상단바, 일과관리 머리). 누르면 그 화면의 코치마크를 다시 띄운다
@@ -6401,10 +6443,10 @@ abstract class AppLocalizations {
   /// **'카드 저장하기'**
   String get cardExportOpen;
 
-  /// 카드 저장하기 모양 타일 머리 #1461
+  /// 카드 저장하기 모양 타일 위 줄 이름 (안쪽 줄 이름과 같은 위계) #1554
   ///
   /// In ko, this message translates to:
-  /// **'어떤 모양으로 저장할까요?'**
+  /// **'모양'**
   String get cardExportFormatSection;
 
   /// 형태: A4 한 장에 일과 카드 전부
@@ -6413,35 +6455,17 @@ abstract class AppLocalizations {
   /// **'일과 한 장'**
   String get cardExportFormatRoutineSheet;
 
-  /// 형태 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'A4에 순서대로'**
-  String get cardExportFormatRoutineSheetCaption;
-
   /// 형태: 자를 선이 있는 A4
   ///
   /// In ko, this message translates to:
   /// **'오려 쓰는 카드'**
   String get cardExportFormatCutCards;
 
-  /// 형태 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'A4에 자를 선'**
-  String get cardExportFormatCutCardsCaption;
-
   /// 형태: 카드마다 이미지 한 장
   ///
   /// In ko, this message translates to:
   /// **'카드 한 장씩'**
   String get cardExportFormatCardImages;
-
-  /// 형태 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'카드마다 한 장'**
-  String get cardExportFormatCardImagesCaption;
 
   /// 카드 문장을 넣을지 켜고 끄는 줄
   ///
@@ -6460,18 +6484,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'기본'**
   String get cardExportThemeBasic;
-
-  /// 테마 이름: 장식 없는 굵은 테두리
-  ///
-  /// In ko, this message translates to:
-  /// **'단순'**
-  String get cardExportThemeSimple;
-
-  /// 테마 이름: 흰 바탕 얇은 테두리
-  ///
-  /// In ko, this message translates to:
-  /// **'잉크 절약'**
-  String get cardExportThemeInkSaver;
 
   /// 테마 이름: 그림까지 흑백
   ///
@@ -6496,18 +6508,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'Pro에서 쓸 수 있는 디자인이에요'**
   String get cardExportProThemeLocked;
-
-  /// Free 미리 보기 아래 안내
-  ///
-  /// In ko, this message translates to:
-  /// **'Free는 아래에 이룸 로고 띠가 들어가요'**
-  String get cardExportWatermarkNotice;
-
-  /// 미리 보기 묶음 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'미리 보기'**
-  String get cardExportPreviewSection;
 
   /// 그림 없는 카드가 있을 때 미리 보기 종이 밖 안내
   ///
@@ -6551,17 +6551,35 @@ abstract class AppLocalizations {
   /// **'저장할 카드를 하나 이상 골라 주세요'**
   String get cardExportNoneSelected;
 
-  /// 아래 저장하기 버튼: 저장할 그림 장수 포함 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'{count, plural, other{저장하기 ({count}장)}}'**
-  String cardExportSaveCount(int count);
-
   /// 사진 앱 저장 끝 토스트 #1461
   ///
   /// In ko, this message translates to:
   /// **'{count, plural, other{사진에 {count}장 저장했어요}}'**
   String cardExportSaved(int count);
+
+  /// 아래 주 버튼: 고른 장을 사진 앱에 저장, 장수 포함 #1554
+  ///
+  /// In ko, this message translates to:
+  /// **'{count, plural, other{다운로드 ({count}장)}}'**
+  String cardExportDownloadCount(int count);
+
+  /// 아래 보조 버튼: 고른 장을 기기 공유 시트로 #1554
+  ///
+  /// In ko, this message translates to:
+  /// **'공유하기'**
+  String get cardExportShare;
+
+  /// 공유 시트 실패 팝업 #1554
+  ///
+  /// In ko, this message translates to:
+  /// **'공유하지 못했어요'**
+  String get cardExportShareFailed;
+
+  /// Pro 미리 보기 중 아래 보조 버튼: 내가 고른 설정으로 돌아감 #1554
+  ///
+  /// In ko, this message translates to:
+  /// **'되돌리기'**
+  String get cardExportRevertPreview;
 
   /// 사진 추가 권한 거부 팝업 #1461
   ///
@@ -6581,12 +6599,6 @@ abstract class AppLocalizations {
   /// **'설정 열기'**
   String get cardExportOpenSettings;
 
-  /// 미리 보기 머리 오른쪽: 카드 한 장씩에서 눌러 빼고 넣기 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'눌러서 빼고 넣어요'**
-  String get cardExportPreviewToggleHint;
-
   /// Free 인쇄물 아래 띠 오른쪽 한 줄 (로고 옆)
   ///
   /// In ko, this message translates to:
@@ -6598,12 +6610,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'{count, plural, other{{count}장}}'**
   String cardExportPerPage(int count);
-
-  /// 카드 저장하기 꾸미기 묶음 머리 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'꾸미기'**
-  String get cardExportStyleSection;
 
   /// 카드 저장하기 칩 줄 이름: A4 세로·가로 #1461
   ///
@@ -6628,30 +6634,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'한 장에'**
   String get cardExportPerPageRow;
-
-  /// 카드 저장하기 칩 줄 이름: 카드 크기 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'카드 크기'**
-  String get cardExportCardSizeRow;
-
-  /// 카드 크기 값: 칸에 맞춰 가장 크게 #1224
-  ///
-  /// In ko, this message translates to:
-  /// **'꽉 차게'**
-  String get cardExportCardSizeFit;
-
-  /// 카드 크기 값: 조금 작게 #1224
-  ///
-  /// In ko, this message translates to:
-  /// **'보통'**
-  String get cardExportCardSizeMedium;
-
-  /// 카드 크기 값: 자를 여백을 넓게 #1224
-  ///
-  /// In ko, this message translates to:
-  /// **'작게'**
-  String get cardExportCardSizeSmall;
 
   /// Pro 를 살 수 없을 때 잠긴 형태·배치를 누르면 뜨는 안내 #1224
   ///
@@ -7694,7 +7676,7 @@ abstract class AppLocalizations {
   /// 일과 상세 시트(일과관리) 반복 줄 — 아직 정하지 않았을 때
   ///
   /// In ko, this message translates to:
-  /// **'요일·시각 정하기'**
+  /// **'반복 정하기'**
   String get routineScheduleRowOff;
 
   /// 반복 줄 접근성 이름
@@ -7730,7 +7712,7 @@ abstract class AppLocalizations {
   /// 요일 목록 사이 구분 (예: 월·수·금)
   ///
   /// In ko, this message translates to:
-  /// **'·'**
+  /// **', '**
   String get routineScheduleDaySeparator;
 
   /// 반복 줄·주간 계획 — 정해 둔 보호자가 Pro 가 아니라 반복이 멈춤 (예약은 남아 있음). Pro 를 쓴 적 없는 보호자에게도 보여 「끝나」라고 쓰지 않음 #1499
@@ -7748,7 +7730,7 @@ abstract class AppLocalizations {
   /// 반복 요일·시각 시트 제목
   ///
   /// In ko, this message translates to:
-  /// **'언제 할까요?'**
+  /// **'반복 정하기'**
   String get routineScheduleSheetTitle;
 
   /// 반복 요일·시각 시트 설명
@@ -7880,7 +7862,7 @@ abstract class AppLocalizations {
   /// 주간 계획 빈 상태 안내
   ///
   /// In ko, this message translates to:
-  /// **'일과 관리에서 일과를 누르고 요일·시각을 정해 보세요'**
+  /// **'일과 관리에서 일과를 누르고 반복을 정해 보세요'**
   String get weeklyPlanEmptyBody;
 
   /// 주간 계획 불러오기 실패
@@ -8198,13 +8180,19 @@ abstract class AppLocalizations {
   /// 규칙 시트 버튼
   ///
   /// In ko, this message translates to:
-  /// **'삭제'**
+  /// **'지우기'**
   String get memoryRuleDelete;
+
+  /// AI 메모리 규칙 지우기 확인 (#1536)
+  ///
+  /// In ko, this message translates to:
+  /// **'이 규칙을 지울까요?'**
+  String get routineMemoryDeleteRuleConfirmTitle;
 
   /// 규칙 시트 버튼: 직접 적은 규칙 글 고치기
   ///
   /// In ko, this message translates to:
-  /// **'수정'**
+  /// **'고치기'**
   String get memoryRuleEdit;
 
   /// 규칙 근거 한 줄
@@ -8228,13 +8216,13 @@ abstract class AppLocalizations {
   /// 오른쪽 위 메뉴 (위험)
   ///
   /// In ko, this message translates to:
-  /// **'메모리 모두 지우기'**
+  /// **'AI 메모리 모두 지우기'**
   String get memoryMenuClear;
 
   /// 내보내기 실패 팝업 제목
   ///
   /// In ko, this message translates to:
-  /// **'메모리를 내보내지 못했어요'**
+  /// **'AI 메모리를 내보내지 못했어요'**
   String get memoryExportFailed;
 
   /// 일과를 보낸 직후 카드 머리
@@ -8303,12 +8291,6 @@ abstract class AppLocalizations {
   /// **'다음 일과부터 이렇게 만들어요'**
   String get memoryObsDone;
 
-  /// 보이는 최대 2개 밖의 나머지
-  ///
-  /// In ko, this message translates to:
-  /// **'AI 메모리에서 {count}개 더 보기'**
-  String memoryObsMore(int count);
-
   /// 새 일과 결과 화면 제목 아래 알약
   ///
   /// In ko, this message translates to:
@@ -8318,13 +8300,13 @@ abstract class AppLocalizations {
   /// 메모 더하기 시트 제목
   ///
   /// In ko, this message translates to:
-  /// **'메모 더하기'**
+  /// **'규칙 직접 적기'**
   String get routineMemoryAddSheetTitle;
 
   /// 메모 고치기 시트 제목
   ///
   /// In ko, this message translates to:
-  /// **'메모 고치기'**
+  /// **'규칙 고치기'**
   String get routineMemoryEditSheetTitle;
 
   /// 메모 입력칸 안내 글
@@ -8342,19 +8324,19 @@ abstract class AppLocalizations {
   /// 메모 고치기 시트의 지우기 글자 버튼
   ///
   /// In ko, this message translates to:
-  /// **'이 줄 지우기'**
+  /// **'이 규칙 지우기'**
   String get routineMemoryDeleteLine;
 
   /// 모두 지우기 확인 팝업 제목
   ///
   /// In ko, this message translates to:
-  /// **'메모를 모두 지울까요?'**
+  /// **'AI 메모리를 모두 지울까요?'**
   String get routineMemoryClearConfirmTitle;
 
   /// 모두 지우기 확인 팝업 설명
   ///
   /// In ko, this message translates to:
-  /// **'지운 메모는 되돌릴 수 없어요.'**
+  /// **'지운 규칙과 기록은 되돌릴 수 없어요'**
   String get routineMemoryClearConfirmMessage;
 
   /// AI 메모 모두 지우기 확인 팝업의 위험 버튼 (행동 이름, #1171)
@@ -8366,13 +8348,13 @@ abstract class AppLocalizations {
   /// AI 메모 불러오기 실패
   ///
   /// In ko, this message translates to:
-  /// **'메모를 불러오지 못했어요'**
+  /// **'AI 메모리를 불러오지 못했어요'**
   String get routineMemoryLoadFailed;
 
   /// AI 메모 저장 실패 팝업 제목
   ///
   /// In ko, this message translates to:
-  /// **'메모를 저장하지 못했어요'**
+  /// **'규칙을 저장하지 못했어요'**
   String get routineMemorySaveFailedTitle;
 
   /// AI 메모 저장 실패 기본 설명
@@ -8417,10 +8399,10 @@ abstract class AppLocalizations {
   /// **'지금은 카드를 직접 추가해서 나눌 수 있어요'**
   String get proOnlyFreeAlternativeCardSplit;
 
-  /// Pro 안내 팝업 대안 (인쇄 디자인·모양)
+  /// Pro 안내 팝업 대안 (카드 저장 디자인, 모양)
   ///
   /// In ko, this message translates to:
-  /// **'지금은 기본 디자인으로 인쇄할 수 있어요'**
+  /// **'지금은 기본 디자인으로 저장할 수 있어요'**
   String get proOnlyFreeAlternativeCardExport;
 
   /// 주간 리포트 미리 보기 한 줄 혜택
@@ -8902,18 +8884,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이룸이에게 맞춘 방식을 기억해요'**
   String get proTeaserRoutineMemoryTitle;
-
-  /// Pro 미리보기 제목: 카드 저장 디자인 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'카드를 더 예쁘게 저장해요'**
-  String get proTeaserCardThemeTitle;
-
-  /// Pro 미리보기 제목: 카드 저장 모양·배치 #1461
-  ///
-  /// In ko, this message translates to:
-  /// **'카드를 원하는 모양으로 저장해요'**
-  String get proTeaserCardLayoutTitle;
 
   /// Pro 미리보기 한 줄: 카드 저장 모양·배치 #1461
   ///
@@ -9722,7 +9692,7 @@ abstract class AppLocalizations {
   /// 보호자 홈 오늘 일과 0건 빈 상태 한 줄
   ///
   /// In ko, this message translates to:
-  /// **'만들어 둔 일과를 일과관리에서 바로 보낼 수 있어요'**
+  /// **'만들어 둔 일과를 일과 관리에서 바로 보낼 수 있어요'**
   String get todayRoutineEmptyTodayBody;
 
   /// 알림 0건 빈 상태 한 줄
@@ -10232,7 +10202,7 @@ abstract class AppLocalizations {
   /// 홈 상단 진행 알약 낭독 글
   ///
   /// In ko, this message translates to:
-  /// **'이룸이가 오늘 일과 {total}개 중 {done}개를 마쳤어요. 누르면 이룸이 화면으로 가요'**
+  /// **'이룸이가 오늘 일과 {total}개 중 {done}개를 마쳤어요. 누르면 지금 할 일과를 자세히 봐요'**
   String guardianHomeElumiTodayProgressSemantics(int done, int total);
 
   /// 가로 태블릿 홈 오른쪽 상세 칸: 고른 일과가 없을 때 (#1455)

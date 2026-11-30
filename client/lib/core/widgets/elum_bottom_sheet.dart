@@ -11,21 +11,28 @@ import 'elum_overlay_transition.dart';
 /// 시트 면(둥근 모서리·배경)은 [ElumSheetSurface] 가 그리므로 라우트 배경은 투명으로 둔다.
 /// [barrierColor] 는 null 이면 시안 뒤 막(`sheetScrim`, 검정 50%)이다.
 /// [isSidePanelOnWideTablet] 이면 가로 태블릿에서 오른쪽 옆 패널로 연다 (폰·세로는 그대로 시트, #789).
+/// [isDismissible] 이 false 면 끌어 내리기 · 바깥 누르기로 닫히지 않음 (크레딧 쓴 결과를 고르는 시트처럼 버튼으로만 닫을 때)
+/// [isDraggable] 이 false 면 끌어 내리기만 막음 (바깥 누르기 · 뒤로가기는 시트 안 PopScope 가 받아 물어볼 수 있게)
 Future<T?> showElumSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   Color? barrierColor,
   bool isSidePanelOnWideTablet = false,
+  bool isDismissible = true,
+  bool? isDraggable,
 }) {
   if (isSidePanelOnWideTablet && shouldUseSidePanel(context)) {
     return _showElumSidePanel<T>(
       context: context,
       builder: builder,
       barrierColor: barrierColor,
+      isDismissible: isDismissible,
     );
   }
   return showModalBottomSheet<T>(
     context: context,
+    isDismissible: isDismissible,
+    enableDrag: isDraggable ?? isDismissible,
     // 보호자 칸 화면 안에서 열어도 하단 바를 덮는 맨 위 화면에 띄운다 — 칸 영역에 띄우면
     // 키보드가 올라올 때 칸 영역째 줄어 시트가 넘친다 (팝업·옆 패널과 같은 자리)
     useRootNavigator: true,
@@ -41,6 +48,11 @@ Future<T?> showElumSheet<T>({
   );
 }
 
+/// 창 기준 상태 표시줄 높이 (시트 높이 상한 계산용)
+/// 바닥 시트 라우트가 안쪽 MediaQuery 의 top 을 padding · viewPadding 모두 0 으로 지워서 창에서 직접 읽는다
+double statusBarHeightOfWindow(BuildContext context) =>
+    MediaQueryData.fromView(View.of(context)).viewPadding.top;
+
 /// 옆 패널로 열 창인가: 가로 태블릿이고 높이가 넉넉할 때 (분할 보기처럼 낮으면 시트)
 bool shouldUseSidePanel(BuildContext context) {
   final metrics = context.layoutMetrics;
@@ -52,11 +64,12 @@ Future<T?> _showElumSidePanel<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   Color? barrierColor,
+  bool isDismissible = true,
 }) {
   final panelWidth = context.layout.sidePanelWidth.w;
   return showGeneralDialog<T>(
     context: context,
-    barrierDismissible: true,
+    barrierDismissible: isDismissible,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor ?? context.colors.sheetScrim,
     transitionDuration: ElumOverlayTransition.overlayDuration,

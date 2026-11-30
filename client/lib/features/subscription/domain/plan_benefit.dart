@@ -34,13 +34,13 @@ enum PlanBenefit {
   /// 매주 AI 크레딧 더 많이
   moreWeeklyCredits,
 
-  /// 인쇄용 카드에 로고·워터마크 없음
+  /// 저장한 카드에 로고 띠 없음
   cardExportWithoutWatermark,
 
-  /// 인쇄용 카드 디자인 테마 고르기
+  /// 카드 저장 디자인 고르기 (흑백, 큰 글자)
   cardExportAllThemes,
 
-  /// 인쇄용 일과 한 장 · 오려 쓰는 카드와 용지 방향 · 장수 · 카드 크기
+  /// 카드 저장 모양: 일과 한 장, 오려 쓰는 카드와 용지 방향, 한 장에 넣는 장수
   cardExportAllLayouts,
 }
 

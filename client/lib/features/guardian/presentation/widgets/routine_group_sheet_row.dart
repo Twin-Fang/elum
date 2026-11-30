@@ -6,14 +6,16 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/content_locale.dart';
+import '../../../../core/layout/app_text_scale.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/min_tap_target.dart';
 import '../../../../core/widgets/settings_tile.dart';
 import '../../../../shared/models/routine.dart';
 import 'arrange_remove_badge.dart';
 import 'library_routine_tile.dart';
-import '../../../../core/widgets/app_pressable.dart';
 
 /// 묶음 열기의 일과 한 줄 (행동카드 순서 변경과 같은 모양·동작): 카드 · 그림 · 제목 · `카드 N장`
 ///
@@ -75,9 +77,8 @@ class _RoutineGroupSheetRowState extends State<RoutineGroupSheetRow>
   static const _thumbnailSize = 44.0;
   static const _handleSize = 18.0;
 
-  /// 글 ↔ 오른쪽 끝 · ⊖ ↔ 손잡이
+  /// 글 ↔ 오른쪽 끝
   static const _textToTrailing = 4.0;
-  static const _removeToHandle = 10.0;
 
   void _onLiftStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed && !_isAnnounced) {
@@ -175,7 +176,8 @@ class _RoutineGroupSheetRowState extends State<RoutineGroupSheetRow>
                               color: colors.sheetTitleText,
                             ),
                           ),
-                          if (routine.steps.isNotEmpty) ...[
+                          // 큰 글자면 이름만 (줄 높이 68 은 왼쪽 번호 칸과 맞춰 고정)
+                          if (routine.steps.isNotEmpty && !AppTextScale.isLargeTextOf(context)) ...[
                             SizedBox(height: space.xs.h),
                             Text(
                               context.l10n.routineGroupRowCardCount(
@@ -216,7 +218,7 @@ class _RoutineGroupSheetRowState extends State<RoutineGroupSheetRow>
           widget.routine.displayTitle,
         ),
       ),
-      SizedBox(width: _removeToHandle.w),
+      // ⊖ 와 손잡이 모두 누르는 자리 44 라 사이 여백 없음
       // 누르는 동안의 들어올림은 여기서 시작한다. 끌기 자체는 Delayed 쪽이 맡으므로 둘의 임계가 같아야 한다
       Listener(
         behavior: HitTestBehavior.opaque,
@@ -228,7 +230,8 @@ class _RoutineGroupSheetRowState extends State<RoutineGroupSheetRow>
         child: ReorderableDelayedDragStartListener(
           index: widget.index,
           enabled: widget.isEnabled,
-          child: Stack(
+          child: MinTapTarget(
+            child: Stack(
             children: [
               SvgPicture.asset(
                 AppAssets.sheetReorderHandle,
@@ -250,6 +253,7 @@ class _RoutineGroupSheetRowState extends State<RoutineGroupSheetRow>
                   ),
                 ),
             ],
+            ),
           ),
         ),
       ),

@@ -16,6 +16,7 @@ import '../../../shared/models/action_card.dart';
 import '../../child/data/speech_service.dart';
 import '../../member/application/member_providers.dart';
 import '../../member/application/plan_access.dart';
+import '../application/memory_observation_notice.dart';
 import '../../../shared/models/image_style.dart';
 import '../domain/card_add_picture_choice.dart';
 import '../application/card_review_coach_notifier.dart';
@@ -44,7 +45,6 @@ import '../../notification/application/push_permission_prompt.dart';
 import '../../../core/theme/card_layout.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_toast.dart';
-import 'memory/routine_memory_observation_sheet.dart';
 import 'widgets/routine_sent_toast.dart';
 import '../application/first_send_celebration.dart';
 
@@ -126,6 +126,9 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
 
   /// 지금 보고 있는 카드 인덱스. `이 카드 수정하기`가 이 카드를 대상으로 한다.
   int _currentIndex = 0;
+
+  /// 튀어나오기를 이미 한 카드 id (넘겨 갔다 돌아와도 다시 튀지 않게, 처음 한 번만)
+  final _poppedCardIds = <String>{};
 
   /// dispose에서 `ref`를 읽으면 "unmounted" 오류가 난다.
   /// 미리 잡아두고 정리할 때 쓴다.
@@ -478,6 +481,8 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
           ? CardReviewReorderTopBar(onClose: _finishReorder)
           : null,
       showDraftAction: !_reorderMode,
+      // 나가는 길은 뒤로 · 임시저장 둘 (홈은 임시저장과 같은 일이라 뺌)
+      isHomeVisible: false,
       onHelp: () => ref
           .read(cardReviewCoachProvider.notifier)
           .replay(cardCount: cards.length, hasScheduleTool: hasScheduleTool),
@@ -485,8 +490,6 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
       shouldIgnoreSystemBack: ref.watch(
         cardReviewCoachProvider.select((state) => state.isActive),
       ),
-      // 폰 저장 버튼은 시안 y=730~796 — 프레임 바닥에서 56 (태블릿은 배치 안에)
-      bottomFigmaInset: isTabletLayout ? null : 56,
       // 태블릿은 저장 버튼이 배치 안에 (아래 고정 버튼 없음)
       bottomButton: isTabletLayout ? null : saveButton,
       aurora: CardReviewScreen.aurora,

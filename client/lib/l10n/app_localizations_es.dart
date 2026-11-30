@@ -1515,7 +1515,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardReviewReorderDone => 'Listo';
 
   @override
-  String get cardReviewSave => 'Guardar tarjetas';
+  String get cardReviewSave => 'Guardar';
+
+  @override
+  String get cardReviewSendToElumi => 'Enviar a Elumi';
 
   @override
   String get routineInputTitle => '¿Qué hace falta\nhoy?';
@@ -1807,6 +1810,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardEditTitle => 'Editar tarjeta';
 
   @override
+  String get cardEditLeaveTitle => '¿Guardar los cambios?';
+
+  @override
+  String get cardEditLeaveDiscard => 'No guardar';
+
+  @override
+  String get cardEditLeaveSave => 'Guardar';
+
+  @override
   String get cardEditFieldTitle => 'Título';
 
   @override
@@ -1967,6 +1979,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Puedes seguir desde\nBorradores en Mi información';
 
   @override
+  String get routineLeaveDraftSavedToast => 'Guardada como borrador';
+
+  @override
   String get routineLeaveEditTitle => '¿Salir sin guardar?';
 
   @override
@@ -1993,6 +2008,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineDetailEdit => 'Editar';
 
   @override
+  String get routineDetailRewardEditLabel => 'Editar premio';
+
+  @override
+  String get routineDetailRewardAdd => 'Poner un premio';
+
+  @override
+  String get routineDetailRewardLabel => 'Premio';
+
+  @override
+  String get routineDetailRepeatLabel => 'Repetir';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return 'Hoy: $done/$total hechas';
   }
@@ -2007,9 +2034,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => 'Toca para ver la tarjeta más grande';
-
-  @override
-  String get routineDetailNoReward => 'Esta rutina no tiene recompensa';
 
   @override
   String get rewardInputHint => 'p. ej., 10 minutos de vídeos';
@@ -2998,10 +3022,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineGroupCreateGroup => 'Nuevo grupo';
 
   @override
-  String get routineGroupCreateGroupDescription =>
-      'Junta varias rutinas en una carpeta (p. ej., Mañana de escuela)';
-
-  @override
   String get routineGroupChooseTitle => '¿En qué grupo?';
 
   @override
@@ -3127,7 +3147,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardReviewCoachSaveMessage =>
-      'Cuando termines, toca *Guardar tarjetas*\nSe envía a *Elumi enseguida*';
+      'Cuando termines, toca *Enviar a Elumi*\nAparece en *la pantalla de Elumi enseguida*';
 
   @override
   String get coachHelpLabel => 'Cómo se usa';
@@ -3850,25 +3870,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardExportOpen => 'Guardar tarjetas';
 
   @override
-  String get cardExportFormatSection => '¿Cómo las guardamos?';
+  String get cardExportFormatSection => 'Formato';
 
   @override
   String get cardExportFormatRoutineSheet => 'Rutina en una página';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => 'En orden, en una hoja A4';
-
-  @override
   String get cardExportFormatCutCards => 'Tarjetas para recortar';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'En A4 con líneas de corte';
-
-  @override
   String get cardExportFormatCardImages => 'Una tarjeta cada vez';
-
-  @override
-  String get cardExportFormatCardImagesCaption => 'Una imagen por tarjeta';
 
   @override
   String get cardExportIncludeText => 'Incluir el texto de la tarjeta';
@@ -3878,12 +3889,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardExportThemeBasic => 'Básico';
-
-  @override
-  String get cardExportThemeSimple => 'Sencillo';
-
-  @override
-  String get cardExportThemeInkSaver => 'Ahorro de tinta';
 
   @override
   String get cardExportThemeMonochrome => 'Blanco y negro';
@@ -3896,13 +3901,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardExportProThemeLocked => 'Este diseño está disponible con Pro';
-
-  @override
-  String get cardExportWatermarkNotice =>
-      'Con Free se añade una franja con el logo de elum abajo';
-
-  @override
-  String get cardExportPreviewSection => 'Vista previa';
 
   @override
   String get cardExportMissingPicture =>
@@ -3939,16 +3937,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elige al menos una tarjeta para guardar';
 
   @override
-  String cardExportSaveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Guardar ($count)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String cardExportSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3960,6 +3948,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Descargar ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardExportShare => 'Compartir';
+
+  @override
+  String get cardExportShareFailed => 'No se pudo compartir';
+
+  @override
+  String get cardExportRevertPreview => 'Deshacer';
+
+  @override
   String get cardExportSaveDenied =>
       'Para guardar en Fotos, permite añadir fotos en Ajustes';
 
@@ -3968,9 +3975,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardExportOpenSettings => 'Abrir Ajustes';
-
-  @override
-  String get cardExportPreviewToggleHint => 'Toca para incluir u omitir';
 
   @override
   String get printBrandTagline =>
@@ -3988,9 +3992,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get cardExportStyleSection => 'Estilo';
-
-  @override
   String get cardExportOrientationRow => 'Orientación del papel';
 
   @override
@@ -4001,18 +4002,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardExportPerPageRow => 'Por página';
-
-  @override
-  String get cardExportCardSizeRow => 'Tamaño de la tarjeta';
-
-  @override
-  String get cardExportCardSizeFit => 'Llenar la página';
-
-  @override
-  String get cardExportCardSizeMedium => 'Mediano';
-
-  @override
-  String get cardExportCardSizeSmall => 'Pequeño';
 
   @override
   String get cardExportProLayoutLocked =>
@@ -4796,7 +4785,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get routineScheduleWeekendOnly => 'Fines de semana';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => ', ';
 
   @override
   String get routineSchedulePaused => 'Repetición en pausa';
@@ -5077,6 +5066,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memoryRuleDelete => 'Eliminar';
 
   @override
+  String get routineMemoryDeleteRuleConfirmTitle => '¿Borrar esta regla?';
+
+  @override
   String get memoryRuleEdit => 'Editar';
 
   @override
@@ -5130,11 +5122,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get memoryObsDone => 'Desde la próxima rutina lo haremos así';
-
-  @override
-  String memoryObsMore(int count) {
-    return 'Ver $count más en la memoria de IA';
-  }
 
   @override
   String memoryAppliedPill(int count) {
@@ -5208,7 +5195,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get proOnlyFreeAlternativeCardExport =>
-      'Por ahora puedes imprimir con el diseño básico';
+      'Por ahora puedes guardar con el diseño básico';
 
   @override
   String get proTeaserWeeklyReportBenefit =>
@@ -5543,14 +5530,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get proTeaserRoutineMemoryTitle =>
       'Recuerda lo que le funciona a Elumi';
-
-  @override
-  String get proTeaserCardThemeTitle =>
-      'Recibe tarjetas para imprimir más bonitas';
-
-  @override
-  String get proTeaserCardLayoutTitle =>
-      'Recibe tarjetas para imprimir a tu manera';
 
   @override
   String get proTeaserCardLayoutBenefit =>

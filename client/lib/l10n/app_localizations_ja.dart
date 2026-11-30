@@ -1382,7 +1382,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardReviewReorderDone => '完了';
 
   @override
-  String get cardReviewSave => 'カードを保存する';
+  String get cardReviewSave => '保存する';
+
+  @override
+  String get cardReviewSendToElumi => 'Elumiに送る';
 
   @override
   String get routineInputTitle => '今日はどんな準備が\n必要ですか？';
@@ -1658,6 +1661,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardEditTitle => 'カードを編集';
 
   @override
+  String get cardEditLeaveTitle => '直した内容を保存しますか？';
+
+  @override
+  String get cardEditLeaveDiscard => '保存しない';
+
+  @override
+  String get cardEditLeaveSave => '保存する';
+
+  @override
   String get cardEditFieldTitle => 'タイトル';
 
   @override
@@ -1811,6 +1823,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineLeaveDraftMessage => 'マイ情報の下書きから\n続きを作れます';
 
   @override
+  String get routineLeaveDraftSavedToast => '下書きに残しました';
+
+  @override
   String get routineLeaveEditTitle => '保存せずに出ますか？';
 
   @override
@@ -1835,6 +1850,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineDetailEdit => '編集する';
 
   @override
+  String get routineDetailRewardEditLabel => 'ごほうびを直す';
+
+  @override
+  String get routineDetailRewardAdd => 'ごほうびを決める';
+
+  @override
+  String get routineDetailRewardLabel => 'ごほうび';
+
+  @override
+  String get routineDetailRepeatLabel => 'くり返し';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '今日 $done/$total できました';
   }
@@ -1849,9 +1876,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => 'タップしてカードを大きく見る';
-
-  @override
-  String get routineDetailNoReward => '日課のあとのごほうびはありません';
 
   @override
   String get rewardInputHint => '例）動画を10分見る';
@@ -2789,10 +2813,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineGroupCreateGroup => '新しいグループを作る';
 
   @override
-  String get routineGroupCreateGroupDescription =>
-      'いくつかの日課をひとつのフォルダにまとめます（例：朝の登校）';
-
-  @override
   String get routineGroupChooseTitle => 'どのグループに入れますか？';
 
   @override
@@ -2905,7 +2925,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardReviewCoachSaveMessage =>
-      '直し終わったら*カードを保存*をタップ\nタップすると*すぐElumiへ*送ります';
+      '直し終わったら*Elumiに送る*をタップ\nタップすると*すぐ*Elumiの画面に出ます';
 
   @override
   String get coachHelpLabel => '使い方を見る';
@@ -3591,25 +3611,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardExportOpen => 'カードを保存';
 
   @override
-  String get cardExportFormatSection => 'どの形で保存しますか?';
+  String get cardExportFormatSection => '形';
 
   @override
   String get cardExportFormatRoutineSheet => '日課を1枚に';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => 'A4 1枚に順番どおり';
-
-  @override
   String get cardExportFormatCutCards => '切って使うカード';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'A4に切り取り線つき';
-
-  @override
   String get cardExportFormatCardImages => 'カードを1枚ずつ';
-
-  @override
-  String get cardExportFormatCardImagesCaption => 'カードごとに画像1枚';
 
   @override
   String get cardExportIncludeText => 'カードの文を入れる';
@@ -3619,12 +3630,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardExportThemeBasic => '基本';
-
-  @override
-  String get cardExportThemeSimple => 'シンプル';
-
-  @override
-  String get cardExportThemeInkSaver => 'インク節約';
 
   @override
   String get cardExportThemeMonochrome => '白黒';
@@ -3637,12 +3642,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardExportProThemeLocked => 'Proで使えるデザインです';
-
-  @override
-  String get cardExportWatermarkNotice => 'Freeでは下にelumのロゴ帯が入ります';
-
-  @override
-  String get cardExportPreviewSection => 'プレビュー';
 
   @override
   String get cardExportMissingPicture => 'まだ絵がないカードはタイトルだけが入ります';
@@ -3673,16 +3672,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardExportNoneSelected => '保存するカードを1枚以上選んでください';
 
   @override
-  String cardExportSaveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '保存する($count枚)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String cardExportSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3693,6 +3682,25 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ダウンロード ($count枚)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardExportShare => '共有';
+
+  @override
+  String get cardExportShareFailed => '共有できませんでした';
+
+  @override
+  String get cardExportRevertPreview => '元に戻す';
+
+  @override
   String get cardExportSaveDenied => '写真に保存するには、設定で写真の追加を許可してください';
 
   @override
@@ -3700,9 +3708,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardExportOpenSettings => '設定を開く';
-
-  @override
-  String get cardExportPreviewToggleHint => 'タップで入れる・外す';
 
   @override
   String get printBrandTagline => '毎日をいっしょに | elum 行動カード';
@@ -3718,9 +3723,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get cardExportStyleSection => 'デザイン';
-
-  @override
   String get cardExportOrientationRow => '用紙の向き';
 
   @override
@@ -3731,18 +3733,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardExportPerPageRow => '1枚に';
-
-  @override
-  String get cardExportCardSizeRow => 'カードの大きさ';
-
-  @override
-  String get cardExportCardSizeFit => 'いっぱいに';
-
-  @override
-  String get cardExportCardSizeMedium => 'ふつう';
-
-  @override
-  String get cardExportCardSizeSmall => '小さく';
 
   @override
   String get cardExportProLayoutLocked => 'Proで使える形式です';
@@ -4474,7 +4464,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineScheduleWeekendOnly => '週末';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => '、';
 
   @override
   String get routineSchedulePaused => 'くり返しお休み中';
@@ -4729,6 +4719,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get memoryRuleDelete => '削除';
 
   @override
+  String get routineMemoryDeleteRuleConfirmTitle => 'このルールを削除しますか？';
+
+  @override
   String get memoryRuleEdit => '編集';
 
   @override
@@ -4782,11 +4775,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get memoryObsDone => '次の日課からこのように作ります';
-
-  @override
-  String memoryObsMore(int count) {
-    return 'AIメモリーでさらに$count個見る';
-  }
 
   @override
   String memoryAppliedPill(int count) {
@@ -4845,7 +4833,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proOnlyFreeAlternativeCardSplit => '今はカードを自分で足して分けられます';
 
   @override
-  String get proOnlyFreeAlternativeCardExport => '今は基本のデザインで印刷できます';
+  String get proOnlyFreeAlternativeCardExport => '今は基本のデザインで保存できます';
 
   @override
   String get proTeaserWeeklyReportBenefit => '1週間でできた日課を1枚にまとめて送れます';
@@ -5153,12 +5141,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get proTeaserRoutineMemoryTitle => 'Elumiに合ったやり方を覚えます';
-
-  @override
-  String get proTeaserCardThemeTitle => '印刷用カードをもっとかわいく受け取れます';
-
-  @override
-  String get proTeaserCardLayoutTitle => '印刷用カードを好きな形で受け取れます';
 
   @override
   String get proTeaserCardLayoutBenefit =>

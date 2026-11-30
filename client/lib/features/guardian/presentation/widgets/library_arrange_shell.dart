@@ -97,9 +97,10 @@ class _LibraryArrangeShellState extends State<LibraryArrangeShell>
           child: widget.child,
         ),
         if (widget.isArranging && widget.isRemovable)
+          // 원 자리는 그대로 (위 -4, 왼쪽 2), 누름 여백만큼 바깥으로
           Positioned(
-            top: -4.h,
-            left: 2.w,
+            top: -4.h - ArrangeRemoveBadge.touchPadding.w,
+            left: (2 - ArrangeRemoveBadge.touchPadding).w,
             child: ArrangeRemoveBadge(
               onTap: widget.onRemove,
               semanticLabel: context.l10n.libraryArrangeRemove,
