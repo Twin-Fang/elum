@@ -6,6 +6,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/app_shake.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../guardian/domain/routine_template.dart';
@@ -41,6 +42,9 @@ class _TalkEditSheetState extends ConsumerState<_TalkEditSheet> {
   late final _noteController = TextEditingController(text: widget.post.note);
   late RoutineTemplateCategory? _category = widget.post.category;
   bool _isSaving = false;
+
+  /// 분류 없이 저장을 누른 횟수 (분류 칩을 흔들어 고를 곳을 알림)
+  int _missingCategoryCount = 0;
 
   @override
   void dispose() {
@@ -103,10 +107,13 @@ class _TalkEditSheetState extends ConsumerState<_TalkEditSheet> {
             label: l10n.talkCategoryTitle,
             labelStyle: context.typo.talkShareSectionLabel,
             labelToChildSpacing: TalkFormSection.labelToChoicesSpacing,
-            child: TalkCategoryPicker(
-              selectedCategory: _category,
-              isEnabled: !_isSaving,
-              onSelected: (category) => setState(() => _category = category),
+            child: AppShake(
+              trigger: _missingCategoryCount,
+              child: TalkCategoryPicker(
+                selectedCategory: _category,
+                isEnabled: !_isSaving,
+                onSelected: (category) => setState(() => _category = category),
+              ),
             ),
           ),
           SizedBox(height: _sectionsToButton.h),
@@ -115,6 +122,7 @@ class _TalkEditSheetState extends ConsumerState<_TalkEditSheet> {
             labelStyle: context.typo.sheetActionLabel,
             loading: _isSaving,
             onPressed: _category == null ? null : _save,
+            onPressedWhileDisabled: () => setState(() => _missingCategoryCount++),
           ),
         ],
       ),

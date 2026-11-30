@@ -367,6 +367,8 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
       bottomButton: ElumButton(
         label: context.l10n.inviteEnterStartButton,
         onPressed: _canSubmit ? _submit : null,
+        // 여섯 칸을 다 채우기 전에 누름: 칸으로 커서 (링크로 받은 코드는 고칠 수 없어 그대로)
+        onPressedWhileDisabled: _sending || _locked || _fromLink ? null : _openKeyboard,
       ),
       // 링크로 받은 코드를 거두고 직접 입력으로 바꾸는 길
       belowButton: _fromLink
@@ -380,8 +382,9 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // 머리 영역 높이를 못 박아 여섯 칸이 시안 자리(y=339)에 온다 (연결 암호 넣기와 같다)
-            SizedBox(
-              height: _headerRegionHeight.h,
+            // 큰 글자에서 안내가 길어지면 늘어남 (기본 크기 자리는 그대로)
+            ConstrainedBox(
+              constraints: BoxConstraints(minHeight: _headerRegionHeight.h),
               child: ElumHeader(
                 title: context.l10n.inviteEnterTitle,
                 titleY: _isOpenedFromSettings ? _settingsTitleY : null,

@@ -2249,9 +2249,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myCreditTitle => 'My credits';
 
   @override
-  String get planFreeBadge => 'FREE';
-
-  @override
   String get myCreditKindPeriodicWeek => 'Weekly';
 
   @override
@@ -2724,7 +2721,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianNicknameEditLabel => 'Change nickname';
 
   @override
-  String get guardianNicknameSheetTitle => 'Change my name';
+  String get guardianNicknameSheetTitle => 'Change nickname';
 
   @override
   String get guardianNicknameSheetDescription =>
@@ -2872,26 +2869,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exampleCategoryMorningEvening => 'Morning & evening';
 
   @override
-  String get exampleCategoryMorningEveningHint => 'Washing, dressing, bedtime';
-
-  @override
   String get exampleCategorySchoolStudy => 'School & study';
-
-  @override
-  String get exampleCategorySchoolStudyHint =>
-      'Getting ready for school, homework';
 
   @override
   String get exampleCategoryHouseSelf => 'Chores & doing it myself';
 
   @override
-  String get exampleCategoryHouseSelfHint => 'Tidying up, setting the table';
-
-  @override
   String get exampleCategoryOutside => 'Out and about';
-
-  @override
-  String get exampleCategoryOutsideHint => 'Taking the bus, shopping';
 
   @override
   String get exampleRoutinesFailed => 'Couldn\'t add the example routines';
@@ -5520,15 +5504,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planBenefitCardSplit => 'Splits one card into smaller ones';
 
   @override
-  String get creditTopUpTitleExhausted =>
-      '🎟️ You\'ve used this week\'s credits';
+  String get creditTopUpTitleExhausted => 'You\'ve used this week\'s credits';
 
   @override
   String get creditTopUpTitleExhaustedMonth =>
-      '🎟️ You\'ve used this month\'s credits';
+      'You\'ve used this month\'s credits';
 
   @override
-  String get creditTopUpTitleShort => '🎟️ You\'re a little short on credits';
+  String get creditTopUpTitleShort => 'You\'re a little short on credits';
 
   @override
   String creditTopUpRefillAt(String reset) {
@@ -5606,14 +5589,14 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '🎟️ You got $count credits',
-      one: '🎟️ You got $count credit',
+      other: 'You got $count credits',
+      one: 'You got $count credit',
     );
     return '$_temp0';
   }
 
   @override
-  String get creditRewardTitleNoCount => '🎟️ You got credits';
+  String get creditRewardTitleNoCount => 'You got credits';
 
   @override
   String get creditRewardReason => 'For watching the whole ad';
@@ -5631,7 +5614,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lowCreditNoticeAction => 'Watch ad';
 
   @override
-  String get creditGuideTitle => '🎟️ How credits work';
+  String get creditGuideTitle => 'How credits work';
 
   @override
   String get creditGuideBasis => 'Based on your plan';
@@ -6375,6 +6358,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => 'Order changed';
+
+  @override
+  String get onboardingNameRequiredToast => 'Enter a name for Elumi';
+
+  @override
+  String get onboardingChooseOneToast => 'Choose one';
+
+  @override
+  String get onboardingExampleChooseOrSkipToast =>
+      'Choose at least one, or tap Skip';
+
+  @override
+  String get consentRequiredToast => 'Please agree to all required items';
+
+  @override
+  String get talkShareMissingPhotoChoice =>
+      'Choose Blur or Keep for each photo card';
+
+  @override
+  String get talkShareMissingTitle => 'Enter a routine title';
+
+  @override
+  String get talkShareMissingCategory => 'Choose a category';
+
+  @override
+  String get feedbackEmptyToast => 'Write your feedback first';
+
+  @override
+  String get guardianNicknameEmptyHint => 'Enter a new nickname';
+
+  @override
+  String get guardianNicknameUnchangedHint =>
+      'That\'s your current nickname. Enter a new one';
 
   @override
   String cardSheetFieldCounter(int count, int max) {

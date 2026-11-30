@@ -13,11 +13,15 @@ class TalkShareBottomButton extends StatelessWidget {
     required this.label,
     required this.isLoading,
     required this.onPressed,
+    this.onPressedWhileDisabled,
   });
 
   final String label;
   final bool isLoading;
   final VoidCallback? onPressed;
+
+  /// 꺼진 버튼을 눌렀을 때 (무엇이 빠졌는지 알림)
+  final VoidCallback? onPressedWhileDisabled;
 
   /// 그라데이션 윗변 > 버튼 · 홈 표시줄 위 버튼 아래 (화면 아래 버튼 띠 표준, ElumScaffold 와 같음)
   static const _fadeAboveButton = ElumScaffold.bottomFadeHeight;
@@ -48,7 +52,12 @@ class TalkShareBottomButton extends StatelessWidget {
           colors: [background.withValues(alpha: 0), background],
         ),
       ),
-      child: ElumButton(label: label, loading: isLoading, onPressed: onPressed),
+      child: ElumButton(
+        label: label,
+        loading: isLoading,
+        onPressed: onPressed,
+        onPressedWhileDisabled: onPressedWhileDisabled,
+      ),
     );
   }
 }

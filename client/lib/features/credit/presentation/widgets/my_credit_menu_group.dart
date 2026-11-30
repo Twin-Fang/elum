@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/widgets/settings_group.dart';
@@ -13,7 +14,7 @@ import '../../application/credit_cost_guide_entry.dart';
 import '../../domain/credit_summary.dart';
 
 /// 내 크레딧 맨 아래 보조 동작 묶음: 사용 내역 > 쓰는 법 > (스토어 연결 시) 프로모션 코드 입력 > 구매 복원
-/// 꾸러미 결제 중이면 줄을 모두 막음. 코드 입력·복원은 판매 스위치와 무관 (#1132)
+/// 줄마다 설정 줄과 같은 3D 그림. 꾸러미 결제 중이면 줄을 모두 막음. 코드 입력·복원은 판매 스위치와 무관 (#1132)
 class MyCreditMenuGroup extends ConsumerWidget {
   const MyCreditMenuGroup({super.key, required this.summary});
 
@@ -31,22 +32,26 @@ class MyCreditMenuGroup extends ConsumerWidget {
         SettingsTile(
           isInCard: true,
           label: l10n.creditHistoryTitle,
+          leadingIllustrationAsset: AppAssets.featureIconWeeklyReport,
           onTap: unlessBusy(() => context.push(Routes.guardianCreditHistory)),
         ),
         SettingsTile(
           isInCard: true,
           label: l10n.myCreditGuideLink,
+          leadingIllustrationAsset: AppAssets.featureIconHelp,
           onTap: unlessBusy(() => showCreditCostGuide(context, ref, summary)),
         ),
         if (isStoreConnected) ...[
           SettingsTile(
             isInCard: true,
             label: l10n.planRedeemCode,
+          leadingIllustrationAsset: AppAssets.creditTicketBonus,
             onTap: unlessBusy(() => openStoreCodeRedemption(context, ref)),
           ),
           SettingsTile(
             isInCard: true,
             label: l10n.planRestore,
+          leadingIllustrationAsset: AppAssets.creditTicketPurchased,
             onTap: unlessBusy(() => restorePlanPurchases(context, ref)),
           ),
         ],

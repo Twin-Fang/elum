@@ -20,6 +20,7 @@ class ElumMultilineTextField extends StatelessWidget {
     this.contentInset,
     this.textColor,
     this.hintColor,
+    this.focusNode,
   });
 
   final TextEditingController controller;
@@ -46,6 +47,9 @@ class ElumMultilineTextField extends StatelessWidget {
   final Color? textColor;
   final Color? hintColor;
 
+  /// 꺼진 버튼을 눌렀을 때 이 칸으로 커서를 보낼 때 넘긴다
+  final FocusNode? focusNode;
+
   static const defaultMinLines = 8;
 
   @override
@@ -65,6 +69,7 @@ class ElumMultilineTextField extends StatelessWidget {
 
     return TextField(
       controller: controller,
+      focusNode: focusNode,
       enabled: enabled,
       onChanged: onChanged,
       minLines: minLines,
@@ -76,7 +81,7 @@ class ElumMultilineTextField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: textStyle.copyWith(
-          color: hintColor ?? colors.textPlaceholder,
+          color: hintColor ?? colors.textFieldHint,
         ),
         filled: true,
         fillColor: colors.surface,

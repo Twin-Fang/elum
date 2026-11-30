@@ -145,8 +145,8 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
         failure,
         fallback: context.l10n.linkStatusLoadFailedFallback,
         fallbackCode: 'E-LINK-STATUS',
+        // 화면 한 장 실패: 다른 하위 화면과 같은 그림 + 주 버튼 모양 (작은 줄 모양은 구역 안 실패용)
         onRetry: () => ref.invalidate(linkStatusProvider),
-        compact: true,
       ),
     );
   }

@@ -38,14 +38,13 @@ class NotificationSettingsScreen extends ConsumerWidget {
               // 띠는 꺼짐 동안만 보이지만, 설정 앱에서 돌아올 때 다시 확인하려고 항상 붙여 둔다
               const DeviceNotificationPermissionBanner(),
               if (isPermissionOff) SizedBox(height: _bannerBottomGap.h),
-              // 기기 알림 꺼짐: 스위치가 효과 없으므로 전부 꺼진 모양으로 흐리게, 조작 막음 (저장값은 유지)
+              // 기기 알림 꺼짐: 저장해 둔 값은 그대로 보이고 흐리게, 조작 막음
               Opacity(
                 opacity: isPermissionOff ? _lockedOpacity : 1,
                 child: IgnorePointer(
                   ignoring: isPermissionOff,
                   child: NotificationSettingRows(
                     settings: settings,
-                    isShownAllOff: isPermissionOff,
                   ),
                 ),
               ),

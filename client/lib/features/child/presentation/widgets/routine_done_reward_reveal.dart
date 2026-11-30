@@ -42,7 +42,8 @@ class RoutineDoneRewardReveal extends StatelessWidget {
           SizedBox(height: space.xs),
           Text(
             context.l10n.routineDoneRewardCaption,
-            style: context.typo.caption.copyWith(color: colors.rewardButton),
+            // 보상 이름(subtitle) 바로 위 말머리: 이룸이가 읽을 수 있는 크기 (작은 caption 은 묻힘)
+            style: context.typo.body.copyWith(color: colors.rewardButton),
           ),
           SizedBox(height: space.xs),
           Text(

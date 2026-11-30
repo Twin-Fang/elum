@@ -169,7 +169,6 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
           message: context.l10n.elumiInfoNotFound,
           errorCode: 'E-ELUMI-LOAD',
           onRetry: () => ref.invalidate(memberProvider),
-          compact: true,
         ),
       );
     }

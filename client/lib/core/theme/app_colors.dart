@@ -42,6 +42,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.textPrimary,
     required this.textSecondary,
     required this.textPlaceholder,
+    required this.textFieldHint,
     required this.border,
     required this.chipLabel,
     required this.pinDotEmpty,
@@ -49,6 +50,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.buttonEnabledText,
     required this.buttonDisabled,
     required this.buttonDisabledText,
+    required this.buttonDisabledBorder,
     required this.buttonNeutral,
     required this.buttonNeutralText,
     required this.sheetHandle,
@@ -121,8 +123,6 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.creditPackTileCream,
     required this.creditPackPopularBorder,
     required this.creditPackDiscountFill,
-    required this.proPlanFreeBadgeFill,
-    required this.proPlanFreeBadgeText,
     required this.catSelectedFill,
     required this.catSelectedBorder,
     required this.brandPeach,
@@ -369,6 +369,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color textSecondary;
   final Color textPlaceholder;
 
+  /// 입력칸 안내 글 (placeholder). 테두리·자르는 선 같은 옅은 회색은 [textPlaceholder]
+  final Color textFieldHint;
+
   /// 기본 테두리 (1px)
   final Color border;
 
@@ -383,6 +386,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color buttonEnabledText;
   final Color buttonDisabled;
   final Color buttonDisabledText;
+
+  /// 꺼진 주 버튼 테두리
+  final Color buttonDisabledBorder;
 
   // 보조 버튼 — 누를 수 있지만 권하지는 않는 쪽(확인 시트의 '취소' 등).
   // buttonDisabled를 쓰면 "못 누르는 버튼"으로 읽혀 취소가 막힌 것처럼 보인다.
@@ -572,9 +578,7 @@ class AppColors extends ThemeExtension<AppColors> {
   // 크레딧 꾸러미 할인율 알약 바탕
   final Color creditPackDiscountFill;
   // FREE 배지 바탕 (민트)
-  final Color proPlanFreeBadgeFill;
   // FREE 배지 점 · 글자
-  final Color proPlanFreeBadgeText;
   final Color catSelectedFill;
   final Color catSelectedBorder;
 
@@ -1346,13 +1350,18 @@ class AppColors extends ThemeExtension<AppColors> {
     textPrimary: Color(0xFF242634),
     textSecondary: Color(0xFF898B98),
     textPlaceholder: Color(0xFFDADADA),
+    // 입력칸 안내 글: 흰 칸 위에서 읽히는 진하기 (예전 DADADA 는 거의 안 보임, 본문 회색 898B98 보다 옅게, ux-standard §3)
+    textFieldHint: Color(0xFFAEB0B7),
     border: Color(0xFFEFEFEF),
     chipLabel: Color(0xFF000000),
     pinDotEmpty: Color(0xFFCDC8C3),
     buttonEnabled: Color(0xFF242634),
     buttonEnabledText: Color(0xFFFFFFFF),
-    buttonDisabled: Color(0xFF818393),
-    buttonDisabledText: Color(0x80FFFFFF), // rgba(255,255,255,0.5)
+    // 꺼진 주 버튼: 바탕색 판 + 테두리 + 읽히는 회색 글 (글/판 대비 3.4:1, 예전 남회색 판 + 반투명 흰 글은 탁하고 1.9:1)
+    // 테두리만 있는 모양으로 꺼진 주 버튼과 채운 보조 버튼(buttonNeutral, 진한 글)을 구분
+    buttonDisabled: Color(0xFFF7F2EF),
+    buttonDisabledText: Color(0xFF818393),
+    buttonDisabledBorder: Color(0xFFD9D3CF),
     buttonNeutral: Color(0xFFEEE9E6),
     buttonNeutralText: Color(0xFF242634),
     // Figma 980:5146 `Frame 34` (시트 상단) 실측
@@ -1429,8 +1438,6 @@ class AppColors extends ThemeExtension<AppColors> {
     creditPackTileCream: Color(0xFFFFF7DA),
     creditPackPopularBorder: Color(0xFFEB9B73),
     creditPackDiscountFill: Color(0xFFFF8B22),
-    proPlanFreeBadgeFill: Color(0xFFE3F8F3),
-    proPlanFreeBadgeText: Color(0xFF3FB7C9),
     catSelectedFill: Color(0xFFCED8FF),
     catSelectedBorder: Color(0xFF9CADF1),
     brandPeach: Color(0xFFFFC9BB),
@@ -1684,6 +1691,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? textPrimary,
     Color? textSecondary,
     Color? textPlaceholder,
+    Color? textFieldHint,
     Color? border,
     Color? chipLabel,
     Color? pinDotEmpty,
@@ -1691,6 +1699,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? buttonEnabledText,
     Color? buttonDisabled,
     Color? buttonDisabledText,
+    Color? buttonDisabledBorder,
     Color? buttonNeutral,
     Color? buttonNeutralText,
     Color? sheetHandle,
@@ -1763,8 +1772,6 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? creditPackTileCream,
     Color? creditPackPopularBorder,
     Color? creditPackDiscountFill,
-    Color? proPlanFreeBadgeFill,
-    Color? proPlanFreeBadgeText,
     Color? catSelectedFill,
     Color? catSelectedBorder,
     Color? brandPeach,
@@ -2006,6 +2013,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
       textPlaceholder: textPlaceholder ?? this.textPlaceholder,
+      textFieldHint: textFieldHint ?? this.textFieldHint,
       border: border ?? this.border,
       chipLabel: chipLabel ?? this.chipLabel,
       pinDotEmpty: pinDotEmpty ?? this.pinDotEmpty,
@@ -2013,6 +2021,7 @@ class AppColors extends ThemeExtension<AppColors> {
       buttonEnabledText: buttonEnabledText ?? this.buttonEnabledText,
       buttonDisabled: buttonDisabled ?? this.buttonDisabled,
       buttonDisabledText: buttonDisabledText ?? this.buttonDisabledText,
+      buttonDisabledBorder: buttonDisabledBorder ?? this.buttonDisabledBorder,
       buttonNeutral: buttonNeutral ?? this.buttonNeutral,
       buttonNeutralText: buttonNeutralText ?? this.buttonNeutralText,
       sheetHandle: sheetHandle ?? this.sheetHandle,
@@ -2085,8 +2094,6 @@ class AppColors extends ThemeExtension<AppColors> {
       creditPackTileCream: creditPackTileCream ?? this.creditPackTileCream,
       creditPackPopularBorder: creditPackPopularBorder ?? this.creditPackPopularBorder,
       creditPackDiscountFill: creditPackDiscountFill ?? this.creditPackDiscountFill,
-      proPlanFreeBadgeFill: proPlanFreeBadgeFill ?? this.proPlanFreeBadgeFill,
-      proPlanFreeBadgeText: proPlanFreeBadgeText ?? this.proPlanFreeBadgeText,
       catSelectedFill: catSelectedFill ?? this.catSelectedFill,
       catSelectedBorder: catSelectedBorder ?? this.catSelectedBorder,
       brandPeach: brandPeach ?? this.brandPeach,
@@ -2336,6 +2343,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       textPlaceholder: Color.lerp(textPlaceholder, other.textPlaceholder, t)!,
+      textFieldHint: Color.lerp(textFieldHint, other.textFieldHint, t)!,
       border: Color.lerp(border, other.border, t)!,
       chipLabel: Color.lerp(chipLabel, other.chipLabel, t)!,
       pinDotEmpty: Color.lerp(pinDotEmpty, other.pinDotEmpty, t)!,
@@ -2346,6 +2354,7 @@ class AppColors extends ThemeExtension<AppColors> {
         t,
       )!,
       buttonDisabled: Color.lerp(buttonDisabled, other.buttonDisabled, t)!,
+      buttonDisabledBorder: Color.lerp(buttonDisabledBorder, other.buttonDisabledBorder, t)!,
       buttonDisabledText: Color.lerp(
         buttonDisabledText,
         other.buttonDisabledText,
@@ -2455,8 +2464,6 @@ class AppColors extends ThemeExtension<AppColors> {
       creditPackTileCream: Color.lerp(creditPackTileCream, other.creditPackTileCream, t)!,
       creditPackPopularBorder: Color.lerp(creditPackPopularBorder, other.creditPackPopularBorder, t)!,
       creditPackDiscountFill: Color.lerp(creditPackDiscountFill, other.creditPackDiscountFill, t)!,
-      proPlanFreeBadgeFill: Color.lerp(proPlanFreeBadgeFill, other.proPlanFreeBadgeFill, t)!,
-      proPlanFreeBadgeText: Color.lerp(proPlanFreeBadgeText, other.proPlanFreeBadgeText, t)!,
       catSelectedFill: Color.lerp(catSelectedFill, other.catSelectedFill, t)!,
       catSelectedBorder: Color.lerp(
         catSelectedBorder,

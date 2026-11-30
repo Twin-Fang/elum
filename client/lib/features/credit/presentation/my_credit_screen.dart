@@ -12,8 +12,8 @@ import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
-import '../../../core/widgets/free_badge.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../subscription/application/plan_status_providers.dart';
 import '../../member/application/plan_access.dart';
 import '../../subscription/application/credit_pack_catalog.dart';
 import '../../subscription/application/credit_purchase_notifier.dart';
@@ -98,7 +98,8 @@ class _Body extends ConsumerWidget {
           // 제목은 가운데 제목 줄, 요금제 배지만 오른쪽 위
           Align(
             alignment: Alignment.centerRight,
-            child: access.isPro ? const ProBadge() : const FreeBadge(),
+            // 홈 · 내 정보와 같은 요금제 칩 하나
+            child: PlanTierChip(tier: planTierOf(ref.watch(planStatusProvider))),
           ),
           SizedBox(height: context.space.xs.h),
           stagger(0, MyCreditBalanceCard(summary: summary)),

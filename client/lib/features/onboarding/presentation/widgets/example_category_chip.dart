@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/elum_check_circle.dart';
+import '../../../../core/widgets/kept_text.dart';
 import '../../../../shared/models/routine_example_category.dart';
 
 /// 예시 분류 선택 항목 (#803): 분류 아이콘 + 분류 이름 + 한 줄 예
@@ -63,22 +65,16 @@ class ExampleCategoryChip extends StatelessWidget {
                 SizedBox.square(dimension: _iconSize.w),
           ),
           SizedBox(width: _iconToText.w),
+          // 분류 이름 하나 (그림 방식 카드와 같은 굵은 이름, 예시 줄 없이)
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  category.label,
-                  style: typo.body.copyWith(color: colors.chipLabel),
-                ),
-                Text(
-                  category.hint,
-                  style: typo.caption.copyWith(color: colors.textSecondary),
-                ),
-              ],
+            child: KeptText(
+              category.label,
+              style: typo.cardTitle.copyWith(color: colors.chipLabel),
             ),
           ),
+          SizedBox(width: _iconToText.w),
+          // 고른 것: 진한 테두리 + 채운 체크 (여러 개 고르기, 그림 방식 목록과 같은 표시)
+          ElumCheckCircle(isChecked: isSelected),
         ],
       ),
     );
