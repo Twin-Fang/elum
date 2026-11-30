@@ -243,33 +243,35 @@ class RoutineFlowScaffold extends ConsumerWidget {
                               : null,
                         ),
                     // 버튼 띠가 있으면 본문이 띠 위 16 그라데이션 밑으로 흐려지며 지나감 (ElumScaffold 와 같은 띠, design-language §4-9)
-                    // 키보드가 열리면 띠가 화면 가운데로 올라와 흐림이 오로라 위에 가로 줄로 남아서 뺌
+                    // 키보드가 열리면 띠가 화면 가운데로 올라와 흐림이 오로라 위에 가로 줄로 남아서 흐림만 뺌
+                    // 본문은 늘 같은 Stack 안에 둠 (키보드 상태로 위젯 종류가 바뀌면 입력칸이 다시 만들어져 키보드 연결이 끊김)
                     Expanded(
-                      child: bottomButton == null || MediaQuery.viewInsetsOf(context).bottom > 0
+                      child: bottomButton == null
                           ? child
                           : Stack(
                               children: [
                                 Positioned.fill(child: child),
-                                Positioned(
-                                  left: 0,
-                                  right: 0,
-                                  bottom: 0,
-                                  height: ElumScaffold.bottomFadeHeight.h,
-                                  child: IgnorePointer(
-                                    child: DecoratedBox(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: [
-                                            context.colors.background.withValues(alpha: 0),
-                                            context.colors.background,
-                                          ],
+                                if (MediaQuery.viewInsetsOf(context).bottom <= 0)
+                                  Positioned(
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 0,
+                                    height: ElumScaffold.bottomFadeHeight.h,
+                                    child: IgnorePointer(
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            begin: Alignment.topCenter,
+                                            end: Alignment.bottomCenter,
+                                            colors: [
+                                              context.colors.background.withValues(alpha: 0),
+                                              context.colors.background,
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
                               ],
                             ),
                     ),
