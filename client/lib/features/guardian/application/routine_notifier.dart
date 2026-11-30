@@ -174,6 +174,13 @@ class RoutineFlowNotifier extends Notifier<RoutineFlowState>
   /// 로그로 남겨야 재발을 눈치챌 수 있다 — 조용히 막기만 하면 원인이 묻힌다.
   var _blockedCalls = 0;
 
+  /// 살아 있는 카드 생성 수 (요청 + 시간 초과 뒤 재확인이 끝나기 전까지). 재시도로 겹칠 수 있어 개수로 센다
+  var _creationInFlightCount = 0;
+
+  /// 카드 생성 요청이나 그 재확인이 아직 살아 있는가: 로딩 화면이 이 동안은 에러를 띄우지 않고 기다린다.
+  /// 요청은 응답 제한 시간과 재확인 최대 시간으로 끝나므로 무한히 기다리지 않는다
+  bool get isCreatingRoutine => _creationInFlightCount > 0;
+
   /// [RoutineFlowState.idempotencyKey]를 발급할 때의 요청 내용.
   ///
   /// 내용이 같으면 재시도라 같은 키, 다르면(되돌아가 입력·답·보상을 고쳤다) 새 요청이라
@@ -199,7 +206,17 @@ class RoutineFlowNotifier extends Notifier<RoutineFlowState>
     AppLogger.info(
       '[cost] card generation started : POST /api/routines (AI call, billed)',
     );
-    return _generating = _createRoutine();
+    return _generating = _runCreation();
+  }
+
+  /// 생성 한 번: 살아 있는 동안 [isCreatingRoutine] 을 켬 (성공·실패 공통)
+  Future<void> _runCreation() async {
+    _creationInFlightCount++;
+    try {
+      await _createRoutine();
+    } finally {
+      _creationInFlightCount--;
+    }
   }
 
   /// 카드 생성 실패 후 다시 시도한다. **로컬 가짜 일과를 만들지 않으므로**,
@@ -405,7 +422,7 @@ class RoutineFlowNotifier extends Notifier<RoutineFlowState>
     state = RoutineFlowState(step: RoutineFlowStep.review, routine: routine);
   }
 
-  /// 로딩 화면이 정한 시간 안에 결과가 오지 않았다.
+  /// 로딩 화면이 정한 시간 안에 결과가 오지 않았다 (살아 있는 카드 생성이 없을 때만 부름).
   ///
   /// 요청 자체를 취소하지는 않는다 — 이미 나간 AI 요청은 되돌릴 수 없다.
   /// 다만 사용자를 더 붙잡지 않고 에러 코드와 재시도를 보여준다.
