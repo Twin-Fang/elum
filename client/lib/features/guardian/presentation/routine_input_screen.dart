@@ -12,6 +12,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_dialog.dart';
+import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/keep_visible_while_typing.dart';
 import '../../../core/widgets/min_tap_target.dart';
 import '../application/routine_notifier.dart';
@@ -153,7 +154,9 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
         ],
       ),
       // 내용은 스크롤 칸 안, 버튼 줄은 그 아래 따로 (버튼이 내용을 덮지 않음)
-      child: SingleChildScrollView(
+      // 키보드로 본문이 줄어 올라간 글이 상단바 밑에서 싹둑 잘려 보이지 않게 윗변을 흐림
+      child: FadedScrollView(
+        shouldFadeTop: true,
         child: Column(
           children: [
             // 단계 그림 자리: 보상·추가 질문과 같은 높이 (상단바 111 아래)

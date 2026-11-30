@@ -1957,6 +1957,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Removed cards only go away when you tap Save';
 
   @override
+  String get routineLeaveEditOrderMessage =>
+      'The new order only applies when you tap Save';
+
+  @override
+  String get routineLeaveEditCardAndOrderMessage =>
+      'Removed cards and the new order only apply when you tap Save';
+
+  @override
   String get routineTileRewardLabel => 'When done';
 
   @override
@@ -6373,9 +6381,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => 'Order changed';
-
-  @override
-  String get onboardingNameRequiredToast => 'Enter a name for Elumi';
 
   @override
   String get onboardingChooseOneToast => 'Choose one';

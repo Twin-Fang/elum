@@ -3377,6 +3377,18 @@ abstract class AppLocalizations {
   /// **'뺀 카드는 저장하기를 눌러야 빠져요'**
   String get routineLeaveEditMessage;
 
+  /// 저장한 일과를 고치다 나가는 팝업 설명: 카드는 안 빼고 순서만 바꿨을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'바꾼 순서는 저장하기를 눌러야 반영돼요'**
+  String get routineLeaveEditOrderMessage;
+
+  /// 저장한 일과를 고치다 나가는 팝업 설명: 카드를 빼고 순서도 바꿨을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'뺀 카드와 바꾼 순서는 저장하기를 눌러야 반영돼요'**
+  String get routineLeaveEditCardAndOrderMessage;
+
   /// 일과 줄 아래 보상 글자 앞의 이름표
   ///
   /// In ko, this message translates to:
@@ -10336,12 +10348,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'순서를 바꿨어요'**
   String get cardReviewReorderChangedToast;
-
-  /// #1556 2차 다듬기
-  ///
-  /// In ko, this message translates to:
-  /// **'이룸이를 부를 이름을 적어 주세요'**
-  String get onboardingNameRequiredToast;
 
   /// #1556 2차 다듬기
   ///

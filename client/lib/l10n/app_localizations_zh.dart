@@ -1835,6 +1835,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineLeaveEditMessage => '删掉的卡片要点保存才会移除';
 
   @override
+  String get routineLeaveEditOrderMessage => '调整的顺序要点保存才会生效';
+
+  @override
+  String get routineLeaveEditCardAndOrderMessage => '删掉的卡片和调整的顺序要点保存才会生效';
+
+  @override
   String get routineTileRewardLabel => '完成时';
 
   @override
@@ -5979,9 +5985,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => '已调整顺序';
-
-  @override
-  String get onboardingNameRequiredToast => '请输入Elumi的称呼';
 
   @override
   String get onboardingChooseOneToast => '请选择一项';

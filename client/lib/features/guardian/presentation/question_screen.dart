@@ -13,6 +13,7 @@ import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/faded_scroll_view.dart';
 import 'widgets/routine_flow_next_button.dart';
 import '../../../shared/models/routine.dart';
 import '../application/routine_notifier.dart';
@@ -115,7 +116,9 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
       ),
       // 누르기 전에 쓸 크레딧 · 남은 크레딧 (모자라면 생성 화면이 크레딧 더 받기 시트로 이어 줌)
       belowButton: const RoutineCreateCostLine(),
-      child: SingleChildScrollView(
+      // 키보드로 본문이 줄어 올라간 글이 상단바 밑에서 싹둑 잘려 보이지 않게 윗변을 흐림
+      child: FadedScrollView(
+        shouldFadeTop: true,
         child: Column(
           children: [
             // Figma(262:4766)는 sparkles를 y=225에 둔다. 상단바(약 111)를 뺀
