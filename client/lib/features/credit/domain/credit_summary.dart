@@ -42,7 +42,7 @@ class CreditSummary {
     this.imageRegenerateCost = 1,
     this.freeImageRegeneratesLeftToday = 0,
     this.freeImageRegenerateDailyCap = 0,
-    this.maxCardsPerRoutine = 10,
+    this.maxCardsPerRoutine = defaultMaxCardsPerRoutine,
     this.inProgress = const [],
     this.canStartRoutine = true,
     this.canGenerateImage = true,
@@ -74,6 +74,8 @@ class CreditSummary {
 
   /// 무료 다시 그리기 하루 한도 (서버 설정값, 요금제와 무관). 0 이면 모름 · 무료 없음
   final int freeImageRegenerateDailyCap;
+  /// 일과 하나의 최대 카드 수 (서버가 안 보내면 서버 기본값과 같은 10)
+  static const defaultMaxCardsPerRoutine = 10;
   final int maxCardsPerRoutine;
   final List<CreditJob> inProgress;
   final bool canStartRoutine;
@@ -121,7 +123,7 @@ class CreditSummary {
         0,
       ),
       freeImageRegenerateDailyCap: _optionalInt(json['freeImageRegenerateDailyCap'], 0),
-      maxCardsPerRoutine: _optionalInt(json['maxCardsPerRoutine'], 10),
+      maxCardsPerRoutine: _optionalInt(json['maxCardsPerRoutine'], defaultMaxCardsPerRoutine),
       inProgress: switch (json['inProgress']) {
         final List<dynamic> list => [
           for (final item in list)

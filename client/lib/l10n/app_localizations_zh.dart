@@ -378,6 +378,35 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageStyleCurrentMark => '正在使用';
 
   @override
+  String get imageStyleChangeConfirm => '换成这个方式';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => '这是正在使用的方式';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '每张图片$perImage个，每个日程最多$maxTotal个';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '图片不消耗积分';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '现在有$count个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return '现在$from，更换为$to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => '日常文字不用积分';
 
   @override
@@ -3589,25 +3618,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardExportOpen => '保存卡片';
 
   @override
-  String get cardExportFormatSection => '以什么样式保存?';
+  String get cardExportFormatSection => '样式';
 
   @override
   String get cardExportFormatRoutineSheet => '一页日常';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => '按顺序放在一张A4纸上';
-
-  @override
   String get cardExportFormatCutCards => '剪下来用的卡片';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'A4纸上带裁剪线';
-
-  @override
   String get cardExportFormatCardImages => '每张卡片单独一张';
-
-  @override
-  String get cardExportFormatCardImagesCaption => '每张卡片一张图片';
 
   @override
   String get cardExportIncludeText => '加入卡片文字';
@@ -3617,12 +3637,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardExportThemeBasic => '基本';
-
-  @override
-  String get cardExportThemeSimple => '简洁';
-
-  @override
-  String get cardExportThemeInkSaver => '省墨';
 
   @override
   String get cardExportThemeMonochrome => '黑白';
@@ -3635,12 +3649,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardExportProThemeLocked => '这是Pro可以使用的设计';
-
-  @override
-  String get cardExportWatermarkNotice => 'Free版底部会加上elum标志条';
-
-  @override
-  String get cardExportPreviewSection => '预览';
 
   @override
   String get cardExportMissingPicture => '还没有图片的卡片只放标题';
@@ -3671,16 +3679,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardExportNoneSelected => '请至少选择一张要保存的卡片';
 
   @override
-  String cardExportSaveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '保存($count张)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String cardExportSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3691,6 +3689,25 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '下载 ($count张)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardExportShare => '分享';
+
+  @override
+  String get cardExportShareFailed => '无法分享';
+
+  @override
+  String get cardExportRevertPreview => '撤销';
+
+  @override
   String get cardExportSaveDenied => '要保存到照片，请在设置中允许添加照片';
 
   @override
@@ -3698,9 +3715,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardExportOpenSettings => '打开设置';
-
-  @override
-  String get cardExportPreviewToggleHint => '点击加入或移除';
 
   @override
   String get printBrandTagline => '一起过好每一天 | elum 行为卡片';
@@ -3716,9 +3730,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cardExportStyleSection => '样式';
-
-  @override
   String get cardExportOrientationRow => '纸张方向';
 
   @override
@@ -3729,18 +3740,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardExportPerPageRow => '每页';
-
-  @override
-  String get cardExportCardSizeRow => '卡片大小';
-
-  @override
-  String get cardExportCardSizeFit => '铺满';
-
-  @override
-  String get cardExportCardSizeMedium => '中等';
-
-  @override
-  String get cardExportCardSizeSmall => '小';
 
   @override
   String get cardExportProLayoutLocked => '这是Pro可以使用的形式';
@@ -5142,12 +5141,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get proTeaserRoutineMemoryTitle => '记住适合Elumi的方式';
-
-  @override
-  String get proTeaserCardThemeTitle => '下载更好看的打印卡片';
-
-  @override
-  String get proTeaserCardLayoutTitle => '按想要的方式下载打印卡片';
 
   @override
   String get proTeaserCardLayoutBenefit => '可以选择一页多张、横向纸张或一页日常';

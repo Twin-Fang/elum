@@ -22,14 +22,10 @@ class RoutineFlowNextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final button = ElumButton(label: label, onPressed: onPressed);
-    final whileDisabled = onPressedWhileDisabled;
-    if (onPressed != null || whileDisabled == null) return button;
-    // 꺼진 ElumButton 은 누름을 받지 않아 바깥에서 받음 (모양은 꺼진 그대로)
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: whileDisabled,
-      child: button,
+    return ElumButton(
+      label: label,
+      onPressed: onPressed,
+      onPressedWhileDisabled: onPressedWhileDisabled,
     );
   }
 }

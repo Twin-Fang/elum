@@ -103,6 +103,8 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
       leave: RoutineLeave.discard,
       onBack: context.popOrHome,
       // 시안(`262:4854`)은 CTA를 y=675에 둔다 — 약관·목표와 같은 자리다.
+      // 직접 입력 칸이 키보드에 가리지 않게 본문만 줄임 (#1567)
+      shouldBodyAvoidKeyboard: true,
       // 흐름 단계 공통: 답을 고르기 전에도 숨기지 않고 꺼진 모양 (다음 길이 있다는 걸 보임, #1456)
       bottomButton: RoutineFlowNextButton(
         // 시안(262:4854) 그대로다. 보상이 앞으로 옮겨 오면서 이 버튼이

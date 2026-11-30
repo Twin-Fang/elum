@@ -9,7 +9,6 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/text/keep_words.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
-import '../../../../core/widgets/elum_check_circle.dart';
 import '../../../../shared/models/routine.dart';
 import '../../application/library_talk_import_state.dart';
 import '../../application/routine_schedule_controller.dart';
@@ -309,12 +308,11 @@ class LibrarySentBadge extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      // 원 바탕은 앱 체크와 같은 입체 민트, 바탕색 테두리로 그림과 떨어뜨림
-      foregroundDecoration: BoxDecoration(
+      decoration: BoxDecoration(
+        color: colors.checkDone,
         shape: BoxShape.circle,
         border: Border.all(color: colors.background, width: 2),
       ),
-      decoration: ElumCheckCircle.checkedDecoration(colors, size),
       // 앱 체크와 같은 에셋 (`ElumCheckCircle` 원 안 비율)
       child: Center(
         child: SvgPicture.asset(

@@ -484,12 +484,6 @@ abstract final class AppAssets {
   static const abaTileHelp = '$_images/aba_tile_help.png';
   static const abaTileReward = '$_images/aba_tile_reward.png';
 
-  // --- 3D 상태 아이콘 (#1551): 256×256 투명 PNG, 원판 + 도톰한 흰 기호. 쓰는 곳: ElumStateIcon, ElumDialog
-  static const stateSuccess = '$_images/state_success.png';
-  static const stateFailure = '$_images/state_failure.png';
-  static const stateInfo = '$_images/state_info.png';
-  static const stateDelete = '$_images/state_delete.png';
-
   // --- 3D 그림 세트 (#1407, 이미지 하네스 docs/image-harness · 루미 규칙) ---
   // 빈 상태 6 · 축하 4: 512×512 투명 PNG / 기능 아이콘 12: 256×256 투명 PNG
   // 쓰는 곳: ElumInfoCard · ElumHighlight · AppCelebration (화면 적용은 개편 단계 1~5)

@@ -2,7 +2,7 @@ import 'dart:ui' show Size;
 
 import 'package:flutter/foundation.dart';
 
-/// 카드 내보내기 형태 3가지: 일과 한 장 · 오려 쓰는 카드 · 카드 한 장씩 (#1073)
+/// 카드 내보내기 형태 3가지: 일과 한 장 · 오려 쓰는 카드 · 카드 한 장씩
 enum CardExportFormat {
   /// A4 한 장에 일과의 카드 전부 (벽에 붙이는 시각 일과표)
   routineSheet,
@@ -13,24 +13,18 @@ enum CardExportFormat {
   /// 카드마다 이미지 한 장 (사진 저장·카톡)
   cardImages;
 
-  /// 용지 방향 · 카드 크기를 고르는 형태인가 (카드 한 장씩은 카드 크기 그대로)
+  /// A4 에 놓는 모양인가 (용지 방향을 고름. 카드 한 장씩은 카드 크기 그대로)
   bool get hasPaperLayout => this != CardExportFormat.cardImages;
 }
 
-/// 카드 디자인 테마. 기본만 Free, 나머지는 Pro (`entitlements.cardExportAllThemes`)
+/// 카드 디자인 3개. 기본만 Free, 나머지는 Pro (`entitlements.cardExportAllThemes`)
 ///
-/// 그림 꾸밈이 필요한 테마(바다·우주 등)는 디자이너 에셋이 오면 값과 토큰을 함께 더한다.
+/// 모든 디자인: 흰 카드 + 테두리, 그림 칸은 바탕색 없이 테두리만 (잉크 절약은 기본이 이미 함)
 enum CardDesignTheme {
-  /// 앱 카드 그대로 (순서별 색 · 테두리)
+  /// 앱 카드 순서별 색 테두리 · 번호
   basic,
 
-  /// 장식 없이 흰 바탕 + 굵은 테두리 (집중이 어려운 이룸이용)
-  simple,
-
-  /// 흰 바탕 + 얇은 회색 테두리, 그림만 컬러 (잉크 절약)
-  inkSaver,
-
-  /// 그림까지 흑백 + 진한 선 (흑백 프린터 · 색칠 놀이). 번들 픽토그램은 변형하지 않음
+  /// 검은 선 + 그림까지 흑백 (흑백 프린터 · 색칠 놀이). 번들 픽토그램은 변형하지 않음
   monochrome,
 
   /// 그림을 줄이고 글자를 크게 (글을 읽기 시작한 이룸이)
@@ -43,9 +37,10 @@ enum CardDesignTheme {
 /// 용지 방향 (A4 세로 595×842 · 가로 842×595)
 enum PaperOrientation { portrait, landscape }
 
-/// 오려 쓰는 카드 한 쪽에 넣는 장수. 열·줄은 용지 방향에 맞춰 [bestCardGridLayout] 이 정함
+/// 오려 쓰는 카드 한 쪽에 넣는 장수 4개. 열·줄은 용지 방향에 맞춰 [bestCardGridLayout] 이 정함
+///
+/// 카드 크기는 장수로만 정함 (따로 줄이는 값은 칸 안을 비우기만 함). 8장 = 약 5cm 카드
 enum CardsPerPage {
-  one(1),
   two(2),
   four(4),
   six(6),
@@ -56,20 +51,10 @@ enum CardsPerPage {
   final int count;
 }
 
-/// 카드 크기: 칸에 맞춰 가장 크게 들어가는 크기 대비 비율 (작을수록 자를 여백이 넓음)
-enum CardSize {
-  fit(1),
-  medium(0.85),
-  small(0.7);
-
-  const CardSize(this.scale);
-
-  final double scale;
-}
-
-/// 인쇄 카드 기준 크기 (포인트, 앱 카드 333×410). 비율·카드 한 장 이미지 크기의 원본
+/// 저장 카드 기준 크기 (포인트, 폭은 앱 카드 333). 비율 · 카드 한 장 이미지 크기의 원본
+/// 높이 360: 그림 칸 4:3 아래 제목 두 줄이 차게 (앱 카드 410 그대로면 글 아래가 크게 빔)
 const printCardWidth = 333.0;
-const printCardHeight = 410.0;
+const printCardHeight = 360.0;
 
 /// 인쇄 카드 가로:세로. 어떤 배치에서도 이 비율을 지키고 크기만 바뀜
 const printCardAspectRatio = printCardWidth / printCardHeight;
@@ -85,7 +70,6 @@ class CardExportOptions {
     this.theme = CardDesignTheme.basic,
     this.orientation = PaperOrientation.portrait,
     this.cardsPerPage = CardsPerPage.six,
-    this.cardSize = CardSize.fit,
     this.shouldIncludeText = true,
     this.excludedCardIds = const {},
   });
@@ -94,7 +78,6 @@ class CardExportOptions {
   final CardDesignTheme theme;
   final PaperOrientation orientation;
   final CardsPerPage cardsPerPage;
-  final CardSize cardSize;
 
   /// 카드 문장을 넣는가 (그림만 쓰는 보호자는 끔)
   final bool shouldIncludeText;
@@ -113,7 +96,6 @@ class CardExportOptions {
     CardDesignTheme? theme,
     PaperOrientation? orientation,
     CardsPerPage? cardsPerPage,
-    CardSize? cardSize,
     bool? shouldIncludeText,
     Set<String>? excludedCardIds,
   }) => CardExportOptions(
@@ -121,7 +103,6 @@ class CardExportOptions {
     theme: theme ?? this.theme,
     orientation: orientation ?? this.orientation,
     cardsPerPage: cardsPerPage ?? this.cardsPerPage,
-    cardSize: cardSize ?? this.cardSize,
     shouldIncludeText: shouldIncludeText ?? this.shouldIncludeText,
     excludedCardIds: excludedCardIds ?? this.excludedCardIds,
   );

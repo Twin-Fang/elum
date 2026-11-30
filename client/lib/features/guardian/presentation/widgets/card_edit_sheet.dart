@@ -264,14 +264,11 @@ class _CardEditSheetState extends State<CardEditSheet>
           if (_isAdd) ..._addPictureNote(context),
           SizedBox(height: ElumSheetFrame.bodyToButton.h),
           // 꺼진 버튼도 누르면 빈 칸을 알려 줌 (버튼은 꺼짐 모양 그대로)
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _canSave || busy ? null : _pointToEmptyField,
-            child: ElumButton(
-              label: _isAdd ? l10n.cardEditAddAction : l10n.cardEditDoneAction,
-              onPressed: _canSave ? _save : null,
-              loading: busy,
-            ),
+          ElumButton(
+            label: _isAdd ? l10n.cardEditAddAction : l10n.cardEditDoneAction,
+            onPressed: _canSave ? _save : null,
+            onPressedWhileDisabled: _pointToEmptyField,
+            loading: busy,
           ),
         ],
       ),

@@ -42,8 +42,7 @@ class _PlanPaywallSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    // 바닥 시트 라우트가 안쪽 MediaQuery 의 top 을 지우므로 창 기준으로 읽음 (ElumSheetFrame 과 같음)
-    final statusBarHeight = MediaQueryData.fromView(View.of(context)).viewPadding.top;
+    final statusBarHeight = statusBarHeightOfWindow(context);
     final availableHeight = media.size.height - statusBarHeight - context.space.md.h;
     return ElumSheetSurface(
       clipBehavior: Clip.antiAlias,
