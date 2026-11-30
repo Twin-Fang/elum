@@ -270,8 +270,8 @@ class ElumScaffold extends StatelessWidget {
                     consumedTop: onBack != null
                         ? (backTop ?? _backBoxY) + _backBoxSize
                         : 0,
-                    child: hasBottomBar || isTopScrollFaded
-                        ? Stack(
+                    // 본문은 늘 같은 Stack 안에 둠 (버튼이 나타나고 사라질 때 위젯 종류가 바뀌면 안쪽 입력칸이 다시 만들어져 키보드 연결이 끊김)
+                    child: Stack(
                             children: [
                               Positioned.fill(child: child),
                               // 머리 줄 아래: 올라간 본문이 바탕색으로 흐려지며 사라짐 (누름은 본문으로 통과)
@@ -321,8 +321,7 @@ class ElumScaffold extends StatelessWidget {
                                 ),
                               ),
                             ],
-                          )
-                        : child,
+                          ),
                   ),
                 ),
               ),

@@ -14,6 +14,7 @@ import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_toast.dart';
+import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/min_tap_target.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/show_failure.dart';
@@ -273,7 +274,9 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
         label: widget.fromReview ? context.l10n.commonCancel : context.l10n.rewardLater,
         onTap: _later,
       ),
-      child: SingleChildScrollView(
+      // 키보드로 본문이 줄어 올라간 글이 상단바 밑에서 싹둑 잘려 보이지 않게 윗변을 흐림
+      child: FadedScrollView(
+        shouldFadeTop: true,
         child: Column(
           children: [
             // 단계 그림: 별 3D (반짝임 자리, 제목 높이 그대로 · 선물 그림은 아래 가이드 팁이 씀)

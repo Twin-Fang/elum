@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../l10n/l10n_context.dart';
 import '../layout/layout_context_ext.dart';
+import '../text/keep_words.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 import 'elum_overlay_toast.dart';
@@ -185,7 +187,13 @@ class _ToastContent extends StatelessWidget {
         leading,
         SizedBox(width: _leadingToMessage.w),
         Expanded(
-          child: Text(message, maxLines: _messageMaxLines, overflow: TextOverflow.ellipsis),
+          child: Text(
+            // 어절 중간에서 꺾이지 않게 (`주세 / 요`), 낭독기에는 원문
+            keepWords(message, locale: context.appLocale),
+            semanticsLabel: message,
+            maxLines: _messageMaxLines,
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
         ?action,
       ],

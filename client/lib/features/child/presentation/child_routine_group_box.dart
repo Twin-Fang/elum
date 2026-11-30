@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../shared/models/routine.dart';
 import '../application/child_home_entries.dart';
 import 'child_routine_tile.dart';
@@ -62,10 +63,8 @@ class ChildRoutineGroupBox extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(
+                    child: KeptText(
                       entry.groupName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                       style: context.typo.childDetailTitle.copyWith(
                         color: colors.chipLabel,
                       ),

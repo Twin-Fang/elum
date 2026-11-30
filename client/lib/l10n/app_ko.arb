@@ -1657,6 +1657,10 @@
 
   "routineLeaveEditMessage": "뺀 카드는 저장하기를 눌러야 빠져요",
   "@routineLeaveEditMessage": {"description": "저장한 일과를 고치다 나가는 팝업 설명"},
+  "routineLeaveEditOrderMessage": "바꾼 순서는 저장하기를 눌러야 반영돼요",
+  "@routineLeaveEditOrderMessage": {"description": "저장한 일과를 고치다 나가는 팝업 설명: 카드는 안 빼고 순서만 바꿨을 때"},
+  "routineLeaveEditCardAndOrderMessage": "뺀 카드와 바꾼 순서는 저장하기를 눌러야 반영돼요",
+  "@routineLeaveEditCardAndOrderMessage": {"description": "저장한 일과를 고치다 나가는 팝업 설명: 카드를 빼고 순서도 바꿨을 때"},
 
   "routineTileRewardLabel": "완료 시",
   "@routineTileRewardLabel": {"description": "일과 줄 아래 보상 글자 앞의 이름표"},
@@ -4232,8 +4236,6 @@
   "@routineInputReplaceWithExampleAction": {"description": "위 확인 창의 바꾸기 버튼"},
   "cardReviewReorderChangedToast": "순서를 바꿨어요",
   "@cardReviewReorderChangedToast": {"description": "카드 순서 바꾸기를 마쳤을 때 순서가 바뀌었으면 뜨는 짧은 알림 (서버 저장은 카드 저장하기가 함, #1569)"},
-  "onboardingNameRequiredToast": "이룸이를 부를 이름을 적어 주세요",
-  "@onboardingNameRequiredToast": {"description": "#1556 2차 다듬기"},
   "onboardingChooseOneToast": "하나를 골라 주세요",
   "@onboardingChooseOneToast": {"description": "#1556 2차 다듬기"},
   "onboardingExampleChooseOrSkipToast": "하나 이상 고르거나 건너뛰기를 눌러 주세요",

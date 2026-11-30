@@ -75,6 +75,15 @@ class _CardRegenerateSheetState extends ConsumerState<CardRegenerateSheet> {
     return ElumSheetFrame(
       title: isFirstPicture ? l10n.cardFirstDrawSheetTitle : l10n.cardRegenerateSheetTitle,
       description: isFirstPicture ? l10n.cardFirstDrawSheetBody : l10n.cardRedrawSheetBody,
+      // 버튼은 고정 영역: 키보드가 열려도 입력칸만 스크롤되고 버튼은 키보드 위에 남음
+      footer: ElumSheetActionRow(
+        cancelLabel: l10n.commonCancel,
+        onCancel: () => Navigator.of(context).pop(),
+        confirmLabel: isFirstPicture ? l10n.cardFirstDrawConfirm : l10n.cardRegenerateConfirm,
+        // 비용을 받는 동안만 잠깐 막음 (실패면 진행 가능)
+        onConfirm: costAsync.isLoading ? null : _onConfirmPressed,
+        isLoading: costAsync.isLoading,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -120,15 +129,8 @@ class _CardRegenerateSheetState extends ConsumerState<CardRegenerateSheet> {
                 ),
               ),
           ],
-          SizedBox(height: ElumSheetFrame.bodyToButton.h),
-          ElumSheetActionRow(
-            cancelLabel: l10n.commonCancel,
-            onCancel: () => Navigator.of(context).pop(),
-            confirmLabel: isFirstPicture ? l10n.cardFirstDrawConfirm : l10n.cardRegenerateConfirm,
-            // 비용을 받는 동안만 잠깐 막음 (실패면 진행 가능)
-            onConfirm: costAsync.isLoading ? null : _onConfirmPressed,
-            isLoading: costAsync.isLoading,
-          ),
+          // 칸 > 버튼 간격은 시트 표준 (고정 영역 위 흐림 높이만큼은 틀이 이미 비움)
+          SizedBox(height: (ElumSheetFrame.bodyToButton - ElumSheetFrame.footerFadeHeight).h),
         ],
       ),
     );

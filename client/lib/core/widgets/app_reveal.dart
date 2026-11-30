@@ -61,12 +61,12 @@ class _AppRevealState extends State<AppReveal> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
-    // 기기 "동작 줄이기" 켜짐 > 움직이지 않고 바로 보임
-    if (AppMotion.isReducedMotionOf(context)) return widget.child;
+    // 기기 "동작 줄이기" 켜짐 > 움직이지 않고 바로 보임 (켜고 꺼도 같은 위젯 모양 유지: 바뀌면 안쪽 입력칸이 다시 만들어짐)
+    final isReducedMotion = AppMotion.isReducedMotionOf(context);
     return AnimatedBuilder(
       animation: _progress,
       builder: (context, child) {
-        final value = _progress.value.clamp(0.0, 1.0);
+        final value = isReducedMotion ? 1.0 : _progress.value.clamp(0.0, 1.0);
         // 끝난 뒤에도 같은 모양 유지 (불투명 1 은 레이어 없음). 모양이 바뀌면 child 상태가 새로 만들어져 숫자 셈 등이 처음부터 다시 돎
         return Opacity(
           opacity: value,
