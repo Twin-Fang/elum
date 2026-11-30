@@ -368,7 +368,7 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
         label: context.l10n.inviteEnterStartButton,
         onPressed: _canSubmit ? _submit : null,
         // 여섯 칸을 다 채우기 전에 누름: 칸으로 커서 (링크로 받은 코드는 고칠 수 없어 그대로)
-        onDisabledPressed: _sending || _locked || _fromLink ? null : _openKeyboard,
+        onPressedWhileDisabled: _sending || _locked || _fromLink ? null : _openKeyboard,
       ),
       // 링크로 받은 코드를 거두고 직접 입력으로 바꾸는 길
       belowButton: _fromLink

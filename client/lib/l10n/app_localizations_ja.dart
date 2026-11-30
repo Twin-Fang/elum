@@ -380,6 +380,35 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageStyleCurrentMark => '使用中';
 
   @override
+  String get imageStyleChangeConfirm => 'このスタイルに変える';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => 'いま使っているスタイルです';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '絵1枚につき$perImage個、日課ひとつで最大$maxTotal個';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '絵にはクレジットを使いません';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'いま$count個あります',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return 'いま$from、変更後$to';
+  }
+
+  @override
   String get imageStyleCostNoteFree => '日課の文章はクレジットなしで作れます';
 
   @override
@@ -3575,25 +3604,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardExportOpen => 'カードを保存';
 
   @override
-  String get cardExportFormatSection => 'どの形で保存しますか?';
+  String get cardExportFormatSection => '形';
 
   @override
   String get cardExportFormatRoutineSheet => '日課を1枚に';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => 'A4 1枚に順番どおり';
-
-  @override
   String get cardExportFormatCutCards => '切って使うカード';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'A4に切り取り線つき';
-
-  @override
   String get cardExportFormatCardImages => 'カードを1枚ずつ';
-
-  @override
-  String get cardExportFormatCardImagesCaption => 'カードごとに画像1枚';
 
   @override
   String get cardExportIncludeText => 'カードの文を入れる';
@@ -3603,12 +3623,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardExportThemeBasic => '基本';
-
-  @override
-  String get cardExportThemeSimple => 'シンプル';
-
-  @override
-  String get cardExportThemeInkSaver => 'インク節約';
 
   @override
   String get cardExportThemeMonochrome => '白黒';
@@ -3621,12 +3635,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardExportProThemeLocked => 'Proで使えるデザインです';
-
-  @override
-  String get cardExportWatermarkNotice => 'Freeでは下にelumのロゴ帯が入ります';
-
-  @override
-  String get cardExportPreviewSection => 'プレビュー';
 
   @override
   String get cardExportMissingPicture => 'まだ絵がないカードはタイトルだけが入ります';
@@ -3657,16 +3665,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardExportNoneSelected => '保存するカードを1枚以上選んでください';
 
   @override
-  String cardExportSaveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '保存する($count枚)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String cardExportSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3677,6 +3675,25 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ダウンロード ($count枚)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardExportShare => '共有';
+
+  @override
+  String get cardExportShareFailed => '共有できませんでした';
+
+  @override
+  String get cardExportRevertPreview => '元に戻す';
+
+  @override
   String get cardExportSaveDenied => '写真に保存するには、設定で写真の追加を許可してください';
 
   @override
@@ -3684,9 +3701,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardExportOpenSettings => '設定を開く';
-
-  @override
-  String get cardExportPreviewToggleHint => 'タップで入れる・外す';
 
   @override
   String get printBrandTagline => '毎日をいっしょに | elum 行動カード';
@@ -3702,9 +3716,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get cardExportStyleSection => 'デザイン';
-
-  @override
   String get cardExportOrientationRow => '用紙の向き';
 
   @override
@@ -3715,18 +3726,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardExportPerPageRow => '1枚に';
-
-  @override
-  String get cardExportCardSizeRow => 'カードの大きさ';
-
-  @override
-  String get cardExportCardSizeFit => 'いっぱいに';
-
-  @override
-  String get cardExportCardSizeMedium => 'ふつう';
-
-  @override
-  String get cardExportCardSizeSmall => '小さく';
 
   @override
   String get cardExportProLayoutLocked => 'Proで使える形式です';
@@ -4829,7 +4828,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proOnlyFreeAlternativeCardSplit => '今はカードを自分で足して分けられます';
 
   @override
-  String get proOnlyFreeAlternativeCardExport => '今は基本のデザインで印刷できます';
+  String get proOnlyFreeAlternativeCardExport => '今は基本のデザインで保存できます';
 
   @override
   String get proTeaserWeeklyReportBenefit => '1週間でできた日課を1枚にまとめて送れます';
@@ -5137,12 +5136,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get proTeaserRoutineMemoryTitle => 'Elumiに合ったやり方を覚えます';
-
-  @override
-  String get proTeaserCardThemeTitle => '印刷用カードをもっとかわいく受け取れます';
-
-  @override
-  String get proTeaserCardLayoutTitle => '印刷用カードを好きな形で受け取れます';
 
   @override
   String get proTeaserCardLayoutBenefit =>

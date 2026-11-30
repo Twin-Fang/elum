@@ -120,7 +120,7 @@ class _TalkRulesSheetState extends ConsumerState<TalkRulesSheet> {
             labelStyle: context.typo.sheetActionLabel,
             loading: _isSaving,
             onPressed: _isChecked ? _agree : null,
-            onDisabledPressed: () => setState(() => _missingCheckCount++),
+            onPressedWhileDisabled: () => setState(() => _missingCheckCount++),
           ),
         ],
       ),

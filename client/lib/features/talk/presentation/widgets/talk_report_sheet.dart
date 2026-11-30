@@ -122,7 +122,7 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
             labelStyle: context.typo.sheetActionLabel,
             loading: _isSending,
             onPressed: _selectedReason == null ? null : _submit,
-            onDisabledPressed: () => setState(() => _missingReasonCount++),
+            onPressedWhileDisabled: () => setState(() => _missingReasonCount++),
           ),
         ],
       ),

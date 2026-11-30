@@ -245,7 +245,7 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
                         onPressed: stage == _ShareStage.pickPhotos
                             ? (state.hasChosenAllPhotos ? _goToDetails : null)
                             : (state.canSubmit ? _submit : null),
-                        onDisabledPressed: () => _explainMissing(state, stage),
+                        onPressedWhileDisabled: () => _explainMissing(state, stage),
                       ),
                     ),
                 ],

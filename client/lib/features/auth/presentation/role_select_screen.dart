@@ -87,7 +87,7 @@ class _RoleSelectScreenState extends ConsumerState<RoleSelectScreen> {
       bottomButton: ElumButton(
         label: context.l10n.commonNext,
         onPressed: _selected != null ? _submit : null,
-        onDisabledPressed: _onNextWithoutChoice,
+        onPressedWhileDisabled: _onNextWithoutChoice,
       ),
       child: SingleChildScrollView(
         child: Column(

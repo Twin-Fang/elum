@@ -107,7 +107,7 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
         bottomButton: ElumButton(
           label: l10n.commonNext,
           onPressed: _selectedChoice != null && !_isLeaving ? _submit : null,
-          onDisabledPressed: _onNextWithoutChoice,
+          onPressedWhileDisabled: _onNextWithoutChoice,
         ),
         belowButton: ElumSecondaryButton(label: l10n.onboardingDeviceUsageLater, onTap: _isLeaving ? null : _later),
         child: SingleChildScrollView(

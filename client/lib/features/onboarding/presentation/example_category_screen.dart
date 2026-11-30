@@ -45,7 +45,7 @@ class ExampleCategoryScreen extends ConsumerWidget {
         onPressed: profile.canProceedFromExampleCategories
             ? () => context.push(Routes.onboardingCharacter)
             : null,
-        onDisabledPressed: () =>
+        onPressedWhileDisabled: () =>
             showElumToast(context, context.l10n.onboardingExampleChooseOrSkipToast),
       ),
       // 건너뛰기 — 연결 암호 화면의 "나중에 하기"와 같은 보조 버튼

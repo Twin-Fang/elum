@@ -17,6 +17,7 @@ class ElumButton extends StatelessWidget {
     super.key,
     required this.label,
     this.onPressed,
+    this.onPressedWhileDisabled,
     this.backgroundColor,
     this.labelColor,
     this.labelStyle,
@@ -24,7 +25,6 @@ class ElumButton extends StatelessWidget {
     this.size = ElumButtonSize.regular,
     this.caption,
     this.hasTapHaptic = true,
-    this.onDisabledPressed,
   });
 
   final String label;
@@ -35,8 +35,9 @@ class ElumButton extends StatelessWidget {
   /// null이면 비활성 상태
   final VoidCallback? onPressed;
 
-  /// 꺼진 버튼을 눌렀을 때: 무엇이 빠졌는지 알림, 빈 칸으로 커서 보내기 (꺼진 버튼이 막다른 길이 되지 않게, ux-standard §1)
-  final VoidCallback? onDisabledPressed;
+  /// 꺼진 모양일 때 눌렀을 때 (빠진 칸으로 커서, 안내 흔들기). 모양은 꺼진 그대로
+  /// 꺼진 버튼을 바깥 GestureDetector 로 감싸면 안쪽 AppPressable 이 탭을 먼저 가져가 닿지 않는다
+  final VoidCallback? onPressedWhileDisabled;
 
   /// 배경색 재정의. 보상 화면처럼 어두운 배경 위에서는 기본색이 묻힌다.
   /// null이면 활성/비활성 토큰을 그대로 쓴다.
@@ -74,8 +75,9 @@ class ElumButton extends StatelessWidget {
       button: true,
       enabled: isEnabled,
       child: AppPressable(
-        onTap: loading ? null : onPressed,
-        hasTapHaptic: hasTapHaptic,
+        onTap: loading ? null : (onPressed ?? onPressedWhileDisabled),
+        // 꺼진 채 눌렀을 땐 진동을 부르는 쪽이 정한다 (흔들기가 제 진동을 낸다)
+        hasTapHaptic: hasTapHaptic && isEnabled,
         child: Container(
           width: double.infinity,
           constraints: BoxConstraints(minHeight: _minHeight(context).h),
@@ -96,15 +98,6 @@ class ElumButton extends StatelessWidget {
         ),
       ),
     );
-    final disabledHandler = onDisabledPressed;
-    if (!isEnabled && !loading && disabledHandler != null) {
-      // 꺼진 모양·진동 없음은 그대로, 누름만 받아 이유를 알린다
-      return GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: disabledHandler,
-        child: button,
-      );
-    }
     if (!loading) return button;
 
     // 문구는 그대로 두고 오른쪽에 스피너만 얹는다 — 무엇을 하는 중인지 문구가 말해 준다.

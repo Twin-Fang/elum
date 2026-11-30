@@ -108,7 +108,7 @@ class _NameScreenState extends ConsumerState<NameScreen> {
           label: context.l10n.commonNext,
           // 진행 조건은 모델이 안다 — 화면마다 재구현하지 않는다
           onPressed: canSubmit ? _submit : null,
-          onDisabledPressed: _onSubmitWithoutName,
+          onPressedWhileDisabled: _onSubmitWithoutName,
         ),
         // 다른 보호자가 이미 만든 이룸이에 합류하는 길 (Figma 1532:7112).
         // 연결 암호의 `나중에 할게요`와 같은 보조 버튼이다. 합류하면 이룸이 등록은 건너뛴다.

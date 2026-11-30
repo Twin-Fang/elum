@@ -122,7 +122,7 @@ class _TalkEditSheetState extends ConsumerState<_TalkEditSheet> {
             labelStyle: context.typo.sheetActionLabel,
             loading: _isSaving,
             onPressed: _category == null ? null : _save,
-            onDisabledPressed: () => setState(() => _missingCategoryCount++),
+            onPressedWhileDisabled: () => setState(() => _missingCategoryCount++),
           ),
         ],
       ),

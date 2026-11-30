@@ -260,7 +260,7 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
             ? _submit
             : null,
         // 여섯 칸을 다 채우기 전에 누름: 칸으로 커서 (빈 칸이 어디인지 보이게)
-        onDisabledPressed: _sending || _locked ? null : _openKeyboard,
+        onPressedWhileDisabled: _sending || _locked ? null : _openKeyboard,
       ),
       // 큰 글자에서 안내가 길어지면 스크롤 (머리 영역은 최소 높이로 두어 기본 크기 자리는 그대로)
       child: SingleChildScrollView(

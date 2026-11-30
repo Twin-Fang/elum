@@ -111,7 +111,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           loading: _sending,
           onPressed: _canSend ? _send : null,
           // 빈 글로 누름: 글 칸으로 커서 + 한 줄
-          onDisabledPressed: _sending
+          onPressedWhileDisabled: _sending
               ? null
               : () {
                   _messageFocusNode.requestFocus();

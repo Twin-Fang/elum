@@ -195,7 +195,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
             : context.l10n.commonNext,
         loading: _isSubmitting,
         onPressed: allRequired && !busy ? () => _submit(bundle) : null,
-        onDisabledPressed: () =>
+        onPressedWhileDisabled: () =>
             showElumToast(context, context.l10n.consentRequiredToast),
       ),
       child: SingleChildScrollView(
