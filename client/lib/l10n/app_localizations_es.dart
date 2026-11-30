@@ -21,6 +21,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get commonCancel => 'Cancelar';
 
   @override
+  String get commonSave => 'Guardar';
+
+  @override
   String get commonClose => 'Cerrar';
 
   @override
@@ -2326,6 +2329,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myCreditTitle => 'Mis créditos';
+
+  @override
+  String get myCreditRecentLabel => 'Uso reciente';
 
   @override
   String get myCreditKindPeriodicWeek => 'Semanal';

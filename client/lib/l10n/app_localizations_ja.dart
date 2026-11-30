@@ -21,6 +21,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonCancel => 'キャンセル';
 
   @override
+  String get commonSave => '保存する';
+
+  @override
   String get commonClose => '閉じる';
 
   @override
@@ -2147,6 +2150,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myCreditTitle => 'マイクレジット';
+
+  @override
+  String get myCreditRecentLabel => '最近の使用';
 
   @override
   String get myCreditKindPeriodicWeek => '週間';

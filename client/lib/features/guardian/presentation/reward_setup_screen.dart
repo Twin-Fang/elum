@@ -260,7 +260,8 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
           SizedBox(height: _RewardLayout.helpToCta),
           // 흐름 단계 공통: 비면 꺼진 모양, 누르면 보상 칸에 커서 (#1456)
           RoutineFlowNextButton(
-            label: context.l10n.commonNext,
+            // 고치기: 서버에 저장하고 돌아감 / 만들기: 다음 단계
+            label: widget.fromReview ? context.l10n.commonSave : context.l10n.commonNext,
             onPressed: _rewardText.isEmpty ? null : _next,
             onPressedWhileDisabled: _rewardFocusNode.requestFocus,
           ),
@@ -268,7 +269,11 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
       ),
       // `나중에 할게요` — CTA 아래 빠져나가는 길 (시안 `1082:4764`)
       // 주 버튼과 같은 무게로 두지 않는다 — 연한 보조 버튼이라 주 동작이 흐려지지 않음
-      belowButton: ElumSecondaryButton(label: context.l10n.rewardLater, onTap: _later),
+      // 고치기: 정해 둔 보상을 그대로 두고 돌아감 / 만들기: 보상 없이 다음 단계
+      belowButton: ElumSecondaryButton(
+        label: widget.fromReview ? context.l10n.commonCancel : context.l10n.rewardLater,
+        onTap: _later,
+      ),
       // 키보드로 본문이 줄어 올라간 글이 상단바 밑에서 싹둑 잘려 보이지 않게 윗변을 흐림
       child: FadedScrollView(
         shouldFadeTop: true,
