@@ -85,16 +85,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditBlockedBusy => '已经在制作日常了。\n做完后就能制作新的日常';
 
   @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '获得了$count个积分',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get adRewardPreparing => '正在准备广告';
 
   @override
@@ -362,9 +352,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get imageStyleRealisticDescription => '看起来像真实的物品';
 
   @override
-  String get imageStyleCreditLabel => '积分';
-
-  @override
   String imageStyleCreditRoutine(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -383,6 +370,51 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other: '每张图片$count个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => '正在使用';
+
+  @override
+  String get imageStyleChangeConfirm => '换成这个方式';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => '这是正在使用的方式';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '每张图片$perImage个，每个日程最多$maxTotal个';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => '图片不消耗积分';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '现在有$count个',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return '现在$from，更换为$to';
+  }
+
+  @override
+  String get imageStyleCostNoteFree => '日常文字不用积分';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '每个日常使用$count个积分',
     );
     return '$_temp0';
   }
@@ -467,9 +499,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinInputSemanticLabel => '输入密码';
 
   @override
-  String get pinStartButton => '开始';
-
-  @override
   String get pinProfileCreateFailedTitle => '没能创建Elumi';
 
   @override
@@ -497,35 +526,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get elumiSettingsTermsLabel => '条款及隐私政策';
 
   @override
-  String get elumiSettingsLogoutLabel => '退出登录';
-
-  @override
-  String get elumiSettingsWithdrawLabel => '注销账号';
-
-  @override
-  String get elumiSettingsLogoutTitle => '要退出登录吗？';
-
-  @override
-  String get elumiSettingsLogoutMessage => '这台设备会断开连接\n想再次使用，需要\n向监护人领取连接码';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => '没能退出登录';
-
-  @override
-  String get elumiSettingsWithdrawTitle => '要注销账号吗？';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      '只会断开这台设备的连接\n日常和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
-
-  @override
-  String get elumiSettingsWithdrawAction => '注销';
-
-  @override
   String get inviteRejectedOnElumiDevice => '这台设备不能接受邀请\n请在监护人的设备上打开';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => '没能注销';
+  String get elumiSettingsDisconnectLabel => '断开这台设备的连接';
+
+  @override
+  String get elumiSettingsDisconnectTitle => '要断开这台设备的连接吗？';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      '日常和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
+
+  @override
+  String get elumiSettingsDisconnectAction => '断开连接';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => '没能断开连接';
 
   @override
   String get elumiSettingsExitFailedFallback => '请稍后再试';
@@ -958,36 +975,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineStageOrderSteps => '正在整理顺序';
 
   @override
-  String get suggestionRainyText => '下雨天上学';
-
-  @override
-  String get suggestionRainyPrompt => '想做好下雨天带伞去上学的准备';
-
-  @override
-  String get suggestionHospitalText => '去医院的准备';
-
-  @override
-  String get suggestionHospitalPrompt => '要和Elumi一起去医院，想提前准备好让Elumi不害怕';
-
-  @override
-  String get suggestionTripText => '校外实践的准备';
-
-  @override
-  String get suggestionTripPrompt => '想按顺序告诉Elumi校外实践当天早上要带的东西';
-
-  @override
-  String get suggestionNewPlaceText => '去新的地方';
-
-  @override
-  String get suggestionNewPlacePrompt => '想在去第一次去的地方之前，帮Elumi做好心理准备';
-
-  @override
-  String get suggestionAfterSchoolText => '暑假课后班的准备';
-
-  @override
-  String get suggestionAfterSchoolPrompt => '想按顺序告诉Elumi假期去课后班要做的准备';
-
-  @override
   String get guardianHomeTodayRoutine => '今天的日常';
 
   @override
@@ -1159,9 +1146,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinChangeFailedTitle => '没能修改密码';
 
   @override
-  String get pinChangeFailedFallback => '请稍后再试';
-
-  @override
   String get pinChangeCreatedSnack => '已设置密码';
 
   @override
@@ -1207,11 +1191,73 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rewardSaveFailedFallback => '请稍后再试';
 
   @override
+  String get rewardRemoveLabel => '取消奖励';
+
+  @override
+  String get rewardRemoveConfirmTitle => '要取消奖励吗？';
+
+  @override
+  String get rewardRemoveConfirmAction => '取消奖励';
+
+  @override
+  String get rewardRemovedToast => '已取消奖励';
+
+  @override
+  String get rewardRemoveFailedTitle => '没能取消奖励';
+
+  @override
   String get rewardWhyTitle => '为什么需要奖励？';
 
   @override
-  String get rewardWhyMessage =>
-      '完成日常后有期待的东西，Elumi就会有坚持到底的力量。\n比起一个月后的礼物，今天就能给的小东西更有效。\n不设置奖励也可以制作日常。';
+  String get rewardWhyDescription => '知道完成后会有好事发生，下次也会想做到';
+
+  @override
+  String get rewardWhyJourneyTitle => '目标是没有奖励也能自己做到';
+
+  @override
+  String get rewardWhyJourneyReward => '奖励';
+
+  @override
+  String get rewardWhyJourneyRewardWhen => '一开始';
+
+  @override
+  String get rewardWhyJourneyPraise => '表扬';
+
+  @override
+  String get rewardWhyJourneyPraiseWhen => '熟悉以后';
+
+  @override
+  String get rewardWhyJourneySelf => '自己做';
+
+  @override
+  String get rewardWhyJourneySelfWhen => '因为做到的喜悦';
+
+  @override
+  String get rewardWhyStepsTitle => '这样给效果更好';
+
+  @override
+  String get rewardWhyStepRightAwayTitle => '完成后马上';
+
+  @override
+  String get rewardWhyStepRightAwayBody => '约定的日常一完成就给。晚了就会忘记为什么得到';
+
+  @override
+  String get rewardWhyStepSmallTitle => '小而常给';
+
+  @override
+  String get rewardWhyStepSmallBody => '比起一个月后的礼物，今天就能给的小东西更有效';
+
+  @override
+  String get rewardWhyStepPraiseTitle => '慢慢换成表扬';
+
+  @override
+  String get rewardWhyStepPraiseBody => '每次给的时候也一起表扬。熟悉以后，慢慢减少奖励';
+
+  @override
+  String get rewardWhyOptionalNote => '不设置奖励也可以制作日常';
+
+  @override
+  String get rewardWhyConfirm => '知道了';
 
   @override
   String get rewardHeadlineTitle => '日常完成后\n要给什么奖励？';
@@ -1337,22 +1383,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardImageMissingAfterCreateToast =>
-      '没能生成图片的卡片已放入默认图片。可以在“修改这张卡片”里画AI图片';
+      '没能生成图片的卡片已放入默认图片。可以在“修改卡片”里画AI图片';
 
   @override
   String get cardReviewReorderDone => '完成';
 
   @override
-  String get cardReviewSave => '保存卡片';
+  String get cardReviewSave => '保存';
+
+  @override
+  String get cardReviewSendToElumi => '发送给Elumi';
 
   @override
   String get routineInputTitle => '今天需要\n做什么准备？';
 
   @override
-  String get routineInputSubtitle => 'AI助手Lumi会帮你分成小的行动步骤';
+  String get routineInputHint => '像平时说话一样输入就好';
 
   @override
-  String get routineInputHint => '像平时说话一样输入就好';
+  String get routineInputGuideTitle => '填写小贴士';
 
   @override
   String get routineInputPrivacyNotice => '请不要填写姓名、学校、医院、诊断名称等个人信息';
@@ -1511,9 +1560,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianSettingsProfileSwitch => '切换Elumi';
 
   @override
-  String get guardianSettingsImageStyle => '图片方式';
-
-  @override
   String get guardianSettingsHaptic => '勾选卡片时振动';
 
   @override
@@ -1571,7 +1617,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardReviewReorderTitle => '调整卡片顺序';
 
   @override
-  String get cardReviewReorderCancel => '取消调整顺序';
+  String get cardReviewReorderCancel => '完成排序';
 
   @override
   String get cardReviewEmptyTitle => '没有做好的卡片';
@@ -1617,6 +1663,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardEditTitle => '修改卡片';
+
+  @override
+  String get cardEditLeaveTitle => '要保存修改的内容吗？';
+
+  @override
+  String get cardEditLeaveDiscard => '不保存';
+
+  @override
+  String get cardEditLeaveSave => '保存';
 
   @override
   String get cardEditFieldTitle => '标题';
@@ -1702,9 +1757,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditCardLoadFailed => '没能加载用量';
 
   @override
-  String get creditCardRetry => '再试一次';
-
-  @override
   String get creditGenerating => '正在制作日常';
 
   @override
@@ -1774,6 +1826,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineLeaveDraftMessage => '可以在我的信息的草稿中\n继续制作';
 
   @override
+  String get routineLeaveDraftSavedToast => '已保存为草稿';
+
+  @override
   String get routineLeaveEditTitle => '不保存就离开吗？';
 
   @override
@@ -1798,6 +1853,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineDetailEdit => '编辑';
 
   @override
+  String get routineDetailRewardEditLabel => '修改奖励';
+
+  @override
+  String get routineDetailRewardAdd => '设定奖励';
+
+  @override
+  String get routineDetailRewardLabel => '奖励';
+
+  @override
+  String get routineDetailRepeatLabel => '重复';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '今天完成了 $done/$total';
   }
@@ -1812,9 +1879,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => '点一下放大看卡片';
-
-  @override
-  String get routineDetailNoReward => '这个日常完成后没有奖励';
 
   @override
   String get rewardInputHint => '例) 看10分钟视频';
@@ -1926,9 +1990,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get childDetailSoundFailedTitle => '没能播放声音';
 
   @override
-  String get childDetailSoundFailedFallback => '请打开设备声音后再点一次';
-
-  @override
   String get childDetailCheckLabel => '做完了';
 
   @override
@@ -1971,8 +2032,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineDoneTitle => '完成日常了！';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return '为完成了所有事情的\n$name准备的';
+  }
+
+  @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return '完成了所有事情的\n$name真棒';
   }
 
   @override
@@ -2062,9 +2128,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myCreditTitle => '我的积分';
-
-  @override
-  String get planFreeBadge => 'FREE';
 
   @override
   String get myCreditKindPeriodicWeek => '每周';
@@ -2272,7 +2335,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateOpen => '看看示例日常';
+  String get routineTemplateOpen => '看示例';
 
   @override
   String get routineImageStylePillLabel => '卡片图片';
@@ -2286,47 +2349,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineTemplateSheetTitle => '示例日常';
 
   @override
-  String get routineTemplateSheetBody => '选好后会填进输入框。按Elumi的情况修改后再发送';
-
-  @override
-  String get routineTemplateBeginnerBadge => '第一次推荐';
-
-  @override
   String get routineTemplateCategorySelfCare => '生活习惯';
-
-  @override
-  String get routineTemplateCategorySelfCareHint => '刷牙 · 洗脸 · 穿衣';
 
   @override
   String get routineTemplateCategoryDailyFlow => '一天的顺序';
 
   @override
-  String get routineTemplateCategoryDailyFlowHint =>
-      '早上准备 · 放学后 · 睡前 (按顺序做几件事)';
-
-  @override
   String get routineTemplateCategoryHousehold => '家务';
-
-  @override
-  String get routineTemplateCategoryHouseholdHint => '整理房间 · 收碗 · 叠衣服';
 
   @override
   String get routineTemplateCategoryCommunity => '外出活动';
 
   @override
-  String get routineTemplateCategoryCommunityHint => '坐公交 · 买东西 · 去医院';
-
-  @override
   String get routineTemplateCategoryLearning => '学习';
 
   @override
-  String get routineTemplateCategoryLearningHint => '开始写作业 · 写名字 · 读书';
-
-  @override
-  String get routineTemplateCategoryFeelings => '情绪·关系';
-
-  @override
-  String get routineTemplateCategoryFeelingsHint => '情绪卡片 · 打招呼 · 等待轮到自己';
+  String get routineTemplateCategoryFeelings => '情绪与关系';
 
   @override
   String get routineTemplateBrushTeethText => '刷牙';
@@ -2530,10 +2568,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String guardianMyInfoJoinedOn(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat(
-      'y. MM. dd',
-      localeName,
-    );
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
     return '$dateString 加入';
@@ -2546,7 +2581,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianNicknameEditLabel => '修改昵称';
 
   @override
-  String get guardianNicknameSheetTitle => '修改我的名字';
+  String get guardianNicknameSheetTitle => '修改昵称';
 
   @override
   String get guardianNicknameSheetDescription => '这是在故事区发帖时显示的名字。\n名字每7天可以修改一次';
@@ -2687,25 +2722,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exampleCategoryMorningEvening => '早晚准备';
 
   @override
-  String get exampleCategoryMorningEveningHint => '洗漱、穿衣、睡前';
-
-  @override
   String get exampleCategorySchoolStudy => '上学·学习';
-
-  @override
-  String get exampleCategorySchoolStudyHint => '上学准备、作业';
 
   @override
   String get exampleCategoryHouseSelf => '家务·自己动手';
 
   @override
-  String get exampleCategoryHouseSelfHint => '整理、摆餐桌';
-
-  @override
   String get exampleCategoryOutside => '外出试试';
-
-  @override
-  String get exampleCategoryOutsideHint => '坐公交、买东西';
 
   @override
   String get exampleRoutinesFailed => '未能加入示例日常';
@@ -2770,15 +2793,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineGroupCreateGroup => '新建分组';
 
   @override
-  String get routineGroupCreateGroupDescription => '把几个日常放进一个文件夹 (例如:早上上学)';
-
-  @override
   String get routineGroupChooseTitle => '要放入哪个分组？';
 
   @override
   String routineGroupSheetCount(int count) {
     return '$count个日常';
   }
+
+  @override
+  String get routineGroupSheetMissingTitle => '找不到这个分组';
+
+  @override
+  String get routineGroupSheetMissingBody => '可能已在其他设备上取消分组';
 
   @override
   String get routineGroupSheetAdd => '放入日常';
@@ -2876,7 +2902,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardReviewCoachReorderMessage => '点这里后*长按并拖动*卡片\n就能调整顺序';
 
   @override
-  String get cardReviewCoachSaveMessage => '改好后点*保存卡片*\n点了就会*马上发送给Elumi*';
+  String get cardReviewCoachSaveMessage =>
+      '改好后点*发送给Elumi*\n点了就会*马上*出现在Elumi的画面上';
 
   @override
   String get coachHelpLabel => '查看使用方法';
@@ -2986,9 +3013,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => '更换图片方式';
-
-  @override
-  String get elumiInfoSave => '保存';
 
   @override
   String get elumiInfoSaved => '已保存';
@@ -3465,6 +3489,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkLinkReceivedTitle => '收到的日程';
 
   @override
+  String get talkReportDescription => '运营团队会审核，违反规则的内容将被隐藏';
+
+  @override
+  String get talkCommentDeleteDone => '已删除评论';
+
+  @override
+  String get talkImportAgainHint => '你已添加过这个日程。点击完成会再添加一份';
+
+  @override
+  String get talkShareDiscardTitle => '要丢弃已写的内容吗？';
+
+  @override
+  String get talkShareDiscardMessage => '现在返回，已写的标题和内容将会丢失';
+
+  @override
+  String get talkShareDiscardAction => '丢弃';
+
+  @override
+  String get talkShareTitleRenameGuide => '修改后，日常管理中的日程名称也会一起更改';
+
+  @override
+  String get talkSharePickEmptyAction => '前往日常管理';
+
+  @override
   String get timeAgoJustNow => '刚刚';
 
   @override
@@ -3536,25 +3584,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardExportOpen => '保存卡片';
 
   @override
-  String get cardExportFormatSection => '以什么样式保存?';
+  String get cardExportFormatSection => '样式';
 
   @override
   String get cardExportFormatRoutineSheet => '一页日常';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => '按顺序放在一张A4纸上';
-
-  @override
   String get cardExportFormatCutCards => '剪下来用的卡片';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'A4纸上带裁剪线';
-
-  @override
   String get cardExportFormatCardImages => '每张卡片单独一张';
-
-  @override
-  String get cardExportFormatCardImagesCaption => '每张卡片一张图片';
 
   @override
   String get cardExportIncludeText => '加入卡片文字';
@@ -3564,12 +3603,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardExportThemeBasic => '基本';
-
-  @override
-  String get cardExportThemeSimple => '简洁';
-
-  @override
-  String get cardExportThemeInkSaver => '省墨';
 
   @override
   String get cardExportThemeMonochrome => '黑白';
@@ -3582,12 +3615,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardExportProThemeLocked => '这是Pro可以使用的设计';
-
-  @override
-  String get cardExportWatermarkNotice => 'Free版底部会加上elum标志条';
-
-  @override
-  String get cardExportPreviewSection => '预览';
 
   @override
   String get cardExportMissingPicture => '还没有图片的卡片只放标题';
@@ -3618,16 +3645,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardExportNoneSelected => '请至少选择一张要保存的卡片';
 
   @override
-  String cardExportSaveCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '保存($count张)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String cardExportSaved(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -3638,6 +3655,25 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '下载 ($count张)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get cardExportShare => '分享';
+
+  @override
+  String get cardExportShareFailed => '无法分享';
+
+  @override
+  String get cardExportRevertPreview => '撤销';
+
+  @override
   String get cardExportSaveDenied => '要保存到照片，请在设置中允许添加照片';
 
   @override
@@ -3645,9 +3681,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardExportOpenSettings => '打开设置';
-
-  @override
-  String get cardExportPreviewToggleHint => '点击加入或移除';
 
   @override
   String get printBrandTagline => '一起过好每一天 | elum 行为卡片';
@@ -3663,9 +3696,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get cardExportStyleSection => '样式';
-
-  @override
   String get cardExportOrientationRow => '纸张方向';
 
   @override
@@ -3676,18 +3706,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardExportPerPageRow => '每页';
-
-  @override
-  String get cardExportCardSizeRow => '卡片大小';
-
-  @override
-  String get cardExportCardSizeFit => '铺满';
-
-  @override
-  String get cardExportCardSizeMedium => '中等';
-
-  @override
-  String get cardExportCardSizeSmall => '小';
 
   @override
   String get cardExportProLayoutLocked => '这是Pro可以使用的形式';
@@ -3906,12 +3924,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planRestoreNothing => '没有可以恢复的订阅';
 
   @override
-  String get planRestoreNothingHintApple =>
-      '请确认这台设备登录的是订阅时用的Apple ID。elum也要用订阅时的同一种方式登录';
+  String get planRestoreNothingCheckTitle => '请确认以下几点';
 
   @override
-  String get planRestoreNothingHintGoogle =>
-      '请确认Play商店登录的是订阅时用的Google账号。elum也要用订阅时的同一种方式登录';
+  String get planRestoreNothingStepApple => '用订阅时的Apple ID登录这台设备';
+
+  @override
+  String get planRestoreNothingStepGoogle => '用订阅时的Google账号登录Play商店';
+
+  @override
+  String get planRestoreNothingStepSameLogin => 'elum也用订阅时的同一种方式登录';
 
   @override
   String get planRestoreFailedTitle => '没能恢复购买';
@@ -4413,7 +4435,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineScheduleWeekendOnly => '周末';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => '、';
 
   @override
   String get routineSchedulePaused => '重复已暂停';
@@ -4524,9 +4546,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianVoiceSaving => '正在保存录音';
 
   @override
-  String get guardianVoiceSaved => '已录音';
-
-  @override
   String get guardianVoicePlay => '播放';
 
   @override
@@ -4573,12 +4592,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guardianVoiceDeleteFailed => '没能删除录音';
-
-  @override
-  String get guardianVoiceRecordChip => '录音';
-
-  @override
-  String get guardianVoicePlanEndedHint => 'Pro结束后录音也会保留';
 
   @override
   String get guardianSettingsRoutineMemory => 'AI记忆';
@@ -4675,6 +4688,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memoryRuleDelete => '删除';
 
   @override
+  String get routineMemoryDeleteRuleConfirmTitle => '要删除这条规则吗？';
+
+  @override
   String get memoryRuleEdit => '修改';
 
   @override
@@ -4728,11 +4744,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get memoryObsDone => '从下一个日常开始就这样制作';
-
-  @override
-  String memoryObsMore(int count) {
-    return '在AI记忆中再看$count个';
-  }
 
   @override
   String memoryAppliedPill(int count) {
@@ -4791,7 +4802,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proOnlyFreeAlternativeCardSplit => '现在可以自己添加卡片来拆分';
 
   @override
-  String get proOnlyFreeAlternativeCardExport => '现在可以用基本设计打印';
+  String get proOnlyFreeAlternativeCardExport => '现在可以用基本设计保存';
 
   @override
   String get proTeaserWeeklyReportBenefit => '可以把一周完成的日常整理成一页发送';
@@ -4961,6 +4972,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardRedrawFailedFallback => '要再试一次吗？积分没有被使用';
 
   @override
+  String get cardRedrawResultLostTitle => '没能收到新图片';
+
+  @override
+  String get cardRedrawResultLostFallback => '图片没有生成，积分没有被使用。要再试一次吗？';
+
+  @override
+  String get cardRedrawReadyAwayToast => '新图片画好了。打开卡片就可以选择';
+
+  @override
   String get cardCandidateFailedFallback => '新图片已经画好，用掉的积分不会退还。请稍后再试';
 
   @override
@@ -5089,12 +5109,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proTeaserRoutineMemoryTitle => '记住适合Elumi的方式';
 
   @override
-  String get proTeaserCardThemeTitle => '下载更好看的打印卡片';
-
-  @override
-  String get proTeaserCardLayoutTitle => '按想要的方式下载打印卡片';
-
-  @override
   String get proTeaserCardLayoutBenefit => '可以选择一页多张、横向纸张或一页日常';
 
   @override
@@ -5175,13 +5189,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planBenefitCardSplit => '把一张卡片拆得更小';
 
   @override
-  String get creditTopUpTitleExhausted => '🎟️ 本周积分已用完';
+  String get creditTopUpTitleExhausted => '本周积分已用完';
 
   @override
-  String get creditTopUpTitleExhaustedMonth => '🎟️ 本月积分已用完';
+  String get creditTopUpTitleExhaustedMonth => '本月积分已用完';
 
   @override
-  String get creditTopUpTitleShort => '🎟️ 积分有点不够';
+  String get creditTopUpTitleShort => '积分有点不够';
 
   @override
   String creditTopUpRefillAt(String reset) {
@@ -5252,13 +5266,13 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '🎟️ 获得了$count个积分',
+      other: '获得了$count个积分',
     );
     return '$_temp0';
   }
 
   @override
-  String get creditRewardTitleNoCount => '🎟️ 获得了积分';
+  String get creditRewardTitleNoCount => '获得了积分';
 
   @override
   String get creditRewardReason => '看完了广告获得';
@@ -5276,7 +5290,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lowCreditNoticeAction => '看广告领取';
 
   @override
-  String get creditGuideTitle => '🎟️ 积分这样用';
+  String get creditGuideTitle => '积分这样用';
 
   @override
   String get creditGuideBasis => '按我的套餐计算';
@@ -5409,9 +5423,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get abaIntroGuardianBody => '日常和奖励由监护人来定，elum在身边帮忙';
 
   @override
-  String get abaIntroStart => '开始';
-
-  @override
   String get guardianSettingsAboutElum => 'elum是这样设计的';
 
   @override
@@ -5460,7 +5471,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonGoHome => '回到首页';
 
   @override
-  String get onboardingDeviceUsageTitle => 'Elumi用哪台\n设备？';
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return '$name用哪台\n设备？';
+  }
 
   @override
   String get onboardingDeviceUsageDescription => '之后也可以在设置中连接设备';
@@ -5484,10 +5497,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingDeviceUsageThisDescription => '和监护人页面切换着用';
 
   @override
-  String get onboardingDeviceUsageLater => '以后再决定';
+  String get onboardingDeviceUsageLater => '以后再说';
 
   @override
-  String get onboardingDeviceUsageReturnHint => '要回到监护人页面，请点右上角的角色';
+  String get onboardingDeviceUsageReturnTitle => '要回到监护人页面时';
+
+  @override
+  String get onboardingDeviceUsageReturnStepCharacter => '点右上角的角色';
+
+  @override
+  String get onboardingDeviceUsageReturnStepPin => '输入密码';
 
   @override
   String get homeNextStepMakeTitle => '来做第一个日常吧';
@@ -5808,6 +5827,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeSwitchToLockScreen => '只有监护人可以更改锁屏卡片';
 
   @override
+  String get modeSwitchToDisconnect => '只有监护人可以断开设备连接';
+
+  @override
   String get guideTipActionCardsTitle => '什么是行为卡片？';
 
   @override
@@ -5895,4 +5917,127 @@ class AppLocalizationsZh extends AppLocalizations {
   String cardReviewSaveWithSchedule(String summary) {
     return '保存后每$summary发送';
   }
+
+  @override
+  String get guardianSettingsDeviceElumiScreenHeader => '本设备上的Elumi画面';
+
+  @override
+  String get elumiInfoCareHeader => '一起照顾';
+
+  @override
+  String get elumiInfoSwitchToThis => '切换到这位Elumi';
+
+  @override
+  String get elumiInfoCareOnlyActiveFooter => '设备连接、一起照顾的人和AI记忆只能修改当前查看的Elumi';
+
+  @override
+  String get creditPurchaseReason => '购买礼包获得';
+
+  @override
+  String get feedbackLeaveTitle => '要放弃已写的意见吗？';
+
+  @override
+  String get feedbackLeaveMessage => '离开后已写的内容会消失';
+
+  @override
+  String get feedbackLeaveConfirm => '离开';
+
+  @override
+  String get feedbackLeaveStay => '继续写';
+
+  @override
+  String get inviteEnterSettingsTitle => '输入邀请码';
+
+  @override
+  String get myCreditDisabledTitle => '目前无需积分即可使用';
+
+  @override
+  String get consentLeaveTitle => '要用其他账号登录吗？';
+
+  @override
+  String get consentLeaveMessage => '不完成条款同意，返回登录页面';
+
+  @override
+  String get consentLeaveAction => '去登录页面';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return '第$current步，共$total步';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle => '将打开Elumi页面';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => '打开Elumi页面';
+
+  @override
+  String get routineInputReplaceWithExampleTitle => '要用示例替换已写的内容吗？';
+
+  @override
+  String get routineInputReplaceWithExampleAction => '替换';
+
+  @override
+  String get cardReviewReorderChangedToast => '已调整顺序';
+
+  @override
+  String get onboardingNameRequiredToast => '请输入Elumi的称呼';
+
+  @override
+  String get onboardingChooseOneToast => '请选择一项';
+
+  @override
+  String get onboardingExampleChooseOrSkipToast => '请至少选择一项，或点击跳过';
+
+  @override
+  String get consentRequiredToast => '请同意所有必选项';
+
+  @override
+  String get talkShareMissingPhotoChoice => '请为每张照片卡选择模糊或保留';
+
+  @override
+  String get talkShareMissingTitle => '请输入日程标题';
+
+  @override
+  String get talkShareMissingCategory => '请选择一个分类';
+
+  @override
+  String get feedbackEmptyToast => '请先写下意见';
+
+  @override
+  String get guardianNicknameEmptyHint => '请输入新昵称';
+
+  @override
+  String get guardianNicknameUnchangedHint => '与当前昵称相同，请输入新昵称';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => '我的声音';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return '我的声音 $seconds秒';
+  }
+
+  @override
+  String get cardAddPictureLabel => '图片';
+
+  @override
+  String get cardAddPictureAi => '用AI画';
+
+  @override
+  String get cardAddPicturePhoto => '放入照片';
+
+  @override
+  String get cardAddPictureLater => '以后再说';
+
+  @override
+  String get cardAddPicturePhotoNote => '添加卡片后可以马上选择照片';
+
+  @override
+  String get cardAddPictureLaterNote => '随时可以在修改中放入图片';
 }

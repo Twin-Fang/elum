@@ -8,13 +8,16 @@ import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
+import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/elum_button.dart';
-import '../../onboarding/application/onboarding_notifier.dart';
 import '../../../shared/models/reward_character.dart';
 import 'widgets/reward_banner.dart';
 import 'widgets/reward_star.dart';
 import '../../../core/router/pop_or_home.dart';
-import '../../member/application/member_providers.dart';
+import '../application/elumi_display_name.dart';
+import 'child_reward_extra.dart';
+import '../../../core/l10n/content_locale.dart';
 
 /// Figma `아이_보상_루미`(309:4055) / `_포포`(334:4320) / `_루루`(343:4434).
 ///
@@ -37,7 +40,7 @@ class RewardScreen extends ConsumerStatefulWidget {
   ///
   /// 별(⭐) 연출과 **함께** 보여준다. 별은 "해냈다"이고 보상은 "이제 받는다"라
   /// 서로를 대신하지 못한다.
-  final ({String emoji, String text})? reward;
+  final ChildRewardExtra? reward;
 
   @override
   ConsumerState<RewardScreen> createState() => _RewardScreenState();
@@ -52,15 +55,8 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
   Widget build(BuildContext context) {
     final space = context.space;
     final colors = context.colors;
-    // 문구에 아이 이름이 들어간다 (Figma 309:4055 · 343:4434).
-    // 서버 닉네임이 우선이고, 없으면 온보딩에서 받은 이름을 쓴다.
-    final localName = ref.watch(onboardingProvider).displayName;
-    final childName = ref
-        .watch(memberProvider)
-        .maybeWhen(
-          data: (member) => member?.nickname ?? localName,
-          orElse: () => localName,
-        );
+    // 문구에 이룸이 이름이 들어간다 (Figma 309:4055 · 343:4434). 홈과 같은 이름
+    final childName = ref.watch(elumiDisplayNameProvider);
 
     return Scaffold(
       // Figma linear-gradient(180deg, #0C0D1A → #242634)
@@ -68,14 +64,20 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
         child: SafeArea(
           child: Column(
             children: [
+              // 큰 글자에서 글이 길어지면 위쪽만 스크롤 (버튼은 아래 고정, 겹치지 않게)
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
               // **`Spacer`가 아니다.** 남는 공간을 나누면 화면 높이에 따라 별이
               // 오르내려 시안과 어긋난다. 실제로 별이 44, 글자가 26 아래에
               // 있었다. 시안 좌표에서 뽑은 값을 그대로 둔다.
               SizedBox(height: _RewardLayout.topToStar),
               _RewardHero(character: _character),
               SizedBox(height: _RewardLayout.starToTitle),
-              _FadeSlideIn(
-                delay: AppMotion.normal,
+              // 별 > 그림 > 제목 > 문구 > 보상 > 버튼 순서로 떠오름 (한 칸 50ms, 각 300ms)
+              AppReveal(
+                delay: AppMotion.slow,
                 child: Text(
                   _character.title,
                   style: context.typo.cardHeadline.copyWith(
@@ -87,9 +89,10 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
               // 좌우 여백 안에서 줄바꿈 (상한 전 저장된 긴 이름도 화면 끝에 붙지 않게 #1129)
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: space.screenH),
-                child: _FadeSlideIn(
+                child: AppReveal(
                   delay: AppMotion.slow,
-                  child: Text(
+                  index: 1,
+                  child: KeptText(
                     _character.messageFor(childName),
                     textAlign: TextAlign.center,
                     style: context.typo.cardDescription.copyWith(
@@ -102,16 +105,24 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
               // 시안: 문구(y548) 아래 32 → 칩(y580, 333×48). 어두운 배경 위 반투명 칩.
               if (widget.reward != null) ...[
                 SizedBox(height: 32.h),
-                _FadeSlideIn(
+                AppReveal(
                   delay: AppMotion.slow,
-                  child: RewardBanner(
-                    emoji: widget.reward!.emoji,
-                    text: widget.reward!.text,
-                    onDark: true,
+                  index: 2,
+                  // 보상 글은 보호자가 일과 언어로 쓴 글
+                  child: ContentLocale(
+                    language: widget.reward!.language,
+                    child: RewardBanner(
+                      emoji: widget.reward!.emoji,
+                      text: widget.reward!.text,
+                      onDark: true,
+                    ),
                   ),
                 ),
               ],
-              const Spacer(),
+                    ],
+                  ),
+                ),
+              ),
               Padding(
                 padding: EdgeInsets.fromLTRB(
                   space.buttonMarginH,
@@ -119,12 +130,15 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
                   space.buttonMarginH,
                   _RewardLayout.buttonBottom,
                 ),
-                child: _FadeSlideIn(
+                child: AppReveal(
                   delay: AppMotion.slow,
+                  index: 3,
                   child: ElumButton(
                     label: _character.buttonLabel,
                     backgroundColor: colors.rewardButton,
                     labelColor: colors.textPrimary,
+                    // 이룸이 진동 스위치를 따르는 진동만 울린다
+                    hasTapHaptic: false,
                     onPressed: () {
                       playChildHaptic(context, ChildHapticKind.tap);
                       context.popOrHome();
@@ -230,7 +244,7 @@ class _RewardHero extends StatelessWidget {
           Positioned(
             left: (_shadowFrame.x - _heroLeftInFrame).w,
             top: (_shadowFrame.y - _heroTopInFrame).w,
-            child: _FadeSlideIn(
+            child: AppReveal(
               delay: AppMotion.normal,
               child: ClipOval(
                 child: SizedBox(
@@ -245,7 +259,7 @@ class _RewardHero extends StatelessWidget {
           Positioned(
             left: (char.x - _heroLeftInFrame).w,
             top: (char.y - _heroTopInFrame).w,
-            child: _FadeSlideIn(
+            child: AppReveal(
               delay: AppMotion.normal,
               child: SvgPicture.asset(
                 AppAssets.rewardCharacter(character),
@@ -259,44 +273,6 @@ class _RewardHero extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// 지연 후 나타나며 살짝 올라온다.
-///
-/// 별이 먼저 터지고 문구가 뒤따라야 시선이 자연스럽게 흐른다.
-class _FadeSlideIn extends StatelessWidget {
-  const _FadeSlideIn({required this.child, required this.delay});
-
-  final Widget child;
-  final Duration delay;
-
-  @override
-  Widget build(BuildContext context) {
-    // 접근성 — 동작 줄이기를 켰으면 즉시 보여준다
-    if (MediaQuery.disableAnimationsOf(context)) return child;
-
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: AppMotion.slow,
-      curve: Interval(
-        // 전체 구간 중 delay만큼 지난 뒤부터 움직인다
-        (delay.inMilliseconds / (AppMotion.slow.inMilliseconds * 2)).clamp(
-          0.0,
-          0.9,
-        ),
-        1,
-        curve: AppMotion.entry,
-      ),
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, (1 - t) * 16),
-          child: child,
-        ),
-      ),
-      child: child,
     );
   }
 }

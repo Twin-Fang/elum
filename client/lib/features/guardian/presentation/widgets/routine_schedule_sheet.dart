@@ -55,6 +55,8 @@ class RoutineScheduleSheet extends ConsumerStatefulWidget {
   static Future<void> show(BuildContext context, Routine routine) =>
       showElumSheet<void>(
         context: context,
+        // 가로 태블릿: 상세 옆 패널과 같은 자리에 겹쳐 열림 (닫으면 상세로, #1460)
+        isSidePanelOnWideTablet: true,
         builder: (_) => RoutineScheduleSheet(routine: routine),
       );
 
@@ -65,6 +67,7 @@ class RoutineScheduleSheet extends ConsumerStatefulWidget {
     RoutineSchedule? pickedSchedule,
   }) => showElumSheet<RoutineSchedulePick>(
     context: context,
+    isSidePanelOnWideTablet: true,
     builder: (_) => RoutineScheduleSheet(
       routine: routine,
       shouldReturnWithoutSaving: true,
@@ -212,7 +215,8 @@ class _RoutineScheduleSheetState extends ConsumerState<RoutineScheduleSheet> {
               ),
             ],
           ),
-          SizedBox(height: space.lg.h),
+          // 본문 > 아래 버튼: 시트 표준 40
+          SizedBox(height: ElumSheetFrame.bodyToButton.h),
           if (!shouldShowProNote && hasNoWeekday) ...[
             Text(
               l10n.routineSchedulePickDayHint,

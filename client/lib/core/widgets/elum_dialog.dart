@@ -2,14 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../assets/app_assets.dart';
 import '../l10n/l10n_context.dart';
 import '../text/keep_words.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 import 'elum_error_code_text.dart';
+import 'elum_overlay_transition.dart';
+import 'elum_state_icon.dart';
 import '../theme/app_typography.dart';
 
 /// 팝업 위쪽에 놓이는 원형 아이콘.
@@ -98,17 +98,9 @@ Future<T?> showElumDialog<T>({
   bool keepWordsInTitle = false,
   String? code,
 }) {
-  return showDialog<T>(
+  return _showElumDialogRoute<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    // 배경 막을 읽어 줄 이름. 안 넘기면 기본값이 영어 `Dismiss` 로 읽힌다.
-    barrierLabel: context.l10n.commonPopupClose,
-    // 시안의 dim — 검정 50%.
-    barrierColor: context.colors.dialogScrim,
-    // **화면 전체 가운데에 둔다.** 기본값(true)은 안전영역 안에서 가운데를
-    // 잡아, 위 59·아래 21이 다른 만큼 팝업이 19 아래로 내려간다.
-    // 시안(`732:5702`·`931:4879`)은 프레임 정중앙이다.
-    useSafeArea: false,
     builder: (context) => ElumDialogCard<T>(
       title: title,
       message: message,
@@ -129,14 +121,36 @@ Future<T?> showElumDialogContent<T>({
   required WidgetBuilder builder,
   bool barrierDismissible = false,
 }) {
-  return showDialog<T>(
+  return _showElumDialogRoute<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierLabel: context.l10n.commonPopupClose,
-    barrierColor: context.colors.dialogScrim,
-    useSafeArea: false,
-    useRootNavigator: true,
     builder: builder,
+  );
+}
+
+/// 팝업 라우트 공통: 맨 위 화면 · 시안 막(검정 50%) · 화면 정중앙 · 흐려짐 + 살짝 올라옴 ([ElumOverlayTransition.rise])
+Future<T?> _showElumDialogRoute<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  required bool barrierDismissible,
+}) {
+  final navigator = Navigator.of(context, rootNavigator: true);
+  // 띄운 자리의 테마를 팝업에 그대로 입힌다 (showDialog 와 같음)
+  final themes = InheritedTheme.capture(from: context, to: navigator.context);
+  return navigator.push<T>(
+    RawDialogRoute<T>(
+      barrierDismissible: barrierDismissible,
+      // 배경 막을 읽어 줄 이름. 안 넘기면 기본값이 영어 `Dismiss` 로 읽힌다.
+      barrierLabel: context.l10n.commonPopupClose,
+      // 시안의 dim — 검정 50%.
+      barrierColor: context.colors.dialogScrim,
+      transitionDuration: ElumOverlayTransition.overlayDuration,
+      transitionBuilder: ElumOverlayTransition.rise,
+      // **화면 전체 가운데에 둔다.** 안전영역(SafeArea)을 두르면 위 59·아래 21이 다른 만큼
+      // 팝업이 19 아래로 내려간다. 시안(`732:5702`·`931:4879`)은 프레임 정중앙이다.
+      pageBuilder: (dialogContext, animation, secondaryAnimation) =>
+          themes.wrap(Builder(builder: builder)),
+    ),
   );
 }
 
@@ -183,10 +197,11 @@ class ElumDialogCard<T> extends StatelessWidget {
   static const _iconToTitle = 20.0;
   static const _bodyToActions = 32.0;
 
-  static String _iconAsset(ElumDialogIcon icon) => switch (icon) {
-    ElumDialogIcon.success => AppAssets.dialogCheck,
-    ElumDialogIcon.trash => AppAssets.dialogTrash,
-    ElumDialogIcon.alert => AppAssets.dialogAlert,
+  /// 팝업 아이콘 > 평면 상태 원판 (#1551)
+  static ElumStateKind _stateKindOf(ElumDialogIcon icon) => switch (icon) {
+    ElumDialogIcon.success => ElumStateKind.success,
+    ElumDialogIcon.trash => ElumStateKind.delete,
+    ElumDialogIcon.alert => ElumStateKind.failure,
   };
 
   @override
@@ -208,11 +223,7 @@ class ElumDialogCard<T> extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              SvgPicture.asset(
-                _iconAsset(icon!),
-                width: _iconSize.w,
-                height: _iconSize.w,
-              ),
+              ElumStateIcon(kind: _stateKindOf(icon!), size: _iconSize),
               SizedBox(height: _iconToTitle.h),
             ] else if (illustrationAsset case final asset?) ...[
               Image.asset(
@@ -414,6 +425,8 @@ class ElumDialogButton extends StatelessWidget {
       enabled: isEnabled,
       child: AppPressable(
         onTap: onTap,
+        // 버튼 부품 공통: 누르면 가벼운 선택 진동 (ElumButton · ElumSecondaryButton 과 같음)
+        hasTapHaptic: true,
         // Container 로 둔다 — 설정 화면 테스트가 버튼 문구 뒤의 면 색을 Container 로 찾는다.
         child: Container(
           constraints: BoxConstraints(minHeight: math.max(height.h, _minTap)),

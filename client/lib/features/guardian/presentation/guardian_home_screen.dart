@@ -9,13 +9,13 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/layout/adaptive_page_frame.dart';
 import '../../../core/layout/layout_context_ext.dart';
 import '../../../core/layout/window_size_class.dart';
 import '../../../core/layout/screen_layout_kind.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../credit/application/credit_start_gate.dart';
 import '../../child/application/routine_auto_refresh.dart';
 import '../../profile/application/profile_session.dart';
 import '../application/guardian_child_identity.dart';
@@ -96,6 +96,7 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
     showElumToast(
       context,
       '${context.l10n.exampleRoutinesFailed} ($_exampleSeedErrorCode)',
+      state: ElumStateKind.failure,
     );
   }
 
@@ -197,11 +198,7 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
   }
 
   /// 권유 카드 · 다음에 할 일의 `만들기`: 홈 버튼과 같은 크레딧 확인 뒤 일과 만들기
-  Future<void> _startRoutineFromSuggestion() async {
-    final blockedSummary = await creditBlocksRoutineStart(ref);
-    if (!mounted) return;
-    await continueRoutineStart(context, ref, blockedSummary);
-  }
+  Future<void> _startRoutineFromSuggestion() => startRoutineCreation(context, ref);
 
   @override
   Widget build(BuildContext context) {

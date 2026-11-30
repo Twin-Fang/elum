@@ -56,21 +56,6 @@ abstract final class AppAssets {
   // 구글 G 로고 (공식 4색). 로그인 버튼엔 없고 내 정보 가입 방법 배지에만 씀 (#849)
   static const loginGoogle = '$_loginIcons/google.svg';
 
-  /// 공통 팝업의 성공 아이콘 (40×40 원 + 흰 체크). Figma `채크_라운드`(726:4882).
-  /// 원과 체크가 한 파일에 있어 크기만 바꿔 쓰면 된다.
-  static const dialogCheck = 'assets/icon/dialog/check_round.svg';
-
-  /// 공통 팝업의 삭제 아이콘 (40×40 붉은 원 + 흰 휴지통). Figma 931:4877.
-  ///
-  /// 이미 저장된 것을 지울 때만 쓴다. 그 밖의 주의·실패는 [dialogAlert] 다.
-  static const dialogTrash = 'assets/icon/dialog/trash_round.svg';
-
-  /// 주의·실패 팝업 — 붉은 원에 느낌표 (Figma `팝업` 1045:5212 · 1045:5098).
-  ///
-  /// 로그아웃·회원탈퇴·모든 실패가 같은 아이콘을 쓴다. 이룸이 화면도 같다 —
-  /// 시안에 노란 경고가 없다.
-  static const dialogAlert = 'assets/icon/dialog/alert_round.svg';
-
   /// 보호자 하단 바 아이콘 4개 (Flaticon bold rounded, 시안 `네비게이션바` 1666:7082, #835).
   /// 한 가지 색(#242634)으로 받아 두고 고른 칸 · 아닌 칸 색은 코드에서 입힌다
   static const _navIcons = 'assets/icon/nav';
@@ -195,6 +180,11 @@ abstract final class AppAssets {
 
   /// 일과 완료 화면 보상 선물 상자 (이미지 하네스 3D, 소개 사이트 보상 칸과 같은 그림)
   static const rewardGift = '$_images/reward_gift.png';
+
+  /// 보상 안내 시트 단계 그림 3장 (이미지 하네스 3D 256, #1550): 끝나면 바로 · 작게 자주 · 칭찬
+  static const rewardWhyRightAway = '$_images/reward_why_right_away.png';
+  static const rewardWhySmallOften = '$_images/reward_why_small_often.png';
+  static const rewardWhyPraise = '$_images/reward_why_praise.png';
 
   /// 일과 카드 생성 실패 화면의 루미 (빈 카드를 들고 고개를 기울임, 투명 배경).
   static const cardCreationFailedLumi = '$_images/card_creation_failed_lumi.png';
@@ -429,7 +419,6 @@ abstract final class AppAssets {
   static const iconStop = '$_images/icon_stop.svg';
   static const iconPlay = '$_images/icon_play.svg';
   static const iconCopy = '$_images/icon_copy.svg';
-  static const iconEnvelope = '$_images/icon_envelope.svg';
   static const iconBook = '$_images/icon_book.svg';
   static const iconBell = '$_images/icon_bell.svg';
   static const iconBellSlash = '$_images/icon_bell_slash.svg';
@@ -445,9 +434,6 @@ abstract final class AppAssets {
   /// 아이 홈 상단 별 배지 (50×48). Figma 364:8531 `Group 44`.
   /// 숫자는 SVG에 없다 — 코드에서 겹쳐 그린다.
   static const starBadge = '$_images/star_badge.svg';
-
-  /// 일과 시트 보상 뱃지 안의 별 (Figma 963:4442, 25×24).
-  static const rewardBadgeStar = '$_images/reward_badge_star.svg';
 
   /// 아이_별 화면 가운데 큰 별. Figma 364:8282 `Group 46` · 실제 264×255.
   ///
@@ -524,12 +510,34 @@ abstract final class AppAssets {
   static const featureIconHelp = '$_images/feature_icon_help.png';
   static const featureIconFeedbackResolved = '$_images/feature_icon_feedback_resolved.png';
 
+  // 설정·내 정보 줄 3D 그림 (#1463): 256×256 투명 PNG, 한 묶음 안 모든 줄이 그림을 씀
+  static const featureIconPin = '$_images/feature_icon_pin.png';
+  static const featureIconImageStyle = '$_images/feature_icon_image_style.png';
+  static const featureIconAiMemory = '$_images/feature_icon_ai_memory.png';
+  static const featureIconVibration = '$_images/feature_icon_vibration.png';
+  static const featureIconPraiseSound = '$_images/feature_icon_praise_sound.png';
+  static const featureIconScreenAwake = '$_images/feature_icon_screen_awake.png';
+  static const featureIconDocument = '$_images/feature_icon_document.png';
+  static const featureIconFeedback = '$_images/feature_icon_feedback.png';
+  static const featureIconLicense = '$_images/feature_icon_license.png';
+  static const featureIconAppInfo = '$_images/feature_icon_app_info.png';
+  static const featureIconLogout = '$_images/feature_icon_logout.png';
+  static const featureIconPeople = '$_images/feature_icon_people.png';
+  static const featureIconDraft = '$_images/feature_icon_draft.png';
+  static const featureIconHidden = '$_images/feature_icon_hidden.png';
+  static const featureIconSwitchElumi = '$_images/feature_icon_switch_elumi.png';
+  static const featureIconName = '$_images/feature_icon_name.png';
+  static const featureIconCharacter = '$_images/feature_icon_character.png';
+
   /// 세트 목록 (개발자 도구 그림 미리 보기가 차례로 펼침)
   static const emptyStateIllustrations = [emptyStateNoRoutines, emptyStateNotLinked, emptyStateReportWeek, emptyStateNoNotifications, emptyStateError, emptyStateOffline];
   static const celebrationIllustrations = [celebrationFirstRoutine, celebrationSentToDevice, celebrationElumiCompleted, celebrationStreak];
   static const featureIcons = [
     featureIconSchedule, featureIconNotification, featureIconReward, featureIconWeeklyReport, featureIconGuide, featureIconLinkDevice,
     featureIconStreak, featureIconStar, featureIconCalendar, featureIconLockScreen, featureIconAdPlay, featureIconHelp,
-    featureIconFeedbackResolved,
+    featureIconFeedbackResolved, featureIconPin, featureIconImageStyle, featureIconAiMemory,
+    featureIconVibration, featureIconPraiseSound, featureIconScreenAwake, featureIconDocument, featureIconFeedback,
+    featureIconLicense, featureIconAppInfo, featureIconLogout, featureIconPeople, featureIconDraft, featureIconHidden,
+    featureIconSwitchElumi, featureIconName, featureIconCharacter,
   ];
 }

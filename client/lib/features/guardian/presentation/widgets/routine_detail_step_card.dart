@@ -7,8 +7,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/layout/app_text_scale.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/min_tap_target.dart';
 import '../../../../shared/models/action_card.dart';
 import 'card_image.dart';
 
@@ -178,10 +181,10 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
                       ),
                       SizedBox(width: context.space.sm.w),
                       Expanded(
-                        child: GestureDetector(
-                          // 글자 사이 빈 곳도 눌리게 한다. 손잡이는 이 바깥이라 끌기와 겹치지 않는다.
-                          behavior: HitTestBehavior.opaque,
+                        child: AppPressable(
+                          // 글자 사이 빈 곳도 눌리게 한다(opaque). 손잡이는 이 바깥이라 끌기와 겹치지 않는다.
                           onTap: widget.onOpen,
+                          scaleDown: AppPressable.scaleCard,
                           child: Semantics(
                             button: widget.onOpen != null,
                             hint: context.l10n.routineDetailOpenHint,
@@ -201,8 +204,8 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
                                       color: colors.sheetTitleText,
                                     ),
                                   ),
-                                  // 제목과 같은 문장은 한 번만 (#1298)
-                                  if (_hasDistinctDescription) ...[
+                                  // 제목과 같은 문장은 한 번만 (#1298). 큰 글자면 제목만 (줄 높이 68 은 왼쪽 번호 칸과 맞춰 고정)
+                                  if (_hasDistinctDescription && !AppTextScale.isLargeTextOf(context)) ...[
                                     // 시안 제목 y15(16 높이) · 설명 y39 → 사이 8
                                     SizedBox(height: 8.h),
                                     Text(
@@ -226,7 +229,6 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
                       ),
                       // 손잡이가 없으면 그 자리의 여백도 없다 (시안 980:4777)
                       if (widget.reorderable) ...[
-                        SizedBox(width: 10.w),
                         // 누르는 동안의 들어올림은 여기서 시작한다. 끌기 자체는
                         // Delayed 쪽이 맡으므로 둘의 임계가 같아야 한다.
                         Listener(
@@ -238,7 +240,8 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
                           onPointerCancel: (_) => _lift.reverse(),
                           child: ReorderableDelayedDragStartListener(
                             index: widget.index,
-                            child: Stack(
+                            // 보이는 손잡이 18, 누르는 자리 44
+                            child: MinTapTarget(child: Stack(
                               children: [
                                 // **`Icons.drag_handle`이 아니다.** 그건 줄이 둘인데
                                 // 시안(`963:4240` 순서변경)은 셋이고 색도 `#CACACA`로
@@ -264,7 +267,7 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
                                     ),
                                   ),
                               ],
-                            ),
+                            )),
                           ),
                         ),
                       ],

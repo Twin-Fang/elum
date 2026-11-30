@@ -7,6 +7,8 @@ import '../../../../core/network/server_error_code.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
+import '../../../../core/widgets/app_shake.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../domain/talk_report_reason.dart';
@@ -48,6 +50,9 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
   TalkReportReason? _selectedReason;
   bool _isSending = false;
 
+  /// 사유 없이 `신고하기`를 누른 횟수 (사유 목록을 흔들어 고를 곳을 알림)
+  int _missingReasonCount = 0;
+
   Future<void> _submit() async {
     final reason = _selectedReason;
     if (reason == null || _isSending) return;
@@ -62,7 +67,7 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
       final failure = AppFailure.of(e);
       // 이미 신고한 글: 서버 문구만 알리고 닫는다
       if (failure.server?.code == ServerErrorCode.talkReportDuplicated) {
-        showElumToastOn(messenger, failure.messageOr(l10n.talkReportDone));
+        showElumToastOn(messenger, failure.messageOr(l10n.talkReportDone), state: ElumStateKind.info);
         Navigator.of(context).pop(false);
         return;
       }
@@ -79,7 +84,7 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
 
   /// 사유 줄 사이 · 마지막 줄 > 버튼
   static const _choiceGap = 8.0;
-  static const _choicesToButton = 24.0;
+  static const _choicesToButton = ElumSheetFrame.bodyToButton;
 
   @override
   Widget build(BuildContext context) {
@@ -87,26 +92,37 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
 
     return ElumSheetFrame(
       title: l10n.talkReportTitle,
+      // 신고 뒤에 무엇이 일어나는지 (운영자 확인 > 규칙 위반이면 가림)
+      description: l10n.talkReportDescription,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (final reason in TalkReportReason.values) ...[
-            if (reason != TalkReportReason.values.first)
-              SizedBox(height: _choiceGap.h),
-            TalkChoiceRow(
-              label: _reasonLabelOf(l10n, reason),
-              isSelected: reason == _selectedReason,
-              onTap: _isSending
-                  ? null
-                  : () => setState(() => _selectedReason = reason),
+          AppShake(
+            trigger: _missingReasonCount,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final reason in TalkReportReason.values) ...[
+                  if (reason != TalkReportReason.values.first)
+                    SizedBox(height: _choiceGap.h),
+                  TalkChoiceRow(
+                    label: _reasonLabelOf(l10n, reason),
+                    isSelected: reason == _selectedReason,
+                    onTap: _isSending
+                        ? null
+                        : () => setState(() => _selectedReason = reason),
+                  ),
+                ],
+              ],
             ),
-          ],
+          ),
           SizedBox(height: _choicesToButton.h),
           ElumButton(
             label: l10n.talkReportSubmit,
             labelStyle: context.typo.sheetActionLabel,
             loading: _isSending,
             onPressed: _selectedReason == null ? null : _submit,
+            onPressedWhileDisabled: () => setState(() => _missingReasonCount++),
           ),
         ],
       ),

@@ -48,8 +48,8 @@ class _RoutineMemoryLineSheet extends StatefulWidget {
 class _RoutineMemoryLineSheetState extends State<_RoutineMemoryLineSheet> {
   late final _controller = TextEditingController(text: widget.currentText ?? '');
 
-  /// 입력칸 > 저장 버튼 (이름 바꾸기 시트와 같은 40) · 저장 > 지우기 보조 버튼 (한 묶음 12)
-  static const _fieldToButton = 40.0;
+  /// 입력칸 > 저장 버튼 (시트 간격 표준) · 저장 > 지우기 보조 버튼 (한 묶음 12)
+  static const _fieldToButton = ElumSheetFrame.bodyToButton;
   static const _buttonToLink = 12.0;
   static const _fieldMaxLines = 2;
 

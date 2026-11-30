@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/assets/app_assets.dart';
-import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/l10n/batchim.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
@@ -39,7 +38,7 @@ class StreakMilestoneCelebrationBody extends StatelessWidget {
           reasonText: l10n.streakMilestoneReason(elumiName, batchimOf(elumiName)),
         ),
         SizedBox(height: context.space.md.h),
-        ElumDialogButton(label: l10n.commonConfirm, onTap: withTapHaptic(() => Navigator.of(context).pop())),
+        ElumDialogButton(label: l10n.commonConfirm, onTap: () => Navigator.of(context).pop()),
       ],
     );
   }

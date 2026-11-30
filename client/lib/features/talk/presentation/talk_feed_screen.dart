@@ -6,9 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/elum_error_view.dart';
-import '../../../core/widgets/elum_spinner.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
@@ -20,6 +19,7 @@ import '../domain/talk_post.dart';
 import '../domain/talk_screen_codes.dart';
 import 'widgets/talk_category_chips.dart';
 import 'widgets/talk_empty_line.dart';
+import 'widgets/talk_list_end_state.dart';
 import 'widgets/talk_popular_row.dart';
 import 'widgets/talk_post_card.dart';
 import 'widgets/talk_write_button.dart';
@@ -58,6 +58,9 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
 
   /// 글 카드 좌우 (시안 16, 섹션 제목 24보다 바깥)
   static const _postCardInset = 16.0;
+
+  /// 들어올 때 차례로 떠오르는 첫 카드 수 (첫 화면에 보이는 만큼)
+  static const _revealedCardCount = 4;
 
   /// 첫 쪽 실패 화면에서 다시 받는 중 (버튼에 진행 표시)
   bool _isRetrying = false;
@@ -123,12 +126,17 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    // 첫 쪽 실패: 주 버튼은 `다시 시도` 하나 (떠 있는 `+ 올리기` 와 검은 버튼 두 개가 겨루지 않게 숨김)
+    final feed = ref.watch(talkFeedControllerProvider(_categoryValue));
+    final hasFirstPageFailed = feed.value == null && feed.hasError;
 
     return Scaffold(
       backgroundColor: colors.background,
       // 떠 있는 버튼으로 두어야 알림(토스트)이 버튼을 가리지 않고 그 위에 뜬다
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: TalkWriteButton(onPressed: _openShare),
+      floatingActionButton: hasFirstPageFailed
+          ? null
+          : TalkWriteButton(onPressed: _openShare),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -153,8 +161,9 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
       ),
       child: Text(
         context.l10n.talkTitle,
+        // 탭 제목은 일과 관리 · 내 정보와 같은 색
         style: context.typo.libraryTitle.copyWith(
-          color: context.colors.talkTitleText,
+          color: context.colors.textPrimary,
         ),
       ),
     );
@@ -220,23 +229,33 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
         ref.watch(talkPopularProvider(_categoryValue)).value ??
         const <TalkPostSummary>[];
 
+    final latestCards = [
+      for (var index = 0; index < state.items.length; index++)
+        _latestCard(state.items[index], index),
+    ];
     return ListView(
       controller: _scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
       padding: EdgeInsets.only(bottom: TalkWriteButton.scrollBottomSpace.h),
       children: [
+        // 칩은 받는 중에도 보이던 것이라 그대로, 인기 줄 > 새 글 제목 > 첫 카드들이 차례로 (홈 · 내 정보 탭과 같은 결)
         _categoryChips(),
         SizedBox(height: _chipsToList.h),
         if (popularPosts.isNotEmpty) ...[
-          TalkPopularRow(posts: popularPosts, onPostTapped: _openPost),
+          AppReveal(
+            child: TalkPopularRow(posts: popularPosts, onPostTapped: _openPost),
+          ),
           SizedBox(height: _sectionGap.h),
         ],
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: space.screenH.w),
-          child: Text(
-            context.l10n.talkLatestTitle,
-            style: context.typo.talkSectionTitle.copyWith(
-              color: context.colors.talkTitleText,
+        AppReveal(
+          index: 1,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: space.screenH.w),
+            child: Text(
+              context.l10n.talkLatestTitle,
+              style: context.typo.talkSectionTitle.copyWith(
+                color: context.colors.talkTitleText,
+              ),
             ),
           ),
         ),
@@ -246,34 +265,31 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
             isCategoryFiltered: _selectedCategory != null,
             onShowAllPressed: () => _onCategorySelected(null),
           ),
-        for (final post in state.items)
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              _postCardInset.w,
-              0,
-              _postCardInset.w,
-              _cardGap.h,
-            ),
-            child: TalkPostCard(
-              key: ValueKey(post.id),
-              post: post,
-              onTap: () => _openPost(post),
-            ),
-          ),
-        if (state.isLoadingMore)
-          Padding(
-            padding: EdgeInsets.only(top: space.xs.h),
-            child: Center(
-              child: ElumSpinner(
-                size: 24.w,
-                color: context.colors.creditHistoryMutedText,
-              ),
-            ),
-          ),
-        if (state.hasLoadMoreFailed)
-          _LoadMoreRetryRow(onTap: controller.retryLoadMore),
+        ...latestCards,
+        TalkListEndState(
+          isLoadingMore: state.isLoadingMore,
+          hasLoadMoreFailed: state.hasLoadMoreFailed,
+          onRetryPressed: controller.retryLoadMore,
+        ),
       ],
     );
+  }
+
+  /// 새 글 카드 한 장. 첫 화면 카드만 차례로 떠오르고, 더 받아 붙는 카드는 바로 보인다 (스크롤 중 늦게 뜨지 않게)
+  Widget _latestCard(TalkPostSummary post, int index) {
+    final card = Padding(
+      padding: EdgeInsets.fromLTRB(
+        _postCardInset.w,
+        0,
+        _postCardInset.w,
+        _cardGap.h,
+      ),
+      child: TalkPostCard(post: post, onTap: () => _openPost(post)),
+    );
+    if (index >= _revealedCardCount) {
+      return KeyedSubtree(key: ValueKey(post.id), child: card);
+    }
+    return AppReveal(key: ValueKey(post.id), index: index + 2, child: card);
   }
 }
 
@@ -317,37 +333,6 @@ class _EmptyLatest extends StatelessWidget {
             ),
           ],
         ],
-      ),
-    );
-  }
-}
-
-/// 목록 끝: 다음 쪽 받기 실패 시 다시 시도 줄
-class _LoadMoreRetryRow extends StatelessWidget {
-  const _LoadMoreRetryRow({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final space = context.space;
-    return AppPressable(
-      onTap: onTap,
-      scaleDown: AppPressable.scaleCard,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: space.screenH.w,
-          vertical: space.md.h,
-        ),
-        child: Center(
-          child: Text(
-            context.l10n.talkLoadMoreRetry,
-            textAlign: TextAlign.center,
-            style: context.typo.talkGuide.copyWith(
-              color: context.colors.talkMetaText,
-            ),
-          ),
-        ),
       ),
     );
   }

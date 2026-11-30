@@ -42,6 +42,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.textPrimary,
     required this.textSecondary,
     required this.textPlaceholder,
+    required this.textFieldHint,
     required this.border,
     required this.chipLabel,
     required this.pinDotEmpty,
@@ -49,6 +50,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.buttonEnabledText,
     required this.buttonDisabled,
     required this.buttonDisabledText,
+    required this.buttonDisabledBorder,
     required this.buttonNeutral,
     required this.buttonNeutralText,
     required this.sheetHandle,
@@ -108,6 +110,10 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.creditPackTilePeach,
     required this.infoHighlightMintFill,
     required this.infoHighlightMintAccent,
+    required this.voiceLiveAccent,
+    required this.voiceLiveFill,
+    required this.voiceLiveBorder,
+    required this.sheetFieldFocusBorder,
     required this.infoHighlightPeachFill,
     required this.infoHighlightPeachAccent,
     required this.infoCardShadow,
@@ -117,8 +123,6 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.creditPackTileCream,
     required this.creditPackPopularBorder,
     required this.creditPackDiscountFill,
-    required this.proPlanFreeBadgeFill,
-    required this.proPlanFreeBadgeText,
     required this.catSelectedFill,
     required this.catSelectedBorder,
     required this.brandPeach,
@@ -219,6 +223,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.sheetFieldLabelText,
     required this.sheetScrim,
     required this.dialogScrim,
+    required this.cardViewerScrim,
     required this.rewardLineLead,
     required this.editChipPressedBg,
     required this.tabletSceneSkyTop,
@@ -364,6 +369,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color textSecondary;
   final Color textPlaceholder;
 
+  /// 입력칸 안내 글 (placeholder). 테두리·자르는 선 같은 옅은 회색은 [textPlaceholder]
+  final Color textFieldHint;
+
   /// 기본 테두리 (1px)
   final Color border;
 
@@ -378,6 +386,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color buttonEnabledText;
   final Color buttonDisabled;
   final Color buttonDisabledText;
+
+  /// 꺼진 주 버튼 테두리
+  final Color buttonDisabledBorder;
 
   // 보조 버튼 — 누를 수 있지만 권하지는 않는 쪽(확인 시트의 '취소' 등).
   // buttonDisabled를 쓰면 "못 누르는 버튼"으로 읽혀 취소가 막힌 것처럼 보인다.
@@ -536,6 +547,18 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color infoHighlightMintFill;
   // 민트 띠 아이콘 원 · 행동 글자
   final Color infoHighlightMintAccent;
+
+  /// 녹음 칸 살아 있음 표시 (녹음 중 점 · 소리 막대 · 15초 고리, 민트)
+  final Color voiceLiveAccent;
+
+  /// 녹음 칸 앞 동그라미 바탕 (연한 민트)
+  final Color voiceLiveFill;
+
+  /// 녹음 중 녹음 칸 테두리 (민트 선)
+  final Color voiceLiveBorder;
+
+  /// 카드 시트 입력칸을 누른 동안 테두리 (민트)
+  final Color sheetFieldFocusBorder;
   // 하이라이트 띠 피치 바탕
   final Color infoHighlightPeachFill;
   // 피치 띠 강조
@@ -555,9 +578,7 @@ class AppColors extends ThemeExtension<AppColors> {
   // 크레딧 꾸러미 할인율 알약 바탕
   final Color creditPackDiscountFill;
   // FREE 배지 바탕 (민트)
-  final Color proPlanFreeBadgeFill;
   // FREE 배지 점 · 글자
-  final Color proPlanFreeBadgeText;
   final Color catSelectedFill;
   final Color catSelectedBorder;
 
@@ -900,6 +921,9 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 팝업 뒤 어두운 막 (검정 50%): 공통 팝업·크레딧 대기·공지 팝업.
   final Color dialogScrim;
 
+  /// 카드 크게 보기 뒤 막 (검정 70%, 시안 `Scrim`): 카드 그림이 바탕과 섞이지 않게 팝업보다 짙다
+  final Color cardViewerScrim;
+
   /// 카드확인 보상 줄의 `완료 시` 부분 (#74757D, 시안 1173:5544). 뒤의 보상 이름은 textPrimary 라 회색/검정으로 갈린다.
   final Color rewardLineLead;
 
@@ -1013,7 +1037,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 토스트 문구: 어두운 판 위 밝은 글자
   final Color toastText;
 
-  /// 토스트 오른쪽 누르는 글자 (`보러 가기`): 강조색
+  /// 토스트 오른쪽 누르는 글자 (`보러 가기`): 어두운 판 위 차분한 민트 (노랑은 경고처럼 튐)
   final Color toastAction;
 
   /// 묶음 카드 설정 줄의 켜짐 토글 바탕.
@@ -1326,13 +1350,18 @@ class AppColors extends ThemeExtension<AppColors> {
     textPrimary: Color(0xFF242634),
     textSecondary: Color(0xFF898B98),
     textPlaceholder: Color(0xFFDADADA),
+    // 입력칸 안내 글: 흰 칸 위에서 읽히는 진하기 (예전 DADADA 는 거의 안 보임, 본문 회색 898B98 보다 옅게, ux-standard §3)
+    textFieldHint: Color(0xFFAEB0B7),
     border: Color(0xFFEFEFEF),
     chipLabel: Color(0xFF000000),
     pinDotEmpty: Color(0xFFCDC8C3),
     buttonEnabled: Color(0xFF242634),
     buttonEnabledText: Color(0xFFFFFFFF),
-    buttonDisabled: Color(0xFF818393),
-    buttonDisabledText: Color(0x80FFFFFF), // rgba(255,255,255,0.5)
+    // 꺼진 주 버튼: 바탕색 판 + 테두리 + 읽히는 회색 글 (글/판 대비 3.4:1, 예전 남회색 판 + 반투명 흰 글은 탁하고 1.9:1)
+    // 테두리만 있는 모양으로 꺼진 주 버튼과 채운 보조 버튼(buttonNeutral, 진한 글)을 구분
+    buttonDisabled: Color(0xFFF7F2EF),
+    buttonDisabledText: Color(0xFF818393),
+    buttonDisabledBorder: Color(0xFFD9D3CF),
     buttonNeutral: Color(0xFFEEE9E6),
     buttonNeutralText: Color(0xFF242634),
     // Figma 980:5146 `Frame 34` (시트 상단) 실측
@@ -1396,6 +1425,10 @@ class AppColors extends ThemeExtension<AppColors> {
     creditPackTilePeach: Color(0xFFFFF1E6),
     infoHighlightMintFill: Color(0xFFE3F8F3),
     infoHighlightMintAccent: Color(0xFF40BBA6),
+    voiceLiveAccent: Color(0xFF40BBA6),
+    voiceLiveFill: Color(0xFFE3F8F3),
+    voiceLiveBorder: Color(0xFF93DBCC),
+    sheetFieldFocusBorder: Color(0xFF40BBA6),
     infoHighlightPeachFill: Color(0xFFFFF1E6),
     infoHighlightPeachAccent: Color(0xFFEB9B73),
     infoCardShadow: Color(0x14230D60),
@@ -1405,8 +1438,6 @@ class AppColors extends ThemeExtension<AppColors> {
     creditPackTileCream: Color(0xFFFFF7DA),
     creditPackPopularBorder: Color(0xFFEB9B73),
     creditPackDiscountFill: Color(0xFFFF8B22),
-    proPlanFreeBadgeFill: Color(0xFFE3F8F3),
-    proPlanFreeBadgeText: Color(0xFF3FB7C9),
     catSelectedFill: Color(0xFFCED8FF),
     catSelectedBorder: Color(0xFF9CADF1),
     brandPeach: Color(0xFFFFC9BB),
@@ -1507,6 +1538,7 @@ class AppColors extends ThemeExtension<AppColors> {
     sheetFieldLabelText: Color(0xFF74757D),
     sheetScrim: Color(0x80000000),
     dialogScrim: Color.from(alpha: 0.5, red: 0, green: 0, blue: 0),
+    cardViewerScrim: Color.from(alpha: 0.7, red: 0, green: 0, blue: 0),
     rewardLineLead: Color(0xFF74757D),
     editChipPressedBg: Color(0xFFD7D3D1),
     tabletSceneSkyTop: Color(0xFFDDE6FF),
@@ -1542,7 +1574,7 @@ class AppColors extends ThemeExtension<AppColors> {
     routineTitleEditIcon: Color(0xFFCACACA),
     toastBackground: Color(0xFF242634),
     toastText: Color(0xFFFFFFFF),
-    toastAction: Color(0xFFFCE551),
+    toastAction: Color(0xFF93DBCC),
     settingsToggleOn: Color(0xFF55CFBA),
     settingsToggleOff: Color(0xFFD7D3D1),
     settingsGroupBg: Color(0xFFFFFFFF),
@@ -1659,6 +1691,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? textPrimary,
     Color? textSecondary,
     Color? textPlaceholder,
+    Color? textFieldHint,
     Color? border,
     Color? chipLabel,
     Color? pinDotEmpty,
@@ -1666,6 +1699,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? buttonEnabledText,
     Color? buttonDisabled,
     Color? buttonDisabledText,
+    Color? buttonDisabledBorder,
     Color? buttonNeutral,
     Color? buttonNeutralText,
     Color? sheetHandle,
@@ -1725,6 +1759,10 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? creditPackTilePeach,
     Color? infoHighlightMintFill,
     Color? infoHighlightMintAccent,
+    Color? voiceLiveAccent,
+    Color? voiceLiveFill,
+    Color? voiceLiveBorder,
+    Color? sheetFieldFocusBorder,
     Color? infoHighlightPeachFill,
     Color? infoHighlightPeachAccent,
     Color? infoCardShadow,
@@ -1734,8 +1772,6 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? creditPackTileCream,
     Color? creditPackPopularBorder,
     Color? creditPackDiscountFill,
-    Color? proPlanFreeBadgeFill,
-    Color? proPlanFreeBadgeText,
     Color? catSelectedFill,
     Color? catSelectedBorder,
     Color? brandPeach,
@@ -1836,6 +1872,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? sheetFieldLabelText,
     Color? sheetScrim,
     Color? dialogScrim,
+    Color? cardViewerScrim,
     Color? rewardLineLead,
     Color? editChipPressedBg,
     Color? tabletSceneSkyTop,
@@ -1976,6 +2013,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
       textPlaceholder: textPlaceholder ?? this.textPlaceholder,
+      textFieldHint: textFieldHint ?? this.textFieldHint,
       border: border ?? this.border,
       chipLabel: chipLabel ?? this.chipLabel,
       pinDotEmpty: pinDotEmpty ?? this.pinDotEmpty,
@@ -1983,6 +2021,7 @@ class AppColors extends ThemeExtension<AppColors> {
       buttonEnabledText: buttonEnabledText ?? this.buttonEnabledText,
       buttonDisabled: buttonDisabled ?? this.buttonDisabled,
       buttonDisabledText: buttonDisabledText ?? this.buttonDisabledText,
+      buttonDisabledBorder: buttonDisabledBorder ?? this.buttonDisabledBorder,
       buttonNeutral: buttonNeutral ?? this.buttonNeutral,
       buttonNeutralText: buttonNeutralText ?? this.buttonNeutralText,
       sheetHandle: sheetHandle ?? this.sheetHandle,
@@ -2042,6 +2081,10 @@ class AppColors extends ThemeExtension<AppColors> {
       creditPackTilePeach: creditPackTilePeach ?? this.creditPackTilePeach,
       infoHighlightMintFill: infoHighlightMintFill ?? this.infoHighlightMintFill,
       infoHighlightMintAccent: infoHighlightMintAccent ?? this.infoHighlightMintAccent,
+      voiceLiveAccent: voiceLiveAccent ?? this.voiceLiveAccent,
+      voiceLiveFill: voiceLiveFill ?? this.voiceLiveFill,
+      voiceLiveBorder: voiceLiveBorder ?? this.voiceLiveBorder,
+      sheetFieldFocusBorder: sheetFieldFocusBorder ?? this.sheetFieldFocusBorder,
       infoHighlightPeachFill: infoHighlightPeachFill ?? this.infoHighlightPeachFill,
       infoHighlightPeachAccent: infoHighlightPeachAccent ?? this.infoHighlightPeachAccent,
       infoCardShadow: infoCardShadow ?? this.infoCardShadow,
@@ -2051,8 +2094,6 @@ class AppColors extends ThemeExtension<AppColors> {
       creditPackTileCream: creditPackTileCream ?? this.creditPackTileCream,
       creditPackPopularBorder: creditPackPopularBorder ?? this.creditPackPopularBorder,
       creditPackDiscountFill: creditPackDiscountFill ?? this.creditPackDiscountFill,
-      proPlanFreeBadgeFill: proPlanFreeBadgeFill ?? this.proPlanFreeBadgeFill,
-      proPlanFreeBadgeText: proPlanFreeBadgeText ?? this.proPlanFreeBadgeText,
       catSelectedFill: catSelectedFill ?? this.catSelectedFill,
       catSelectedBorder: catSelectedBorder ?? this.catSelectedBorder,
       brandPeach: brandPeach ?? this.brandPeach,
@@ -2155,6 +2196,7 @@ class AppColors extends ThemeExtension<AppColors> {
       sheetFieldLabelText: sheetFieldLabelText ?? this.sheetFieldLabelText,
       sheetScrim: sheetScrim ?? this.sheetScrim,
       dialogScrim: dialogScrim ?? this.dialogScrim,
+      cardViewerScrim: cardViewerScrim ?? this.cardViewerScrim,
       rewardLineLead: rewardLineLead ?? this.rewardLineLead,
       editChipPressedBg: editChipPressedBg ?? this.editChipPressedBg,
       tabletSceneSkyTop: tabletSceneSkyTop ?? this.tabletSceneSkyTop,
@@ -2301,6 +2343,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       textPlaceholder: Color.lerp(textPlaceholder, other.textPlaceholder, t)!,
+      textFieldHint: Color.lerp(textFieldHint, other.textFieldHint, t)!,
       border: Color.lerp(border, other.border, t)!,
       chipLabel: Color.lerp(chipLabel, other.chipLabel, t)!,
       pinDotEmpty: Color.lerp(pinDotEmpty, other.pinDotEmpty, t)!,
@@ -2311,6 +2354,7 @@ class AppColors extends ThemeExtension<AppColors> {
         t,
       )!,
       buttonDisabled: Color.lerp(buttonDisabled, other.buttonDisabled, t)!,
+      buttonDisabledBorder: Color.lerp(buttonDisabledBorder, other.buttonDisabledBorder, t)!,
       buttonDisabledText: Color.lerp(
         buttonDisabledText,
         other.buttonDisabledText,
@@ -2407,6 +2451,10 @@ class AppColors extends ThemeExtension<AppColors> {
       creditPackTilePeach: Color.lerp(creditPackTilePeach, other.creditPackTilePeach, t)!,
       infoHighlightMintFill: Color.lerp(infoHighlightMintFill, other.infoHighlightMintFill, t)!,
       infoHighlightMintAccent: Color.lerp(infoHighlightMintAccent, other.infoHighlightMintAccent, t)!,
+      voiceLiveAccent: Color.lerp(voiceLiveAccent, other.voiceLiveAccent, t)!,
+      voiceLiveFill: Color.lerp(voiceLiveFill, other.voiceLiveFill, t)!,
+      voiceLiveBorder: Color.lerp(voiceLiveBorder, other.voiceLiveBorder, t)!,
+      sheetFieldFocusBorder: Color.lerp(sheetFieldFocusBorder, other.sheetFieldFocusBorder, t)!,
       infoHighlightPeachFill: Color.lerp(infoHighlightPeachFill, other.infoHighlightPeachFill, t)!,
       infoHighlightPeachAccent: Color.lerp(infoHighlightPeachAccent, other.infoHighlightPeachAccent, t)!,
       infoCardShadow: Color.lerp(infoCardShadow, other.infoCardShadow, t)!,
@@ -2416,8 +2464,6 @@ class AppColors extends ThemeExtension<AppColors> {
       creditPackTileCream: Color.lerp(creditPackTileCream, other.creditPackTileCream, t)!,
       creditPackPopularBorder: Color.lerp(creditPackPopularBorder, other.creditPackPopularBorder, t)!,
       creditPackDiscountFill: Color.lerp(creditPackDiscountFill, other.creditPackDiscountFill, t)!,
-      proPlanFreeBadgeFill: Color.lerp(proPlanFreeBadgeFill, other.proPlanFreeBadgeFill, t)!,
-      proPlanFreeBadgeText: Color.lerp(proPlanFreeBadgeText, other.proPlanFreeBadgeText, t)!,
       catSelectedFill: Color.lerp(catSelectedFill, other.catSelectedFill, t)!,
       catSelectedBorder: Color.lerp(
         catSelectedBorder,
@@ -2647,6 +2693,7 @@ class AppColors extends ThemeExtension<AppColors> {
       sheetFieldLabelText: Color.lerp(sheetFieldLabelText, other.sheetFieldLabelText, t)!,
       sheetScrim: Color.lerp(sheetScrim, other.sheetScrim, t)!,
       dialogScrim: Color.lerp(dialogScrim, other.dialogScrim, t)!,
+      cardViewerScrim: Color.lerp(cardViewerScrim, other.cardViewerScrim, t)!,
       rewardLineLead: Color.lerp(rewardLineLead, other.rewardLineLead, t)!,
       editChipPressedBg: Color.lerp(editChipPressedBg, other.editChipPressedBg, t)!,
       tabletSceneSkyTop: Color.lerp(tabletSceneSkyTop, other.tabletSceneSkyTop, t)!,

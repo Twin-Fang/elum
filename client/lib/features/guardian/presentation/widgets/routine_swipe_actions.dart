@@ -7,6 +7,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/theme/app_motion.dart';
+import '../../../../core/widgets/app_pressable.dart';
 
 /// 일과 카드를 왼쪽으로 밀면 나오는 삭제·수정 (Figma 931:4179).
 ///
@@ -35,7 +37,8 @@ class RoutineSwipeActions extends StatefulWidget {
   final bool isOpen;
   final ValueChanged<bool> onOpenChanged;
 
-  final VoidCallback onDelete;
+  /// null이면 **수정 하나만** 나온다. 이룸이가 시작한 오늘 일과는 서버가 지우지 않는다.
+  final VoidCallback? onDelete;
 
   /// null이면 **삭제 하나만** 나온다. 임시저장은 고칠 것이 없다 (시안 1274:9262).
   final VoidCallback? onEdit;
@@ -108,12 +111,13 @@ class _RoutineSwipeActionsState extends State<RoutineSwipeActions>
 
   /// 카드가 비켜나는 거리. 수정이 없으면 삭제 하나와 끝 여백만큼이다.
   double get _reveal {
-    final onlyDelete = widget.onEdit == null;
-    final logical = onlyDelete
-        ? RoutineSwipeActions.actionGap +
-              RoutineSwipeActions.deleteWidth +
-              widget.endInset
-        : RoutineSwipeActions.revealWidth;
+    final hasDelete = widget.onDelete != null;
+    final hasEdit = widget.onEdit != null;
+    final logical = hasDelete && hasEdit
+        ? RoutineSwipeActions.revealWidth
+        : RoutineSwipeActions.actionGap +
+              (hasDelete ? RoutineSwipeActions.deleteWidth : RoutineSwipeActions.editWidth) +
+              widget.endInset;
     return logical.w;
   }
 
@@ -216,7 +220,7 @@ class _ActionRow extends StatelessWidget {
   });
 
   final double progress;
-  final VoidCallback onDelete;
+  final VoidCallback? onDelete;
   final VoidCallback? onEdit;
   final double endInset;
   final String? deleteLabel;
@@ -230,16 +234,17 @@ class _ActionRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        _ActionButton(
-          width: RoutineSwipeActions.deleteWidth,
-          color: colors.routineSwipeDelete,
-          icon: AppAssets.iconTrash,
-          label: deleteLabel ?? context.l10n.routineSwipeDelete,
-          onTap: onDelete,
-          progress: progress,
-        ),
+        if (onDelete case final delete?)
+          _ActionButton(
+            width: RoutineSwipeActions.deleteWidth,
+            color: colors.routineSwipeDelete,
+            icon: AppAssets.iconTrash,
+            label: deleteLabel ?? context.l10n.routineSwipeDelete,
+            onTap: delete,
+            progress: progress,
+          ),
         if (onEdit case final edit?) ...[
-          SizedBox(width: RoutineSwipeActions.actionGap.w),
+          if (onDelete != null) SizedBox(width: RoutineSwipeActions.actionGap.w),
           _ActionButton(
             width: RoutineSwipeActions.editWidth,
             color: colors.routineSwipeEdit,
@@ -289,15 +294,15 @@ class _ActionButton extends StatelessWidget {
     final reveal = Interval(
       iconDelay,
       1,
-      curve: Curves.easeOut,
+      curve: AppMotion.entry,
     ).transform(progress);
 
-    return Semantics(
-      button: true,
-      label: label,
-      child: GestureDetector(
-        onTap: progress > 0.5 ? onTap : null,
-        child: Container(
+    // 눌림 반응: 카드와 같은 줄어듦 (반쯤 열린 뒤에만 눌림)
+    return AppPressable(
+      onTap: progress > 0.5 ? onTap : null,
+      scaleDown: AppPressable.scaleCard,
+      semanticLabel: label,
+      child: Container(
           width: width.w,
           decoration: BoxDecoration(
             color: color,
@@ -317,7 +322,6 @@ class _ActionButton extends StatelessWidget {
             ),
           ),
         ),
-      ),
     );
   }
 }

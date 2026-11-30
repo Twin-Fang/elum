@@ -1,206 +1,133 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/coach_mark_parts.dart';
+import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_check_circle.dart';
-import '../../../../core/widgets/elum_error_code_text.dart';
-import '../../../../core/widgets/elum_secondary_button.dart';
-import '../../../../shared/models/routine.dart';
-import '../../application/card_export_pictures.dart';
-import '../../data/card_export_files.dart';
-import '../../domain/card_export_options.dart';
+import '../../../../core/widgets/pro_badge.dart';
 import 'print_sheets.dart';
 
-/// 카드 저장 미리 보기: (Pro 미리 보기) > 머리 > 종이 밖 안내 > 지면 한 장씩 옆으로 넘김 > 쪽 점 (#1461)
+/// 카드 저장 미리 보기 (화면 위 고정 칸): 지면 한 장씩 옆으로 넘김 > 쪽 점 (Pro 미리 보기면 안내 한 줄)
 ///
-/// 지면 = 저장되는 그림 그대로. 넘기지 않은 지면도 굽게 전부 그려 둔다 (지연 생성 없음)
-class CardExportPreview extends ConsumerStatefulWidget {
+/// 보이는 쪽만 만든다 (PageView.builder). 저장 굽기는 원본 해상도 지면을 따로 그림 (`card_export_capture.dart`)
+class CardExportPreview extends StatefulWidget {
   const CardExportPreview({
     super.key,
-    required this.routine,
-    required this.options,
-    required this.pictures,
     required this.sheets,
-    required this.sheetKeys,
-    required this.hasWatermark,
-    required this.shouldPromoteNoWatermark,
+    required this.changeKey,
+    required this.excludedCardIds,
     required this.onToggleCard,
-    this.teaser,
+    this.proPreviewLine,
   });
 
-  final Routine routine;
-  final CardExportOptions options;
-  final CardExportPictures pictures;
+  /// 미리 보기 지면 (칸 크기로 푼 그림)
   final List<PrintSheet> sheets;
 
-  /// 지면마다 굽기용 열쇠 ([sheets] 와 같은 차례, 화면이 들고 있음)
-  final List<GlobalKey> sheetKeys;
-  final bool hasWatermark;
+  /// 모양·디자인 등이 바뀌었는지 가르는 값: 바뀌면 지면이 잠깐 흐려졌다 바뀜
+  final Object changeKey;
 
-  /// 워터마크 안내 글을 보이는가 (Pro 가 워터마크 없음을 줌 + 권유 대상)
-  final bool shouldPromoteNoWatermark;
+  /// 카드 한 장씩에서 뺀 카드 (흐리게 + 빈 체크)
+  final Set<String> excludedCardIds;
   final ValueChanged<String> onToggleCard;
 
-  /// Free 가 잠긴 값을 골랐을 때 그 값의 Pro 미리 보기 판 ([CardExportProTeaser]), 없으면 null
-  final Widget? teaser;
+  /// Free 가 잠긴 값을 고른 Pro 미리 보기면 아래 한 줄 (PRO 배지와 함께, 빼고 넣기 없음)
+  final String? proPreviewLine;
 
   @override
-  ConsumerState<CardExportPreview> createState() => _CardExportPreviewState();
+  State<CardExportPreview> createState() => _CardExportPreviewState();
 }
 
-class _CardExportPreviewState extends ConsumerState<CardExportPreview> {
-  static const _sectionGap = 24.0;
-  static const _noticeGap = 6.0;
-  static const _headerToPager = 12.0;
-  static const _pagerToDots = 12.0;
+class _CardExportPreviewState extends State<CardExportPreview> with SingleTickerProviderStateMixin {
+  static const _pagerToFooter = 8.0;
+  static const _footerHeight = 24.0;
+  static const _badgeInset = 8.0;
 
-  /// 지면을 그리는 높이 (폰에서 첫 장이 버튼 위에서 잘리지 않는 크기)
-  static const _pagerHeight = 300.0;
+  /// 바뀐 것을 알리는 흐림에서 시작하는 불투명도
+  static const _changeFadeStartOpacity = 0.35;
 
-  final _pagerController = ScrollController();
+  final _pageController = PageController();
   int _pageIndex = 0;
 
-  @override
-  void initState() {
-    super.initState();
-    _pagerController.addListener(_onPagerScrolled);
-  }
+  /// 옵션이 바뀌면 지면이 잠깐 흐려졌다 돌아옴 (PageView 는 그대로라 넘긴 쪽 유지)
+  late final _changeFade = AnimationController(vsync: this, value: 1, duration: AppMotion.fast);
+  late final _changeOpacity = Tween<double>(begin: _changeFadeStartOpacity, end: 1)
+      .animate(CurvedAnimation(parent: _changeFade, curve: AppMotion.entry));
 
   @override
   void didUpdateWidget(CardExportPreview oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // 모양을 바꿔 쪽 수가 줄면 첫 쪽으로 (점이 범위를 넘지 않게)
-    if (widget.sheets.length != oldWidget.sheets.length && _pagerController.hasClients) {
-      _pagerController.jumpTo(0);
+    // 모양을 바꿔 쪽 수가 바뀌면 첫 쪽으로 (점이 범위를 넘지 않게)
+    if (widget.sheets.length != oldWidget.sheets.length) {
       _pageIndex = 0;
+      if (_pageController.hasClients) _pageController.jumpToPage(0);
+    }
+    // 동작 줄이기면 흐림 없이 바로
+    if (widget.changeKey != oldWidget.changeKey && !AppMotion.isReducedMotionOf(context)) {
+      _changeFade.forward(from: 0);
     }
   }
 
   @override
   void dispose() {
-    _pagerController
-      ..removeListener(_onPagerScrolled)
-      ..dispose();
+    _changeFade.dispose();
+    _pageController.dispose();
     super.dispose();
-  }
-
-  // 넘긴 위치 > 지금 쪽 (쪽 폭 = 보이는 폭)
-  void _onPagerScrolled() {
-    final position = _pagerController.position;
-    if (position.viewportDimension <= 0) return;
-    final page = (position.pixels / position.viewportDimension).round().clamp(0, widget.sheets.length - 1);
-    if (page != _pageIndex) setState(() => _pageIndex = page);
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    final caption = context.typo.caption.copyWith(color: colors.textSecondary);
-    final teaser = widget.teaser;
-    final pictures = widget.pictures;
-    final isCardImages = widget.options.format == CardExportFormat.cardImages;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (teaser != null) ...[
-          teaser,
-          SizedBox(height: _sectionGap.h),
-        ],
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.cardExportPreviewSection,
-                style: context.typo.settingsGroupLabel.copyWith(color: colors.settingsGroupLabel),
-              ),
-            ),
-            if (isCardImages) Text(l10n.cardExportPreviewToggleHint, style: caption),
-          ],
-        ),
-        // 안내는 종이 밖에만 (미리 보기의 종이 = 저장되는 그림 그대로)
-        if (pictures.failedCount > 0) ...[
-          SizedBox(height: _noticeGap.h),
-          Text(l10n.cardExportSomePicturesFailed(pictures.failedCount), style: caption),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: ElumSecondaryButton(
-              label: l10n.commonRetry,
-              onTap: () => retryCardExportPictures(ref, widget.routine, pictures),
-              isCompact: true,
-            ),
+    final isProPreview = widget.proPreviewLine != null;
+    final pager = PageView.builder(
+      controller: _pageController,
+      itemCount: widget.sheets.length,
+      onPageChanged: (index) => setState(() => _pageIndex = index),
+      itemBuilder: (context, index) {
+        final sheet = widget.sheets[index];
+        final cardId = sheet.cardId;
+        return Center(
+          child: _PreviewSheet(
+            sheet: sheet,
+            isExcluded: cardId != null && widget.excludedCardIds.contains(cardId),
+            onToggle: cardId == null || isProPreview ? null : () => widget.onToggleCard(cardId),
           ),
-          const ElumErrorCodeText(CardExportErrorCode.image, textAlign: TextAlign.left),
-        ],
-        if (pictures.hasMissingPicture) ...[
-          SizedBox(height: _noticeGap.h),
-          Text(l10n.cardExportMissingPicture, style: caption),
-        ],
-        if (widget.hasWatermark && widget.shouldPromoteNoWatermark) ...[
-          SizedBox(height: _noticeGap.h),
-          Text(l10n.cardExportWatermarkNotice, style: caption),
-        ],
-        SizedBox(height: _headerToPager.h),
-        _pager(),
-        if (widget.sheets.length > 1) ...[
-          SizedBox(height: _pagerToDots.h),
-          Center(child: CoachDots(count: widget.sheets.length, index: _pageIndex)),
-        ],
+        );
+      },
+    );
+    return Column(
+      children: [
+        Expanded(
+          child: Stack(
+            children: [
+              Positioned.fill(child: FadeTransition(opacity: _changeOpacity, child: pager)),
+              if (isProPreview) Positioned(top: _badgeInset.h, left: _badgeInset.w, child: const ProBadge()),
+            ],
+          ),
+        ),
+        SizedBox(height: _pagerToFooter.h),
+        SizedBox(height: _footerHeight.h, child: Center(child: _footer(context))),
       ],
     );
   }
 
-  // 한 쪽 = 보이는 폭 전체 (가운데 지면) > 쪽 단위로 멈춤
-  Widget _pager() {
-    return SizedBox(
-      height: _pagerHeight.h,
-      child: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
-          controller: _pagerController,
-          scrollDirection: Axis.horizontal,
-          physics: const PageScrollPhysics(),
-          child: Row(
-            children: [
-              for (final (index, sheet) in widget.sheets.indexed)
-                SizedBox(
-                  width: constraints.maxWidth,
-                  child: Center(
-                    child: _PreviewSheet(
-                      sheet: sheet,
-                      boundaryKey: widget.sheetKeys[index],
-                      isExcluded: sheet.cardId != null && widget.options.excludedCardIds.contains(sheet.cardId),
-                      onToggle: switch (sheet.cardId) {
-                        final cardId? => () => widget.onToggleCard(cardId),
-                        null => null,
-                      },
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
+  // 아래 한 줄: Pro 미리 보기 안내 > 쪽 점 (여러 장일 때)
+  Widget _footer(BuildContext context) {
+    final caption = context.typo.caption.copyWith(color: context.colors.textSecondary);
+    final proPreviewLine = widget.proPreviewLine;
+    if (proPreviewLine != null) {
+      return Text(proPreviewLine, style: caption, maxLines: 1, overflow: TextOverflow.ellipsis);
+    }
+    if (widget.sheets.length <= 1) return const SizedBox.shrink();
+    return _PageDots(count: widget.sheets.length, index: _pageIndex.clamp(0, widget.sheets.length - 1));
   }
 }
 
-/// 미리 보기 한 장: 칸에 맞춰 줄여 보이되, 굽는 것은 원래 크기 지면. 카드 한 장씩이면 카드 안쪽 위 ✓
+/// 미리 보기 한 장: 칸에 맞춰 줄인 지면. 카드 한 장씩이면 카드 안쪽 위 ✓ (눌러서 빼고 넣기)
 class _PreviewSheet extends StatelessWidget {
-  const _PreviewSheet({
-    required this.sheet,
-    required this.boundaryKey,
-    required this.isExcluded,
-    this.onToggle,
-  });
+  const _PreviewSheet({required this.sheet, required this.isExcluded, this.onToggle});
 
   final PrintSheet sheet;
-  final GlobalKey boundaryKey;
   final bool isExcluded;
-
-  /// 카드 한 장씩: 눌러서 빼고 넣기
   final VoidCallback? onToggle;
 
   /// 뺀 지면 흐림
@@ -209,18 +136,11 @@ class _PreviewSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 지면 비율 상자 > ✓ 가 지면 안쪽 모서리에 붙음
     final page = AspectRatio(
       aspectRatio: sheet.size.aspectRatio,
       child: DecoratedBox(
         decoration: BoxDecoration(border: Border.all(color: context.colors.border)),
-        child: FittedBox(
-          fit: BoxFit.contain,
-          child: RepaintBoundary(
-            key: boundaryKey,
-            child: SizedBox.fromSize(size: sheet.size, child: sheet.page),
-          ),
-        ),
+        child: FittedBox(child: SizedBox.fromSize(size: sheet.size, child: sheet.page)),
       ),
     );
     final onToggle = this.onToggle;
@@ -228,23 +148,60 @@ class _PreviewSheet extends StatelessWidget {
     return Semantics(
       button: true,
       selected: !isExcluded,
-      child: GestureDetector(
+      child: AppPressable(
         onTap: onToggle,
+        scaleDown: AppPressable.scaleCard,
         child: AspectRatio(
           aspectRatio: sheet.size.aspectRatio,
           child: Stack(
             fit: StackFit.expand,
             children: [
               Opacity(opacity: isExcluded ? _excludedOpacity : 1, child: page),
-              Positioned(
-                top: _checkInset.w,
-                right: _checkInset.w,
-                child: ElumCheckCircle(isChecked: !isExcluded),
-              ),
+              Positioned(top: _checkInset.w, right: _checkInset.w, child: ElumCheckCircle(isChecked: !isExcluded)),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 쪽 표시: 밝은 바탕에서 읽히는 진한 점 (지금 쪽만 길쭉). 쪽이 많으면 `3 / 12` 글로
+class _PageDots extends StatelessWidget {
+  const _PageDots({required this.count, required this.index});
+
+  final int count;
+  final int index;
+
+  /// 점으로 보이는 최대 쪽 수 (넘으면 숫자)
+  static const _maxDotCount = 8;
+  static const _dotSize = 8.0;
+  static const _activeDotWidth = 20.0;
+  static const _dotGap = 6.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    if (count > _maxDotCount) {
+      return Text('${index + 1} / $count', style: context.typo.caption.copyWith(color: colors.textPrimary));
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var dot = 0; dot < count; dot++)
+          AnimatedContainer(
+            duration: AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast,
+            curve: AppMotion.standard,
+            margin: EdgeInsets.symmetric(horizontal: (_dotGap / 2).w),
+            width: (dot == index ? _activeDotWidth : _dotSize).w,
+            height: _dotSize.w,
+            decoration: BoxDecoration(
+              // 지금 쪽 진한 글자색, 나머지 보조 글자색 (밝은 바탕에서도 보임)
+              color: dot == index ? colors.textPrimary : colors.textSecondary,
+              borderRadius: BorderRadius.circular(_dotSize.w),
+            ),
+          ),
+      ],
     );
   }
 }

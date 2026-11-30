@@ -7,12 +7,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/assets/app_assets.dart';
-import '../../../core/l10n/current_l10n.dart';
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/network/app_failure.dart';
+import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_button.dart';
-import '../../../core/widgets/elum_dialog.dart';
+import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_toast.dart';
+import '../../../core/widgets/min_tap_target.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/reward_preset.dart';
@@ -22,6 +24,9 @@ import '../domain/guide_tip.dart';
 import 'widgets/aurora_background.dart';
 import 'widgets/guide_tip_card.dart';
 import 'widgets/reward_chip.dart';
+import 'widgets/reward_remove_row.dart';
+import 'widgets/reward_why_sheet.dart';
+import 'widgets/routine_flow_next_button.dart';
 import 'widgets/routine_flow_step_icon.dart';
 import 'widgets/routine_flow_scaffold.dart';
 import '../../../core/router/pop_or_home.dart';
@@ -47,9 +52,6 @@ class RewardSetupScreen extends ConsumerStatefulWidget {
   /// 이 화면의 배경 색 — 분홍 (시안 `1082:4710` Gradient).
   static const aurora = AuroraTone.reward;
 
-  /// `보상이 왜 필요한가요?` 팝업 본문 (시안이 없어 개발에서 정한 문구).
-  static String get whyMessage => appL10n.rewardWhyMessage;
-
   /// 카드 검토 화면에서 뒤늦게 고치러 들어왔는가.
   ///
   /// true면 카드를 만들지 않고 **서버에 보상만 고친 뒤 되돌아간다.**
@@ -61,9 +63,12 @@ class RewardSetupScreen extends ConsumerStatefulWidget {
 }
 
 class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
-    with LeaveOnceMixin {
+    with LeaveOnceMixin, BusyStateMixin<RewardSetupScreen> {
   /// 보상 문구. **이 화면의 주인공이다** — 보호자가 자기 말로 적는다.
   final _controller = TextEditingController();
+
+  /// 보상 칸 포커스 (꺼진 `다음`을 누르면 이 칸에 커서)
+  final _rewardFocusNode = FocusNode();
 
   /// 최근 보상을 다시 골랐을 때 그 프리셋 키를 이어받는다.
   /// 직접 적었으면 `CUSTOM`이다.
@@ -71,6 +76,14 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
 
   /// 시안이 그린 칩은 넷이다 (2·2). 서버도 넷까지 준다.
   static const _maxChips = 4;
+
+  /// 일과에 이미 저장된 보상이 있는가 — 고치기 모드에서만 `보상 없애기`를 보인다.
+  bool _hasSavedReward = false;
+
+  /// `보상 없애기` 저장 중 (줄 스피너). 확인 창이 떠 있는 동안의 잠금은 [BusyStateMixin] 이 맡는다.
+  bool _isSavingRewardRemoval = false;
+
+  static const _removeRewardBusyKey = 'removeReward';
 
   @override
   void initState() {
@@ -80,6 +93,7 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
     final existing = (state.routine?.rewardText ?? '').trim().isNotEmpty
         ? state.routine!.rewardText
         : state.rewardText;
+    _hasSavedReward = widget.fromReview && existing.trim().isNotEmpty;
     if (existing.trim().isEmpty) return;
 
     _controller.text = existing;
@@ -92,6 +106,7 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
   @override
   void dispose() {
     _controller.dispose();
+    _rewardFocusNode.dispose();
     super.dispose();
   }
 
@@ -116,7 +131,8 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
   }
 
   /// 두 번 누르면 질문 준비 로딩이 두 장 쌓이고 **AI 호출이 두 번 나간다** (E8).
-  Future<void> _next() => leaveOnce(() async {
+  /// 보상 없애기 확인·저장 중([busy])에는 누르지 않은 것으로 본다 (`_later` 도 같다).
+  Future<void> _next() => busy ? Future<void>.value() : leaveOnce(() async {
     final notifier = ref.read(routineFlowProvider.notifier);
     dismissKeyboard();
 
@@ -149,7 +165,7 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
     unawaited(context.push(Routes.routineMasking));
   });
 
-  Future<void> _later() => leaveOnce(() async {
+  Future<void> _later() => busy ? Future<void>.value() : leaveOnce(() async {
     final notifier = ref.read(routineFlowProvider.notifier);
     dismissKeyboard();
 
@@ -165,20 +181,50 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
     unawaited(context.push(Routes.routineMasking));
   });
 
-  /// `보상이 왜 필요한가요?` (E14).
-  ///
-  /// 시안에 누른 뒤 화면이 없어 **개발에서 정한 문구**다. 보호자에게 한 가지만 말한다 — 왜 정해 두면 좋은가. 줄마다
-  /// 이유 · 어떤 것이 좋은가 · 안 정해도 된다(되돌릴 수 있다고 먼저 말한다,
-  /// `08-design-principles.md` ④). 자문의 "한 달 뒤 선물보다 오늘 받을 수
-  /// 있는 것"을 살렸다.
-  Future<void> _explain() => showElumDialog<void>(
-    context: context,
-    title: context.l10n.rewardWhyTitle,
-    message: RewardSetupScreen.whyMessage,
-    barrierDismissible: true,
-    // 360 폭에서 `이룸이 / 가`처럼 낱말 가운데서 꺾였다
-    keepWordsInMessage: true,
-  );
+  /// `보상 없애기`: 확인 > 서버에 보상 없음 저장 > 화면 닫기 + 토스트 (실패하면 화면 유지)
+  Future<void> _removeReward() async {
+    final l10n = context.l10n;
+    // 화면을 닫은 뒤에도 토스트를 띄울 수 있게 앱 공통 알림 자리를 미리 잡음
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final notifier = ref.read(routineFlowProvider.notifier);
+    dismissKeyboard();
+
+    await runBusy(() async {
+      final isConfirmed = await confirmDangerousAction(
+        context,
+        icon: ElumDangerIcon.trash,
+        title: l10n.rewardRemoveConfirmTitle,
+        actionLabel: l10n.rewardRemoveConfirmAction,
+      );
+      if (!isConfirmed || !mounted) return;
+
+      AppFailure? failure;
+      setState(() => _isSavingRewardRemoval = true);
+      try {
+        failure = await notifier.removeRewardFromRoutine();
+      } finally {
+        if (mounted) setState(() => _isSavingRewardRemoval = false);
+      }
+      if (!mounted) return;
+
+      // 서버에 보상이 남아 있으므로 화면을 닫지 않는다 (서버 문구 > 기본 문구)
+      if (failure != null) {
+        await showFailure(
+          context,
+          failure,
+          title: l10n.rewardRemoveFailedTitle,
+          fallback: l10n.rewardSaveFailedFallback,
+          fallbackCode: 'E-REWARD',
+        );
+        return;
+      }
+      context.popOrHome();
+      showElumToastOn(messenger, l10n.rewardRemovedToast);
+    }, key: _removeRewardBusyKey);
+  }
+
+  /// `보상이 왜 필요한가요?` (E14): ABA 보상 원리 안내 시트 (#1550)
+  Future<void> _explain() => showRewardWhySheet(context);
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +238,8 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
       leave: widget.fromReview ? null : RoutineLeave.discard,
       onBack: context.popOrHome,
       // 시안은 CTA를 y=675에 둔다 — 약관·목표·추가질문과 같은 자리다.
-      pinCtaToFigmaY: true,
+      // 키보드가 올라오면 다음 버튼도 키보드 바로 위로 (보상 칸을 적다가 바로 누름, 본문은 그만큼 줄어듦)
+      shouldFollowKeyboard: true,
       // 크레딧 경고 띠는 두지 않는다. 도움말은 버튼 곁에 남긴다.
       bottomButton: Column(
         mainAxisSize: MainAxisSize.min,
@@ -210,9 +257,11 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
           ),
           // 도움말 하단(659) → CTA(675)
           SizedBox(height: _RewardLayout.helpToCta),
-          ElumButton(
+          // 흐름 단계 공통: 비면 꺼진 모양, 누르면 보상 칸에 커서 (#1456)
+          RoutineFlowNextButton(
             label: context.l10n.commonNext,
             onPressed: _rewardText.isEmpty ? null : _next,
+            onPressedWhileDisabled: _rewardFocusNode.requestFocus,
           ),
         ],
       ),
@@ -234,6 +283,7 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
               ),
               child: RewardInputField(
                 controller: _controller,
+                focusNode: _rewardFocusNode,
                 onChanged: _onTyped,
               ),
             ),
@@ -256,6 +306,14 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
                 0,
               ),
             ),
+            // 정해 둔 보상이 있을 때만: 주 버튼과 떨어진 맨 아래 별도 묶음
+            if (_hasSavedReward) ...[
+              SizedBox(height: context.space.xl),
+              RewardRemoveRow(
+                onTap: busy ? null : _removeReward,
+                isSaving: _isSavingRewardRemoval,
+              ),
+            ],
             SizedBox(height: context.space.lg),
           ],
         ),
@@ -379,10 +437,11 @@ class _HelpLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = context.colors.linkLaterLabel;
 
+    // 보이는 글 17 높이, 누르는 자리는 최소 44
     return AppPressable(
       onTap: onTap,
       semanticLabel: context.l10n.rewardWhyTitle,
-      child: Row(
+      child: MinTapTarget(child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(
@@ -404,7 +463,7 @@ class _HelpLink extends StatelessWidget {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }

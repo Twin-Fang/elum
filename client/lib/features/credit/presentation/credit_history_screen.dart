@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_empty_illustration.dart';
+import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_spinner.dart';
@@ -20,7 +20,7 @@ import 'widgets/credit_history_day_card.dart';
 /// 크레딧 사용 내역 — 설정 크레딧 카드의 `크레딧 사용 내역 보기`로 들어온다 (Figma `1589:8359`).
 ///
 /// 최근 것부터 날짜별 흰 카드로 보이고, 끝에 닿으면 다음 쪽을 이어 받는다. 상태는 넷이다:
-/// 불러오는 중 / 0건 / 실패(다시 하기 + 에러 코드) / 목록. 0건과 실패는 서로 다른 화면이다 —
+/// 불러오는 중 / 0건 / 실패(다시 시도 + 에러 코드) / 목록. 0건과 실패는 서로 다른 화면이다 —
 /// 못 불러온 것을 "쓴 적 없다"로 보이면 안 된다.
 class CreditHistoryScreen extends ConsumerStatefulWidget {
   const CreditHistoryScreen({super.key});
@@ -73,6 +73,8 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
       title: context.l10n.creditHistoryTitle,
       backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
+      // 올린 날짜 머리글이 제목 줄 밑에서 반쯤 잘린 채 보이지 않게 윗변 흐림
+      isTopScrollFaded: true,
       child: Padding(
         padding: EdgeInsets.only(top: 8.h),
         child: switch (async) {
@@ -95,72 +97,58 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
 
   Widget _list(CreditHistoryState state) {
     final days = groupCreditHistoryByDay(state.entries);
-    return SingleChildScrollView(
+    // 줄 구성: 첫 간격 1 + 날짜 묶음 n + 더 받는 중 / 더 받기 실패 (끝 줄 0~2)
+    final footers = <Widget>[
+      if (state.isLoadingMore)
+        Padding(
+          padding: EdgeInsets.only(bottom: _dayGap.h),
+          child: Center(
+            child: ElumSpinner(
+              size: 24.w,
+              color: context.colors.creditHistoryMutedText,
+            ),
+          ),
+        ),
+      if (state.moreFailure case final failure?)
+        _MoreFailedRow(
+          failure: failure,
+          onRetry: () => ref.read(creditHistoryProvider.notifier).loadMore(),
+        ),
+    ];
+    // 쪽을 이어 붙일수록 길어지므로 보이는 줄만 그림
+    return ListView.builder(
       key: CreditHistoryScreen.listKey,
       controller: _scrollController,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(height: _firstDateTopGap.h),
-          for (final day in days) ...[
-            CreditHistoryDayCard(day: day),
-            SizedBox(height: _dayGap.h),
-          ],
-          if (state.isLoadingMore)
-            Padding(
-              padding: EdgeInsets.only(bottom: _dayGap.h),
-              child: Center(
-                child: ElumSpinner(
-                  size: 24.w,
-                  color: context.colors.creditHistoryMutedText,
-                ),
-              ),
-            ),
-          if (state.moreFailure case final failure?)
-            _MoreFailedRow(
-              failure: failure,
-              onRetry: () =>
-                  ref.read(creditHistoryProvider.notifier).loadMore(),
-            ),
-        ],
-      ),
+      padding: EdgeInsets.zero,
+      itemCount: 1 + days.length + footers.length,
+      itemBuilder: (context, index) {
+        if (index == 0) return SizedBox(height: _firstDateTopGap.h);
+        final dayIndex = index - 1;
+        if (dayIndex < days.length) {
+          return Padding(
+            padding: EdgeInsets.only(bottom: _dayGap.h),
+            child: CreditHistoryDayCard(day: days[dayIndex]),
+          );
+        }
+        return footers[dayIndex - days.length];
+      },
     );
   }
 }
 
-/// 0건: 비었다는 말과 다음 행동 (로딩·실패와 다른 화면이다).
+/// 0건: 비었다는 말 (로딩·실패와 다른 화면, 빈 상태 공통 모양)
 class _EmptyBody extends StatelessWidget {
   const _EmptyBody({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const ElumEmptyIllustration(),
-        SizedBox(height: context.space.lg),
-        Text(
-          context.l10n.creditHistoryEmptyTitle,
-          textAlign: TextAlign.center,
-          style: context.typo.creditHistoryRowTitle.copyWith(
-            color: colors.settingsCardLabel,
-          ),
-        ),
-        SizedBox(height: context.space.xs),
-        Text(
-          context.l10n.creditHistoryEmptyBody,
-          textAlign: TextAlign.center,
-          style: context.typo.creditHistoryRowDetail.copyWith(
-            color: colors.creditHistoryMutedText,
-          ),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => ElumEmptyState(
+    illustrationAsset: AppAssets.notificationsEmptyLumi,
+    title: context.l10n.creditHistoryEmptyTitle,
+    body: context.l10n.creditHistoryEmptyBody,
+  );
 }
 
-/// 다음 쪽 실패: 받아 둔 내역은 그대로 두고 아래에 다시 하기와 코드를 둔다.
+/// 다음 쪽 실패: 받아 둔 내역은 그대로 두고 아래에 칸 안 실패 (문구 > 다시 시도 버튼 > 코드 줄)
 class _MoreFailedRow extends StatelessWidget {
   const _MoreFailedRow({required this.failure, required this.onRetry});
 
@@ -168,24 +156,15 @@ class _MoreFailedRow extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Padding(
-      key: CreditHistoryScreen.moreFailedKey,
-      padding: EdgeInsets.only(bottom: context.space.md),
-      child: AppPressable(
-        onTap: onRetry,
-        semanticLabel: context.l10n.creditCardRetry,
-        child: Center(
-          child: Text(
-            '${context.l10n.creditHistoryMoreFailed} · ${context.l10n.creditCardRetry} (${failure.badgeOr('E-CREDIT-HISTORY')})',
-            textAlign: TextAlign.center,
-            style: context.typo.creditHistoryRowDetail.copyWith(
-              color: colors.creditHistoryMutedText,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Padding(
+    key: CreditHistoryScreen.moreFailedKey,
+    padding: EdgeInsets.only(bottom: context.space.md),
+    child: ElumErrorView.failure(
+      failure,
+      fallback: context.l10n.creditHistoryMoreFailed,
+      fallbackCode: 'E-CREDIT-HISTORY',
+      onRetry: onRetry,
+      compact: true,
+    ),
+  );
 }

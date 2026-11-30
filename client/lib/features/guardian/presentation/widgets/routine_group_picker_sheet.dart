@@ -5,12 +5,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/app_shake.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_text_field.dart';
 import '../../../../shared/models/routine.dart';
 import '../../domain/routine_group.dart';
 import 'routine_group_pick_row.dart';
+import '../../../../core/widgets/elum_sheet_frame.dart';
 
 /// 일과 고르기 결과: 묶음 이름(새 묶음일 때) + 누른 순서대로의 일과 id
 typedef RoutinePickResult = ({String name, List<String> routineIds});
@@ -54,16 +56,19 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
   late final _nameController = TextEditingController();
   late final List<String> _picked = [...widget.preselectedIds];
 
+  /// 일과를 안 고르고 꺼진 버튼을 누른 횟수 (안내 줄을 흔드는 신호)
+  var _pickHintShakeCount = 0;
+
   /// 시트 높이 (화면 대비, 시안 770/852) — 목록이 길어도 이름 칸과 버튼이 늘 보이게
   static const _heightRatio = 770 / 852;
 
   /// 시트 윗변 > 제목 · 칸 좌우 여백 · 글자 줄 추가 안쪽 (시안 40, 16, 8)
-  static const _titleTop = 40.0;
+  static const _titleTop = ElumSheetFrame.titleTop;
   static const _contentInset = 16.0;
-  static const _textInset = 8.0;
+  static const _textInset = ElumSheetFrame.textInset;
 
   /// 덩어리 사이(제목 > 라벨, 칸 > 안내) · 라벨 > 칸 · 안내 > 목록 · 줄 사이 (시안 24, 9, 16, 8)
-  static const _blockGap = 24.0;
+  static const _blockGap = ElumSheetFrame.headerToBody;
   static const _labelToField = 9.0;
   static const _hintToList = 16.0;
   static const _rowGap = 8.0;
@@ -86,6 +91,9 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
     if (!_picked.remove(id)) _picked.add(id);
   });
 
+  /// 꺼진 버튼을 누름: 무엇을 해야 하는지 말하는 안내 줄을 흔든다 (막다른 길이 되지 않게)
+  void _pointToPickHint() => setState(() => _pickHintShakeCount++);
+
   void _confirm() {
     if (!_canConfirm) return;
     // 이름을 비우면 기본 이름 — 나중에 바꿀 수 있다
@@ -101,12 +109,15 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
       padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
       child: ElumSheetSurface(
         // 키보드가 올라오면 남은 공간 안으로 줄여 상태바 밑으로 올라가지 않게
-        height: math.min(
-          media.size.height * _heightRatio,
-          media.size.height -
-              media.viewInsets.bottom -
-              media.padding.top -
-              context.space.md.h,
+        height: math.max(
+          0.0,
+          math.min(
+            media.size.height * _heightRatio,
+            media.size.height -
+                media.viewInsets.bottom -
+                statusBarHeightOfWindow(context) -
+                context.space.md.h,
+          ),
         ),
         // 목록이 버튼 밑으로 흐려지며 사라진다 — 버튼을 목록 위에 띄운다
         child: Stack(
@@ -165,11 +176,14 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
           ],
           SizedBox(height: _blockGap.h),
           _inset(
-            Text(
-              _isNewGroup
-                  ? l10n.routineGroupPickHintNew
-                  : l10n.routineGroupPickHint,
-              style: labelStyle,
+            AppShake(
+              trigger: _pickHintShakeCount,
+              child: Text(
+                _isNewGroup
+                    ? l10n.routineGroupPickHintNew
+                    : l10n.routineGroupPickHint,
+                style: labelStyle,
+              ),
             ),
           ),
           SizedBox(height: _hintToList.h),
@@ -226,11 +240,13 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
           colors: [background.withValues(alpha: 0), background],
         ),
       ),
+      // 꺼진 버튼도 누르면 안내 줄이 흔들린다 (버튼은 꺼짐 모양 그대로)
       child: ElumButton(
         label: _isNewGroup
             ? l10n.routineGroupPickConfirmNew(_picked.length)
             : l10n.routineGroupPickConfirmAdd(_picked.length),
         onPressed: _canConfirm ? _confirm : null,
+        onPressedWhileDisabled: _pointToPickHint,
       ),
     );
   }

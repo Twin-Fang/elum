@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../l10n/l10n_context.dart';
 import '../text/keep_words.dart';
 import '../theme/app_motion.dart';
+import '../layout/app_text_scale.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pop_in.dart';
 import 'app_reveal.dart';
@@ -98,7 +99,8 @@ class ElumHeader extends StatelessWidget {
       semanticsLabel: title,
       style: context.typo.title.copyWith(color: context.colors.textPrimary),
     );
-    final illustration = illustrationAsset;
+    // 큰 글자: 옆 그림이 제목 폭을 빼앗아 한두 낱말씩 꺾임 > 그림을 빼고 제목에 폭 전체
+    final illustration = AppTextScale.isLargeTextOf(context) ? null : illustrationAsset;
     final titleRow = illustration == null
         ? titleText
         : Row(

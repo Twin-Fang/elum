@@ -56,7 +56,6 @@ class WeeklyReportScreen extends ConsumerStatefulWidget {
 }
 
 class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
-  static const _backTop = ElumScaffold.settingsBackTop;
   static const _horizontalPadding = 16.0;
   static const _pickerTopGap = 8.0;
   static const _sectionGap = 16.0;
@@ -105,10 +104,9 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
     // 끝낸 일과가 없는 주는 0만 가득한 리포트라 저장 버튼을 숨긴다 (#1302)
     final canSave = report != null && report.completedRoutineCount > 0 && !reportAsync!.isLoading;
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: l10n.weeklyReportTitle,
-      backTop: _backTop,
       horizontalPadding: _horizontalPadding,
       bottomButton: canSave
           ? ElumButton(

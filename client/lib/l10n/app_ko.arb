@@ -72,16 +72,6 @@
   "creditBlockedBusy": "이미 일과를 만들고 있어요.\n다 만든 뒤에 새 일과를 만들 수 있어요",
   "@creditBlockedBusy": { "description": "AI 일과를 만드는 중에 새로 만들려 할 때의 팝업 문장" },
 
-
-
-  "creditReceivedTitle": "{count, plural, other{크레딧 {count}개를 받았어요}}",
-  "@creditReceivedTitle": {
-    "description": "광고 시청 뒤 크레딧을 받았다는 팝업 제목. count 는 받은 수",
-    "placeholders": { "count": { "type": "int" } }
-  },
-
-
-
   "adRewardPreparing": "광고를 준비하고 있어요",
   "@adRewardPreparing": { "description": "광고를 불러오는 동안의 대기 팝업" },
   "adRewardConfirming": "크레딧을 확인하고 있어요",
@@ -113,7 +103,7 @@
   "commonScreenNotFound": "화면을 찾을 수 없어요",
   "@commonScreenNotFound": { "description": "잘못된 경로로 들어왔을 때의 화면 문구" },
 
-  "commonRetryLater": "잠시 후 다시 해주세요",
+  "commonRetryLater": "잠시 후 다시 해 주세요",
   "@commonRetryLater": { "description": "서버가 이유를 주지 않은 일시 실패의 기본 안내" },
 
   "sentenceStop": ".",
@@ -252,22 +242,22 @@
   "loginDuplicateTitle": "이미 가입된 계정이에요",
   "@loginDuplicateTitle": { "description": "같은 이메일로 다른 수단으로 가입돼 있을 때의 제목" },
 
-  "loginDuplicateFallback": "처음 쓰신 방법으로 로그인해주세요",
+  "loginDuplicateFallback": "처음 쓰신 방법으로 로그인해 주세요",
   "@loginDuplicateFallback": { "description": "같은 경우의 안내(서버 문구가 이긴다)" },
 
-  "loginOfflineTitle": "인터넷 연결을 확인해주세요",
+  "loginOfflineTitle": "인터넷 연결을 확인해 주세요",
   "@loginOfflineTitle": { "description": "로그인 중 오프라인일 때의 제목" },
 
-  "loginOfflineFallback": "연결한 뒤 다시 해주세요",
+  "loginOfflineFallback": "연결한 뒤 다시 해 주세요",
   "@loginOfflineFallback": { "description": "같은 경우의 안내" },
 
   "loginFailedTitle": "로그인하지 못했어요",
   "@loginFailedTitle": { "description": "로그인 실패의 제목" },
 
-  "loginFailedFallback": "잠시 후 다시 시도해주세요",
+  "loginFailedFallback": "잠시 후 다시 시도해 주세요",
   "@loginFailedFallback": { "description": "로그인 실패의 안내(서버 문구가 이긴다)" },
 
-  "consentTitle": "약관에 동의해주세요",
+  "consentTitle": "약관에 동의해 주세요",
   "@consentTitle": { "description": "약관 동의 화면 제목(불러오는 중·본문 공통)" },
 
   "consentLoading": "약관을 불러오고 있어요",
@@ -276,7 +266,7 @@
   "consentSaving": "저장하고 있어요",
   "@consentSaving": { "description": "동의를 저장하는 동안 버튼 문구" },
 
-  "consentSaveFailed": "동의를 저장하지 못했어요. 다시 해주세요",
+  "consentSaveFailed": "동의를 저장하지 못했어요. 다시 해 주세요",
   "@consentSaveFailed": { "description": "동의 저장 실패의 기본 문구(서버 문구가 이긴다). 뒤에 에러 코드가 붙는다" },
 
   "consentDescriptionReady": "항목을 눌러 상세 내용을 볼 수 있어요",
@@ -339,7 +329,7 @@
   "imageStyleCharacterLabel": "만화 그림",
   "@imageStyleCharacterLabel": { "description": "카드 그림 방식 이름 (Pro, AI 만화 그림)" },
 
-  "imageStyleCharacterDescription": "만화 속 아이가 직접 해 보여요",
+  "imageStyleCharacterDescription": "만화 속 친구가 직접 해 보여요",
   "@imageStyleCharacterDescription": { "description": "카드 그림 방식 설명" },
 
   "imageStyleRealisticLabel": "사진 같은 그림",
@@ -347,9 +337,6 @@
 
   "imageStyleRealisticDescription": "실제 물건처럼 보여요",
   "@imageStyleRealisticDescription": { "description": "카드 그림 방식 설명" },
-
-  "imageStyleCreditLabel": "크레딧",
-  "@imageStyleCreditLabel": { "description": "그림 방식 목록 위 크레딧 띠의 왼쪽 이름" },
 
   "imageStyleCreditRoutine": "{count, plural, other{일과 하나에 {count}개}}",
   "@imageStyleCreditRoutine": {
@@ -362,7 +349,31 @@
 
   "imageStyleCreditImage": "{count, plural, other{그림 한 장에 {count}개}}",
   "@imageStyleCreditImage": {
-    "description": "크레딧 띠 — 만화·실사에서 카드 그림 한 장마다 더 드는 크레딧. count 는 서버 단가",
+    "description": "그림 방식 카드 비용 줄, 카드 만들기 비용 줄 — 만화·실사에서 카드 그림 한 장마다 더 드는 크레딧. count 는 서버 단가",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "imageStyleCurrentMark": "지금 쓰는 방식",
+  "@imageStyleCurrentMark": { "description": "그림 방식 카드 이름 옆 작은 알약: 지금 저장된 방식 (다른 카드를 골라도 남아 비교됨, #1541)" },
+  "imageStyleChangeConfirm": "이 방식으로 바꾸기",
+  "@imageStyleChangeConfirm": {"description": "그림 방식 고르기 아래 요약의 주 버튼: 고른 방식을 저장 (#1541)"},
+  "imageStyleSummaryKeepCurrent": "지금 쓰는 방식이에요",
+  "@imageStyleSummaryKeepCurrent": {"description": "그림 방식 요약: 고른 방식이 지금 쓰는 방식과 같을 때 (#1541)"},
+  "imageStyleSummaryImageCost": "그림 한 장에 {perImage}개, 일과 하나에 최대 {maxTotal}개",
+  "@imageStyleSummaryImageCost": {"description": "그림 방식 요약 비용 줄: 그림을 그리는 방식. perImage 는 그림 한 장 단가, maxTotal 은 일과 하나 최대 카드 수 x 단가 (#1541)", "placeholders": {"perImage": {"type": "int"}, "maxTotal": {"type": "int"}}},
+  "imageStyleSummaryImageFree": "그림은 크레딧 없이 넣어요",
+  "@imageStyleSummaryImageFree": {"description": "그림 방식 요약 비용 줄: 그림을 그리지 않는 방식(이모지, 그림 기호) (#1541)"},
+  "imageStyleSummaryAvailable": "{count, plural, other{지금 {count}개 있어요}}",
+  "@imageStyleSummaryAvailable": {"description": "그림 방식 요약: 지금 남은 크레딧 (#1541)", "placeholders": {"count": {"type": "int"}}},
+  "imageStyleSummaryChangeSemantics": "지금 {from}, 바꿀 방식 {to}",
+  "@imageStyleSummaryChangeSemantics": {"description": "그림 방식 요약 낭독: 지금 방식과 바꿀 방식 (#1541)", "placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
+
+  "imageStyleCostNoteFree": "일과 글은 크레딧 없이 만들어요",
+  "@imageStyleCostNoteFree": { "description": "그림 방식 목록 위 비용 한 문장: 요금제 혜택으로 일과 글에 크레딧이 들지 않을 때 (#1541)" },
+
+  "imageStyleCostNote": "{count, plural, other{일과 하나에 크레딧 {count}개를 써요}}",
+  "@imageStyleCostNote": {
+    "description": "그림 방식 목록 위 비용 한 문장: 일과 하나를 만들 때 드는 크레딧. count 는 서버 단가 (#1541)",
     "placeholders": { "count": { "type": "int" } }
   },
 
@@ -378,7 +389,7 @@
   "goalIndependent": "혼자 끝까지 해내는 경험을 만들어요",
   "@goalIndependent": { "description": "도움 목표 선택지" },
 
-  "onboardingCharacterTitle": "{name}{batchim, select, yes{이의} other{의}} 하루를 함께할\n친구를 골라주세요",
+  "onboardingCharacterTitle": "{name}{batchim, select, yes{이의} other{의}} 하루를 함께할\n친구를 골라 주세요",
   "@onboardingCharacterTitle": { "description": "캐릭터 고르기 화면 제목. name 은 이룸이 호칭. batchim 은 받침 있는 이름 뒤에 '이'를 붙이는 한국어 호칭 선택용(yes/no)이라 다른 언어는 쓰지 않는다", "placeholders": { "name": { "type": "String" }, "batchim": { "type": "String" } } },
 
   "onboardingCharacterDescription": "선택한 친구가 홈과 보상 화면에서 함께해요",
@@ -405,7 +416,7 @@
   "onboardingNameDescription": "이룸에서는 쓰는 사람을 이룸이라고 불러요\n실명이 아니어도 괜찮아요",
   "@onboardingNameDescription": { "description": "이름 입력 화면 설명. 이룸이라는 호칭을 처음 소개하고 개인정보 최소수집을 안내한다" },
 
-  "onboardingNameHint": "이름을 입력해주세요",
+  "onboardingNameHint": "이름을 입력해 주세요",
   "@onboardingNameHint": { "description": "이름 입력칸 힌트" },
 
   "onboardingNameInviteLink": "초대 코드가 있어요",
@@ -414,34 +425,31 @@
   "onboardingSplashLogoLabel": "이룸",
   "@onboardingSplashLogoLabel": { "description": "스플래시 로고를 화면 낭독기가 읽는 이름" },
 
-  "pinCreateTitle": "보호자님만 아는\n비밀암호를 만들어주세요",
+  "pinCreateTitle": "보호자님만 아는\n비밀암호를 만들어 주세요",
   "@pinCreateTitle": { "description": "비밀암호 만들기 1단계 제목" },
 
-  "pinConfirmTitle": "암호를 한 번 더\n입력해주세요",
+  "pinConfirmTitle": "암호를 한 번 더\n입력해 주세요",
   "@pinConfirmTitle": { "description": "비밀암호 재입력 단계 제목" },
 
   "pinDescription": "보호자모드로 변경할 때 사용하는 암호예요",
   "@pinDescription": { "description": "비밀암호 화면 설명" },
 
-  "pinMismatch": "암호가 달라요. 다시 넣어주세요",
+  "pinMismatch": "암호가 달라요. 다시 넣어 주세요",
   "@pinMismatch": { "description": "재입력이 처음 암호와 다를 때 설명 자리에 뜨는 안내" },
 
   "pinInputSemanticLabel": "암호 넣기",
   "@pinInputSemanticLabel": { "description": "암호 점 영역을 화면 낭독기가 읽는 이름" },
 
-  "pinStartButton": "시작하기",
-  "@pinStartButton": { "description": "비밀암호를 두 번 맞춘 뒤 나타나는 확정 버튼" },
-
   "pinProfileCreateFailedTitle": "이룸이를 만들지 못했어요",
   "@pinProfileCreateFailedTitle": { "description": "이룸이 만들기 실패 팝업 제목" },
 
-  "pinProfileCreateFailedFallback": "잠시 후 다시 시도해주세요",
+  "pinProfileCreateFailedFallback": "잠시 후 다시 시도해 주세요",
   "@pinProfileCreateFailedFallback": { "description": "이룸이 만들기 실패 시 서버가 문구를 못 줄 때의 기본 안내" },
 
   "pinSaveFailedTitle": "설정을 저장하지 못했어요",
   "@pinSaveFailedTitle": { "description": "설정 저장 실패 팝업 제목" },
 
-  "pinSaveFailedFallback": "잠시 후 시작하기를 다시 눌러주세요",
+  "pinSaveFailedFallback": "잠시 후 시작하기를 다시 눌러 주세요",
   "@pinSaveFailedFallback": { "description": "온보딩 저장 실패 시 서버가 문구를 못 줄 때의 기본 안내 (화면에 남아 시작하기로 다시 보냄)" },
 
   "elumiSettingsTitle": "설정",
@@ -457,36 +465,20 @@
   "elumiSettingsTermsLabel": "약관 및 개인정보처리방침",
   "@elumiSettingsTermsLabel": { "description": "이룸이 설정의 약관 줄" },
 
-  "elumiSettingsLogoutLabel": "로그아웃",
-  "@elumiSettingsLogoutLabel": { "description": "이룸이 설정의 로그아웃 줄" },
-
-  "elumiSettingsWithdrawLabel": "회원탈퇴",
-  "@elumiSettingsWithdrawLabel": { "description": "이룸이 설정의 회원탈퇴 줄" },
-
-  "elumiSettingsLogoutTitle": "로그아웃할까요?",
-  "@elumiSettingsLogoutTitle": { "description": "로그아웃 확인 팝업 제목" },
-
-  "elumiSettingsLogoutMessage": "이 기기의 연결이 끊어져요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요",
-  "@elumiSettingsLogoutMessage": { "description": "로그아웃 확인 팝업 본문" },
-
-  "elumiSettingsLogoutFailTitle": "로그아웃하지 못했어요",
-  "@elumiSettingsLogoutFailTitle": { "description": "로그아웃 실패 팝업 제목" },
-
-  "elumiSettingsWithdrawTitle": "회원탈퇴할까요?",
-  "@elumiSettingsWithdrawTitle": { "description": "회원탈퇴 확인 팝업 제목" },
-
-  "elumiSettingsWithdrawMessage": "이 기기의 연결만 끊어져요\n일과와 별은 보호자 기기에 남고\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요",
-  "@elumiSettingsWithdrawMessage": { "description": "회원탈퇴 확인 팝업 본문" },
-  "elumiSettingsWithdrawAction": "탈퇴하기",
-  "@elumiSettingsWithdrawAction": { "description": "이룸이 화면 회원탈퇴 확인 팝업의 위험 버튼 (행동 이름, #1171)" },
-
-  "inviteRejectedOnElumiDevice": "이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어주세요",
+  "inviteRejectedOnElumiDevice": "이 기기에서는 초대를 받을 수 없어요\n보호자 기기에서 열어 주세요",
   "@inviteRejectedOnElumiDevice": { "description": "이룸이 전용 기기에서 초대 링크를 열었을 때의 토스트" },
 
-  "elumiSettingsWithdrawFailTitle": "탈퇴하지 못했어요",
-  "@elumiSettingsWithdrawFailTitle": { "description": "회원탈퇴 실패 팝업 제목" },
-
-  "elumiSettingsExitFailedFallback": "잠시 후 다시 시도해주세요",
+  "elumiSettingsDisconnectLabel": "이 기기 연결 끊기",
+  "@elumiSettingsDisconnectLabel": { "description": "이룸이 설정의 연결 끊기 줄 (비밀암호 확인 뒤, #1531)" },
+  "elumiSettingsDisconnectTitle": "이 기기 연결을 끊을까요?",
+  "@elumiSettingsDisconnectTitle": { "description": "이룸이 기기 연결 끊기 확인 팝업 제목" },
+  "elumiSettingsDisconnectMessage": "일과와 별은 보호자 기기에 남아요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요",
+  "@elumiSettingsDisconnectMessage": { "description": "이룸이 기기 연결 끊기 확인 팝업 본문" },
+  "elumiSettingsDisconnectAction": "연결 끊기",
+  "@elumiSettingsDisconnectAction": { "description": "연결 끊기 확인 팝업의 위험 버튼 (행동 이름, #1171)" },
+  "elumiSettingsDisconnectFailTitle": "연결을 끊지 못했어요",
+  "@elumiSettingsDisconnectFailTitle": { "description": "연결 끊기 실패 안내 제목" },
+  "elumiSettingsExitFailedFallback": "잠시 후 다시 시도해 주세요",
   "@elumiSettingsExitFailedFallback": { "description": "연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내" },
 
   "linkStatusTitle": "이룸이 기기",
@@ -504,7 +496,7 @@
   "linkStatusRevokeFailTitle": "연결을 끊지 못했어요",
   "@linkStatusRevokeFailTitle": { "description": "연결 끊기 실패 팝업 제목" },
 
-  "linkStatusRevokeFailedFallback": "잠시 후 다시 시도해주세요",
+  "linkStatusRevokeFailedFallback": "잠시 후 다시 시도해 주세요",
   "@linkStatusRevokeFailedFallback": { "description": "연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내" },
 
   "linkStatusRevoked": "연결을 끊었어요",
@@ -570,7 +562,7 @@
     "placeholders": { "name": { "type": "String" }, "batchim": { "type": "String" } }
   },
 
-  "linkCodeIssueFailedFallback": "코드를 만들지 못했어요. 다시 해주세요",
+  "linkCodeIssueFailedFallback": "코드를 만들지 못했어요. 다시 해 주세요",
   "@linkCodeIssueFailedFallback": {"description": "연결 코드 발급 실패 시 서버가 문구를 못 줄 때의 기본 안내"},
 
   "linkCodeSuccessTitle": "기기 연결에 성공했어요!",
@@ -588,7 +580,7 @@
   "linkRetryChipLabel": "코드 다시 만들기",
   "@linkRetryChipLabel": { "description": "연결 암호 화면의 다시 만들기 칩(시안 그대로)" },
 
-  "linkEnterTitle": "보호자에게서 받은 코드를\n입력해주세요",
+  "linkEnterTitle": "보호자에게서 받은 코드를\n입력해 주세요",
   "@linkEnterTitle": { "description": "이룸이 기기의 코드 입력 화면 제목" },
 
   "linkEnterGuide": "코드는 보호자 기기의 이 자리에 있어요\n내 정보 → 톱니바퀴 → 이룸이 기기 연결하기",
@@ -597,7 +589,7 @@
   "linkEnterGuidePath": "내 정보 → 톱니바퀴 → 이룸이 기기 연결하기",
   "@linkEnterGuidePath": { "description": "linkEnterGuide 안에서 밑줄을 그을 부분. 안내문에 똑같이 들어 있어야 한다" },
 
-  "linkEnterLinkLost": "연결이 끊어졌어요\n보호자에게 새 연결 코드를 받아 입력해주세요",
+  "linkEnterLinkLost": "연결이 끊어졌어요\n보호자에게 새 연결 코드를 받아 입력해 주세요",
   "@linkEnterLinkLost": { "description": "연결이 밖에서 끊겨 코드 입력 화면으로 돌아왔을 때 설명(다음 행동 포함)" },
 
   "linkEnterStartButton": "시작하기",
@@ -609,13 +601,13 @@
   "linkEnterWrongCode": "코드가 맞지 않아요",
   "@linkEnterWrongCode": {"description": "연결 코드 입력 실패(모양이 틀리거나 없는 코드)"},
 
-  "linkEnterExpired": "코드가 만료됐어요. 새 코드를 받아주세요",
+  "linkEnterExpired": "코드가 만료됐어요. 새 코드를 받아 주세요",
   "@linkEnterExpired": {"description": "연결 코드가 만료됐을 때"},
 
-  "linkEnterOffline": "연결하지 못했어요. 인터넷을 확인해주세요",
+  "linkEnterOffline": "연결하지 못했어요. 인터넷을 확인해 주세요",
   "@linkEnterOffline": { "description": "연결 중 오프라인일 때 서버가 문구를 못 줄 때의 기본 안내" },
 
-  "linkEnterFailed": "연결하지 못했어요. 다시 해주세요",
+  "linkEnterFailed": "연결하지 못했어요. 다시 해 주세요",
   "@linkEnterFailed": { "description": "연결 중 그 밖의 실패 시 서버가 문구를 못 줄 때의 기본 안내" },
 
   "commonGuardianName": "보호자",
@@ -627,7 +619,7 @@
   "guardianKindCaregiver": "선생님",
   "@guardianKindCaregiver": {"description": "함께하는 사람의 구분 이름(센터·기관 선생님). 표시용이며 서버로 가는 값이 아니다"},
 
-  "inviteShareMessage": "이룸이를 함께 돌봐요. 아래 링크를 누르면 이룸 앱에 초대 코드가 채워져요.\n초대 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어주세요.\n초대 코드 {code}",
+  "inviteShareMessage": "이룸이를 함께 돌봐요. 아래 링크를 누르면 이룸 앱에 초대 코드가 채워져요.\n초대 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어 주세요.\n초대 코드 {code}",
   "@inviteShareMessage": {"description": "초대 링크를 메신저로 보낼 때의 글. 보내는 사람의 앱 언어로 만들어진다. url 은 링크(번역하지 않는다), code 는 3-3 으로 끊은 초대 코드", "placeholders": {"minutes": {"type": "int"}, "url": {"type": "String"}, "code": {"type": "String"}}},
 
   "guardiansEditTitle": "내 이름 변경하기",
@@ -648,7 +640,7 @@
   "guardiansLeaveConfirmMessageLast": "함께하는 보호자가 없어요\n나가면 이룸이와 만든 일과, 모은 별이 모두 사라져요\n되돌릴 수 없어요",
   "@guardiansLeaveConfirmMessageLast": {"description": "마지막 보호자가 나갈 때의 확인 팝업 설명"},
 
-  "guardiansLeaveConfirmMessageOthers": "내가 연결한 이룸이 기기가 있다면 연결이 끊어져요\n남은 보호자가 새 연결 코드를 만들어야 다시 쓸 수 있어요\n내가 만든 일과는 사라져요\n이룸이와 다른 보호자의 일과·별은 그대로예요",
+  "guardiansLeaveConfirmMessageOthers": "내가 연결한 이룸이 기기가 있다면 연결이 끊어져요\n남은 보호자가 새 연결 코드를 만들어야 다시 쓸 수 있어요\n내가 만든 일과는 사라져요\n이룸이와 다른 보호자의 일과와 별은 그대로예요",
   "@guardiansLeaveConfirmMessageOthers": {"description": "다른 보호자가 남아 있을 때의 확인 팝업 설명"},
 
   "guardiansLeaveConfirmAction": "그만두기",
@@ -672,7 +664,7 @@
   "guardiansLeaveFailTitle": "나가지 못했어요",
   "@guardiansLeaveFailTitle": {"description": "함께 돌보기 그만두기 실패 팝업 제목"},
 
-  "guardiansLeaveFailedFallback": "잠시 후 다시 시도해주세요",
+  "guardiansLeaveFailedFallback": "잠시 후 다시 시도해 주세요",
   "@guardiansLeaveFailedFallback": {"description": "나가기 실패 시 서버가 문구를 못 줄 때의 기본 안내"},
 
   "guardiansLeft": "{name}에서 나왔어요",
@@ -681,7 +673,7 @@
   "guardiansNameEditFailTitle": "이름을 고치지 못했어요",
   "@guardiansNameEditFailTitle": {"description": "내 이름 고치기 실패 팝업 제목"},
 
-  "guardiansNameEditFailedFallback": "잠시 후 다시 시도해주세요",
+  "guardiansNameEditFailedFallback": "잠시 후 다시 시도해 주세요",
   "@guardiansNameEditFailedFallback": {"description": "이름 고치기 실패 시 서버가 문구를 못 줄 때의 기본 안내"},
 
   "guardiansTitle": "함께하는 사람",
@@ -690,7 +682,7 @@
   "guardiansNoProfileMessage": "함께하는 사람을 볼 이룸이가 없어요",
   "@guardiansNoProfileMessage": {"description": "이룸이가 없을 때의 안내 제목"},
 
-  "guardiansNoProfileDescription": "이룸이를 먼저 등록해주세요",
+  "guardiansNoProfileDescription": "이룸이를 먼저 등록해 주세요",
   "@guardiansNoProfileDescription": {"description": "이룸이가 없을 때의 안내 설명"},
 
   "guardiansIntro": "일과를 같이 만드는 가족이나 선생님이에요",
@@ -740,7 +732,7 @@
   "inviteCodeShareFailTitle": "링크를 보내지 못했어요",
   "@inviteCodeShareFailTitle": {"description": "초대 링크 공유 실패 팝업 제목"},
 
-  "inviteCodeShareFailFallback": "코드를 직접 알려주세요",
+  "inviteCodeShareFailFallback": "코드를 직접 알려 주세요",
   "@inviteCodeShareFailFallback": {"description": "초대 링크 공유 실패 시 서버가 문구를 못 줄 때의 기본 안내"},
 
   "inviteCodeTitle": "초대 코드",
@@ -749,7 +741,7 @@
   "inviteCodeShareButton": "링크로 보내기",
   "@inviteCodeShareButton": {"description": "초대 링크를 공유 시트로 보내는 하단 버튼"},
 
-  "inviteCodeHeaderTitle": "함께할 보호자에게\n코드를 알려주세요",
+  "inviteCodeHeaderTitle": "함께할 보호자에게\n코드를 알려 주세요",
   "@inviteCodeHeaderTitle": {"description": "초대 코드 화면의 머리 제목"},
 
   "inviteCodeAsk": "코드를 받은 분이 {name}{batchim, select, yes{을} other{를}} 함께 돌봐요",
@@ -758,13 +750,13 @@
   "inviteCodeNoProfileMessage": "함께 돌볼 이룸이가 없어요",
   "@inviteCodeNoProfileMessage": {"description": "이룸이가 없을 때의 안내 제목"},
 
-  "inviteCodeNoProfileDescription": "이룸이를 먼저 등록해주세요",
+  "inviteCodeNoProfileDescription": "이룸이를 먼저 등록해 주세요",
   "@inviteCodeNoProfileDescription": {"description": "이룸이가 없을 때의 안내 설명"},
 
   "inviteCodeIssueFailedFallback": "초대 코드를 만들지 못했어요",
   "@inviteCodeIssueFailedFallback": {"description": "초대 코드 발급 실패 시 서버가 문구를 못 줄 때의 기본 안내"},
 
-  "inviteEnterLinkInvalid": "초대 링크가 맞지 않아요. 보낸 분께 다시 받아주세요 (E-INV-LINK)",
+  "inviteEnterLinkInvalid": "초대 링크가 맞지 않아요. 보낸 분께 다시 받아 주세요 (E-INV-LINK)",
   "@inviteEnterLinkInvalid": {"description": "링크로 열렸지만 코드를 못 쓰는 모양일 때의 안내. 에러 코드를 문구에 함께 둔다"},
 
   "inviteEnterFormInvalid": "초대 코드가 맞지 않아요 (E-INV-FORM)",
@@ -776,10 +768,10 @@
   "inviteEnterNotFound": "초대 코드가 맞지 않아요",
   "@inviteEnterNotFound": {"description": "없는·쓴 코드일 때 서버가 문구를 못 줄 때의 기본 안내"},
 
-  "inviteEnterExpired": "초대 코드가 만료됐어요. 새 코드를 받아주세요",
+  "inviteEnterExpired": "초대 코드가 만료됐어요. 새 코드를 받아 주세요",
   "@inviteEnterExpired": {"description": "만료된 코드일 때 서버가 문구를 못 줄 때의 기본 안내"},
 
-  "inviteEnterTooManyAttempts": "잠시 뒤에 다시 해주세요",
+  "inviteEnterTooManyAttempts": "잠시 뒤에 다시 해 주세요",
   "@inviteEnterTooManyAttempts": {"description": "시도 한도에 걸렸을 때 서버가 문구를 못 줄 때의 기본 안내"},
 
   "inviteEnterAlreadyGuardian": "이미 함께하고 있는 이룸이예요",
@@ -791,16 +783,16 @@
   "inviteEnterInvalidInput": "초대 코드가 맞지 않아요",
   "@inviteEnterInvalidInput": {"description": "서버가 코드 모양을 거절했을 때 서버가 문구를 못 줄 때의 기본 안내"},
 
-  "inviteEnterOffline": "연결하지 못했어요. 인터넷을 확인해주세요",
+  "inviteEnterOffline": "연결하지 못했어요. 인터넷을 확인해 주세요",
   "@inviteEnterOffline": {"description": "오프라인일 때 서버가 문구를 못 줄 때의 기본 안내"},
 
-  "inviteEnterOther": "연결하지 못했어요. 다시 해주세요",
+  "inviteEnterOther": "연결하지 못했어요. 다시 해 주세요",
   "@inviteEnterOther": {"description": "그 밖의 실패일 때 서버가 문구를 못 줄 때의 기본 안내"},
 
   "inviteEnterConsentFailTitle": "초대 코드를 넣지 못했어요",
   "@inviteEnterConsentFailTitle": {"description": "약관 미동의로 합류가 막혔을 때의 팝업 제목"},
 
-  "inviteEnterConsentFallback": "약관에 먼저 동의해주세요",
+  "inviteEnterConsentFallback": "약관에 먼저 동의해 주세요",
   "@inviteEnterConsentFallback": {"description": "약관 미동의 팝업에서 서버가 문구를 못 줄 때의 기본 안내"},
 
   "inviteEnterStartButton": "시작하기",
@@ -809,16 +801,16 @@
   "inviteEnterManualLink": "다른 코드 넣기",
   "@inviteEnterManualLink": {"description": "링크로 받은 코드를 거두고 직접 입력으로 바꾸는 밑줄 글"},
 
-  "inviteEnterTitle": "초대 코드를\n입력해주세요",
+  "inviteEnterTitle": "초대 코드를\n입력해 주세요",
   "@inviteEnterTitle": {"description": "초대 코드 넣기 화면의 머리 제목"},
 
-  "inviteEnterDescriptionFromLink": "링크로 받은 초대 코드예요. 맞으면 시작하기를 눌러주세요",
+  "inviteEnterDescriptionFromLink": "링크로 받은 초대 코드예요. 맞으면 시작하기를 눌러 주세요",
   "@inviteEnterDescriptionFromLink": {"description": "링크로 받은 코드가 채워졌을 때의 설명"},
 
-  "inviteEnterDescriptionManual": "코드는 함께하는 보호자 기기의\n내정보 → 함께하는 사람에 있어요",
+  "inviteEnterDescriptionManual": "코드는 함께하는 보호자 기기의\n내 정보 → 함께하는 사람에 있어요",
   "@inviteEnterDescriptionManual": {"description": "직접 입력할 때의 설명(코드를 받는 길)"},
 
-  "inviteEnterDescriptionPath": "내정보 → 함께하는 사람",
+  "inviteEnterDescriptionPath": "내 정보 → 함께하는 사람",
   "@inviteEnterDescriptionPath": {"description": "직접 입력 설명(inviteEnterDescriptionManual) 안에서 밑줄을 긋는 길 안내. 설명 문구에 그대로 들어 있어야 함"},
 
   "inviteEnterSemanticsFromLink": "링크로 받은 초대 코드",
@@ -868,7 +860,7 @@
   "routineLoadingPrepareTitle": "루미가 내용을\n정리하고 있어요",
   "@routineLoadingPrepareTitle": { "description": "추가 질문 준비 로딩의 제목(줄바꿈 위치는 시안대로)" },
 
-  "routineLoadingGenerateTitle": "루미가 행동카드를\n만들고 있어요",
+  "routineLoadingGenerateTitle": "루미가 행동 카드를\n만들고 있어요",
   "@routineLoadingGenerateTitle": { "description": "행동카드 생성 로딩의 제목(줄바꿈 위치는 시안대로)" },
 
   "routineStageReviewSituation": "적어 주신 상황을 살펴보고 있어요",
@@ -888,36 +880,6 @@
 
   "routineStageOrderSteps": "순서를 정리하고 있어요",
   "@routineStageOrderSteps": { "description": "생성 로딩 체크리스트 3" },
-
-  "suggestionRainyText": "비 오는 날 등교",
-  "@suggestionRainyText": { "description": "서버가 죽었을 때의 추천 칩 1 글" },
-
-  "suggestionRainyPrompt": "비 오는 날 우산 챙겨서 학교 가는 준비를 하고 싶어요",
-  "@suggestionRainyPrompt": { "description": "추천 칩 1 이 입력창에 채우는 문장" },
-
-  "suggestionHospitalText": "병원 방문 준비",
-  "@suggestionHospitalText": { "description": "추천 칩 2 글" },
-
-  "suggestionHospitalPrompt": "이룸이와 함께 병원에 가야 하는데 무서워하지 않게 준비하고 싶어요",
-  "@suggestionHospitalPrompt": { "description": "추천 칩 2 가 입력창에 채우는 문장" },
-
-  "suggestionTripText": "체험학습 준비",
-  "@suggestionTripText": { "description": "추천 칩 3 글" },
-
-  "suggestionTripPrompt": "체험학습 가는 날 아침에 챙길 것들을 순서대로 알려주고 싶어요",
-  "@suggestionTripPrompt": { "description": "추천 칩 3 이 입력창에 채우는 문장" },
-
-  "suggestionNewPlaceText": "새로운 장소 방문",
-  "@suggestionNewPlaceText": { "description": "추천 칩 4 글" },
-
-  "suggestionNewPlacePrompt": "처음 가보는 장소에 가기 전에 이룸이가 마음의 준비를 하게 돕고 싶어요",
-  "@suggestionNewPlacePrompt": { "description": "추천 칩 4 가 입력창에 채우는 문장" },
-
-  "suggestionAfterSchoolText": "여름방학 방과후 수업 준비",
-  "@suggestionAfterSchoolText": { "description": "추천 칩 5 글" },
-
-  "suggestionAfterSchoolPrompt": "방학 중 방과후 수업에 갈 준비를 순서대로 알려주고 싶어요",
-  "@suggestionAfterSchoolPrompt": { "description": "추천 칩 5 가 입력창에 채우는 문장" },
 
   "guardianHomeTodayRoutine": "오늘 일과",
   "@guardianHomeTodayRoutine": { "description": "보호자 홈의 오늘 일과 구역 제목" },
@@ -1054,10 +1016,10 @@
   "guardianHomeSubtitle": "오늘은 어떤 일과를 준비할까요?",
   "@guardianHomeSubtitle": { "description": "보호자 홈 인사말 아래 안내 문구" },
 
-  "pinChangeMismatchCreate": "암호가 달라요. 다시 넣어주세요",
+  "pinChangeMismatchCreate": "암호가 달라요. 다시 넣어 주세요",
   "@pinChangeMismatchCreate": { "description": "비밀암호 만들기에서 확인 입력이 다를 때의 안내(온보딩 문구와 같다)" },
 
-  "pinChangeMismatch": "암호가 달라요. 다시 입력해주세요",
+  "pinChangeMismatch": "암호가 달라요. 다시 입력해 주세요",
   "@pinChangeMismatch": { "description": "비밀암호 바꾸기에서 입력이 다를 때의 안내(시안 문구)" },
 
   "pinChangeCreateFailedTitle": "비밀암호를 만들지 못했어요",
@@ -1066,8 +1028,6 @@
   "pinChangeFailedTitle": "비밀암호를 바꾸지 못했어요",
   "@pinChangeFailedTitle": { "description": "비밀암호 바꾸기 저장 실패 팝업 제목" },
 
-  "pinChangeFailedFallback": "잠시 후 다시 시도해주세요",
-  "@pinChangeFailedFallback": { "description": "비밀암호 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "pinChangeCreatedSnack": "비밀암호를 만들었어요",
   "@pinChangeCreatedSnack": { "description": "비밀암호 만들기를 마쳤을 때의 스낵바" },
@@ -1075,7 +1035,7 @@
   "pinChangeChangedSnack": "비밀암호를 바꿨어요",
   "@pinChangeChangedSnack": { "description": "비밀암호 바꾸기를 마쳤을 때의 스낵바" },
 
-  "pinChangeVerifyTitle": "지금 비밀암호를\n입력해주세요",
+  "pinChangeVerifyTitle": "지금 비밀암호를\n입력해 주세요",
   "@pinChangeVerifyTitle": { "description": "비밀암호 바꾸기 1단계(지금 암호 확인) 큰 제목" },
 
   "pinChangeCreateTitle": "이 기기에서 쓸\n비밀암호를 정해 주세요",
@@ -1087,13 +1047,13 @@
   "pinModeHint": "보호자모드로 변경할 때 사용하는 암호예요",
   "@pinModeHint": { "description": "비밀암호 만들기·재입력 단계와 바꾸기 새 암호 단계가 함께 쓰는 설명" },
 
-  "pinChangeEnterTitle": "새 비밀암호를\n입력해주세요",
+  "pinChangeEnterTitle": "새 비밀암호를\n입력해 주세요",
   "@pinChangeEnterTitle": { "description": "비밀암호 바꾸기 2단계(새 암호) 큰 제목" },
 
-  "pinChangeCreateConfirmTitle": "암호를 한 번 더\n입력해주세요",
+  "pinChangeCreateConfirmTitle": "암호를 한 번 더\n입력해 주세요",
   "@pinChangeCreateConfirmTitle": { "description": "비밀암호 만들기 재입력 단계 큰 제목(온보딩 문구와 같다)" },
 
-  "pinChangeConfirmTitle": "비밀암호를 한 번 더\n입력해주세요",
+  "pinChangeConfirmTitle": "비밀암호를 한 번 더\n입력해 주세요",
   "@pinChangeConfirmTitle": { "description": "비밀암호 바꾸기 3단계(새 암호 재입력) 큰 제목" },
 
   "pinChangeConfirmHint": "이제 곧 비밀암호 변경이 끝나요",
@@ -1114,11 +1074,58 @@
   "rewardSaveFailedFallback": "잠시 후 다시 시도해주세요",
   "@rewardSaveFailedFallback": { "description": "보상 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
+  "rewardRemoveLabel": "보상 없애기",
+  "@rewardRemoveLabel": { "description": "보상 고치기 화면 맨 아래 위험 줄: 정해 둔 보상을 없앤다" },
+
+  "rewardRemoveConfirmTitle": "보상을 없앨까요?",
+  "@rewardRemoveConfirmTitle": { "description": "보상 없애기 확인 팝업 제목" },
+
+  "rewardRemoveConfirmAction": "없애기",
+  "@rewardRemoveConfirmAction": { "description": "보상 없애기 확인 팝업의 확인 버튼 (붉은색)" },
+
+  "rewardRemovedToast": "보상을 없앴어요",
+  "@rewardRemovedToast": { "description": "보상을 없앤 뒤 뜨는 토스트" },
+
+  "rewardRemoveFailedTitle": "보상을 없애지 못했어요",
+  "@rewardRemoveFailedTitle": { "description": "보상 없애기 저장 실패 팝업 제목" },
+
   "rewardWhyTitle": "보상이 왜 필요한가요?",
   "@rewardWhyTitle": { "description": "보상 설명 팝업 제목이자 도움말 버튼 이름" },
+  "rewardWhyDescription": "일과를 마치면 좋은 일이 생긴다는 걸 알면 다음에도 해내고 싶어져요",
+  "@rewardWhyDescription": {"description": "보상 안내 시트 제목 아래 한 줄: 마치면 좋은 일이 생긴다 (ABA 보상 원리, #1550)"},
+  "rewardWhyJourneyTitle": "목표는 보상 없이도 스스로 하는 거예요",
+  "@rewardWhyJourneyTitle": {"description": "보상 안내 시트 흐름 칸 머리 (보상 > 칭찬 > 스스로, #1550)"},
+  "rewardWhyJourneyReward": "보상",
+  "@rewardWhyJourneyReward": {"description": "보상 안내 흐름 1칸 이름"},
+  "rewardWhyJourneyRewardWhen": "처음에는",
+  "@rewardWhyJourneyRewardWhen": {"description": "보상 안내 흐름 1칸 아래 때"},
+  "rewardWhyJourneyPraise": "칭찬",
+  "@rewardWhyJourneyPraise": {"description": "보상 안내 흐름 2칸 이름"},
+  "rewardWhyJourneyPraiseWhen": "익숙해지면",
+  "@rewardWhyJourneyPraiseWhen": {"description": "보상 안내 흐름 2칸 아래 때"},
+  "rewardWhyJourneySelf": "스스로",
+  "@rewardWhyJourneySelf": {"description": "보상 안내 흐름 3칸 이름 (목표)"},
+  "rewardWhyJourneySelfWhen": "해낸 기쁨으로",
+  "@rewardWhyJourneySelfWhen": {"description": "보상 안내 흐름 3칸 아래: 보상 대신 해낸 기쁨이 힘"},
+  "rewardWhyStepsTitle": "이렇게 주면 잘 통해요",
+  "@rewardWhyStepsTitle": {"description": "보상 안내 단계 3개 위 머리글"},
+  "rewardWhyStepRightAwayTitle": "끝나면 바로",
+  "@rewardWhyStepRightAwayTitle": {"description": "보상 안내 단계 1 제목 (바로, 마친 뒤에만)"},
+  "rewardWhyStepRightAwayBody": "약속한 일과를 마치자마자 줘요. 늦으면 왜 받는지 잊어요",
+  "@rewardWhyStepRightAwayBody": {"description": "보상 안내 단계 1 설명"},
+  "rewardWhyStepSmallTitle": "작게 자주",
+  "@rewardWhyStepSmallTitle": {"description": "보상 안내 단계 2 제목"},
+  "rewardWhyStepSmallBody": "한 달 뒤 선물보다 오늘 줄 수 있는 작은 것이 잘 통해요",
+  "@rewardWhyStepSmallBody": {"description": "보상 안내 단계 2 설명 (자문 문구)"},
+  "rewardWhyStepPraiseTitle": "점점 칭찬으로",
+  "@rewardWhyStepPraiseTitle": {"description": "보상 안내 단계 3 제목 (보상 줄이기)"},
+  "rewardWhyStepPraiseBody": "줄 때마다 칭찬도 함께 해요. 익숙해지면 보상을 조금씩 줄여요",
+  "@rewardWhyStepPraiseBody": {"description": "보상 안내 단계 3 설명: 칭찬을 함께 > 보상을 줄임"},
+  "rewardWhyOptionalNote": "정하지 않아도 일과는 만들 수 있어요",
+  "@rewardWhyOptionalNote": {"description": "보상 안내 맨 아래 안심 한 줄"},
+  "rewardWhyConfirm": "알겠어요",
+  "@rewardWhyConfirm": {"description": "보상 안내 시트 주 버튼"},
 
-  "rewardWhyMessage": "일과를 마친 뒤 기다리는 것이 있으면 이룸이가 끝까지 해낼 힘이 생겨요.\n한 달 뒤 선물보다 오늘 바로 줄 수 있는 작은 것이 더 잘 통해요.\n정하지 않아도 일과는 만들 수 있어요.",
-  "@rewardWhyMessage": { "description": "보상이 왜 필요한지 설명하는 팝업 본문(세 문장, 줄바꿈 유지)" },
 
   "rewardHeadlineTitle": "일과가 끝나면\n어떤 보상을 줄까요?",
   "@rewardHeadlineTitle": { "description": "보상 정하기 화면 큰 제목(줄바꿈은 시안 그대로)" },
@@ -1183,7 +1190,7 @@
   "draftRoutinesDeleteFailedTitle": "임시저장을 지우지 못했어요",
   "@draftRoutinesDeleteFailedTitle": { "description": "임시저장 삭제 실패 팝업 제목" },
 
-  "draftRoutinesDeleteFailedFallback": "잠시 후 다시 시도해주세요",
+  "draftRoutinesDeleteFailedFallback": "잠시 후 다시 시도해 주세요",
   "@draftRoutinesDeleteFailedFallback": { "description": "임시저장 삭제 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "draftRoutinesRewardUnset": "보상 아직 안 정했어요",
@@ -1234,31 +1241,35 @@
   "cardImageGeneratingLabel": "그림을 만들고 있어요",
   "@cardImageGeneratingLabel": { "description": "직접 추가한 카드의 그림을 서버가 그리는 동안 그림칸에 뜨는 안내" },
 
-  "cardImageNoCreditToast": "크레딧이 모자라 기본 그림을 넣었어요. 이 카드 수정에서 AI 그림을 그릴 수 있어요",
+  "cardImageNoCreditToast": "크레딧이 모자라 기본 그림을 넣었어요. 카드 고치기에서 AI 그림을 그릴 수 있어요",
   "@cardImageNoCreditToast": { "description": "카드 추가 때 크레딧이 모자라 AI 그림 대신 그림 기호를 넣었을 때 아래 토스트" },
 
   "cardImageUnavailableToast": "그림을 만들지 못해 기본 그림을 넣었어요",
   "@cardImageUnavailableToast": { "description": "카드 추가 때 AI 그림을 만들지 못해 그림 기호로 남았을 때 아래 토스트" },
 
-  "cardImageMissingAfterCreateToast": "그림을 만들지 못한 카드는 기본 그림으로 넣었어요. 이 카드 수정에서 AI 그림을 그릴 수 있어요",
-  "@cardImageMissingAfterCreateToast": { "description": "일과 만들기에서 AI 그림 일부를 못 그려 그림 기호로 둔 뒤 카드확인에 들어설 때 한 번 뜨는 토스트 (#1178). '이 카드 수정' = cardReviewToolEdit, 'AI 그림 그리기' = cardFirstDrawChip. 처음 그리기는 크레딧을 써서 무료라고 쓰지 않음" },
+  "cardImageMissingAfterCreateToast": "그림을 만들지 못한 카드는 기본 그림으로 넣었어요. 카드 고치기에서 AI 그림을 그릴 수 있어요",
+  "@cardImageMissingAfterCreateToast": { "description": "일과 만들기에서 AI 그림 일부를 못 그려 그림 기호로 둔 뒤 카드확인에 들어설 때 한 번 뜨는 토스트 (#1178). '카드 고치기' = cardReviewToolEdit, 'AI 그림 그리기' = cardFirstDrawChip. 처음 그리기는 크레딧을 써서 무료라고 쓰지 않음" },
 
   "cardReviewReorderDone": "완료",
   "@cardReviewReorderDone": { "description": "카드 순서 바꾸기 중 하단 버튼" },
 
-  "cardReviewSave": "카드 저장하기",
+  "cardReviewSave": "저장하기",
   "@cardReviewSave": { "description": "카드 검토 화면 하단 저장 버튼" },
+  "cardReviewSendToElumi": "이룸이에게 보내기",
+  "@cardReviewSendToElumi": { "description": "카드 확인 아래 버튼: 아직 보내지 않은 임시저장 일과 (누르면 바로 이룸이 화면에 감, #1536)" },
 
   "routineInputTitle": "오늘은 어떤 준비가\n필요한가요?",
   "@routineInputTitle": { "description": "일과 입력 화면 큰 제목(줄바꿈은 디자인이 정한 대로)" },
 
-  "routineInputSubtitle": "AI 도우미 루미가 작은 행동 단계로 나눠 줄게요",
-  "@routineInputSubtitle": { "description": "일과 입력 화면 부제. 제목 위 루미 얼굴과 함께 루미가 누구인지 처음 소개하는 줄 — 온보딩 캐릭터(루루 등)와 헷갈리지 않게 'AI 도우미'를 붙인다 (#1297)" },
-
   "routineInputHint": "평소 이야기하듯 입력해주세요",
   "@routineInputHint": { "description": "일과 입력창 안내 글(포커스가 없을 때)" },
 
-  "routineInputPrivacyNotice": "이름·학교·병원·진단명 같은 개인정보는 적지 말아 주세요",
+  "routineInputGuideTitle": "이렇게 적으면 좋아요",
+  "@routineInputGuideTitle": { "description": "일과 입력 머리 ? 시트 제목: 쓰는 요령 안내 글 두 편 (#1456)" },
+
+
+
+  "routineInputPrivacyNotice": "이름, 학교, 병원, 진단명 같은 개인정보는 적지 말아 주세요",
   "@routineInputPrivacyNotice": { "description": "일과 입력칸 아래 개인정보 안내 (서비스 원칙 2, #1297). 적은 글은 가공 없이 AI 로 가므로 '가린다'·'지운다'고 쓰지 않는다 (#377)" },
 
   "guardianSettingsLogoutConfirmTitle": "로그아웃할까요?",
@@ -1393,8 +1404,6 @@
   "guardianSettingsProfileSwitch": "이룸이 바꾸기",
   "@guardianSettingsProfileSwitch": { "description": "설정 줄 — 연결된 이룸이가 둘 이상일 때 보는 이룸이를 바꾼다" },
 
-  "guardianSettingsImageStyle": "그림 방식",
-  "@guardianSettingsImageStyle": { "description": "설정 줄 — 카드 그림 방식" },
 
   "guardianSettingsHaptic": "카드 체크 진동",
   "@guardianSettingsHaptic": { "description": "설정 줄 — 이룸이가 카드를 체크할 때 진동 켜기/끄기" },
@@ -1418,7 +1427,7 @@
   "questionClearLabel": "{label} 지우기",
   "@questionClearLabel": { "description": "추가 질문에서 고른 칩의 X 버튼을 낭독기가 읽는 이름. label 은 칩 글자", "placeholders": {"label": {"type": "String"}} },
 
-  "cardReviewMadeOneAction": "{count, plural, other{한 장에 행동 하나씩, 카드 {count}개를 만들었어요}}",
+  "cardReviewMadeOneAction": "{count, plural, other{한 장에 행동 하나씩, 카드 {count}장을 만들었어요}}",
   "@cardReviewMadeOneAction": {"description": "카드 검토 화면 머리: 한 카드 한 행동 원칙을 함께 알림. count 는 만들어진 카드 수", "placeholders": {"count": {"type": "int"}}},
 
   "cardReviewRewardLead": "완료 시 ",
@@ -1428,22 +1437,22 @@
   "@cardReviewRewardSet": {"description": "카드 검토 화면에서 보상을 아직 안 정했을 때 보상 줄"},
 
   "cardReviewReorderHint": "카드를 길게 눌러 순서를 바꿀 수 있어요",
-  "@cardReviewReorderHint": {"description": "카드 검토 화면 아래 순서 변경 안내 한 줄"},
+  "@cardReviewReorderHint": {"description": "카드 검토 화면 아래 순서 바꾸기 안내 한 줄"},
 
-  "cardReviewToolReorder": "순서 변경",
-  "@cardReviewToolReorder": {"description": "카드 검토 화면 도구 버튼. 순서 변경 모드를 켜고 끈다"},
+  "cardReviewToolReorder": "순서 바꾸기",
+  "@cardReviewToolReorder": {"description": "카드 검토 화면 도구 버튼. 순서 바꾸기 모드를 켜고 끈다"},
 
-  "cardReviewToolEdit": "이 카드 수정",
+  "cardReviewToolEdit": "카드 고치기",
   "@cardReviewToolEdit": {"description": "카드 검토 화면 도구 버튼. 지금 보는 카드를 고친다"},
 
   "cardReviewToolAdd": "카드 추가",
   "@cardReviewToolAdd": {"description": "카드 검토 화면 도구 버튼. 카드를 새로 더한다"},
 
-  "cardReviewReorderTitle": "카드 순서 변경",
-  "@cardReviewReorderTitle": {"description": "카드 순서 변경 모드의 위쪽 제목"},
+  "cardReviewReorderTitle": "카드 순서 바꾸기",
+  "@cardReviewReorderTitle": {"description": "카드 순서 바꾸기 모드의 위쪽 제목"},
 
-  "cardReviewReorderCancel": "순서 변경 취소",
-  "@cardReviewReorderCancel": {"description": "카드 순서 변경 모드의 닫기 버튼 낭독 이름"},
+  "cardReviewReorderCancel": "순서 바꾸기 마치기",
+  "@cardReviewReorderCancel": {"description": "카드 순서 바꾸기 모드 왼쪽 위 닫기 버튼 낭독 이름 (바꾼 순서 그대로 마침, #1569)"},
 
   "cardReviewEmptyTitle": "만들어진 카드가 없어요",
   "@cardReviewEmptyTitle": {"description": "카드 검토 화면의 빈 상태 제목"},
@@ -1484,22 +1493,28 @@
   "cardViewerClose": "카드 닫기",
   "@cardViewerClose": {"description": "카드 크게 보기의 닫기 버튼 낭독 이름"},
 
-  "cardEditAddTitle": "새로운 카드 추가",
+  "cardEditAddTitle": "카드 추가하기",
   "@cardEditAddTitle": {"description": "카드 수정 시트가 추가 모드일 때 제목"},
 
-  "cardEditTitle": "카드 수정",
+  "cardEditTitle": "카드 고치기",
   "@cardEditTitle": {"description": "카드 수정 시트가 수정 모드일 때 제목"},
+  "cardEditLeaveTitle": "고친 글을 저장할까요?",
+  "@cardEditLeaveTitle": { "description": "카드 고치기 시트를 글을 바꾼 채 닫을 때 (#1536)" },
+  "cardEditLeaveDiscard": "저장 안 함",
+  "@cardEditLeaveDiscard": { "description": "카드 고치기 닫기 확인: 고친 글 버리고 닫기" },
+  "cardEditLeaveSave": "저장하기",
+  "@cardEditLeaveSave": { "description": "카드 고치기 닫기 확인: 저장하고 닫기" },
 
   "cardEditFieldTitle": "제목",
   "@cardEditFieldTitle": {"description": "카드 수정 시트의 제목 입력칸 이름"},
 
-  "cardEditTitleHint": "카드 제목을 적어주세요",
+  "cardEditTitleHint": "카드 제목을 적어 주세요",
   "@cardEditTitleHint": {"description": "카드 수정 시트 제목 입력칸 안내 글"},
 
   "cardEditFieldDescription": "설명",
   "@cardEditFieldDescription": {"description": "카드 수정 시트의 설명 입력칸 이름"},
 
-  "cardEditDescriptionHint": "카드 설명을 적어주세요",
+  "cardEditDescriptionHint": "카드 설명을 적어 주세요",
   "@cardEditDescriptionHint": {"description": "카드 수정 시트 설명 입력칸 안내 글"},
 
   "cardEditAddAction": "추가하기",
@@ -1569,8 +1584,6 @@
   "creditCardLoadFailed": "사용량을 불러오지 못했어요",
   "@creditCardLoadFailed": {"description": "AI 크레딧 카드 조회가 실패했을 때 안내"},
 
-  "creditCardRetry": "다시 하기",
-  "@creditCardRetry": {"description": "AI 크레딧 카드 조회 실패의 다시 하기 버튼"},
 
   "creditGenerating": "일과를 만들고 있어요",
   "@creditGenerating": {"description": "AI 크레딧 카드에서 일과를 만드는 중일 때 줄"},
@@ -1594,11 +1607,6 @@
 
   "aiCreditResetLine": "{reset}에 다시 채워져요",
   "@aiCreditResetLine": {"description": "AI 크레딧이 다시 채워지는 시각 줄. reset 은 시각 문구(예: 9월 28일(월) 0시)", "placeholders": {"reset": {"type": "String"}}},
-
-
-
-
-
 
   "routineCreateButton": "새로운 일과 만들기",
   "@routineCreateButton": {"description": "보호자 홈의 새 일과 만들기 버튼"},
@@ -1630,14 +1638,16 @@
   "routineLeaveDraftWhenReadyTitle": "임시저장에 두고 나갈까요?",
   "@routineLeaveDraftWhenReadyTitle": {"description": "카드를 만드는 중에 나가는 팝업 제목"},
 
-  "routineLeaveDraftWhenReadyMessage": "카드가 다 만들어지면 임시저장에 남아요\n내정보에서 이어서 만들 수 있어요",
+  "routineLeaveDraftWhenReadyMessage": "카드가 다 만들어지면 임시저장에 남아요\n내 정보에서 이어서 만들 수 있어요",
   "@routineLeaveDraftWhenReadyMessage": {"description": "카드를 만드는 중에 나가는 팝업 설명"},
 
   "routineLeaveDraftTitle": "임시저장에 두고 나갈까요?",
   "@routineLeaveDraftTitle": {"description": "카드 검토 화면에서 나가는 팝업 제목"},
 
-  "routineLeaveDraftMessage": "내정보의 임시저장에서\n이어서 만들 수 있어요",
+  "routineLeaveDraftMessage": "내 정보의 임시저장에서\n이어서 만들 수 있어요",
   "@routineLeaveDraftMessage": {"description": "카드 검토 화면에서 나가는 팝업 설명"},
+  "routineLeaveDraftSavedToast": "임시저장에 남겨 두었어요",
+  "@routineLeaveDraftSavedToast": { "description": "카드 확인에서 나갈 때 묻지 않고 띄우는 토스트 (#1536)" },
 
   "routineLeaveEditTitle": "저장하지 않고 나갈까요?",
   "@routineLeaveEditTitle": {"description": "저장한 일과를 고치다 나가는 팝업 제목"},
@@ -1660,7 +1670,15 @@
   "routineDetailRerun": "일과 다시하기",
   "@routineDetailRerun": {"description": "지난 일과 상세 시트 아래 버튼"},
 
-  "routineDetailEdit": "편집하기",
+  "routineDetailEdit": "카드 고치기",
+  "routineDetailRewardEditLabel": "보상 고치기",
+  "@routineDetailRewardEditLabel": { "description": "일과 상세 보상 줄 낭독 이름: 누르면 카드 확인으로 (#1536)" },
+  "routineDetailRewardAdd": "보상 정하기",
+  "@routineDetailRewardAdd": { "description": "일과 상세 보상 줄: 보상이 없을 때 (누르면 보상 고치기, #1536)" },
+  "routineDetailRewardLabel": "보상",
+  "@routineDetailRewardLabel": { "description": "일과 상세 보상 줄 이름: 보상이 있을 때 값 위 작은 글" },
+  "routineDetailRepeatLabel": "반복",
+  "@routineDetailRepeatLabel": { "description": "일과 상세 반복 줄 이름: 반복이 있을 때 값 위 작은 글" },
   "routineDetailTodayProgress": "오늘 {done}/{total} 했어요",
   "@routineDetailTodayProgress": {"description": "오늘 일과 상세 시트 제목 아래: 이룸이가 끝낸 카드 수 / 전체 카드 수 (#1298)", "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "routineDetailPastProgress": "{done}/{total} 했어요",
@@ -1672,8 +1690,6 @@
   "routineDetailOpenHint": "눌러서 카드 크게 보기",
   "@routineDetailOpenHint": {"description": "일과 상세 시트의 카드 줄 낭독 힌트"},
 
-  "routineDetailNoReward": "일과 완료 후 보상이 없어요",
-  "@routineDetailNoReward": {"description": "일과 상세 시트에서 보상을 정하지 않았을 때 보상 줄"},
 
   "rewardInputHint": "예) 유튜브 10분 보기",
   "@rewardInputHint": {"description": "보상 직접 입력칸 안내 글"},
@@ -1681,7 +1697,7 @@
   "todayRoutineReorderFailedTitle": "순서를 저장하지 못했어요",
   "@todayRoutineReorderFailedTitle": {"description": "보호자 홈에서 일과 순서 저장이 실패했을 때 제목"},
 
-  "todayRoutineReorderFailedFallback": "잠시 후 다시 시도해주세요",
+  "todayRoutineReorderFailedFallback": "잠시 후 다시 시도해 주세요",
   "@todayRoutineReorderFailedFallback": {"description": "보호자 홈에서 일과 순서 저장이 실패했을 때 서버 문구가 없을 때의 안내"},
 
   "todayRoutineDeleteConfirmTitle": "일과를 지울까요?",
@@ -1697,7 +1713,7 @@
   "todayRoutineDeleteFailedTitle": "일과를 지우지 못했어요",
   "@todayRoutineDeleteFailedTitle": {"description": "보호자 홈에서 일과 삭제가 실패했을 때 제목"},
 
-  "todayRoutineDeleteFailedFallback": "잠시 후 다시 시도해주세요",
+  "todayRoutineDeleteFailedFallback": "잠시 후 다시 시도해 주세요",
   "@todayRoutineDeleteFailedFallback": {"description": "보호자 홈에서 일과 삭제가 실패했을 때 서버 문구가 없을 때의 안내"},
 
   "todayRoutineLoadFailedFallback": "일과를 불러오지 못했어요",
@@ -1706,7 +1722,7 @@
   "todayRoutineRerunFailedTitle": "일과를 다시 만들지 못했어요",
   "@todayRoutineRerunFailedTitle": {"description": "지난 일과를 오늘로 복제하다 실패했을 때 제목"},
 
-  "todayRoutineRerunFailedFallback": "잠시 후 다시 시도해주세요",
+  "todayRoutineRerunFailedFallback": "잠시 후 다시 시도해 주세요",
   "@todayRoutineRerunFailedFallback": {"description": "지난 일과를 오늘로 복제하다 실패했을 때 서버 문구가 없을 때의 안내"},
 
   "todayRoutineCopied": "{title}{batchim, select, yes{을} other{를}} 오늘 일과에 담았어요",
@@ -1771,8 +1787,6 @@
 
   "childDetailSoundFailedTitle": "소리를 재생하지 못했어요",
   "@childDetailSoundFailedTitle": { "description": "카드 읽어 주기(음성)가 실패했을 때 팝업 제목" },
-  "childDetailSoundFailedFallback": "기기 소리를 켜고 다시 눌러주세요",
-  "@childDetailSoundFailedFallback": { "description": "카드 읽어 주기(음성)가 실패했을 때 팝업 본문" },
   "childDetailCheckLabel": "다 했어요",
   "@childDetailCheckLabel": { "description": "카드 상세의 체크 버튼을 낭독기가 읽는 이름" },
 
@@ -1811,10 +1825,15 @@
 
   "routineDoneTitle": "일과를 끝냈어요!",
   "@routineDoneTitle": { "description": "일과를 다 끝냈을 때 한 번 뜨는 화면의 큰 제목" },
-  "routineDoneMessage": "할 일을 모두 해낸\n{name}를 위해 준비했어요",
+  "routineDoneMessage": "할 일을 모두 해낸\n{name}{batchim, select, yes{을} other{를}} 위해 준비했어요",
   "@routineDoneMessage": {
-    "description": "일과 완료 화면 제목 아래 두 줄 안내. name 은 이룸이 호칭이고 조사는 받침과 무관하게 `를`로 고정한다",
-    "placeholders": { "name": { "type": "String" } }
+    "description": "일과 완료 화면 제목 아래 두 줄 안내 (보호자가 정한 보상이 있을 때). name 은 이룸이 호칭, batchim 은 한국어 조사 선택용(yes/no)이라 다른 언어는 쓰지 않는다",
+    "placeholders": { "name": { "type": "String" }, "batchim": { "type": "String" } }
+  },
+  "routineDoneMessageNoReward": "할 일을 모두 해낸\n{name}{batchim, select, yes{이} other{가}} 정말 멋져요",
+  "@routineDoneMessageNoReward": {
+    "description": "일과 완료 화면 두 줄 안내 (보상이 없을 때, #1531). name 은 이룸이 호칭, batchim 은 한국어 조사 선택용",
+    "placeholders": { "name": { "type": "String" }, "batchim": { "type": "String" } }
   },
   "routineDoneButton": "해냈어요!",
   "routineDoneRewardCaption": "오늘의 보상",
@@ -1827,7 +1846,7 @@
   "@modeSwitchToGuardian": { "description": "이룸이 → 보호자 화면 전환의 암호 안내" },
   "modeSwitchTitle": "비밀암호를 입력해 주세요",
   "@modeSwitchTitle": { "description": "화면 전환 암호 입력 화면의 제목(시안 문구)" },
-  "modeSwitchMismatch": "암호가 달라요. 다시 넣어주세요",
+  "modeSwitchMismatch": "암호가 달라요. 다시 넣어 주세요",
   "@modeSwitchMismatch": { "description": "화면 전환 암호가 틀렸을 때 설명 자리에 뜨는 안내" },
   "modeSwitchPinLabel": "암호 넣기",
   "pinForgotLink": "비밀암호를 잊었어요",
@@ -1841,7 +1860,7 @@
   "@modeSwitchPinLabel": { "description": "암호 점 영역을 낭독기가 읽는 이름(누르면 키패드가 올라온다)" },
   "modeSwitchReadFailedTitle": "암호를 확인하지 못했어요",
   "@modeSwitchReadFailedTitle": { "description": "저장된 암호를 읽지 못했을 때 팝업 제목" },
-  "modeSwitchReadFailedFallback": "잠시 후 다시 해주세요",
+  "modeSwitchReadFailedFallback": "잠시 후 다시 해 주세요",
   "@modeSwitchReadFailedFallback": { "description": "저장된 암호를 읽지 못했을 때 팝업 본문" },
   "modeSwitchBlockedTitle": "보호자 기기에서\n열어 주세요",
   "@modeSwitchBlockedTitle": { "description": "암호가 없는 이룸이 기기에서 보호자 화면을 열려 할 때 제목(줄바꿈 위치 유지)" },
@@ -1860,7 +1879,7 @@
   "@issuedCodeCopied": {"description": "코드를 클립보드에 복사한 뒤 토스트"},
   "issuedCodeCopyFailedTitle": "복사하지 못했어요",
   "@issuedCodeCopyFailedTitle": {"description": "코드·연결 암호 클립보드 복사 실패 팝업 제목(에러 코드 E-CODE-COPY 는 팝업이 붙인다)"},
-  "issuedCodeCopyFailedFallback": "화면에 보이는 코드를 직접 알려주세요",
+  "issuedCodeCopyFailedFallback": "화면에 보이는 코드를 직접 알려 주세요",
   "@issuedCodeCopyFailedFallback": {"description": "코드·연결 암호 복사 실패 팝업의 할 일 안내"},
   "linkShareMessage": "이룸이가 쓸 기기를 연결해요. 그 기기에서 아래 링크를 누르면 이룸 앱에 연결 코드가 채워져요.\n연결 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어주세요.\n연결 코드 {code}",
   "@linkShareMessage": {"description": "연결 코드 링크를 메신저로 보낼 때의 글. 보내는 사람의 앱 언어로 만들어진다. url 은 링크(번역하지 않는다), code 는 3-3 으로 끊은 연결 코드", "placeholders": {"minutes": {"type": "int"}, "url": {"type": "String"}, "code": {"type": "String"}}},
@@ -1871,8 +1890,6 @@
 
   "myCreditTitle": "내 크레딧",
   "@myCreditTitle": {"description": "내 크레딧 화면 제목 · 설정의 요금제 묶음 아래 줄 이름"},
-  "planFreeBadge": "FREE",
-  "@planFreeBadge": {"description": "내 크레딧 머리의 Free 요금제 태그 글자"},
   "myCreditKindPeriodicWeek": "주간",
   "@myCreditKindPeriodicWeek": {"description": "내 크레딧 종류 이름: 매주 채워지는 크레딧"},
   "myCreditKindPeriodicMonth": "월간",
@@ -2017,42 +2034,26 @@
   "@reminderNotificationTitle": { "description": "일과 알림 제목 — 앱 이름" },
   "reminderNotificationBody": "{routineTitle} 할 시간이에요",
   "@reminderNotificationBody": { "description": "일과 알림 본문. routineTitle 은 일과 제목 (예: 양치하기)", "placeholders": { "routineTitle": { "type": "String" } } },
-  "routineTemplateOpen": "예시 일과 둘러보기",
-  "@routineTemplateOpen": { "description": "일과 만들기 화면 — 카테고리별 예시 일과 시트를 여는 버튼 (#777)" },
+  "routineTemplateOpen": "예시 보기",
+  "@routineTemplateOpen": { "description": "일과 입력칸 안 오른쪽 아래 작은 알약: 카테고리별 예시 일과 시트를 연다 (#777, #1456)" },
   "routineImageStylePillLabel": "카드 그림",
   "@routineImageStylePillLabel": {"description": "일과 만들기 입력칸 아래 그림 방식 알약의 앞 글자 #1287"},
   "routineImageStylePillSemantics": "카드 그림 방식 {style}, 눌러서 바꾸기",
   "@routineImageStylePillSemantics": {"description": "그림 방식 알약 낭독 문구 #1287", "placeholders": {"style": {"type": "String", "example": "이모지 그림"}}},
   "routineTemplateSheetTitle": "예시 일과",
   "@routineTemplateSheetTitle": { "description": "예시 일과 시트 제목" },
-  "routineTemplateSheetBody": "고르면 입력칸에 채워 드려요. 이룸이에게 맞게 고쳐서 보내세요",
-  "@routineTemplateSheetBody": { "description": "예시 일과 시트 설명" },
-  "routineTemplateBeginnerBadge": "처음이라면 추천",
-  "@routineTemplateBeginnerBadge": { "description": "예시 일과 중 처음 써 보는 보호자에게 권하는 항목 표시" },
   "routineTemplateCategorySelfCare": "생활 습관",
   "@routineTemplateCategorySelfCare": { "description": "예시 일과 카테고리 이름" },
-  "routineTemplateCategorySelfCareHint": "양치 · 세수 · 옷 입기",
-  "@routineTemplateCategorySelfCareHint": { "description": "예시 일과 카테고리 한 줄 설명" },
   "routineTemplateCategoryDailyFlow": "하루 순서",
   "@routineTemplateCategoryDailyFlow": { "description": "예시 일과 카테고리 이름" },
-  "routineTemplateCategoryDailyFlowHint": "아침 준비 · 하교 후 · 잠자리 (여러 일을 차례로)",
-  "@routineTemplateCategoryDailyFlowHint": { "description": "예시 일과 카테고리 한 줄 설명" },
   "routineTemplateCategoryHousehold": "집안일",
   "@routineTemplateCategoryHousehold": { "description": "예시 일과 카테고리 이름" },
-  "routineTemplateCategoryHouseholdHint": "방 정리 · 그릇 치우기 · 빨래 개기",
-  "@routineTemplateCategoryHouseholdHint": { "description": "예시 일과 카테고리 한 줄 설명" },
   "routineTemplateCategoryCommunity": "바깥 활동",
   "@routineTemplateCategoryCommunity": { "description": "예시 일과 카테고리 이름" },
-  "routineTemplateCategoryCommunityHint": "버스 타기 · 물건 사기 · 병원 가기",
-  "@routineTemplateCategoryCommunityHint": { "description": "예시 일과 카테고리 한 줄 설명" },
   "routineTemplateCategoryLearning": "공부",
   "@routineTemplateCategoryLearning": { "description": "예시 일과 카테고리 이름" },
-  "routineTemplateCategoryLearningHint": "숙제 시작 · 이름 쓰기 · 책 읽기",
-  "@routineTemplateCategoryLearningHint": { "description": "예시 일과 카테고리 한 줄 설명" },
-  "routineTemplateCategoryFeelings": "감정·관계",
+  "routineTemplateCategoryFeelings": "감정과 관계",
   "@routineTemplateCategoryFeelings": { "description": "예시 일과 카테고리 이름" },
-  "routineTemplateCategoryFeelingsHint": "감정 카드 · 인사 · 차례 기다리기",
-  "@routineTemplateCategoryFeelingsHint": { "description": "예시 일과 카테고리 한 줄 설명" },
   "routineTemplateBrushTeethText": "양치하기",
   "@routineTemplateBrushTeethText": { "description": "예시 일과 이름 (selfCare)" },
   "routineTemplateBrushTeethPrompt": "이룸이가 혼자 양치를 해 보게 하고 싶어. 칫솔과 치약 꺼내기, 양치컵에 물 받기, 이 닦기, 헹구기, 정리하기까지 순서대로 알려 줘",
@@ -2174,8 +2175,8 @@
 
   "guardianMyInfoJoinedOn": "{date} 가입",
   "@guardianMyInfoJoinedOn": {
-    "description": "내정보 닉네임 카드: 가입일 (예: 2026. 10. 19 가입, 시안 1736:8780)",
-    "placeholders": { "date": { "type": "DateTime", "format": "y. MM. dd", "isCustomDateFormat": "true" } }
+    "description": "내정보 닉네임 카드: 가입일 (예: 2026년 10월 19일 가입. 크레딧 다시 채워지는 날의 `M월 d일` 과 같은 결)",
+    "placeholders": { "date": { "type": "DateTime", "format": "yMMMd" } }
   },
 
   "guardianMyInfoActiveBadge": "보는 중",
@@ -2184,13 +2185,13 @@
   "guardianNicknameEditLabel": "닉네임 바꾸기",
   "@guardianNicknameEditLabel": { "description": "내정보 닉네임 카드: 연필 버튼 낭독 이름" },
 
-  "guardianNicknameSheetTitle": "내 이름 변경하기",
+  "guardianNicknameSheetTitle": "닉네임 바꾸기",
   "@guardianNicknameSheetTitle": { "description": "보호자 닉네임 변경 시트 제목 (시안 1759:9649 그대로)" },
 
-  "guardianNicknameSheetDescription": "이야기를 작성할 때 보이는 이름이에요.\n이름은 7일에 한 번 바꿀 수 있어요",
+  "guardianNicknameSheetDescription": "이야기를 쓸 때 보이는 닉네임이에요.\n닉네임은 7일에 한 번 바꿀 수 있어요",
   "@guardianNicknameSheetDescription": { "description": "보호자 닉네임 변경 시트 설명 2줄. 둘째 줄은 서버 7일 제한 안내" },
 
-  "guardianNicknameSheetHint": "이름을 입력해주세요",
+  "guardianNicknameSheetHint": "닉네임을 적어 주세요",
   "@guardianNicknameSheetHint": { "description": "보호자 닉네임 변경 시트 입력칸 안내 글" },
 
   "guardianNicknameSheetSave": "저장하기",
@@ -2216,7 +2217,7 @@
   "@guardianSideNavChildScreen": { "description": "태블릿 옆 메뉴 맨 아래 이룸이 화면으로 가는 버튼 글자" },
   "routineLibraryEmptyTitle": "아직 만든 일과가 없어요",
   "@routineLibraryEmptyTitle": { "description": "일과관리 칸 빈 상태 제목" },
-  "routineLibraryEmptyBody": "아래 + 일과 만들기로 첫 일과를 만들어 보세요",
+  "routineLibraryEmptyBody": "아래 새로 만들기를 눌러 첫 일과를 만들어 보세요",
   "@routineLibraryEmptyBody": { "description": "일과관리 칸 빈 상태 설명" },
   "routineLibraryLoadFailedFallback": "일과를 불러오지 못했어요",
   "@routineLibraryLoadFailedFallback": { "description": "일과관리 목록을 못 받았을 때" },
@@ -2282,22 +2283,14 @@
   "@onboardingExampleDescription": { "description": "온보딩 예시 일과 (#803)" },
   "onboardingExampleSkip": "건너뛰기",
   "@onboardingExampleSkip": { "description": "온보딩 예시 일과 (#803)" },
-  "exampleCategoryMorningEvening": "아침·저녁 준비",
+  "exampleCategoryMorningEvening": "아침저녁 준비",
   "@exampleCategoryMorningEvening": { "description": "온보딩 예시 일과 (#803)" },
-  "exampleCategoryMorningEveningHint": "씻기, 옷 입기, 잠자리",
-  "@exampleCategoryMorningEveningHint": { "description": "온보딩 예시 일과 (#803)" },
-  "exampleCategorySchoolStudy": "학교·공부",
+  "exampleCategorySchoolStudy": "학교와 공부",
   "@exampleCategorySchoolStudy": { "description": "온보딩 예시 일과 (#803)" },
-  "exampleCategorySchoolStudyHint": "등교 준비, 숙제",
-  "@exampleCategorySchoolStudyHint": { "description": "온보딩 예시 일과 (#803)" },
-  "exampleCategoryHouseSelf": "집안일·스스로 하기",
+  "exampleCategoryHouseSelf": "집안일과 스스로 하기",
   "@exampleCategoryHouseSelf": { "description": "온보딩 예시 일과 (#803)" },
-  "exampleCategoryHouseSelfHint": "정리, 식탁 차리기",
-  "@exampleCategoryHouseSelfHint": { "description": "온보딩 예시 일과 (#803)" },
   "exampleCategoryOutside": "밖에서 해 보기",
   "@exampleCategoryOutside": { "description": "온보딩 예시 일과 (#803)" },
-  "exampleCategoryOutsideHint": "버스 타기, 물건 사기",
-  "@exampleCategoryOutsideHint": { "description": "온보딩 예시 일과 (#803)" },
   "exampleRoutinesFailed": "예시 일과를 넣지 못했어요",
   "@exampleRoutinesFailed": { "description": "온보딩 예시 일과 (#803)" },
   "routineGroupMenuAddToGroup": "묶음에 넣기",
@@ -2334,12 +2327,14 @@
   "@routineGroupCreateRoutine": {"description": "일과 묶음 (#807)"},
   "routineGroupCreateGroup": "새 묶음 만들기",
   "@routineGroupCreateGroup": {"description": "일과 묶음 (#807)"},
-  "routineGroupCreateGroupDescription": "여러 일과를 한 폴더에 모아요 (예: 아침 등교)",
-  "@routineGroupCreateGroupDescription": {"description": "만들기 시트 `새 묶음 만들기` 아래 회색 한 줄: 묶음이 무엇인지 (#1298)"},
   "routineGroupChooseTitle": "어느 묶음에 넣을까요?",
   "@routineGroupChooseTitle": {"description": "일과 묶음 (#807)"},
   "routineGroupSheetCount": "일과 {count}개",
   "@routineGroupSheetCount": {"description": "일과 묶음 (#807)", "placeholders": {"count": {"type": "int"}}},
+  "routineGroupSheetMissingTitle": "이 묶음을 찾지 못했어요",
+  "@routineGroupSheetMissingTitle": {"description": "묶음 시트: 열어 둔 묶음이 목록에서 사라졌을 때 제목 (#1530)"},
+  "routineGroupSheetMissingBody": "다른 기기에서 묶음을 풀었을 수 있어요",
+  "@routineGroupSheetMissingBody": {"description": "묶음 시트: 열어 둔 묶음이 사라졌을 때 설명 (#1530)"},
   "routineGroupSheetAdd": "일과 넣기",
   "@routineGroupSheetAdd": {"description": "일과 묶음 (#807)"},
   "routineGroupSheetRemove": "{title} 묶음에서 빼기",
@@ -2380,7 +2375,7 @@
   "@libraryArrangeDone": {"description": "일과관리 정리 상태 (#837)"},
   "libraryArrangeRemove": "지우기 또는 묶음 풀기",
   "@libraryArrangeRemove": {"description": "일과관리 정리 상태 (#837)"},
-  "routineGroupEditOrder": "편집",
+  "routineGroupEditOrder": "순서 바꾸기",
   "@routineGroupEditOrder": {"description": "일과관리 묶음 열기 (#837)"},
   "routineLibrarySendOnlyThis": "이 일과만 오늘 보내기",
   "@routineLibrarySendOnlyThis": {"description": "일과관리 묶음 열기 (#837)"},
@@ -2394,10 +2389,10 @@
   "routineManageCoachDragMessage": "길게 누른 채 *움직이면* 정리 상태가 돼요\n다른 일과 위에 놓으면 *묶음*이 되고\n사이에 놓으면 자리를 옮겨요",
   "@routineManageCoachDragMessage": {"description": "일과관리 묶음 코치마크 1단계 (#832)"},
   "cardReviewCoachEditMessage": "보고 있는 카드의 *글과 그림*을 고쳐요\n그림은 *내 사진*으로 바꿀 수도 있어요",
-  "@cardReviewCoachEditMessage": {"description": "카드 검토 코치마크 — 이 카드 수정 버튼. 수정 시트의 사진 칩 이름(사진 추가·바꾸기)이 그림 유무로 갈려 버튼 이름을 쓰지 않는다"},
+  "@cardReviewCoachEditMessage": {"description": "카드 검토 코치마크 — 카드 고치기 버튼. 수정 시트의 사진 칩 이름(사진 추가·바꾸기)이 그림 유무로 갈려 버튼 이름을 쓰지 않는다"},
   "cardReviewCoachReorderMessage": "여기를 누른 뒤 카드를 *길게 눌러 끌면*\n순서가 바뀌어요",
-  "@cardReviewCoachReorderMessage": {"description": "카드 검토 코치마크 — 카드 순서 변경 버튼. 카드 1장이면 나오지 않는다"},
-  "cardReviewCoachSaveMessage": "다 고쳤으면 *카드 저장하기*를 눌러요\n누르면 *바로 이룸이에게* 보내요",
+  "@cardReviewCoachReorderMessage": {"description": "카드 검토 코치마크 — 순서 바꾸기 버튼. 카드 1장이면 나오지 않는다"},
+  "cardReviewCoachSaveMessage": "다 고쳤으면 *이룸이에게 보내기*를 눌러요\n누르면 *바로* 이룸이 화면에 나와요",
   "@cardReviewCoachSaveMessage": {"description": "카드 검토 코치마크 마지막 단계 — 저장 버튼. 누르면 바로 이룸이에게 보낸다는 것을 알림. 버튼 이름은 cardReviewSave 와 같아야 한다"},
   "coachHelpLabel": "사용법 보기",
   "@coachHelpLabel": {"description": "? 버튼의 낭독 이름 (카드 검토 상단바, 일과관리 머리). 누르면 그 화면의 코치마크를 다시 띄운다"},
@@ -2471,13 +2466,11 @@
   "@elumiInfoCharacterSheetTitle": {"description": "이룸이 정보 화면: 캐릭터 바꾸기 시트 제목"},
   "elumiInfoImageStyleSheetTitle": "그림 방식 바꾸기",
   "@elumiInfoImageStyleSheetTitle": {"description": "이룸이 정보 화면: 그림 방식 바꾸기 시트 제목"},
-  "elumiInfoSave": "저장하기",
-  "@elumiInfoSave": {"description": "이룸이 정보 시트의 저장 버튼"},
   "elumiInfoSaved": "저장했어요",
   "@elumiInfoSaved": {"description": "이룸이 정보를 저장한 뒤 알림"},
   "elumiInfoSaveFailedTitle": "저장하지 못했어요",
   "@elumiInfoSaveFailedTitle": {"description": "이룸이 정보 저장 실패 팝업 제목"},
-  "elumiInfoSaveFailedFallback": "잠시 후 다시 시도해주세요",
+  "elumiInfoSaveFailedFallback": "잠시 후 다시 시도해 주세요",
   "@elumiInfoSaveFailedFallback": {"description": "이룸이 정보 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)"},
   "elumiInfoNotFound": "이룸이 정보를 불러오지 못했어요",
   "@elumiInfoNotFound": {"description": "이룸이 정보 화면: 회원 정보를 못 받았거나 그 이룸이가 목록에 없을 때"},
@@ -2694,11 +2687,11 @@
   "@talkRulesTitle": { "description": "이용 규칙 시트 제목" },
   "talkRulesIntro": "보호자끼리 안전하게 나누려고 이 세 가지를 지켜 주세요.",
   "@talkRulesIntro": { "description": "이용 규칙 시트 안내" },
-  "talkRulesPrivacy": "얼굴·이름·학교·집 주소가 보이지 않게 해 주세요",
+  "talkRulesPrivacy": "얼굴, 이름, 학교, 집 주소가 보이지 않게 해 주세요",
   "@talkRulesPrivacy": { "description": "이용 규칙 1" },
-  "talkRulesRespect": "다른 보호자를 존중해 주세요. 비난·광고·홍보는 안 돼요",
+  "talkRulesRespect": "다른 보호자를 존중해 주세요. 비난, 광고, 홍보는 안 돼요",
   "@talkRulesRespect": { "description": "이용 규칙 2" },
-  "talkRulesNoDiagnosis": "진단명·병원 정보는 적지 말아 주세요",
+  "talkRulesNoDiagnosis": "진단명과 병원 정보는 적지 말아 주세요",
   "@talkRulesNoDiagnosis": { "description": "이용 규칙 3" },
   "talkRulesAgreeCheck": "위 규칙을 읽었고 지킬게요",
   "@talkRulesAgreeCheck": { "description": "이용 규칙 동의 체크 문구" },
@@ -2784,6 +2777,22 @@
   "@talkLinkTurnOffFailedTitle": {"description": "링크 끄기 실패 팝업 제목"},
   "talkLinkReceivedTitle": "받은 일과",
   "@talkLinkReceivedTitle": {"description": "링크로 받은 일과 상세 화면의 머리 제목"},
+  "talkReportDescription": "운영자가 확인하고 규칙에 맞지 않으면 가려요",
+  "@talkReportDescription": {"description": "신고 시트 설명: 신고 뒤 처리"},
+  "talkCommentDeleteDone": "댓글을 지웠어요",
+  "@talkCommentDeleteDone": {"description": "댓글 지운 뒤 토스트"},
+  "talkImportAgainHint": "이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요",
+  "@talkImportAgainHint": {"description": "이미 가져온 글을 다시 가져올 때 시트 설명"},
+  "talkShareDiscardTitle": "적은 내용을 지울까요?",
+  "@talkShareDiscardTitle": {"description": "올리기 중 뒤로 갈 때 확인 제목"},
+  "talkShareDiscardMessage": "지금 돌아가면 적은 제목과 내용이 사라져요",
+  "@talkShareDiscardMessage": {"description": "올리기 중 뒤로 갈 때 확인 설명"},
+  "talkShareDiscardAction": "지우기",
+  "@talkShareDiscardAction": {"description": "올리기 중 뒤로 갈 때 확인 버튼"},
+  "talkShareTitleRenameGuide": "고치면 일과 관리의 일과 이름도 함께 바뀌어요",
+  "@talkShareTitleRenameGuide": {"description": "올리기 제목 칸 아래 안내 (일과 이름도 바뀜)"},
+  "talkSharePickEmptyAction": "일과 관리로 가기",
+  "@talkSharePickEmptyAction": {"description": "올릴 일과 없음 빈 상태 버튼"},
   "timeAgoJustNow": "방금 전",
   "@timeAgoJustNow": { "description": "1분이 안 지난 시각 표기" },
   "timeAgoMinutes": "{count, plural, other{{count}분 전}}",
@@ -2825,30 +2834,20 @@
   "@licenseLoadFailedMessage": { "description": "라이선스를 못 읽었을 때" },
   "cardExportOpen": "카드 저장하기",
   "@cardExportOpen": {"description": "일과 상세 시트 머리의 내려받기 버튼 낭독 이름 · 카드 저장하기 화면 제목 #1461"},
-  "cardExportFormatSection": "어떤 모양으로 저장할까요?",
-  "@cardExportFormatSection": {"description": "카드 저장하기 모양 타일 머리 #1461"},
+  "cardExportFormatSection": "모양",
+  "@cardExportFormatSection": {"description": "카드 저장하기 모양 타일 위 줄 이름 (안쪽 줄 이름과 같은 위계) #1554"},
   "cardExportFormatRoutineSheet": "일과 한 장",
   "@cardExportFormatRoutineSheet": { "description": "형태: A4 한 장에 일과 카드 전부" },
-  "cardExportFormatRoutineSheetCaption": "A4에 순서대로",
-  "@cardExportFormatRoutineSheetCaption": { "description": "형태 설명" },
   "cardExportFormatCutCards": "오려 쓰는 카드",
   "@cardExportFormatCutCards": { "description": "형태: 자를 선이 있는 A4" },
-  "cardExportFormatCutCardsCaption": "A4에 자를 선",
-  "@cardExportFormatCutCardsCaption": { "description": "형태 설명" },
   "cardExportFormatCardImages": "카드 한 장씩",
   "@cardExportFormatCardImages": { "description": "형태: 카드마다 이미지 한 장" },
-  "cardExportFormatCardImagesCaption": "카드마다 한 장",
-  "@cardExportFormatCardImagesCaption": { "description": "형태 설명" },
   "cardExportIncludeText": "카드 문장 넣기",
   "@cardExportIncludeText": { "description": "카드 문장을 넣을지 켜고 끄는 줄" },
   "cardExportThemeSection": "카드 디자인",
   "@cardExportThemeSection": { "description": "디자인 테마 묶음 제목" },
   "cardExportThemeBasic": "기본",
   "@cardExportThemeBasic": { "description": "테마 이름: 앱 카드 그대로" },
-  "cardExportThemeSimple": "단순",
-  "@cardExportThemeSimple": { "description": "테마 이름: 장식 없는 굵은 테두리" },
-  "cardExportThemeInkSaver": "잉크 절약",
-  "@cardExportThemeInkSaver": { "description": "테마 이름: 흰 바탕 얇은 테두리" },
   "cardExportThemeMonochrome": "흑백",
   "@cardExportThemeMonochrome": { "description": "테마 이름: 그림까지 흑백" },
   "cardExportThemeLargeText": "큰 글자",
@@ -2857,10 +2856,6 @@
   "@planProBadge": { "description": "Pro 배지 하나 (미리 보기 판·그림 방식·인쇄 선택지·카드 그림 칩·요금제 화면 공통, ProBadge, #1170)" },
   "cardExportProThemeLocked": "Pro에서 쓸 수 있는 디자인이에요",
   "@cardExportProThemeLocked": { "description": "Free 가 Pro 테마를 눌렀을 때 안내" },
-  "cardExportWatermarkNotice": "Free는 아래에 이룸 로고 띠가 들어가요",
-  "@cardExportWatermarkNotice": { "description": "Free 미리 보기 아래 안내" },
-  "cardExportPreviewSection": "미리 보기",
-  "@cardExportPreviewSection": { "description": "미리 보기 묶음 제목" },
   "cardExportMissingPicture": "그림이 아직 없는 카드는 제목만 들어가요",
   "@cardExportMissingPicture": { "description": "그림 없는 카드가 있을 때 미리 보기 종이 밖 안내" },
   "cardExportSomePicturesFailed": "{count, plural, other{그림을 불러오지 못한 카드 {count}장은 다른 그림이나 제목으로 들어가요}}",
@@ -2878,24 +2873,26 @@
   "@cardExportNoCards": { "description": "카드 0장 일과" },
   "cardExportNoneSelected": "저장할 카드를 하나 이상 골라 주세요",
   "@cardExportNoneSelected": { "description": "카드 한 장씩에서 모두 뺐을 때" },
-  "cardExportSaveCount": "{count, plural, other{저장하기 ({count}장)}}",
-  "@cardExportSaveCount": {"description": "아래 저장하기 버튼: 저장할 그림 장수 포함 #1461", "placeholders": {"count": {"type": "int"}}},
   "cardExportSaved": "{count, plural, other{사진에 {count}장 저장했어요}}",
   "@cardExportSaved": {"description": "사진 앱 저장 끝 토스트 #1461", "placeholders": {"count": {"type": "int"}}},
+  "cardExportDownloadCount": "{count, plural, other{다운로드 ({count}장)}}",
+  "@cardExportDownloadCount": {"description": "아래 주 버튼: 고른 장을 사진 앱에 저장, 장수 포함 #1554", "placeholders": {"count": {"type": "int"}}},
+  "cardExportShare": "공유하기",
+  "@cardExportShare": {"description": "아래 보조 버튼: 고른 장을 기기 공유 시트로 #1554"},
+  "cardExportShareFailed": "공유하지 못했어요",
+  "@cardExportShareFailed": {"description": "공유 시트 실패 팝업 #1554"},
+  "cardExportRevertPreview": "되돌리기",
+  "@cardExportRevertPreview": {"description": "Pro 미리 보기 중 아래 보조 버튼: 내가 고른 설정으로 돌아감 #1554"},
   "cardExportSaveDenied": "사진에 저장하려면 설정에서 사진 추가를 허용해 주세요",
   "@cardExportSaveDenied": {"description": "사진 추가 권한 거부 팝업 #1461"},
   "cardExportSaveFailed": "사진에 저장하지 못했어요",
   "@cardExportSaveFailed": {"description": "사진 저장 실패 팝업 (용량 등) #1461"},
   "cardExportOpenSettings": "설정 열기",
   "@cardExportOpenSettings": {"description": "사진 추가 권한 거부 팝업 버튼 #1461"},
-  "cardExportPreviewToggleHint": "눌러서 빼고 넣어요",
-  "@cardExportPreviewToggleHint": {"description": "미리 보기 머리 오른쪽: 카드 한 장씩에서 눌러 빼고 넣기 #1461"},
   "printBrandTagline": "일상을 함께 | 이룸 행동카드",
   "@printBrandTagline": { "description": "Free 인쇄물 아래 띠 오른쪽 한 줄 (로고 옆)" },
   "cardExportPerPage": "{count, plural, other{{count}장}}",
   "@cardExportPerPage": { "description": "오려 쓰는 카드 한 쪽 장수 (줄 값 · 시트 고르기)", "placeholders": { "count": { "type": "int" } } },
-  "cardExportStyleSection": "꾸미기",
-  "@cardExportStyleSection": {"description": "카드 저장하기 꾸미기 묶음 머리 #1461"},
   "cardExportOrientationRow": "용지 방향",
   "@cardExportOrientationRow": {"description": "카드 저장하기 칩 줄 이름: A4 세로·가로 #1461"},
   "cardExportOrientationPortrait": "세로",
@@ -2904,14 +2901,6 @@
   "@cardExportOrientationLandscape": { "description": "용지 방향 값: 가로 #1224" },
   "cardExportPerPageRow": "한 장에",
   "@cardExportPerPageRow": {"description": "카드 저장하기 칩 줄 이름: 오려 쓰는 카드 한 쪽 장수 #1461"},
-  "cardExportCardSizeRow": "카드 크기",
-  "@cardExportCardSizeRow": {"description": "카드 저장하기 칩 줄 이름: 카드 크기 #1461"},
-  "cardExportCardSizeFit": "꽉 차게",
-  "@cardExportCardSizeFit": { "description": "카드 크기 값: 칸에 맞춰 가장 크게 #1224" },
-  "cardExportCardSizeMedium": "보통",
-  "@cardExportCardSizeMedium": { "description": "카드 크기 값: 조금 작게 #1224" },
-  "cardExportCardSizeSmall": "작게",
-  "@cardExportCardSizeSmall": { "description": "카드 크기 값: 자를 여백을 넓게 #1224" },
   "cardExportProLayoutLocked": "Pro에서 쓸 수 있는 모양이에요",
   "@cardExportProLayoutLocked": { "description": "Pro 를 살 수 없을 때 잠긴 형태·배치를 누르면 뜨는 안내 #1224" },
   "cardExportUpsellTitle": "Pro면 원하는 모양으로 저장할 수 있어요",
@@ -3030,18 +3019,22 @@
   "@planVerifyFailedTitle": {"description": "서버가 결제를 거부(400)했을 때 팝업 제목"},
   "planAccountFailedTitle": "계정 정보를 확인하지 못했어요",
   "@planAccountFailedTitle": {"description": "회원 id 를 몰라 결제를 시작하지 못함"},
-  "planFailedFallback": "잠시 후 다시 시도해주세요",
+  "planFailedFallback": "잠시 후 다시 시도해 주세요",
   "@planFailedFallback": {"description": "결제 실패 팝업 기본 안내"},
   "planRestoreDone": "Pro를 되찾았어요",
   "@planRestoreDone": {"description": "구매 복원 성공"},
   "planRestoreNothing": "되찾을 구독이 없어요",
   "@planRestoreNothing": {"description": "구매 복원: 활성 구독 없음"},
 
-  "planRestoreNothingHintApple": "구독할 때 쓴 Apple ID로 이 기기에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요",
-  "@planRestoreNothingHintApple": {"description": "구매 복원: 되찾을 구독이 없을 때 안내 (iOS)"},
 
-  "planRestoreNothingHintGoogle": "구독할 때 쓴 Google 계정이 Play 스토어에 로그인돼 있는지 확인해 주세요. 이룸에도 구독할 때와 같은 방법으로 로그인해야 해요",
-  "@planRestoreNothingHintGoogle": {"description": "구매 복원: 되찾을 구독이 없을 때 안내 (Android)"},
+  "planRestoreNothingCheckTitle": "이렇게 확인해 주세요",
+  "@planRestoreNothingCheckTitle": {"description": "구매 복원: 되찾을 구독이 없을 때 안내 창 한 줄 설명"},
+  "planRestoreNothingStepApple": "구독할 때 쓴 Apple ID로 이 기기에 로그인해요",
+  "@planRestoreNothingStepApple": {"description": "구매 복원 없음 단계 1 (iOS)"},
+  "planRestoreNothingStepGoogle": "구독할 때 쓴 Google 계정으로 Play 스토어에 로그인해요",
+  "@planRestoreNothingStepGoogle": {"description": "구매 복원 없음 단계 1 (Android)"},
+  "planRestoreNothingStepSameLogin": "이룸에도 구독할 때와 같은 방법으로 로그인해요",
+  "@planRestoreNothingStepSameLogin": {"description": "구매 복원 없음 단계 2"},
   "planRestoreFailedTitle": "구매를 복원하지 못했어요",
   "@planRestoreFailedTitle": {"description": "구매 복원 실패 팝업 제목"},
   "planRestoring": "구매 내역을 확인하고 있어요",
@@ -3265,7 +3258,7 @@
 
   "weeklyReportNextWeekUpsell": "다음 주 리포트도 받아 보기",
   "@weeklyReportNextWeekUpsell": {"description": "Free 첫 리포트 미리 보기 끝 버튼 (요금제 화면을 주간 리포트 혜택 위로 엶)"},
-  "routineScheduleRowOff": "요일·시각 정하기",
+  "routineScheduleRowOff": "반복 정하기",
   "@routineScheduleRowOff": {"description": "일과 상세 시트(일과관리) 반복 줄 — 아직 정하지 않았을 때"},
   "routineScheduleRowLabel": "반복 요일과 시각",
   "@routineScheduleRowLabel": {"description": "반복 줄 접근성 이름"},
@@ -3277,13 +3270,13 @@
   "@routineScheduleWeekdaysOnly": {"description": "월~금만 골랐을 때"},
   "routineScheduleWeekendOnly": "주말",
   "@routineScheduleWeekendOnly": {"description": "토·일만 골랐을 때"},
-  "routineScheduleDaySeparator": "·",
+  "routineScheduleDaySeparator": ", ",
   "@routineScheduleDaySeparator": {"description": "요일 목록 사이 구분 (예: 월·수·금)"},
   "routineSchedulePaused": "반복 쉬는 중",
   "@routineSchedulePaused": {"description": "반복 줄·주간 계획 — 정해 둔 보호자가 Pro 가 아니라 반복이 멈춤 (예약은 남아 있음). Pro 를 쓴 적 없는 보호자에게도 보여 「끝나」라고 쓰지 않음 #1499"},
   "routineSchedulePausedNote": "지금은 반복을 쉬고 있어요. 정해 둔 요일과 시각은 남아 있어서 Pro를 쓰면 다시 돌아가요",
   "@routineSchedulePausedNote": {"description": "주간 계획·반복 시트 — 멈춘 예약 안내"},
-  "routineScheduleSheetTitle": "언제 할까요?",
+  "routineScheduleSheetTitle": "반복 정하기",
   "@routineScheduleSheetTitle": {"description": "반복 요일·시각 시트 제목"},
   "routineScheduleSheetBody": "고른 요일마다 이 일과가 오늘 일과로 가요",
   "@routineScheduleSheetBody": {"description": "반복 요일·시각 시트 설명"},
@@ -3327,7 +3320,7 @@
   "@weeklyPlanEmptyDay": {"description": "주간 계획 — 그 요일에 반복 일과가 없음"},
   "weeklyPlanEmptyTitle": "아직 요일을 정한 일과가 없어요",
   "@weeklyPlanEmptyTitle": {"description": "주간 계획 — 반복 일과가 하나도 없을 때 제목"},
-  "weeklyPlanEmptyBody": "일과 관리에서 일과를 누르고 요일·시각을 정해 보세요",
+  "weeklyPlanEmptyBody": "일과 관리에서 일과를 누르고 반복을 정해 보세요",
   "@weeklyPlanEmptyBody": {"description": "주간 계획 빈 상태 안내"},
   "weeklyPlanLoadFailed": "주간 계획을 불러오지 못했어요",
   "@weeklyPlanLoadFailed": {"description": "주간 계획 불러오기 실패"},
@@ -3354,8 +3347,6 @@
   "guardianVoiceSaving": "녹음을 저장하고 있어요",
   "@guardianVoiceSaving": {"description": "보호자 목소리를 올리는 동안 칸 글자"},
 
-  "guardianVoiceSaved": "녹음했어요",
-  "@guardianVoiceSaved": {"description": "녹음이 있을 때 칸 글자 — 이룸이 화면에서 이 녹음이 나온다는 뜻"},
 
   "guardianVoicePlay": "듣기",
   "@guardianVoicePlay": {"description": "녹음 미리 듣기 버튼 글자와 낭독 이름"},
@@ -3405,11 +3396,7 @@
   "guardianVoiceDeleteFailed": "녹음을 지우지 못했어요",
   "@guardianVoiceDeleteFailed": {"description": "녹음 지우기 실패 사유"},
 
-  "guardianVoiceRecordChip": "녹음",
-  "@guardianVoiceRecordChip": {"description": "녹음 전 보호자 목소리 칸의 녹음 시작 버튼 글자와 낭독 이름"},
 
-  "guardianVoicePlanEndedHint": "Pro가 끝나도 녹음은 남겨 뒀어요",
-  "@guardianVoicePlanEndedHint": {"description": "Pro 가 끝났는데 녹음이 남아 있을 때 칸 설명"},
 
   "guardianSettingsRoutineMemory": "AI 메모리",
   "@guardianSettingsRoutineMemory": { "description": "설정 줄 — 이룸이별 AI 메모 화면으로 (Pro)" },
@@ -3465,9 +3452,11 @@
   "@memoryTypeManual": {"description": "규칙 종류 이름"},
   "memoryApplyNow": "지금 적용",
   "@memoryApplyNow": {"description": "규칙 시트 버튼: 관찰 중 규칙을 바로 적용"},
-  "memoryRuleDelete": "삭제",
+  "memoryRuleDelete": "지우기",
   "@memoryRuleDelete": {"description": "규칙 시트 버튼"},
-  "memoryRuleEdit": "수정",
+  "routineMemoryDeleteRuleConfirmTitle": "이 규칙을 지울까요?",
+  "@routineMemoryDeleteRuleConfirmTitle": { "description": "AI 메모리 규칙 지우기 확인 (#1536)" },
+  "memoryRuleEdit": "고치기",
   "@memoryRuleEdit": {"description": "규칙 시트 버튼: 직접 적은 규칙 글 고치기"},
   "memoryEvidenceLine": "{routine}, {month}월 {day}일",
   "@memoryEvidenceLine": {"description": "규칙 근거 한 줄", "placeholders": {"routine": {"type": "String"}, "month": {"type": "int"}, "day": {"type": "int"}}},
@@ -3475,9 +3464,9 @@
   "@memoryMenuLabel": {"description": "AI 메모리 오른쪽 위 ··· 버튼 낭독 이름"},
   "memoryMenuExport": "파일로 내보내기",
   "@memoryMenuExport": {"description": "오른쪽 위 메뉴"},
-  "memoryMenuClear": "메모리 모두 지우기",
+  "memoryMenuClear": "AI 메모리 모두 지우기",
   "@memoryMenuClear": {"description": "오른쪽 위 메뉴 (위험)"},
-  "memoryExportFailed": "메모리를 내보내지 못했어요",
+  "memoryExportFailed": "AI 메모리를 내보내지 못했어요",
   "@memoryExportFailed": {"description": "내보내기 실패 팝업 제목"},
   "memoryObsTitle": "AI 메모리",
   "@memoryObsTitle": {"description": "일과를 보낸 직후 카드 머리"},
@@ -3501,29 +3490,27 @@
   "@memoryObsOnce": {"description": "카드 버튼: 카드 닫기"},
   "memoryObsDone": "다음 일과부터 이렇게 만들어요",
   "@memoryObsDone": {"description": "항상 이렇게를 누른 뒤 카드 문구"},
-  "memoryObsMore": "AI 메모리에서 {count}개 더 보기",
-  "@memoryObsMore": {"description": "보이는 최대 2개 밖의 나머지", "placeholders": {"count": {"type": "int"}}},
   "memoryAppliedPill": "AI 메모리 규칙 {count}개 적용됨",
   "@memoryAppliedPill": {"description": "새 일과 결과 화면 제목 아래 알약", "placeholders": {"count": {"type": "int"}}},
-  "routineMemoryAddSheetTitle": "메모 더하기",
+  "routineMemoryAddSheetTitle": "규칙 직접 적기",
   "@routineMemoryAddSheetTitle": { "description": "메모 더하기 시트 제목" },
-  "routineMemoryEditSheetTitle": "메모 고치기",
+  "routineMemoryEditSheetTitle": "규칙 고치기",
   "@routineMemoryEditSheetTitle": { "description": "메모 고치기 시트 제목" },
   "routineMemoryLineHint": "예: '씻기' 대신 '손 닦기'라고 써요",
   "@routineMemoryLineHint": { "description": "메모 입력칸 안내 글" },
   "routineMemorySave": "저장하기",
   "@routineMemorySave": { "description": "메모 시트 저장 버튼" },
-  "routineMemoryDeleteLine": "이 줄 지우기",
+  "routineMemoryDeleteLine": "이 규칙 지우기",
   "@routineMemoryDeleteLine": { "description": "메모 고치기 시트의 지우기 글자 버튼" },
-  "routineMemoryClearConfirmTitle": "메모를 모두 지울까요?",
+  "routineMemoryClearConfirmTitle": "AI 메모리를 모두 지울까요?",
   "@routineMemoryClearConfirmTitle": { "description": "모두 지우기 확인 팝업 제목" },
-  "routineMemoryClearConfirmMessage": "지운 메모는 되돌릴 수 없어요.",
+  "routineMemoryClearConfirmMessage": "지운 규칙과 기록은 되돌릴 수 없어요",
   "@routineMemoryClearConfirmMessage": { "description": "모두 지우기 확인 팝업 설명" },
   "routineMemoryClearConfirmAction": "모두 지우기",
   "@routineMemoryClearConfirmAction": { "description": "AI 메모 모두 지우기 확인 팝업의 위험 버튼 (행동 이름, #1171)" },
-  "routineMemoryLoadFailed": "메모를 불러오지 못했어요",
+  "routineMemoryLoadFailed": "AI 메모리를 불러오지 못했어요",
   "@routineMemoryLoadFailed": { "description": "AI 메모 불러오기 실패" },
-  "routineMemorySaveFailedTitle": "메모를 저장하지 못했어요",
+  "routineMemorySaveFailedTitle": "규칙을 저장하지 못했어요",
   "@routineMemorySaveFailedTitle": { "description": "AI 메모 저장 실패 팝업 제목" },
   "routineMemorySaveFailedFallback": "잠시 뒤 다시 해 주세요.",
   "@routineMemorySaveFailedFallback": { "description": "AI 메모 저장 실패 기본 설명" },
@@ -3545,8 +3532,8 @@
   "proOnlyFreeAlternativeCardSplit": "지금은 카드를 직접 추가해서 나눌 수 있어요",
   "@proOnlyFreeAlternativeCardSplit": {"description": "Pro 안내 팝업 대안 (카드 나누기)"},
 
-  "proOnlyFreeAlternativeCardExport": "지금은 기본 디자인으로 인쇄할 수 있어요",
-  "@proOnlyFreeAlternativeCardExport": {"description": "Pro 안내 팝업 대안 (인쇄 디자인·모양)"},
+  "proOnlyFreeAlternativeCardExport": "지금은 기본 디자인으로 저장할 수 있어요",
+  "@proOnlyFreeAlternativeCardExport": {"description": "Pro 안내 팝업 대안 (카드 저장 디자인, 모양)"},
   "proTeaserWeeklyReportBenefit": "한 주 동안 해낸 일과를 한 장으로 정리해 보낼 수 있어요",
   "@proTeaserWeeklyReportBenefit": {"description": "주간 리포트 미리 보기 한 줄 혜택"},
   "proTeaserRoutineMemoryBenefit": "내가 고친 방식을 기억해 다음 일과를 더 알맞게 만들어요",
@@ -3633,6 +3620,12 @@
   "@cardFirstDrawFailedTitle": {"description": "AI 그림 처음 그리기 실패 팝업 제목"},
   "cardRedrawFailedFallback": "다시 해 볼까요? 크레딧은 쓰지 않았어요",
   "@cardRedrawFailedFallback": {"description": "그리기·새 그림 받기 실패 팝업 기본 설명 (서버 문구가 없을 때)"},
+  "cardRedrawResultLostTitle": "새 그림을 받지 못했어요",
+  "@cardRedrawResultLostTitle": {"description": "다시 그리기 응답을 놓친 뒤 서버에서도 새 그림을 찾지 못했을 때 실패 팝업 제목 (#1553)"},
+  "cardRedrawResultLostFallback": "그림이 만들어지지 않아 크레딧은 쓰지 않았어요. 다시 해 볼까요?",
+  "@cardRedrawResultLostFallback": {"description": "결과 놓침 실패 팝업 안내 (후보가 없으면 서버가 정산하지 않음)"},
+  "cardRedrawReadyAwayToast": "새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요",
+  "@cardRedrawReadyAwayToast": {"description": "카드 수정 창을 닫은 사이 다시 그리기가 끝났을 때 토스트 (#1553)"},
 
   "cardCandidateFailedFallback": "새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 뒤 다시 해 주세요",
   "@cardCandidateFailedFallback": {"description": "새 그림을 그린 뒤 받기·바꾸기 실패 팝업 기본 안내 (그리기는 끝나 크레딧을 이미 씀)"},
@@ -3676,7 +3669,7 @@
   "@planRenewsYearly": {"description": "1년 기간 카드 설명 (한 달 꼴 값을 모를 때) #1189"},
   "planRenewsMonthly": "1개월마다 자동 갱신",
   "@planRenewsMonthly": {"description": "1개월 기간 카드 설명 #1189"},
-  "planMonthlyEquivalentRenewsYearly": "한 달에 {price} 꼴 · 1년마다 자동 갱신",
+  "planMonthlyEquivalentRenewsYearly": "한 달에 {price} 꼴, 1년마다 자동 갱신",
   "@planMonthlyEquivalentRenewsYearly": {"description": "1년 기간 카드 설명: 한 달 꼴 값 + 갱신 주기 (1개월 카드와 맞춤) #1265", "placeholders": {"price": {"type": "String", "example": "₩4,917"}}},
   "planPriceUnit": "{period, select, yearly{/년} other{/월}}",
   "@planPriceUnit": {"description": "기간 카드 가격 뒤 단위 · 버튼 아래 한 줄 #1189", "placeholders": {"period": {"type": "String"}}},
@@ -3706,10 +3699,6 @@
   "@proTeaserWeeklyReportTitle": {"description": "Pro 미리보기 제목: 주간 리포트 #1189"},
   "proTeaserRoutineMemoryTitle": "이룸이에게 맞춘 방식을 기억해요",
   "@proTeaserRoutineMemoryTitle": {"description": "Pro 미리보기 제목: AI 메모 #1189"},
-  "proTeaserCardThemeTitle": "카드를 더 예쁘게 저장해요",
-  "@proTeaserCardThemeTitle": {"description": "Pro 미리보기 제목: 카드 저장 디자인 #1461"},
-  "proTeaserCardLayoutTitle": "카드를 원하는 모양으로 저장해요",
-  "@proTeaserCardLayoutTitle": {"description": "Pro 미리보기 제목: 카드 저장 모양·배치 #1461"},
   "proTeaserCardLayoutBenefit": "한 장에 여러 장, 가로 용지, 일과 한 장으로 저장할 수 있어요",
   "@proTeaserCardLayoutBenefit": {"description": "Pro 미리보기 한 줄: 카드 저장 모양·배치 #1461"},
   "homeSuggestionDismissLabel": "괜찮아요",
@@ -3759,11 +3748,11 @@
   "planBenefitCardSplit": "카드 한 장을 더 작게 나눠 줘요",
   "@planBenefitCardSplit": {"description": "혜택 줄: 카드 나누기"},
 
-  "creditTopUpTitleExhausted": "🎟️ 이번 주 크레딧을 다 썼어요",
+  "creditTopUpTitleExhausted": "이번 주 크레딧을 다 썼어요",
   "@creditTopUpTitleExhausted": {"description": "크레딧 더 받기 시트 제목 (주 단위 크레딧을 다 썼을 때)"},
-  "creditTopUpTitleExhaustedMonth": "🎟️ 이번 달 크레딧을 다 썼어요",
+  "creditTopUpTitleExhaustedMonth": "이번 달 크레딧을 다 썼어요",
   "@creditTopUpTitleExhaustedMonth": {"description": "creditTopUpTitleExhausted 의 월 단위 문구"},
-  "creditTopUpTitleShort": "🎟️ 크레딧이 조금 모자라요",
+  "creditTopUpTitleShort": "크레딧이 조금 모자라요",
   "@creditTopUpTitleShort": {"description": "크레딧 더 받기 시트 제목 (남았지만 이번 일에 모자랄 때 · 잔액을 모를 때)"},
   "creditTopUpRefillAt": "{reset}에 다시 채워져요",
   "@creditTopUpRefillAt": {"description": "크레딧 더 받기 시트 한 줄 설명. reset 은 다시 채워지는 시각(예: 9월 28일(월) 0시)", "placeholders": {"reset": {"type": "String"}}},
@@ -3797,9 +3786,9 @@
   "@creditTopUpRoutineContinue": {"description": "광고로 크레딧을 받은 뒤 일과 만들기를 다시 시도하는 버튼"},
   "creditTopUpRedrawContinue": "이어서 그리기",
   "@creditTopUpRedrawContinue": {"description": "광고로 크레딧을 받은 뒤 카드 그림 그리기를 다시 시도하는 버튼"},
-  "creditRewardTitle": "{count, plural, other{🎟️ 크레딧 {count}개를 받았어요}}",
+  "creditRewardTitle": "{count, plural, other{크레딧 {count}개를 받았어요}}",
   "@creditRewardTitle": {"description": "광고 보상 받은 순간 창 제목. count 는 받은 수", "placeholders": {"count": {"type": "int"}}},
-  "creditRewardTitleNoCount": "🎟️ 크레딧을 받았어요",
+  "creditRewardTitleNoCount": "크레딧을 받았어요",
   "@creditRewardTitleNoCount": {"description": "광고 보상 받은 순간 창 제목 (받은 수를 모를 때)"},
   "creditRewardReason": "광고를 끝까지 봐서 받았어요",
   "@creditRewardReason": {"description": "받은 순간 창 한 줄 설명"},
@@ -3811,7 +3800,7 @@
   "@lowCreditNoticeBody": {"description": "홈 크레딧 안내 카드 한 문장"},
   "lowCreditNoticeAction": "광고 보고 받기",
   "@lowCreditNoticeAction": {"description": "홈 크레딧 안내 카드 버튼 (광고를 바로 띄움)"},
-  "creditGuideTitle": "🎟️ 크레딧은 이렇게 써요",
+  "creditGuideTitle": "크레딧은 이렇게 써요",
   "@creditGuideTitle": {"description": "크레딧 안내 창 제목"},
   "creditGuideBasis": "내 요금제 기준이에요",
   "@creditGuideBasis": {"description": "크레딧 안내 창 한 줄 설명 (요금제 칩과 함께)"},
@@ -3853,7 +3842,7 @@
   "@myCreditGuideLink": {"description": "내 크레딧 맨 아래 글자 버튼 (크레딧 안내 창)"},
   "abaIntroTitle": "준비는 간편하게,\n일상은 스스로",
   "@abaIntroTitle": {"description": "ABA 소개 화면 제목 (온보딩 역할 선택 다음, 설정 다시 보기). 두 줄, 이모지 없음"},
-  "abaIntroSubtitle": "응용행동분석(ABA) 원리로 만들었어요",
+  "abaIntroSubtitle": "행동을 돕는 원리(ABA)로 만들었어요",
   "@abaIntroSubtitle": {"description": "ABA 소개 화면 제목 아래 한 줄. 치료·효과 표현 금지, 기관 이름 금지"},
   "abaIntroStepsTitle": "작게 나눠요",
   "@abaIntroStepsTitle": {"description": "ABA 원리 칸 1 제목 (작게 나누기 그림). 소개 사이트 home.aba 와 같은 말"},
@@ -3875,8 +3864,6 @@
   "@abaIntroGuardianTitle": {"description": "ABA 소개 아래 민트 상자 제목"},
   "abaIntroGuardianBody": "일과와 보상은 보호자님이 정하고, 이룸은 곁에서 도와요",
   "@abaIntroGuardianBody": {"description": "ABA 소개 아래 민트 상자 설명"},
-  "abaIntroStart": "시작하기",
-  "@abaIntroStart": {"description": "ABA 소개 화면(온보딩) 주 버튼 > 이룸이 이름 입력으로"},
   "guardianSettingsAboutElum": "이룸은 이렇게 만들었어요",
   "@guardianSettingsAboutElum": {"description": "설정 > 약관 및 정보 줄, ABA 소개 화면 다시 보기 (화면 제목으로도 씀)"},
   "notificationIntroTitle": "알림을 꼭 켜 주세요",
@@ -3911,8 +3898,8 @@
   "commonGoHome": "홈으로",
   "@commonGoHome": {"description": "축하·안내 화면에서 보호자 홈으로 가는 버튼"},
 
-  "onboardingDeviceUsageTitle": "이룸이는 어느 기기로\n쓰나요?",
-  "@onboardingDeviceUsageTitle": {"description": "온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기)"},
+  "onboardingDeviceUsageTitle": "{name}{batchim, select, yes{이는} other{는}} 어느 기기로\n쓰나요?",
+  "@onboardingDeviceUsageTitle": {"description": "온보딩 마지막 단계 제목 (#1473, 이룸이가 쓸 기기 고르기). name 은 이룸이 호칭, batchim 은 받침 있는 이름 뒤 '이' 선택용(yes/no, #1535)", "placeholders": {"name": {"type": "String"}, "batchim": {"type": "String"}}},
 
   "onboardingDeviceUsageDescription": "나중에 설정에서 기기를 연결할 수도 있어요",
   "@onboardingDeviceUsageDescription": {"description": "온보딩 기기 고르기 설명 한 줄"},
@@ -3935,11 +3922,15 @@
   "onboardingDeviceUsageThisDescription": "보호자 화면과 바꿔 가며 써요",
   "@onboardingDeviceUsageThisDescription": {"description": "기기 고르기 카드 2 설명 (고르면 이룸이 화면이 열림)"},
 
-  "onboardingDeviceUsageLater": "나중에 정할게요",
+  "onboardingDeviceUsageLater": "나중에 할게요",
   "@onboardingDeviceUsageLater": {"description": "기기 고르기 건너뛰기 글자 (보호자 홈으로)"},
 
-  "onboardingDeviceUsageReturnHint": "보호자 화면으로 돌아올 땐 오른쪽 위 캐릭터를 눌러요",
-  "@onboardingDeviceUsageReturnHint": {"description": "이 기기를 고르고 이룸이 화면이 열릴 때 뜨는 토스트 (오른쪽 위 캐릭터 배지 > 비밀암호)"},
+  "onboardingDeviceUsageReturnTitle": "보호자 화면으로 돌아올 땐",
+  "@onboardingDeviceUsageReturnTitle": {"description": "이 기기 같이 쓰기 안내 창 한 줄 설명 (아래 단계 2개, #1535)"},
+  "onboardingDeviceUsageReturnStepCharacter": "오른쪽 위 캐릭터를 눌러요",
+  "@onboardingDeviceUsageReturnStepCharacter": {"description": "돌아오는 법 단계 1"},
+  "onboardingDeviceUsageReturnStepPin": "비밀암호를 넣어요",
+  "@onboardingDeviceUsageReturnStepPin": {"description": "돌아오는 법 단계 2"},
 
   "homeNextStepMakeTitle": "첫 일과를 만들어 볼까요?",
   "@homeNextStepMakeTitle": {"description": "홈 다음에 할 일: 첫 일과 만들기 제목"},
@@ -4011,7 +4002,7 @@
   "todayRoutineEmptyTodayTitle": "오늘 보낸 일과가 없어요",
   "@todayRoutineEmptyTodayTitle": {"description": "보호자 홈 오늘 일과 0건 빈 상태 제목"},
 
-  "todayRoutineEmptyTodayBody": "만들어 둔 일과를 일과관리에서 바로 보낼 수 있어요",
+  "todayRoutineEmptyTodayBody": "만들어 둔 일과를 일과 관리에서 바로 보낼 수 있어요",
   "@todayRoutineEmptyTodayBody": {"description": "보호자 홈 오늘 일과 0건 빈 상태 한 줄"},
 
   "notificationEmptyBody": "이룸이가 일과를 끝내면 여기로 알려 드려요",
@@ -4134,6 +4125,8 @@
   "@lockScreenPermissionMissingValue": {"description": "설정의 잠금화면 카드 줄 오른쪽 값 (켜 두었는데 권한이 빠짐)"},
   "modeSwitchToLockScreen": "잠금화면 카드는 보호자만 바꿀 수 있어요",
   "@modeSwitchToLockScreen": {"description": "이룸이 기기에서 잠금화면 카드 설정 전 보호자 암호 확인 안내"},
+  "modeSwitchToDisconnect": "기기 연결은 보호자만 끊을 수 있어요",
+  "@modeSwitchToDisconnect": { "description": "비밀암호 화면 설명: 이룸이 기기 연결 끊기 전 보호자 확인 (#1531)" },
   "guideTipActionCardsTitle": "행동 카드란?",
   "@guideTipActionCardsTitle": {"description": "보호자 가이드 팁 제목: 사이트 안내 글 action-cards (사이트 글 제목을 줄인 것)"},
   "guideTipActionCardsBody": "한 장에 행동 하나, 3분이면 읽어요",
@@ -4182,10 +4175,94 @@
   "@guardianSettingsGuides": {"description": "설정 약관 및 정보 묶음의 가이드 목록 줄 · 가이드 목록 화면 제목 (#1455)"},
   "guardianHomeElumiTodayProgress": "이룸이 오늘 {done}/{total}",
   "@guardianHomeElumiTodayProgress": {"description": "보호자 홈 상단 알약: 다 끝낸 일과 수 / 오늘 일과 수 (#1455)", "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
-  "guardianHomeElumiTodayProgressSemantics": "이룸이가 오늘 일과 {total}개 중 {done}개를 마쳤어요. 누르면 이룸이 화면으로 가요",
+  "guardianHomeElumiTodayProgressSemantics": "이룸이가 오늘 일과 {total}개 중 {done}개를 마쳤어요. 누르면 지금 할 일과를 자세히 봐요",
   "@guardianHomeElumiTodayProgressSemantics": {"description": "홈 상단 진행 알약 낭독 글", "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "guardianHomeDetailEmptyTitle": "일과를 누르면 여기에서 카드를 볼 수 있어요",
   "@guardianHomeDetailEmptyTitle": {"description": "가로 태블릿 홈 오른쪽 상세 칸: 고른 일과가 없을 때 (#1455)"},
   "cardReviewSaveWithSchedule": "저장하면 {summary}마다 보내요",
-  "@cardReviewSaveWithSchedule": {"description": "카드 확인 저장 버튼 둘째 줄: 예약 도구로 고른 반복 (summary 예: 평일 오전 8:00) #1457", "placeholders": {"summary": {"type": "String"}}}
+  "@cardReviewSaveWithSchedule": {"description": "카드 확인 저장 버튼 둘째 줄: 예약 도구로 고른 반복 (summary 예: 평일 오전 8:00) #1457", "placeholders": {"summary": {"type": "String"}}},
+  "guardianSettingsDeviceElumiScreenHeader": "이 기기의 이룸이 화면",
+  "@guardianSettingsDeviceElumiScreenHeader": {"description": "설정 묶음 머리 글: 진동·칭찬 소리·화면 켜 두기가 이 기기에만 저장됨을 알림 (#1463)"},
+  "elumiInfoCareHeader": "함께 돌보기",
+  "@elumiInfoCareHeader": {"description": "이룸이 정보의 묶음 머리 글: 이룸이 기기 연결, 함께하는 사람, AI 메모리 (#1463)"},
+  "elumiInfoSwitchToThis": "이 이룸이로 바꾸기",
+  "@elumiInfoSwitchToThis": {"description": "지금 보는 이룸이가 아닐 때 함께 돌보기 묶음의 한 줄 (#1463)"},
+  "elumiInfoCareOnlyActiveFooter": "기기 연결, 함께하는 사람, AI 메모리는 지금 보는 이룸이만 바꿀 수 있어요",
+  "@elumiInfoCareOnlyActiveFooter": {"description": "함께 돌보기 묶음 꼬리 설명 (지금 보는 이룸이가 아닐 때, #1463)"},
+  "creditPurchaseReason": "꾸러미를 사서 받았어요",
+  "@creditPurchaseReason": {"description": "크레딧 꾸러미 구매 뒤 받은 순간 창 한 줄 설명"},
+  "feedbackLeaveTitle": "쓴 의견을 지우고 나갈까요?",
+  "@feedbackLeaveTitle": {"description": "의견 보내기에서 글을 쓴 채 뒤로가기 확인 창 제목"},
+  "feedbackLeaveMessage": "나가면 쓴 글이 사라져요",
+  "@feedbackLeaveMessage": {"description": "의견 보내기 나가기 확인 창 설명"},
+  "feedbackLeaveConfirm": "나가기",
+  "@feedbackLeaveConfirm": {"description": "의견 보내기 나가기 확인 창 붉은 버튼"},
+  "feedbackLeaveStay": "계속 쓰기",
+  "@feedbackLeaveStay": {"description": "의견 보내기 나가기 확인 창 남기 버튼"},
+  "inviteEnterSettingsTitle": "초대 코드 넣기",
+  "@inviteEnterSettingsTitle": {"description": "설정 > 함께하는 사람에서 연 초대 코드 넣기 화면 가운데 제목"},
+  "myCreditDisabledTitle": "지금은 크레딧 없이 쓸 수 있어요",
+  "@myCreditDisabledTitle": {"description": "내 크레딧 화면: 크레딧 제도가 꺼져 있을 때 빈 상태 한 줄"},
+
+  "consentLeaveTitle": "다른 계정으로 로그인할까요?",
+  "@consentLeaveTitle": {"description": "약관 화면 뒤로가기 확인 창 제목 (#1535)"},
+
+  "consentLeaveMessage": "약관 동의를 마치지 않고 로그인 화면으로 돌아가요",
+  "@consentLeaveMessage": {"description": "약관 화면 뒤로가기 확인 창 본문 (#1535)"},
+
+  "consentLeaveAction": "로그인 화면으로",
+  "@consentLeaveAction": {"description": "약관 화면 뒤로가기 확인 창 주 버튼: 로그아웃 후 로그인 화면 (#1535)"},
+
+  "onboardingStepLabel": "{total}단계 중 {current}단계",
+  "@onboardingStepLabel": {"description": "온보딩 단계 점을 낭독기가 읽는 이름 (#1535)", "placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+
+  "onboardingDeviceUsageThisConfirmTitle": "이룸이 화면을 열게요",
+  "@onboardingDeviceUsageThisConfirmTitle": {"description": "기기 고르기에서 이 기기를 고른 뒤 이룸이 화면을 열기 전 안내 창 제목 (#1535)"},
+
+  "onboardingDeviceUsageThisConfirmAction": "이룸이 화면 열기",
+  "@onboardingDeviceUsageThisConfirmAction": {"description": "위 안내 창 주 버튼 (#1535)"},
+  "routineInputReplaceWithExampleTitle": "적어 둔 글을 예시로 바꿀까요?",
+  "@routineInputReplaceWithExampleTitle": {"description": "일과 입력칸에 직접 적은 글이 있을 때 예시 일과를 고르면 묻는 확인 창 제목 (#1569)"},
+  "routineInputReplaceWithExampleAction": "바꾸기",
+  "@routineInputReplaceWithExampleAction": {"description": "위 확인 창의 바꾸기 버튼"},
+  "cardReviewReorderChangedToast": "순서를 바꿨어요",
+  "@cardReviewReorderChangedToast": {"description": "카드 순서 바꾸기를 마쳤을 때 순서가 바뀌었으면 뜨는 짧은 알림 (서버 저장은 카드 저장하기가 함, #1569)"},
+  "onboardingNameRequiredToast": "이룸이를 부를 이름을 적어 주세요",
+  "@onboardingNameRequiredToast": {"description": "#1556 2차 다듬기"},
+  "onboardingChooseOneToast": "하나를 골라 주세요",
+  "@onboardingChooseOneToast": {"description": "#1556 2차 다듬기"},
+  "onboardingExampleChooseOrSkipToast": "하나 이상 고르거나 건너뛰기를 눌러 주세요",
+  "@onboardingExampleChooseOrSkipToast": {"description": "#1556 2차 다듬기"},
+  "consentRequiredToast": "필수 항목에 모두 동의해 주세요",
+  "@consentRequiredToast": {"description": "#1556 2차 다듬기"},
+  "talkShareMissingPhotoChoice": "사진 카드마다 흐리게나 그대로를 골라 주세요",
+  "@talkShareMissingPhotoChoice": {"description": "#1556 2차 다듬기"},
+  "talkShareMissingTitle": "일과 제목을 적어 주세요",
+  "@talkShareMissingTitle": {"description": "#1556 2차 다듬기"},
+  "talkShareMissingCategory": "분류를 하나 골라 주세요",
+  "@talkShareMissingCategory": {"description": "#1556 2차 다듬기"},
+  "feedbackEmptyToast": "불편했던 점을 먼저 적어 주세요",
+  "@feedbackEmptyToast": {"description": "#1556 2차 다듬기"},
+  "guardianNicknameEmptyHint": "새 닉네임을 적어 주세요",
+  "@guardianNicknameEmptyHint": {"description": "#1556 2차 다듬기"},
+  "guardianNicknameUnchangedHint": "지금 닉네임과 같아요. 바꿀 닉네임을 적어 주세요",
+  "@guardianNicknameUnchangedHint": {"description": "#1556 2차 다듬기"},
+  "cardSheetFieldCounter": "{count} / {max}",
+  "@cardSheetFieldCounter": {"description": "카드 시트 입력칸 글자 수 (지금 / 한도)", "placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
+  "guardianVoiceMine": "내 목소리",
+  "@guardianVoiceMine": {"description": "녹음됨 칸 파형 아래 글 (길이를 모를 때)"},
+  "guardianVoiceMineSeconds": "내 목소리 {seconds}초",
+  "@guardianVoiceMineSeconds": {"description": "녹음됨 칸 파형 아래 글. seconds 는 녹음 길이", "placeholders": {"seconds": {"type": "int"}}},
+  "cardAddPictureLabel": "그림",
+  "@cardAddPictureLabel": {"description": "카드 추가하기 시트 그림 고르기 라벨"},
+  "cardAddPictureAi": "AI로 그리기",
+  "@cardAddPictureAi": {"description": "카드 추가하기 그림 고르기: AI 가 그림"},
+  "cardAddPicturePhoto": "사진 넣기",
+  "@cardAddPicturePhoto": {"description": "카드 추가하기 그림 고르기: 추가 뒤 사진 고르기"},
+  "cardAddPictureLater": "나중에",
+  "@cardAddPictureLater": {"description": "카드 추가하기 그림 고르기: 그림 없이 추가"},
+  "cardAddPicturePhotoNote": "카드를 추가하면 바로 사진을 고를 수 있어요",
+  "@cardAddPicturePhotoNote": {"description": "카드 추가하기: 사진 넣기를 골랐을 때 안내 한 줄"},
+  "cardAddPictureLaterNote": "고치기에서 언제든 그림을 넣을 수 있어요",
+  "@cardAddPictureLaterNote": {"description": "카드 추가하기: 나중에를 골랐을 때 안내 한 줄"}
 }

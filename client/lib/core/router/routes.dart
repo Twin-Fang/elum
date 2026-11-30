@@ -168,6 +168,13 @@ abstract final class Routes {
   /// 설정에서 들어온다. 임시 화면이다.
   static const inviteEnter = '/onboarding/invite';
 
+  /// [inviteEnter] 의 진입 쿼리: `from=settings` 이면 설정 계열 머리(가운데 제목 · 뒤로가기 y67)
+  static const inviteEnterFromQuery = 'from';
+  static const inviteEnterFromSettingsValue = 'settings';
+
+  /// 설정(함께하는 사람)에서 여는 초대 코드 넣기
+  static const inviteEnterFromSettings = '$inviteEnter?$inviteEnterFromQuery=$inviteEnterFromSettingsValue';
+
   /// 이룸이 휴대폰 연결 상태·끊기 (명세 §8-5). 연결된 뒤에만 설정에서 들어온다.
   static const guardianLinkStatus = '/guardian/settings/link-status';
   static const routineInput = '/guardian/routine/input';
@@ -242,6 +249,9 @@ abstract final class Routes {
 
   /// 이룸이 기기 잠금화면 카드 설정 전 보호자 암호 확인 (맞으면 true 로 닫힘, ModeSwitchTarget.lockScreen.name 과 같은 값)
   static const lockScreenGuardianCheck = '$modeSwitch?to=lockScreen';
+
+  /// 이룸이 기기 연결 끊기 전 보호자 확인 (ModeSwitchTarget.disconnectDevice, 맞으면 true 로 닫힘, #1531)
+  static const elumiDisconnectGuardianCheck = '$modeSwitch?to=disconnectDevice';
 
   /// 잠금화면 카드 미리 보기 (견본 요약)
   static const lockScreenPreview = '/lock-screen/preview';

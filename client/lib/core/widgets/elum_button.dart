@@ -17,12 +17,14 @@ class ElumButton extends StatelessWidget {
     super.key,
     required this.label,
     this.onPressed,
+    this.onPressedWhileDisabled,
     this.backgroundColor,
     this.labelColor,
     this.labelStyle,
     this.loading = false,
     this.size = ElumButtonSize.regular,
     this.caption,
+    this.hasTapHaptic = true,
   });
 
   final String label;
@@ -32,6 +34,10 @@ class ElumButton extends StatelessWidget {
 
   /// null이면 비활성 상태
   final VoidCallback? onPressed;
+
+  /// 꺼진 모양일 때 눌렀을 때 (빠진 칸으로 커서, 안내 흔들기). 모양은 꺼진 그대로
+  /// 꺼진 버튼을 바깥 GestureDetector 로 감싸면 안쪽 AppPressable 이 탭을 먼저 가져가 닿지 않는다
+  final VoidCallback? onPressedWhileDisabled;
 
   /// 배경색 재정의. 보상 화면처럼 어두운 배경 위에서는 기본색이 묻힌다.
   /// null이면 활성/비활성 토큰을 그대로 쓴다.
@@ -47,6 +53,9 @@ class ElumButton extends StatelessWidget {
   ///
   /// 그대로 두면 보호자는 반응이 없는 줄 알고 다시 눌러 같은 요청이 두 번 간다.
   final bool loading;
+
+  /// 누를 때 가벼운 선택 진동. 이룸이 화면은 끄고 이룸이 진동(`playChildHaptic`)을 따로 울린다
+  final bool hasTapHaptic;
 
   /// 높이: regular 66 (화면 하단) · small 48 (안내 카드 안, 글자 linkLater)
   final ElumButtonSize size;
@@ -66,16 +75,23 @@ class ElumButton extends StatelessWidget {
       button: true,
       enabled: isEnabled,
       child: AppPressable(
-        onTap: loading ? null : onPressed,
+        onTap: loading ? null : (onPressed ?? onPressedWhileDisabled),
+        // 꺼진 채 눌렀을 땐 진동을 부르는 쪽이 정한다 (흔들기가 제 진동을 낸다)
+        hasTapHaptic: hasTapHaptic && isEnabled,
         child: Container(
           width: double.infinity,
           constraints: BoxConstraints(minHeight: _minHeight(context).h),
           padding: EdgeInsets.symmetric(vertical: space.xs.h),
           decoration: BoxDecoration(
+            // 보내는 중은 주 버튼 모양 그대로 (꺼짐 판으로 바뀌면 실패한 줄 앎), 꺼짐만 밝은 판
             color:
                 backgroundColor ??
-                (isEnabled ? colors.buttonEnabled : colors.buttonDisabled),
+                (isEnabled || loading ? colors.buttonEnabled : colors.buttonDisabled),
             borderRadius: BorderRadius.circular(space.buttonRadius.r),
+            // 꺼짐: 테두리로 채운 보조 버튼과 구분
+            border: !isEnabled && !loading && backgroundColor == null
+                ? Border.all(color: colors.buttonDisabledBorder, width: context.space.borderWidth)
+                : null,
           ),
           alignment: Alignment.center,
           child: _labelWithCaption(context, isEnabled),
@@ -93,7 +109,7 @@ class ElumButton extends StatelessWidget {
           padding: EdgeInsets.only(right: 24.w),
           child: ElumSpinner(
             size: 22.w,
-            color: labelColor ?? colors.buttonDisabledText,
+            color: labelColor ?? colors.buttonEnabledText,
           ),
         ),
       ],
@@ -103,7 +119,7 @@ class ElumButton extends StatelessWidget {
   /// 이름 (+ 둘째 줄 작은 글: 이름 색을 옅게)
   Widget _labelWithCaption(BuildContext context, bool isEnabled) {
     final colors = context.colors;
-    final textColor = labelColor ?? (isEnabled ? colors.buttonEnabledText : colors.buttonDisabledText);
+    final textColor = labelColor ?? (isEnabled || loading ? colors.buttonEnabledText : colors.buttonDisabledText);
     final labelText = Text(
       label,
       textAlign: TextAlign.center,

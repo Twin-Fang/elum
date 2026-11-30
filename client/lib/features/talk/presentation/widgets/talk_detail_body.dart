@@ -9,6 +9,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/storage/local_storage.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/app_reveal.dart';
 import '../../domain/talk_post.dart';
 import 'talk_category_badge.dart';
 import 'talk_detail_parts.dart';
@@ -66,9 +67,10 @@ class _TalkDetailBodyState extends ConsumerState<TalkDetailBody> {
     final note = post.note;
     final textInset = EdgeInsets.symmetric(horizontal: space.screenH.w);
 
+    // 들어올 때 칩 > 제목 > 작성 정보 > 한마디 > 카드 > 도움돼요가 차례로 (빈 간격은 순번에서 뺌)
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
+      children: revealInOrder([
         SizedBox(height: _headerToChips.h),
         // 분류 · 카드 수 칩 (분류 없는 글은 카드 수만)
         Padding(
@@ -153,7 +155,7 @@ class _TalkDetailBodyState extends ConsumerState<TalkDetailBody> {
             ),
           ),
         ],
-      ],
+      ]),
     );
   }
 }

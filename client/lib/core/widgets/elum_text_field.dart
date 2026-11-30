@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
+import 'keep_visible_while_typing.dart';
 
 /// 입력 필드. Figma 기준 344×68 / radius 20 / 흰 배경 + 1px 테두리.
 ///
@@ -30,6 +31,7 @@ class ElumTextField extends StatelessWidget {
     this.isEnabled = true,
     this.fieldHeight,
     this.horizontalInset,
+    this.focusNode,
   });
 
   final String hintText;
@@ -59,10 +61,17 @@ class ElumTextField extends StatelessWidget {
   final double? fieldHeight;
   final double? horizontalInset;
 
+  /// 꺼진 버튼을 눌렀을 때 이 칸으로 커서를 보낼 때 넘긴다
+  final FocusNode? focusNode;
+
   TextAlign get resolvedTextAlign => explicitTextAlign ?? TextAlign.start;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      // 칸 전체(테두리, 아래 안내)가 키보드, 하단 버튼 띠에 가리지 않게 (#1567)
+      KeepVisibleWhileTyping(child: _buildField(context));
+
+  Widget _buildField(BuildContext context) {
     final colors = context.colors;
     final space = context.space;
     final textStyle = inputStyle ?? context.typo.input;
@@ -72,6 +81,7 @@ class ElumTextField extends StatelessWidget {
       child: TextField(
         enabled: isEnabled,
         autofocus: isAutofocused,
+        focusNode: focusNode,
         controller: controller,
         onChanged: onChanged,
         onSubmitted: onSubmitted,
@@ -106,7 +116,7 @@ class ElumTextField extends StatelessWidget {
         style: textStyle.copyWith(color: colors.textPrimary),
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: textStyle.copyWith(color: colors.textPlaceholder),
+          hintStyle: textStyle.copyWith(color: colors.textFieldHint),
           filled: true,
           fillColor: colors.surface,
           // 세로 패딩을 주지 않는다 — expands + textAlignVertical.center가

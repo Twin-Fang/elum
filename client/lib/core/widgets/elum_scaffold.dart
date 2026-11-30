@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../l10n/l10n_context.dart';
-import '../assets/app_assets.dart';
 import '../theme/theme_context_ext.dart';
+import 'elum_back_button.dart';
 
 /// 온보딩·보호자 화면의 공통 뼈대.
 ///
@@ -26,7 +24,7 @@ import '../theme/theme_context_ext.dart';
 /// (노치가 없는 기기·작은 화면에서 겹침 방지).
 ///
 /// 검증된 공통 리듬 — 온보딩 6개 프레임이 전부 동일하다:
-/// 뒤로가기 y=75 / 제목 y=131 / 설명 y=211 / 첫 콘텐츠 y=279 / CTA y=675
+/// 뒤로가기 y=75 / 제목 y=131 / 설명 y=211 / 첫 콘텐츠 y=279 / 아래 버튼은 홈 표시줄 위 22 ([bottomButtonToSafeArea])
 class ElumScaffold extends StatelessWidget {
   const ElumScaffold({
     super.key,
@@ -38,10 +36,35 @@ class ElumScaffold extends StatelessWidget {
     this.isBackEnabled = true,
     this.isBackButtonVisible = true,
     this.title,
+    this.headerCenter,
     this.backTop,
     this.horizontalPadding,
     this.isBottomButtonAboveKeyboard = false,
+    this.isTopScrollFaded = false,
   }) : assert(
+         bottomBanner == null || (bottomButton == null && belowButton == null),
+         '하단 고정 버튼과 배너를 함께 쓰면 버튼을 가린다 — 배너는 버튼이 없는 화면에만 둔다',
+       );
+
+  /// 하위 화면 머리 (설정 · 약관 · 알림 · 연결 · 크레딧 · 이야기 하위): 뒤로가기 상자 y=[settingsBackTop] + 같은 줄 가운데 제목
+  ///
+  /// 화면마다 `title` 과 `backTop` 두 값을 따로 맞추지 않게 한 묶음으로 둔다 (시안 1022:4467 계열).
+  const ElumScaffold.subPage({
+    super.key,
+    required String this.title,
+    required VoidCallback this.onBack,
+    required this.child,
+    this.bottomButton,
+    this.belowButton,
+    this.bottomBanner,
+    this.isBackEnabled = true,
+    this.horizontalPadding,
+    this.isBottomButtonAboveKeyboard = false,
+    this.isTopScrollFaded = false,
+  }) : isBackButtonVisible = true,
+       headerCenter = null,
+       backTop = settingsBackTop,
+       assert(
          bottomBanner == null || (bottomButton == null && belowButton == null),
          '하단 고정 버튼과 배너를 함께 쓰면 버튼을 가린다 — 배너는 버튼이 없는 화면에만 둔다',
        );
@@ -83,6 +106,9 @@ class ElumScaffold extends StatelessWidget {
   /// 제목을 두면 뒤로가기 **아래**로 내려가 시안과 한 줄이 어긋난다.
   final String? title;
 
+  /// 뒤로가기 줄 가운데에 놓는 위젯 (온보딩 단계 점, #1535). [title] 이 있으면 쓰지 않음
+  final Widget? headerCenter;
+
   /// 뒤로가기 상자의 Figma y. 기본은 79(온보딩 계열).
   ///
   /// 설정 묶음 시안(`1022:4467` 등)은 **67**이다. 기본값을 그대로 쓰면 머리가
@@ -102,6 +128,11 @@ class ElumScaffold extends StatelessWidget {
   /// 화면만 켠다. 본문 높이는 그만큼 줄어드므로 본문이 짧은 화면에만 쓴다
   final bool isBottomButtonAboveKeyboard;
 
+  /// 머리 줄 아래 본문 윗변을 바탕색으로 흐리게 (긴 목록이 머리 줄 밑에서 반쯤 잘린 채 보이지 않게, ux-standard §2)
+  ///
+  /// 첫 내용이 윗변에서 [topFadeHeight] 이상 떨어진 스크롤 화면만 켠다 (가만히 있을 때 첫 줄이 흐려지지 않게)
+  final bool isTopScrollFaded;
+
   /// Figma 뒤로가기 컴포넌트(`976:4549`) — **40×40 상자가 x=16, y=79** 에 놓인다.
   ///
   /// 상자 안에서 24×24 아이콘이 가운데에 오므로 획은 (24, 87)에서 시작한다.
@@ -112,21 +143,18 @@ class ElumScaffold extends StatelessWidget {
 
   /// 설정 묶음 시안(`1022:4467` 등)의 뒤로가기 상자 y. 설정·약관·알림·연결 등 하위 화면이 [backTop] 으로 씀
   static const settingsBackTop = 67.0;
-  static const _backBoxSize = 40.0;
-  static const _backIconSize = 24.0;
+  static const _backBoxSize = ElumBackButton.boxSize;
 
-  /// Figma 프레임 전체 높이. CTA 하단 여백을 화면 하단 기준으로 역산한다.
-  ///
-  /// CTA는 y=675, h=66 → 하단 741. 프레임 하단 852까지 111이 남는다.
-  /// 이 111에서 기기 홈인디케이터(safeBottom)를 빼야 Figma와 같은 위치가 된다.
-  /// (Home Indicator 상단 y=831 기준으로 계산하면 21만큼 아래로 밀린다.)
-  static const _frameHeight = 852.0;
+  /// 화면 아래 주 버튼 띠 표준 (앱 모든 화면, design-language §4-9): 본문이 띠 위 [bottomFadeHeight] 그라데이션 밑으로 흐려지며
+  /// 지나가고, 마지막 버튼 아래는 홈 표시줄 위 [bottomButtonToSafeArea] (시안 1870:9443 바닥 56 - 홈 표시줄 34, 시트 바닥 22 와 같음)
+  static const bottomFadeHeight = 16.0;
 
-  /// CTA 하단(741) ↔ 보조 버튼(753) 간격 (#1401: 보조 버튼 판 48 이 생겨 한 묶음으로 12)
+  /// 머리 줄 아래 흐림 높이 ([isTopScrollFaded]): 설정 계열 첫 내용까지 거리(뒤로가기 줄 아래 24)와 같음
+  static const topFadeHeight = 24.0;
+  static const bottomButtonToSafeArea = 22.0;
+
+  /// 주 버튼 ↔ 보조 버튼 간격 (보조 버튼 판 48 과 한 묶음으로 12)
   static const _belowGap = 12.0;
-
-  /// 보조 버튼 하단(801)에서 프레임 하단(852)까지 (CTA 자리 675 그대로)
-  static const _belowBottom = 51.0;
 
   @override
   Widget build(BuildContext context) {
@@ -142,13 +170,12 @@ class ElumScaffold extends StatelessWidget {
     // Figma 절대 y를 SafeArea 기준으로 옮긴다. 음수면 0으로 막는다.
     double fromTop(double figmaY) => (figmaY.h - safeTop).clamp(0.0, figmaY.h);
 
-    // CTA 하단 여백 — Figma 버튼 하단(741)에서 프레임 하단(852)까지 111.
-    // 여기서 기기 홈인디케이터를 빼야 Figma와 같은 자리에 놓인다.
-    final ctaBottom =
-        ((_frameHeight - space.ctaTop - space.buttonH).h - safeBottom).clamp(
-          0.0,
-          double.infinity,
-        );
+    // 마지막 버튼 > 홈 표시줄 위 (홈 표시줄 높이는 아래 칸 Padding 이 비움)
+    final buttonBottom = bottomButtonToSafeArea.h;
+    final hasBottomBar = bottomButton != null || belowButton != null;
+    final hasBottomArea = hasBottomBar || bottomBanner != null;
+    // 화면 맨 아래 비움: 키보드 위로 올리면 키보드 높이, 아니면 홈 표시줄
+    final bottomAreaInset = isKeyboardVisible ? keyboardHeight : safeBottom;
 
     return Scaffold(
       backgroundColor: context.colors.background,
@@ -177,10 +204,10 @@ class ElumScaffold extends StatelessWidget {
         // SafeArea를 쓰지 않는다 — Figma y가 화면 최상단 기준이라
         // 직접 보정해야 한다 (클래스 주석 참조).
         child: Padding(
-          // 키보드가 떠 있으면 하단을 키보드 높이만큼 비워 버튼을 그 위에 세운다
           padding: EdgeInsets.only(
             top: safeTop,
-            bottom: isKeyboardVisible ? keyboardHeight : safeBottom,
+            // 아래 칸이 있으면 그 칸이 홈 표시줄·키보드 높이를 맡는다
+            bottom: hasBottomArea ? 0 : bottomAreaInset,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -215,36 +242,18 @@ class ElumScaffold extends StatelessWidget {
                           ),
                         ),
                       ),
+                    if (title == null && headerCenter != null)
+                      SizedBox(
+                        width: double.infinity,
+                        height: _backBoxSize.w,
+                        child: Center(child: headerCenter),
+                      ),
                     if (isBackButtonVisible)
                       Padding(
                         padding: EdgeInsets.only(left: _backBoxLeft.w),
-                        // Figma fi-br-angle-left(24×24). Material 아이콘은 형태가 다르다.
                         // 상자 자체가 40×40이라 누름 영역과 자리가 한 값으로 맞는다
-                        // — 따로 덮을 필요가 없다.
-                        //
-                        // 앱 거의 모든 화면의 뒤로가기라 이름이 비면 전부 함께 빈다.
-                        // 이름은 제스처 바깥에 두어야 누르는 노드에 붙는다.
-                        child: Semantics(
-                          container: true,
-                          button: true,
-                          enabled: isBackEnabled,
-                          label: context.l10n.commonBack,
-                          child: GestureDetector(
-                            onTap: isBackEnabled ? onBack : null,
-                            behavior: HitTestBehavior.opaque,
-                            child: SizedBox(
-                              width: _backBoxSize.w,
-                              height: _backBoxSize.w,
-                              child: Center(
-                                child: SvgPicture.asset(
-                                  AppAssets.iconBack,
-                                  width: _backIconSize.w,
-                                  height: _backIconSize.w,
-                                  excludeFromSemantics: true,
-                                ),
-                              ),
-                            ),
-                          ),
+                        child: ElumBackButton(
+                          onTap: isBackEnabled ? onBack : null,
                         ),
                       ),
                   ],
@@ -261,42 +270,109 @@ class ElumScaffold extends StatelessWidget {
                     consumedTop: onBack != null
                         ? (backTop ?? _backBoxY) + _backBoxSize
                         : 0,
-                    child: child,
+                    child: hasBottomBar || isTopScrollFaded
+                        ? Stack(
+                            children: [
+                              Positioned.fill(child: child),
+                              // 머리 줄 아래: 올라간 본문이 바탕색으로 흐려지며 사라짐 (누름은 본문으로 통과)
+                              if (isTopScrollFaded)
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  top: 0,
+                                  height: topFadeHeight.h,
+                                  child: IgnorePointer(
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topCenter,
+                                          end: Alignment.bottomCenter,
+                                          colors: [
+                                            context.colors.background,
+                                            context.colors.background.withValues(alpha: 0),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              // 버튼 띠 위: 본문이 바탕색으로 흐려지며 버튼 밑으로 지나감 (누름은 본문으로 통과)
+                              if (hasBottomBar)
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                height: bottomFadeHeight.h,
+                                child: IgnorePointer(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          context.colors.background.withValues(
+                                            alpha: 0,
+                                          ),
+                                          context.colors.background,
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        : child,
                   ),
                 ),
               ),
-              if (bottomButton != null)
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    space.buttonMarginH.w,
-                    space.md.h,
-                    space.buttonMarginH.w,
-                    // 아래에 보조 동작이 붙으면 그쪽이 하단 여백을 맡는다.
-                    belowButton != null
-                        ? _belowGap.h
-                        : isKeyboardVisible
-                        ? space.sm.h
-                        : ctaBottom,
-                  ),
-                  child: bottomButton,
-                ),
-              if (belowButton != null)
-                Padding(
-                  padding: EdgeInsets.fromLTRB(
-                    space.buttonMarginH.w,
-                    0,
-                    space.buttonMarginH.w,
-                    isKeyboardVisible
-                        ? space.sm.h
-                        : (_belowBottom.h - safeBottom).clamp(0.0, double.infinity),
-                  ),
-                  child: belowButton,
-                ),
-              ?bottomBanner,
             ],
           ),
         ),
       ),
+      // 하단 버튼 띠·배너는 Scaffold 아래 칸에 둔다: 토스트(떠 있는 SnackBar)가 이 칸 위로 비켜 뜸 (#1566)
+      bottomNavigationBar: hasBottomArea
+          ? GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => FocusScope.of(context).unfocus(),
+              excludeFromSemantics: true,
+              child: Padding(
+                padding: EdgeInsets.only(bottom: bottomAreaInset),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (bottomButton != null)
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          space.buttonMarginH.w,
+                          0,
+                          space.buttonMarginH.w,
+                          // 아래에 보조 동작이 붙으면 그쪽이 하단 여백을 맡는다.
+                          belowButton != null
+                              ? _belowGap.h
+                              : isKeyboardVisible
+                              ? space.sm.h
+                              : buttonBottom,
+                        ),
+                        child: bottomButton,
+                      ),
+                    if (belowButton != null)
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          space.buttonMarginH.w,
+                          0,
+                          space.buttonMarginH.w,
+                          isKeyboardVisible ? space.sm.h : buttonBottom,
+                        ),
+                        child: belowButton,
+                      ),
+                    ?bottomBanner,
+                  ],
+                ),
+              ),
+            )
+          : null,
     );
   }
 }

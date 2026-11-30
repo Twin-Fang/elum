@@ -20,10 +20,9 @@ class GuideListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).maybePop(),
       title: l10n.guardianSettingsGuides,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: SingleChildScrollView(
         padding: EdgeInsets.only(top: _listTop.h),

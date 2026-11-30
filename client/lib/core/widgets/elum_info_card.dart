@@ -173,7 +173,7 @@ class ElumInfoCard extends StatelessWidget {
       child: Column(
         children: [
           if (_hasAction) ...[
-            ElumButton(label: actionLabel!, onPressed: withTapHaptic(onAction), size: ElumButtonSize.small),
+            ElumButton(label: actionLabel!, onPressed: onAction, size: ElumButtonSize.small),
             SizedBox(height: context.space.xs.h),
           ],
           ElumSecondaryButton(label: declineLabel!, onTap: onDecline),

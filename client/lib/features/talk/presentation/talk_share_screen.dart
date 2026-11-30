@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../../core/widgets/elum_toast.dart';
@@ -48,7 +50,6 @@ class TalkShareScreen extends ConsumerStatefulWidget {
 class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
   final _titleController = TextEditingController();
   final _noteController = TextEditingController();
-  final _scrollController = ScrollController();
 
   bool _isRulesAgreed = false;
 
@@ -65,7 +66,6 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
   void dispose() {
     _titleController.dispose();
     _noteController.dispose();
-    _scrollController.dispose();
     super.dispose();
   }
 
@@ -114,13 +114,18 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
   }
 
   /// 한 단계 뒤로: 한마디 > 사진 > 일과 고르기 > 닫기 (입구가 일과를 줬으면 일과 고르기는 없다)
-  void _goBack() {
+  /// 적은 제목·내용이 사라지는 뒤로가기(일과 고르기로, 닫기)는 한 번 묻는다. 사진으로 돌아가면 입력이 남아 묻지 않음
+  Future<void> _goBack() async {
     final state = ref.read(talkShareControllerProvider);
     if (state.isSubmitting) return;
     final stage = _stageOf(state);
     if (stage == _ShareStage.writeDetails && state.hasGuardianPhoto) {
       setState(() => _isPhotoStepDone = false);
       return;
+    }
+    if (stage == _ShareStage.writeDetails && _hasWrittenText(state)) {
+      final isDiscardConfirmed = await _confirmDiscardWrittenText();
+      if (!isDiscardConfirmed || !mounted) return;
     }
     final isRoutineChosenHere =
         widget.initialRoutineId == null && state.routineId != null;
@@ -132,10 +137,24 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
     context.popOrHome();
   }
 
-  void _goToDetails() {
-    setState(() => _isPhotoStepDone = true);
-    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+  /// 보호자가 직접 적은 것이 있는가 (제목을 고쳤거나 내용을 적음)
+  bool _hasWrittenText(TalkShareState state) =>
+      state.isTitleChanged || state.note.trim().isNotEmpty;
+
+  /// "적은 내용을 지울까요?" 확인: 지우기를 누르면 true
+  Future<bool> _confirmDiscardWrittenText() {
+    final l10n = context.l10n;
+    return confirmDangerousAction(
+      context,
+      icon: ElumDangerIcon.alert,
+      title: l10n.talkShareDiscardTitle,
+      message: l10n.talkShareDiscardMessage,
+      actionLabel: l10n.talkShareDiscardAction,
+    );
   }
+
+  /// 사진 > 한마디 단계 (단계마다 새 스크롤이라 맨 위부터 보인다)
+  void _goToDetails() => setState(() => _isPhotoStepDone = true);
 
   /// 올리기: 서버가 동의 안 함으로 거절하면 규칙 시트를 다시 띄우고 한 번만 다시 시도
   Future<void> _submit({bool canRetryAfterRules = true}) async {
@@ -201,7 +220,16 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
                     child: SafeArea(
                       top: false,
                       bottom: !_hasBottomButton(stage),
-                      child: _body(stage, state),
+                      // 단계가 바뀔 때 툭 바뀌지 않게 서서히 (동작 줄이기면 바로)
+                      child: AnimatedSwitcher(
+                        duration: AppMotion.isReducedMotionOf(context)
+                            ? Duration.zero
+                            : AppMotion.fast,
+                        child: KeyedSubtree(
+                          key: ValueKey(stage),
+                          child: _body(stage, state),
+                        ),
+                      ),
                     ),
                   ),
                   if (_hasBottomButton(stage))
@@ -217,6 +245,7 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
                         onPressed: stage == _ShareStage.pickPhotos
                             ? (state.hasChosenAllPhotos ? _goToDetails : null)
                             : (state.canSubmit ? _submit : null),
+                        onPressedWhileDisabled: () => _explainMissing(state, stage),
                       ),
                     ),
                 ],
@@ -226,6 +255,25 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
         ),
       ),
     );
+  }
+
+  /// 꺼진 버튼을 누르면 빠진 것 한 줄 (사진 고르기 > 제목 > 분류 순)
+  void _explainMissing(TalkShareState state, _ShareStage stage) {
+    if (state.isSubmitting) return;
+    final l10n = context.l10n;
+    final String message;
+    if (!state.hasChosenAllPhotos) {
+      message = l10n.talkShareMissingPhotoChoice;
+    } else if (stage == _ShareStage.pickPhotos) {
+      return;
+    } else if (state.title.trim().isEmpty) {
+      message = l10n.talkShareMissingTitle;
+    } else if (state.category == null) {
+      message = l10n.talkShareMissingCategory;
+    } else {
+      return;
+    }
+    showElumToast(context, message);
   }
 
   bool _hasBottomButton(_ShareStage stage) =>
@@ -277,7 +325,6 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
     };
 
     return SingleChildScrollView(
-      controller: _scrollController,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       // 마지막 줄이 버튼 띠 위까지 올라오게 띠 높이만큼 비운다
       padding: EdgeInsets.fromLTRB(

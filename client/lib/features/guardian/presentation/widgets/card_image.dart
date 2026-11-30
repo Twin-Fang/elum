@@ -6,6 +6,7 @@ import '../../../../shared/example_card_image/example_card_art.dart';
 import '../../../../shared/example_card_image/example_card_image_catalog.dart';
 import '../../../../shared/pictogram/pictogram_art.dart';
 import '../../../../shared/pictogram/pictogram_catalog.dart';
+import '../../../../shared/utils/image_decode_size.dart';
 import '../../data/card_image_repository.dart';
 
 /// 카드 그림 조회 상태 — 화면이 "그림이 없다"를 알아야 할 때 쓴다.
@@ -177,11 +178,14 @@ class _Picture extends ConsumerWidget {
     // cover 가 넘치는 쪽을 잘라 맞춘다. 열쇠에 imagePath 를 넣어 사진을 바꾸면 부드럽게 갈아 끼운다.
     return SizedBox.expand(
       key: ValueKey('ready|$stepId|$imagePath'),
-      child: Image.memory(
-        bytes,
-        fit: BoxFit.cover,
-        // 디코딩 실패도 앱을 죽이면 안 된다 — 기본 카드로 대체한다
-        errorBuilder: (context, _, _) => emptyBuilder(context),
+      // 칸 크기만큼만 디코딩 (썸네일 묶음에서 원본 해상도로 풀면 장마다 수 MB)
+      child: LayoutBuilder(
+        builder: (context, constraints) => Image(
+          image: ImageDecodeSize.coverProvider(context, MemoryImage(bytes), constraints),
+          fit: BoxFit.cover,
+          // 디코딩 실패도 앱을 죽이면 안 된다 — 기본 카드로 대체한다
+          errorBuilder: (context, _, _) => emptyBuilder(context),
+        ),
       ),
     );
   }

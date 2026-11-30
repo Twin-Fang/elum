@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
+import 'keep_visible_while_typing.dart';
 
 /// 여러 줄 입력창. `ElumTextField` 는 한 줄 전용이라 같은 모양(흰 배경·r20·1px 테두리)으로 따로 만든다.
 class ElumMultilineTextField extends StatelessWidget {
@@ -19,6 +20,7 @@ class ElumMultilineTextField extends StatelessWidget {
     this.contentInset,
     this.textColor,
     this.hintColor,
+    this.focusNode,
   });
 
   final TextEditingController controller;
@@ -45,10 +47,17 @@ class ElumMultilineTextField extends StatelessWidget {
   final Color? textColor;
   final Color? hintColor;
 
+  /// 꺼진 버튼을 눌렀을 때 이 칸으로 커서를 보낼 때 넘긴다
+  final FocusNode? focusNode;
+
   static const defaultMinLines = 8;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      // 칸 전체(테두리, 아래 안내)가 키보드, 하단 버튼 띠에 가리지 않게 (#1567)
+      KeepVisibleWhileTyping(child: _buildField(context));
+
+  Widget _buildField(BuildContext context) {
     final colors = context.colors;
     final space = context.space;
     final radius = BorderRadius.circular(space.fieldRadius.r);
@@ -60,6 +69,7 @@ class ElumMultilineTextField extends StatelessWidget {
 
     return TextField(
       controller: controller,
+      focusNode: focusNode,
       enabled: enabled,
       onChanged: onChanged,
       minLines: minLines,
@@ -71,7 +81,7 @@ class ElumMultilineTextField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: textStyle.copyWith(
-          color: hintColor ?? colors.textPlaceholder,
+          color: hintColor ?? colors.textFieldHint,
         ),
         filled: true,
         fillColor: colors.surface,

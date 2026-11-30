@@ -7,9 +7,10 @@ import '../../../../core/network/app_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_error_code_text.dart';
 import '../../../../core/widgets/elum_sheet_action_row.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
-import '../../../../core/widgets/elum_spinner.dart';
+import '../../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../subscription/application/plan_paywall_entry.dart';
 import '../../application/card_split_controller.dart';
 import '../../domain/card_split.dart';
@@ -144,10 +145,11 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
       child: Semantics(
         // 낭독기가 진행 상황을 바로 읽음
         liveRegion: true,
+        // AI 가 나누는 중: 다른 기다림과 같은 작은 보석 + 아래 글 (가운데가 비지 않게)
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ElumSpinner(size: _spinnerSize.w, strokeWidth: 3, color: colors.textPrimary),
+            GemLoadingCenterpiece.compact(),
             SizedBox(height: context.space.sm.h),
             Text(context.l10n.cardSplitLoading, style: context.typo.body.copyWith(color: colors.textPrimary)),
             SizedBox(height: context.space.md.h),
@@ -156,8 +158,6 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
       ),
     );
   }
-
-  static const _spinnerSize = 36.0;
 
   Widget _suggestedFrame(BuildContext context) {
     final l10n = context.l10n;
@@ -194,7 +194,7 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
             textAlign: TextAlign.center,
             style: context.typo.bodySmall.copyWith(color: colors.textSecondary),
           ),
-          SizedBox(height: space.md.h),
+          SizedBox(height: ElumSheetFrame.bodyToButton.h),
           ElumSheetActionRow(
             cancelLabel: l10n.cardSplitKeepButton,
             onCancel: () => Navigator.of(context).pop(),
@@ -223,15 +223,23 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
   Widget _failedFrame(BuildContext context) {
     final l10n = context.l10n;
     final failure = _failure ?? const AppFailure(fault: NetworkFault.app);
+    // 에러 코드는 본문 크기가 아니라 앱 공통 작은 회색 한 줄
     return ElumSheetFrame(
       title: failure.bodyOr(l10n.cardSplitFailedFallback),
-      description: failure.badgeOr(cardSplitErrorCode),
-      child: ElumSheetActionRow(
-        cancelLabel: l10n.commonClose,
-        onCancel: () => Navigator.of(context).pop(),
-        confirmLabel: l10n.cardSplitRetry,
-        onConfirm: _retry,
-        isLoading: _isApplying,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ElumErrorCodeText(failure.badgeOr(cardSplitErrorCode), textAlign: TextAlign.start),
+          SizedBox(height: context.space.md.h),
+          ElumSheetActionRow(
+            cancelLabel: l10n.commonClose,
+            onCancel: () => Navigator.of(context).pop(),
+            confirmLabel: l10n.cardSplitRetry,
+            onConfirm: _retry,
+            isLoading: _isApplying,
+          ),
+        ],
       ),
     );
   }

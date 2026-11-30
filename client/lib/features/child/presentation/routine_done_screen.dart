@@ -4,16 +4,20 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/haptics/child_haptics.dart';
+import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
+import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/router/routes.dart';
-import '../../member/application/member_providers.dart';
-import '../../onboarding/application/onboarding_notifier.dart';
+import '../application/elumi_display_name.dart';
 import 'widgets/routine_done_lumi_motion.dart';
 import 'widgets/routine_done_reward_reveal.dart';
+import 'child_reward_extra.dart';
+import '../../../core/l10n/content_locale.dart';
 
 /// 이룸이가 일과를 **다 끝냈을 때** 한 번 뜨는 화면 (Figma `일과완료` 1274:9831).
 ///
@@ -30,7 +34,7 @@ class RoutineDoneScreen extends ConsumerWidget {
   });
 
   /// 보호자가 정한 보상. 비면 보상 칸을 그리지 않는다.
-  final ({String emoji, String text})? reward;
+  final ChildRewardExtra? reward;
 
   /// false 면 등장·대기 움직임을 모두 끄고 정지 모양만 그린다 (시험용. 시스템 동작 줄이기도 같게 처리).
   final bool isMotionEnabled;
@@ -48,16 +52,13 @@ class RoutineDoneScreen extends ConsumerWidget {
     final colors = context.colors;
     final reward = this.reward;
     final isMotionOn =
-        isMotionEnabled && !MediaQuery.disableAnimationsOf(context);
+        isMotionEnabled && !AppMotion.isReducedMotionOf(context);
 
-    // 안내 문구의 호칭: 서버 닉네임 > 온보딩 이름 > 이룸이
-    final localName = ref.watch(onboardingProvider).displayName;
-    final childName = ref
-        .watch(memberProvider)
-        .maybeWhen(
-          data: (member) => member?.nickname ?? localName,
-          orElse: () => localName,
-        );
+    // 안내 문구의 호칭: 홈과 같은 이름, 비면 `이룸이`
+    final displayName = ref.watch(elumiDisplayNameProvider).trim();
+    final childName = displayName.isEmpty
+        ? context.l10n.commonElumiName
+        : displayName;
 
     return Scaffold(
       // Figma linear-gradient(180deg, #0C0D1A 7% → #574D2B 100%)
@@ -75,6 +76,11 @@ class RoutineDoneScreen extends ConsumerWidget {
               ),
               Column(
                 children: [
+                  // 큰 글자에서 글이 길어지면 위쪽만 스크롤 (버튼은 아래 고정, 겹치지 않게)
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
                   // **`Spacer`가 아니다.** 남는 자리를 나누면 화면 높이에 따라 글자가
                   // 오르내려 시안과 어긋난다 (보상 화면과 같은 이유).
                   SizedBox(height: _y(395)),
@@ -96,8 +102,17 @@ class RoutineDoneScreen extends ConsumerWidget {
                     child: _FadeIn(
                       isMotionOn: isMotionOn,
                       delay: AppMotion.emphasis + AppMotion.sceneStagger,
-                      child: Text(
-                        context.l10n.routineDoneMessage(childName),
+                      // 보상이 있으면 `○○을 위해 준비했어요`, 없으면 `○○이 정말 멋져요` (조사는 받침에 맞춤)
+                      child: KeptText(
+                        reward == null
+                            ? context.l10n.routineDoneMessageNoReward(
+                                childName,
+                                batchimOf(childName),
+                              )
+                            : context.l10n.routineDoneMessage(
+                                childName,
+                                batchimOf(childName),
+                              ),
                         textAlign: TextAlign.center,
                         style: context.typo.cardDescription.copyWith(
                           color: colors.surface,
@@ -111,7 +126,10 @@ class RoutineDoneScreen extends ConsumerWidget {
                     _FadeIn(
                       isMotionOn: isMotionOn,
                       delay: AppMotion.emphasis + AppMotion.sceneStagger * 2,
-                      child: RoutineDoneRewardReveal(
+                      // 보상 글은 보호자가 일과 언어로 쓴 글
+                      child: ContentLocale(
+                        language: reward.language,
+                        child: RoutineDoneRewardReveal(
                         rewardText: reward.emoji.isEmpty
                             ? reward.text
                             : '${reward.emoji} ${reward.text}',
@@ -120,10 +138,14 @@ class RoutineDoneScreen extends ConsumerWidget {
                         delay: AppMotion.emphasis +
                             AppMotion.sceneStagger * 2 +
                             AppMotion.slow,
+                        ),
                       ),
                     ),
                   ],
-                  const Spacer(),
+                        ],
+                      ),
+                    ),
+                  ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(
                       space.buttonMarginH,
@@ -139,6 +161,8 @@ class RoutineDoneScreen extends ConsumerWidget {
                         label: context.l10n.routineDoneButton,
                         backgroundColor: colors.rewardButton,
                         labelColor: colors.textPrimary,
+                        // 이룸이 진동 스위치를 따르는 진동만 울린다
+                        hasTapHaptic: false,
                         // 일과를 다 끝냈으니 상세로 돌아갈 곳이 없다 — 홈으로 간다.
                         onPressed: () {
                           playChildHaptic(context, ChildHapticKind.tap);
@@ -157,7 +181,7 @@ class RoutineDoneScreen extends ConsumerWidget {
   }
 }
 
-/// 지연 후 나타나며 살짝 올라온다. 움직임이 꺼져 있으면 바로 보여 준다.
+/// 지연 후 나타나며 살짝 올라온다 (공통 AppReveal, slow). 시험용 정지면 바로 보여 준다
 class _FadeIn extends StatelessWidget {
   const _FadeIn({
     required this.child,
@@ -172,25 +196,6 @@ class _FadeIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!isMotionOn) return child;
-
-    // 전체 시간 = 지연 + 나타나는 시간(slow). 지연만큼 기다렸다가 slow 동안 나타난다.
-    final totalDuration = delay + AppMotion.slow;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: totalDuration,
-      curve: Interval(
-        delay.inMilliseconds / totalDuration.inMilliseconds,
-        1,
-        curve: AppMotion.entry,
-      ),
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, (1 - t) * 16),
-          child: child,
-        ),
-      ),
-      child: child,
-    );
+    return AppReveal(delay: delay, duration: AppMotion.slow, child: child);
   }
 }

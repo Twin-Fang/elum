@@ -239,7 +239,7 @@ class RoutineThumbnailBox extends StatelessWidget {
   }
 }
 
-/// 일과 첫 카드 그림. 카드가 없거나 그림이 없으면 아무것도 그리지 않음 (격자 칸 · 폴더 미리보기 · 묶음 목록 · 홈 일과 줄 공통)
+/// 일과 첫 카드 그림. 카드가 없거나 그림이 없으면 기본 그림 칸 (격자 칸 · 폴더 미리보기 · 묶음 목록 · 홈 일과 줄 공통)
 class LibraryRoutineThumbnail extends StatelessWidget {
   const LibraryRoutineThumbnail({super.key, required this.routine});
 
@@ -248,7 +248,7 @@ class LibraryRoutineThumbnail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final steps = routine.steps;
-    if (steps.isEmpty) return const SizedBox.shrink();
+    if (steps.isEmpty) return const _NoPictureThumbnail();
     final first = steps.first;
     return CardImage(
       routineId: routine.id,
@@ -257,7 +257,37 @@ class LibraryRoutineThumbnail extends StatelessWidget {
       pictogramId: first.pictogramId,
       exampleImageId: first.exampleImageId,
       pictogramLabel: first.title,
-      emptyBuilder: (_) => const SizedBox.shrink(),
+      emptyBuilder: (_) => const _NoPictureThumbnail(),
+    );
+  }
+}
+
+/// 그림 없는 일과 칸: 단계 줄 바탕색 + 가운데 그림 아이콘 (빈 칸으로 보이지 않게)
+class _NoPictureThumbnail extends StatelessWidget {
+  const _NoPictureThumbnail();
+
+  /// 칸 대비 아이콘 비율
+  static const _iconFraction = 0.4;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return ColoredBox(
+      color: colors.editChipBg,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final iconSize = constraints.biggest.shortestSide * _iconFraction;
+          return Center(
+            child: SvgPicture.asset(
+              AppAssets.iconPicture,
+              width: iconSize,
+              height: iconSize,
+              excludeFromSemantics: true,
+              colorFilter: ColorFilter.mode(colors.rewardEmptyLabel, BlendMode.srcIn),
+            ),
+          );
+        },
+      ),
     );
   }
 }

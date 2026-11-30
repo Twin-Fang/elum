@@ -50,7 +50,8 @@ Future<void> main() async {
   await AppConfig.load();
 
   // 푸시(FCM) 준비. 실패해도 앱은 계속 시작한다.
-  await initializeFirebase();
+  // 저장소·토큰 읽기와 겹쳐 돌리고 첫 화면(runApp) 직전에 기다림 (서로 의존 없음, 첫 프레임 앞당김)
+  final firebaseReady = initializeFirebase();
 
   // 실기기·릴리스 빌드에는 콘솔이 없다. 앱 안에서 로그를 보려면 미리 가로채야
   // 하므로 초기화 직후에 건다.
@@ -132,6 +133,7 @@ Future<void> main() async {
   // 카카오 SDK는 초기화 전에 로그인을 부르면 예외가 난다.
   // 실패해도 다른 제공자는 동작해야 하므로 앱 시작을 막지 않는다.
   await OAuthSdk.initialize();
+  await firebaseReady;
 
   runApp(
     // 개발자 도구가 서버를 바꾸거나 서버가 새 주소를 주면 이 아래를 통째로 다시 만든다

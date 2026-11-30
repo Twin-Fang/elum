@@ -14,24 +14,26 @@ import '../../../core/layout/layout_context_ext.dart';
 import '../../../core/layout/screen_layout_kind.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
+import '../../../core/widgets/elum_state_body.dart';
 import '../../../core/widgets/tablet_hero_scene.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../shared/models/routine.dart';
 import '../../guardian/application/routine_notifier.dart';
 import '../../guardian/application/home_routines.dart' show routineProgress;
 import '../../onboarding/application/onboarding_notifier.dart';
-import '../../profile/application/profile_display_name.dart';
-import '../../profile/application/profile_session.dart';
 import '../../../shared/models/character.dart';
 import '../application/child_home_entries.dart';
+import '../application/elumi_display_name.dart';
 import '../application/child_routine_notifier.dart';
 import '../application/routine_auto_refresh.dart';
 import '../../../app/lock_screen_snapshot_sync.dart';
 import 'widgets/child_streak_row.dart';
+import 'widgets/elumi_failure_notice.dart';
 import '../../../core/storage/local_storage.dart';
-import '../../member/application/member_providers.dart';
 import '../../guardian/application/routine_providers.dart';
 
 /// 아이에게 보여줄 일과 목록.
@@ -40,7 +42,8 @@ import '../../guardian/application/routine_providers.dart';
 /// 폴백(전체 조회)으로 내려올 수도 있으므로 **승인 여부를 한 번 더 거른다**
 /// (docs 원칙 3번). 방금 만든 일과도 승인 전이면 목록에 없다.
 final childRoutinesProvider = Provider<List<Routine>>((ref) {
-  final current = ref.watch(routineFlowProvider).routine;
+  // 흐름의 일과만 구독 (입력 글자마다 바뀌는 rawInput 등에는 다시 계산하지 않음)
+  final current = ref.watch(routineFlowProvider.select((flow) => flow.routine));
   // `.value`는 재조회 중에도 직전 목록을 유지한다 — 동기화 뒤 깜빡임 방지
   final fetched = ref.watch(todayRoutinesProvider).value ?? const <Routine>[];
   // 보호자 화면에서 만들었던 옛 일과가 남아 있어도 서버의 최신 완료 상태를 가리지 않는다.
@@ -74,18 +77,15 @@ class ChildHomeScreen extends ConsumerWidget {
     final space = context.space;
     final routines = ref.watch(childRoutinesProvider);
     final routinesAsync = ref.watch(todayRoutinesProvider);
-    final childName = resolveProfileDisplayName(
-      ref.watch(memberProvider).value,
-      ref.watch(profileSessionProvider.select((session) => session.selectedId)),
-      ref.watch(onboardingProvider).displayName,
-    );
+    final childName = ref.watch(elumiDisplayNameProvider);
     // 온보딩에서 고른 캐릭터. 빈 상태 일러스트가 캐릭터마다 다르다.
     // 아직 안 골랐으면 고양이(루루)로 둔다 — 화면은 떠야 한다.
     final character =
         ref.watch(onboardingProvider).cardCharacter ?? CardCharacter.cat;
     final isElumiDevice = ref.watch(localStorageProvider).isElumiDevice;
 
-    final greetingText = Text(
+    // 어절 단위 줄바꿈 (큰 글자에서 `힘내 봐/요!`처럼 끝 글자만 넘어가지 않게)
+    final greetingText = KeptText(
       // Figma 문구 (1197:6810 · 356:5197).
       //
       // 조사는 이름 받침을 보고 고른다 (보호자가 직접 적은 이름, 예: 민준이가).
@@ -98,12 +98,24 @@ class ChildHomeScreen extends ConsumerWidget {
     );
 
     // 당겨서 새로고침: 오늘 일과만 다시 받기. 실패면 보이던 목록 그대로 + 실패 팝업
+    // 실패 알림은 붉은 팝업 대신 중립 안내 + 코드 (이룸이 화면)
     Widget withPullToRefresh(Widget listScroll) => ElumPullToRefresh(
       onRefresh: ref.refreshTodayRoutinesNow,
       failureMessage: context.l10n.todayRoutineLoadFailedFallback,
       failureCode: _routineListErrorCode,
+      onFailure: (error) => showElumiFailureNotice(
+        context,
+        error,
+        fallback: context.l10n.todayRoutineLoadFailedFallback,
+        fallbackCode: _routineListErrorCode,
+      ),
       child: listScroll,
     );
+
+    // 목록을 한 번도 못 받은 상태 2가지: 받는 중 / 실패 (둘 다 "일과가 없어요"와 구분)
+    final hasNoFetchedList = routines.isEmpty && !routinesAsync.hasValue;
+    final isFirstLoading = hasNoFetchedList && !routinesAsync.hasError;
+    final hasFirstLoadFailed = hasNoFetchedList && routinesAsync.hasError;
 
     // 가로 태블릿은 왼쪽 인사말·오른쪽 목록 두 칸. 낮은 창(분할 보기)은 한 열 스크롤로 접는다
     final metrics = context.layoutMetrics;
@@ -121,7 +133,30 @@ class ChildHomeScreen extends ConsumerWidget {
         child: Scaffold(
           backgroundColor: context.colors.background,
           body: SafeArea(
-            child: routines.isEmpty
+            child: isFirstLoading
+                ? const Column(
+                    children: [
+                      ChildHomeTopBar(),
+                      Expanded(child: ElumStateBody.loading()),
+                    ],
+                  )
+                : hasFirstLoadFailed
+                ? Column(
+                    children: [
+                      const ChildHomeTopBar(),
+                      Expanded(
+                        child: ElumStateBody(
+                          child: ElumErrorView.failure(
+                            routinesAsync.error,
+                            fallback: context.l10n.todayRoutineLoadFailedFallback,
+                            fallbackCode: _routineListErrorCode,
+                            onRetry: () => ref.invalidate(todayRoutinesProvider),
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : routines.isEmpty
                 ? Column(
                     children: [
                       const ChildHomeTopBar(),
@@ -131,7 +166,7 @@ class ChildHomeScreen extends ConsumerWidget {
                             childName: childName,
                             character: character,
                             isElumiDevice: isElumiDevice,
-                            // 조회가 실패했으면 제보 추적용 코드를 함께 보여준다.
+                            // 받아 둔 0건 뒤 다시 받기가 실패했으면 제보 추적용 코드를 함께 보여준다.
                             // 아동 화면이라 빨강·경고 아이콘은 쓰지 않는다.
                             // 코드는 실제로 무엇이 터졌는지를 쓴다 — 연결이 끊긴 것과
                             // 서버가 막은 것이 같은 코드로 보이면 제보를 못 가린다.

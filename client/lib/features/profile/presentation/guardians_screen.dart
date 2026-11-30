@@ -19,9 +19,10 @@ import '../data/profile_repository.dart';
 import '../domain/guardian_member.dart';
 import 'guardian_edit_sheet.dart';
 import 'widgets/guardian_person_row.dart';
-import 'widgets/people_action_card.dart';
+import '../../../core/widgets/settings_tile.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_toast.dart';
+import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/kept_text.dart';
 import '../../member/application/member_providers.dart';
 import '../../../core/router/routes.dart';
@@ -63,13 +64,13 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
   static const _leaveKey = 'leave';
   static const _editKey = 'edit';
 
-  // 시안 세로 간격 (머리 > 줄 > 초대 > 그만두기)
+  // 시안 세로 간격 (머리 > 줄 > 초대 > 그만두기). 첫 내용 위 24 는 다른 설정 하위 화면과 같음
+  static const _topGap = 24.0;
   static const _headerInset = 8.0;
   static const _headingToCaptionGap = 8.0;
   static const _captionToRowsGap = 16.0;
   static const _rowGap = 8.0;
   static const _rowsToSectionGap = 40.0;
-  static const _sectionLabelToCardGap = 12.0;
   static const _cardGap = 17.0;
 
   Future<void> _leave(String profileId, String profileName, List<Guardian> guardians) async {
@@ -188,17 +189,16 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
     // 다른 보호자의 이름 변경·합류·나가기가 푸시로 오지 않는다 — 화면이 떠 있는 동안 주기로 다시 받는다.
     return PeriodicRefresh(
       onRefresh: _refreshGuardians,
-      child: ElumScaffold(
+      child: ElumScaffold.subPage(
         onBack: context.popOrHome,
         isBackEnabled: !busy,
         title: context.l10n.guardiansTitle,
-        backTop: ElumScaffold.settingsBackTop,
         horizontalPadding: 16,
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: 40.h),
+              SizedBox(height: _topGap.h),
               if (active == null)
                 // 이룸이를 알아내는 중이거나 이룸이가 없다.
                 memberAsync
@@ -246,9 +246,10 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           children: [
             // 몇 명인지 모르면(목록 전) 제목 없이 설명만
             if (guardians != null)
+              // 가운데 제목(함께하는 사람)과 겹치지 않게 설정 묶음 머리 글 모양 (회색 작은 글)
               KeptText(
                 context.l10n.guardiansPeopleHeader(guardians.length),
-                style: context.typo.peopleHeading.copyWith(color: context.colors.peopleTextPrimary),
+                style: context.typo.settingsGroupLabel.copyWith(color: context.colors.settingsGroupLabel),
               ),
             SizedBox(height: _headingToCaptionGap.h),
             KeptText(
@@ -312,41 +313,33 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
         ],
       ],
       SizedBox(height: _rowsToSectionGap.h),
-      Padding(
-        padding: EdgeInsets.symmetric(horizontal: PeopleActionRow.defaultStartInset.w),
-        child: Text(
-          context.l10n.guardiansInviteHeader,
-          style: context.typo.peopleSectionLabel.copyWith(color: context.colors.peopleTextPrimary),
-        ),
-      ),
-      SizedBox(height: _sectionLabelToCardGap.h),
-      PeopleActionCard(
+      SettingsGroup(
+        header: context.l10n.guardiansInviteHeader,
         children: [
-          PeopleActionRow(
+          SettingsTile(
             label: context.l10n.guardiansInviteAction,
             onTap: busy ? null : () => context.push(Routes.guardianInvite),
           ),
-          PeopleActionRow(
+          SettingsTile(
             label: context.l10n.guardiansEnterCodeAction,
-            onTap: busy ? null : () => context.push(Routes.inviteEnter),
+            onTap: busy ? null : () => context.push(Routes.inviteEnterFromSettings),
           ),
         ],
       ),
       SizedBox(height: _cardGap.h),
       // 되돌릴 수 없는 줄은 맨 아래 따로 두고 위험색으로 칠함. 목록을 못 받았으면 몇 명인지
       // 모르므로 누를 수 없고, 혼자인지 모르므로 무엇이 사라지는지도 말하지 않음
-      PeopleActionCard(
+      SettingsGroup(
         children: [
-          PeopleActionRow(
+          SettingsTile(
             label: context.l10n.guardiansLeaveAction,
             subtitle: hasGuardians
                 ? (isAlone
                       ? context.l10n.guardiansLeaveHintAlone
                       : context.l10n.guardiansLeaveHintWithOthers)
                 : null,
-            isDestructive: true,
-            isLoading: isBusy(_leaveKey),
-            startInset: PeopleActionRow.compactStartInset,
+            destructive: true,
+            loading: isBusy(_leaveKey),
             onTap: (busy || guardians == null || guardians.isEmpty)
                 ? null
                 : () => _leave(profileId, profileName, guardians),

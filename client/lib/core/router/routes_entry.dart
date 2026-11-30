@@ -12,8 +12,6 @@ import '../../features/onboarding/presentation/name_screen.dart';
 import '../../features/onboarding/presentation/pin_screen.dart';
 import '../../features/onboarding/presentation/splash_screen.dart';
 import '../../features/profile/presentation/invite_enter_screen.dart';
-import '../layout/adaptive_page_frame.dart';
-import '../layout/screen_layout_kind.dart';
 import '../widgets/login_scene.dart';
 import 'app_transitions.dart';
 import 'routes.dart';
@@ -22,21 +20,20 @@ import 'routes.dart';
 List<RouteBase> entryRoutes() => [
   GoRoute(
     path: Routes.splash,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      backdrop: SplashPlainBackdrop(),
-      child: SplashScreen(),
+    // 로그아웃 등으로 다시 올 때 맥락이 바뀌므로 fade (첫 실행은 전환 없이 바로 뜸)
+    pageBuilder: (context, state) => fadePage(
+      state,
+      const SplashScreen(),
+      backdrop: const SplashPlainBackdrop(),
     ),
   ),
 
   // --- 로그인 ---
   // **fade를 쓴다. 슬라이드를 쓰면 글자가 두 번 보인다**.
   //
-  // 시작 화면과 로그인 화면은 같은 그림([SplashScene])을 그린다. 수평
-  // 슬라이드는 나가는 화면과 들어오는 화면을 가로로 어긋나게 겹치므로,
-  // 그림이 같으면 `차근차근 함께해요`·로고·병아리가 통째로 이중으로 찍힌다.
-  // fade는 같은 그림끼리 겹쳐도 차이가 보이지 않아, 버튼만 떠오르는 것처럼
-  // 읽힌다 — `시작하기`를 없애 두 화면을 하나로 만든 의도와 맞는다.
+  // 시작 화면 로고가 넘어가기 직전 로그인 로고 자리로 올라간다 (#1535). 수평
+  // 슬라이드는 두 로고를 가로로 어긋나게 겹치지만, fade 는 같은 자리의 로고가
+  // 그대로 남고 문구·병아리·버튼만 떠오르는 것처럼 읽힌다.
   GoRoute(
     path: Routes.login,
     pageBuilder: (context, state) => fadePage(
@@ -77,8 +74,14 @@ List<RouteBase> entryRoutes() => [
   // 초대 코드 넣기 — 새로 가입한 보호자가 이룸이 등록 대신 들어온다.
   GoRoute(
     path: Routes.inviteEnter,
-    pageBuilder: (context, state) =>
-        slidePage(state, const InviteEnterScreen()),
+    pageBuilder: (context, state) => slidePage(
+      state,
+      InviteEnterScreen(
+        // 설정에서 연 것만 설정 계열 머리 (온보딩 · 초대 링크는 온보딩 머리)
+        isOpenedFromSettings:
+            state.uri.queryParameters[Routes.inviteEnterFromQuery] == Routes.inviteEnterFromSettingsValue,
+      ),
+    ),
   ),
   GoRoute(
     path: Routes.onboardingImageStyle,

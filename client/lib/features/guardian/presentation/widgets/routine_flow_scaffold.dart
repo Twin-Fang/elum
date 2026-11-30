@@ -10,6 +10,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
+import '../../../../core/widgets/elum_toast.dart';
 import 'aurora_background.dart';
 import 'routine_flow_backdrop.dart';
 import '../../application/routine_providers.dart';
@@ -18,7 +19,7 @@ import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
 
 /// 일과 만들기 흐름의 공통 뼈대.
 ///
-/// 흐름 화면(로딩·추가질문·보상·카드확인)이 같은 상단 버튼을 공유한다.
+/// 흐름 화면(입력·로딩·추가질문·보상·카드확인)이 같은 상단 버튼을 공유한다.
 /// 배경은 흐름이 **한 장**([RoutineFlowBackdrop])을 함께 쓰고, 여기서는 그 위에
 /// 투명하게 선다. 화면마다 [AuroraBackground]를 그리면 전환마다 새로
 /// 만들어져 움직임이 튀고, 색이 다른 화면이 경계선째 밀려 들어온다.
@@ -31,32 +32,30 @@ class RoutineFlowScaffold extends ConsumerWidget {
     required this.child,
     this.onBack,
     this.bottomButton,
-    this.pinCtaToFigmaY = false,
     this.aurora = AuroraTone.input,
     this.leave,
     this.backLeavesFlow = false,
     this.belowButton,
     this.topBar,
     this.showDraftAction = false,
-    this.bottomFigmaInset,
     this.onHelp,
     this.shouldIgnoreSystemBack = false,
+    this.shouldFollowKeyboard = false,
+    this.isHomeVisible = true,
+    this.shouldBodyAvoidKeyboard = false,
   });
+
+  /// 상단바 홈을 그리는가. 카드 확인은 임시저장 그림 버튼과 같은 길이라 홈을 빼고 하나만 둠
+  final bool isHomeVisible;
 
   final Widget child;
 
   /// null이면 뒤로가기를 그리지 않는다 (되돌릴 수 없는 단계)
   final VoidCallback? onBack;
 
-  /// 하단 고정 CTA. 입력·로딩 화면에는 없다.
+  /// 하단 고정 CTA. 로딩 화면에는 없다.
   final Widget? bottomButton;
 
-  /// CTA를 **시안 자리(y=675)에 고정**할지.
-  ///
-  /// 기본은 화면 바닥에 붙인다 — 카드확인처럼 내용이 길어 CTA가 아래로 내려오는
-  /// 화면이 그렇다. 추가질문(`262:4854`)은 시안이 `y=675`로, 약관·목표와 같은
-  /// 앱 표준 자리다. 바닥에 붙여 두어 **66 아래**에 있었다.
-  final bool pinCtaToFigmaY;
 
   /// 배경 글로우의 색. **Figma에 Gradient가 없는 화면은 [AuroraTone.none]으로 끈다.**
   ///
@@ -78,21 +77,12 @@ class RoutineFlowScaffold extends ConsumerWidget {
 
   /// 상단바 오른쪽에 `임시저장` 을 둔다 (시안 1173:5589).
   ///
-  /// 누르면 홈 버튼과 같다 — [leave] 로 묻고 나간다. 임시저장은 이미 서버에 남아 있어
+  /// 누르면 홈 버튼과 같다 — [leave] 로 나간다 (임시저장 일과는 묻지 않고 토스트). 임시저장은 이미 서버에 남아 있어
   /// 저장 동작이 따로 없고, 그래서 나가기와 같은 길로 보낸다.
   final bool showDraftAction;
 
-  /// CTA 아래 여백을 **프레임 바닥(852)에서** 잰 값으로 준다. null 이면 기본 여백이다.
-  ///
-  /// 카드확인(시안 1173:5541)은 저장 버튼이 y=730~796 이라 바닥에서 56 이다.
-  /// `pinCtaToFigmaY` 는 CTA 윗변을 고정하지만 이 화면은 내용이 길어 **바닥 기준**이 맞다.
-  /// 기기 홈 인디케이터만큼은 뺀다(안전영역이 이미 그만큼 먹었다).
-  final double? bottomFigmaInset;
 
-  /// CTA **아래**에 붙는 빠져나가는 길 (`나중에 할게요`). [ElumScaffold]와 같은 자리다.
-  ///
-  /// [pinCtaToFigmaY]와 함께 쓰면 CTA는 시안 자리(y=675)에 그대로 서고, 이 줄이
-  /// 그 아래 24(y=765)에 붙는다.
+  /// CTA **아래**에 붙는 빠져나가는 길 (`나중에 할게요`). [ElumScaffold]와 같은 자리 (CTA 아래 12, 마지막 버튼 아래 22)
   final Widget? belowButton;
 
   /// 상단바 `?` (사용법 다시 보기). null 이면 없다
@@ -102,11 +92,17 @@ class RoutineFlowScaffold extends ConsumerWidget {
   /// 코치마크가 떠 있을 때: 뒤로가기는 코치마크의 PopScope 가 받아 안내만 닫는다
   final bool shouldIgnoreSystemBack;
 
+  /// 키보드가 올라오면 하단 CTA 줄이 키보드 바로 위로 따라 올라가는가 (일과 입력)
+  /// 배경은 키보드에 밀리지 않게 스캐폴드가 늘지 않으므로 CTA 아래 여백으로 띄움
+  final bool shouldFollowKeyboard;
+
+  /// 키보드가 CTA 를 따라 올리지 않는 화면에서 본문(스크롤 칸)만 키보드 위로 줄이는가 (직접 입력 칸이 있는 추가 질문, 보상, #1567)
+  /// 본문이 스크롤 칸인 화면만 켠다. 고정 배치 화면은 줄이면 넘침
+  final bool shouldBodyAvoidKeyboard;
+
   /// CTA 하단(741) ↔ 보조 버튼(753) 간격 (`ElumScaffold`와 같다, #1401)
   static const _belowGap = 12.0;
 
-  /// 보조 버튼 하단(801)에서 프레임 하단(852)까지 (CTA 자리 675 그대로)
-  static const _belowBottom = 51.0;
 
   /// 여기서 흐름을 떠나면 무엇이 남는가 — 나가기 전에 그것을 말하고 묻는다.
   /// null 이면 잃을 것이 없어 묻지 않는다.
@@ -146,6 +142,12 @@ class RoutineFlowScaffold extends ConsumerWidget {
     final kind = leave;
     if (kind == null || (back && !backLeavesFlow)) return true;
     final container = ProviderScope.containerOf(context, listen: false);
+    // 이미 임시저장에 있는 카드 확인은 묻지 않고 나감 + 토스트 (잃는 것 없음)
+    if (kind == RoutineLeave.draft) {
+      showElumToast(context, context.l10n.routineLeaveDraftSavedToast);
+      WidgetsBinding.instance.addPostFrameCallback((_) => container.refreshRoutines());
+      return true;
+    }
     final ok = await confirmLeaveRoutineFlow(context, kind);
     if (ok && kind != RoutineLeave.discard) {
       WidgetsBinding.instance.addPostFrameCallback(
@@ -185,58 +187,122 @@ class RoutineFlowScaffold extends ConsumerWidget {
           : context.colors.background,
       // 키보드가 올라와도 배경이 밀려 찌그러지지 않게 한다
       resizeToAvoidBottomInset: false,
-      body: Stack(
-        children: [
-          if (!onBackdrop && aurora != AuroraTone.none)
-            Positioned.fill(child: AuroraBackground(tone: aurora)),
-          SafeArea(
-            child: Column(
-              children: [
-                topBar ??
-                    RoutineFlowTopBar(
-                      showDraft: showDraftAction,
-                      onHelp: onHelp,
-                      onDraft: () async {
-                        final ok = await _mayLeave(context, ref, back: false);
-                        if (ok && context.mounted) context.go(Routes.guardian);
-                      },
-                      onBack: onBack == null
-                          ? null
-                          : () async {
-                              if (!await _mayLeave(context, ref, back: true)) {
-                                return;
-                              }
-                              dismissKeyboard();
-                              onBack!();
-                            },
-                      onHome: () async {
-                        final ok = await _mayLeave(context, ref, back: false);
-                        if (ok && context.mounted) context.go(Routes.guardian);
-                      },
+      // 빈 곳을 누르면 키보드 내림 (ElumScaffold 와 같음, 칸 자신의 탭은 가로채지 않음, #1567)
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: dismissKeyboard,
+        excludeFromSemantics: true,
+        child: Stack(
+          children: [
+            if (!onBackdrop && aurora != AuroraTone.none)
+              Positioned.fill(child: AuroraBackground(tone: aurora)),
+            // 키보드 비움은 SafeArea 바깥에서 (안쪽은 padding 이 지워져 버튼 띠 몫을 못 읽음)
+            _KeyboardAvoidingBody(
+              isEnabled: shouldBodyAvoidKeyboard,
+              child: SafeArea(
+                child: Column(
+                  children: [
+                    topBar ??
+                        RoutineFlowTopBar(
+                          showDraft: showDraftAction,
+                          onHelp: onHelp,
+                          onDraft: () async {
+                            final ok = await _mayLeave(
+                              context,
+                              ref,
+                              back: false,
+                            );
+                            if (ok && context.mounted) {
+                              context.go(Routes.guardian);
+                            }
+                          },
+                          onBack: onBack == null
+                              ? null
+                              : () async {
+                                  if (!await _mayLeave(
+                                    context,
+                                    ref,
+                                    back: true,
+                                  )) {
+                                    return;
+                                  }
+                                  dismissKeyboard();
+                                  onBack!();
+                                },
+                          onHome: isHomeVisible
+                              ? () async {
+                                  final ok = await _mayLeave(
+                                    context,
+                                    ref,
+                                    back: false,
+                                  );
+                                  if (ok && context.mounted) {
+                                    context.go(Routes.guardian);
+                                  }
+                                }
+                              : null,
+                        ),
+                    // 버튼 띠가 있으면 본문이 띠 위 16 그라데이션 밑으로 흐려지며 지나감 (ElumScaffold 와 같은 띠, design-language §4-9)
+                    // 키보드가 열리면 띠가 화면 가운데로 올라와 흐림이 오로라 위에 가로 줄로 남아서 흐림만 뺌
+                    // 본문은 늘 같은 Stack 안에 둠 (키보드 상태로 위젯 종류가 바뀌면 입력칸이 다시 만들어져 키보드 연결이 끊김)
+                    Expanded(
+                      child: bottomButton == null
+                          ? child
+                          : Stack(
+                              children: [
+                                Positioned.fill(child: child),
+                                if (MediaQuery.viewInsetsOf(context).bottom <= 0)
+                                  Positioned(
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 0,
+                                    height: ElumScaffold.bottomFadeHeight.h,
+                                    child: IgnorePointer(
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            begin: Alignment.topCenter,
+                                            end: Alignment.bottomCenter,
+                                            colors: [
+                                              context.colors.background.withValues(alpha: 0),
+                                              context.colors.background,
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
                     ),
-                Expanded(child: child),
-                if (bottomButton != null)
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+      // 하단 버튼은 Scaffold 아래 칸에: 토스트(떠 있는 SnackBar)가 버튼을 덮지 않고 그 위로 뜸 (#1566)
+      // extendBody: 흐름 배경(오로라)은 버튼 뒤까지 그대로, 본문 SafeArea 는 버튼 높이만큼 비움
+      extendBody: true,
+      bottomNavigationBar: bottomButton == null
+          ? null
+          : SafeArea(
+              top: false,
+              // 세로 크기는 버튼 띠만큼 (아래 칸은 화면 높이까지 늘어날 수 있음)
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
                   Padding(
                     padding: EdgeInsets.fromLTRB(
                       space.buttonMarginH,
-                      space.md,
+                      0,
                       space.buttonMarginH,
-                      // 시안 자리에 고정할 때는 `ElumScaffold`와 같은 식으로
-                      // 역산한다 — 프레임 하단(852)에서 CTA 하단(741)까지 111을
-                      // 두되 기기 홈인디케이터만큼은 뺀다. 아래에 보조 동작이
-                      // 붙으면 그 버튼 하단(801)부터 잰다.
-                      bottomFigmaInset != null
-                          ? (bottomFigmaInset!.h -
-                                    MediaQuery.paddingOf(context).bottom)
-                                .clamp(0.0, double.infinity)
-                          : pinCtaToFigmaY
-                          ? ((belowButton == null
-                                            ? 852 - space.ctaTop - space.buttonH
-                                            : _belowBottom)
-                                        .h -
-                                    MediaQuery.paddingOf(context).bottom)
-                                .clamp(0.0, double.infinity)
-                          : space.lg,
+                      // 마지막 버튼 아래: 홈 표시줄 위 22 (앱 공통 버튼 띠). 키보드를 따라가는 화면은 키보드 바로 위
+                      shouldFollowKeyboard && MediaQuery.viewInsetsOf(context).bottom > 0
+                          ? MediaQuery.viewInsetsOf(context).bottom + space.sm
+                          : ElumScaffold.bottomButtonToSafeArea.h,
                     ),
                     child: belowButton == null
                         ? bottomButton
@@ -250,19 +316,13 @@ class RoutineFlowScaffold extends ConsumerWidget {
                             ],
                           ),
                   ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
     );
   }
 }
 
-/// 일과 만들기에서 나가도 되는지 묻는다.
-///
-/// 이 스캐폴드를 쓰지 않는 화면(일과 입력)도 같은 문구·같은 무게를 써야 하므로
-/// 함수로 뺐다. 화면마다 따로 쓰면 문구가 어긋난다.
 /// 화면을 닫기 직전에 키보드를 내린다.
 ///
 /// **iOS는 입력칸이 포커스를 쥔 채 라우트가 닫히면 키보드를 그대로 둔다.** 홈으로
@@ -292,6 +352,7 @@ void leaveRoutineFlow(BuildContext context) {
   }
 }
 
+/// 일과 만들기에서 나가도 되는지 묻는다 (흐름 화면 전부 같은 문구·같은 무게)
 Future<bool> confirmLeaveRoutineFlow(
   BuildContext context, [
   RoutineLeave kind = RoutineLeave.discard,
@@ -396,5 +457,26 @@ mixin LeaveOnceMixin<T extends StatefulWidget> on State<T> {
     if (_leaving) return;
     _leaving = true;
     await go();
+  }
+}
+
+/// 본문 아래를 키보드 높이까지 비움 (아래 칸 버튼 띠 높이는 SafeArea 가 이미 비움 > 모자란 만큼만)
+class _KeyboardAvoidingBody extends StatelessWidget {
+  const _KeyboardAvoidingBody({required this.isEnabled, required this.child});
+
+  final bool isEnabled;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isEnabled) return child;
+    // 본문 padding.bottom: extendBody 라 버튼 띠 높이 (키보드가 뜨면 홈 표시줄 몫은 0)
+    final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
+    final alreadyReservedHeight = MediaQuery.paddingOf(context).bottom;
+    final extraBottom = keyboardHeight - alreadyReservedHeight;
+    return Padding(
+      padding: EdgeInsets.only(bottom: extraBottom > 0 ? extraBottom : 0),
+      child: child,
+    );
   }
 }

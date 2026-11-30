@@ -9,13 +9,16 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/selectable_group.dart';
 import '../../../shared/models/routine_example_category.dart';
 import '../application/onboarding_notifier.dart';
+import '../domain/onboarding_step.dart';
 import 'widgets/example_category_chip.dart';
+import 'widgets/onboarding_step_dots.dart';
 
 /// 온보딩 예시 분류 선택 (#803): 고른 분류의 예시 일과를 홈에 넣는다
 ///
@@ -34,11 +37,16 @@ class ExampleCategoryScreen extends ConsumerWidget {
 
     return ElumScaffold(
       onBack: context.popOrHome,
+      headerCenter: const OnboardingStepDots(
+        step: OnboardingStep.exampleCategories,
+      ),
       bottomButton: ElumButton(
         label: context.l10n.commonNext,
         onPressed: profile.canProceedFromExampleCategories
             ? () => context.push(Routes.onboardingCharacter)
             : null,
+        onPressedWhileDisabled: () =>
+            showElumToast(context, context.l10n.onboardingExampleChooseOrSkipToast),
       ),
       // 건너뛰기 — 연결 암호 화면의 "나중에 하기"와 같은 보조 버튼
       belowButton: ElumSecondaryButton(

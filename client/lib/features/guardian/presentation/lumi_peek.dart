@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/assets/app_assets.dart';
+import '../../../core/theme/app_motion.dart';
 import '../domain/routine_stage.dart';
 
 /// 화면 옆에서 나타나 손을 흔들고 다시 숨는 루미 (Figma `Group 26`).
@@ -58,8 +59,24 @@ class _LumiPeekState extends State<LumiPeek>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: _cycle)..repeat();
+    _controller = AnimationController(vsync: this, duration: _cycle);
   }
+
+  /// 동작 줄이기면 반복을 걸지 않고 다 나온 자리에 멈춰 둔다 (보이지 않아도 도는 반복은 배터리를 씀)
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.isReducedMotionOf(context)) {
+      _controller
+        ..stop()
+        ..value = _restPhase;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
+
+  /// 다 나와 손을 흔들기 전 자리 (등장이 끝난 15%~흔들기 시작 18% 사이)
+  static const _restPhase = 0.16;
 
   @override
   void dispose() {
@@ -105,34 +122,37 @@ class _LumiPeekState extends State<LumiPeek>
     // 부모가 left·right를 모두 0으로 주므로 어느 모서리에 붙일지 정해야 한다.
     return Align(
       alignment: isLeft ? Alignment.centerLeft : Alignment.centerRight,
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          final t = _controller.value;
-          return Transform.translate(
-            // Figma 좌표(393 폭 기준)를 기기 폭에 맞춰 환산한다.
-            // 오른쪽이면 같은 거리를 반대로 밀어 대칭을 만든다.
-            offset: Offset((_slideX(t) * _direction).w, 0),
-            child: Transform.rotate(
-              // 몸 전체를 살짝 기울여 손 흔드는 느낌을 낸다.
-              // SVG가 통짜라 팔만 따로 돌릴 수 없다.
-              angle: _armAngle(t) * _direction,
-              // 발치를 축으로 삼아야 몸이 붕 뜨지 않는다
-              alignment: Alignment.bottomCenter,
-              child: child,
+      // 쉬지 않고 도는 연출이라 루미만 다시 칠하게 격리 (기다림 화면의 글·진행 표시는 그대로)
+      child: RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            final t = _controller.value;
+            return Transform.translate(
+              // Figma 좌표(393 폭 기준)를 기기 폭에 맞춰 환산한다.
+              // 오른쪽이면 같은 거리를 반대로 밀어 대칭을 만든다.
+              offset: Offset((_slideX(t) * _direction).w, 0),
+              child: Transform.rotate(
+                // 몸 전체를 살짝 기울여 손 흔드는 느낌을 낸다.
+                // SVG가 통짜라 팔만 따로 돌릴 수 없다.
+                angle: _armAngle(t) * _direction,
+                // 발치를 축으로 삼아야 몸이 붕 뜨지 않는다
+                alignment: Alignment.bottomCenter,
+                child: child,
+              ),
+            );
+          },
+          // 오른쪽 루미는 좌우를 뒤집는다 — Figma 262:4703이 거울상이다.
+          // 뒤집지 않으면 얼굴이 화면 밖을 보게 된다.
+          child: Transform.flip(
+            flipX: !isLeft,
+            // **PNG다.** 더듬이 빛이 `<filter>`라 SVG로 두면 통째로 사라진다.
+            child: Image.asset(
+              AppAssets.lumiThinking,
+              width: _width.w,
+              height: _height.h,
+              fit: BoxFit.contain,
             ),
-          );
-        },
-        // 오른쪽 루미는 좌우를 뒤집는다 — Figma 262:4703이 거울상이다.
-        // 뒤집지 않으면 얼굴이 화면 밖을 보게 된다.
-        child: Transform.flip(
-          flipX: !isLeft,
-          // **PNG다.** 더듬이 빛이 `<filter>`라 SVG로 두면 통째로 사라진다.
-          child: Image.asset(
-            AppAssets.lumiThinking,
-            width: _width.w,
-            height: _height.h,
-            fit: BoxFit.contain,
           ),
         ),
       ),

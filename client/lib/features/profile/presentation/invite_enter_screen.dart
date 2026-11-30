@@ -120,7 +120,10 @@ class _InviteError {
 /// - 링크는 맞는데 코드를 못 쓰는 모양이면 빈 입력으로 열고 `E-INV-LINK` 로 안내한다.
 /// - 이 화면이 이미 열려 있을 때 새 링크가 오면 우편함을 듣고 있다가 바로 채운다. 보내는 중이면 그 요청이 끝난 뒤.
 class InviteEnterScreen extends ConsumerStatefulWidget {
-  const InviteEnterScreen({super.key});
+  const InviteEnterScreen({super.key, this.isOpenedFromSettings = false});
+
+  /// 설정(함께하는 사람)에서 연 화면인가 > 설정 계열 머리(가운데 제목, 뒤로가기 y67). 경로 쿼리가 정한다
+  final bool isOpenedFromSettings;
 
   @override
   ConsumerState<InviteEnterScreen> createState() => _InviteEnterScreenState();
@@ -141,6 +144,11 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
 
   /// 프로그램이 칸을 채우는 중. 사용자가 친 것으로 보고 자동 제출하지 않게 한다.
   bool _filling = false;
+
+  bool get _isOpenedFromSettings => widget.isOpenedFromSettings;
+
+  /// 설정 계열 머리의 큰 제목 y (연결 코드 설정 화면과 같음)
+  static const _settingsTitleY = 147.0;
 
   /// 머리(뒤로가기 아래 ~ 여섯 칸 위) 영역 높이. 뒤로가기 하단 119 + 220 = 여섯 칸 상단 339 (Figma 1532:7114).
   static const _headerRegionHeight = 220.0;
@@ -353,10 +361,14 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
     return ElumScaffold(
       onBack: context.popOrHome,
       isBackEnabled: !_sending,
+      title: _isOpenedFromSettings ? context.l10n.inviteEnterSettingsTitle : null,
+      backTop: _isOpenedFromSettings ? ElumScaffold.settingsBackTop : null,
       // 여섯 칸을 다 채워야 켜진다. 보내는 중에는 다시 누를 수 없다 (첫 요청이 합류시키면 두 번째는 409).
       bottomButton: ElumButton(
         label: context.l10n.inviteEnterStartButton,
         onPressed: _canSubmit ? _submit : null,
+        // 여섯 칸을 다 채우기 전에 누름: 칸으로 커서 (링크로 받은 코드는 고칠 수 없어 그대로)
+        onPressedWhileDisabled: _sending || _locked || _fromLink ? null : _openKeyboard,
       ),
       // 링크로 받은 코드를 거두고 직접 입력으로 바꾸는 길
       belowButton: _fromLink
@@ -370,10 +382,12 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // 머리 영역 높이를 못 박아 여섯 칸이 시안 자리(y=339)에 온다 (연결 암호 넣기와 같다)
-            SizedBox(
-              height: _headerRegionHeight.h,
+            // 큰 글자에서 안내가 길어지면 늘어남 (기본 크기 자리는 그대로)
+            ConstrainedBox(
+              constraints: BoxConstraints(minHeight: _headerRegionHeight.h),
               child: ElumHeader(
                 title: context.l10n.inviteEnterTitle,
+                titleY: _isOpenedFromSettings ? _settingsTitleY : null,
                 // 오류 문구는 에러 코드를 그대로 두려고 어절 줄바꿈을 거치지 않는다
                 description:
                     _error?.message(context.l10n) ??

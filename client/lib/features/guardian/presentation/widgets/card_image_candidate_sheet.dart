@@ -17,7 +17,7 @@ import 'default_card_art.dart';
 
 /// 새 그림 고르기 시트: 지금 그림 | 새 그림 중 하나를 눌러 고름 > `이 그림으로 하기` 버튼 하나
 ///
-/// 처음에는 새 그림이 골라져 있음. 고르기 전에는 카드 그림이 바뀌지 않음 (이룸이는 고른 그림만 봄). 내려 닫으면 지금 그림 그대로
+/// 처음에는 새 그림이 골라져 있음. 고르기 전에는 카드 그림이 바뀌지 않음 (이룸이는 고른 그림만 봄). 쓸어 닫기 없음, 뒤로가기는 고른 쪽으로
 class CardImageCandidateSheet extends StatefulWidget {
   const CardImageCandidateSheet({
     super.key,
@@ -30,7 +30,7 @@ class CardImageCandidateSheet extends StatefulWidget {
   final ActionCard step;
   final Uint8List candidateImageBytes;
 
-  /// 새 그림을 골랐으면 true, 지금 그림을 골랐거나 내려 닫았으면 false
+  /// 새 그림을 골랐으면 true, 지금 그림을 골랐으면 false (쓸어 닫기 없음)
   static Future<bool> show(
     BuildContext context, {
     required String routineId,
@@ -39,6 +39,8 @@ class CardImageCandidateSheet extends StatefulWidget {
   }) async {
     final isApplied = await showElumSheet<bool>(
       context: context,
+      // 크레딧 쓴 새 그림이라 쓸어 닫기 · 바깥 누르기로 버려지지 않게 (고르기 버튼으로만 닫음)
+      isDismissible: false,
       builder: (_) => CardImageCandidateSheet(
         routineId: routineId,
         step: step,
@@ -61,7 +63,13 @@ class _CardImageCandidateSheetState extends State<CardImageCandidateSheet> {
     final space = context.space;
     final step = widget.step;
 
-    return ElumSheetFrame(
+    // 뒤로가기도 고르기와 같게: 지금 고른 쪽으로 닫음 (말없이 버리지 않음)
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) Navigator.of(context).pop(_isNewSelected);
+      },
+      child: ElumSheetFrame(
       title: l10n.cardCandidateSheetTitle,
       description: l10n.cardCandidateSheetBody,
       child: Column(
@@ -103,12 +111,13 @@ class _CardImageCandidateSheetState extends State<CardImageCandidateSheet> {
               ),
             ],
           ),
-          SizedBox(height: space.lg.h),
+          SizedBox(height: ElumSheetFrame.bodyToButton.h),
           ElumButton(
             label: l10n.cardCandidateSelectButton,
             onPressed: () => Navigator.of(context).pop(_isNewSelected),
           ),
         ],
+      ),
       ),
     );
   }

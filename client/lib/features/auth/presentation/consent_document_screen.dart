@@ -34,8 +34,7 @@ class ConsentDocumentScreen extends StatelessWidget {
 
   final ConsentItem item;
 
-  /// 설정 묶음 시안의 뒤로가기 y와 머리↔본문 간격 (`1027:4831`).
-  static const _backTop = ElumScaffold.settingsBackTop;
+  /// 머리↔본문 간격 (`1027:4831`)
   static const _headToBody = 40.0;
 
   /// 섹션 제목 위 여백. 앞 덩이와 붙어 있으면 어디서 장이 바뀌는지 안 보인다.
@@ -68,11 +67,10 @@ class ConsentDocumentScreen extends StatelessWidget {
     final blocks = parseConsentBody(item.body);
     final labelWidth = _labelWidth(context, blocks);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).pop(),
       // 문서 이름이 곧 제목이다. 본문 위에 다시 쓰지 않는다 (시안 `1027:4831`).
       title: item.label,
-      backTop: _backTop,
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -4,9 +4,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
-import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_check_row.dart';
+import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_multiline_text_field.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_toast.dart';
@@ -26,6 +26,7 @@ class FeedbackScreen extends ConsumerStatefulWidget {
 
 class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   final _controller = TextEditingController();
+  final _messageFocusNode = FocusNode();
   bool _includeLog = true;
   bool _sending = false;
 
@@ -35,6 +36,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
   @override
   void dispose() {
     _controller.dispose();
+    _messageFocusNode.dispose();
     super.dispose();
   }
 
@@ -67,58 +69,80 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     );
   }
 
+  /// 쓴 글이 있는가 (나가면 사라지므로 확인을 받음)
+  bool get _hasUnsentText => _controller.text.trim().isNotEmpty;
+
+  /// 뒤로가기 (화면 버튼 · 기기 뒤로가기 공통): 쓴 글이 있으면 확인 > 나가기
+  Future<void> _leave() async {
+    if (_sending) return;
+    if (_hasUnsentText) {
+      final isLeaveConfirmed = await confirmDangerousAction(
+        context,
+        icon: ElumDangerIcon.alert,
+        title: context.l10n.feedbackLeaveTitle,
+        message: context.l10n.feedbackLeaveMessage,
+        actionLabel: context.l10n.feedbackLeaveConfirm,
+        cancelLabel: context.l10n.feedbackLeaveStay,
+      );
+      if (!isLeaveConfirmed || !mounted) return;
+    }
+    FocusScope.of(context).unfocus();
+    context.popOrHome();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    // 뼈대는 키보드가 올라와도 줄지 않아 버튼을 가린다 — 키보드 높이만큼 직접 올린다.
-    // 뼈대가 이미 홈 인디케이터 높이를 비워 두므로 그만큼은 뺀다.
-    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
-    final safeBottom = MediaQuery.paddingOf(context).bottom;
-    final lift = (keyboard - safeBottom).clamp(0.0, double.infinity);
-
-    return ElumScaffold(
-      onBack: context.popOrHome,
-      isBackEnabled: !_sending,
-      title: l10n.feedbackTitle,
-      backTop: ElumScaffold.settingsBackTop,
-      horizontalPadding: 16,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            // 글자를 키우거나 키보드가 올라와 좁아져도 넘치지 않게 스크롤로 둔다
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SizedBox(height: 24.h),
-                  ElumMultilineTextField(
-                    controller: _controller,
-                    hintText: l10n.feedbackHint,
-                    maxLength: FeedbackSender.maxMessageLength,
-                    enabled: !_sending,
-                    onChanged: (_) => setState(() {}),
-                  ),
-                  SizedBox(height: 8.h),
-                  ElumCheckRow(
-                    label: l10n.feedbackIncludeLog,
-                    checked: _includeLog,
-                    onChanged: _sending
-                        ? null
-                        : (v) => setState(() => _includeLog = v),
-                  ),
-                ],
+    return PopScope(
+      canPop: !_sending && !_hasUnsentText,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _leave();
+      },
+      child: ElumScaffold(
+        onBack: _leave,
+        isBackEnabled: !_sending,
+        title: l10n.feedbackTitle,
+        backTop: ElumScaffold.settingsBackTop,
+        horizontalPadding: 16,
+        // 키보드가 올라와도 보내기 버튼이 키보드 위에 보임
+        isBottomButtonAboveKeyboard: true,
+        bottomButton: ElumButton(
+          label: l10n.feedbackSend,
+          loading: _sending,
+          onPressed: _canSend ? _send : null,
+          // 빈 글로 누름: 글 칸으로 커서 + 한 줄
+          onPressedWhileDisabled: _sending
+              ? null
+              : () {
+                  _messageFocusNode.requestFocus();
+                  showElumToast(context, l10n.feedbackEmptyToast);
+                },
+        ),
+        // 글자를 키우거나 키보드가 올라와 좁아져도 넘치지 않게 스크롤로 둔다
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(height: 24.h),
+              ElumMultilineTextField(
+                controller: _controller,
+                focusNode: _messageFocusNode,
+                hintText: l10n.feedbackHint,
+                maxLength: FeedbackSender.maxMessageLength,
+                enabled: !_sending,
+                onChanged: (_) => setState(() {}),
               ),
-            ),
+              SizedBox(height: 8.h),
+              ElumCheckRow(
+                label: l10n.feedbackIncludeLog,
+                checked: _includeLog,
+                onChanged: _sending
+                    ? null
+                    : (v) => setState(() => _includeLog = v),
+              ),
+            ],
           ),
-          SizedBox(height: context.space.md.h),
-          ElumButton(
-            label: l10n.feedbackSend,
-            loading: _sending,
-            onPressed: _canSend ? _send : null,
-          ),
-          SizedBox(height: lift > 0 ? lift + 12.h : 24.h),
-        ],
+        ),
       ),
     );
   }

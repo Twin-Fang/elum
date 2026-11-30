@@ -18,12 +18,14 @@ import '../application/talk_share_controller.dart';
 import '../application/talk_shareable_routines_provider.dart';
 import '../domain/talk_post_link.dart';
 import '../domain/talk_screen_codes.dart';
+import 'widgets/talk_form_section.dart';
 import 'widgets/talk_page_heading.dart';
 import 'widgets/talk_photo_blur_picker.dart';
 import 'widgets/talk_share_bottom_button.dart';
+import 'widgets/talk_share_step_card.dart';
 import 'widgets/talk_top_bar.dart';
 
-/// 일과를 링크로 보내기: 미리보기(이름 가린 글) > 사진 흐리게(사진 카드가 있고 처음 보낼 때만) > 링크 만들기 > 공유 시트 > 닫기
+/// 일과를 링크로 보내기: 사진 흐리게(사진 카드가 있고 처음 보낼 때만) 또는 확인 + `이렇게 보여요` 카드 > 링크 만들기 > 공유 시트 > 닫기
 /// 이미 켜진 링크가 있으면 서버가 그 링크를 돌려주므로 사진 단계 없이 안내만 바꾼다
 class TalkLinkShareScreen extends ConsumerStatefulWidget {
   const TalkLinkShareScreen({
@@ -45,6 +47,9 @@ class TalkLinkShareScreen extends ConsumerStatefulWidget {
 
 class _TalkLinkShareScreenState extends ConsumerState<TalkLinkShareScreen> {
   final _buttonKey = GlobalKey();
+
+  /// 확인 안내 > `이렇게 보여요` (올리기 구역 사이와 같은 40)
+  static const _headingToPreview = 40.0;
   bool _isSubmitting = false;
 
   @override
@@ -158,6 +163,12 @@ class _TalkLinkShareScreenState extends ConsumerState<TalkLinkShareScreen> {
                         onPressed: state.hasChosenAllPhotos && !_isSubmitting
                             ? () => _submit(state)
                             : null,
+                        onPressedWhileDisabled: state.hasChosenAllPhotos
+                            ? null
+                            : () => showElumToast(
+                                context,
+                                context.l10n.talkShareMissingPhotoChoice,
+                              ),
                       ),
                     ),
                   ),
@@ -214,12 +225,50 @@ class _TalkLinkShareScreenState extends ConsumerState<TalkLinkShareScreen> {
               title: l10n.talkLinkPhotoTitle,
               guide: l10n.talkLinkPhotoGuide,
             )
-          : TalkPageHeading(
-              title: l10n.talkLinkConfirmTitle,
-              description: widget.hasActiveLink
-                  ? l10n.talkLinkResendGuide
-                  : l10n.talkLinkConfirmGuide,
-            ),
+          : _confirmBody(state),
+    );
+  }
+
+  /// 확인 단계: 질문 > (처음 보낼 때만) 받는 사람이 볼 카드 `이렇게 보여요`
+  /// 다시 보내기는 처음 보낸 모습 그대로라 지금 카드를 보여 주면 틀린 미리보기가 된다
+  Widget _confirmBody(TalkShareState state) {
+    final l10n = context.l10n;
+    final preview = state.preview;
+    final heading = TalkPageHeading(
+      title: l10n.talkLinkConfirmTitle,
+      description: widget.hasActiveLink
+          ? l10n.talkLinkResendGuide
+          : l10n.talkLinkConfirmGuide,
+    );
+    if (widget.hasActiveLink || preview == null || preview.steps.isEmpty) {
+      return heading;
+    }
+    final cardByStepId = _cardByStepId();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        heading,
+        SizedBox(height: _headingToPreview.h),
+        TalkFormSection(
+          label: l10n.talkSharePreviewTitle,
+          labelStyle: context.typo.talkShareSectionLabel,
+          labelToChildSpacing: TalkFormSection.labelToChoicesSpacing,
+          child: TalkShareCardGrid(
+            itemCount: preview.steps.length,
+            itemBuilder: (context, index, cellWidth) {
+              final step = preview.steps[index];
+              return TalkShareStepCard(
+                routineId: widget.routineId,
+                step: step,
+                card: cardByStepId[step.stepId],
+                index: index,
+                width: cellWidth,
+                isBlurred: state.blurChoiceByStepId[step.stepId] == true,
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 

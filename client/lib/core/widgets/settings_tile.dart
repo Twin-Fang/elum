@@ -5,7 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../assets/app_assets.dart';
+import '../l10n/l10n_context.dart';
 import '../layout/app_text_scale.dart';
+import '../text/keep_words.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 import 'elum_spinner.dart';
@@ -24,12 +26,14 @@ class SettingsTile extends StatelessWidget {
     this.destructive = false,
     this.valueText,
     this.showChevronWithValue = false,
+    this.shouldShowChevron = true,
     this.loading = false,
     this.isInCard = true,
     this.shouldShowProBadge = false,
     this.valueChip,
     this.leadingIllustrationAsset,
     this.shouldReserveLeadingSlot = false,
+    this.subtitle,
   });
 
   final String label;
@@ -44,6 +48,9 @@ class SettingsTile extends StatelessWidget {
   /// 값을 보여주면서 **들어갈 화면도 있는** 줄이면 true — 값 옆에 화살표를 함께 그린다.
   /// (`그림 방식  만화 ›`) 기본 false 라 앱 정보처럼 값만 보여주는 기존 줄은 그대로다.
   final bool showChevronWithValue;
+
+  /// 값이 없을 때 `>` 를 그리는가. 누르면 화면이 넘어가지 않고 팝업만 뜨는 줄(`보상 없애기`)은 false
+  final bool shouldShowChevron;
 
   /// 되돌릴 수 없는 항목. 색으로 구분해 실수로 누르는 것을 줄인다.
   final bool destructive;
@@ -67,6 +74,12 @@ class SettingsTile extends StatelessWidget {
 
   /// 그림은 없지만 같은 묶음의 그림 줄과 글 시작을 맞추려고 그림 자리만 비움
   final bool shouldReserveLeadingSlot;
+
+  /// 이름 아래 회색 한 줄 (누르면 무슨 일이 생기는지 등). null 이면 자리 없음
+  final String? subtitle;
+
+  /// 이름 > 아래 한 줄 간격
+  static const subtitleGap = 4.0;
 
   /// 왼쪽 3D 그림 28 · 그림 > 이름 12
   static const leadingIllustrationSize = 28.0;
@@ -139,20 +152,31 @@ class SettingsTile extends StatelessWidget {
         child: Row(
           children: [
             if (leadingIllustrationAsset != null || shouldReserveLeadingSlot) ...[
-              _leadingIllustration(),
+              SettingsLeadingIllustration(asset: leadingIllustrationAsset),
               SizedBox(width: leadingIllustrationGap.w),
             ],
             Expanded(
               // 줄이 늘어날 때 위아래가 붙지 않게 글에만 여백을 둔다(기본 크기에서는 최소 높이 안).
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: _padV.h),
-                child: isValueBelowLabel
-                    // 큰 글자: 값을 이름 아래로 내림 (옆 140 칸에서 값이 세 줄로 꺾이지 않게)
-                    ? Column(
+                // 이름 > (큰 글자면 값) > (있으면) 아래 한 줄. 큰 글자 값은 옆 140 칸에서 세 줄로 꺾이지 않게 이름 아래로
+                child: !isValueBelowLabel && subtitle == null
+                    ? labelWithBadge
+                    : Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [labelWithBadge, buildValueText(TextAlign.left)],
-                      )
-                    : labelWithBadge,
+                        children: [
+                          labelWithBadge,
+                          if (isValueBelowLabel) buildValueText(TextAlign.left),
+                          if (subtitle case final subtitleText?) ...[
+                            SizedBox(height: subtitleGap.h),
+                            Text(
+                              keepWords(subtitleText, locale: context.appLocale),
+                              semanticsLabel: subtitleText,
+                              style: context.typo.settingsGroupLabel.copyWith(color: colors.settingsGroupLabel),
+                            ),
+                          ],
+                        ],
+                      ),
               ),
             ),
             if (loading)
@@ -167,7 +191,7 @@ class SettingsTile extends StatelessWidget {
                   constraints: BoxConstraints(maxWidth: 140.w),
                   child: buildValueText(TextAlign.right),
                 ),
-              if (value == null || showChevronWithValue) ...[
+              if (shouldShowChevron && (value == null || showChevronWithValue)) ...[
                 if (value != null && !isValueBelowLabel)
                   SizedBox(width: (isInCard ? cardValueGap : 4).w),
                 chevron,
@@ -186,13 +210,29 @@ class SettingsTile extends StatelessWidget {
     }
     return AppPressable(onTap: loading ? null : onTap, child: row);
   }
+}
 
-  /// 왼쪽 그림 자리 (그림이 없으면 같은 크기 빈칸)
-  Widget _leadingIllustration() {
-    final asset = leadingIllustrationAsset;
-    final size = leadingIllustrationSize.w;
-    if (asset == null) return SizedBox(width: size, height: size);
-    return Image.asset(asset, width: size, height: size, fit: BoxFit.contain, excludeFromSemantics: true);
+/// 설정 줄 왼쪽 3D 그림 자리 28 (그림이 없거나 못 읽으면 같은 크기 빈칸). 이름 줄·스위치 줄·앱 정보 줄 공통
+class SettingsLeadingIllustration extends StatelessWidget {
+  const SettingsLeadingIllustration({super.key, required this.asset});
+
+  final String? asset;
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = this.asset;
+    final size = SettingsTile.leadingIllustrationSize.w;
+    final emptySlot = SizedBox(width: size, height: size);
+    if (asset == null) return emptySlot;
+    return Image.asset(
+      asset,
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      excludeFromSemantics: true,
+      // 그림을 못 읽어도 줄은 그대로 (글 시작선 유지)
+      errorBuilder: (_, _, _) => emptySlot,
+    );
   }
 }
 

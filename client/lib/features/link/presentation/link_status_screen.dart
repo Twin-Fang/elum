@@ -17,6 +17,7 @@ import '../domain/link_status.dart';
 import 'widgets/link_device_group.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
@@ -97,11 +98,12 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
     // 끊었거나 이미 끊겨 있었다 — 어느 쪽이든 보호자가 원한 상태다. 목록을 다시 받아 보여준다.
     ref.invalidate(linkStatusProvider);
     if (!mounted) return;
+    final isRevokedNow = result.outcome == RevokeOutcome.done;
+    // 이번에 끊음 성공, 이미 끊겨 있었음 안내
     showElumToast(
       context,
-      result.outcome == RevokeOutcome.done
-          ? l10n.linkStatusRevoked
-          : l10n.linkStatusAlreadyRevoked,
+      isRevokedNow ? l10n.linkStatusRevoked : l10n.linkStatusAlreadyRevoked,
+      state: isRevokedNow ? ElumStateKind.success : ElumStateKind.info,
     );
     // 남은 휴대폰이 없으면 설정으로 돌아간다 — 설정 줄이 `연결하기`로 되돌아가 있다.
     final remaining = await ref.read(linkStatusProvider.future);
@@ -115,12 +117,11 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
   Widget build(BuildContext context) {
     final status = ref.watch(linkStatusProvider);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       isBackEnabled: !busy,
       // 설정 묶음 시안과 같은 머리(제목이 뒤로가기와 한 줄, 뒤로가기 y=67)
       title: context.l10n.linkStatusTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 로딩·실패·빈 상태는 같은 자리(본문 가운데)에 둔다 — 바뀔 때 튀지 않게.
       child: status.when(
@@ -144,8 +145,8 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
         failure,
         fallback: context.l10n.linkStatusLoadFailedFallback,
         fallbackCode: 'E-LINK-STATUS',
+        // 화면 한 장 실패: 다른 하위 화면과 같은 그림 + 주 버튼 모양 (작은 줄 모양은 구역 안 실패용)
         onRetry: () => ref.invalidate(linkStatusProvider),
-        compact: true,
       ),
     );
   }
