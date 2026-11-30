@@ -17,6 +17,7 @@ import 'widgets/routine_flow_next_button.dart';
 import '../../../shared/models/routine.dart';
 import '../application/routine_notifier.dart';
 import 'widgets/aurora_background.dart';
+import 'widgets/field_length_counter.dart';
 import 'widgets/routine_create_cost_line.dart';
 import 'widgets/routine_flow_scaffold.dart';
 import 'widgets/routine_flow_step_icon.dart';
@@ -359,6 +360,8 @@ class _CustomOptionField extends StatelessWidget {
                   ),
                 ),
               ),
+              // 한도(20)에 가까우면 글자 수 (말없이 잘리지 않게)
+              FieldLengthCounter(controller: controller, maxLength: maxLength),
               // 키보드를 닫지 않고도 빠져나갈 길을 준다
               AppPressable(
                 onTap: onCancel,
