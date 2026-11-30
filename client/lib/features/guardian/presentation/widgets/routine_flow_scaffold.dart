@@ -243,8 +243,9 @@ class RoutineFlowScaffold extends ConsumerWidget {
                               : null,
                         ),
                     // 버튼 띠가 있으면 본문이 띠 위 16 그라데이션 밑으로 흐려지며 지나감 (ElumScaffold 와 같은 띠, design-language §4-9)
+                    // 키보드가 열리면 띠가 화면 가운데로 올라와 흐림이 오로라 위에 가로 줄로 남아서 뺌
                     Expanded(
-                      child: bottomButton == null
+                      child: bottomButton == null || MediaQuery.viewInsetsOf(context).bottom > 0
                           ? child
                           : Stack(
                               children: [

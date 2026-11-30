@@ -1393,14 +1393,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardImageNoCreditToast =>
-      '크레딧이 모자라 기본 그림을 넣었어요. 이 카드 수정에서 AI 그림을 그릴 수 있어요';
+      '크레딧이 모자라 기본 그림을 넣었어요. 카드 고치기에서 AI 그림을 그릴 수 있어요';
 
   @override
   String get cardImageUnavailableToast => '그림을 만들지 못해 기본 그림을 넣었어요';
 
   @override
   String get cardImageMissingAfterCreateToast =>
-      '그림을 만들지 못한 카드는 기본 그림으로 넣었어요. 이 카드 수정에서 AI 그림을 그릴 수 있어요';
+      '그림을 만들지 못한 카드는 기본 그림으로 넣었어요. 카드 고치기에서 AI 그림을 그릴 수 있어요';
 
   @override
   String get cardReviewReorderDone => '완료';
@@ -1419,12 +1419,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get routineInputGuideTitle => '이렇게 적으면 좋아요';
-
-  @override
-  String get routineInputExampleReplaced => '예시로 바꿨어요';
-
-  @override
-  String get commonUndo => '되돌리기';
 
   @override
   String get routineInputPrivacyNotice => '이름, 학교, 병원, 진단명 같은 개인정보는 적지 말아 주세요';
@@ -1628,19 +1622,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardReviewReorderHint => '카드를 길게 눌러 순서를 바꿀 수 있어요';
 
   @override
-  String get cardReviewToolReorder => '순서 변경';
+  String get cardReviewToolReorder => '순서 바꾸기';
 
   @override
-  String get cardReviewToolEdit => '이 카드 고치기';
+  String get cardReviewToolEdit => '카드 고치기';
 
   @override
   String get cardReviewToolAdd => '카드 추가';
 
   @override
-  String get cardReviewReorderTitle => '카드 순서 변경';
+  String get cardReviewReorderTitle => '카드 순서 바꾸기';
 
   @override
-  String get cardReviewReorderCancel => '순서 변경 취소';
+  String get cardReviewReorderCancel => '순서 바꾸기 마치기';
 
   @override
   String get cardReviewEmptyTitle => '만들어진 카드가 없어요';
@@ -2380,47 +2374,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineTemplateSheetTitle => '예시 일과';
 
   @override
-  String get routineTemplateSheetBody => '고르면 입력칸에 채워 드려요. 이룸이에게 맞게 고쳐서 보내세요';
-
-  @override
-  String get routineTemplateBeginnerBadge => '처음이라면 추천';
-
-  @override
   String get routineTemplateCategorySelfCare => '생활 습관';
-
-  @override
-  String get routineTemplateCategorySelfCareHint => '양치, 세수, 옷 입기';
 
   @override
   String get routineTemplateCategoryDailyFlow => '하루 순서';
 
   @override
-  String get routineTemplateCategoryDailyFlowHint =>
-      '아침 준비, 하교 후, 잠자리 (여러 일을 차례로)';
-
-  @override
   String get routineTemplateCategoryHousehold => '집안일';
-
-  @override
-  String get routineTemplateCategoryHouseholdHint => '방 정리, 그릇 치우기, 빨래 개기';
 
   @override
   String get routineTemplateCategoryCommunity => '바깥 활동';
 
   @override
-  String get routineTemplateCategoryCommunityHint => '버스 타기, 물건 사기, 병원 가기';
-
-  @override
   String get routineTemplateCategoryLearning => '공부';
 
   @override
-  String get routineTemplateCategoryLearningHint => '숙제 시작, 이름 쓰기, 책 읽기';
-
-  @override
   String get routineTemplateCategoryFeelings => '감정과 관계';
-
-  @override
-  String get routineTemplateCategoryFeelingsHint => '감정 카드, 인사, 차례 기다리기';
 
   @override
   String get routineTemplateBrushTeethText => '양치하기';
@@ -6065,6 +6034,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => '이룸이 화면 열기';
+
+  @override
+  String get routineInputReplaceWithExampleTitle => '적어 둔 글을 예시로 바꿀까요?';
+
+  @override
+  String get routineInputReplaceWithExampleAction => '바꾸기';
+
+  @override
+  String get cardReviewReorderChangedToast => '순서를 바꿨어요';
 
   @override
   String get onboardingNameRequiredToast => '이룸이를 부를 이름을 적어 주세요';

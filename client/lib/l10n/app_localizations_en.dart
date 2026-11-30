@@ -1503,12 +1503,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineInputGuideTitle => 'Tips for writing it';
 
   @override
-  String get routineInputExampleReplaced => 'Replaced with the example';
-
-  @override
-  String get commonUndo => 'Undo';
-
-  @override
   String get routineInputPrivacyNotice =>
       'Please don\'t write personal details like names, schools, hospitals or diagnoses';
 
@@ -1736,7 +1730,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardReviewReorderTitle => 'Reorder cards';
 
   @override
-  String get cardReviewReorderCancel => 'Cancel reordering';
+  String get cardReviewReorderCancel => 'Finish reordering';
 
   @override
   String get cardReviewEmptyTitle => 'No cards yet';
@@ -2506,53 +2500,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineTemplateSheetTitle => 'Example routines';
 
   @override
-  String get routineTemplateSheetBody =>
-      'Pick one and we\'ll fill in the text. Adjust it for your Elumi before sending';
-
-  @override
-  String get routineTemplateBeginnerBadge => 'Good for first-timers';
-
-  @override
   String get routineTemplateCategorySelfCare => 'Self-care';
-
-  @override
-  String get routineTemplateCategorySelfCareHint =>
-      'Everyday tasks like washing, dressing and eating';
 
   @override
   String get routineTemplateCategoryDailyFlow => 'Daily flow';
 
   @override
-  String get routineTemplateCategoryDailyFlowHint =>
-      'The big steps from morning to bedtime';
-
-  @override
   String get routineTemplateCategoryHousehold => 'Chores';
-
-  @override
-  String get routineTemplateCategoryHouseholdHint =>
-      'Tidying up your own things and space';
 
   @override
   String get routineTemplateCategoryCommunity => 'Out and about';
 
   @override
-  String get routineTemplateCategoryCommunityHint =>
-      'Practice doing things alone, like riding the bus or shopping';
-
-  @override
   String get routineTemplateCategoryLearning => 'Study';
 
   @override
-  String get routineTemplateCategoryLearningHint =>
-      'Starting and finishing study time in order';
-
-  @override
   String get routineTemplateCategoryFeelings => 'Feelings and friends';
-
-  @override
-  String get routineTemplateCategoryFeelingsHint =>
-      'Showing feelings, greeting and waiting your turn';
 
   @override
   String get routineTemplateBrushTeethText => 'Brushing teeth';
@@ -6400,6 +6363,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => 'Open Elumi screen';
+
+  @override
+  String get routineInputReplaceWithExampleTitle =>
+      'Replace your text with the example?';
+
+  @override
+  String get routineInputReplaceWithExampleAction => 'Replace';
+
+  @override
+  String get cardReviewReorderChangedToast => 'Order changed';
 
   @override
   String get onboardingNameRequiredToast => 'Enter a name for Elumi';

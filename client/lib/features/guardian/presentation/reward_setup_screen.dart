@@ -238,8 +238,8 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
       leave: widget.fromReview ? null : RoutineLeave.discard,
       onBack: context.popOrHome,
       // 시안은 CTA를 y=675에 둔다 — 약관·목표·추가질문과 같은 자리다.
-      // 직접 입력 칸이 키보드에 가리지 않게 본문만 줄임 (#1567)
-      shouldBodyAvoidKeyboard: true,
+      // 키보드가 올라오면 다음 버튼도 키보드 바로 위로 (보상 칸을 적다가 바로 누름, 본문은 그만큼 줄어듦)
+      shouldFollowKeyboard: true,
       // 크레딧 경고 띠는 두지 않는다. 도움말은 버튼 곁에 남긴다.
       bottomButton: Column(
         mainAxisSize: MainAxisSize.min,

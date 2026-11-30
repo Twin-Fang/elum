@@ -2555,7 +2555,7 @@ abstract class AppLocalizations {
   /// 카드 추가 때 크레딧이 모자라 AI 그림 대신 그림 기호를 넣었을 때 아래 토스트
   ///
   /// In ko, this message translates to:
-  /// **'크레딧이 모자라 기본 그림을 넣었어요. 이 카드 수정에서 AI 그림을 그릴 수 있어요'**
+  /// **'크레딧이 모자라 기본 그림을 넣었어요. 카드 고치기에서 AI 그림을 그릴 수 있어요'**
   String get cardImageNoCreditToast;
 
   /// 카드 추가 때 AI 그림을 만들지 못해 그림 기호로 남았을 때 아래 토스트
@@ -2564,10 +2564,10 @@ abstract class AppLocalizations {
   /// **'그림을 만들지 못해 기본 그림을 넣었어요'**
   String get cardImageUnavailableToast;
 
-  /// 일과 만들기에서 AI 그림 일부를 못 그려 그림 기호로 둔 뒤 카드확인에 들어설 때 한 번 뜨는 토스트 (#1178). '이 카드 수정' = cardReviewToolEdit, 'AI 그림 그리기' = cardFirstDrawChip. 처음 그리기는 크레딧을 써서 무료라고 쓰지 않음
+  /// 일과 만들기에서 AI 그림 일부를 못 그려 그림 기호로 둔 뒤 카드확인에 들어설 때 한 번 뜨는 토스트 (#1178). '카드 고치기' = cardReviewToolEdit, 'AI 그림 그리기' = cardFirstDrawChip. 처음 그리기는 크레딧을 써서 무료라고 쓰지 않음
   ///
   /// In ko, this message translates to:
-  /// **'그림을 만들지 못한 카드는 기본 그림으로 넣었어요. 이 카드 수정에서 AI 그림을 그릴 수 있어요'**
+  /// **'그림을 만들지 못한 카드는 기본 그림으로 넣었어요. 카드 고치기에서 AI 그림을 그릴 수 있어요'**
   String get cardImageMissingAfterCreateToast;
 
   /// 카드 순서 바꾸기 중 하단 버튼
@@ -2605,18 +2605,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이렇게 적으면 좋아요'**
   String get routineInputGuideTitle;
-
-  /// 적어 둔 글을 예시 일과로 바꾼 뒤 토스트, 옆에 되돌리기 (#1456)
-  ///
-  /// In ko, this message translates to:
-  /// **'예시로 바꿨어요'**
-  String get routineInputExampleReplaced;
-
-  /// 토스트 옆 글자 버튼: 방금 바꾼 것을 원래대로
-  ///
-  /// In ko, this message translates to:
-  /// **'되돌리기'**
-  String get commonUndo;
 
   /// 일과 입력칸 아래 개인정보 안내 (서비스 원칙 2, #1297). 적은 글은 가공 없이 AI 로 가므로 '가린다'·'지운다'고 쓰지 않는다 (#377)
   ///
@@ -2939,22 +2927,22 @@ abstract class AppLocalizations {
   /// **'보상 정하기'**
   String get cardReviewRewardSet;
 
-  /// 카드 검토 화면 아래 순서 변경 안내 한 줄
+  /// 카드 검토 화면 아래 순서 바꾸기 안내 한 줄
   ///
   /// In ko, this message translates to:
   /// **'카드를 길게 눌러 순서를 바꿀 수 있어요'**
   String get cardReviewReorderHint;
 
-  /// 카드 검토 화면 도구 버튼. 순서 변경 모드를 켜고 끈다
+  /// 카드 검토 화면 도구 버튼. 순서 바꾸기 모드를 켜고 끈다
   ///
   /// In ko, this message translates to:
-  /// **'순서 변경'**
+  /// **'순서 바꾸기'**
   String get cardReviewToolReorder;
 
   /// 카드 검토 화면 도구 버튼. 지금 보는 카드를 고친다
   ///
   /// In ko, this message translates to:
-  /// **'이 카드 고치기'**
+  /// **'카드 고치기'**
   String get cardReviewToolEdit;
 
   /// 카드 검토 화면 도구 버튼. 카드를 새로 더한다
@@ -2963,16 +2951,16 @@ abstract class AppLocalizations {
   /// **'카드 추가'**
   String get cardReviewToolAdd;
 
-  /// 카드 순서 변경 모드의 위쪽 제목
+  /// 카드 순서 바꾸기 모드의 위쪽 제목
   ///
   /// In ko, this message translates to:
-  /// **'카드 순서 변경'**
+  /// **'카드 순서 바꾸기'**
   String get cardReviewReorderTitle;
 
-  /// 카드 순서 변경 모드의 닫기 버튼 낭독 이름
+  /// 카드 순서 바꾸기 모드 왼쪽 위 닫기 버튼 낭독 이름 (바꾼 순서 그대로 마침, #1569)
   ///
   /// In ko, this message translates to:
-  /// **'순서 변경 취소'**
+  /// **'순서 바꾸기 마치기'**
   String get cardReviewReorderCancel;
 
   /// 카드 검토 화면의 빈 상태 제목
@@ -4271,29 +4259,11 @@ abstract class AppLocalizations {
   /// **'예시 일과'**
   String get routineTemplateSheetTitle;
 
-  /// 예시 일과 시트 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'고르면 입력칸에 채워 드려요. 이룸이에게 맞게 고쳐서 보내세요'**
-  String get routineTemplateSheetBody;
-
-  /// 예시 일과 중 처음 써 보는 보호자에게 권하는 항목 표시
-  ///
-  /// In ko, this message translates to:
-  /// **'처음이라면 추천'**
-  String get routineTemplateBeginnerBadge;
-
   /// 예시 일과 카테고리 이름
   ///
   /// In ko, this message translates to:
   /// **'생활 습관'**
   String get routineTemplateCategorySelfCare;
-
-  /// 예시 일과 카테고리 한 줄 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'양치, 세수, 옷 입기'**
-  String get routineTemplateCategorySelfCareHint;
 
   /// 예시 일과 카테고리 이름
   ///
@@ -4301,23 +4271,11 @@ abstract class AppLocalizations {
   /// **'하루 순서'**
   String get routineTemplateCategoryDailyFlow;
 
-  /// 예시 일과 카테고리 한 줄 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'아침 준비, 하교 후, 잠자리 (여러 일을 차례로)'**
-  String get routineTemplateCategoryDailyFlowHint;
-
   /// 예시 일과 카테고리 이름
   ///
   /// In ko, this message translates to:
   /// **'집안일'**
   String get routineTemplateCategoryHousehold;
-
-  /// 예시 일과 카테고리 한 줄 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'방 정리, 그릇 치우기, 빨래 개기'**
-  String get routineTemplateCategoryHouseholdHint;
 
   /// 예시 일과 카테고리 이름
   ///
@@ -4325,35 +4283,17 @@ abstract class AppLocalizations {
   /// **'바깥 활동'**
   String get routineTemplateCategoryCommunity;
 
-  /// 예시 일과 카테고리 한 줄 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'버스 타기, 물건 사기, 병원 가기'**
-  String get routineTemplateCategoryCommunityHint;
-
   /// 예시 일과 카테고리 이름
   ///
   /// In ko, this message translates to:
   /// **'공부'**
   String get routineTemplateCategoryLearning;
 
-  /// 예시 일과 카테고리 한 줄 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'숙제 시작, 이름 쓰기, 책 읽기'**
-  String get routineTemplateCategoryLearningHint;
-
   /// 예시 일과 카테고리 이름
   ///
   /// In ko, this message translates to:
   /// **'감정과 관계'**
   String get routineTemplateCategoryFeelings;
-
-  /// 예시 일과 카테고리 한 줄 설명
-  ///
-  /// In ko, this message translates to:
-  /// **'감정 카드, 인사, 차례 기다리기'**
-  String get routineTemplateCategoryFeelingsHint;
 
   /// 예시 일과 이름 (selfCare)
   ///
@@ -5297,13 +5237,13 @@ abstract class AppLocalizations {
   /// **'길게 누른 채 *움직이면* 정리 상태가 돼요\n다른 일과 위에 놓으면 *묶음*이 되고\n사이에 놓으면 자리를 옮겨요'**
   String get routineManageCoachDragMessage;
 
-  /// 카드 검토 코치마크 — 이 카드 수정 버튼. 수정 시트의 사진 칩 이름(사진 추가·바꾸기)이 그림 유무로 갈려 버튼 이름을 쓰지 않는다
+  /// 카드 검토 코치마크 — 카드 고치기 버튼. 수정 시트의 사진 칩 이름(사진 추가·바꾸기)이 그림 유무로 갈려 버튼 이름을 쓰지 않는다
   ///
   /// In ko, this message translates to:
   /// **'보고 있는 카드의 *글과 그림*을 고쳐요\n그림은 *내 사진*으로 바꿀 수도 있어요'**
   String get cardReviewCoachEditMessage;
 
-  /// 카드 검토 코치마크 — 카드 순서 변경 버튼. 카드 1장이면 나오지 않는다
+  /// 카드 검토 코치마크 — 순서 바꾸기 버튼. 카드 1장이면 나오지 않는다
   ///
   /// In ko, this message translates to:
   /// **'여기를 누른 뒤 카드를 *길게 눌러 끌면*\n순서가 바뀌어요'**
@@ -10378,6 +10318,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이룸이 화면 열기'**
   String get onboardingDeviceUsageThisConfirmAction;
+
+  /// 일과 입력칸에 직접 적은 글이 있을 때 예시 일과를 고르면 묻는 확인 창 제목 (#1569)
+  ///
+  /// In ko, this message translates to:
+  /// **'적어 둔 글을 예시로 바꿀까요?'**
+  String get routineInputReplaceWithExampleTitle;
+
+  /// 위 확인 창의 바꾸기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'바꾸기'**
+  String get routineInputReplaceWithExampleAction;
+
+  /// 카드 순서 바꾸기를 마쳤을 때 순서가 바뀌었으면 뜨는 짧은 알림 (서버 저장은 카드 저장하기가 함, #1569)
+  ///
+  /// In ko, this message translates to:
+  /// **'순서를 바꿨어요'**
+  String get cardReviewReorderChangedToast;
 
   /// #1556 2차 다듬기
   ///

@@ -44,6 +44,8 @@ import '../../../core/router/routes.dart';
 import '../../notification/application/push_permission_prompt.dart';
 import '../../../core/theme/card_layout.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/elum_toast.dart';
 import 'widgets/routine_sent_toast.dart';
 import '../application/first_send_celebration.dart';
 
@@ -111,13 +113,13 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
   /// 순서 변경 모드 (시안 1197:5798). 같은 화면이 모드로 바뀐다.
   var _reorderMode = false;
 
-  /// 모드에 들어오는 순간의 순서. `✕` 가 이 순서로 되돌린다.
+  /// 모드에 들어오는 순간의 순서 (마칠 때 바뀌었는지 견줌)
   ({List<ActionCard> steps, bool dirty})? _orderSnapshot;
 
-  /// 모드에 들어올 때 보던 카드 자리 (`✕` 로 나오면 그 순서 그대로이니 여기로 돌아간다)
+  /// 모드에 들어올 때 보던 카드 자리 (순서 목록이 이 카드에서 시작)
   int _indexAtEnter = 0;
 
-  /// 순서 변경 모드에서 정면에 서 있는 카드 자리. `완료`로 나오면 그 카드부터 이어 본다.
+  /// 순서 바꾸기 모드에서 정면에 서 있는 카드 자리. 마치면 그 카드부터 이어 본다.
   int _reorderFocus = 0;
 
   /// 지금 읽고 있는 카드 id. null이면 아무것도 안 읽고 있다.
@@ -360,16 +362,33 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
     });
   }
 
-  /// `완료` — 바꾼 순서를 두고 나온다. 서버에는 저장하기가 보낸다.
-  void _finishReorder() => _leaveReorder(_reorderFocus);
-
-  /// `✕`·시스템 뒤로 — 들어오기 전 순서로 되돌리고 나온다.
-  void _cancelReorder() {
-    final snapshot = _orderSnapshot;
-    if (snapshot != null) {
-      ref.read(routineFlowProvider.notifier).restoreOrder(snapshot);
+  /// `완료`·`✕`·뒤로 — 바꾼 순서를 두고 나온다 (서버에는 저장하기가 보냄). 바뀌었으면 짧게 알림
+  void _finishReorder() {
+    final steps = ref.read(routineFlowProvider).routine?.steps ?? const <ActionCard>[];
+    final isOrderChanged = _isOrderChanged(_orderSnapshot?.steps, steps);
+    _leaveReorder(_reorderFocus);
+    if (isOrderChanged) {
+      showElumToast(context, context.l10n.cardReviewReorderChangedToast);
     }
-    _leaveReorder(_indexAtEnter);
+  }
+
+  /// 모드 동안 다른 도구를 누름 > 모드를 마치고 그 도구 실행 (눌러도 아무 일 없는 버튼 없음)
+  void _runAfterLeavingReorder(VoidCallback runTool) {
+    if (!_reorderMode) return runTool();
+    _finishReorder();
+    // 페이지 뷰가 다시 만들어진 다음 프레임에 (카드 고치기 대상 = 정면 카드)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) runTool();
+    });
+  }
+
+  /// 들어올 때 순서 <-> 지금 순서 (카드 id 차례 비교)
+  bool _isOrderChanged(List<ActionCard>? before, List<ActionCard> after) {
+    if (before == null || before.length != after.length) return before != null;
+    for (var index = 0; index < after.length; index++) {
+      if (before[index].id != after[index].id) return true;
+    }
+    return false;
   }
 
   /// 모드를 나온다. 페이지 뷰는 새로 만들어지므로 [index] 카드에 세워 이어 본다.
@@ -446,7 +465,7 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
     final toolRow = _buildToolRow(cards: cards, hasScheduleTool: hasScheduleTool, size: toolSize);
 
     return RoutineFlowScaffold(
-      // 순서 변경 중에는 나가도 잃을 것이 없다 — 뒤로는 모드만 닫는다(되돌림 포함).
+      // 순서 바꾸는 중에는 나가도 잃을 것이 없다 — 뒤로는 모드만 마친다(바꾼 순서 그대로).
       // 그 밖에는 카드를 만든 순간 서버에 임시저장으로 남는다 — 나가도 날아가지 않는다.
       // 홈에서 편집하러 온 이미 저장한 일과는 뺀 카드만 저장하기를 기다린다.
       leave: _reorderMode
@@ -458,9 +477,9 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
       // 간다. 카드를 만든 뒤 흐름 안으로 되돌아가면 앞 화면들이 `남지 않아요` 라고
       // 사실과 다르게 말하고, 거기서 바꾼 보상·답은 다시 만들지 않아 버려진다.
       backLeavesFlow: true,
-      onBack: _reorderMode ? _cancelReorder : () => leaveRoutineFlow(context),
+      onBack: _reorderMode ? _finishReorder : () => leaveRoutineFlow(context),
       topBar: _reorderMode
-          ? CardReviewReorderTopBar(onClose: _cancelReorder)
+          ? CardReviewReorderTopBar(onClose: _finishReorder)
           : null,
       showDraftAction: !_reorderMode,
       // 나가는 길은 뒤로 · 임시저장 둘 (홈은 임시저장과 같은 일이라 뺌)
@@ -509,6 +528,8 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
                 // 보상 줄 끝 633 → 도구 버튼 654
                 SizedBox(height: 21.h),
                 toolRow,
+                // 하단 버튼 띠 위 흐림(16)에 도구 버튼 아랫부분이 가리지 않게
+                SizedBox(height: ElumScaffold.bottomFadeHeight.h),
               ],
             ),
     );

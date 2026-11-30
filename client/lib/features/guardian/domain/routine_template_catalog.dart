@@ -1,7 +1,7 @@
 import '../../../l10n/app_localizations.dart';
 import 'routine_template.dart';
 
-/// 예시 일과 목록 (#777). 카테고리 순서 > 처음이라면 추천 먼저
+/// 예시 일과 목록 (#777). 카테고리 순서 > 쉬운 일과 먼저
 ///
 /// 서버 추천 일과(`RoutineSuggestionCatalog`)와 따로 둔다 — 서버 배포 없이 실증 2차(10/20)에 쓰기 위함.
 /// 서버로 옮기면 이 목록을 지우고 응답으로 바꾼다.
