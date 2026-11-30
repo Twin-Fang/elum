@@ -126,10 +126,10 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
             //
             // 질문이 2개 이상 오면 스크롤이 필요하므로 Stack 대신 여백을 쓴다.
             // 단계 그림: 전구 말풍선 3D (반짝임 자리, 제목 높이 그대로)
-            SizedBox(height: (225 - 111 - RoutineFlowStepIcon.extraHeightOverSparkles).h),
-            const RoutineFlowStepIcon(illustrationAsset: AppAssets.featureIconHelp),
-            // sparkles 하단(261) → 제목(285)
-            SizedBox(height: 24.h),
+            RoutineFlowStepIcon(
+              illustrationAsset: AppAssets.featureIconHelp,
+              topGap: (225 - 111 - RoutineFlowStepIcon.extraHeightOverSparkles).h,
+            ),
             for (final (index, item) in questions.indexed) ...[
               if (index > 0) SizedBox(height: space.xl),
               _QuestionBlock(

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +10,7 @@ import '../../../../core/l10n/current_l10n.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/collapse_while_keyboard_open.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/elum_toast.dart';
@@ -32,6 +35,7 @@ class RoutineFlowScaffold extends ConsumerWidget {
     required this.child,
     this.onBack,
     this.bottomButton,
+    this.aboveButton,
     this.aurora = AuroraTone.input,
     this.leave,
     this.backLeavesFlow = false,
@@ -56,6 +60,9 @@ class RoutineFlowScaffold extends ConsumerWidget {
   /// 하단 고정 CTA. 로딩 화면에는 없다.
   final Widget? bottomButton;
 
+  /// CTA **위**에 붙는 부가 줄 (그림 방식 알약, 도움말 링크). CTA 와의 간격까지 포함해 넘긴다.
+  /// 키보드가 열려 있는 동안 접혀 하단 묶음이 CTA 하나로 줄어든다
+  final Widget? aboveButton;
 
   /// 배경 글로우의 색. **Figma에 Gradient가 없는 화면은 [AuroraTone.none]으로 끈다.**
   ///
@@ -83,6 +90,7 @@ class RoutineFlowScaffold extends ConsumerWidget {
 
 
   /// CTA **아래**에 붙는 빠져나가는 길 (`나중에 할게요`). [ElumScaffold]와 같은 자리 (CTA 아래 12, 마지막 버튼 아래 22)
+  /// 키보드가 열려 있는 동안 접힘
   final Widget? belowButton;
 
   /// 상단바 `?` (사용법 다시 보기). null 이면 없다
@@ -180,6 +188,16 @@ class RoutineFlowScaffold extends ConsumerWidget {
       },
       child: _scaffold(context, ref, space),
     );
+  }
+
+  /// 마지막 버튼 아래 여백: 홈 표시줄 위 22 (앱 공통 버튼 띠)
+  /// 키보드를 따라가는 화면: 키보드 바로 위 [AppSpacing.sm], 키보드가 닫히면 홈 표시줄 위 22 (둘 중 큰 값 > 내려오는 동안 끊김 없음)
+  double _bottomGapBelowButton(BuildContext context, AppSpacing space) {
+    final restingGap = ElumScaffold.bottomButtonToSafeArea.h;
+    if (!shouldFollowKeyboard) return restingGap;
+    final keyboardGap = MediaQuery.viewInsetsOf(context).bottom + space.sm;
+    final restingGapWithHomeIndicator = MediaQuery.viewPaddingOf(context).bottom + restingGap;
+    return math.max(keyboardGap, restingGapWithHomeIndicator);
   }
 
   Widget _scaffold(BuildContext context, WidgetRef ref, AppSpacing space) {
@@ -294,6 +312,8 @@ class RoutineFlowScaffold extends ConsumerWidget {
           ? null
           : SafeArea(
               top: false,
+              // 키보드를 따라가는 화면은 홈 표시줄 몫을 아래 여백에 직접 넣음 (SafeArea 가 키보드 위에도 홈 표시줄 높이를 더해 버튼이 키보드에서 떠 보임)
+              bottom: !shouldFollowKeyboard,
               // 세로 크기는 버튼 띠만큼 (아래 칸은 화면 높이까지 늘어날 수 있음)
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -304,20 +324,29 @@ class RoutineFlowScaffold extends ConsumerWidget {
                       space.buttonMarginH,
                       0,
                       space.buttonMarginH,
-                      // 마지막 버튼 아래: 홈 표시줄 위 22 (앱 공통 버튼 띠). 키보드를 따라가는 화면은 키보드 바로 위
-                      shouldFollowKeyboard && MediaQuery.viewInsetsOf(context).bottom > 0
-                          ? MediaQuery.viewInsetsOf(context).bottom + space.sm
-                          : ElumScaffold.bottomButtonToSafeArea.h,
+                      _bottomGapBelowButton(context, space),
                     ),
-                    child: belowButton == null
+                    child: aboveButton == null && belowButton == null
                         ? bottomButton
                         : Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
+                              // 부가 줄은 키보드가 열리면 접힘 (주 버튼은 같은 자리에서 그대로)
+                              if (aboveButton != null)
+                                CollapseWhileKeyboardOpen(child: aboveButton!),
                               bottomButton!,
-                              SizedBox(height: _belowGap.h),
-                              belowButton!,
+                              if (belowButton != null)
+                                CollapseWhileKeyboardOpen(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                      SizedBox(height: _belowGap.h),
+                                      belowButton!,
+                                    ],
+                                  ),
+                                ),
                             ],
                           ),
                   ),
