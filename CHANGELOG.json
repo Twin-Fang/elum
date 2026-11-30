@@ -1,15 +1,39 @@
 {
   "metadata": {
-    "lastUpdated": "2026-11-30T09:09:41Z",
-    "currentVersion": "2.111.0",
+    "lastUpdated": "2026-11-30T13:04:30Z",
+    "currentVersion": "2.111.1",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 361
+    "totalReleases": 362
   },
   "releases": [
+    {
+      "version": "2.111.1",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-11-30",
+      "pr_number": 1605,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **버그 수정**\n  * 시트를 연 채 저장해도 저장 알림이 시트 위에 보여요\n  * 저장하고 돌아온 뒤 알림이 아래 탭을 가리지 않아요\n  * 빈 칸 안내 버튼을 누르면 키보드가 바로 올라와요\n  * 꺼진 버튼 안내에 완료 체크 대신 안내 표시가 나와요\n  * 큰 글자에서도 카드 저장 버튼 글자가 꺾이지 않아요",
+      "parsed_changes": {
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "시트를 연 채 저장해도 저장 알림이 시트 위에 보여요",
+            "저장하고 돌아온 뒤 알림이 아래 탭을 가리지 않아요",
+            "빈 칸 안내 버튼을 누르면 키보드가 바로 올라와요",
+            "꺼진 버튼 안내에 완료 체크 대신 안내 표시가 나와요",
+            "큰 글자에서도 카드 저장 버튼 글자가 꺾이지 않아요"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "2.111.0",
       "project_type": "flutter",
