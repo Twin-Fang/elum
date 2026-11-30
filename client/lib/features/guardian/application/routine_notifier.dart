@@ -8,6 +8,7 @@ import '../../../shared/models/routine.dart';
 import '../../credit/data/credit_repository.dart';
 import '../../onboarding/application/onboarding_notifier.dart';
 import '../domain/card_image_skipped_reason.dart';
+import 'routine_creation_recovery.dart';
 import 'routine_flow_state.dart';
 import 'routine_providers.dart';
 import 'routine_step_editing.dart';
@@ -303,14 +304,23 @@ class RoutineFlowNotifier extends Notifier<RoutineFlowState>
         state.step.name,
         'generating',
       );
-      final created = await repo.createRoutine(
-        rawInputText: state.rawInput,
-        goals: goals,
-        answers: state.answers,
-        // 건너뛰었으면 빈 문자열이다. 서버가 보상 없음으로 저장한다.
-        rewardText: state.rewardText,
-        rewardPresetKey: state.rewardPresetKey,
-        idempotencyKey: state.idempotencyKey ?? '',
+      // 응답 시간 초과면 실패로 두지 않고 같은 키로 다시 물어 서버가 끝낸 일과를 받는다.
+      // 다시 물을 때 입력이 바뀌어 있지 않게 요청 값을 지금 고정한다.
+      final rawInputText = state.rawInput;
+      final answers = state.answers;
+      final rewardText = state.rewardText;
+      final rewardPresetKey = state.rewardPresetKey;
+      final idempotencyKey = state.idempotencyKey ?? '';
+      final created = await RoutineCreationRecovery.createRecoveringLostResponse(
+        () => repo.createRoutine(
+          rawInputText: rawInputText,
+          goals: goals,
+          answers: answers,
+          // 건너뛰었으면 빈 문자열이다. 서버가 보상 없음으로 저장한다.
+          rewardText: rewardText,
+          rewardPresetKey: rewardPresetKey,
+          idempotencyKey: idempotencyKey,
+        ),
       );
       final routine = created.routine;
 
