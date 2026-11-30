@@ -1567,7 +1567,7 @@ class AppColors extends ThemeExtension<AppColors> {
     routineTitleEditIcon: Color(0xFFCACACA),
     toastBackground: Color(0xFF242634),
     toastText: Color(0xFFFFFFFF),
-    toastAction: Color(0xFF8FE0D2),
+    toastAction: Color(0xFF93DBCC),
     settingsToggleOn: Color(0xFF55CFBA),
     settingsToggleOff: Color(0xFFD7D3D1),
     settingsGroupBg: Color(0xFFFFFFFF),
