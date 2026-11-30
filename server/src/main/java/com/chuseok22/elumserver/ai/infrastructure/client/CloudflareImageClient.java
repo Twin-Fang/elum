@@ -10,9 +10,12 @@ import com.chuseok22.elumserver.ai.core.ImagePromptLanguage;
 import com.chuseok22.elumserver.ai.core.ImageProvider;
 import com.chuseok22.elumserver.ai.core.PromptKey;
 import com.chuseok22.elumserver.common.infrastructure.logging.LogTextLength;
+import com.chuseok22.elumserver.common.infrastructure.properties.AiHttpProperties;
 import com.chuseok22.elumserver.member.infrastructure.entity.CharacterType;
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
+import java.net.SocketTimeoutException;
+import java.net.http.HttpTimeoutException;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -55,12 +58,13 @@ public class CloudflareImageClient implements EnglishSceneImageClient {
   // 무료 한도 소진 후 다시 부를 시각 (서버 메모리, 재시작하면 한 번 다시 시도)
   private volatile Instant quotaExhaustedUntil = Instant.EPOCH;
 
+  /// 읽기 제한은 이 제공자 전용값(AiHttpProperties): 응답이 없으면 기다리지 않고 실패 > OpenAI 대체
   @Autowired
   public CloudflareImageClient(PromptTemplateService promptTemplateService, FluxPromptBuilder fluxPromptBuilder,
     SystemConfigService systemConfigService, AiCallLogService aiCallLogService,
-    AiRestClientFactory restClientFactory) {
+    AiRestClientFactory restClientFactory, AiHttpProperties aiHttpProperties) {
     this(promptTemplateService, fluxPromptBuilder, systemConfigService, aiCallLogService,
-      restClientFactory.create(BASE_URL), Clock.systemUTC());
+      restClientFactory.create(BASE_URL, aiHttpProperties.cloudflareImageReadTimeoutMillis()), Clock.systemUTC());
   }
 
   CloudflareImageClient(PromptTemplateService promptTemplateService, FluxPromptBuilder fluxPromptBuilder,
@@ -221,10 +225,10 @@ public class CloudflareImageClient implements EnglishSceneImageClient {
       throw new IllegalStateException("cloudflare image failed : " + failure);
     } catch (RuntimeException e) {
       long elapsedMs = clock.millis() - startedAt;
-      log.warn("[cloudflare image] failed : model={}, elapsedMs={}, error={}", model, elapsedMs,
-        e.getClass().getSimpleName());
-      aiCallLogService.recordFailure(AiCallType.CLOUDFLARE_IMAGE, model, elapsedMs, e.getClass().getSimpleName());
-      throw new IllegalStateException("cloudflare image failed : " + e.getClass().getSimpleName());
+      String failure = failureSummary(e);
+      log.warn("[cloudflare image] failed : model={}, elapsedMs={}, error={}", model, elapsedMs, failure);
+      aiCallLogService.recordFailure(AiCallType.CLOUDFLARE_IMAGE, model, elapsedMs, failure);
+      throw new IllegalStateException("cloudflare image failed : " + failure);
     }
   }
 
@@ -232,6 +236,21 @@ public class CloudflareImageClient implements EnglishSceneImageClient {
   static String failureSummary(RestClientResponseException e) {
     String code = errorCodeOf(e.getResponseBodyAsString());
     return "status=" + e.getStatusCode().value() + (code == null ? "" : ", code=" + code);
+  }
+
+  /// 기록용 실패 요약: 예외 이름 + 읽기 제한 초과면 `read timeout` (관리자 모니터링이 시간 초과로 분류)
+  static String failureSummary(RuntimeException e) {
+    String name = e.getClass().getSimpleName();
+    return hasReadTimeoutCause(e) ? name + " (read timeout)" : name;
+  }
+
+  private static boolean hasReadTimeoutCause(Throwable failure) {
+    for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
+      if (cause instanceof SocketTimeoutException || cause instanceof HttpTimeoutException) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /// 응답 본문의 첫 오류 코드 ({"errors":[{"code":4006,...}]})
