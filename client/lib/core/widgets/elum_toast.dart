@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../layout/layout_context_ext.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
+import 'elum_shell_toast_scope.dart';
 import 'elum_state_icon.dart';
 import 'min_tap_target.dart';
 
@@ -27,18 +28,24 @@ void showElumToast(
 );
 
 /// 화면을 옮기기 전에 잡아 둔 [messenger] 로 띄운다 — 옮긴 뒤에는 앞 화면의 context 가 없다.
+/// 앱 루트 자리를 잡아 뒀는데 돌아온 곳이 하단 바 틀이면 칸 자리로 돌려 바·떠 있는 버튼 위에 띄운다
 void showElumToastOn(
-  ScaffoldMessengerState? messenger,
+  ScaffoldMessengerState? requestedMessenger,
   String message, {
   String? actionLabel,
   VoidCallback? onAction,
   Widget? picture,
   ElumStateKind state = ElumStateKind.success,
 }) {
-  if (messenger == null) {
+  if (requestedMessenger == null) {
     // 알림 하나 못 띄웠다고 동작을 멈출 일은 아니다. 대신 흔적은 남긴다.
     debugPrint('[화면] 토스트를 띄울 자리가 없어 건너뜀: $message');
     return;
+  }
+  // 띄울 자리 확정 (루트 자리에 남은 앞 토스트는 하단 바 위에 겹쳐 남으므로 함께 지움)
+  final messenger = resolveToastMessenger(requestedMessenger);
+  if (!identical(messenger, requestedMessenger)) {
+    requestedMessenger.hideCurrentSnackBar();
   }
   // 앞 알림을 지운다. 그대로 두면 연달아 누를 때 4초씩 줄 서서 뒤늦게 뜬다.
   // 큰 화면(태블릿)에서는 전폭으로 늘리지 않고 폭 상한으로 가운데에 둔다. 폰은 지금 그대로

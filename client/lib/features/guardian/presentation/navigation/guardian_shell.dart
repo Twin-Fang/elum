@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/layout/layout_context_ext.dart';
 import '../../../../core/layout/window_size_class.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/elum_shell_toast_scope.dart';
 import '../../../subscription/application/plan_entitlements_refresher.dart';
 import '../../application/routine_manage_entry.dart';
 import 'guardian_bottom_nav.dart';
@@ -146,7 +147,7 @@ class _ContentSemanticsScope extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     container: true,
     explicitChildNodes: true,
-    // 칸 화면의 알림(토스트)도 본문 안에서 뜨게 — 창 가운데에 뜨면 태블릿 옆 메뉴를 덮는다
-    child: ScaffoldMessenger(child: child),
+    // 칸 화면의 알림(토스트)도 본문 안에서 뜨게 — 창 가운데에 뜨면 하단 바·태블릿 옆 메뉴를 덮는다
+    child: ElumShellToastScope(child: child),
   );
 }

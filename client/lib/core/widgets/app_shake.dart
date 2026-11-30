@@ -85,12 +85,12 @@ class _AppShakeState extends State<AppShake>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
-        // 멈춰 있을 때는 변환을 걸지 않는다.
-        //
-        // 지수 감쇠는 끝에서 수학적으로만 0에 가까울 뿐 정확히 0이 아니다
-        // (sin(5π)의 부동소수점 오차 × e^-3.5 ≈ 1e-17). 눈에 보이진 않지만
-        // 그대로 두면 위젯이 영원히 미세하게 어긋난 자리에 남는다.
-        if (!_controller.isAnimating) return child!;
+        // 멈춰 있을 때도 같은 Transform 으로 감싸 오프셋만 0 으로 둔다.
+        // 멈춤 때 Transform 을 빼면 흔들기 시작과 끝마다 안쪽(입력칸)이 지워졌다 다시 만들어져 키보드가 끊긴다.
+        // 지수 감쇠는 끝에서 정확히 0이 아니라(sin(5π) 오차 × e^-3.5 ≈ 1e-17) 멈춤은 Offset.zero 로 둔다.
+        if (!_controller.isAnimating) {
+          return Transform.translate(offset: Offset.zero, child: child);
+        }
 
         final t = _controller.value;
         final dx = AppMotion.shakeAmplitude *
