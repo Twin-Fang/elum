@@ -11,21 +11,28 @@ import 'elum_overlay_transition.dart';
 /// 시트 면(둥근 모서리·배경)은 [ElumSheetSurface] 가 그리므로 라우트 배경은 투명으로 둔다.
 /// [barrierColor] 는 null 이면 시안 뒤 막(`sheetScrim`, 검정 50%)이다.
 /// [isSidePanelOnWideTablet] 이면 가로 태블릿에서 오른쪽 옆 패널로 연다 (폰·세로는 그대로 시트, #789).
+/// [isDismissible] 이 false 면 끌어 내리기 · 바깥 누르기로 닫히지 않음 (크레딧 쓴 결과를 고르는 시트처럼 버튼으로만 닫을 때)
+/// [isDraggable] 이 false 면 끌어 내리기만 막음 (바깥 누르기 · 뒤로가기는 시트 안 PopScope 가 받아 물어볼 수 있게)
 Future<T?> showElumSheet<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   Color? barrierColor,
   bool isSidePanelOnWideTablet = false,
+  bool isDismissible = true,
+  bool? isDraggable,
 }) {
   if (isSidePanelOnWideTablet && shouldUseSidePanel(context)) {
     return _showElumSidePanel<T>(
       context: context,
       builder: builder,
       barrierColor: barrierColor,
+      isDismissible: isDismissible,
     );
   }
   return showModalBottomSheet<T>(
     context: context,
+    isDismissible: isDismissible,
+    enableDrag: isDraggable ?? isDismissible,
     // 보호자 칸 화면 안에서 열어도 하단 바를 덮는 맨 위 화면에 띄운다 — 칸 영역에 띄우면
     // 키보드가 올라올 때 칸 영역째 줄어 시트가 넘친다 (팝업·옆 패널과 같은 자리)
     useRootNavigator: true,
@@ -57,11 +64,12 @@ Future<T?> _showElumSidePanel<T>({
   required BuildContext context,
   required WidgetBuilder builder,
   Color? barrierColor,
+  bool isDismissible = true,
 }) {
   final panelWidth = context.layout.sidePanelWidth.w;
   return showGeneralDialog<T>(
     context: context,
-    barrierDismissible: true,
+    barrierDismissible: isDismissible,
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: barrierColor ?? context.colors.sheetScrim,
     transitionDuration: ElumOverlayTransition.overlayDuration,

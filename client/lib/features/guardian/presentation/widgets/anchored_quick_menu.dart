@@ -20,16 +20,12 @@ class QuickMenuRow<T> {
     required this.label,
     this.isDanger = false,
     this.shouldShowProBadge = false,
-    this.description,
   });
 
   final T value;
   final String icon;
   final String label;
   final bool isDanger;
-
-  /// 글자 아래 회색 한 줄 설명 (시트 메뉴만, 칸 옆 메뉴는 그리지 않음). 낯선 동작에만 쓴다 (#1298)
-  final String? description;
 
   /// 글자 뒤 [ProBadge]: Free 라 누르면 Pro 안내로 가는 줄 (`PlanAccess.shouldShowTeaserFor`)
   final bool shouldShowProBadge;
@@ -81,7 +77,7 @@ class AnchoredQuickMenuView<T> extends StatelessWidget {
   final ValueChanged<T>? onSelected;
   final VoidCallback? onDismissed;
 
-  /// 메뉴 폭 · 줄 높이 · 칸과의 간격 · 화면 가장자리 여백 · 칸 왼쪽보다 앞으로 나오는 폭
+  /// 메뉴 폭 · 줄 최소 높이 · 칸과의 간격 · 화면 가장자리 여백 · 칸 왼쪽보다 앞으로 나오는 폭
   static const menuWidth = 230.0;
   static const rowHeight = 46.0;
   static const _gap = 8.0;
@@ -96,20 +92,6 @@ class AnchoredQuickMenuView<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final media = MediaQuery.of(context);
-    final scaledMenuWidth = menuWidth.w;
-    final menuHeight = rowHeight.h * rows.length;
-
-    // 아래에 자리가 모자라면 칸 위에 놓는다
-    final below = anchor.bottom + _gap.h;
-    final fitsBelow =
-        below + menuHeight <=
-        media.size.height - media.padding.bottom - _edge.h;
-    final top = fitsBelow ? below : anchor.top - _gap.h - menuHeight;
-    final left = (anchor.left - _anchorOutdent.w).clamp(
-      _edge.w,
-      media.size.width - scaledMenuWidth - _edge.w,
-    );
-
     final onSelected = this.onSelected;
     return Stack(
       children: [
@@ -137,18 +119,74 @@ class AnchoredQuickMenuView<T> extends StatelessWidget {
             ),
           ),
         ),
-        Positioned(
-          left: left,
-          top: top,
-          width: scaledMenuWidth,
-          child: AnchoredQuickMenuPanel<T>(rows: rows, onSelected: onSelected),
+        // 메뉴 자리는 그린 뒤 실제 높이로 정함 (큰 글자로 줄이 늘어나도 화면 안)
+        Positioned.fill(
+          child: CustomSingleChildLayout(
+            delegate: _AnchoredMenuLayoutDelegate(
+              anchor: anchor,
+              menuWidth: menuWidth.w,
+              gap: _gap.h,
+              edge: _edge.w,
+              anchorOutdent: _anchorOutdent.w,
+              safeArea: media.padding,
+            ),
+            child: AnchoredQuickMenuPanel<T>(rows: rows, onSelected: onSelected),
+          ),
         ),
       ],
     );
   }
 }
 
-/// 메뉴 판 (흰 판 r20 + 떠 있는 것 그림자): 줄 46 씩. 코치마크 시범도 같은 판을 쓴다
+/// 메뉴 놓을 자리: 칸 아래 (모자라면 위, 그래도 모자라면 화면 안에 맞춤) · 왼쪽은 칸보다 조금 앞, 가장자리 안
+class _AnchoredMenuLayoutDelegate extends SingleChildLayoutDelegate {
+  _AnchoredMenuLayoutDelegate({
+    required this.anchor,
+    required this.menuWidth,
+    required this.gap,
+    required this.edge,
+    required this.anchorOutdent,
+    required this.safeArea,
+  });
+
+  final Rect anchor;
+  final double menuWidth;
+  final double gap;
+  final double edge;
+  final double anchorOutdent;
+  final EdgeInsets safeArea;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) => BoxConstraints(
+    minWidth: menuWidth,
+    maxWidth: menuWidth,
+    maxHeight: (constraints.maxHeight - safeArea.vertical - edge * 2).clamp(0.0, double.infinity),
+  );
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    final minTop = safeArea.top + edge;
+    final maxBottom = size.height - safeArea.bottom - edge;
+    final below = anchor.bottom + gap;
+    final above = anchor.top - gap - childSize.height;
+    final top = below + childSize.height <= maxBottom
+        ? below
+        : above >= minTop
+        ? above
+        : (maxBottom - childSize.height).clamp(minTop, double.infinity);
+    final maxLeft = (size.width - childSize.width - edge).clamp(edge, double.infinity);
+    final left = (anchor.left - anchorOutdent).clamp(edge, maxLeft);
+    return Offset(left, top);
+  }
+
+  @override
+  bool shouldRelayout(_AnchoredMenuLayoutDelegate oldDelegate) =>
+      anchor != oldDelegate.anchor ||
+      menuWidth != oldDelegate.menuWidth ||
+      safeArea != oldDelegate.safeArea;
+}
+
+/// 메뉴 판 (흰 판 r20 + 떠 있는 것 그림자): 줄 최소 46 씩. 코치마크 시범도 같은 판을 쓴다
 class AnchoredQuickMenuPanel<T> extends StatelessWidget {
   const AnchoredQuickMenuPanel({
     super.key,
@@ -186,23 +224,26 @@ class AnchoredQuickMenuPanel<T> extends StatelessWidget {
       // 대화창 위라 글 스타일을 주는 Material 이 없다 — 투명 Material 로 감싼다
       child: Material(
         type: MaterialType.transparency,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final row in rows)
-              _AnchoredMenuRow(
-                row: row,
-                height: AnchoredQuickMenuView.rowHeight.h,
-                onTap: onSelected == null ? null : () => onSelected(row.value),
-              ),
-          ],
+        // 화면보다 길면 판 안에서 스크롤 (큰 글자 + 줄 많은 메뉴)
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final row in rows)
+                _AnchoredMenuRow(
+                  row: row,
+                  height: AnchoredQuickMenuView.rowHeight.h,
+                  onTap: onSelected == null ? null : () => onSelected(row.value),
+                ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// 메뉴 한 줄: 글 왼쪽 · 아이콘 20 오른쪽, 되돌리기 어려운 동작은 붉게
+/// 메뉴 한 줄: 아이콘 20 왼쪽 · 글 (아래 시트 메뉴와 같은 순서, #1459), 되돌리기 어려운 동작은 붉게
 class _AnchoredMenuRow<T> extends StatelessWidget {
   const _AnchoredMenuRow({
     required this.row,
@@ -216,7 +257,9 @@ class _AnchoredMenuRow<T> extends StatelessWidget {
   /// null 이면 미리보기라 누를 수 없다
   final VoidCallback? onTap;
 
+  /// 아이콘 한 변 · 아이콘 > 글 (아래 시트 메뉴와 같은 값)
   static const _iconSize = 20.0;
+  static const _iconToLabel = 12.0;
 
   @override
   Widget build(BuildContext context) {
@@ -227,12 +270,21 @@ class _AnchoredMenuRow<T> extends StatelessWidget {
     return AppPressable(
       onTap: onTap,
       scaleDown: AppPressable.scaleCard,
-      child: SizedBox(
-        height: height,
+      child: ConstrainedBox(
+        // 최소 46 (큰 글자면 늘어남)
+        constraints: BoxConstraints(minHeight: height),
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: context.space.md.w),
           child: Row(
             children: [
+              SvgPicture.asset(
+                row.icon,
+                width: _iconSize.w,
+                height: _iconSize.w,
+                excludeFromSemantics: true,
+                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+              ),
+              SizedBox(width: _iconToLabel.w),
               Expanded(
                 child: LabelWithProBadge(
                   label: Text(
@@ -241,13 +293,6 @@ class _AnchoredMenuRow<T> extends StatelessWidget {
                   ),
                   shouldShowProBadge: row.shouldShowProBadge,
                 ),
-              ),
-              SvgPicture.asset(
-                row.icon,
-                width: _iconSize.w,
-                height: _iconSize.w,
-                excludeFromSemantics: true,
-                colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
               ),
             ],
           ),

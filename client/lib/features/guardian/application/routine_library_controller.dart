@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/network/app_failure.dart';
+import '../../../core/widgets/routine_rename_sheet.dart' show routineTitleMaxLength;
 import '../../../shared/models/routine.dart';
 import '../data/routine_library_api.dart';
+import '../domain/routine_copy_title.dart';
 import 'routine_providers.dart';
 
 /// 오늘 이미 보낸 원본 id: 오늘 일과 중 원본에서 보낸 것 + 오늘 만든 원본 자신
@@ -29,9 +31,18 @@ class RoutineLibraryController {
   Future<Attempt<Routine>> sendToday(String routineId) =>
       _refreshAfter(_api.sendToday(routineId));
 
-  /// 복사본은 홈에 나오지 않지만 목록은 함께 다시 받는다 (한 곳에서 묶어 받기)
-  Future<Attempt<Routine>> copy(String routineId) =>
-      _refreshAfter(_api.copy(routineId));
+  /// 복사: 복사 > 이름을 `{이름} (2)` 처럼 겹치지 않게 바꿈 > 목록 다시 받기
+  /// 이름 바꾸기가 실패해도 복사는 된 것이라 복사본을 그대로 돌려줌 (같은 이름이 남을 뿐)
+  Future<Attempt<Routine>> copy(String routineId) async {
+    final copyAttempt = await _api.copy(routineId);
+    final copied = copyAttempt.value;
+    if (copied == null) return copyAttempt;
+    final libraryTitles = [for (final routine in _ref.read(routineLibraryProvider).value ?? const <Routine>[]) routine.title];
+    final copyTitle = nextRoutineCopyTitle(copied.title, libraryTitles, maxLength: routineTitleMaxLength);
+    final renameAttempt = await _api.rename(copied.id, copyTitle);
+    _ref.refreshRoutines();
+    return renameAttempt.isOk ? renameAttempt : copyAttempt;
+  }
 
   /// 이름은 홈 목록에도 보이므로 함께 다시 받는다
   Future<Attempt<Routine>> rename(String routineId, String title) =>

@@ -1382,7 +1382,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardReviewReorderDone => '完了';
 
   @override
-  String get cardReviewSave => 'カードを保存する';
+  String get cardReviewSave => '保存する';
+
+  @override
+  String get cardReviewSendToElumi => 'Elumiに送る';
 
   @override
   String get routineInputTitle => '今日はどんな準備が\n必要ですか？';
@@ -1664,6 +1667,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardEditTitle => 'カードを編集';
 
   @override
+  String get cardEditLeaveTitle => '直した内容を保存しますか？';
+
+  @override
+  String get cardEditLeaveDiscard => '保存しない';
+
+  @override
+  String get cardEditLeaveSave => '保存する';
+
+  @override
   String get cardEditFieldTitle => 'タイトル';
 
   @override
@@ -1817,6 +1829,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineLeaveDraftMessage => 'マイ情報の下書きから\n続きを作れます';
 
   @override
+  String get routineLeaveDraftSavedToast => '下書きに残しました';
+
+  @override
   String get routineLeaveEditTitle => '保存せずに出ますか？';
 
   @override
@@ -1841,6 +1856,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineDetailEdit => '編集する';
 
   @override
+  String get routineDetailRewardEditLabel => 'ごほうびを直す';
+
+  @override
+  String get routineDetailRewardAdd => 'ごほうびを決める';
+
+  @override
+  String get routineDetailRewardLabel => 'ごほうび';
+
+  @override
+  String get routineDetailRepeatLabel => 'くり返し';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '今日 $done/$total できました';
   }
@@ -1855,9 +1882,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => 'タップしてカードを大きく見る';
-
-  @override
-  String get routineDetailNoReward => '日課のあとのごほうびはありません';
 
   @override
   String get rewardInputHint => '例）動画を10分見る';
@@ -2820,10 +2844,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineGroupCreateGroup => '新しいグループを作る';
 
   @override
-  String get routineGroupCreateGroupDescription =>
-      'いくつかの日課をひとつのフォルダにまとめます（例：朝の登校）';
-
-  @override
   String get routineGroupChooseTitle => 'どのグループに入れますか？';
 
   @override
@@ -2936,7 +2956,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardReviewCoachSaveMessage =>
-      '直し終わったら*カードを保存*をタップ\nタップすると*すぐElumiへ*送ります';
+      '直し終わったら*Elumiに送る*をタップ\nタップすると*すぐ*Elumiの画面に出ます';
 
   @override
   String get coachHelpLabel => '使い方を見る';
@@ -4475,7 +4495,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineScheduleWeekendOnly => '週末';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => '、';
 
   @override
   String get routineSchedulePaused => 'くり返しお休み中';
@@ -4730,6 +4750,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get memoryRuleDelete => '削除';
 
   @override
+  String get routineMemoryDeleteRuleConfirmTitle => 'このルールを削除しますか？';
+
+  @override
   String get memoryRuleEdit => '編集';
 
   @override
@@ -4783,11 +4806,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get memoryObsDone => '次の日課からこのように作ります';
-
-  @override
-  String memoryObsMore(int count) {
-    return 'AIメモリーでさらに$count個見る';
-  }
 
   @override
   String memoryAppliedPill(int count) {

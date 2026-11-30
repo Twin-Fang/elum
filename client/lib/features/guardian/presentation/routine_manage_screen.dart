@@ -15,11 +15,12 @@ import '../../talk/application/talk_my_shared_posts_provider.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_error_view.dart';
+import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/elum_spinner.dart';
 import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/routine.dart';
-import '../../credit/application/credit_start_gate.dart';
 import '../application/first_send_celebration.dart';
 import '../application/library_entries.dart';
 import '../application/routine_schedule_controller.dart';
@@ -41,6 +42,7 @@ import 'widgets/routine_sent_toast.dart';
 import 'card_export/open_card_export.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import 'routine_reward_edit_entry.dart';
 
 /// 하단 바 일과관리 칸: 만들어 둔 원본 일과를 바탕화면 아이콘처럼 모아 둔다 (#805, 설계 #797)
 ///
@@ -66,7 +68,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
   void _endArranging() => setState(() => _isArranging = false);
 
   @override
-  Future<void> openRoutineDetail(
+  Future<RoutineSheetAction?> openRoutineDetail(
     Routine routine, {
     bool isInGroup = false,
   }) async {
@@ -76,7 +78,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       isLibrary: true,
       isInGroup: isInGroup,
     );
-    if (!mounted) return;
+    if (!mounted) return action;
     switch (action) {
       case RoutineSheetAction.send:
         await _send(routine);
@@ -84,11 +86,14 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
         _editCards(routine);
       case RoutineSheetAction.more:
         await _openMenuSheet(routine);
+      case RoutineSheetAction.editReward:
+        await openRoutineRewardEditor(context, ref, routine);
       case RoutineSheetAction.export:
         openCardExport(context, routine);
       case RoutineSheetAction.rerun || null:
-        return;
+        break;
     }
+    return action;
   }
 
   /// 길게 누른 칸 옆 메뉴
@@ -322,12 +327,13 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
   /// 새 일과: 크레딧 확인 > 일과 만들기 흐름 (홈 버튼과 같은 길)
   @override
   Future<void> startCreateRoutine() async {
-    final check = await runBusy(
-      () async => (blocked: await creditBlocksRoutineStart(ref)),
-    );
-    if (check == null || !mounted) return;
-    await continueRoutineStart(context, ref, check.blocked);
+    setState(() => _isStartingCreate = true);
+    await runBusy(() => startRoutineCreation(context, ref));
+    if (mounted) setState(() => _isStartingCreate = false);
   }
+
+  /// 새 일과 크레딧 확인 중인가 (바쁨 표시를 목록이 아니라 만들기 버튼에)
+  bool _isStartingCreate = false;
 
   // --- 화면 ---
 
@@ -348,7 +354,8 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     final bottomSpace = CreateRoutineFab.scrollBottomSpace.h;
 
     final Widget body = switch (async) {
-      AsyncValue(:final value?) when value.isNotEmpty => LibraryEntryGrid(
+      // 목록이 오면 한 번 떠오름 (스피너에서 툭 바뀌지 않게)
+      AsyncValue(:final value?) when value.isNotEmpty => AppReveal(child: LibraryEntryGrid(
         entries: value,
         sentIds: sentIds,
         bottomSpace: bottomSpace,
@@ -373,7 +380,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
         linkPostIdBySourceRoutineId: linkPostIdBySourceRoutineId,
         onScrollTargetHandled: _clearScrollTarget,
         shouldReserveScheduleLine: ref.watch(hasActiveRoutineScheduleProvider),
-      ),
+      )),
       AsyncValue(:final value?) when value.isEmpty => LibraryEmptyState(
         bottomSpace: bottomSpace,
       ),
@@ -394,6 +401,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       floatingActionButtonLocation: CreateRoutineFab.location,
       floatingActionButton: CreateRoutineFab(
         isBusy: busy,
+        isLoading: _isStartingCreate,
         isArranging: _isArranging,
         // 정리 상태에서는 가운데 버튼이 `완료`
         onTap: _isArranging ? _endArranging : onCreatePressed,
@@ -407,7 +415,16 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
             children: [
               const LibraryManageHeader(),
               SizedBox(height: space.md.h),
-              Expanded(child: body),
+              // 일과 · 묶음 동작 중이면 목록 위 가운데 스피너 (만들기 확인 중은 만들기 버튼에)
+              Expanded(
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: body),
+                    if (busy && !_isStartingCreate)
+                      const Positioned.fill(child: IgnorePointer(child: Center(child: ElumSpinner()))),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

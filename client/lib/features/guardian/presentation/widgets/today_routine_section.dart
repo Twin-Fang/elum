@@ -14,6 +14,7 @@ import '../../../child/application/child_routine_notifier.dart';
 import '../../application/home_coach_notifier.dart';
 import '../../application/routine_notifier.dart';
 import '../../../../shared/models/routine.dart';
+import 'elumi_today_progress_pill.dart';
 import 'empty_routines.dart';
 import 'grey_tile_shell.dart';
 import 'routine_loading_tile.dart';
@@ -34,6 +35,7 @@ import '../../../../core/router/routes.dart';
 import '../card_export/open_card_export.dart';
 import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../../core/theme/app_motion.dart';
+import '../routine_reward_edit_entry.dart';
 
 // (참고) 제목 fallback은 Routine.displayTitle이 처리한다.
 
@@ -229,8 +231,8 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
     context.push(Routes.routineReview);
   }
 
-  /// 일과를 눌렀을 때 — 먼저 시트로 보여주고, `편집하기`를 눌렀을 때만 편집 화면으로
-  /// 보낸다.
+  /// 일과를 눌렀을 때 — 먼저 시트로 보여주고, `편집하기`는 편집 화면으로, 보상 줄은
+  /// 보상 고치기 화면으로 보낸다.
   ///
   /// **편집 화면으로 갈 때는 시트를 먼저 닫는다.** 시트를 띄운 채 화면을 밀면 편집에서
   /// 뒤로 나올 때 시트를 한 번 더 지나야 한다. 편집 화면이 같은 일과를 보여주므로
@@ -243,6 +245,10 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
       isFinished: _isFinished(routine),
     );
     if (!mounted) return;
+    if (action == RoutineSheetAction.editReward) {
+      await openRoutineRewardEditor(context, ref, routine);
+      return;
+    }
     if (action == RoutineSheetAction.export) {
       openCardExport(context, routine);
       return;
@@ -251,8 +257,16 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
     _edit(routine);
   }
 
+  /// 진행 칩: 아직 다 안 끝낸 첫 일과 (다 끝냈으면 첫 일과) 상세 열기
+  void _openCurrentRoutine() {
+    final routines = _applyOrder(ref.read(homeRoutinesProvider));
+    final current = routines.where((routine) => !_isFinished(routine)).firstOrNull ?? routines.firstOrNull;
+    if (current != null) _selectOrOpenSheet(current);
+  }
+
   @override
   Widget build(BuildContext context) {
+    ref.listen(elumiTodayProgressTapCountProvider, (_, _) => _openCurrentRoutine());
     final routines = _applyOrder(ref.watch(homeRoutinesProvider));
 
     if (routines.isEmpty) {
@@ -413,7 +427,8 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
                   (isDemoSwipeOpen && routine.id == coachId),
               onOpenChanged: (open) =>
                   setState(() => _openId = open ? routine.id : null),
-              onDelete: () => _delete(routine),
+              // 이룸이가 시작한 일과는 수정만 (서버가 지우지 않음, 누른 뒤 거절 안내 대신 처음부터 안 보임)
+              onDelete: _hasStarted(routine) ? null : () => _delete(routine),
               onEdit: () => _edit(routine),
               child: RoutineSummaryTile(
                 routine: routine,

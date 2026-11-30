@@ -14,18 +14,23 @@ const routineTitleMaxLength = 30;
 ///
 /// 비었거나 그대로면 저장을 막는다 — 서버에 보내 봐야 거절되거나 바뀌는 것이 없다.
 /// 묶음 이름도 같은 시트를 쓴다 (#807): [maxLength] · [hintText] 만 다르다.
+/// [onSave] 를 주면 시트 안에서 저장: 저장 중 버튼 스피너 > 성공이면 닫기, 실패면 입력 그대로 둔 채 시트 유지
+/// 가로 태블릿은 옆 패널로 (상세 옆 패널 위에서 열어도 같은 자리)
 Future<String?> showRoutineRenameSheet(
   BuildContext context, {
   required String currentTitle,
   int maxLength = routineTitleMaxLength,
   String? hintText,
+  Future<bool> Function(String newTitle)? onSave,
 }) {
   return showElumSheet<String>(
     context: context,
+    isSidePanelOnWideTablet: true,
     builder: (_) => _RoutineRenameSheet(
       currentTitle: currentTitle,
       maxLength: maxLength,
       hintText: hintText,
+      onSave: onSave,
     ),
   );
 }
@@ -35,9 +40,13 @@ class _RoutineRenameSheet extends StatefulWidget {
     required this.currentTitle,
     required this.maxLength,
     required this.hintText,
+    required this.onSave,
   });
 
   final String currentTitle;
+
+  /// 시트 안 저장 (true 면 성공). null 이면 새 이름만 들고 닫음
+  final Future<bool> Function(String newTitle)? onSave;
   final int maxLength;
 
   /// 비우면 일과 이름 안내 글
@@ -71,9 +80,22 @@ class _RoutineRenameSheetState extends State<_RoutineRenameSheet> {
   bool get _canSave =>
       _newTitle.isNotEmpty && _newTitle != widget.currentTitle.trim();
 
-  void _save() {
-    if (!_canSave) return;
-    Navigator.of(context).pop(_newTitle);
+  var _isSaving = false;
+
+  /// 저장: (onSave 있으면) 저장 중 표시 > 성공 시 닫기 / 실패 시 입력 유지
+  Future<void> _save() async {
+    if (!_canSave || _isSaving) return;
+    final newTitle = _newTitle;
+    final onSave = widget.onSave;
+    if (onSave == null) {
+      Navigator.of(context).pop(newTitle);
+      return;
+    }
+    setState(() => _isSaving = true);
+    final isSaved = await onSave(newTitle);
+    if (!mounted) return;
+    setState(() => _isSaving = false);
+    if (isSaved) Navigator.of(context).pop(newTitle);
   }
 
   /// 입력칸 > 저장 버튼 (시트 간격 표준)
@@ -99,6 +121,7 @@ class _RoutineRenameSheetState extends State<_RoutineRenameSheet> {
           SizedBox(height: _fieldToButton.h),
           ElumButton(
             label: l10n.routineLibraryRenameSave,
+            loading: _isSaving,
             onPressed: _canSave ? _save : null,
           ),
         ],

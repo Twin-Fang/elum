@@ -1374,7 +1374,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardReviewReorderDone => '完成';
 
   @override
-  String get cardReviewSave => '保存卡片';
+  String get cardReviewSave => '保存';
+
+  @override
+  String get cardReviewSendToElumi => '发送给Elumi';
 
   @override
   String get routineInputTitle => '今天需要\n做什么准备？';
@@ -1653,6 +1656,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardEditTitle => '修改卡片';
 
   @override
+  String get cardEditLeaveTitle => '要保存修改的内容吗？';
+
+  @override
+  String get cardEditLeaveDiscard => '不保存';
+
+  @override
+  String get cardEditLeaveSave => '保存';
+
+  @override
   String get cardEditFieldTitle => '标题';
 
   @override
@@ -1805,6 +1817,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineLeaveDraftMessage => '可以在我的信息的草稿中\n继续制作';
 
   @override
+  String get routineLeaveDraftSavedToast => '已保存为草稿';
+
+  @override
   String get routineLeaveEditTitle => '不保存就离开吗？';
 
   @override
@@ -1829,6 +1844,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineDetailEdit => '编辑';
 
   @override
+  String get routineDetailRewardEditLabel => '修改奖励';
+
+  @override
+  String get routineDetailRewardAdd => '设定奖励';
+
+  @override
+  String get routineDetailRewardLabel => '奖励';
+
+  @override
+  String get routineDetailRepeatLabel => '重复';
+
+  @override
   String routineDetailTodayProgress(int done, int total) {
     return '今天完成了 $done/$total';
   }
@@ -1843,9 +1870,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get routineDetailOpenHint => '点一下放大看卡片';
-
-  @override
-  String get routineDetailNoReward => '这个日常完成后没有奖励';
 
   @override
   String get rewardInputHint => '例) 看10分钟视频';
@@ -2803,9 +2827,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineGroupCreateGroup => '新建分组';
 
   @override
-  String get routineGroupCreateGroupDescription => '把几个日常放进一个文件夹 (例如:早上上学)';
-
-  @override
   String get routineGroupChooseTitle => '要放入哪个分组？';
 
   @override
@@ -2915,7 +2936,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardReviewCoachReorderMessage => '点这里后*长按并拖动*卡片\n就能调整顺序';
 
   @override
-  String get cardReviewCoachSaveMessage => '改好后点*保存卡片*\n点了就会*马上发送给Elumi*';
+  String get cardReviewCoachSaveMessage =>
+      '改好后点*发送给Elumi*\n点了就会*马上*出现在Elumi的画面上';
 
   @override
   String get coachHelpLabel => '查看使用方法';
@@ -4447,7 +4469,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineScheduleWeekendOnly => '周末';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => '、';
 
   @override
   String get routineSchedulePaused => '重复已暂停';
@@ -4700,6 +4722,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memoryRuleDelete => '删除';
 
   @override
+  String get routineMemoryDeleteRuleConfirmTitle => '要删除这条规则吗？';
+
+  @override
   String get memoryRuleEdit => '修改';
 
   @override
@@ -4753,11 +4778,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get memoryObsDone => '从下一个日常开始就这样制作';
-
-  @override
-  String memoryObsMore(int count) {
-    return '在AI记忆中再看$count个';
-  }
 
   @override
   String memoryAppliedPill(int count) {

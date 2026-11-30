@@ -133,7 +133,8 @@ class _RoutineReminderSheetState extends ConsumerState<RoutineReminderSheet> {
               ),
             ],
           ),
-          SizedBox(height: space.lg.h),
+          // 본문 > 아래 버튼: 시트 표준 40
+          SizedBox(height: ElumSheetFrame.bodyToButton.h),
           ElumButton(
             key: RoutineReminderSheet.saveButtonKey,
             label: _existing == null

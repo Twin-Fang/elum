@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/elum_error_code_text.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 
 /// 일과 만들기 로딩이 실패했을 때의 본문: 그림, 제목, 설명, 에러 코드를 가운데 한 묶음으로
@@ -53,12 +54,10 @@ class RoutineFailureBody extends StatelessWidget {
               textAlign: TextAlign.center,
               style: typo.promptBody.copyWith(color: colors.promptMuted),
             ),
-            if (errorCode != null) ...[
+            // 에러 코드: 앱 공통 작은 회색 한 줄
+            if (errorCode case final errorCode?) ...[
               SizedBox(height: space.md),
-              Text(
-                errorCode!,
-                style: typo.promptBody.copyWith(color: colors.promptMuted),
-              ),
+              ElumErrorCodeText(errorCode),
             ],
           ],
         ),

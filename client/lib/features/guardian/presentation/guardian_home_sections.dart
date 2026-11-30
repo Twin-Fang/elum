@@ -11,14 +11,13 @@ import '../../../shared/models/routine.dart';
 import '../domain/guide_tip.dart';
 import 'widgets/elumi_today_progress_pill.dart';
 import 'widgets/guide_tip_card.dart';
-import 'widgets/home_next_step_card.dart';
 import 'widgets/home_streak_chip.dart';
 import 'widgets/past_routine_section.dart';
 import 'widgets/routine_summary_tile.dart';
 import 'widgets/today_routine_section.dart';
 
-/// 보호자 홈 본문 칸: 연속 기록 > 안내 한 장 (다음에 할 일 또는 가이드 팁) > 알림 한 장 > 오늘 일과 > 지난 일과
-/// 안내 카드는 한 번에 하나 (다음에 할 일 또는 알림 켜기 카드가 있으면 가이드 팁은 숨김). 칸마다 위에서부터 차례로 떠오름
+/// 보호자 홈 본문 칸: 연속 기록 > 안내 한 장 (다음에 할 일 · 알림 카드 중 하나) > 오늘 일과 > 가이드 팁 > 지난 일과
+/// 안내 카드는 한 번에 하나 (다음에 할 일이 있으면 가이드 팁은 숨김). 칸마다 위에서부터 차례로 떠오름
 class GuardianHomeSections extends ConsumerWidget {
   const GuardianHomeSections({
     super.key,
@@ -64,12 +63,7 @@ class GuardianHomeSections extends ConsumerWidget {
         children: revealInOrder([
           // 이룸이 연속 기록 불꽃 (2일 이상일 때만)
           const HomeStreakChip(bottomGap: _streakToNext),
-          // 첫날 흐름 「다음에 할 일」 한 장 (첫 완료 뒤 사라짐)
-          HomeNextStepCard(
-            onCreateRoutine: onCreateRoutine,
-            bottomGap: _cardToSection,
-          ),
-          // 알림 카드 한 번에 하나 (알림 꺼짐 > 크레딧 부족 > 권유 > 자동 보내기 안내, 권유는 하루 1개)
+          // 안내 카드 한 번에 하나 (AI 메모리 질문 > 다음에 할 일 > 크레딧 부족 > 권유 > 자동 보내기 안내, 권유는 하루 1개)
           HomeNoticeSlot(
             onCreateRoutine: onCreateRoutine,
             bottomGap: _cardToSection,

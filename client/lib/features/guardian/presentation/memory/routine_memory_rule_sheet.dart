@@ -5,6 +5,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_secondary_button.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
 import '../../domain/routine_memory.dart';
 import 'routine_memory_labels.dart';
@@ -79,11 +80,10 @@ class _MemoryRuleSheet extends StatelessWidget {
                 SizedBox(width: space.xs.w),
               ],
               Expanded(
-                child: ElumButton(
+                // 지우기는 보조 버튼 (주 동작과 같은 무게로 두지 않음, 누르면 확인 팝업)
+                child: ElumSecondaryButton(
                   label: l10n.memoryRuleDelete,
-                  backgroundColor: colors.dialogNeutral,
-                  labelColor: colors.dangerText,
-                  onPressed: () => Navigator.of(context).pop(MemoryRuleSheetAction.delete),
+                  onTap: () => Navigator.of(context).pop(MemoryRuleSheetAction.delete),
                 ),
               ),
             ],
