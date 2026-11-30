@@ -10,7 +10,7 @@ import '../../../../core/widgets/pro_badge.dart';
 
 /// 도구 버튼 3~4개 — `순서 바꾸기` · `카드 고치기` · `카드 추가` (시안 1173:5574) · `예약` (#1439, 보일 때만)
 ///
-/// 순서 바꾸기 모드: 첫 버튼이 눌린 색 + `완료`, 다시 누르면 모드를 마침
+/// 순서 바꾸기 모드: 첫 버튼이 눌린 색, 다시 누르면 모드를 마침 (아래 `완료` 버튼과 같은 일)
 /// 나머지 도구는 그대로 눌림 (모드를 마치고 그 도구 실행은 부르는 쪽, 흐린 막다른 버튼 없음 #1569)
 class CardReviewToolRow extends StatelessWidget {
   const CardReviewToolRow({
@@ -43,7 +43,7 @@ class CardReviewToolRow extends StatelessWidget {
   final bool reorderMode;
   final VoidCallback onReorder;
 
-  /// 모드 안에서 눌린 `완료` 를 다시 눌렀을 때
+  /// 모드 안에서 눌린 `순서 바꾸기` 를 다시 눌렀을 때
   final VoidCallback onFinishReorder;
   final VoidCallback onEdit;
   final VoidCallback onAdd;
@@ -111,9 +111,8 @@ class CardReviewToolRow extends StatelessWidget {
         width: width,
         height: height,
         face: CardReviewToolFace(
-          // 모드 중에는 `완료` + 체크 (켜진 상태와 나가는 길을 한 버튼에)
-          icon: reorderMode ? AppAssets.iconCheck : AppAssets.iconInterlining,
-          label: reorderMode ? context.l10n.cardReviewReorderDone : context.l10n.cardReviewToolReorder,
+          icon: AppAssets.iconInterlining,
+          label: context.l10n.cardReviewToolReorder,
           isPressed: reorderMode,
           isLarge: isLarge,
         ),

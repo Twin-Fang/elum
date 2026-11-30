@@ -44,6 +44,7 @@ import '../../../core/router/routes.dart';
 import '../../notification/application/push_permission_prompt.dart';
 import '../../../core/theme/card_layout.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_toast.dart';
 import 'widgets/routine_sent_toast.dart';
 import '../application/first_send_celebration.dart';
@@ -527,6 +528,8 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
                 // 보상 줄 끝 633 → 도구 버튼 654
                 SizedBox(height: 21.h),
                 toolRow,
+                // 하단 버튼 띠 위 흐림(16)에 도구 버튼 아랫부분이 가리지 않게
+                SizedBox(height: ElumScaffold.bottomFadeHeight.h),
               ],
             ),
     );
