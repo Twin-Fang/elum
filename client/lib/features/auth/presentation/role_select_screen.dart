@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_header.dart';
@@ -53,7 +54,7 @@ class _RoleSelectScreenState extends ConsumerState<RoleSelectScreen> {
 
   void _onNextWithoutChoice() {
     setState(() => _missingChoiceCount++);
-    showElumToast(context, context.l10n.onboardingChooseOneToast);
+    showElumToast(context, context.l10n.onboardingChooseOneToast, state: ElumStateKind.info);
   }
 
   Future<void> _submit() async {

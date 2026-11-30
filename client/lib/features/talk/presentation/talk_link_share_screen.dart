@@ -9,6 +9,7 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/action_card.dart';
@@ -168,6 +169,7 @@ class _TalkLinkShareScreenState extends ConsumerState<TalkLinkShareScreen> {
                             : () => showElumToast(
                                 context,
                                 context.l10n.talkShareMissingPhotoChoice,
+                                state: ElumStateKind.info,
                               ),
                       ),
                     ),

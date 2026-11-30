@@ -7,6 +7,7 @@ import '../../features/talk/domain/talk_post_link.dart';
 import '../analytics/analytics_screen_tracker.dart';
 import '../config/app_config.dart';
 import '../logger/app_log_route_observer.dart';
+import '../widgets/elum_top_route_observer.dart';
 import '../l10n/l10n_context.dart';
 import 'route_redirect.dart';
 import 'routes.dart';
@@ -76,7 +77,8 @@ GoRouter createRouter({
   router = GoRouter(
     initialLocation: Routes.splash,
     // 화면 이동을 첨부 기록에 남긴다. 라우터마다 새로 만든다 — 관찰자는 하나의 네비게이터에 붙는다.
-    observers: [AppLogRouteObserver()],
+    // 맨 위 라우트 관찰: 시트 위 토스트를 맨 위 층에 띄울지 판단 (#1602)
+    observers: [AppLogRouteObserver(), ElumTopRouteObserver()],
     redirect: (context, state) {
       // 초대 링크는 다른 가드보다 먼저 본다. 주소가 우리 라우트가 아니라 아래 규칙이 그대로 두면
       // 오류 화면이 된다.

@@ -9,6 +9,7 @@ import '../theme/app_motion.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_reveal.dart';
 import 'elum_bottom_sheet.dart';
+import 'elum_overlay_toast.dart';
 import 'pro_badge.dart';
 
 /// 시트 공통 틀 (시안 1759:9649 · 1869:8838): 제목 > 설명 > 본문, 키보드가 올라와도 남은 높이 안에서 스크롤
@@ -167,14 +168,17 @@ class ElumSheetFrame extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        space.md.w,
-                        0,
-                        space.md.w,
-                        bottomGap.h + media.padding.bottom,
+                    // 맨 위 층 토스트는 이 띠 위에 뜬다 (주 버튼을 덮지 않게 · #1602)
+                    ElumOverlayToastAvoidArea(
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          space.md.w,
+                          0,
+                          space.md.w,
+                          bottomGap.h + media.padding.bottom,
+                        ),
+                        child: footer,
                       ),
-                      child: footer,
                     ),
                   ],
                 ),

@@ -1,11 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../layout/layout_context_ext.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
+import 'elum_overlay_toast.dart';
 import 'elum_shell_toast_scope.dart';
 import 'elum_state_icon.dart';
+import 'elum_top_route_observer.dart';
 import 'min_tap_target.dart';
 
 /// 저장·변경 뒤 토스트 (앱 토스트는 모두 여기): 판 색·글자·모서리는 테마, 안쪽 배치만 여기
@@ -42,44 +46,118 @@ void showElumToastOn(
     debugPrint('[화면] 토스트를 띄울 자리가 없어 건너뜀: $message');
     return;
   }
+  void showToastNow() => _showToastOnResolvedPlace(
+    requestedMessenger,
+    message,
+    actionLabel: actionLabel,
+    onAction: onAction,
+    picture: picture,
+    state: state,
+  );
+  // 시트가 맨 위면 자리 판단을 한 박자 미룸: `토스트 > 닫기` 순서로 부르면 닫힌 뒤 화면 기준으로 (#1602)
+  if (ElumTopRouteObserver.isPopupRouteOnTop) {
+    scheduleMicrotask(showToastNow);
+    return;
+  }
+  showToastNow();
+}
+
+/// 띄울 자리 확정 > 띄움: 시트·팝업이 맨 위 > 맨 위 층, 그 외 > 칸·화면 알림 자리
+void _showToastOnResolvedPlace(
+  ScaffoldMessengerState requestedMessenger,
+  String message, {
+  required String? actionLabel,
+  required VoidCallback? onAction,
+  required Widget? picture,
+  required ElumStateKind state,
+}) {
+  if (!requestedMessenger.mounted) {
+    debugPrint('[화면] 토스트 자리가 사라져 건너뜀: $message');
+    return;
+  }
+  // 시트·팝업이 맨 위면 칸·화면 알림 자리가 그 뒤에 가려진다 > 맨 위 층에 띄움 (#1602)
+  final rootOverlay = ElumTopRouteObserver.rootOverlay;
+  if (ElumTopRouteObserver.isPopupRouteOnTop && rootOverlay != null) {
+    requestedMessenger.hideCurrentSnackBar();
+    ElumOverlayToast.show(
+      rootOverlay,
+      _buildToastSnackBar(
+        layoutContext: rootOverlay.context,
+        message: message,
+        actionLabel: actionLabel,
+        onAction: onAction,
+        picture: picture,
+        state: state,
+        onActionPressed: ElumOverlayToast.dismiss,
+        // 오버레이 판은 밀어서 치우면 Dismissible 이 트리에 남아 오류 > 밀기 끔 (시간 지나면 사라짐)
+        isSwipeDismissible: false,
+      ),
+    );
+    return;
+  }
+  ElumOverlayToast.dismiss();
   // 띄울 자리 확정 (루트 자리에 남은 앞 토스트는 하단 바 위에 겹쳐 남으므로 함께 지움)
   final messenger = resolveToastMessenger(requestedMessenger);
   if (!identical(messenger, requestedMessenger)) {
     requestedMessenger.hideCurrentSnackBar();
   }
   // 앞 알림을 지운다. 그대로 두면 연달아 누를 때 4초씩 줄 서서 뒤늦게 뜬다.
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      _buildToastSnackBar(
+        layoutContext: messenger.context,
+        message: message,
+        actionLabel: actionLabel,
+        onAction: onAction,
+        picture: picture,
+        state: state,
+        onActionPressed: messenger.hideCurrentSnackBar,
+        isSwipeDismissible: true,
+      ),
+    );
+}
+
+/// 토스트 판 1장 (칸 알림 자리·맨 위 층 공통): 그림 + 문구 (+ 누르는 글자), 떠 있는 시간
+SnackBar _buildToastSnackBar({
+  required BuildContext layoutContext,
+  required String message,
+  required String? actionLabel,
+  required VoidCallback? onAction,
+  required Widget? picture,
+  required ElumStateKind state,
+  required VoidCallback onActionPressed,
+  required bool isSwipeDismissible,
+}) {
   // 큰 화면(태블릿)에서는 전폭으로 늘리지 않고 폭 상한으로 가운데에 둔다. 폰은 지금 그대로
-  final metrics = messenger.context.layoutMetrics;
+  final metrics = layoutContext.layoutMetrics;
   final maxWidth = metrics.isScaleOverridden
       ? metrics.layout.sheetMaxWidth * metrics.scale
       : null;
   final hasAction = actionLabel != null && onAction != null;
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        content: _ToastContent(
-          leading: picture == null
-              ? ElumStateIcon.tile(kind: state, isPoppingIn: true)
-              : _ToastPicture(picture: picture),
-          message: message,
-          // 누르는 글자: 문구와 같은 크기 (SnackBarAction 은 버튼 글꼴 22 굵게라 시끄러움)
-          action: hasAction
-              ? _ToastAction(
-                  label: actionLabel,
-                  onTap: () {
-                    messenger.hideCurrentSnackBar();
-                    onAction();
-                  },
-                )
-              : null,
-        ),
-        width: maxWidth,
-        // 액션이 있으면 Flutter 가 기본으로 안 사라지게(persist) 두므로 끄고, 누를 시간만 조금 더 준다
-        persist: hasAction ? false : null,
-        duration: hasAction ? _actionToastDuration : _plainToastDuration,
-      ),
-    );
+  return SnackBar(
+    content: _ToastContent(
+      leading: picture == null
+          ? ElumStateIcon.tile(kind: state, isPoppingIn: true)
+          : _ToastPicture(picture: picture),
+      message: message,
+      // 누르는 글자: 문구와 같은 크기 (SnackBarAction 은 버튼 글꼴 22 굵게라 시끄러움)
+      action: hasAction
+          ? _ToastAction(
+              label: actionLabel,
+              onTap: () {
+                onActionPressed();
+                onAction();
+              },
+            )
+          : null,
+    ),
+    width: maxWidth,
+    dismissDirection: isSwipeDismissible ? null : DismissDirection.none,
+    // 액션이 있으면 Flutter 가 기본으로 안 사라지게(persist) 두므로 끄고, 누를 시간만 조금 더 준다
+    persist: hasAction ? false : null,
+    duration: hasAction ? _actionToastDuration : _plainToastDuration,
+  );
 }
 
 // 토스트가 떠 있는 시간: 액션 없음은 Flutter 기본값 그대로, 액션 있음은 누를 시간을 더 준다
