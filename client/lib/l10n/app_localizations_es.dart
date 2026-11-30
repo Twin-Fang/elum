@@ -1314,6 +1314,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rewardSaveFailedFallback => 'Inténtalo de nuevo en un momento';
 
   @override
+  String get rewardRemoveLabel => 'Quitar premio';
+
+  @override
+  String get rewardRemoveConfirmTitle => '¿Quitar el premio?';
+
+  @override
+  String get rewardRemoveConfirmAction => 'Quitar';
+
+  @override
+  String get rewardRemovedToast => 'Premio quitado';
+
+  @override
+  String get rewardRemoveFailedTitle => 'No se pudo quitar el premio';
+
+  @override
   String get rewardWhyTitle => '¿Por qué una recompensa?';
 
   @override

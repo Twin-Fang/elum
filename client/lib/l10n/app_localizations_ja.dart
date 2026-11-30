@@ -1198,6 +1198,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rewardSaveFailedFallback => 'しばらくしてからもう一度お試しください';
 
   @override
+  String get rewardRemoveLabel => 'ごほうびをなくす';
+
+  @override
+  String get rewardRemoveConfirmTitle => 'ごほうびをなくしますか？';
+
+  @override
+  String get rewardRemoveConfirmAction => 'なくす';
+
+  @override
+  String get rewardRemovedToast => 'ごほうびをなくしました';
+
+  @override
+  String get rewardRemoveFailedTitle => 'ごほうびをなくせませんでした';
+
+  @override
   String get rewardWhyTitle => 'ごほうびはなぜ必要ですか？';
 
   @override

@@ -26,6 +26,7 @@ class SettingsTile extends StatelessWidget {
     this.destructive = false,
     this.valueText,
     this.showChevronWithValue = false,
+    this.shouldShowChevron = true,
     this.loading = false,
     this.isInCard = true,
     this.shouldShowProBadge = false,
@@ -47,6 +48,9 @@ class SettingsTile extends StatelessWidget {
   /// 값을 보여주면서 **들어갈 화면도 있는** 줄이면 true — 값 옆에 화살표를 함께 그린다.
   /// (`그림 방식  만화 ›`) 기본 false 라 앱 정보처럼 값만 보여주는 기존 줄은 그대로다.
   final bool showChevronWithValue;
+
+  /// 값이 없을 때 `>` 를 그리는가. 누르면 화면이 넘어가지 않고 팝업만 뜨는 줄(`보상 없애기`)은 false
+  final bool shouldShowChevron;
 
   /// 되돌릴 수 없는 항목. 색으로 구분해 실수로 누르는 것을 줄인다.
   final bool destructive;
@@ -187,7 +191,7 @@ class SettingsTile extends StatelessWidget {
                   constraints: BoxConstraints(maxWidth: 140.w),
                   child: buildValueText(TextAlign.right),
                 ),
-              if (value == null || showChevronWithValue) ...[
+              if (shouldShowChevron && (value == null || showChevronWithValue)) ...[
                 if (value != null && !isValueBelowLabel)
                   SizedBox(width: (isInCard ? cardValueGap : 4).w),
                 chevron,

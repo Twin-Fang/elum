@@ -2186,6 +2186,36 @@ abstract class AppLocalizations {
   /// **'잠시 후 다시 시도해주세요'**
   String get rewardSaveFailedFallback;
 
+  /// 보상 고치기 화면 맨 아래 위험 줄: 정해 둔 보상을 없앤다
+  ///
+  /// In ko, this message translates to:
+  /// **'보상 없애기'**
+  String get rewardRemoveLabel;
+
+  /// 보상 없애기 확인 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'보상을 없앨까요?'**
+  String get rewardRemoveConfirmTitle;
+
+  /// 보상 없애기 확인 팝업의 확인 버튼 (붉은색)
+  ///
+  /// In ko, this message translates to:
+  /// **'없애기'**
+  String get rewardRemoveConfirmAction;
+
+  /// 보상을 없앤 뒤 뜨는 토스트
+  ///
+  /// In ko, this message translates to:
+  /// **'보상을 없앴어요'**
+  String get rewardRemovedToast;
+
+  /// 보상 없애기 저장 실패 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'보상을 없애지 못했어요'**
+  String get rewardRemoveFailedTitle;
+
   /// 보상 설명 팝업 제목이자 도움말 버튼 이름
   ///
   /// In ko, this message translates to:

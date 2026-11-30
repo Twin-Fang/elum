@@ -1074,6 +1074,21 @@
   "rewardSaveFailedFallback": "잠시 후 다시 시도해주세요",
   "@rewardSaveFailedFallback": { "description": "보상 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
+  "rewardRemoveLabel": "보상 없애기",
+  "@rewardRemoveLabel": { "description": "보상 고치기 화면 맨 아래 위험 줄: 정해 둔 보상을 없앤다" },
+
+  "rewardRemoveConfirmTitle": "보상을 없앨까요?",
+  "@rewardRemoveConfirmTitle": { "description": "보상 없애기 확인 팝업 제목" },
+
+  "rewardRemoveConfirmAction": "없애기",
+  "@rewardRemoveConfirmAction": { "description": "보상 없애기 확인 팝업의 확인 버튼 (붉은색)" },
+
+  "rewardRemovedToast": "보상을 없앴어요",
+  "@rewardRemovedToast": { "description": "보상을 없앤 뒤 뜨는 토스트" },
+
+  "rewardRemoveFailedTitle": "보상을 없애지 못했어요",
+  "@rewardRemoveFailedTitle": { "description": "보상 없애기 저장 실패 팝업 제목" },
+
   "rewardWhyTitle": "보상이 왜 필요한가요?",
   "@rewardWhyTitle": { "description": "보상 설명 팝업 제목이자 도움말 버튼 이름" },
   "rewardWhyDescription": "일과를 마치면 좋은 일이 생긴다는 걸 알면 다음에도 해내고 싶어져요",
