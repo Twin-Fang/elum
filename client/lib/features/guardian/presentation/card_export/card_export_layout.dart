@@ -3,12 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/layout/layout_context_ext.dart';
 import '../../../../core/layout/window_size_class.dart';
+import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 
 /// 카드 저장 화면 틀: 옵션을 바꾸는 동안 미리 보기가 늘 보이게
 ///
-/// 폰·세로 태블릿: 위 미리 보기 고정 + 아래 옵션만 스크롤 / 가로 태블릿: 왼쪽 미리 보기 + 오른쪽 옵션 스크롤
+/// 폰·세로 태블릿: 위 미리 보기 고정 + 아래 옵션만 스크롤 (옵션이 짧으면 남는 높이를 미리 보기가 씀) / 가로 태블릿: 왼쪽 미리 보기 + 오른쪽 옵션 스크롤
 class CardExportLayout extends StatelessWidget {
   const CardExportLayout({super.key, required this.preview, required this.options});
 
@@ -18,7 +19,7 @@ class CardExportLayout extends StatelessWidget {
   /// 화면 좌우 여백 (설정 계열 하위 화면과 같음)
   static const horizontalPadding = 16.0;
 
-  /// 위 미리 보기 높이: 본문 높이 대비 (폰 · 세로 태블릿), 최소 높이
+  /// 위 미리 보기 기본 높이: 본문 높이 대비 (폰 · 세로 태블릿), 최소 높이. 옵션이 길 때 지키는 높이
   static const _phonePreviewHeightFactor = 0.42;
   static const _tabletPreviewHeightFactor = 0.5;
   static const _minPreviewHeight = 200.0;
@@ -52,16 +53,25 @@ class CardExportLayout extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final previewHeight = (constraints.maxHeight * previewHeightFactor).clamp(_minPreviewHeight.h, constraints.maxHeight);
+        // 옵션 칸 최대 높이: 기본 미리 보기 높이를 뺀 나머지 (넘으면 스크롤). 짧으면 남는 높이가 미리 보기로 감
+        final optionsMaxHeight = (constraints.maxHeight - topGap - previewHeight - _previewToOptions.h).clamp(0.0, constraints.maxHeight);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(height: topGap),
-            SizedBox(height: previewHeight, child: preview),
+            Expanded(child: preview),
             SizedBox(height: _previewToOptions.h),
-            Expanded(
-              child: Center(
+            // heightFactor 1: 옵션 높이만큼만 차지 (Center 는 최대 높이를 다 먹음)
+            // 옵션 줄이 늘고 줄 때 미리 보기가 튀지 않게 높이 변화를 부드럽게 (동작 줄이기면 바로)
+            Align(
+              alignment: Alignment.topCenter,
+              heightFactor: 1,
+              child: AnimatedSize(
+                duration: AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast,
+                curve: AppMotion.standard,
+                alignment: Alignment.topCenter,
                 child: ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: layout.contentColumnMaxWidth.w),
+                  constraints: BoxConstraints(maxWidth: layout.contentColumnMaxWidth.w, maxHeight: optionsMaxHeight),
                   child: _optionsScroll(context),
                 ),
               ),

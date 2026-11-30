@@ -21,6 +21,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get commonCancel => '取消';
 
   @override
+  String get commonSave => '保存';
+
+  @override
   String get commonClose => '关闭';
 
   @override
@@ -2128,6 +2131,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myCreditTitle => '我的积分';
+
+  @override
+  String get myCreditRecentLabel => '最近使用';
 
   @override
   String get myCreditKindPeriodicWeek => '每周';

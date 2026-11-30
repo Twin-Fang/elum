@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderOrFamily;
 
 import '../../../app/dio_provider.dart';
 import '../../../core/state/refresh_joining_in_flight.dart';
@@ -82,25 +83,21 @@ final shouldShowHomeAdsProvider = Provider<bool>((ref) {
   return today.length + past.length >= minimumRoutineCountForHomeAds;
 });
 
-/// 일과 목록을 **세 개 다** 다시 받는다.
-///
-/// 목록이 넷으로 나뉘어 산다 — 일과관리 원본([routineLibraryProvider]) · 오늘([todayRoutinesProvider]) · 지난
-/// ([pastRoutinesProvider]) · 전체([myRoutinesProvider], 임시저장이 여기서
-/// 걸러 쓴다). 하나를 바꾸면 나머지도 달라질 수 있다. 일과를 지우면 오늘에서도
-/// 빠지고 전체에서도 빠진다.
-///
-/// **한쪽만 무효화하면 화면마다 다른 것을 보게 된다.**
-/// 부르는 쪽이 매번 넷을 기억하지 않도록 한 곳에 묶는다.
+/// 일과 목록 여섯 개 무효화: 일과관리 원본 · 오늘 · 지난 · 전체(임시저장이 여기서 걸러 씀) · 묶음 · 주간 계획
+/// 한쪽만 무효화하면 화면마다 다른 목록을 보게 되어 WidgetRef · ProviderContainer · Ref 확장이 이 함수 하나를 부름
+void _invalidateRoutineLists(void Function(ProviderOrFamily provider) invalidate) {
+  invalidate(todayRoutinesProvider);
+  invalidate(pastRoutinesProvider);
+  invalidate(myRoutinesProvider);
+  invalidate(routineLibraryProvider);
+  invalidate(routineGroupsProvider);
+  // 이룸이를 바꾸거나 일과가 바뀌면 주간 계획도 다시
+  invalidate(routineSchedulePlanProvider);
+}
+
+/// 일과 목록을 **전부** 다시 받는다 (화면 안).
 extension RoutineListRefresh on WidgetRef {
-  void refreshRoutines() {
-    invalidate(todayRoutinesProvider);
-    invalidate(pastRoutinesProvider);
-    invalidate(myRoutinesProvider);
-    invalidate(routineLibraryProvider);
-    invalidate(routineGroupsProvider);
-    // 이룸이를 바꾸거나 일과가 바뀌면 주간 계획도 다시 (#782)
-    invalidate(routineSchedulePlanProvider);
-  }
+  void refreshRoutines() => _invalidateRoutineLists(invalidate);
 }
 
 /// 홈 당겨서 새로고침: 화면에 보이는 목록만 다시 받기 (주기 갱신과 겹치면 요청 1번, 실패면 던짐)
@@ -120,28 +117,12 @@ extension HomeRoutinesPullRefresh on WidgetRef {
 
 /// 화면을 떠난 뒤(위젯이 사라진 뒤)에 부를 때 쓰는 같은 것 — 컨테이너를 붙잡아 둔다.
 extension RoutineListRefreshContainer on ProviderContainer {
-  void refreshRoutines() {
-    invalidate(todayRoutinesProvider);
-    invalidate(pastRoutinesProvider);
-    invalidate(myRoutinesProvider);
-    invalidate(routineLibraryProvider);
-    invalidate(routineGroupsProvider);
-    // 이룸이를 바꾸거나 일과가 바뀌면 주간 계획도 다시 (#782)
-    invalidate(routineSchedulePlanProvider);
-  }
+  void refreshRoutines() => _invalidateRoutineLists(invalidate);
 }
 
 /// notifier 쪽에서 쓰는 같은 것.
 extension RoutineListRefreshRef on Ref {
-  void refreshRoutines() {
-    invalidate(todayRoutinesProvider);
-    invalidate(pastRoutinesProvider);
-    invalidate(myRoutinesProvider);
-    invalidate(routineLibraryProvider);
-    invalidate(routineGroupsProvider);
-    // 이룸이를 바꾸거나 일과가 바뀌면 주간 계획도 다시 (#782)
-    invalidate(routineSchedulePlanProvider);
-  }
+  void refreshRoutines() => _invalidateRoutineLists(invalidate);
 }
 
 final routineLibraryApiProvider = Provider<RoutineLibraryApi>(
