@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/layout/app_text_scale.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
@@ -10,6 +11,7 @@ import '../../../../core/widgets/pro_upsell_button.dart';
 /// 카드 저장 아래 버튼 한 줄 (ElumScaffold 하단 띠 안): 보조 1 + 주 2, 높이는 주 버튼
 ///
 /// 평소: `공유하기` + `다운로드 (N장)`. Free 가 잠긴 값을 미리 보는 중: `되돌리기` + Pro 버튼
+/// 큰 글자: 위 주 버튼 · 아래 보조 버튼 전체 폭 (좁은 칸에서 글이 꺾이지 않게, #1591)
 class CardExportActionBar extends StatelessWidget {
   const CardExportActionBar({
     super.key,
@@ -73,7 +75,15 @@ class CardExportActionBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final space = context.space;
-    // 두 버튼 같은 높이 (주 버튼 66, 큰 글자면 함께 늘어남)
+    final secondaryButton = ElumSecondaryButton(key: secondaryKey, label: secondaryLabel, onTap: onSecondaryTap);
+    if (AppTextScale.isLargeTextOf(context)) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [primary, SizedBox(height: space.xs.h), secondaryButton],
+      );
+    }
+    // 두 버튼 같은 높이 (주 버튼 66)
     return ConstrainedBox(
       constraints: BoxConstraints(minHeight: space.buttonH.h),
       child: IntrinsicHeight(
@@ -82,7 +92,7 @@ class CardExportActionBar extends StatelessWidget {
           children: [
             Expanded(
               flex: _secondaryFlex,
-              child: ElumSecondaryButton(key: secondaryKey, label: secondaryLabel, onTap: onSecondaryTap),
+              child: secondaryButton,
             ),
             SizedBox(width: space.xs.w),
             Expanded(flex: _primaryFlex, child: primary),
