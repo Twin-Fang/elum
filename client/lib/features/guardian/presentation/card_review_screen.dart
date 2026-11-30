@@ -467,12 +467,16 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
     return RoutineFlowScaffold(
       // 순서 바꾸는 중에는 나가도 잃을 것이 없다 — 뒤로는 모드만 마친다(바꾼 순서 그대로).
       // 그 밖에는 카드를 만든 순간 서버에 임시저장으로 남는다 — 나가도 날아가지 않는다.
-      // 홈에서 편집하러 온 이미 저장한 일과는 뺀 카드만 저장하기를 기다린다.
+      // 홈에서 편집하러 온 이미 저장한 일과는 뺀 카드·바꾼 순서가 저장하기를 기다린다.
       leave: _reorderMode
           ? null
           : routine?.status == 'PENDING_REVIEW'
           ? RoutineLeave.draft
-          : RoutineLeave.edit,
+          // 뺀 카드나 바꾼 순서가 있을 때만 묻는다 (순서만 바꿨으면 그 말만)
+          : RoutineLeave.ofEditing(
+              hasRemovedCard: notifier.pendingRemovedStepIds.isNotEmpty,
+              hasChangedOrder: notifier.hasPendingOrderChange,
+            ),
       // 뒤로도 흐름을 떠난다 — 홈과 같이 묻고, 나가면 흐름을 연 화면(홈·임시저장)으로
       // 간다. 카드를 만든 뒤 흐름 안으로 되돌아가면 앞 화면들이 `남지 않아요` 라고
       // 사실과 다르게 말하고, 거기서 바꾼 보상·답은 다시 만들지 않아 버려진다.

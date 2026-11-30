@@ -50,6 +50,9 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
   /// 순서를 바꿨다 되돌려도 true 로 남을 수 있다 — 한 번 더 보내는 것뿐이라 해가 없다.
   var _orderDirty = false;
 
+  /// 바꾼 순서가 아직 서버에 안 갔는가 (나갈 때 잃는다고 알릴지 정함)
+  bool get hasPendingOrderChange => _orderDirty;
+
   /// 다른 일과를 열거나 흐름을 초기화할 때 이전 일과의 미반영 편집을 버린다.
   void clearPendingStepChanges() {
     _removedStepIds.clear();

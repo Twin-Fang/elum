@@ -230,6 +230,14 @@ class _CardEditSheetState extends State<CardEditSheet>
     final l10n = context.l10n;
     return ElumSheetFrame(
       title: _isAdd ? l10n.cardEditAddTitle : l10n.cardEditTitle,
+      // 버튼은 고정 영역: 키보드가 열려도 입력칸만 스크롤되고 버튼은 키보드 위에 남음
+      footer: ElumButton(
+        label: _isAdd ? l10n.cardEditAddAction : l10n.cardEditDoneAction,
+        onPressed: _canSave ? _save : null,
+        // 꺼진 버튼도 누르면 빈 칸을 알려 줌 (버튼은 꺼짐 모양 그대로)
+        onPressedWhileDisabled: _pointToEmptyField,
+        loading: busy,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -262,14 +270,8 @@ class _CardEditSheetState extends State<CardEditSheet>
             ),
           ),
           if (_isAdd) ..._addPictureNote(context),
-          SizedBox(height: ElumSheetFrame.bodyToButton.h),
-          // 꺼진 버튼도 누르면 빈 칸을 알려 줌 (버튼은 꺼짐 모양 그대로)
-          ElumButton(
-            label: _isAdd ? l10n.cardEditAddAction : l10n.cardEditDoneAction,
-            onPressed: _canSave ? _save : null,
-            onPressedWhileDisabled: _pointToEmptyField,
-            loading: busy,
-          ),
+          // 칸 > 버튼 간격은 시트 표준 (고정 영역 위 흐림 높이만큼은 틀이 이미 비움)
+          SizedBox(height: (ElumSheetFrame.bodyToButton - ElumSheetFrame.footerFadeHeight).h),
         ],
       ),
     );

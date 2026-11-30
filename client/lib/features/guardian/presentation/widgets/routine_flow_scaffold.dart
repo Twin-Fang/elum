@@ -148,6 +148,11 @@ class RoutineFlowScaffold extends ConsumerWidget {
       WidgetsBinding.instance.addPostFrameCallback((_) => container.refreshRoutines());
       return true;
     }
+    // 대기 중인 편집이 없으면 묻지 않고 나감 (고친 문장이 목록에 보이게 목록은 다시 받음)
+    if (kind == RoutineLeave.editNothingPending) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => container.refreshRoutines());
+      return true;
+    }
     final ok = await confirmLeaveRoutineFlow(context, kind);
     if (ok && kind != RoutineLeave.discard) {
       WidgetsBinding.instance.addPostFrameCallback(
@@ -406,8 +411,25 @@ enum RoutineLeave {
   draft,
 
   /// 이미 저장한 일과를 고치는 중 (홈에서 편집으로 들어온 카드 확인). 문장·보상은
-  /// 고칠 때마다 바로 저장되고, 카드 빼기만 `저장하기`를 눌러야 반영된다.
-  edit;
+  /// 고칠 때마다 바로 저장되고, 카드 빼기·순서 바꾸기만 `저장하기`를 눌러야 반영된다.
+  /// 무엇이 대기 중인지에 따라 넷: 뺀 카드만 · 바꾼 순서만 · 둘 다 · 아무것도 없음 ([ofEditing])
+  editRemovedCards,
+  editChangedOrder,
+  editRemovedCardsAndChangedOrder,
+
+  /// 대기 중인 편집이 없음 — 묻지 않고 나간다. 고친 문장이 목록에 보이게 목록만 다시 받는다
+  editNothingPending;
+
+  /// 저장한 일과를 고치다 나갈 때 날아가는 것 > 팝업 종류
+  static RoutineLeave ofEditing({
+    required bool hasRemovedCard,
+    required bool hasChangedOrder,
+  }) {
+    if (hasRemovedCard && hasChangedOrder) return editRemovedCardsAndChangedOrder;
+    if (hasRemovedCard) return editRemovedCards;
+    if (hasChangedOrder) return editChangedOrder;
+    return editNothingPending;
+  }
 
   /// 제목과 설명. 해요체·능동·긍정형 (CLAUDE.md 말투 규칙 — `사라져요` 대신 무엇이
   /// 남는지·어디서 이어서 하는지를 말한다).
@@ -426,7 +448,23 @@ enum RoutineLeave {
       appL10n.routineLeaveDraftWhenReadyMessage,
     ),
     draft => (appL10n.routineLeaveDraftTitle, appL10n.routineLeaveDraftMessage),
-    edit => (appL10n.routineLeaveEditTitle, appL10n.routineLeaveEditMessage),
+    editRemovedCards => (
+      appL10n.routineLeaveEditTitle,
+      appL10n.routineLeaveEditMessage,
+    ),
+    editChangedOrder => (
+      appL10n.routineLeaveEditTitle,
+      appL10n.routineLeaveEditOrderMessage,
+    ),
+    editRemovedCardsAndChangedOrder => (
+      appL10n.routineLeaveEditTitle,
+      appL10n.routineLeaveEditCardAndOrderMessage,
+    ),
+    // 팝업을 띄우지 않는 종류 (아래 줄은 쓰이지 않는다)
+    editNothingPending => (
+      appL10n.routineLeaveEditTitle,
+      appL10n.routineLeaveEditMessage,
+    ),
   };
 }
 

@@ -1856,6 +1856,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineLeaveEditMessage => '뺀 카드는 저장하기를 눌러야 빠져요';
 
   @override
+  String get routineLeaveEditOrderMessage => '바꾼 순서는 저장하기를 눌러야 반영돼요';
+
+  @override
+  String get routineLeaveEditCardAndOrderMessage =>
+      '뺀 카드와 바꾼 순서는 저장하기를 눌러야 반영돼요';
+
+  @override
   String get routineTileRewardLabel => '완료 시';
 
   @override
@@ -6049,9 +6056,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => '순서를 바꿨어요';
-
-  @override
-  String get onboardingNameRequiredToast => '이룸이를 부를 이름을 적어 주세요';
 
   @override
   String get onboardingChooseOneToast => '하나를 골라 주세요';
