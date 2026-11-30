@@ -33,19 +33,9 @@ enum RoutineTemplateCategory {
     learning => l10n.routineTemplateCategoryLearning,
     feelings => l10n.routineTemplateCategoryFeelings,
   };
-
-  /// 카테고리 > 한 줄 설명
-  String hintOf(AppLocalizations l10n) => switch (this) {
-    selfCare => l10n.routineTemplateCategorySelfCareHint,
-    dailyFlow => l10n.routineTemplateCategoryDailyFlowHint,
-    household => l10n.routineTemplateCategoryHouseholdHint,
-    community => l10n.routineTemplateCategoryCommunityHint,
-    learning => l10n.routineTemplateCategoryLearningHint,
-    feelings => l10n.routineTemplateCategoryFeelingsHint,
-  };
 }
 
-/// 예시 일과 1건: 이름(목록) · 문장(입력칸) · 처음 쓰는 보호자 추천 여부
+/// 예시 일과 1건: 이름(목록) · 문장(입력칸) · 쉬운 일과 여부(목록 앞쪽 정렬)
 ///
 /// 문구는 휴대폰 언어로 부를 때마다 만든다 (`app_ko.arb` 가 원본).
 @immutable
@@ -66,7 +56,7 @@ class RoutineTemplate {
   /// 유니코드 이모지
   final String icon;
 
-  /// 처음 해 보기 좋은 짧은 일과 (실증 1차: 초심자용과 숙련자용을 나눠 달라)
+  /// 처음 해 보기 좋은 짧은 일과: 목록 앞쪽에 둠 (실증 1차: 초심자용과 숙련자용을 나눠 달라, 딱지는 없음 #1569)
   final bool isBeginnerFriendly;
 
   final String Function(AppLocalizations) _text;

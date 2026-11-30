@@ -1368,7 +1368,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardImageMissingAfterCreateToast =>
-      '没能生成图片的卡片已放入默认图片。可以在“修改这张卡片”里画AI图片';
+      '没能生成图片的卡片已放入默认图片。可以在“修改卡片”里画AI图片';
 
   @override
   String get cardReviewReorderDone => '完成';
@@ -1387,12 +1387,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get routineInputGuideTitle => '填写小贴士';
-
-  @override
-  String get routineInputExampleReplaced => '已替换为示例';
-
-  @override
-  String get commonUndo => '撤销';
 
   @override
   String get routineInputPrivacyNotice => '请不要填写姓名、学校、医院、诊断名称等个人信息';
@@ -1608,7 +1602,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardReviewReorderTitle => '调整卡片顺序';
 
   @override
-  String get cardReviewReorderCancel => '取消调整顺序';
+  String get cardReviewReorderCancel => '完成排序';
 
   @override
   String get cardReviewEmptyTitle => '没有做好的卡片';
@@ -2340,47 +2334,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineTemplateSheetTitle => '示例日常';
 
   @override
-  String get routineTemplateSheetBody => '选好后会填进输入框。按Elumi的情况修改后再发送';
-
-  @override
-  String get routineTemplateBeginnerBadge => '第一次推荐';
-
-  @override
   String get routineTemplateCategorySelfCare => '生活习惯';
-
-  @override
-  String get routineTemplateCategorySelfCareHint => '刷牙 · 洗脸 · 穿衣';
 
   @override
   String get routineTemplateCategoryDailyFlow => '一天的顺序';
 
   @override
-  String get routineTemplateCategoryDailyFlowHint =>
-      '早上准备 · 放学后 · 睡前 (按顺序做几件事)';
-
-  @override
   String get routineTemplateCategoryHousehold => '家务';
-
-  @override
-  String get routineTemplateCategoryHouseholdHint => '整理房间 · 收碗 · 叠衣服';
 
   @override
   String get routineTemplateCategoryCommunity => '外出活动';
 
   @override
-  String get routineTemplateCategoryCommunityHint => '坐公交 · 买东西 · 去医院';
-
-  @override
   String get routineTemplateCategoryLearning => '学习';
 
   @override
-  String get routineTemplateCategoryLearningHint => '开始写作业 · 写名字 · 读书';
-
-  @override
-  String get routineTemplateCategoryFeelings => '情绪·关系';
-
-  @override
-  String get routineTemplateCategoryFeelingsHint => '情绪卡片 · 打招呼 · 等待轮到自己';
+  String get routineTemplateCategoryFeelings => '情绪与关系';
 
   @override
   String get routineTemplateBrushTeethText => '刷牙';
@@ -5986,6 +5955,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingDeviceUsageThisConfirmAction => '打开Elumi页面';
+
+  @override
+  String get routineInputReplaceWithExampleTitle => '要用示例替换已写的内容吗？';
+
+  @override
+  String get routineInputReplaceWithExampleAction => '替换';
+
+  @override
+  String get cardReviewReorderChangedToast => '已调整顺序';
 
   @override
   String get onboardingNameRequiredToast => '请输入Elumi的称呼';

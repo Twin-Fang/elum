@@ -11,8 +11,7 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_state_icon.dart';
-import '../../../core/widgets/elum_toast.dart';
+import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/keep_visible_while_typing.dart';
 import '../../../core/widgets/min_tap_target.dart';
 import '../application/routine_notifier.dart';
@@ -85,24 +84,39 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
   }
 
   /// 예시 일과 시트 > 고른 문장으로 입력칸 채우기
-  /// 적어 둔 글이 있었으면 토스트 `되돌리기`로 원래 글 복원 (말없이 덮어쓰지 않음, #1456)
+  /// 직접 적은 글이 있으면 바꿀지 한 번 묻기 (비었거나 고른 예시 그대로면 묻지 않음)
   Future<void> _openTemplates() async {
     dismissKeyboard();
     final template = await RoutineTemplateSheet.show(context);
     if (template == null || !mounted) return;
-    final previousInput = _controller.text;
-    _setInput(template.promptOf(context.l10n));
-    if (previousInput.trim().isEmpty) return;
-    showElumToast(
-      context,
-      context.l10n.routineInputExampleReplaced,
-      // 되돌리기를 권하는 알림이라 성공 체크 대신 안내
-      state: ElumStateKind.info,
-      actionLabel: context.l10n.commonUndo,
-      onAction: () {
-        if (mounted) _setInput(previousInput);
-      },
+    if (_hasOwnInput && !await _confirmReplaceWithExample()) return;
+    if (!mounted) return;
+    final examplePrompt = template.promptOf(context.l10n);
+    _setInput(examplePrompt);
+    _lastFilledExample = examplePrompt;
+  }
+
+  /// 마지막으로 채운 예시 문장 (그대로면 다시 골라도 묻지 않음)
+  String? _lastFilledExample;
+
+  /// 보호자가 직접 적은 글이 칸에 있는가
+  bool get _hasOwnInput {
+    final current = _controller.text.trim();
+    return current.isNotEmpty && current != _lastFilledExample?.trim();
+  }
+
+  /// `적어 둔 글을 예시로 바꿀까요?` [취소 / 바꾸기] > 바꾸기면 true
+  Future<bool> _confirmReplaceWithExample() async {
+    final l10n = context.l10n;
+    final isConfirmed = await showElumDialog<bool>(
+      context: context,
+      title: l10n.routineInputReplaceWithExampleTitle,
+      actions: [
+        ElumDialogAction(label: l10n.commonCancel, value: false, tone: ElumDialogTone.neutral),
+        ElumDialogAction(label: l10n.routineInputReplaceWithExampleAction, value: true),
+      ],
     );
+    return isConfirmed == true;
   }
 
   @override
