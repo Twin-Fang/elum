@@ -162,6 +162,35 @@ restricted_patterns:
   platform-page-route:
     pattern: '\b(MaterialPageRoute|CupertinoPageRoute)\b'
     allowed: {}
+  # 보호자 화면 진동은 core/haptics 한 곳 (#1620): 화면마다 HapticFeedback 을 직접 부르면 세기 · 끄기 정책이 갈라짐
+  #   playTapHaptic · playLightHaptic · playMediumHaptic (보호자) · child_haptics (이룸이 스위치를 따름)
+  haptic-direct-call:
+    pattern: '\bHapticFeedback\.'
+    allowed:
+      lib/core/haptics/tap_haptics.dart: "보호자 화면 진동 원본"
+      lib/core/haptics/child_haptics.dart: "이룸이 진동 원본 (기기가 패턴 진동을 못 울리면 이 진동으로 대신함)"
+  # 아래 버튼 띠 위 흐림(위 투명 > 아래 바탕색)은 ElumBottomFade 하나 (#1620): 화면 · 시트마다 손으로 그리면 높이 · 색이 갈라짐
+  bottom-fade-gradient:
+    pattern: '\bbackground\.withValues\(\s*alpha:\s*0\s*\)'
+    allowed:
+      lib/core/widgets/elum_bottom_fade.dart: "흐림 원본"
+      lib/core/widgets/pro_teaser.dart: "Pro 미리보기 가림막 (투명 두 칸 + 바탕 두 칸 4단 그라데이션, 버튼 띠 흐림이 아님)"
+      lib/core/widgets/elum_scaffold.dart: "머리 줄 아래 흐림 (위 바탕색 > 아래 투명, 버튼 띠와 반대 방향 · 쓰는 곳 하나)"
+      lib/features/subscription/presentation/plan_paywall_scaffold.dart: "요금제 화면 머리 흐림 (바탕 > 투명 3단, 반대 방향 · 쓰는 곳 하나)"
+  # 일과 줄 그림 칸 한 변 52 는 RoutineRowLayout 하나 (#1620): 줄마다 같은 값을 따로 두면 한 곳만 바뀜
+  routine-row-thumbnail-size:
+    pattern: 'static const _?thumbnailSize\s*=\s*52'
+    allowed:
+      lib/core/theme/routine_row_layout.dart: "일과 줄 치수 원본"
+  # 암호 점 칸은 PinDotsEntry 하나 (#1620): 누르면 키패드 · 틀리면 흔들림 · 확인 중 깜박임 · 낭독 이름이 한 묶음
+  pin-dots-direct:
+    pattern: '\bPinDots\('
+    allowed:
+      lib/core/widgets/pin_entry_parts.dart: "암호 점 칸 원본"
+  # 화면 닫기는 popOrHome (#1620): 인자 없는 context.pop() 은 흐름 안 한 칸만 돌아가 시트 · 팝업 위에서 엉뚱한 화면이 닫힘
+  bare-context-pop:
+    pattern: '\bcontext\.pop\(\)'
+    allowed: {}
   # 밑줄 글자 링크 금지 (#1401: 회색 밑줄 링크가 싸 보임) > 보조 동작은 ElumSecondaryButton (폭 가득 · isCompact)
   #   스토어 필수 바닥 링크(약관 · 개인정보 · 구매 복원)는 PlanLinksRow 의 작은 글자 + 세로선 (밑줄 없음)
   text-underline:
