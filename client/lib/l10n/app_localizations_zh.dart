@@ -1092,7 +1092,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationCreditRefilled => '本周积分已补满';
 
   @override
-  String get notificationFeedbackResolved => '已确认并处理了你发来的意见';
+  String get notificationFeedbackResolved => '已处理你发来的意见';
 
   @override
   String notificationFeedbackQuote(String message) {
@@ -1100,11 +1100,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get notificationFeedbackSheetBody => '알려 주셔서 고마워요';
+  String get notificationFeedbackSheetBody => '谢谢你告诉我们';
 
   @override
   String notificationFeedbackSentOn(int month, int day) {
-    return '$month월 $day일에 보낸 의견';
+    return '$month月$day日发送的意见';
   }
 
   @override
@@ -1122,7 +1122,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String notificationWeeklyReportPeriod(String range) {
-    return '$range 기록을 모았어요';
+    return '汇总了$range的记录';
   }
 
   @override
