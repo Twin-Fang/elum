@@ -98,4 +98,17 @@ class ExistingMemberProGiftTest {
     lenient().when(memberSignupTimeService.findSignupAt(MEMBER_ID)).thenThrow(new RuntimeException("DB 장애"));
     assertThat(existingMemberProGift.giftEndsAt(MEMBER_ID)).isEmpty();
   }
+
+  @Test
+  @DisplayName("가입 시각을 부르는 쪽이 넘기면 회원을 따로 조회하지 않고 단건과 같은 판정을 한다 (일괄 판정용)")
+  void giftEndsAt_withSuppliedSignupAt_sameRuleWithoutMemberLookup() {
+    givenGift(true, "2026-11-20T00:00", "2099-05-20 00:00");
+
+    assertThat(existingMemberProGift.giftEndsAt(MEMBER_ID, memberId -> Optional.of(LocalDateTime.of(2026, 3, 1, 9, 0))))
+      .contains(LocalDateTime.of(2099, 5, 20, 0, 0));
+    assertThat(existingMemberProGift.giftEndsAt(MEMBER_ID, memberId -> Optional.of(LocalDateTime.of(2026, 11, 20, 0, 0))))
+      .isEmpty();
+    assertThat(existingMemberProGift.giftEndsAt(MEMBER_ID, memberId -> Optional.empty())).isEmpty();
+    org.mockito.Mockito.verifyNoInteractions(memberSignupTimeService);
+  }
 }

@@ -3,6 +3,7 @@ package com.chuseok22.elumserver.license.application.service;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.license.application.service.store.StoreLogValues;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.license.core.Entitlement;
 import com.chuseok22.elumserver.license.core.PlanType;
 import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
@@ -11,7 +12,12 @@ import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigSer
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -34,6 +40,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class SystemConfigEntitlementService implements EntitlementService {
 
   private final SubscriptionRepository subscriptionRepository;
+  private final SubscriptionService subscriptionService;
   private final SystemConfigService systemConfigService;
   private final MemberProPromotion memberProPromotion;
   private final PurchasedCreditChecker purchasedCreditChecker;
@@ -45,28 +52,79 @@ public class SystemConfigEntitlementService implements EntitlementService {
   static final int LEGACY_HISTORY_RETENTION_DAYS = Entitlement.UNLIMITED;
   /// 고품질 그림 (꺼짐)
   static final boolean LEGACY_IMAGE_HIGH_QUALITY = false;
+  /// 일괄 판정에서 IN 쿼리 한 번에 넘기는 회원 수 (바인딩 파라미터 상한을 넘지 않게)
+  static final int BATCH_QUERY_CHUNK_SIZE = 1000;
 
   @Override
   @Transactional(readOnly = true)
   public PlanType planOf(String memberId) {
+    return appliedPlanOf(memberId).plan();
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public AppliedPlan appliedPlanOf(String memberId) {
     if (memberId == null || memberId.isBlank()) {
-      return PlanType.FREE;
+      return AppliedPlan.FREE;
     }
     try {
       Optional<Subscription> subscription = subscriptionRepository.findByMemberId(memberId);
       LocalDateTime now = LocalDateTime.now();
-      // 실제로 Pro 인 구독 행이 먼저 (선물·이벤트보다 우선)
-      if (subscription.isPresent() && subscription.get().effectivePlan(now) == PlanType.PRO) {
-        return PlanType.PRO;
-      }
-      // 그 외 > 기존 가입자 선물·신규가입 체험 (받는 범위는 MemberProPromotion)
-      return memberProPromotion.findPromotion(memberId, subscription.orElse(null), now).isPresent()
-        ? PlanType.PRO
-        : PlanType.FREE;
+      return decideAppliedPlan(subscription.orElse(null), now,
+        () -> memberProPromotion.findPromotion(memberId, subscription.orElse(null), now));
     } catch (Exception e) {
       log.warn("구독 조회 실패 — Free로 계속 진행한다: memberId={}", memberId, e);
-      return PlanType.FREE;
+      return AppliedPlan.FREE;
     }
+  }
+
+  /// 회원 1000명씩: 구독 행 IN 1회 > 지금 Pro 구독이 아닌 회원만 선물·체험 판정(가입 시각 IN 1회) > 단건과 같은 판정 함수
+  @Override
+  @Transactional(readOnly = true)
+  public Map<String, AppliedPlan> appliedPlansOf(Collection<String> memberIds) {
+    List<String> distinctMemberIds = memberIds.stream()
+      .filter(memberId -> memberId != null && !memberId.isBlank())
+      .distinct()
+      .toList();
+    Map<String, AppliedPlan> appliedPlans = new HashMap<>();
+    for (int from = 0; from < distinctMemberIds.size(); from += BATCH_QUERY_CHUNK_SIZE) {
+      List<String> chunkMemberIds = distinctMemberIds.subList(from, Math.min(from + BATCH_QUERY_CHUNK_SIZE, distinctMemberIds.size()));
+      appliedPlans.putAll(appliedPlansOfChunk(chunkMemberIds));
+    }
+    return appliedPlans;
+  }
+
+  private Map<String, AppliedPlan> appliedPlansOfChunk(List<String> chunkMemberIds) {
+    Map<String, Subscription> subscriptions = subscriptionService.findAllByMemberIds(chunkMemberIds);
+    LocalDateTime now = LocalDateTime.now();
+    List<String> promotionCandidateIds = chunkMemberIds.stream()
+      .filter(memberId -> !hasProSubscription(subscriptions.get(memberId), now))
+      .toList();
+    Map<String, MemberProPromotion.Promotion> promotions = memberProPromotion.findPromotions(promotionCandidateIds, subscriptions, now);
+    Map<String, AppliedPlan> appliedPlans = new HashMap<>();
+    for (String memberId : chunkMemberIds) {
+      appliedPlans.put(memberId, decideAppliedPlan(subscriptions.get(memberId), now,
+        () -> Optional.ofNullable(promotions.get(memberId))));
+    }
+    return appliedPlans;
+  }
+
+  // 판정 규칙 한 벌 (단건·일괄 공통): 지금 Pro 인 구독 행 > 선물·체험(받는 범위는 MemberProPromotion) > Free
+  private AppliedPlan decideAppliedPlan(
+    Subscription subscription, LocalDateTime now, Supplier<Optional<MemberProPromotion.Promotion>> promotionFinder
+  ) {
+    // 실제로 Pro 인 구독 행이 먼저 (선물·이벤트보다 우선)
+    if (hasProSubscription(subscription, now)) {
+      return AppliedPlan.pro(subscription.getSource(), subscription.getExpiresAt());
+    }
+    return promotionFinder.get()
+      .map(promotion -> AppliedPlan.pro(promotion.source(), promotion.endsAt()))
+      .orElse(AppliedPlan.FREE);
+  }
+
+  // 구독 행이 지금 Pro 인가 (행 없음 = false)
+  private boolean hasProSubscription(Subscription subscription, LocalDateTime now) {
+    return subscription != null && subscription.effectivePlan(now) == PlanType.PRO;
   }
 
   @Override

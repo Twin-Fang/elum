@@ -1,8 +1,10 @@
 package com.chuseok22.elumserver.admin.application.dto.response;
 
 import com.chuseok22.elumserver.admin.application.format.AdminAccountKindBadges;
+import com.chuseok22.elumserver.admin.application.format.AdminPlanBadges;
 import com.chuseok22.elumserver.ai.infrastructure.entity.AiCallLog;
 import com.chuseok22.elumserver.ai.infrastructure.repository.AiCallLogRepository.MemberAiUsage;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.member.core.MemberAccountKind;
 import com.chuseok22.elumserver.member.infrastructure.entity.CharacterType;
 import com.chuseok22.elumserver.member.infrastructure.entity.Member;
@@ -31,7 +33,10 @@ public record AdminMemberDetailResponse(
   double estimatedCostUsd,
   List<AdminMemberRoutineSummary> routines,
   List<AiCallLog> recentAiCalls,
+  /// 구독 행 요약 (상태·발급 경로·기간·사유): Pro 발급·회수 폼이 묶인 쪽
   AdminSubscriptionSummary subscription,
+  /// 지금 앱에 적용되는 요금제와 출처 (구독 + 선물·체험): 머리 배지
+  AppliedPlan appliedPlan,
   /// 요금제 부여·회수 이력 (최신순)
   List<AdminSubscriptionHistoryLine> planHistory,
   LocalDateTime withdrawnAt,
@@ -51,7 +56,7 @@ public record AdminMemberDetailResponse(
   /// @param retentionExpiresAt 탈퇴 계정의 보관 만료 예정일. 탈퇴하지 않았으면 null
   public static AdminMemberDetailResponse of(
     Member member, Profile profile, List<Routine> routines, MemberAiUsage aiUsage,
-    List<AiCallLog> recentAiCalls, AdminSubscriptionSummary subscription,
+    List<AiCallLog> recentAiCalls, AdminSubscriptionSummary subscription, AppliedPlan appliedPlan,
     List<AdminSubscriptionHistoryLine> planHistory, LocalDateTime retentionExpiresAt
   ) {
     List<AdminMemberRoutineSummary> routineSummaries = routines.stream()
@@ -75,6 +80,7 @@ public record AdminMemberDetailResponse(
       routineSummaries,
       recentAiCalls,
       subscription,
+      appliedPlan == null ? AppliedPlan.FREE : appliedPlan,
       planHistory,
       member.getWithdrawnAt(),
       retentionExpiresAt,
@@ -92,8 +98,8 @@ public record AdminMemberDetailResponse(
   public AdminMemberDetailResponse withConnections(AdminMemberConnections newConnections) {
     return new AdminMemberDetailResponse(
       id, username, nickname, character, status, supportGoals, totalStars, createdAt, lastLoginAt, lastActivityAt,
-      loginCount, aiCallCount, totalTokens, estimatedCostUsd, routines, recentAiCalls, subscription, planHistory,
-      withdrawnAt, retentionExpiresAt, newConnections, adminMemo, adminMemoChangedAt, adminMemoChangedBy,
+      loginCount, aiCallCount, totalTokens, estimatedCostUsd, routines, recentAiCalls, subscription, appliedPlan,
+      planHistory, withdrawnAt, retentionExpiresAt, newConnections, adminMemo, adminMemoChangedAt, adminMemoChangedBy,
       accountKind, accountKindChangedAt, accountKindChangedBy
     );
   }
@@ -101,6 +107,11 @@ public record AdminMemberDetailResponse(
   /// 계정 종류 배지 색 (일반이면 null: 배지 없음)
   public String accountKindTone() {
     return AdminAccountKindBadges.toneOf(accountKind);
+  }
+
+  /// 적용 요금제 출처 배지 색 (Free 면 null: 배지 없음)
+  public String appliedPlanSourceTone() {
+    return AdminPlanBadges.toneOf(appliedPlan.source());
   }
 
   /// 계정 종류 선택지 4개 (일반, 내부, 테스트, 스토어 심사)

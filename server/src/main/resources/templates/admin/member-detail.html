@@ -114,14 +114,18 @@
       <div class="card-body space-y-4">
         <h2 class="card-title text-lg">
           요금제
-          <span class="badge badge-sm"
-                th:classappend="${member.subscription().plan().name() == 'PRO'} ? 'badge-primary' : 'badge-ghost'"
-                th:text="${member.subscription().plan().label}">FREE</span>
-          <span th:if="${member.subscription().expired()}" class="badge badge-warning badge-sm">
+          <!-- 앱에 지금 적용되는 요금제 + 출처 (구독 · 선물 · 체험) -->
+          <th:block th:replace="~{admin/fragments/admin-ui :: appliedPlanBadges(${member.appliedPlan()}, ${member.appliedPlanSourceTone()})}"></th:block>
+          <span th:if="${member.subscription().expired() and !member.appliedPlan().isPro()}" class="badge badge-warning badge-sm">
             기간 지남 — 지금은 Free로 동작
+          </span>
+          <span th:if="${member.subscription().expired() and member.appliedPlan().isPro()}" class="badge badge-warning badge-sm">
+            구독 기간 지남 — 선물·체험으로 Pro 동작
           </span>
         </h2>
 
+        <!-- 아래 칸과 Pro 발급·회수 폼은 구독 행(관리자·스토어 결제) 기준이다. 선물·체험은 구독 행이 없어 여기에 나오지 않는다 -->
+        <div class="text-xs text-base-content/60">구독 행</div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
           <div class="text-base-content/60">상태</div>
           <div th:text="${member.subscription().status().label}">이용 중</div>

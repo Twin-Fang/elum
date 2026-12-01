@@ -133,7 +133,7 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-      <!-- 요금제 분포: 지금 유효한 Pro 기준 (만료된 Pro 는 Free) -->
+      <!-- 요금제 분포: 앱에 지금 적용되는 요금제 기준 (구독 + 선물·체험 Pro, 기간이 끝난 Pro 는 Free) -->
       <div class="card bg-base-200 shadow" data-plan-distribution>
         <div class="card-body p-4 gap-3">
           <h2 class="font-semibold">요금제 분포</h2>
@@ -141,16 +141,19 @@
             <div class="bg-primary" th:style="'width:' + ${summary.proPercent()} + '%'"></div>
           </div>
           <div class="flex flex-wrap gap-3 text-sm">
-            <a th:href="@{/admin/members(plan='PRO')}" class="link link-hover">
+            <span data-applied-pro>
               <span class="badge badge-primary badge-sm"></span>
               Pro <b th:text="${summary.proMemberCount()}">0</b>명
-              (<span th:text="${summary.proPercent()}">0</span>%)</a>
-            <a th:href="@{/admin/members(plan='FREE')}" class="link link-hover">
+              (<span th:text="${summary.proPercent()}">0</span>%)</span>
+            <span data-applied-free>
               <span class="badge badge-ghost badge-sm"></span>
               Free <b th:text="${summary.freeMemberCount()}">0</b>명
-              (<span th:text="${summary.freePercent()}">0</span>%)</a>
+              (<span th:text="${summary.freePercent()}">0</span>%)</span>
+            <!-- 회원 목록의 구독 요금제 필터(구독 행 기준)와 같은 숫자라 그쪽으로 링크 -->
+            <a th:href="@{/admin/members(plan='PRO')}" class="link link-hover" data-subscribed-pro>
+              구독 중 Pro <b th:text="${summary.subscribedProMemberCount()}">0</b>명</a>
           </div>
-          <p class="text-xs text-base-content/60">탈퇴 회원 제외, 기간이 끝난 Pro 는 Free 로 센다</p>
+          <p class="text-xs text-base-content/60">탈퇴 회원 제외. Pro 는 구독, 선물, 체험으로 앱에서 Pro 인 회원이고 기간이 끝난 Pro 는 Free 로 센다</p>
           <p class="text-sm">
             <a th:href="@{/admin/routines}" class="link link-hover">전체 일과 <b th:text="${summary.routineStats().total()}">0</b>개</a> ·
             <a th:href="@{/admin/routines(status='PENDING_REVIEW')}" class="link link-hover">

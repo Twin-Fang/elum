@@ -24,9 +24,12 @@ import com.chuseok22.elumserver.auth.application.service.RefreshTokenService;
 import com.chuseok22.elumserver.auth.infrastructure.entity.RevokeReason;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
+import com.chuseok22.elumserver.license.application.service.EntitlementService;
 import com.chuseok22.elumserver.license.application.service.SubscriptionHistoryService;
 import com.chuseok22.elumserver.license.application.service.SubscriptionService;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.license.core.PlanType;
+import com.chuseok22.elumserver.license.core.SubscriptionSource;
 import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
 import com.chuseok22.elumserver.license.infrastructure.entity.SubscriptionHistory;
 import com.chuseok22.elumserver.member.application.service.WithdrawnMemberService;
@@ -80,6 +83,9 @@ class AdminMemberServiceTest {
 
   @Mock
   private SubscriptionService subscriptionService;
+
+  @Mock
+  private EntitlementService entitlementService;
 
   @Mock
   private SubscriptionHistoryService subscriptionHistoryService;
@@ -339,18 +345,11 @@ class AdminMemberServiceTest {
   }
 
   @Test
-  @DisplayName("목록 행에 지금 유효한 요금제와 마지막 변경(시각·변경자)이 붙는다 — 구독·이력은 각각 한 번만 조회")
-  void search_attachesEffectivePlanAndLastChange() {
+  @DisplayName("목록 행에 앱에 적용되는 요금제와 출처, 마지막 변경(시각·변경자)이 붙는다 — 적용 요금제·이력은 각각 한 번만 조회")
+  void search_attachesAppliedPlanAndLastChange() {
     Member proMember = member("m1", "parent1");
     Member freeMember = member("m2", "parent2");
-    Subscription pro = new Subscription();
-    pro.setMember(proMember);
-    pro.setPlan(PlanType.PRO);
-    pro.setExpiresAt(LocalDateTime.now().plusDays(10));
-    Subscription expiredPro = new Subscription();
-    expiredPro.setMember(freeMember);
-    expiredPro.setPlan(PlanType.PRO);
-    expiredPro.setExpiresAt(LocalDateTime.now().minusDays(1));
+    LocalDateTime proEndsAt = LocalDateTime.now().plusDays(10);
     SubscriptionHistory change = new SubscriptionHistory();
     change.setMemberId("m1");
     change.setChangedAt(LocalDateTime.of(2026, 10, 18, 9, 0));
@@ -358,18 +357,94 @@ class AdminMemberServiceTest {
     when(memberRepository.searchForAdmin(anyBoolean(), any(), any(), any(), any(), any(), any(), anyBoolean(), any(),
       any(), anyBoolean(), any(), any(), any(Pageable.class)))
       .thenReturn(new PageImpl<>(List.of(proMember, freeMember)));
-    when(subscriptionService.findAllByMemberIds(List.of("m1", "m2"))).thenReturn(Map.of("m1", pro, "m2", expiredPro));
+    when(entitlementService.appliedPlansOf(List.of("m1", "m2")))
+      .thenReturn(Map.of("m1", AppliedPlan.pro(SubscriptionSource.MANUAL, proEndsAt), "m2", AppliedPlan.FREE));
     when(subscriptionHistoryService.latestByMemberIds(List.of("m1", "m2"))).thenReturn(Map.of("m1", change));
 
     List<AdminMemberResponse> rows = adminMemberService.search(defaultQuery()).getContent();
 
     assertThat(rows.get(0).plan()).isEqualTo(PlanType.PRO);
-    assertThat(rows.get(0).planExpiresAt()).isEqualTo(pro.getExpiresAt());
+    assertThat(rows.get(0).planSource()).isEqualTo(SubscriptionSource.MANUAL);
+    assertThat(rows.get(0).planExpiresAt()).isEqualTo(proEndsAt);
     assertThat(rows.get(0).planLastChangedAt()).isEqualTo(change.getChangedAt());
     assertThat(rows.get(0).planLastChangedBy()).isEqualTo("admin1");
-    // 만료된 Pro 는 Free 로 보이고, 이력이 없으면 마지막 변경도 비어 있다
+    // 무료는 출처·종료일이 없고, 이력이 없으면 마지막 변경도 비어 있다
     assertThat(rows.get(1).plan()).isEqualTo(PlanType.FREE);
+    assertThat(rows.get(1).planSource()).isNull();
     assertThat(rows.get(1).planLastChangedAt()).isNull();
+    verify(entitlementService, org.mockito.Mockito.times(1)).appliedPlansOf(anyList());
+  }
+
+  @Test
+  @DisplayName("구독 행이 없어도 선물·체험으로 Pro 인 회원은 목록에서 Pro + 출처로 보인다 — 구독 행만 읽어 Free 로 보이던 결함 (#1626)")
+  void search_showsGiftProMemberWithoutSubscriptionRowAsPro() {
+    Member giftMember = member("m1", "parent1");
+    LocalDateTime giftEndsAt = LocalDateTime.of(2099, 12, 31, 0, 0);
+    when(memberRepository.searchForAdmin(anyBoolean(), any(), any(), any(), any(), any(), any(), anyBoolean(), any(),
+      any(), anyBoolean(), any(), any(), any(Pageable.class)))
+      .thenReturn(new PageImpl<>(List.of(giftMember)));
+    when(entitlementService.appliedPlansOf(List.of("m1")))
+      .thenReturn(Map.of("m1", AppliedPlan.pro(SubscriptionSource.PRO_GIFT, giftEndsAt)));
+
+    AdminMemberResponse row = adminMemberService.search(defaultQuery()).getContent().get(0);
+
+    assertThat(row.plan()).isEqualTo(PlanType.PRO);
+    assertThat(row.planSource()).isEqualTo(SubscriptionSource.PRO_GIFT);
+    assertThat(row.planExpiresAt()).isEqualTo(giftEndsAt);
+  }
+
+  @Test
+  @DisplayName("탈퇴 회원은 선물·체험 판정이 Pro 라고 해도 목록에서 무료다 — 구독을 지운 계정을 Pro 로 내지 않는다")
+  void search_showsWithdrawnMemberAsFree() {
+    Member withdrawn = member("m1", "parent1");
+    withdrawn.setStatus(MemberStatus.WITHDRAWN);
+    when(memberRepository.searchForAdmin(anyBoolean(), any(), any(), any(), any(), any(), any(), anyBoolean(), any(),
+      any(), anyBoolean(), any(), any(), any(Pageable.class)))
+      .thenReturn(new PageImpl<>(List.of(withdrawn)));
+    when(entitlementService.appliedPlansOf(List.of("m1")))
+      .thenReturn(Map.of("m1", AppliedPlan.pro(SubscriptionSource.PRO_GIFT, LocalDateTime.of(2099, 12, 31, 0, 0))));
+
+    AdminMemberResponse row = adminMemberService.search(defaultQuery()).getContent().get(0);
+
+    assertThat(row.plan()).isEqualTo(PlanType.FREE);
+    assertThat(row.planSource()).isNull();
+  }
+
+  @Test
+  @DisplayName("대시보드 Pro 수: 앱에 적용되는 Pro 는 선물·체험까지 세고, 구독 중 Pro 는 구독 행만 센다")
+  void countAppliedPro_includesGiftAndTrial_subscribedProDoesNot() {
+    when(memberRepository.findIdsByStatusNot(MemberStatus.WITHDRAWN)).thenReturn(List.of("m1", "m2", "m3", "m4"));
+    when(entitlementService.appliedPlansOf(List.of("m1", "m2", "m3", "m4"))).thenReturn(Map.of(
+      "m1", AppliedPlan.pro(SubscriptionSource.MANUAL, null),
+      "m2", AppliedPlan.pro(SubscriptionSource.PRO_GIFT, LocalDateTime.of(2099, 12, 31, 0, 0)),
+      "m3", AppliedPlan.pro(SubscriptionSource.PROMO, LocalDateTime.of(2099, 12, 31, 0, 0)),
+      "m4", AppliedPlan.FREE));
+    when(subscriptionService.countEffectivePro(any())).thenReturn(1L);
+
+    assertThat(adminMemberService.countAppliedPro()).isEqualTo(3);
+    assertThat(adminMemberService.countSubscribedPro()).isEqualTo(1);
+  }
+
+  @Test
+  @DisplayName("회원 상세는 구독 행 요약과 적용 요금제를 함께 싣는다 — 선물 Pro 는 구독 행이 없어도 머리에서 Pro 로 보인다")
+  void getDetail_carriesSubscriptionSummaryAndAppliedPlan() {
+    Member giftMember = member("m1", "parent1");
+    when(memberRepository.findById("m1")).thenReturn(Optional.of(giftMember));
+    when(routineRepository.findAllByCreatedBy("m1")).thenReturn(List.of());
+    when(profileRepository.findAllGuardedBy("m1")).thenReturn(List.of());
+    when(aiCallLogRepository.aggregateUsageByMemberIds(List.of("m1"))).thenReturn(List.of());
+    when(aiCallLogRepository.findTop20ByMemberIdOrderByCreatedAtDesc("m1")).thenReturn(List.of());
+    when(subscriptionService.find("m1")).thenReturn(Optional.empty());
+    when(subscriptionHistoryService.recent("m1", 50)).thenReturn(List.of());
+    when(entitlementService.appliedPlanOf("m1"))
+      .thenReturn(AppliedPlan.pro(SubscriptionSource.PRO_GIFT, LocalDateTime.of(2099, 12, 31, 0, 0)));
+    when(adminMemberConnectionService.getConnections("m1")).thenReturn(AdminMemberConnections.empty());
+
+    AdminMemberDetailResponse detail = adminMemberService.getDetail("m1");
+
+    assertThat(detail.subscription().plan()).isEqualTo(PlanType.FREE);
+    assertThat(detail.appliedPlan().plan()).isEqualTo(PlanType.PRO);
+    assertThat(detail.appliedPlan().source()).isEqualTo(SubscriptionSource.PRO_GIFT);
   }
 
   @Test

@@ -22,6 +22,7 @@ import com.chuseok22.elumserver.admin.application.list.AdminListQuery;
 import com.chuseok22.elumserver.admin.application.list.AdminMemberList;
 import com.chuseok22.elumserver.admin.application.service.AdminUsageAnalyticsService;
 import com.chuseok22.elumserver.admin.infrastructure.repository.AdminUsageAnalyticsRows.FirstDayActivationCounts;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.member.core.MemberAccountKind;
 import com.chuseok22.elumserver.member.infrastructure.entity.Member;
 import com.chuseok22.elumserver.member.infrastructure.entity.MemberStatus;
@@ -127,7 +128,7 @@ class AdminUsageAnalyticsTemplateTest {
     member.setAccountKindChangedBy("admin1");
 
     String detail = renderer.render("admin/member-detail", Map.of("member",
-      AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(), AdminSubscriptionSummary.none(), List.of(), null)));
+      AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(), AdminSubscriptionSummary.none(), AppliedPlan.FREE, List.of(), null)));
     assertThat(detail).contains("data-member-account-kind", "/admin/members/m1/account-kind",
       "value=\"STORE_REVIEW\" selected=\"selected\"", "badge-ghost", "· admin1");
 
