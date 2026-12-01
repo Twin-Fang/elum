@@ -15,7 +15,7 @@ import com.chuseok22.elumserver.license.core.PlanType;
  */
 public interface EntitlementService {
 
-  /// 지금 유효한 플랜. 구독이 없거나 만료됐으면 FREE.
+  /// 지금 적용되는 플랜: 구독 Pro + 선물·체험 Pro, 그 외 FREE. 앱 내 정보·크레딧 지급·관리자 크레딧 화면이 모두 이 판정을 쓴다.
   PlanType planOf(String memberId);
 
   /// 켜짐/꺼짐 권한.

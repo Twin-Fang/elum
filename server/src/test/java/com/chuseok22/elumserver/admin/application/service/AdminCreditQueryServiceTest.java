@@ -2,6 +2,7 @@ package com.chuseok22.elumserver.admin.application.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.tuple;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
@@ -30,7 +31,8 @@ import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditJobRepo
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditLedgerRepository;
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditLedgerRepository.AccountTotal;
 import com.chuseok22.elumserver.license.application.service.EntitlementService;
-import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionRepository;
+import com.chuseok22.elumserver.license.core.PlanType;
+import com.chuseok22.elumserver.member.infrastructure.entity.Member;
 import com.chuseok22.elumserver.member.infrastructure.repository.MemberRepository;
 import com.chuseok22.elumserver.member.infrastructure.repository.ProfileGuardianRepository;
 import com.chuseok22.elumserver.routine.application.service.AiDailyBudgetGuard;
@@ -75,8 +77,6 @@ class AdminCreditQueryServiceTest {
   @Mock
   private AiCallLogRepository aiCallLogRepository;
   @Mock
-  private SubscriptionRepository subscriptionRepository;
-  @Mock
   private MemberRepository memberRepository;
   @Mock
   private ProfileGuardianRepository profileGuardianRepository;
@@ -105,7 +105,7 @@ class AdminCreditQueryServiceTest {
     jobService = new AdminCreditJobQueryService(policyService, accountRepository, jobRepository,
       aiCallLogRepository, memberRepository, CLOCK);
     service = new AdminCreditQueryService(policyService, accountService, accountRepository, grantRepository,
-      jobRepository, ledgerRepository, aiCallLogRepository, subscriptionRepository, memberRepository,
+      jobRepository, ledgerRepository, aiCallLogRepository, memberRepository,
       profileGuardianRepository, entitlementService, dailyBudgetGuard, jobService, CLOCK);
 
     lenient().when(accountRepository.findAll()).thenAnswer(inv -> store.accounts);
@@ -165,6 +165,35 @@ class AdminCreditQueryServiceTest {
     assertThat(a1.reserved()).isEqualTo(2);
     assertThat(a1.exhausted()).isFalse();
     assertThat(a2.exhausted()).isTrue();
+  }
+
+  @Test
+  @DisplayName("회원별 표 — 요금제는 앱과 같은 판정이라 선물·체험 Pro 회원도 Pro 로 보인다")
+  void members_showsPlanFromEntitlementService() {
+    store.account("a-gift", "m-gift");
+    store.account("a-free", "m-free");
+    store.weekly("a-gift", NOW, 100, 100);
+    store.weekly("a-free", NOW, 100, 100);
+    when(memberRepository.findAllById(any())).thenReturn(List.of(member("m-gift"), member("m-free")));
+    when(profileGuardianRepository.findAllWithProfileByMemberIdIn(any())).thenReturn(List.of());
+    when(entitlementService.planOf("m-gift")).thenReturn(PlanType.PRO);
+    when(entitlementService.planOf("m-free")).thenReturn(PlanType.FREE);
+
+    List<AdminCreditWeekRow> rows = service.members(null,
+      new AdminCreditQueryService.MemberFilter(null, false, false, false),
+      AdminCreditQueryService.MemberSort.USED_DESC, 0).getContent();
+
+    assertThat(rows).extracting(AdminCreditWeekRow::memberId, AdminCreditWeekRow::plan)
+      .containsExactlyInAnyOrder(
+        tuple("m-gift", PlanType.PRO),
+        tuple("m-free", PlanType.FREE));
+  }
+
+  private static Member member(String id) {
+    Member member = new Member();
+    member.setId(id);
+    member.setUsername(id);
+    return member;
   }
 
   @Test

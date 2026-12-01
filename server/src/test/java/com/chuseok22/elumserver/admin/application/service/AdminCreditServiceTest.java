@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.when;
 
@@ -34,7 +35,13 @@ import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditJobRepo
 import com.chuseok22.elumserver.credit.infrastructure.entity.AiCreditLedger;
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditLedgerRepository;
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditPolicyRepository;
+import com.chuseok22.elumserver.license.application.service.MemberProPromotion;
+import com.chuseok22.elumserver.license.application.service.PurchasedCreditChecker;
+import com.chuseok22.elumserver.license.application.service.SystemConfigEntitlementService;
 import com.chuseok22.elumserver.license.core.PlanType;
+import com.chuseok22.elumserver.license.core.SubscriptionSource;
+import com.chuseok22.elumserver.license.core.SubscriptionStatus;
+import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
 import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionRepository;
 import com.chuseok22.elumserver.member.infrastructure.repository.MemberRepository;
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
@@ -80,6 +87,10 @@ class AdminCreditServiceTest {
   @Mock
   private SubscriptionRepository subscriptionRepository;
   @Mock
+  private MemberProPromotion memberProPromotion;
+  @Mock
+  private PurchasedCreditChecker purchasedCreditChecker;
+  @Mock
   private MemberRepository memberRepository;
   @Mock
   private SystemConfigService systemConfigService;
@@ -111,12 +122,14 @@ class AdminCreditServiceTest {
     CreditPolicyService policyService = new CreditPolicyService(policyRepository);
 
     lenient().when(memberRepository.existsById(anyString())).thenReturn(true);
-    lenient().when(subscriptionRepository.findMemberIdsWithEffectivePlan(any(), any(), any())).thenReturn(List.of());
+    // 요금제 판정은 앱과 같은 진짜 구현 (구독 행·선물·체험은 경계만 가짜)
+    SystemConfigEntitlementService entitlementService = new SystemConfigEntitlementService(
+      subscriptionRepository, systemConfigService, memberProPromotion, purchasedCreditChecker);
 
     service = new AdminCreditService(policyService, accountService, accountRepository, grantRepository,
       jobRepository, ledgerRepository, memberRepository, CLOCK);
     policyAdminService = new AdminCreditPolicyService(policyService, accountService, accountRepository,
-      grantRepository, jobRepository, ledgerRepository, aiCallLogRepository, subscriptionRepository,
+      grantRepository, jobRepository, ledgerRepository, aiCallLogRepository, entitlementService,
       systemConfigService, CLOCK);
     account = store.account(ACCOUNT_ID, MEMBER_ID);
   }
@@ -328,6 +341,23 @@ class AdminCreditServiceTest {
     assertThat(line.getReason()).hasSize(500);
   }
 
+  /// 지금 Pro 인 구독 행 (관리자 발급)
+  private static Subscription proSubscription() {
+    Subscription subscription = new Subscription();
+    subscription.setPlan(PlanType.PRO);
+    subscription.setStatus(SubscriptionStatus.ACTIVE);
+    subscription.setSource(SubscriptionSource.MANUAL);
+    return subscription;
+  }
+
+  /// 구독 행 없이 선물·체험으로만 Pro 인 회원의 계정과 이번 주 지급 100
+  private AiCreditGrant giftOrTrialMemberWeekly(String accountId, String memberId, SubscriptionSource source) {
+    store.account(accountId, memberId);
+    when(memberProPromotion.findPromotion(eq(memberId), any(), any()))
+      .thenReturn(Optional.of(new MemberProPromotion.Promotion(source, NOW.plusDays(30))));
+    return store.weekly(accountId, NOW, 100, 100);
+  }
+
   // --- 정책 ---
 
   private static PolicyDraft draft(int free, int pro, String apply) {
@@ -378,7 +408,7 @@ class AdminCreditServiceTest {
     AiCreditGrant free = store.weekly(ACCOUNT_ID, NOW, 100, 40);
     store.account("acc2", "pro-member");
     AiCreditGrant pro = store.weekly("acc2", NOW, 100, 100);
-    when(subscriptionRepository.findMemberIdsWithEffectivePlan(any(), any(), any())).thenReturn(List.of("pro-member"));
+    when(subscriptionRepository.findByMemberId("pro-member")).thenReturn(Optional.of(proSubscription()));
 
     policyAdminService.publishPolicy(draft(20, 120, AiCreditPolicy.GRANT_APPLY_IMMEDIATE), ADMIN);
 
@@ -388,6 +418,44 @@ class AdminCreditServiceTest {
     assertThat(pro.getRemaining()).isEqualTo(120);
     assertThat(store.ledgerOf(CreditLedgerType.ADJUST)).extracting(l -> l.getDelta())
       .containsExactlyInAnyOrder(-40, 20);
+  }
+
+  @Test
+  @DisplayName("IMMEDIATE — 구독 행 없이 선물·체험으로 Pro 인 회원도 Pro 지급량을 쓴다 (Free 로 깎지 않는다)")
+  void publish_immediateKeepsGiftAndTrialMembersOnProAmount() {
+    AiCreditGrant free = store.weekly(ACCOUNT_ID, NOW, 100, 100);
+    AiCreditGrant gift = giftOrTrialMemberWeekly("acc-gift", "gift-member", SubscriptionSource.PRO_GIFT);
+    AiCreditGrant trial = giftOrTrialMemberWeekly("acc-trial", "trial-member", SubscriptionSource.PROMO);
+
+    policyAdminService.publishPolicy(draft(50, 120, AiCreditPolicy.GRANT_APPLY_IMMEDIATE), ADMIN);
+
+    assertThat(free.getAmount()).isEqualTo(50);
+    assertThat(gift.getAmount()).isEqualTo(120);
+    assertThat(gift.getRemaining()).isEqualTo(120);
+    assertThat(trial.getAmount()).isEqualTo(120);
+    assertThat(trial.getRemaining()).isEqualTo(120);
+  }
+
+  @Test
+  @DisplayName("정책 미리보기 — 선물·체험 Pro 회원을 Pro 계정으로 세고, 즉시 적용 변화에도 Pro 지급량을 쓴다")
+  void previewPolicy_countsGiftAndTrialMembersAsPro() {
+    store.weekly(ACCOUNT_ID, NOW, 100, 100);
+    giftOrTrialMemberWeekly("acc-gift", "gift-member", SubscriptionSource.PRO_GIFT);
+    giftOrTrialMemberWeekly("acc-trial", "trial-member", SubscriptionSource.PROMO);
+    when(accountRepository.findAll()).thenReturn(store.accounts);
+    when(ledgerRepository.sumDeltaByAccount(any(), any(), any())).thenReturn(List.of());
+    when(jobRepository.sumOverageByAccount(any(), any())).thenReturn(List.of());
+    when(aiCallLogRepository.sumCostBetween(any(), any())).thenReturn(0.0);
+
+    CreditPolicyPreview preview = policyAdminService.previewPolicy(draft(50, 120, AiCreditPolicy.GRANT_APPLY_IMMEDIATE));
+
+    assertThat(preview.targetAccounts()).isEqualTo(3);
+    assertThat(preview.freeAccounts()).isEqualTo(1);
+    assertThat(preview.proAccounts()).isEqualTo(2);
+    assertThat(preview.weeklyTotalAfter()).isEqualTo(50 + 2 * 120);
+    // Free 100 → 50 (-50), 선물·체험 Pro 100 → 120 (+20 씩)
+    assertThat(preview.immediateAccounts()).isEqualTo(3);
+    assertThat(preview.immediateDelta()).isEqualTo(-50 + 2 * 20);
   }
 
   @Test
