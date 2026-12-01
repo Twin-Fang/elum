@@ -11,6 +11,7 @@ import '../../../core/layout/layout_context_ext.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_centered_headline.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../core/network/server_error_code.dart';
@@ -416,10 +417,9 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
             right: 0,
             child: Column(
               children: [
-                Text(
-                  widget.kind.title,
-                  textAlign: TextAlign.center,
-                  style: context.typo.promptTitle.copyWith(
+                ElumCenteredHeadline(
+                  title: widget.kind.title,
+                  titleStyle: context.typo.promptTitle.copyWith(
                     color: colors.textPrimary,
                   ),
                 ),

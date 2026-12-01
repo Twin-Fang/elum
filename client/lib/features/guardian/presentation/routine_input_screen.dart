@@ -11,6 +11,7 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/elum_centered_headline.dart';
 import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/keep_visible_while_typing.dart';
@@ -165,11 +166,10 @@ class _RoutineInputScreenState extends ConsumerState<RoutineInputScreen>
                   _RoutineInputLayout.topBarToLumiFace -
                   RoutineFlowStepIcon.extraHeightOverLumiFace.h,
             ),
-            Text(
-              // 줄바꿈 위치는 디자인이 정한 대로다
-              context.l10n.routineInputTitle,
-              textAlign: TextAlign.center,
-              style: context.typo.promptTitle.copyWith(
+            // 줄바꿈 위치는 디자인이 정한 대로 (\n), 그 줄 안에서만 어절 단위
+            ElumCenteredHeadline(
+              title: context.l10n.routineInputTitle,
+              titleStyle: context.typo.promptTitle.copyWith(
                 color: context.colors.textPrimary,
               ),
             ),

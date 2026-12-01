@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/assets/app_assets.dart';
@@ -11,6 +12,8 @@ import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_text_field.dart';
+import '../../../core/widgets/faded_scroll_view.dart';
+import '../../../core/widgets/keep_visible_while_typing.dart';
 import '../../member/domain/elumi_nickname_policy.dart';
 import '../application/name_controller.dart';
 import '../application/onboarding_notifier.dart';
@@ -120,7 +123,9 @@ class _NameScreenState extends ConsumerState<NameScreen> {
           onTap: () => context.push(Routes.inviteEnter),
         ),
         // 키보드 위에 버튼 둘이 올라와 본문이 좁아짐 > 작은 기기·큰 글자에서 넘치지 않게 스크롤 (#1535)
-        child: SingleChildScrollView(
+        child: FadedScrollView(
+          shouldFadeTop: true,
+          hasBottomPadding: true,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -136,23 +141,29 @@ class _NameScreenState extends ConsumerState<NameScreen> {
               ),
               // Figma 설명 하단(227) → 입력 필드(279)
               SizedBox(height: context.space.headerToContent),
-              AppShake(
-                trigger: _missingNameCount,
-                child: ElumTextField(
-                  controller: _controller,
-                  focusNode: _nameFocusNode,
-                  hintText: context.l10n.onboardingNameHint,
-                  // 들어오자마자 입력 (할 일이 이 칸 하나)
-                  isAutofocused: true,
-                  // 서버와 같은 상한 (공백 없는 긴 이름이 이룸이 화면을 깨뜨림 #1129)
-                  maxLength: ElumiNicknamePolicy.maxLength,
-                  // 입력 때 읽음 (빌드 중 ref.read 를 두지 않음)
-                  onChanged: (nickname) => ref.read(onboardingProvider.notifier).setNickname(nickname),
-                  // 완료 키로도 다음 단계로 간다. 이름이 비어 있으면 키보드만 닫는다
-                  onSubmitted: (_) {
-                    FocusScope.of(context).unfocus();
-                    if (ref.read(onboardingProvider).canProceedFromName) _submit();
-                  },
+              // 키보드가 열리면 입력칸 전체가 버튼 위 흐림 위에 서도록 스크롤 칸 안으로 올림 (아래 여백 = 흐림 높이)
+              KeepVisibleWhileTyping(
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: ElumScaffold.bottomFadeHeight.h),
+                  child: AppShake(
+                    trigger: _missingNameCount,
+                    child: ElumTextField(
+                      controller: _controller,
+                      focusNode: _nameFocusNode,
+                      hintText: context.l10n.onboardingNameHint,
+                      // 들어오자마자 입력 (할 일이 이 칸 하나)
+                      isAutofocused: true,
+                      // 서버와 같은 상한 (공백 없는 긴 이름이 이룸이 화면을 깨뜨림 #1129)
+                      maxLength: ElumiNicknamePolicy.maxLength,
+                      // 입력 때 읽음 (빌드 중 ref.read 를 두지 않음)
+                      onChanged: (nickname) => ref.read(onboardingProvider.notifier).setNickname(nickname),
+                      // 완료 키로도 다음 단계로 간다. 이름이 비어 있으면 키보드만 닫는다
+                      onSubmitted: (_) {
+                        FocusScope.of(context).unfocus();
+                        if (ref.read(onboardingProvider).canProceedFromName) _submit();
+                      },
+                    ),
+                  ),
                 ),
               ),
             ],
