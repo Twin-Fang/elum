@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/l10n/date_labels.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
+import '../../../core/theme/routine_row_layout.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_label_chip.dart';
@@ -205,8 +206,7 @@ class _DaySection extends StatelessWidget {
 class _EmptyPlan extends StatelessWidget {
   const _EmptyPlan();
 
-  /// 최소 높이 (일과 줄 68) · 안쪽 좌우 18 · 위아래 16
-  static const _minHeight = 68.0;
+  /// 안쪽 좌우 18 · 위아래 16 (최소 높이는 일과 줄과 같은 RoutineRowLayout)
   static const _paddingHorizontal = 18.0;
   static const _paddingVertical = 16.0;
 
@@ -217,7 +217,7 @@ class _EmptyPlan extends StatelessWidget {
     final space = context.space;
     final l10n = context.l10n;
     return Container(
-      constraints: BoxConstraints(minHeight: _minHeight.h),
+      constraints: BoxConstraints(minHeight: RoutineRowLayout.minHeight.h),
       padding: EdgeInsets.symmetric(
         horizontal: _paddingHorizontal.w,
         vertical: _paddingVertical.h,

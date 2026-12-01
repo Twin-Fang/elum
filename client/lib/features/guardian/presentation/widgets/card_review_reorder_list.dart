@@ -3,9 +3,9 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../shared/models/action_card.dart';
 import 'card_review_drag_overlay.dart';
@@ -215,7 +215,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
     if (_dragId != null || widget.cards.length < 2 || !_scroll.hasClients) {
       return;
     }
-    HapticFeedback.mediumImpact();
+    playMediumHaptic();
     final local = _toLocal(d.globalPosition);
     setState(() {
       _dragId = card.id;
@@ -300,7 +300,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
     // 새로 그려진 카드가 처음부터 새 색으로 서서 섞이는 움직임이 없다.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _dragId != null) return;
-      HapticFeedback.selectionClick();
+      playTapHaptic();
       setState(() => _shown = _indexOf(widget.cards));
     });
   }

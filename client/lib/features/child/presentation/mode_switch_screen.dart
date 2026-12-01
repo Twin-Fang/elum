@@ -7,16 +7,15 @@ import '../../../core/haptics/child_haptics.dart';
 import '../../../core/l10n/current_l10n.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/pin_forgot_dialog.dart';
+import '../../../core/widgets/pin_entry_parts.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../../onboarding/domain/onboarding_profile.dart';
-import '../../onboarding/presentation/widgets/pin_keypad.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../application/mode_switch_controller.dart';
 import '../../../core/router/routes.dart';
@@ -264,28 +263,14 @@ class _ModeSwitchScreenState extends ConsumerState<ModeSwitchScreen> {
             description: widget.target.description,
           ),
           SizedBox(height: _descriptionToDots.h),
-          // 점을 누르면 키패드가 다시 올라온다 (내려버렸을 때의 탈출구)
-          // 실제 입력칸은 투명(Opacity 0)이라 화면 낭독기에서 빠진다. 키보드를 여는
-          // 길은 이 점 자리뿐이라 이름을 준다. 넣은 숫자는 암호라 읽지 않는다.
-          Semantics(
-            container: true,
-            button: true,
-            label: context.l10n.modeSwitchPinLabel,
-            child: GestureDetector(
-              onTap: _focusNode.requestFocus,
-              behavior: HitTestBehavior.opaque,
-              child: AppShake(
-                trigger: _mismatchCount,
-                haptic: false,
-                child: PinVerifyingPulse(
-                  isVerifying: _verifying,
-                  child: PinDots(
-                    length: OnboardingProfile.pinLength,
-                    filled: _controller.text.length,
-                  ),
-                ),
-              ),
-            ),
+          PinDotsEntry(
+            semanticLabel: context.l10n.modeSwitchPinLabel,
+            focusNode: _focusNode,
+            length: OnboardingProfile.pinLength,
+            filledCount: _controller.text.length,
+            mismatchCount: _mismatchCount,
+            isVerifying: _verifying,
+            hasShakeHaptic: false,
           ),
           PinErrorMessage(
             message: _mismatch ? context.l10n.modeSwitchMismatch : null,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../assets/app_assets.dart';
+import '../haptics/tap_haptics.dart';
 import '../l10n/l10n_context.dart';
 
 /// 코치마크 닫기 ✕ (시안 1291:10802 - 안전영역 아래 8, 왼쪽 18)
@@ -30,7 +30,7 @@ class CoachMarkCloseButton extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {
-            HapticFeedback.selectionClick();
+            playTapHaptic();
             onClose();
           },
           child: SizedBox(

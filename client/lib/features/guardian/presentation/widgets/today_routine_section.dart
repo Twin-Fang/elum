@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/network/server_error_code.dart';
 import '../../../../core/widgets/show_failure.dart';
@@ -345,7 +345,7 @@ class _TodayRoutineSectionState extends ConsumerState<TodayRoutineSection>
       buildDefaultDragHandles: false,
       itemCount: routines.length,
       onReorderStart: (index) {
-        HapticFeedback.mediumImpact();
+        playMediumHaptic();
         follow.start();
         setState(() {
           _draggingId = routines[index].id;

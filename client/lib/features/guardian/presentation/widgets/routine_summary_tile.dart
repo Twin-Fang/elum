@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_motion.dart';
+import '../../../../core/theme/routine_row_layout.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/routine_progress_ring.dart';
@@ -58,15 +59,8 @@ class RoutineSummaryTile extends StatelessWidget {
   /// 반복으로 정해진 시각 (`오전 7:30`). 반복이 아니면 null
   final String? scheduleTimeLabel;
 
-  // --- Figma 실측 ---
-  static const _shortHeight = 68.0;
+  // --- Figma 실측 (그림 · 기본 높이 · 제목 > 보조 줄은 RoutineRowLayout) ---
   static const _tallHeight = 105.0;
-
-  /// 첫 카드 그림 52×52 · r12, 줄 왼쪽 위에서 8 · 그림 > 글 8 (글은 x68 에서 시작)
-  static const _thumbnailSize = 52.0;
-  static const _thumbnailRadius = 12.0;
-  static const _thumbnailInset = 8.0;
-  static const _thumbnailToText = 8.0;
 
   /// 글 > 진행 링 최소 간격 (보상·이름이 길어도 링에 닿지 않게)
   static const _textToRing = 8.0;
@@ -81,7 +75,6 @@ class RoutineSummaryTile extends StatelessWidget {
   /// 제목 위 16 · 제목과 보상 줄 사이 8 · 보상 줄과 날짜 사이 21
   static const _padTop = 16.0;
   static const _padBottom = 12.0;
-  static const _titleToMeta = 8.0;
 
   /// 제목 > 반복 시각 사이
   static const _titleToTime = 6.0;
@@ -104,7 +97,7 @@ class RoutineSummaryTile extends StatelessWidget {
     // 켜도 키운다 — 높이를 켜는 쪽과 내용을 넣는 쪽이 어긋나면 화면이 잘린다.
     final isTall =
         hasRerun || (showDate && routine.scheduledDateLabel.isNotEmpty);
-    final minHeight = (isTall ? _tallHeight : _shortHeight).h;
+    final minHeight = (isTall ? _tallHeight : RoutineRowLayout.minHeight).h;
 
     final card = AnimatedContainer(
       duration: AppMotion.fast,
@@ -121,17 +114,17 @@ class RoutineSummaryTile extends StatelessWidget {
           // 첫 카드 그림 (글자가 커져 줄이 늘어나도 위에 고정)
           Padding(
             padding: EdgeInsets.only(
-              left: _thumbnailInset.w,
-              top: _thumbnailInset.w,
-              bottom: _thumbnailInset.w,
+              left: RoutineRowLayout.thumbnailInset.w,
+              top: RoutineRowLayout.thumbnailInset.w,
+              bottom: RoutineRowLayout.thumbnailInset.w,
             ),
             child: RoutineThumbnailBox(
               routine: routine,
-              size: _thumbnailSize,
-              radius: _thumbnailRadius,
+              size: RoutineRowLayout.thumbnailSize,
+              radius: RoutineRowLayout.thumbnailRadius,
             ),
           ),
-          SizedBox(width: _thumbnailToText.w),
+          SizedBox(width: RoutineRowLayout.thumbnailToText.w),
           Expanded(child: _texts(context, minHeight)),
           SizedBox(width: _textToRing.w),
           _trailing(context, hasRerun: hasRerun),
@@ -204,11 +197,11 @@ class RoutineSummaryTile extends StatelessWidget {
         SizedBox(height: _padTop.h),
         title,
         if (hasMetaLine) ...[
-          SizedBox(height: _titleToMeta.h),
+          SizedBox(height: RoutineRowLayout.titleToMeta.h),
           RoutineTileMetaLine(routine: routine, creatorName: creatorName),
         ],
         if (showsDate) ...[
-          SizedBox(height: hasMetaLine ? _metaToDate.h : _titleToMeta.h),
+          SizedBox(height: hasMetaLine ? _metaToDate.h : RoutineRowLayout.titleToMeta.h),
           Text(
             dateLabel,
             maxLines: 1,

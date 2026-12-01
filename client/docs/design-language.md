@@ -322,7 +322,7 @@ y=131~  흰 묶음 카드 r20 (x=16, 폭 361, 묶음 사이 16)
 
 | 자리 | 값 | 상수 |
 |---|---|---|
-| 본문 > 버튼 띠 | 띠 위 16 은 바탕색 그라데이션 (본문이 흐려지며 버튼 밑으로 지나감, 누름은 통과) | `ElumScaffold.bottomFadeHeight` |
+| 본문 > 버튼 띠 | 띠 위 16 은 바탕색 그라데이션 (본문이 흐려지며 버튼 밑으로 지나감, 누름은 통과) | `ElumBottomFade` (`ElumScaffold.bottomFadeHeight`) |
 | 버튼 | 폭 = 화면 - 좌우 16, 높이 66 r18 (글자가 커지면 늘어남) | `space.buttonMarginH` · `space.buttonH` |
 | 주 버튼 > 보조 버튼 | 12 | — |
 | 마지막 버튼 > 홈 표시줄 | **22** (시안 1870:9443 바닥 56 - 홈 표시줄 34, 시트 바닥 22 와 같음) | `ElumScaffold.bottomButtonToSafeArea` |

@@ -3,13 +3,11 @@
 core/app_status/app_status_repository.dart -> app/dio_provider.dart
 features/ads/application/ad_gate.dart -> features/member/data/member_repository.dart
 features/child/data/step_progress_repository.dart -> features/auth/data/auth_repository.dart
-features/child/presentation/mode_switch_screen.dart -> features/onboarding/presentation/widgets/pin_keypad.dart
 features/child/presentation/widgets/child_card_pager.dart -> features/guardian/presentation/widgets/action_card_view.dart
 features/credit/application/ad_reward_flow.dart -> features/ads/data/rewarded_ad_loader.dart
 features/guardian/application/routine_notifier.dart -> features/credit/data/credit_repository.dart
 features/guardian/presentation/card_review_screen.dart -> features/child/data/speech_service.dart
 features/guardian/presentation/draft_routines_screen.dart -> features/ads/presentation/ad_bottom_strip_slot.dart
-features/guardian/presentation/pin_change_screen.dart -> features/onboarding/presentation/widgets/pin_keypad.dart
 features/guardian/presentation/widgets/ai_credit_card.dart -> features/credit/data/credit_repository.dart
 features/guardian/presentation/widgets/step_card_viewer.dart -> features/child/data/speech_service.dart
 features/guardian/presentation/widgets/past_routine_section.dart -> features/ads/presentation/ad_banner_slot.dart

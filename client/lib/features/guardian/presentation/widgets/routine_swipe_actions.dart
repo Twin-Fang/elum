@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/theme/theme_context_ext.dart';
@@ -160,7 +160,7 @@ class _RoutineSwipeActionsState extends State<RoutineSwipeActions>
         // 천천히 놓았으면 지금 있는 자리로 판단한다
         : _open.value > 0.5;
 
-    if (open && !widget.isOpen) HapticFeedback.lightImpact();
+    if (open && !widget.isOpen) playLightHaptic();
     _settle(open, velocity: velocity);
     if (open != widget.isOpen) widget.onOpenChanged(open);
   }

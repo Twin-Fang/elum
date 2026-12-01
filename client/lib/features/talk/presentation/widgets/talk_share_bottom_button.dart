@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/elum_bottom_fade.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 
@@ -37,7 +38,6 @@ class TalkShareBottomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final space = context.space;
-    final background = context.colors.background;
     return Container(
       padding: EdgeInsets.fromLTRB(
         space.buttonMarginH.w,
@@ -45,13 +45,7 @@ class TalkShareBottomButton extends StatelessWidget {
         space.buttonMarginH.w,
         _buttonBottomExtra.h + MediaQuery.paddingOf(context).bottom,
       ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [background.withValues(alpha: 0), background],
-        ),
-      ),
+      decoration: BoxDecoration(gradient: ElumBottomFade.gradientOf(context)),
       child: ElumButton(
         label: label,
         loading: isLoading,

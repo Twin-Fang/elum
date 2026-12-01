@@ -5,9 +5,9 @@ import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../shared/models/routine.dart';
@@ -219,7 +219,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
     if (_dragId != null || _landing != null || geometry == null || index < 0) {
       return null;
     }
-    HapticFeedback.mediumImpact();
+    playMediumHaptic();
     setState(() {
       _dragId = entry.id;
       _dragFrom = index;
@@ -283,7 +283,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
     if (next.mergeOtherIndex != null || next.gap == hover.gap) {
       _cancelPendingGap();
       if (next == hover) return;
-      if (next.mergeOtherIndex != null) HapticFeedback.lightImpact();
+      if (next.mergeOtherIndex != null) playLightHaptic();
       setState(() => _hover = next);
       return;
     }
@@ -420,7 +420,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
     if (!mounted || _landing == null) return;
     final landedId = _dragId;
     final isMerge = _landing?.toOpacity == 0;
-    HapticFeedback.selectionClick();
+    playTapHaptic();
     setState(() {
       // 묶음 요청이 아직 끝나지 않았으면 빨려 들어간 칸을 숨긴 채 둔다
       if (isMerge && landedId != null && _mergeInFlightId == landedId) {

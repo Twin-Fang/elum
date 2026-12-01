@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../haptics/tap_haptics.dart';
 import '../l10n/l10n_context.dart';
 import '../layout/layout_context_ext.dart';
 import '../assets/app_assets.dart';
@@ -258,7 +258,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
 
   void _tap() {
     if (!widget.visible) return;
-    HapticFeedback.selectionClick();
+    playTapHaptic();
     if (widget.index + 1 >= widget.steps.length) {
       widget.onClose();
     } else {

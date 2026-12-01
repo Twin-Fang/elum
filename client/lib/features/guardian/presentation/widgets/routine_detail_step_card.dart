@@ -1,10 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/assets/app_assets.dart';
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/app_text_scale.dart';
@@ -94,7 +94,7 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
   void _onLiftStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed && !_announced) {
       _announced = true;
-      HapticFeedback.mediumImpact();
+      playMediumHaptic();
     } else if (status == AnimationStatus.dismissed) {
       _announced = false;
     }

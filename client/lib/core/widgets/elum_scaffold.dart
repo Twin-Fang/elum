@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
 import 'elum_back_button.dart';
+import 'elum_bottom_fade.dart';
 
 /// 온보딩·보호자 화면의 공통 뼈대.
 ///
@@ -147,7 +148,7 @@ class ElumScaffold extends StatelessWidget {
 
   /// 화면 아래 주 버튼 띠 표준 (앱 모든 화면, design-language §4-9): 본문이 띠 위 [bottomFadeHeight] 그라데이션 밑으로 흐려지며
   /// 지나가고, 마지막 버튼 아래는 홈 표시줄 위 [bottomButtonToSafeArea] (시안 1870:9443 바닥 56 - 홈 표시줄 34, 시트 바닥 22 와 같음)
-  static const bottomFadeHeight = 16.0;
+  static const bottomFadeHeight = ElumBottomFade.defaultHeight;
 
   /// 머리 줄 아래 흐림 높이 ([isTopScrollFaded]): 설정 계열 첫 내용까지 거리(뒤로가기 줄 아래 24)와 같음
   static const topFadeHeight = 24.0;
@@ -297,29 +298,7 @@ class ElumScaffold extends StatelessWidget {
                                   ),
                                 ),
                               // 버튼 띠 위: 본문이 바탕색으로 흐려지며 버튼 밑으로 지나감 (누름은 본문으로 통과)
-                              if (hasBottomBar)
-                              Positioned(
-                                left: 0,
-                                right: 0,
-                                bottom: 0,
-                                height: bottomFadeHeight.h,
-                                child: IgnorePointer(
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topCenter,
-                                        end: Alignment.bottomCenter,
-                                        colors: [
-                                          context.colors.background.withValues(
-                                            alpha: 0,
-                                          ),
-                                          context.colors.background,
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
+                              if (hasBottomBar) const ElumBottomFade(),
                             ],
                           ),
                   ),

@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/theme/app_motion.dart';
-import '../../../../core/theme/theme_context_ext.dart';
+import '../theme/app_motion.dart';
+import '../theme/theme_context_ext.dart';
+import 'app_shake.dart';
 
 /// OS 시스템 숫자 키패드를 띄우는 보이지 않는 입력 필드.
 ///
@@ -86,6 +87,59 @@ class PinDots extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// 암호 점 칸 (온보딩 · 암호 바꾸기 · 이룸이 화면 전환 공통): 누르면 키패드, 틀리면 흔들림, 확인 중이면 깜박임
+/// 실제 입력칸은 투명이라 낭독기에서 빠지고 키보드를 여는 길은 이 점 자리뿐이라 이름을 줌 (넣은 숫자는 읽지 않음)
+class PinDotsEntry extends StatelessWidget {
+  const PinDotsEntry({
+    super.key,
+    required this.semanticLabel,
+    required this.focusNode,
+    required this.length,
+    required this.filledCount,
+    required this.mismatchCount,
+    this.isVerifying = false,
+    this.hasShakeHaptic = true,
+  });
+
+  /// 낭독기가 읽는 이름 (누르면 키패드가 올라옴)
+  final String semanticLabel;
+  final FocusNode focusNode;
+
+  /// 점 개수 · 채워진 개수
+  final int length;
+  final int filledCount;
+
+  /// 값이 바뀔 때마다 한 번 흔들림 (틀린 횟수)
+  final int mismatchCount;
+
+  /// 서버에서 암호를 확인하는 중 (점 깜박임)
+  final bool isVerifying;
+
+  /// 틀릴 때 진동 (이룸이 화면은 이룸이 진동 스위치를 따로 따르므로 끔)
+  final bool hasShakeHaptic;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      button: true,
+      label: semanticLabel,
+      child: GestureDetector(
+        onTap: focusNode.requestFocus,
+        behavior: HitTestBehavior.opaque,
+        child: AppShake(
+          trigger: mismatchCount,
+          haptic: hasShakeHaptic,
+          child: PinVerifyingPulse(
+            isVerifying: isVerifying,
+            child: PinDots(length: length, filled: filledCount),
+          ),
+        ),
+      ),
     );
   }
 }
