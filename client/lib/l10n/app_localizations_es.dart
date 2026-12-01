@@ -1204,11 +1204,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get notificationFeedbackSheetBody => '알려 주셔서 고마워요';
+  String get notificationFeedbackSheetBody => 'Gracias por avisarnos';
 
   @override
   String notificationFeedbackSentOn(int month, int day) {
-    return '$month월 $day일에 보낸 의견';
+    return 'Opinión enviada el $day/$month';
   }
 
   @override
@@ -1239,7 +1239,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String notificationWeeklyReportPeriod(String range) {
-    return '$range 기록을 모았어요';
+    return 'Registros del $range';
   }
 
   @override
