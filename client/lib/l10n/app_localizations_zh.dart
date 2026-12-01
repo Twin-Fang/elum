@@ -1103,8 +1103,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationFeedbackSheetBody => '谢谢你告诉我们';
 
   @override
-  String notificationFeedbackSentOn(int month, int day) {
-    return '$month月$day日发送的意见';
+  String notificationFeedbackSentOn(String date) {
+    return '$date发送的意见';
   }
 
   @override
