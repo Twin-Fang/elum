@@ -320,7 +320,7 @@
   "notificationFeedbackResolved": "ご意見に対応しました",
   "notificationFeedbackQuote": "「{message}」",
   "notificationFeedbackSheetBody": "お知らせいただきありがとうございます",
-  "notificationFeedbackSentOn": "{month}月{day}日に送ったご意見",
+  "notificationFeedbackSentOn": "{date}に送ったご意見",
   "notificationTalkPostCommented": "自分の投稿にコメントが{count}件つきました",
   "notificationTalkPostImported": "保護者{count}人が自分の投稿を持っていきました",
   "notificationWeeklyReportReady": "先週のレポートが届きました",

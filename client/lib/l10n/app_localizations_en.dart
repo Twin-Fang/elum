@@ -1175,8 +1175,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationFeedbackSheetBody => 'Thanks for letting us know';
 
   @override
-  String notificationFeedbackSentOn(int month, int day) {
-    return 'Feedback sent on $month/$day';
+  String notificationFeedbackSentOn(String date) {
+    return 'Feedback sent on $date';
   }
 
   @override

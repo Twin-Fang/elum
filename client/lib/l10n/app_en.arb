@@ -311,7 +311,7 @@
   "notificationFeedbackResolved": "We reviewed your feedback",
   "notificationFeedbackQuote": "“{message}”",
   "notificationFeedbackSheetBody": "Thanks for letting us know",
-  "notificationFeedbackSentOn": "Feedback sent on {month}/{day}",
+  "notificationFeedbackSentOn": "Feedback sent on {date}",
   "guardianHomeGreeting": "Hello,\n{name} 👋🏻",
   "guardianHomeSubtitle": "What routine should we prepare today?",
   "pinChangeMismatchCreate": "The passcodes don't match. Try again.",

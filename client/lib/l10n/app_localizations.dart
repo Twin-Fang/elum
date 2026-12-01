@@ -2030,11 +2030,11 @@ abstract class AppLocalizations {
   /// **'알려 주셔서 고마워요'**
   String get notificationFeedbackSheetBody;
 
-  /// 의견 처리 시트: 보낸 의견 칸 머리글
+  /// 의견 처리 시트: 보낸 의견 칸 머리글. date 예: 11월 8일 (다른 해면 2025년 11월 8일)
   ///
   /// In ko, this message translates to:
-  /// **'{month}월 {day}일에 보낸 의견'**
-  String notificationFeedbackSentOn(int month, int day);
+  /// **'{date}에 보낸 의견'**
+  String notificationFeedbackSentOn(String date);
 
   /// 알림 줄: 내 이야기 글에 댓글이 달림(묶음). count 는 댓글 수
   ///

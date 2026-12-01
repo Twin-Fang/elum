@@ -320,7 +320,7 @@
   "notificationFeedbackResolved": "已处理你发来的意见",
   "notificationFeedbackQuote": "“{message}”",
   "notificationFeedbackSheetBody": "谢谢你告诉我们",
-  "notificationFeedbackSentOn": "{month}月{day}日发送的意见",
+  "notificationFeedbackSentOn": "{date}发送的意见",
   "notificationTalkPostCommented": "我的帖子收到了{count}条评论",
   "notificationTalkPostImported": "有{count}位监护人拿走了我的帖子",
   "notificationWeeklyReportReady": "上周的报告来了",

@@ -320,7 +320,7 @@
   "notificationFeedbackResolved": "Revisamos tu opinión",
   "notificationFeedbackQuote": "“{message}”",
   "notificationFeedbackSheetBody": "Gracias por avisarnos",
-  "notificationFeedbackSentOn": "Opinión enviada el {day}/{month}",
+  "notificationFeedbackSentOn": "Opinión enviada el {date}",
   "notificationTalkPostCommented": "{count, plural, one{Tu publicación recibió {count} comentario} other{Tu publicación recibió {count} comentarios}}",
   "notificationTalkPostImported": "{count, plural, one{{count} tutor se llevó tu publicación} other{{count} tutores se llevaron tu publicación}}",
   "notificationWeeklyReportReady": "El informe de la semana pasada está listo",

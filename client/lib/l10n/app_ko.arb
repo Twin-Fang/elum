@@ -997,8 +997,8 @@
   "@notificationFeedbackQuote": {"description": "의견 처리 알림 줄 아래 회색 설명: 보낸 의견 앞부분을 따옴표로", "placeholders": {"message": {"type": "String"}}},
   "notificationFeedbackSheetBody": "알려 주셔서 고마워요",
   "@notificationFeedbackSheetBody": {"description": "의견 처리 알림을 누르면 뜨는 시트의 한 줄 설명"},
-  "notificationFeedbackSentOn": "{month}월 {day}일에 보낸 의견",
-  "@notificationFeedbackSentOn": {"description": "의견 처리 시트: 보낸 의견 칸 머리글", "placeholders": {"month": {"type": "int"}, "day": {"type": "int"}}},
+  "notificationFeedbackSentOn": "{date}에 보낸 의견",
+  "@notificationFeedbackSentOn": {"description": "의견 처리 시트: 보낸 의견 칸 머리글. date 예: 11월 8일 (다른 해면 2025년 11월 8일)", "placeholders": {"date": {"type": "String"}}},
 
   "notificationTalkPostCommented": "내 글에 댓글이 {count}개 달렸어요",
   "@notificationTalkPostCommented": {"description": "알림 줄: 내 이야기 글에 댓글이 달림(묶음). count 는 댓글 수", "placeholders": {"count": {"type": "int"}}},

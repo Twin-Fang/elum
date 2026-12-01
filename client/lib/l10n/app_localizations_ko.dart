@@ -1119,8 +1119,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationFeedbackSheetBody => '알려 주셔서 고마워요';
 
   @override
-  String notificationFeedbackSentOn(int month, int day) {
-    return '$month월 $day일에 보낸 의견';
+  String notificationFeedbackSentOn(String date) {
+    return '$date에 보낸 의견';
   }
 
   @override

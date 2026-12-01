@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/assets/app_assets.dart';
+import '../../../../core/l10n/date_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/layout_context_ext.dart';
 import '../../../../core/layout/window_size_class.dart';
@@ -50,7 +51,7 @@ class _FeedbackResolvedPanel extends StatelessWidget {
   }
 }
 
-/// 보낸 의견 칸: 보낸 날짜 머리글(모르면 없음) > 의견 전문 (길면 칸 안에서 스크롤)
+/// 보낸 의견 칸: 보낸 날짜 머리글(목록과 같은 짧은 날짜, 모르면 없음) > 의견 전문 (길면 칸 안에서 스크롤)
 class _SentFeedbackQuote extends StatelessWidget {
   const _SentFeedbackQuote({required this.message, required this.sentAt});
 
@@ -80,7 +81,7 @@ class _SentFeedbackQuote extends StatelessWidget {
         children: [
           if (sentLocal != null) ...[
             Text(
-              context.l10n.notificationFeedbackSentOn(sentLocal.month, sentLocal.day),
+              context.l10n.notificationFeedbackSentOn(context.l10n.shortDateOf(sentLocal, DateTime.now())),
               style: typo.notificationRowTime.copyWith(color: colors.notificationMutedText),
             ),
             SizedBox(height: _labelToBodyGap.h),
