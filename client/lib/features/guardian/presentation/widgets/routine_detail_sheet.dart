@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/app_text_scale.dart';
+import '../../../../core/widgets/elum_bottom_fade.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_overlay_toast.dart';
 import '../../../../core/widgets/elum_button.dart';
@@ -453,24 +454,7 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
                 child: Stack(
                   children: [
                     Positioned.fill(child: _buildStepList(context)),
-                    if (hasBottomAction)
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        height: ElumScaffold.bottomFadeHeight.h,
-                        child: IgnorePointer(
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [colors.background.withValues(alpha: 0), colors.background],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                    if (hasBottomAction) const ElumBottomFade(),
                   ],
                 ),
               ),

@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_shake.dart';
+import '../../../../core/widgets/elum_bottom_fade.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_text_field.dart';
@@ -225,7 +226,6 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
   /// 아래 버튼 띠: 위 투명 > 아래 시트 바탕색 그라데이션 + 묶기 버튼
   Widget _buildConfirmBar(BuildContext context) {
     final l10n = context.l10n;
-    final background = context.colors.background;
     return Container(
       padding: EdgeInsets.fromLTRB(
         _contentInset.w,
@@ -233,13 +233,7 @@ class _RoutineGroupPickerState extends State<_RoutineGroupPicker> {
         _contentInset.w,
         _buttonBottomGap(context),
       ),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [background.withValues(alpha: 0), background],
-        ),
-      ),
+      decoration: BoxDecoration(gradient: ElumBottomFade.gradientOf(context)),
       // 꺼진 버튼도 누르면 안내 줄이 흔들린다 (버튼은 꺼짐 모양 그대로)
       child: ElumButton(
         label: _isNewGroup
