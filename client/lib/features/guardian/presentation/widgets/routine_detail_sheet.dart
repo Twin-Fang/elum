@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/app_text_scale.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
+import '../../../../core/widgets/elum_overlay_toast.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/reorder_finger_follow.dart';
@@ -477,12 +478,15 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
               // --- 아래 버튼 칸: 편집하기 · 다시하기 · (일과관리) 카드 고치기 · 오늘 보내기 ---
               // 남이 만든 일과는 버튼이 없다 — 편집하기를 눌러도 서버가 403 으로 막는다.
               // 일과관리 원본은 남이 만든 것이어도 보낼 수 있어 버튼을 둔다
+              // 시트 위에 뜨는 토스트는 이 버튼 칸 위로 (#1602)
               if (hasBottomAction)
-                ColoredBox(
-                  color: colors.background,
-                  child: Padding(
-                    padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, buttonBottom),
-                    child: _buildBottomAction(context),
+                ElumOverlayToastAvoidArea(
+                  child: ColoredBox(
+                    color: colors.background,
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, buttonBottom),
+                      child: _buildBottomAction(context),
+                    ),
                   ),
                 ),
             ],

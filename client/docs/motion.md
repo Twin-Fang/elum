@@ -183,6 +183,13 @@ opacity 0→1 + 아래에서 16px 올라오기. 지연 = `delay` + `index` × `s
 
 모두 동작 줄이기면 끝 모습으로 바로 보인다 (`AppMotion.isReducedMotionOf`).
 
+### CollapseWhileKeyboardOpen — 키보드가 열려 있는 동안 접힘 (#1607)
+
+키보드가 열려 입력칸에 포커스가 있는 동안 높이와 투명도가 0 으로 줄고(`normal` · `standard`), 키보드가 내려가기 시작하면 바로 펼쳐진다.
+같은 자리에서 크기와 투명도만 바꾸므로 이웃 입력칸이 다시 만들어지지 않는다(키보드 연결 유지). 접힌 동안은 눌림 · 포커스 · 낭독에서 빠진다.
+키보드 높이만 보면 키보드 종류를 바꿀 때 잘못 펼쳐지고, 포커스만 보면 하드웨어 키보드에서도 접혀서 둘을 함께 본다. 동작 줄이기면 전환 없이 바로 바뀐다.
+쓰는 곳: 일과 만들기 하단 묶음의 부가 줄(`aboveButton` · `belowButton`)과 단계 머리 그림(`RoutineFlowStepIcon`).
+
 ### 화면 코드의 `Duration(` · `Curves.` 금지 (#1407)
 
 `tool/check_design_rules.dart` 의 `motion-literal` 규칙이 `lib/features/**/presentation/**` 에서 잡는다.

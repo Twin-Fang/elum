@@ -84,7 +84,7 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   /// 뒤로가기로 떠났는가: 반짝임을 보여 주는 동안 떠났으면 다음 화면을 올리지 않음
   var _hasLeft = false;
 
-  /// 결과를 기다리는 상한. 무한 로딩을 두지 않는다.
+  /// 결과를 기다리는 상한. 무한 로딩을 두지 않는다 (카드 생성은 요청이 살아 있는 동안 에러로 바꾸지 않음).
   Timer? _deadline;
 
   /// 결과가 온 뒤에도 한 줄을 보여주는 최소 시간.
@@ -122,9 +122,13 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   }
 
   /// 상한을 넘겼다 — 기다리기를 그만두고 에러 코드와 재시도를 보여준다.
+  /// 카드 생성 요청과 시간 초과 뒤 재확인이 살아 있으면 기다림 화면을 유지한다:
+  /// 곧 결과가 오거나, 끝내 못 받았을 때 notifier 가 진짜 실패로 바꾼다
   void _onTimeout() {
     if (!mounted || _navigated || _workDone) return;
-    ref.read(routineFlowProvider.notifier).failOnTimeout();
+    final notifier = ref.read(routineFlowProvider.notifier);
+    if (widget.kind == RoutineLoadingKind.generate && notifier.isCreatingRoutine) return;
+    notifier.failOnTimeout();
   }
 
   /// 스텝을 하나씩 드러낸다. 각자 정해진 [RoutineStage.hold]만큼 머문다.

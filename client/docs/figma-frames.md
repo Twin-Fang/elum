@@ -370,7 +370,7 @@ PNG로 바꿨다. 37.11 → **36.65%**, 27.37 → **26.95%**.
 | `1274:9342` | 설정_약관_상세 | `consent_document_screen` |
 | `1090:4992` | 보호자_홈 — 방침 변경 공지 팝업 | `notice_popup` |
 | `1045:5106` | 로그인_실패시 | `login_screen` · `show_failure` |
-| `1274:9883` · `1274:10129` | 그림방식 · 실사·사진 고른 뒤 | `image_style_screen` (설정판 `image_style_settings_screen` 도 이 결) |
+| `1274:9883` · `1274:10129` | 그림방식 · 실사·사진 고른 뒤 | `image_style_screen` |
 | `1724:7552` | 일과 관리 | `routine_manage_screen` |
 | `1877:9740` | 일과 관리 — 새 묶음 만들기 시트 | `routine_group_sheet` |
 | `1274:9831` · `1313:6559` | 일과완료 (보호자 기기 · 이룸이 기기) | `routine_done_screen` |

@@ -19,7 +19,7 @@ class FluxImageClientTest {
   private final FluxImageClient client = new FluxImageClient(
     mock(PromptTemplateService.class), new FluxPromptBuilder(),
     mock(SystemConfigService.class), mock(AiCallLogService.class),
-    new AiRestClientFactory(new AiHttpProperties(null, null)));
+    new AiRestClientFactory(new AiHttpProperties(null, null, null, null)));
 
   @Test
   @DisplayName("1152×848 · 4 steps · 한 장 — fal 은 1MP 미만도 1MP 로 받으니 1MP 안에서 카드 비율(1.361:1)로 크게")

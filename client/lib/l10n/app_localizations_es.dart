@@ -21,6 +21,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get commonCancel => 'Cancelar';
 
   @override
+  String get commonSave => 'Guardar';
+
+  @override
   String get commonClose => 'Cerrar';
 
   @override
@@ -2004,6 +2007,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las tarjetas que quitaste solo se van al tocar Guardar';
 
   @override
+  String get routineLeaveEditOrderMessage =>
+      'El nuevo orden solo se aplica al tocar Guardar';
+
+  @override
+  String get routineLeaveEditCardAndOrderMessage =>
+      'Las tarjetas que quitaste y el nuevo orden solo se aplican al tocar Guardar';
+
+  @override
   String get routineTileRewardLabel => 'Al terminar';
 
   @override
@@ -2318,6 +2329,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get myCreditTitle => 'Mis créditos';
+
+  @override
+  String get myCreditRecentLabel => 'Uso reciente';
 
   @override
   String get myCreditKindPeriodicWeek => 'Semanal';
@@ -6483,9 +6497,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => 'Orden cambiado';
-
-  @override
-  String get onboardingNameRequiredToast => 'Escribe un nombre para Elumi';
 
   @override
   String get onboardingChooseOneToast => 'Elige una opción';

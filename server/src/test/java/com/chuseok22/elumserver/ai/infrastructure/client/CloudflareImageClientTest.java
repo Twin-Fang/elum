@@ -14,11 +14,13 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import com.chuseok22.elumserver.ai.application.service.AiCallLogService;
 import com.chuseok22.elumserver.ai.application.service.PromptTemplateService;
 import com.chuseok22.elumserver.ai.core.AiCallType;
+import com.chuseok22.elumserver.ai.core.AiFailureKind;
 import com.chuseok22.elumserver.ai.core.GeneratedImage;
 import com.chuseok22.elumserver.ai.core.PromptKey;
 import com.chuseok22.elumserver.member.infrastructure.entity.CharacterType;
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
+import java.net.SocketTimeoutException;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -153,6 +155,28 @@ class CloudflareImageClientTest {
     assertThat(message.getValue()).isEqualTo("status=400, code=8007");
     // NSFW 는 한도 소진이 아니다 — 다음 카드는 다시 부른다
     assertThat(client.isQuotaExhausted()).isFalse();
+  }
+
+  @Test
+  @DisplayName("읽기 제한을 넘겨 끊긴 호출은 호출 기록에 시간 초과로 남는다 — 예외 이름만 남으면 원인이 안 보인다")
+  void readTimeout_isRecordedAsTimeout() {
+    server.expect(requestTo(RUN_URL)).andRespond(request -> {
+      throw new SocketTimeoutException("Read timed out");
+    });
+
+    assertThatThrownBy(() -> client.generate("The character waves.", null, 1))
+      .isInstanceOf(IllegalStateException.class)
+      .hasMessageContaining("read timeout")
+      .hasMessageNotContaining(ACCOUNT_ID);
+    ArgumentCaptor<String> message = ArgumentCaptor.forClass(String.class);
+    verify(aiCallLogService).recordFailure(eq(AiCallType.CLOUDFLARE_IMAGE), eq(MODEL), anyLong(), message.capture());
+    assertThat(AiFailureKind.classify(message.getValue())).isEqualTo(AiFailureKind.TIMEOUT);
+  }
+
+  @Test
+  @DisplayName("읽기 제한과 무관한 연결 실패는 예외 이름만 남긴다")
+  void nonTimeoutFailure_keepsPlainName() {
+    assertThat(CloudflareImageClient.failureSummary(new IllegalStateException("x"))).isEqualTo("IllegalStateException");
   }
 
   @Test

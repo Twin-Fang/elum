@@ -10,6 +10,7 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
 import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/router/routes.dart';
@@ -76,9 +77,12 @@ class RoutineDoneScreen extends ConsumerWidget {
               ),
               Column(
                 children: [
-                  // 큰 글자에서 글이 길어지면 위쪽만 스크롤 (버튼은 아래 고정, 겹치지 않게)
+                  // 큰 글자에서 글이 길어지면 위쪽만 스크롤 (버튼은 아래 고정, 가장자리가 흐려져 더 있음을 알림, 끝까지 내리면 버튼 위에서 끝남)
                   Expanded(
-                    child: SingleChildScrollView(
+                    child: FadedScrollView(
+                      shouldFadeTop: true,
+                      shouldFadeBottom: true,
+                      hasBottomPadding: true,
                       child: Column(
                         children: [
                   // **`Spacer`가 아니다.** 남는 자리를 나누면 화면 높이에 따라 글자가

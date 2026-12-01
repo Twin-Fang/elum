@@ -129,9 +129,6 @@ abstract final class Routes {
   /// 의견 보내기. 시안이 없어 임시 화면이다.
   static const guardianFeedback = '/guardian/settings/feedback';
 
-  /// 그림 방식 선택. 시안이 없어 임시 화면이다.
-  static const guardianImageStyle = '/guardian/settings/image-style';
-
   /// 이룸이별 AI 메모 (Pro). 시안이 없어 설정 묶음 카드 모양을 따른다.
   static const guardianRoutineMemory = '/guardian/settings/routine-memory';
 

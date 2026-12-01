@@ -123,7 +123,17 @@ class ElumOverlayToastAvoidArea extends StatefulWidget {
 
 class _ElumOverlayToastAvoidAreaState extends State<ElumOverlayToastAvoidArea> {
   // 위치는 토스트를 띄울 때 잰다 (시트가 올라오는 중 잰 값은 틀림), 메서드 떼어 내기는 == 로 같아 remove 가 맞게 지움
+  // 이 띠가 들어 있는 시트 라우트 (닫히는 중인 시트는 피할 자리에서 뺌)
+  ModalRoute<dynamic>? _route;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _route = ModalRoute.of(context);
+  }
+
   RenderBox? _findAvoidArea() {
+    if (_route?.isActive == false) return null;
     final renderObject = context.findRenderObject();
     return renderObject is RenderBox ? renderObject : null;
   }

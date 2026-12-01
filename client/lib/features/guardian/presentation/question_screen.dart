@@ -1,10 +1,8 @@
 import 'dart:async';
-import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/l10n_context.dart';
@@ -12,13 +10,14 @@ import '../../../core/text/keep_words.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/faded_scroll_view.dart';
 import 'widgets/routine_flow_next_button.dart';
 import '../../../shared/models/routine.dart';
 import '../application/routine_notifier.dart';
 import 'widgets/aurora_background.dart';
-import 'widgets/field_length_counter.dart';
 import 'widgets/routine_create_cost_line.dart';
+import 'widgets/question_custom_option_field.dart';
+import 'widgets/question_option_chip.dart';
 import 'widgets/routine_flow_scaffold.dart';
 import 'widgets/routine_flow_step_icon.dart';
 import '../../../core/router/pop_or_home.dart';
@@ -48,9 +47,27 @@ class QuestionScreen extends ConsumerStatefulWidget {
 
 class _QuestionScreenState extends ConsumerState<QuestionScreen>
     with LeaveOnceMixin {
+  /// 질문 번호 > 질문 칸 (주 버튼에서 적던 글을 확정하려고 칸 상태에 닿음)
+  final _questionBlockKeyByIndex = <int, GlobalKey<_QuestionBlockState>>{};
+
+  /// 직접 적던 글이 남은 질문 번호 (하나라도 있으면 답을 안 골라도 주 버튼이 켜짐)
+  final _questionIndexesWithPendingText = <int>{};
+
+  void _onPendingTextChanged(int questionIndex, bool hasPendingText) {
+    setState(() {
+      hasPendingText
+          ? _questionIndexesWithPendingText.add(questionIndex)
+          : _questionIndexesWithPendingText.remove(questionIndex);
+    });
+  }
+
   /// 카드 생성 로딩으로. **기다리지 않는다** — 로딩이 검토로 교체되면 Future 가
   /// 끝나지 않는다. 풀어 주는 것은 이 화면이 다시 맨 위가 될 때다.
   Future<void> _makeCards() => leaveOnce(() async {
+    // 적던 글 확정 > 카드 생성 (확정 전에 넘어가면 적다 만 글이 말없이 사라짐)
+    for (final questionBlockKey in _questionBlockKeyByIndex.values) {
+      questionBlockKey.currentState?.commitPendingText();
+    }
     unawaited(context.push(Routes.routineGenerating));
   });
 
@@ -60,6 +77,7 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
     final notifier = ref.read(routineFlowProvider.notifier);
     final questions = state.question?.askable ?? const <QuestionItem>[];
     final space = context.space;
+    final canMakeCards = state.answers.isNotEmpty || _questionIndexesWithPendingText.isNotEmpty;
 
     // 앞의 로딩 화면(262:4569)이 질문을 받아온 뒤에야 여기로 넘어온다.
     // 그래도 null이면 이례적인 상황이므로 빈 화면 대신 대기 표시를 둔다.
@@ -104,18 +122,20 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
       leave: RoutineLeave.discard,
       onBack: context.popOrHome,
       // 시안(`262:4854`)은 CTA를 y=675에 둔다 — 약관·목표와 같은 자리다.
-      // 직접 입력 칸이 키보드에 가리지 않게 본문만 줄임 (#1567)
-      shouldBodyAvoidKeyboard: true,
+      // 키보드가 열리면 주 버튼이 키보드 바로 위로, 본문은 그만큼 줄어듦
+      shouldFollowKeyboard: true,
       // 흐름 단계 공통: 답을 고르기 전에도 숨기지 않고 꺼진 모양 (다음 길이 있다는 걸 보임, #1456)
       bottomButton: RoutineFlowNextButton(
         // 시안(262:4854) 그대로다. 보상이 앞으로 옮겨 오면서 이 버튼이
         // 여는 것이 정말로 카드 생성이 됐다 — 규칙(바로 다음 화면 이름)과도 맞는다.
         label: context.l10n.questionMakeCards,
-        onPressed: state.answers.isEmpty ? null : _makeCards,
+        onPressed: canMakeCards ? _makeCards : null,
       ),
       // 누르기 전에 쓸 크레딧 · 남은 크레딧 (모자라면 생성 화면이 크레딧 더 받기 시트로 이어 줌)
       belowButton: const RoutineCreateCostLine(),
-      child: SingleChildScrollView(
+      // 키보드로 본문이 줄어 올라간 글이 상단바 밑에서 싹둑 잘려 보이지 않게 윗변을 흐림
+      child: FadedScrollView(
+        shouldFadeTop: true,
         child: Column(
           children: [
             // Figma(262:4766)는 sparkles를 y=225에 둔다. 상단바(약 111)를 뺀
@@ -123,13 +143,14 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
             //
             // 질문이 2개 이상 오면 스크롤이 필요하므로 Stack 대신 여백을 쓴다.
             // 단계 그림: 전구 말풍선 3D (반짝임 자리, 제목 높이 그대로)
-            SizedBox(height: (225 - 111 - RoutineFlowStepIcon.extraHeightOverSparkles).h),
-            const RoutineFlowStepIcon(illustrationAsset: AppAssets.featureIconHelp),
-            // sparkles 하단(261) → 제목(285)
-            SizedBox(height: 24.h),
+            RoutineFlowStepIcon(
+              illustrationAsset: AppAssets.featureIconHelp,
+              topGap: (225 - 111 - RoutineFlowStepIcon.extraHeightOverSparkles).h,
+            ),
             for (final (index, item) in questions.indexed) ...[
               if (index > 0) SizedBox(height: space.xl),
               _QuestionBlock(
+                key: _questionBlockKeyByIndex.putIfAbsent(index, GlobalKey<_QuestionBlockState>.new),
                 item: item,
                 selected: state.answers,
                 custom: state.customOptions[item.question] ?? const [],
@@ -138,6 +159,8 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
                     notifier.addCustomOption(item.question, value),
                 onRemoveCustom: (value) =>
                     notifier.removeCustomOption(item.question, value),
+                onPendingTextChanged: (hasPendingText) =>
+                    _onPendingTextChanged(index, hasPendingText),
               ),
             ],
             SizedBox(height: space.xl),
@@ -154,12 +177,14 @@ class _QuestionScreenState extends ConsumerState<QuestionScreen>
 /// 화면이 통째로 관리하면 어느 질문의 입력창인지 매번 따져야 한다.
 class _QuestionBlock extends StatefulWidget {
   const _QuestionBlock({
+    super.key,
     required this.item,
     required this.selected,
     required this.custom,
     required this.onToggle,
     required this.onAddCustom,
     required this.onRemoveCustom,
+    required this.onPendingTextChanged,
   });
 
   final QuestionItem item;
@@ -172,6 +197,9 @@ class _QuestionBlock extends StatefulWidget {
   final ValueChanged<String> onAddCustom;
   final ValueChanged<String> onRemoveCustom;
 
+  /// 직접 적던 글이 있는지(공백만이면 없음)가 바뀔 때
+  final ValueChanged<bool> onPendingTextChanged;
+
   @override
   State<_QuestionBlock> createState() => _QuestionBlockState();
 }
@@ -180,9 +208,16 @@ class _QuestionBlockState extends State<_QuestionBlock> {
   final _controller = TextEditingController();
   final _focusNode = FocusNode();
   bool _isWriting = false;
+  bool _hasPendingText = false;
 
   /// 준비물 이름이 길면 칩이 화면 폭을 넘겨 Wrap이 깨진다
   static const _maxLength = 20;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_notifyPendingTextChanged);
+  }
 
   @override
   void dispose() {
@@ -202,9 +237,19 @@ class _QuestionBlockState extends State<_QuestionBlock> {
     setState(() => _isWriting = false);
   }
 
-  void _submit(String value) {
-    // 빈 값이어도 조용히 닫는다 — 오타로 열었을 뿐인데 에러를 띄울 일이 아니다
-    if (value.trim().isNotEmpty) widget.onAddCustom(value);
+  void _notifyPendingTextChanged() {
+    final hasPendingText = _controller.text.trim().isNotEmpty;
+    if (hasPendingText == _hasPendingText) return;
+    _hasPendingText = hasPendingText;
+    widget.onPendingTextChanged(hasPendingText);
+  }
+
+  /// 적던 글 확정: 선택지로 추가하고 고름 > 칸 닫기 (한도 넘는 글은 한도까지만)
+  /// 빈 값이어도 조용히 닫는다 — 오타로 열었을 뿐인데 에러를 띄울 일이 아니다
+  void commitPendingText() {
+    if (!_isWriting) return;
+    final pendingText = _controller.text.trim().characters.take(_maxLength).toString();
+    if (pendingText.isNotEmpty) widget.onAddCustom(pendingText);
     _close();
   }
 
@@ -254,21 +299,21 @@ class _QuestionBlockState extends State<_QuestionBlock> {
                 // displayLabel — 이 둘을 섞으면 이모지가 선택값에 끼어
                 // 서버가 모르는 문자열이 answers로 나간다.
                 for (final option in widget.item.options)
-                  _OptionChip(
+                  QuestionOptionChip(
                     label: option.displayLabel,
                     isSelected: widget.selected.contains(option.label),
                     onTap: () => widget.onToggle(option.label),
                   ),
                 // 직접 적은 것은 서버 선택지 뒤에 온다. 지울 수 있는 건 이쪽뿐이다.
                 for (final option in widget.custom)
-                  _OptionChip(
+                  QuestionOptionChip(
                     label: option,
                     isSelected: widget.selected.contains(option),
                     onTap: () => widget.onToggle(option),
                     onRemove: () => widget.onRemoveCustom(option),
                   ),
                 if (!_isWriting)
-                  _OptionChip(
+                  QuestionOptionChip(
                     // 시안 `262:4854` 문구 그대로 — `직접 적기`로 줄여 두었었다
                     label: context.l10n.questionCustomAdd,
                     isSelected: false,
@@ -282,194 +327,16 @@ class _QuestionBlockState extends State<_QuestionBlock> {
           SizedBox(height: space.md),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: space.screenH),
-            child: _CustomOptionField(
+            child: QuestionCustomOptionField(
               controller: _controller,
               focusNode: _focusNode,
               maxLength: _maxLength,
-              onSubmitted: _submit,
+              onSubmitted: (_) => commitPendingText(),
               onCancel: _close,
             ),
           ),
         ],
       ],
-    );
-  }
-}
-
-/// 직접 입력 필드 (Figma 262:4089 — 362×52, r20, 반투명 유리 + blur 10).
-///
-/// `ElumTextField`(68h, 불투명 흰 배경)와는 다른 물건이다. 이 화면의 칩과
-/// 같은 유리 재질이라 배경 위에 떠 보여야 한다.
-class _CustomOptionField extends StatelessWidget {
-  const _CustomOptionField({
-    required this.controller,
-    required this.focusNode,
-    required this.maxLength,
-    required this.onSubmitted,
-    required this.onCancel,
-  });
-
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final int maxLength;
-  final ValueChanged<String> onSubmitted;
-  final VoidCallback onCancel;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final space = context.space;
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(space.cardRadius),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: Container(
-          height: 52.h,
-          decoration: BoxDecoration(
-            color: colors.glassSurface,
-            borderRadius: BorderRadius.circular(space.cardRadius),
-            boxShadow: [
-              BoxShadow(
-                color: colors.glassShadow,
-                blurRadius: 5,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: controller,
-                  focusNode: focusNode,
-                  maxLength: maxLength,
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: onSubmitted,
-                  style: context.typo.chipLabel
-                      .copyWith(color: colors.textPrimary),
-                  decoration: InputDecoration(
-                    hintText: context.l10n.questionCustomHint,
-                    hintStyle: context.typo.chipLabel
-                        .copyWith(color: colors.textPlaceholder),
-                    // 글자수 카운터가 52 높이를 밀어낸다
-                    counterText: '',
-                    border: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(horizontal: space.md),
-                  ),
-                ),
-              ),
-              // 한도(20)에 가까우면 글자 수 (말없이 잘리지 않게)
-              FieldLengthCounter(controller: controller, maxLength: maxLength),
-              // 키보드를 닫지 않고도 빠져나갈 길을 준다
-              AppPressable(
-                onTap: onCancel,
-                scaleDown: AppPressable.scaleIcon,
-                semanticLabel: context.l10n.questionCustomClose,
-                child: Padding(
-                  padding: EdgeInsets.only(right: space.md),
-                  child: SvgPicture.asset(
-                    AppAssets.iconClose,
-                    width: 20.w,
-                    height: 20.w,
-                    excludeFromSemantics: true,
-                    colorFilter:
-                        ColorFilter.mode(colors.chipLabel, BlendMode.srcIn),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 선택지 칩 (Figma padding 10×16, r20, 반투명 유리).
-///
-/// 고르면 배경이 진해진다(Figma 262:4870 — `text_title` 채움).
-class _OptionChip extends StatelessWidget {
-  const _OptionChip({
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
-    this.onRemove,
-  });
-
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  /// null이 아니면 라벨 뒤에 X가 붙는다.
-  /// **직접 추가한 칩에만 준다** — 서버 선택지는 지울 대상이 아니다.
-  final VoidCallback? onRemove;
-
-  /// X 누름 여백: 글 > X 4 · X > 칩 끝 8 (시안 자리 그대로). 위아래는 space.sm (칩 높이 거의 전체)
-  static const _removeTapInsetStart = 4.0;
-  static const _removeTapInsetEnd = 8.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final space = context.space;
-    final labelColor = isSelected ? colors.surface : colors.chipLabel;
-
-    return AppPressable(
-      onTap: onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(space.cardRadius),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: AnimatedContainer(
-            duration: AppMotion.fast,
-            curve: AppMotion.standard,
-            // Figma 실측 padding 10×16. 위아래 · 오른쪽 여백은 글과 X 가 각자 가짐 (X 누르는 자리가 칩 높이 전체)
-            padding: EdgeInsets.only(left: 16.w),
-            decoration: BoxDecoration(
-              color: isSelected ? colors.textPrimary : colors.glassChip,
-              borderRadius: BorderRadius.circular(space.cardRadius),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(top: 10.h, bottom: 10.h, right: (onRemove == null ? 16 : 0).w),
-                  child: Text(
-                    label,
-                    style: context.typo.chipLabel.copyWith(color: labelColor),
-                  ),
-                ),
-                if (onRemove != null)
-                  // 칩 안의 X 는 칩과 따로 읽혀야 한다. 이름이 없으면 칩 이름만
-                  // 들려 누르면 고르는지 지우는지 알 수 없다.
-                  Semantics(
-                    container: true,
-                    button: true,
-                    label: context.l10n.questionClearLabel(label),
-                    child: AppPressable(
-                      key: ValueKey('remove-$label'),
-                      onTap: onRemove,
-                      scaleDown: AppPressable.scaleIcon,
-                      // 아이콘만으로는 터치 영역이 좁아 누르기 어렵다 > 칩 높이 거의 전체 + 좌우 여백까지 누름 (약 28×40)
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(_removeTapInsetStart.w, space.sm.h, _removeTapInsetEnd.w, space.sm.h),
-                        child: SvgPicture.asset(
-                          AppAssets.iconClose,
-                          width: 16.w,
-                          height: 16.w,
-                          excludeFromSemantics: true,
-                          colorFilter:
-                              ColorFilter.mode(labelColor, BlendMode.srcIn),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

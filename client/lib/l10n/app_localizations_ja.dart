@@ -21,6 +21,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commonCancel => 'キャンセル';
 
   @override
+  String get commonSave => '保存する';
+
+  @override
   String get commonClose => '閉じる';
 
   @override
@@ -1847,6 +1850,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineLeaveEditMessage => '外したカードは「保存する」を押すと外れます';
 
   @override
+  String get routineLeaveEditOrderMessage => '並び順の変更は「保存する」を押すと反映されます';
+
+  @override
+  String get routineLeaveEditCardAndOrderMessage =>
+      '外したカードと並び順の変更は「保存する」を押すと反映されます';
+
+  @override
   String get routineTileRewardLabel => '完了したら';
 
   @override
@@ -2140,6 +2150,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myCreditTitle => 'マイクレジット';
+
+  @override
+  String get myCreditRecentLabel => '最近の使用';
 
   @override
   String get myCreditKindPeriodicWeek => '週間';
@@ -6015,9 +6028,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardReviewReorderChangedToast => '順番を変えました';
-
-  @override
-  String get onboardingNameRequiredToast => 'Elumiの呼び名を入力してください';
 
   @override
   String get onboardingChooseOneToast => '1つ選んでください';
