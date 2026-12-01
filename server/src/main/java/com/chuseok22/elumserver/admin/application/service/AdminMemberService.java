@@ -18,9 +18,10 @@ import com.chuseok22.elumserver.auth.infrastructure.entity.RevokeReason;
 import com.chuseok22.elumserver.auth.infrastructure.oauth.OAuthProvider;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
+import com.chuseok22.elumserver.license.application.service.EntitlementService;
 import com.chuseok22.elumserver.license.application.service.SubscriptionHistoryService;
 import com.chuseok22.elumserver.license.application.service.SubscriptionService;
-import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.license.infrastructure.entity.SubscriptionHistory;
 import com.chuseok22.elumserver.member.application.service.WithdrawnMemberService;
 import com.chuseok22.elumserver.member.core.MemberAccountKind;
@@ -70,12 +71,13 @@ public class AdminMemberService {
   private final RefreshTokenService refreshTokenService;
   private final AuthIdentityQueryService authIdentityQueryService;
   private final SubscriptionService subscriptionService;
+  private final EntitlementService entitlementService;
   private final SubscriptionHistoryService subscriptionHistoryService;
   private final WithdrawnMemberService withdrawnMemberService;
   private final AdminMemberConnectionService adminMemberConnectionService;
 
   /**
-   * 회원 목록: 조건 쿼리 1회 > 페이지 회원의 집계 보강(루틴수, AI 사용량, 이룸이, 구독, 마지막 변경, 이룸이·보호자 수, 로그인 제공자 각 1회)
+   * 회원 목록: 조건 쿼리 1회 > 페이지 회원의 집계 보강(루틴수, AI 사용량, 이룸이, 적용 요금제, 마지막 변경, 이룸이·보호자 수, 로그인 제공자 각 1회)
    * 회원 수만큼 쿼리하지 않음. 범위 밖 페이지는 마지막 페이지로 맞춰 다시 조회
    */
   public Page<AdminMemberResponse> search(AdminListQuery query) {
@@ -112,7 +114,7 @@ public class AdminMemberService {
     Map<String, Profile> profiles = memberIds.isEmpty() ? Map.of()
       : profileGuardianRepository.findAllWithProfileByMemberIdIn(memberIds).stream()
         .collect(Collectors.toMap(g -> g.getMember().getId(), ProfileGuardian::getProfile, (first, later) -> first));
-    Map<String, Subscription> subscriptions = subscriptionService.findAllByMemberIds(memberIds);
+    Map<String, AppliedPlan> appliedPlans = entitlementService.appliedPlansOf(memberIds);
     Map<String, SubscriptionHistory> lastPlanChanges = subscriptionHistoryService.latestByMemberIds(memberIds);
     Map<String, MemberGuardianshipCount> guardianshipCounts = memberIds.isEmpty() ? Map.of()
       : profileGuardianRepository.countGuardianshipByMemberIds(memberIds).stream()
@@ -127,7 +129,7 @@ public class AdminMemberService {
         routineCounts.getOrDefault(member.getId(), 0L),
         aiUsages.get(member.getId()),
         withdrawnMemberService.retentionExpiresAt(member),
-        subscriptions.get(member.getId()),
+        appliedPlans.get(member.getId()),
         lastPlanChanges.get(member.getId())
       ).withGuardianshipAndProviders(
         guardianship == null ? 0 : countOrZero(guardianship.getProfileCount()),
@@ -141,7 +143,7 @@ public class AdminMemberService {
   }
 
   /**
-   * 회원 상세: 계정·일과·AI 사용량·요금제 > 연결 정보(이룸이 전부의 보호자·초대 코드·기기, 푸시 기기)
+   * 회원 상세: 계정·일과·AI 사용량·요금제(구독 행 + 적용 요금제) > 연결 정보(이룸이 전부의 보호자·초대 코드·기기, 푸시 기기)
    * 머리글 이름은 기본 이룸이(가장 먼저 합류) 기준. 이룸이 전부는 연결 정보의 카드로 보여줌
    */
   public AdminMemberDetailResponse getDetail(String memberId) {
@@ -157,6 +159,7 @@ public class AdminMemberService {
       subscriptionService.find(memberId)
         .map(AdminSubscriptionSummary::from)
         .orElseGet(AdminSubscriptionSummary::none),
+      entitlementService.appliedPlanOf(memberId),
       subscriptionHistoryService.recent(memberId, PLAN_HISTORY_LIMIT).stream()
         .map(AdminSubscriptionHistoryLine::from)
         .toList(),
@@ -207,9 +210,15 @@ public class AdminMemberService {
     return memberRepository.countByStatusNot(MemberStatus.WITHDRAWN);
   }
 
-  // 지금 유효한 Pro 회원수 (Subscription.effectivePlan 과 같은 기준, 탈퇴 회원 제외) — 대시보드 요금제 분포
-  public long countEffectivePro() {
+  // 구독 행이 지금 Pro 인 회원수 (Subscription.effectivePlan 과 같은 기준, 탈퇴 회원 제외) — 대시보드 "구독 중 Pro"
+  public long countSubscribedPro() {
     return subscriptionService.countEffectivePro(LocalDateTime.now());
+  }
+
+  // 앱에 실제로 Pro 가 적용되는 회원수 (구독 + 선물·체험, EntitlementService 판정, 탈퇴 회원 제외) — 대시보드 요금제 분포
+  public long countAppliedPro() {
+    List<String> memberIds = memberRepository.findIdsByStatusNot(MemberStatus.WITHDRAWN);
+    return entitlementService.appliedPlansOf(memberIds).values().stream().filter(AppliedPlan::isPro).count();
   }
 
   public long countSuspended() {

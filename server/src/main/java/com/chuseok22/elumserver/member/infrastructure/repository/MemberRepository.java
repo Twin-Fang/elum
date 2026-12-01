@@ -228,4 +228,20 @@ public interface MemberRepository extends JpaRepository<Member, String> {
   /// 알림 효과 (#1409): 이 회원들의 마지막 활동 시각
   @Query("select m.id as id, m.lastActivityAt as lastActivityAt from Member m where m.id in :memberIds")
   List<MemberLastActivityRow> findLastActivitiesByIdIn(@Param("memberIds") Collection<String> memberIds);
+
+  /// 회원 id·가입 시각 투영
+  interface MemberSignupRow {
+
+    String getId();
+
+    LocalDateTime getCreatedAt();
+  }
+
+  /// 선물·체험 일괄 판정: 이 회원들의 가입 시각
+  @Query("select m.id as id, m.createdAt as createdAt from Member m where m.id in :memberIds")
+  List<MemberSignupRow> findSignupsByIdIn(@Param("memberIds") Collection<String> memberIds);
+
+  /// 이 상태가 아닌 회원 id 전부 (탈퇴 제외 전체 회원의 실제 요금제 집계용)
+  @Query("select m.id from Member m where m.status <> :status")
+  List<String> findIdsByStatusNot(@Param("status") MemberStatus status);
 }

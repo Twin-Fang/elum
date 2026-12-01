@@ -6,6 +6,7 @@ import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigSer
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.function.Function;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -24,6 +25,11 @@ public class SignupProEvent {
 
   /// 체험 대상이면 Pro 종료 시각(가입 시각 + 유지 일수), 아니면 빈 값 (구독 행 우선 판단은 부르는 쪽)
   public Optional<LocalDateTime> trialEndsAt(String memberId) {
+    return trialEndsAt(memberId, memberSignupTimeService::findSignupAt);
+  }
+
+  /// 같은 판정, 가입 시각을 부르는 쪽이 정함 (여러 회원을 한 번에 읽은 값으로 판정할 때)
+  public Optional<LocalDateTime> trialEndsAt(String memberId, Function<String, Optional<LocalDateTime>> signupAtFinder) {
     if (memberId == null || memberId.isBlank() || !systemConfigService.getBoolean(ConfigKey.SIGNUP_PRO_EVENT_ENABLED)) {
       return Optional.empty();
     }
@@ -37,7 +43,7 @@ public class SignupProEvent {
       LocalDateTime signupWindowStart = ConfigDateTime.parse(startAtText);
       LocalDateTime signupWindowEnd = ConfigDateTime.parse(endAtText);
       int grantDays = systemConfigService.getInt(ConfigKey.SIGNUP_PRO_EVENT_GRANT_DAYS);
-      return memberSignupTimeService.findSignupAt(memberId)
+      return signupAtFinder.apply(memberId)
         .filter(signupAt -> !signupAt.isBefore(signupWindowStart) && !signupAt.isAfter(signupWindowEnd))
         .map(signupAt -> signupAt.plusDays(grantDays))
         .filter(trialEndsAt -> LocalDateTime.now().isBefore(trialEndsAt));

@@ -36,6 +36,7 @@ import com.chuseok22.elumserver.credit.infrastructure.entity.AiCreditLedger;
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditLedgerRepository;
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditPolicyRepository;
 import com.chuseok22.elumserver.license.application.service.MemberProPromotion;
+import com.chuseok22.elumserver.license.application.service.SubscriptionService;
 import com.chuseok22.elumserver.license.application.service.PurchasedCreditChecker;
 import com.chuseok22.elumserver.license.application.service.SystemConfigEntitlementService;
 import com.chuseok22.elumserver.license.core.PlanType;
@@ -124,7 +125,8 @@ class AdminCreditServiceTest {
     lenient().when(memberRepository.existsById(anyString())).thenReturn(true);
     // 요금제 판정은 앱과 같은 진짜 구현 (구독 행·선물·체험은 경계만 가짜)
     SystemConfigEntitlementService entitlementService = new SystemConfigEntitlementService(
-      subscriptionRepository, systemConfigService, memberProPromotion, purchasedCreditChecker);
+      subscriptionRepository, org.mockito.Mockito.mock(SubscriptionService.class), systemConfigService,
+      memberProPromotion, purchasedCreditChecker);
 
     service = new AdminCreditService(policyService, accountService, accountRepository, grantRepository,
       jobRepository, ledgerRepository, memberRepository, CLOCK);

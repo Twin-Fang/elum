@@ -98,4 +98,16 @@ class SignupProEventTest {
     when(memberSignupTimeService.findSignupAt(MEMBER_ID)).thenThrow(new RuntimeException("DB 장애"));
     assertThat(signupProEvent.trialEndsAt(MEMBER_ID)).isEmpty();
   }
+
+  @Test
+  @DisplayName("가입 시각을 부르는 쪽이 넘기면 회원을 따로 조회하지 않고 단건과 같은 판정을 한다 (일괄 판정용)")
+  void trialEndsAt_withSuppliedSignupAt_sameRuleWithoutMemberLookup() {
+    LocalDateTime signupAt = LocalDateTime.now().minusDays(1);
+    givenEvent(true, "2026-01-01T00:00", "2099-01-01 00:00", 7);
+
+    assertThat(signupProEvent.trialEndsAt(MEMBER_ID, memberId -> Optional.of(signupAt))).contains(signupAt.plusDays(7));
+    assertThat(signupProEvent.trialEndsAt(MEMBER_ID, memberId -> Optional.of(LocalDateTime.of(2025, 12, 31, 23, 59)))).isEmpty();
+    assertThat(signupProEvent.trialEndsAt(MEMBER_ID, memberId -> Optional.empty())).isEmpty();
+    org.mockito.Mockito.verifyNoInteractions(memberSignupTimeService);
+  }
 }
