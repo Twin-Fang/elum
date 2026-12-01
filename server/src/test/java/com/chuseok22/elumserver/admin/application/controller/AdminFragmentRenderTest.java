@@ -211,7 +211,7 @@ class AdminFragmentRenderTest {
     member.setStatus(MemberStatus.ACTIVE);
     Subscription subscription = new Subscription();
     subscription.setPlan(plan);
-    subscription.setExpiresAt(plan == PlanType.PRO ? LocalDateTime.of(2026, 12, 1, 0, 0) : null);
+    subscription.setExpiresAt(plan == PlanType.PRO ? LocalDateTime.of(2099, 12, 1, 0, 0) : null);
     SubscriptionHistory change = null;
     if (changedAt != null) {
       change = new SubscriptionHistory();
@@ -237,7 +237,7 @@ class AdminFragmentRenderTest {
 
     String html = engine.process("admin/members", contextWith(model));
 
-    assertThat(html).contains("요금제").contains("프로 (~2026-12-01 00:00)").contains("2026-10-18 09:05 · admin1");
+    assertThat(html).contains("요금제").contains("프로 (~2099-12-01 00:00)").contains("2026-10-18 09:05 · admin1");
     assertThat(html).contains("변경 이력 없음");
     // 요금제 필터 칩: 선택된 PRO 는 활성이고 전체 칩은 필터를 해제한다
     assertThat(html).contains("aria-label=\"요금제\"").contains("plan=PRO");
