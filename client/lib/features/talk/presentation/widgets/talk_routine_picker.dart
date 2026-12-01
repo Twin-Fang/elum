@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/router/routes.dart';
+import '../../../../core/theme/routine_row_layout.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/app_pressable.dart';
@@ -98,18 +99,10 @@ class _ShareableRoutineRow extends ConsumerWidget {
   final Routine routine;
   final VoidCallback onTap;
 
-  /// 일과관리 줄과 같은 높이 68 · 그림 쪽 8 · 오른쪽 16 · 위아래 8 · 제목 > 카드 수 8 (시안 x 24 · 84, 꺾쇠 x 337)
-  static const _minHeight = 68.0;
-  static const _padLeft = 8.0;
+  /// 오른쪽 16 · 위아래 8 · 글 > 꺾쇠 8 (그림 쪽 여백 · 높이 · 그림 · 제목 > 카드 수는 일과관리 줄과 같은 RoutineRowLayout, 시안 꺾쇠 x 337)
   static const _padRight = 16.0;
   static const _padV = 8.0;
-  static const _titleToMeta = 8.0;
   static const _textToChevron = 8.0;
-
-  /// 첫 카드 그림 한 변 · 둥글기 · 그림 > 글 (시안 52 · 12 · 8)
-  static const _thumbnailSize = 52.0;
-  static const _thumbnailRadius = 12.0;
-  static const _thumbnailToText = 8.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -122,9 +115,9 @@ class _ShareableRoutineRow extends ConsumerWidget {
         onTap: onTap,
         scaleDown: AppPressable.scaleCard,
         child: Container(
-          constraints: BoxConstraints(minHeight: _minHeight.h),
+          constraints: BoxConstraints(minHeight: RoutineRowLayout.minHeight.h),
           padding: EdgeInsets.fromLTRB(
-            _padLeft.w,
+            RoutineRowLayout.thumbnailInset.w,
             _padV.h,
             _padRight.w,
             _padV.h,
@@ -136,13 +129,13 @@ class _ShareableRoutineRow extends ConsumerWidget {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(_thumbnailRadius.w),
+                borderRadius: BorderRadius.circular(RoutineRowLayout.thumbnailRadius.w),
                 child: SizedBox.square(
-                  dimension: _thumbnailSize.w,
+                  dimension: RoutineRowLayout.thumbnailSize.w,
                   child: buildThumbnail(routine),
                 ),
               ),
-              SizedBox(width: _thumbnailToText.w),
+              SizedBox(width: RoutineRowLayout.thumbnailToText.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,7 +150,7 @@ class _ShareableRoutineRow extends ConsumerWidget {
                         height: 1.2,
                       ),
                     ),
-                    SizedBox(height: _titleToMeta.h),
+                    SizedBox(height: RoutineRowLayout.titleToMeta.h),
                     Text(
                       context.l10n.talkDetailStepCount(routine.steps.length),
                       style: typo.routineTileMeta.copyWith(

@@ -9,6 +9,7 @@ import '../../../core/config/ad_ids.dart';
 import '../../../core/l10n/content_locale.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/app_motion.dart';
+import '../../../core/theme/routine_row_layout.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_error_view.dart';
@@ -231,20 +232,9 @@ class _DraftTile extends StatelessWidget {
   /// 밀려 열려 있다. 줄이 한 단계 어두워진다 (`#D7D3D1`).
   final bool highlighted;
 
-  /// 줄 높이 68 · 제목과 보상 줄 8
-  /// 글 두 줄(16+8+13)이 68 한가운데 서면 제목 윗변이 시안 y=16 이다.
-  static const _height = 68.0;
-
-  /// 첫 카드 그림 칸 (홈 일과 줄과 같은 52 · 모서리 12 · 둘레 8 · 그림 > 글 8)
-  static const _thumbnailSize = 52.0;
-  static const _thumbnailRadius = 12.0;
-  static const _thumbnailInset = 8.0;
-  static const _thumbnailToText = 8.0;
-
   /// 지우기 그림 20 · 누를 자리 44
   static const _deleteIconSize = 20.0;
   static const _deleteTouchSize = 44.0;
-  static const _titleToMeta = 8.0;
 
   /// `완료 시`(18~55)와 보상(61~) 사이
   static const _labelGap = 6.0;
@@ -276,7 +266,7 @@ class _DraftTile extends StatelessWidget {
       child: AnimatedContainer(
         duration: AppMotion.instant,
         // 최소 68 (큰 글자면 늘어남)
-        constraints: BoxConstraints(minHeight: _height.h),
+        constraints: BoxConstraints(minHeight: RoutineRowLayout.minHeight.h),
         padding: EdgeInsets.symmetric(vertical: space.xs.h),
         decoration: BoxDecoration(
           color: highlighted ? colors.routineTileSwiped : colors.routineTileBg,
@@ -286,14 +276,14 @@ class _DraftTile extends StatelessWidget {
           children: [
             // 첫 카드 그림 (홈 일과 줄과 같은 칸)
             Padding(
-              padding: EdgeInsets.all(_thumbnailInset.w),
+              padding: EdgeInsets.all(RoutineRowLayout.thumbnailInset.w),
               child: RoutineThumbnailBox(
                 routine: routine,
-                size: _thumbnailSize,
-                radius: _thumbnailRadius,
+                size: RoutineRowLayout.thumbnailSize,
+                radius: RoutineRowLayout.thumbnailRadius,
               ),
             ),
-            SizedBox(width: (_thumbnailToText - _thumbnailInset).w),
+            SizedBox(width: (RoutineRowLayout.thumbnailToText - RoutineRowLayout.thumbnailInset).w),
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -310,7 +300,7 @@ class _DraftTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: _titleToMeta.h),
+                  SizedBox(height: RoutineRowLayout.titleToMeta.h),
                   Row(
                     children: [
                       // `완료 시` 말머리는 보상이 있을 때만 (없을 때 `완료 시 보상 아직…` 으로 읽히지 않게)
@@ -376,7 +366,7 @@ class _DraftTile extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: (_padRight - _thumbnailInset).w),
+            SizedBox(width: (_padRight - RoutineRowLayout.thumbnailInset).w),
           ],
         ),
       ),
