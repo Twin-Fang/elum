@@ -13,6 +13,7 @@ elum/
 ├── client/   # Flutter 앱 (보호자 모드 + 이룸이 모드)
 ├── server/   # Spring Boot 서비스 서버
 ├── site/     # 소개 사이트 (elum.suhsaechan.kr · 생성기와 배포는 site/README.md)
+├── brand/    # 브랜드 자산 원본 (로고) · 앱, 서버 관리자, 사이트 사본은 sync_brand_assets.py 로만 만든다
 └── docs/     # 기획 · 설계 문서
 ```
 

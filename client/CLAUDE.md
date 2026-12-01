@@ -439,6 +439,7 @@ Stack(children: [
 | 3 | `pubspec.yaml`의 `assets:`는 디렉토리 단위라 **보통 수정 불필요** |
 
 > 위젯에 `'assets/images/foo.svg'`를 직접 쓰지 않는다. 오타는 런타임에야 드러난다.
+> 로고(`logo_elum.svg`)는 원본이 레포 루트 `brand/` 에 있고 이 폴더 사본은 `python3 -I brand/sync_brand_assets.py` 로만 만든다 (손으로 고치지 않는다, CI 가 대조).
 > enum과 1:1 대응하는 에셋은 `switch`로 매핑해 **새 enum 값 추가 시 컴파일 에러**로 잡히게 한다.
 
 ### 3. 디자인 토큰을 바꿀 때
