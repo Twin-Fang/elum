@@ -90,12 +90,14 @@ text_scale_owners:
   lib/core/logger/app_log_header.dart: "의견 보내기 진단에 기기 글자 배율 값을 적기만 한다"
   lib/features/guardian/presentation/card_export/print_page.dart: "인쇄 지면(A4 포인트)은 기기 글자 크기와 무관하게 종이에 같은 크기로 찍혀야 한다 (#1073)"
 
-# 시간 · 곡선 직접 사용 금지 범위 (#1407): 기능 화면 코드는 AppMotion 토큰 · 공통 모션 위젯(AppReveal · AppPopIn · AppCountUp · AppCelebration)만
-#   `Duration(` · `Curves.xxx` 를 잡는다. 이미 있던 것은 design_rules_allowed.txt 에 동결 (늘리지 않고, 고칠 때 토큰으로 옮긴다)
-#   애니메이션이 아닌 시간(Timer · debounce · 화면 체류)은 application 계층이나 화면 밖 상수로 둔다
-motion_literal_scope:
-  path_prefix: "lib/features/"
-  path_segment: "/presentation/"
+# 시간 · 곡선 직접 사용 금지 범위: 기능 화면 코드와 공통 위젯은 AppMotion 토큰 · 공통 모션 위젯(AppReveal · AppPopIn · AppCountUp · AppCelebration)만
+#   `Duration(` · `Curves.xxx` 를 잡는다 (동결 0줄: 새로 생기면 토큰을 먼저 더한다)
+#   이 화면만 쓰는 안무 값(주기 · 곡선)도 AppMotion 에 이름과 이유를 달아 둔다
+#   애니메이션이 아닌 시간(Timer · 재시도 · 화면 체류)은 기능의 application 계층 상수로 둔다 (예: GuardianWaitTiming)
+motion_literal_scopes:
+  - path_prefix: "lib/features/"
+    path_segment: "/presentation/"
+  - path_prefix: "lib/core/widgets/"
 
 # 쓰는 곳을 묶어 둔 토큰 — 이 파일 밖에서 쓰면 위반 (그림 색이 UI 강조로 번지는 것을 막는다)
 restricted_tokens:

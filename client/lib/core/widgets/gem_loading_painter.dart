@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:flutter/animation.dart';
 import 'package:flutter/rendering.dart';
+
+import '../theme/app_motion.dart';
 
 /// 보석 색 5개: 깊은 민트, 보라, 후광, 빛, 그늘 (화면 토큰에서 받음)
 typedef GemPalette = ({Color deepMint, Color violet, Color glow, Color light, Color shade});
@@ -120,7 +121,7 @@ class GemLoadingPainter extends CustomPainter {
 
   /// 끝 반짝임: 보석에서 바깥으로 퍼지며 사라짐 (한 번)
   void _paintBurst(Canvas canvas, Offset center, double radius, double burst) {
-    final eased = Curves.easeOutCubic.transform(burst);
+    final eased = AppMotion.decelerate.transform(burst);
     for (var index = 0; index < _burstSparkleCount; index++) {
       final angle = index / _burstSparkleCount * 2 * math.pi;
       final distance = radius * (1 + eased * 0.6);

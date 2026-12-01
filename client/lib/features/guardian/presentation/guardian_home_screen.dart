@@ -20,6 +20,7 @@ import '../../child/application/routine_auto_refresh.dart';
 import '../../profile/application/profile_session.dart';
 import '../application/guardian_child_identity.dart';
 import '../application/example_routine_seeder.dart';
+import '../application/guardian_wait_timing.dart';
 import '../application/home_routines.dart';
 import '../application/store_review_prompter.dart';
 import '../application/home_coach_notifier.dart';
@@ -74,13 +75,8 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
   static const _toCreateButton = 32.0;
   static const _toSections = 40.0;
 
-  /// 홈이 이만큼 맨 앞에 머물러야 시작한다. 공지 팝업이 연달아 뜰 때 앞 팝업이 닫히고
-  /// 다음 팝업이 올라오는 찰나에 홈이 잠깐 맨 앞이 된다 — 그때 시작하면 다음 팝업이
-  /// 코치마크 위에 겹친다 (실기기에서 확인).
-  static const _coachSettleFor = Duration(milliseconds: 1200);
-
   @override
-  Duration get coachMarkSettleDuration => _coachSettleFor;
+  Duration get coachMarkSettleDuration => GuardianWaitTiming.homeCoachSettleDelay;
 
   @override
   void initState() {
@@ -115,7 +111,7 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
   /// 코치마크를 띄워도 되는 때인지 보고, 맞으면 켠다.
   ///
   /// - 일과 목록을 **받아 온 뒤**여야 한다. 불러오는 중이거나 실패했으면 가리킬 줄이 있는지 모른다.
-  /// - 홈이 맨 위에 있고 화면 전환이 끝난 뒤, [_coachSettleFor] 동안 그대로여야 한다 ([CoachMarkStartGate]).
+  /// - 홈이 맨 위에 있고 화면 전환이 끝난 뒤, [GuardianWaitTiming.homeCoachSettleDelay] 동안 그대로여야 한다 ([CoachMarkStartGate]).
   void _maybeStartCoach() {
     if (!mounted) return;
     // 호출 시점의 값으로 다시 판단한다 — 기다리는 사이 목록이 바뀌었을 수 있다.

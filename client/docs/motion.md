@@ -89,6 +89,10 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 | `ambient` | 700ms | **배경 색이 번지는 것만** — 일과 만들기 오로라 (#380) |
 | `tabIconSelect` | 1000ms | **보호자 칸 아이콘 고름 동작만** — 하단 바·옆 메뉴 (#934) |
 | `coachArrowLoop` | 900ms | 코치마크 화살표 한 번 오감 (반복, 동작 줄이기면 멈춤) |
+| `lumiPeekCycle` | 5200ms | 기다림 화면 루미가 나왔다 들어가 쉬는 한 바퀴 (반복) |
+| `loginSceneFloat` | 3600ms | 로그인 장면이 느리게 떠다니는 한 주기 (반복) |
+| `reorderGap` | 220ms | 카드 순서 변경에서 이웃 사이 틈이 벌어지고 닫힘 |
+| `arrangeJiggleHalfPeriod` | 260ms | 보관함 정리 모드 칸이 한 번 기울어짐 (반복) |
 
 `ambient`·`tabIconSelect`만 500을 넘는다. 500 상한의 이유는 "넘으면 기다리게 된다"인데 배경은
 아무것도 막지 않는다 — 글자·버튼은 페이지 전환(`slow`)에 맞춰 이미 자리를 잡고 눌린다.
@@ -99,7 +103,7 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 
 > **800ms는 너무 느리다.** RomRom이 페이지 전환에 800ms를 쓰다 400ms로 줄였다.
 
-### Curve — 5종
+### Curve — 8종
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
@@ -108,6 +112,9 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 | `decelerate` | `easeOutCubic` | 감속 |
 | `springOut` | `ElasticOutCurve(0.5)` | 버튼 눌림 복귀 |
 | `springPop` | `Cubic(0.34, 1.56, 0.64, 1)` | 톡 튀어나오는 등장 (AppPopIn · 축하 그림) — 한 번만 넘는다 |
+| `overshootOut` | `easeOutBack` | 끝을 살짝 넘었다 돌아오는 등장 (코치 시범 묶음 칸 · 루미가 나올 때) |
+| `accelerate` | `easeInCubic` | 점점 빨라지며 빠져나감 (루미가 들어갈 때) |
+| `exit` | `easeIn` | 사라짐 (바뀌는 안내 문구가 빠질 때) |
 
 기능 화면에서 `Curves.easeOutCubic` · `easeOut` · `easeInOut` 을 쓰지 않는다 — 각각 `decelerate` · `entry` · `standard` 와 같은 값이다 (#1530).
 
@@ -118,7 +125,7 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 | 목록 줄 (설정 · 이야기 · 알림 · 리포트) | `AppReveal(index:)` · `revealInOrder([...])` (`staggerStep`, 상한 `maxStaggerIndex` 8) | 50ms |
 | 한 화면의 카드 묶음 (내 정보 · 내 크레딧) | `AppReveal(delay: sectionStagger * n)` | 70ms |
 | 장면 연출 (시작 화면 · 설계 원리 소개 · 이룸이 완료) | `sceneStagger` | 120ms |
-| 시트 머리 > 본문 (ElumSheetFrame 안) | `staggerDelayMs` × 2 | 60ms |
+| 시트 머리 > 본문 (ElumSheetFrame 안) | `listStagger` × 2 | 60ms |
 
 화면에서 `Duration(milliseconds: staggerDelayMs * index)` 처럼 순번 지연을 손으로 계산하지 않는다 — 상한과 리듬이 화면마다 갈라진다.
 
@@ -192,9 +199,10 @@ opacity 0→1 + 아래에서 16px 올라오기. 지연 = `delay` + `index` × `s
 
 ### 화면 코드의 `Duration(` · `Curves.` 금지 (#1407)
 
-`tool/check_design_rules.dart` 의 `motion-literal` 규칙이 `lib/features/**/presentation/**` 에서 잡는다.
-이미 있던 것은 `design_rules_allowed.txt` 에 동결했다 (53곳 > #1530 뒤 16곳) — 늘리지 않고, 손대는 김에 토큰으로 옮긴다.
-`Duration(seconds:` · `minutes:` · `hours:` · `days:` 는 대기 · 주기 · 날짜 계산이라 이 규칙이 보지 않는다 (애니메이션 긴 반복은 `AppMotion` 에 둔다).
+`tool/check_design_rules.dart` 의 `motion-literal` 규칙이 `lib/features/**/presentation/**` 와 `lib/core/widgets/**` 에서 잡는다 (동결 0줄).
+- 애니메이션 값은 이 화면만 쓰는 주기 · 곡선도 `AppMotion` 에 이름과 이유를 달아 둔다. 토큰에 없으면 토큰을 먼저 더한다.
+- 애니메이션이 아닌 시간(재시도 · 최소 표시 · 화면 체류 · 타이머)은 기능의 `application/` 상수로 둔다 (예: `GuardianWaitTiming` · `AdBannerTiming` · `OnboardingWaitTiming`).
+- `Duration(seconds:` · `minutes:` · `hours:` · `days:` 는 대기 · 주기 · 날짜 계산이라 이 규칙이 보지 않는다 (애니메이션 긴 반복은 `AppMotion` 에 둔다).
 
 ### 로딩 · 빈 상태 · 실패 — 스켈레톤은 쓰지 않는다 (2026-11-29 결정, #1530)
 
@@ -388,8 +396,8 @@ final isReducedMotion = AppMotion.isReducedMotionOf(context);
 경고색을 쓰지 않기로 한 이상, 실패를 알릴 통로가 문구뿐이면 놓치기 쉽다. 움직임이
 그 자리를 대신한다 — 다만 **질책이 아니라 "다시 해보자"로 읽히는 크기**여야 한다.
 
-> Timer·debounce 같은 **애니메이션이 아닌 Duration**은 토큰으로 바꾸지 않는다.
-> `SetupDoneScreen.holdDuration`(1600ms)이 그 예다 — 화면 체류 시간이지 모션이 아니다.
+> Timer·debounce 같은 **애니메이션이 아닌 Duration**은 토큰으로 바꾸지 않는다. 기능의 `application/` 에
+> 이름 있는 상수로 둔다 (예: `OnboardingWaitTiming.splashAutoAdvanceDelay` 1700ms — 화면 체류 시간이지 모션이 아니다).
 
 ## 적용 현황 (2026-11-29 갱신, #1530)
 
@@ -402,9 +410,9 @@ final isReducedMotion = AppMotion.isReducedMotionOf(context);
 | 페이지 전환 규칙 | **모든 경로 적용** (`core/router/app_transitions.dart` — slidePage · fadePage · flowPage · slideRoute). 보호자 칸은 `FadeBranchContainer` |
 | 시트 · 팝업 움직임 | `core/widgets/elum_overlay_transition.dart` 하나 |
 
-> 화면 고유 안무 값(시작 화면 idle 주기 3.4s·2.6s 등)은 다른 화면과 공유되지 않고
-> 배수 회피를 화면 단위로 조율해야 하므로 **AppMotion에 넣지 않고 화면의 private
-> 상수로 둔다.** WHY 주석을 반드시 남긴다.
+> 화면 고유 안무 값(주기 · 곡선)도 **`AppMotion` 에 이름과 이유를 달아 둔다** — 톤을 바꿀 때 한 파일에서
+> 찾게 하려는 것이다. 주기끼리 배수가 되지 않게(패턴이 눈에 보임) 값 옆 주석에 남긴다.
+> `seconds:` 로 쓴 긴 주기는 규칙이 보지 않으므로 화면 안 상수로 두어도 된다.
 
 **새 화면을 만들 때 이 문서를 먼저 본다.** 기존 화면은 손대는 김에 함께 옮긴다 —
 한꺼번에 고치는 작업을 만들지 않기 위해서다.

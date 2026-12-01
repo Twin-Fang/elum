@@ -118,9 +118,7 @@ class ElumSheetFrame extends StatelessWidget {
                   SizedBox(height: headerToBody.h),
                 ],
                 AppReveal(
-                  delay: const Duration(
-                    milliseconds: AppMotion.staggerDelayMs * 2,
-                  ),
+                  delay: AppMotion.listStagger * 2,
                   offset: 12,
                   child: child,
                 ),

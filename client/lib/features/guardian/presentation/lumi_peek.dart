@@ -29,9 +29,6 @@ class _LumiPeekState extends State<LumiPeek>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
-  /// 한 번 나왔다 들어가는 데 걸리는 시간. 쉬는 구간까지 포함한다.
-  static const _cycle = Duration(milliseconds: 5200);
-
   /// 그림이 **화면에서 차지하는 자리** — 에셋 크기 그대로다.
   ///
   /// **덤프의 그룹 크기(122×123)를 쓰면 안 된다.** `Group 26` 상자에는 그려지지
@@ -59,7 +56,7 @@ class _LumiPeekState extends State<LumiPeek>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: _cycle);
+    _controller = AnimationController(vsync: this, duration: AppMotion.lumiPeekCycle);
   }
 
   /// 동작 줄이기면 반복을 걸지 않고 다 나온 자리에 멈춰 둔다 (보이지 않아도 도는 반복은 배터리를 씀)
@@ -90,14 +87,14 @@ class _LumiPeekState extends State<LumiPeek>
   /// 사라져도 상태가 어긋나지 않는다.
   double _slideX(double t) {
     if (t < 0.15) {
-      return _lerp(_hiddenX, _restX, Curves.easeOutBack.transform(t / 0.15));
+      return _lerp(_hiddenX, _restX, AppMotion.overshootOut.transform(t / 0.15));
     }
     if (t < 0.65) return _restX;
     if (t < 0.80) {
       return _lerp(
         _restX,
         _hiddenX,
-        Curves.easeInCubic.transform((t - 0.65) / 0.15),
+        AppMotion.accelerate.transform((t - 0.65) / 0.15),
       );
     }
     return _hiddenX;

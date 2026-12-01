@@ -15,6 +15,7 @@ import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/login_scene.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../auth/application/auth_session_controller.dart';
+import '../application/onboarding_wait_timing.dart';
 import '../application/splash_controller.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/logger/app_logger.dart';
@@ -48,11 +49,8 @@ class SplashScreen extends ConsumerStatefulWidget {
 }
 
 class _SplashScreenState extends ConsumerState<SplashScreen> {
-  /// 연출이 자리를 잡을 만큼만 기다린다. 더 길면 기다리는 화면이 된다.
-  static const _autoAdvanceAfter = Duration(milliseconds: 1700);
-
   /// 넘어가기 직전 로고가 로그인 로고 자리로 올라가기 시작하는 때 (이동 시간만큼 앞당김, #1535)
-  static final _logoRaiseAfter = _autoAdvanceAfter - AppMotion.slow;
+  static final _logoRaiseAfter = OnboardingWaitTiming.splashAutoAdvanceDelay - AppMotion.slow;
 
   Timer? _advance;
   Timer? _logoRaise;
@@ -102,7 +100,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           if (mounted) setState(() => _isLogoRaised = true);
         });
       }
-      _advance = Timer(_autoAdvanceAfter, () {
+      _advance = Timer(OnboardingWaitTiming.splashAutoAdvanceDelay, () {
         if (!mounted) return;
         _goTo(_destination());
       });
