@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
 import 'elum_back_button.dart';
+import 'collapse_while_keyboard_open.dart';
 import 'elum_bottom_fade.dart';
 
 /// 온보딩·보호자 화면의 공통 뼈대.
@@ -127,6 +128,7 @@ class ElumScaffold extends StatelessWidget {
   ///
   /// 기본(false)은 버튼이 시안 자리에 남아 키보드 뒤로 숨는다. 입력이 끝나도 무엇을 누를지 안 보이는
   /// 화면만 켠다. 본문 높이는 그만큼 줄어드므로 본문이 짧은 화면에만 쓴다
+  /// 켠 화면은 키보드가 열린 동안 [belowButton] 이 접혀 주 버튼 하나만 키보드 위에 선다 (`CollapseWhileKeyboardOpen`)
   final bool isBottomButtonAboveKeyboard;
 
   /// 머리 줄 아래 본문 윗변을 바탕색으로 흐리게 (긴 목록이 머리 줄 밑에서 반쯤 잘린 채 보이지 않게, ux-standard §2)
@@ -156,6 +158,10 @@ class ElumScaffold extends StatelessWidget {
 
   /// 주 버튼 ↔ 보조 버튼 간격 (보조 버튼 판 48 과 한 묶음으로 12)
   static const _belowGap = 12.0;
+
+  /// [isBottomButtonAboveKeyboard] 인 화면만 키보드가 열린 동안 접힘
+  Widget _collapsedWhileKeyboardOpen(Widget child) =>
+      isBottomButtonAboveKeyboard ? CollapseWhileKeyboardOpen(child: child) : child;
 
   @override
   Widget build(BuildContext context) {
@@ -336,14 +342,17 @@ class ElumScaffold extends StatelessWidget {
                         child: bottomButton,
                       ),
                     if (belowButton != null)
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          space.buttonMarginH.w,
-                          0,
-                          space.buttonMarginH.w,
-                          isKeyboardVisible ? space.sm.h : buttonBottom,
+                      // 키보드를 따라 올라오는 화면은 키보드가 열린 동안 보조 버튼을 접음 (주 버튼 하나만 키보드 위에, RoutineFlowScaffold 와 같음)
+                      _collapsedWhileKeyboardOpen(
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            space.buttonMarginH.w,
+                            0,
+                            space.buttonMarginH.w,
+                            isKeyboardVisible ? space.sm.h : buttonBottom,
+                          ),
+                          child: belowButton,
                         ),
-                        child: belowButton,
                       ),
                     ?bottomBanner,
                   ],
