@@ -9,17 +9,16 @@ import '../../../core/network/app_failure.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/show_failure.dart';
-import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/pin_entry_parts.dart';
 import '../../profile/application/profile_session.dart';
 import '../application/onboarding_exit_route.dart';
 import '../application/onboarding_notifier.dart';
 import '../domain/onboarding_profile.dart';
 import '../domain/onboarding_step.dart';
 import 'widgets/onboarding_step_dots.dart';
-import 'widgets/pin_keypad.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../member/application/member_providers.dart';
 
@@ -267,24 +266,12 @@ class _PinScreenState extends ConsumerState<PinScreen>
               ),
             ),
             SizedBox(height: _descriptionToDots.h),
-            // 점을 누르면 키패드가 다시 올라온다 (내려버렸을 때의 탈출구)
-            // 실제 입력칸은 투명(Opacity 0)이라 화면 낭독기에서 빠진다. 키보드를 여는
-            // 길은 이 점 자리뿐이라 이름을 준다. 넣은 숫자는 암호라 읽지 않는다.
-            Semantics(
-              container: true,
-              button: true,
-              label: context.l10n.pinInputSemanticLabel,
-              child: GestureDetector(
-                onTap: _focusNode.requestFocus,
-                behavior: HitTestBehavior.opaque,
-                child: AppShake(
-                  trigger: _mismatchCount,
-                  child: PinDots(
-                    length: OnboardingProfile.pinLength,
-                    filled: _current.length,
-                  ),
-                ),
-              ),
+            PinDotsEntry(
+              semanticLabel: context.l10n.pinInputSemanticLabel,
+              focusNode: _focusNode,
+              length: OnboardingProfile.pinLength,
+              filledCount: _current.length,
+              mismatchCount: _mismatchCount,
             ),
             // 불일치 안내는 점 아래 줄. 플래그로 들고 있다가 그릴 때 문구를 읽는다(언어가 바뀌어도 맞는다)
             PinErrorMessage(

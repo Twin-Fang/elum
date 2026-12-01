@@ -9,17 +9,16 @@ import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/storage/guardian_lock_store.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/pin_forgot_dialog.dart';
+import '../../../core/widgets/pin_entry_parts.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../application/pin_change_controller.dart';
 import '../../onboarding/domain/onboarding_profile.dart';
-import '../../onboarding/presentation/widgets/pin_keypad.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/router/routes.dart';
@@ -365,23 +364,13 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
             SizedBox(
               height: (change ? _changeDescriptionToDots : _descriptionToDots).h,
             ),
-            // 실제 입력칸은 투명이라 낭독기에서 빠진다. 키패드를 여는 길은 이 점
-            // 자리뿐이라 이름을 준다. 넣은 숫자는 암호라 읽지 않는다.
-            Semantics(
-              container: true,
-              button: true,
-              label: context.l10n.pinChangeInputLabel,
-              child: GestureDetector(
-                onTap: _focusNode.requestFocus,
-                behavior: HitTestBehavior.opaque,
-                child: AppShake(
-                  trigger: _mismatchCount,
-                  child: PinVerifyingPulse(
-                    isVerifying: busy && _step == _Step.verify,
-                    child: PinDots(length: _len, filled: _current.length),
-                  ),
-                ),
-              ),
+            PinDotsEntry(
+              semanticLabel: context.l10n.pinChangeInputLabel,
+              focusNode: _focusNode,
+              length: _len,
+              filledCount: _current.length,
+              mismatchCount: _mismatchCount,
+              isVerifying: busy && _step == _Step.verify,
             ),
             if (!change) PinErrorMessage(message: errorMessage),
             // 지금 암호를 묻는 단계에만 (잊었으면 다시 로그인해 새로 정한다)
