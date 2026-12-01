@@ -26,8 +26,7 @@ class RoutineGroupPickRow extends StatelessWidget {
   final int? order;
   final VoidCallback onTap;
 
-  /// 줄 높이 · 둥글기 · 고른 줄 테두리 두께 (시안 361×68 r20, 2px 안쪽)
-  static const _height = 68.0;
+  /// 둥글기 · 고른 줄 테두리 두께 (시안 361×68 r20, 2px 안쪽, 줄 높이는 RoutineRowLayout)
   static const _radius = 20.0;
   static const _selectedStrokeWidth = 2.0;
 
@@ -52,7 +51,7 @@ class RoutineGroupPickRow extends StatelessWidget {
         onTap: onTap,
         scaleDown: AppPressable.scaleCard,
         child: Container(
-          height: _height.h,
+          height: RoutineRowLayout.minHeight.h,
           decoration: BoxDecoration(
             // 고른 줄 민트 (목표 칩과 같은 선택색)
             color: isPicked ? colors.goalSelectedFill : colors.surface,

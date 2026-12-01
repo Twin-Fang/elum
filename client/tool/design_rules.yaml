@@ -171,7 +171,7 @@ restricted_patterns:
       lib/core/haptics/child_haptics.dart: "이룸이 진동 원본 (기기가 패턴 진동을 못 울리면 이 진동으로 대신함)"
   # 아래 버튼 띠 위 흐림(위 투명 > 아래 바탕색)은 ElumBottomFade 하나 (#1620): 화면 · 시트마다 손으로 그리면 높이 · 색이 갈라짐
   bottom-fade-gradient:
-    pattern: '\bbackground\.withValues\(\s*alpha:\s*0\s*\)'
+    pattern: '\bbackground\.withValues\(\s*(?:alpha:\s*0\s*\)|$)'
     allowed:
       lib/core/widgets/elum_bottom_fade.dart: "흐림 원본"
       lib/core/widgets/pro_teaser.dart: "Pro 미리보기 가림막 (투명 두 칸 + 바탕 두 칸 4단 그라데이션, 버튼 띠 흐림이 아님)"
