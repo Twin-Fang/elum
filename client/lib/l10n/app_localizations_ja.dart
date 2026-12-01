@@ -1099,19 +1099,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationCreditRefilled => '今週のクレジットが補充されました';
 
   @override
-  String get notificationFeedbackResolved => 'お送りいただいたご意見を確認し、対応しました';
+  String get notificationFeedbackResolved => 'ご意見に対応しました';
 
   @override
   String notificationFeedbackQuote(String message) {
-    return '“$message”';
+    return '「$message」';
   }
 
   @override
-  String get notificationFeedbackSheetBody => '알려 주셔서 고마워요';
+  String get notificationFeedbackSheetBody => 'お知らせいただきありがとうございます';
 
   @override
   String notificationFeedbackSentOn(int month, int day) {
-    return '$month월 $day일에 보낸 의견';
+    return '$month月$day日に送ったご意見';
   }
 
   @override
@@ -1129,7 +1129,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String notificationWeeklyReportPeriod(String range) {
-    return '$range 기록을 모았어요';
+    return '$rangeの記録をまとめました';
   }
 
   @override
