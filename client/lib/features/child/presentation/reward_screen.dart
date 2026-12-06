@@ -9,6 +9,7 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
 import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/elum_centered_headline.dart';
 import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/elum_button.dart';
@@ -82,9 +83,9 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
               // 별 > 그림 > 제목 > 문구 > 보상 > 버튼 순서로 떠오름 (한 칸 50ms, 각 300ms)
               AppReveal(
                 delay: AppMotion.slow,
-                child: Text(
-                  _character.title,
-                  style: context.typo.cardHeadline.copyWith(
+                child: ElumCenteredHeadline(
+                  title: _character.title,
+                  titleStyle: context.typo.cardHeadline.copyWith(
                     color: colors.surface,
                   ),
                 ),

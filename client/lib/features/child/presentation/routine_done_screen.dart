@@ -10,6 +10,7 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
 import '../../../core/widgets/app_reveal.dart';
+import '../../../core/widgets/elum_centered_headline.dart';
 import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/elum_button.dart';
@@ -91,9 +92,9 @@ class RoutineDoneScreen extends ConsumerWidget {
                   _FadeIn(
                     isMotionOn: isMotionOn,
                     delay: AppMotion.emphasis,
-                    child: Text(
-                      context.l10n.routineDoneTitle,
-                      style: context.typo.cardHeadline.copyWith(
+                    child: ElumCenteredHeadline(
+                      title: context.l10n.routineDoneTitle,
+                      titleStyle: context.typo.cardHeadline.copyWith(
                         color: colors.surface,
                       ),
                     ),
