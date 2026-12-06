@@ -30,7 +30,7 @@ extension PopOrHome on BuildContext {
     final matches = router.routerDelegate.currentConfiguration.matches;
     final here = matches.isEmpty ? null : matches.last.matchedLocation;
     if (here == home) return;
-    debugPrint('[화면] 돌아갈 곳이 없어 홈으로: $here → $home');
+    AppLogger.screen('돌아갈 곳이 없어 홈으로: $here → $home');
     router.go(home);
   }
 }
