@@ -15,11 +15,10 @@ import 'package:elum/core/storage/in_memory_storage.dart';
 import 'package:elum/core/storage/local_storage.dart';
 import 'package:elum/core/storage/token_store.dart';
 import 'package:elum/features/ads/application/ad_gate.dart';
-import 'package:elum/features/auth/data/auth_repository.dart';
 import 'package:elum/features/guardian/application/routine_providers.dart';
 import 'package:elum/features/guardian/domain/guide_tip.dart';
 import 'package:elum/features/member/application/member_providers.dart';
-import 'package:elum/features/member/data/member_repository.dart';
+import 'package:elum/features/member/domain/member.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

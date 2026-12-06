@@ -34,8 +34,7 @@ class LibraryArrangeShell extends StatefulWidget {
 
 class _LibraryArrangeShellState extends State<LibraryArrangeShell>
     with SingleTickerProviderStateMixin {
-  /// 흔들림 한 번(왕복의 절반) 시간 · 최대 기울기(도)
-  static const _jiggleHalfPeriod = Duration(milliseconds: 260);
+  /// 최대 기울기(도)
   static const _maxTiltDegrees = 2.4;
 
   late final AnimationController _controller;
@@ -43,7 +42,7 @@ class _LibraryArrangeShellState extends State<LibraryArrangeShell>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: _jiggleHalfPeriod);
+    _controller = AnimationController(vsync: this, duration: AppMotion.arrangeJiggleHalfPeriod);
   }
 
   @override

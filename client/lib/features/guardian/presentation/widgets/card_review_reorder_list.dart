@@ -74,9 +74,6 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
   /// 가장자리 자동 스크롤의 최고 속도(px/s). 더 빠르면 카드가 두세 장씩 밀린다.
   static const _edgeSpeed = 360.0;
 
-  /// 자리가 벌어지고 닫히는 시간
-  static const _slotDuration = Duration(milliseconds: 220);
-
   final _areaKey = GlobalKey();
 
   late final _scroll = ScrollController(initialScrollOffset: _initialOffset());
@@ -433,7 +430,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
                     key: const ValueKey('spacer_trailing'),
                     isOpen: trailingGap,
                     fullWidth: _ext * scale,
-                    slotDuration: _slotDuration,
+                    slotDuration: AppMotion.reorderGap,
                   ),
                   SizedBox(width: _pad * scale),
                 ],
@@ -463,7 +460,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
       isDragged: card.id == _dragId,
       isLanding: _landing,
       hasGapBefore: gapBefore,
-      slotDuration: _slotDuration,
+      slotDuration: AppMotion.reorderGap,
       cardBody: CardReviewReorderCard(
         card: card,
         // 색·번호는 안착한 뒤에 새 자리로 바뀐다

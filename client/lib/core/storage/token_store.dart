@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../logger/app_logger.dart';
@@ -205,3 +206,7 @@ class InMemoryTokenStore implements TokenStore {
     _refreshToken = null;
   }
 }
+
+/// 앱 전체에서 하나만 쓴다. 갱신 동시성 제어가 인스턴스 안에 있어서
+/// 매번 새로 만들면 묶는 의미가 없다.
+final tokenStoreProvider = Provider<TokenStore>((ref) => SecureTokenStore());

@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logger/app_logger.dart';
 import '../../member/application/plan_access.dart';
-import '../data/credit_repository.dart';
+import 'credit_summary_provider.dart';
 import '../domain/credit_period_unit.dart';
 import '../domain/credit_summary.dart';
 

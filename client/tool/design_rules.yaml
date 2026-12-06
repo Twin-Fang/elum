@@ -90,12 +90,14 @@ text_scale_owners:
   lib/core/logger/app_log_header.dart: "의견 보내기 진단에 기기 글자 배율 값을 적기만 한다"
   lib/features/guardian/presentation/card_export/print_page.dart: "인쇄 지면(A4 포인트)은 기기 글자 크기와 무관하게 종이에 같은 크기로 찍혀야 한다 (#1073)"
 
-# 시간 · 곡선 직접 사용 금지 범위 (#1407): 기능 화면 코드는 AppMotion 토큰 · 공통 모션 위젯(AppReveal · AppPopIn · AppCountUp · AppCelebration)만
-#   `Duration(` · `Curves.xxx` 를 잡는다. 이미 있던 것은 design_rules_allowed.txt 에 동결 (늘리지 않고, 고칠 때 토큰으로 옮긴다)
-#   애니메이션이 아닌 시간(Timer · debounce · 화면 체류)은 application 계층이나 화면 밖 상수로 둔다
-motion_literal_scope:
-  path_prefix: "lib/features/"
-  path_segment: "/presentation/"
+# 시간 · 곡선 직접 사용 금지 범위: 기능 화면 코드와 공통 위젯은 AppMotion 토큰 · 공통 모션 위젯(AppReveal · AppPopIn · AppCountUp · AppCelebration)만
+#   `Duration(` · `Curves.xxx` 를 잡는다 (동결 0줄: 새로 생기면 토큰을 먼저 더한다)
+#   이 화면만 쓰는 안무 값(주기 · 곡선)도 AppMotion 에 이름과 이유를 달아 둔다
+#   애니메이션이 아닌 시간(Timer · 재시도 · 화면 체류)은 기능의 application 계층 상수로 둔다 (예: GuardianWaitTiming)
+motion_literal_scopes:
+  - path_prefix: "lib/features/"
+    path_segment: "/presentation/"
+  - path_prefix: "lib/core/widgets/"
 
 # 쓰는 곳을 묶어 둔 토큰 — 이 파일 밖에서 쓰면 위반 (그림 색이 UI 강조로 번지는 것을 막는다)
 restricted_tokens:
@@ -191,6 +193,18 @@ restricted_patterns:
   bare-context-pop:
     pattern: '\bcontext\.pop\(\)'
     allowed: {}
+  # 기록은 AppLogger 하나로: 의견 보내기 첨부 기록(AppLogBuffer)에 쌓이는 길이 이것뿐이다. debugPrint 직접 호출은 콘솔에만 남아 제보 때 못 본다
+  #   아래는 이유가 있는 예외 (기록에 못 넣는 것만): 로거 자신 · 로거를 읽는 설정 · 사용자 글이 섞일 수 있는 것 · 요청마다 반복되는 것
+  debug-print-direct:
+    pattern: '\bdebugPrint\('
+    allowed:
+      lib/core/logger/app_logger.dart: "콘솔 출력 원본"
+      lib/core/dev/dev_log_buffer.dart: "debugPrint 가로채기 설치"
+      lib/core/dev/dev_log_file.dart: "로그 파일 초기화 실패를 AppLogger 로 남기면 다시 이 파일에 쓰는 고리가 생김"
+      lib/core/config/app_config.dart: "AppLogger 가 이 파일(showDevTools)을 읽는다 > .env 불러오기 경고는 콘솔만"
+      lib/main.dart: "QA 세션 주입 안내 (디버그 빌드 전용)"
+      lib/core/l10n/region_code.dart: "요청마다 불려 실패가 이어지면 첨부 기록을 같은 줄로 덮음"
+      lib/core/widgets/elum_toast.dart: "토스트 문구에 보호자가 쓴 일과 제목이 들어갈 수 있어 첨부 기록에 넣지 않음"
   # 밑줄 글자 링크 금지 (#1401: 회색 밑줄 링크가 싸 보임) > 보조 동작은 ElumSecondaryButton (폭 가득 · isCompact)
   #   스토어 필수 바닥 링크(약관 · 개인정보 · 구매 복원)는 PlanLinksRow 의 작은 글자 + 세로선 (밑줄 없음)
   text-underline:

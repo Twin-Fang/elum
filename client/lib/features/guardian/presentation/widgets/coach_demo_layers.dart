@@ -207,7 +207,7 @@ Widget dragToGroupDemo(
         Positioned.fromRect(
           rect: to,
           child: Transform.scale(
-            scale: Curves.easeOutBack.transform(drop),
+            scale: AppMotion.overshootOut.transform(drop),
             child: Opacity(
               opacity: drop,
               child: CoachDemoGroupPreview(items: groupItems),

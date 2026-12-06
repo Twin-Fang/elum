@@ -1,12 +1,12 @@
 // 로컬 저장 키 범위 분류 검사기. `dart run tool/check_storage_scopes.dart` 로 돌리고, CI 는 Flutter CI 의 규칙 검사 단계가 돌린다.
 //
-// 규칙 (원본: lib/core/storage/shared_prefs_storage.dart)
-// - `static const _k이름 = '...'` 키는 분류 목록 5개 중 정확히 하나에 들어 있어야 함
+// 규칙 (원본: lib/core/storage/storage_keys.dart)
+// - `static const 이름 = '...'` 키는 분류 목록 5개 중 정확히 하나에 들어 있어야 함
 //   계정 범위(accountScopedKeys·accountScopedKeyPrefixes·accountScopedKeysClearedByFeature) / 기기 범위(deviceScopedKeys·deviceScopedKeyPrefixes)
 // - 분류를 빠뜨리면 로그아웃·다른 계정 로그인 때 이전 계정 값이 남음 (#1141)
 import 'dart:io';
 
-const _storagePath = 'lib/core/storage/shared_prefs_storage.dart';
+const _storagePath = 'lib/core/storage/storage_keys.dart';
 
 // 분류 목록 이름 5개
 const _scopeListNames = [
@@ -17,10 +17,10 @@ const _scopeListNames = [
   'deviceScopedKeyPrefixes',
 ];
 
-/// 키 상수 이름 전부 (`static const _kXxx = '...'`)
+/// 키 상수 이름 전부 (`static const xxx = '...'`, 문자열 값만)
 Set<String> readKeyConstantNames(String source) => {
   for (final match in RegExp(
-    r"static const (_k\w+)\s*=\s*\n?\s*'",
+    r"static const (\w+)\s*=\s*\n?\s*'",
   ).allMatches(source))
     match.group(1)!,
 };
@@ -36,8 +36,10 @@ Map<String, List<String>> readScopeLists(String source) {
     if (block == null) {
       throw StateError('$_storagePath 에서 $listName 목록을 못 찾음');
     }
+    // 목록 안 줄 주석은 이름으로 읽지 않음
+    final listBody = block.group(1)!.replaceAll(RegExp(r'//.*'), '');
     scopeLists[listName] = [
-      for (final match in RegExp(r'_k\w+').allMatches(block.group(1)!))
+      for (final match in RegExp(r'[A-Za-z_]\w*').allMatches(listBody))
         match.group(0)!,
     ];
   }

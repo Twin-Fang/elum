@@ -9,7 +9,7 @@ import '../../../../core/widgets/ai_credit_bar.dart';
 import '../../../../core/widgets/elum_error_code_text.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
 import '../../../credit/application/credit_costs.dart';
-import '../../../credit/data/credit_repository.dart';
+import '../../../credit/application/credit_summary_provider.dart';
 import '../../../credit/domain/credit_period_unit.dart';
 import 'ai_credit_summary_view.dart';
 

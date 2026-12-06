@@ -10,9 +10,9 @@
 // - material-widget: 테두리 버튼 · ListTile · Divider 같은 Material 기본 부품 금지 (공통 위젯 안 감싸기만 허용)
 // - spacing · radius: 숫자로 쓴 간격 · 모서리가 시안 단계 안에 있다
 // - restricted-token: 쓰는 곳을 묶어 둔 토큰(그림 색)을 화면에서 쓰지 않는다
-// - restricted-pattern: 공통 부품만 쓸 수 있는 코드 모양 (위험 버튼 톤 · 실패/삭제 아이콘 > 확인·실패 팝업 부품 · 밑줄 글자 > ElumSecondaryButton, #1171 · #1401 / 진동 · 하단 흐림 · 일과 줄 그림 치수 · 암호 점 칸 · 인자 없는 context.pop, #1620)
+// - restricted-pattern: 공통 부품만 쓸 수 있는 코드 모양 (위험 버튼 톤 · 실패/삭제 아이콘 > 확인·실패 팝업 부품 · 밑줄 글자 > ElumSecondaryButton, #1171 · #1401 / 진동 · 하단 흐림 · 일과 줄 그림 치수 · 암호 점 칸 · 인자 없는 context.pop · debugPrint 직접 호출, #1620)
 // - text-scale: 글자 배율은 AppTextScale 한 곳 (`.sp` · noScaling · 숫자 배율 · 옛 textScaleFactor 금지, yaml `text_scale_owners` 만 예외)
-// - motion-literal: 화면 코드(yaml `motion_literal_scope`)는 `Duration(` · `Curves.` 대신 AppMotion 토큰만 (#1407)
+// - motion-literal: 화면 코드와 공통 위젯(yaml `motion_literal_scopes`)은 `Duration(` · `Curves.` 대신 AppMotion 토큰만
 // 시안 실측으로 확인한 단계 밖 값은 yaml `measured_exceptions` 에 근거 노드와 함께 둔다
 //
 // 이미 있는 위반은 `tool/design_rules_allowed.txt` 에 동결한다. 줄을 지울 수는 있어도 더하지 않는다.
@@ -94,8 +94,13 @@ class DesignRules {
             allowed: Set<String>.from(((entry.value as YamlMap)['allowed'] as YamlMap).keys),
           ),
       ],
-      motionLiteralPathPrefix = (yaml['motion_literal_scope'] as YamlMap)['path_prefix'] as String,
-      motionLiteralPathSegment = (yaml['motion_literal_scope'] as YamlMap)['path_segment'] as String,
+      motionLiteralScopes = [
+        for (final scope in yaml['motion_literal_scopes'] as YamlList)
+          (
+            pathPrefix: (scope as YamlMap)['path_prefix'] as String,
+            pathSegment: (scope['path_segment'] as String?) ?? '',
+          ),
+      ],
       measuredExceptions = {
         for (final item in (yaml['measured_exceptions'] as YamlList?) ?? YamlList())
           '${item['rule']}  ${item['path']}  ${item['value']}',
@@ -125,12 +130,11 @@ class DesignRules {
   /// 시안 실측으로 확인한 예외 (동결 키와 같은 모양)
   final Set<String> measuredExceptions;
 
-  /// motion-literal 검사 범위: 이 접두로 시작하고 이 조각을 품은 경로 (기능 화면 코드)
-  final String motionLiteralPathPrefix;
-  final String motionLiteralPathSegment;
+  /// motion-literal 검사 범위: 이 접두로 시작하고 이 조각을 품은 경로 (기능 화면 코드 · 공통 위젯, 조각이 비면 접두만)
+  final List<({String pathPrefix, String pathSegment})> motionLiteralScopes;
 
   bool isMotionLiteralScope(String path) =>
-      path.startsWith(motionLiteralPathPrefix) && path.contains(motionLiteralPathSegment);
+      motionLiteralScopes.any((scope) => path.startsWith(scope.pathPrefix) && path.contains(scope.pathSegment));
 
   static Set<String> _hexSet(Object? list) => {
     for (final value in list as YamlList) (value as String).toUpperCase(),
