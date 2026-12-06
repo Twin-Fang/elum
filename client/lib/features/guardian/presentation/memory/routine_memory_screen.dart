@@ -17,6 +17,7 @@ import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/elum_circle_icon_button.dart';
 import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
 import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_quick_menu_sheet.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
@@ -139,7 +140,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
                 duration: AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast,
                 child: KeyedSubtree(
                   key: ValueKey(_tab),
-                  child: memory.hasNothing ? _EmptyBody() : _list(context, memory),
+                  child: memory.hasNothing ? const _EmptyBody() : _list(context, memory),
                 ),
               ),
             ),
@@ -357,16 +358,18 @@ enum _MenuChoice { export, clear }
 
 
 
-/// 규칙·기록이 하나도 없음: 그림 + 안내
+/// 규칙·기록이 하나도 없음: 그림 + 안내 (공통 빈 상태, 칸 안 크기)
 class _EmptyBody extends StatelessWidget {
+  const _EmptyBody();
+
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: context.space.lg.h),
-      child: Text(
-        context.l10n.memoryEmptyTitle,
-        textAlign: TextAlign.center,
-        style: context.typo.creditBody.copyWith(color: context.colors.textSecondary),
+      child: ElumEmptyState(
+        size: ElumEmptyStateSize.inline,
+        illustrationAsset: AppAssets.emptyStateNoRoutines,
+        title: context.l10n.memoryEmptyTitle,
       ),
     );
   }
