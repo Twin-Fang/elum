@@ -10,12 +10,12 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../features/auth/application/login_controller.dart';
-import '../../features/credit/data/credit_repository.dart';
+import '../../features/credit/application/credit_summary_provider.dart';
 import '../../features/credit/domain/credit_summary.dart';
 import '../../features/feedback/data/feedback_repository.dart';
 import '../../features/member/application/member_providers.dart';
 import '../../features/member/application/plan_access.dart';
-import '../../features/member/data/member_repository.dart';
+import '../../features/member/domain/member.dart';
 import '../../features/member/domain/member_subscription.dart';
 import '../../features/auth/data/auth_repository.dart';
 import '../../features/notice/domain/app_notice.dart';
