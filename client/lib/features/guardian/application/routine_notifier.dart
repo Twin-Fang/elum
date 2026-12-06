@@ -5,7 +5,7 @@ import '../../../core/logger/app_logger.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/network/idempotency_key.dart';
 import '../../../shared/models/routine.dart';
-import '../../credit/data/credit_repository.dart';
+import '../../credit/application/credit_summary_provider.dart';
 import '../../onboarding/application/onboarding_notifier.dart';
 import '../domain/card_image_skipped_reason.dart';
 import 'routine_creation_recovery.dart';

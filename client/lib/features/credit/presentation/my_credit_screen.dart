@@ -17,7 +17,7 @@ import '../../subscription/application/plan_status_providers.dart';
 import '../../member/application/plan_access.dart';
 import '../../subscription/application/credit_pack_catalog.dart';
 import '../../subscription/application/credit_purchase_notifier.dart';
-import '../data/credit_repository.dart';
+import '../application/credit_summary_provider.dart';
 import '../domain/credit_purchase.dart';
 import '../domain/credit_summary.dart';
 import 'credit_purchase_actions.dart';

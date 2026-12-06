@@ -157,10 +157,6 @@ class LoginScene extends StatefulWidget {
 }
 
 class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
-  /// 부유(bob) 주기 — 이 화면 전용 안무 값이라 AppMotion에 두지 않는다.
-  /// 장면 전체가 아주 느리게 상하로 떠다니게 해 정지 화면이 아니게만 한다.
-  static const _floatPeriod = Duration(milliseconds: 3600);
-
   /// 구슬 PNG 상자 폭 (빛 포함 96×94). 본체는 그 안 (30, 30)에 있다.
   static const _orbBoxWidth = 96.0;
 
@@ -171,7 +167,7 @@ class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     // 시작은 didChangeDependencies에서 — 동작 줄이기 설정을 먼저 봐야 한다
-    _float = AnimationController(vsync: this, duration: _floatPeriod);
+    _float = AnimationController(vsync: this, duration: AppMotion.loginSceneFloat);
   }
 
   @override

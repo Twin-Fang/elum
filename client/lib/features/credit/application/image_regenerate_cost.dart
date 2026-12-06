@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/credit_repository.dart';
+import 'credit_summary_provider.dart';
 
 /// 카드 그림 새로 그리기 1장에 드는 값: 오늘 남은 무료 다시 그리기(Pro) · 하루 무료 한도(모르면 null) · 다시 그리기 단가 · 처음 그리기(카드 그림) 단가 · 크레딧 켜짐
 typedef ImageRegenerateCost = ({

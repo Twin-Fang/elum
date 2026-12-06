@@ -12,6 +12,7 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../shared/models/routine.dart';
 import '../../application/library_entries.dart';
+import '../../application/guardian_wait_timing.dart';
 import 'anchored_quick_menu.dart';
 import 'library_arrange_shell.dart';
 import 'library_grid_geometry.dart';
@@ -116,9 +117,6 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
   /// 집은 칸을 키우는 비율 · 묶음에 빨려 들어갈 때 줄이는 비율
   static const _liftScale = 0.12;
   static const _mergeLandScale = 0.4;
-
-  /// 칸 사이에 이만큼 머물러야 이웃이 비킨다 (겹쳐 묶으러 가며 지나치는 칸은 그대로)
-  static const _gapShiftDelay = Duration(milliseconds: 250);
 
   /// 손가락이 화면 위아래 끝 이 거리 안이면 격자를 굴린다 · 최고 속도(px/s)
   static const _edgeScrollZone = 56.0;
@@ -256,7 +254,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
   }
 
   /// 끄는 칸 그림 가운데로 빈자리 · 묶을 칸을 다시 잰다
-  /// 묶기 표시는 바로, 빈자리 옮기기는 칸 사이에 [_gapShiftDelay] 머문 뒤 (지나가는 칸이 비켜 버리면 겹칠 수 없다)
+  /// 묶기 표시는 바로, 빈자리 옮기기는 칸 사이에 [GuardianWaitTiming.libraryGapShiftDelay] 머문 뒤 (지나가는 칸이 비켜 버리면 겹칠 수 없다)
   void _updateHover() {
     final geometry = _geometry;
     final hover = _hover;
@@ -294,7 +292,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
     if (_pendingGap == next.gap) return;
     _pendingGap = next.gap;
     _gapShiftTimer?.cancel();
-    _gapShiftTimer = Timer(_gapShiftDelay, _applyPendingGap);
+    _gapShiftTimer = Timer(GuardianWaitTiming.libraryGapShiftDelay, _applyPendingGap);
   }
 
   void _applyPendingGap() {

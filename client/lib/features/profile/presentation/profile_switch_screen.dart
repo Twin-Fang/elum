@@ -11,7 +11,7 @@ import '../../../core/widgets/elum_spinner.dart';
 import '../../../core/widgets/elumi_profile_card.dart';
 import '../../../core/widgets/elum_check_circle.dart';
 import '../../../shared/models/character.dart';
-import '../../member/data/member_repository.dart';
+import '../../member/domain/member.dart';
 import '../application/profile_session.dart';
 import '../domain/profile_summary.dart';
 import '../../../core/router/pop_or_home.dart';

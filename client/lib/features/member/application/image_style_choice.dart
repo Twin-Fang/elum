@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/logger/app_logger.dart';
 import '../../../shared/models/image_style.dart';
 import '../../subscription/application/plan_paywall_entry.dart';
 import '../../subscription/domain/plan_benefit.dart';
@@ -27,7 +28,7 @@ Future<ImageStyle?> chooseImageStyle(BuildContext context, WidgetRef ref, ImageS
     await ref.read(memberProvider.future);
   } catch (error) {
     // 회원 조회 실패는 지금 판정 그대로 (고른 값 유지) — 실패 표시는 회원 화면 몫
-    debugPrint('[image style] member refresh failed after paywall : $error');
+    AppLogger.error('그림 방식 선택: 결제 뒤 회원 정보 갱신', error);
   }
   if (!context.mounted) return null;
   return isImageStyleLocked(tapped, ref.read(planAccessProvider)) ? null : tapped;

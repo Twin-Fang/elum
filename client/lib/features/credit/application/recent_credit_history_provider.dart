@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/credit_repository.dart';
+import 'credit_summary_provider.dart';
 import '../domain/credit_history.dart';
 
 /// 내 크레딧에 바로 보이는 최근 내역 줄 수

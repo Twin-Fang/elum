@@ -1,9 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
 import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 
+import '../../../core/logger/app_logger.dart';
 import '../domain/plan_catalog.dart';
 
 /// 스토어 무료 체험 읽기 (#1166): 스토어가 이 계정에 준다고 알린 체험만 [PlanFreeTrial] 로
@@ -55,7 +55,7 @@ Future<Map<String, PlanFreeTrial>> loadAppStoreFreeTrials(Set<String> productIds
   try {
     return await _loadAppStoreFreeTrials(productIds).timeout(_appStoreTrialTimeout);
   } catch (error) {
-    debugPrint('[plan trial] app store trial lookup failed : $error');
+    AppLogger.error('요금제 무료 체험 조회 (App Store)', error);
     return const {};
   }
 }

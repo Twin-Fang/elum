@@ -7,6 +7,7 @@ import '../../../core/network/session_expiry.dart';
 import '../../../core/storage/local_storage.dart';
 import '../../guardian/application/routine_notifier.dart';
 import '../../member/data/member_repository.dart';
+import '../../member/domain/member.dart';
 import '../../onboarding/application/onboarding_notifier.dart';
 import '../../auth/domain/app_role.dart';
 import '../data/profile_repository.dart';
