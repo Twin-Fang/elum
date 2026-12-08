@@ -1,7 +1,10 @@
 package com.chuseok22.elumserver.license.application.service;
 
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.license.core.Entitlement;
 import com.chuseok22.elumserver.license.core.PlanType;
+import java.util.Collection;
+import java.util.Map;
 
 /**
  * 권한을 묻는 <b>단 하나의 통로</b>.
@@ -15,8 +18,15 @@ import com.chuseok22.elumserver.license.core.PlanType;
  */
 public interface EntitlementService {
 
-  /// 지금 유효한 플랜. 구독이 없거나 만료됐으면 FREE.
+  /// 지금 적용되는 플랜: 구독 Pro + 선물·체험 Pro, 그 외 FREE. 앱 내 정보·크레딧 지급·관리자 크레딧 화면이 모두 이 판정을 쓴다.
   PlanType planOf(String memberId);
+
+  /// planOf 와 같은 판정에 출처(구독·선물·체험)와 Pro 종료 시각을 붙인 결과. 조회 실패는 planOf 처럼 Free
+  AppliedPlan appliedPlanOf(String memberId);
+
+  /// appliedPlanOf 를 회원 여러 명에게 한 번에 (회원 id > 결과). 쿼리는 회원 수와 상관없이 종류마다 1000명당 1회
+  /// 관리자 집계용이라 조회 실패를 Free 로 바꾸지 않고 예외로 알림
+  Map<String, AppliedPlan> appliedPlansOf(Collection<String> memberIds);
 
   /// 켜짐/꺼짐 권한.
   boolean isAllowed(String memberId, Entitlement flag);

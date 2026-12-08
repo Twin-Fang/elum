@@ -8,6 +8,7 @@ import '../../../../core/text/keep_words.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pop_in.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 보상 줄이기 흐름 칸 (시트 바탕 위 흰 판): 머리 한 줄 > 3칸 `보상 > 칭찬 > 스스로` (그림 + 이름 + 언제), 왼쪽부터 차례로 톡 (#1550)
 /// 목표가 보상 없이 스스로 하는 것임을 그림 순서로 보여 줌 (ABA 보상 줄이기)
@@ -15,7 +16,7 @@ class RewardFadingJourney extends StatelessWidget {
   const RewardFadingJourney({super.key});
 
   /// 칸 모서리 · 안쪽 여백
-  static const _radius = 16.0;
+  static const _radius = AppSpacing.standardInnerRadius;
   static const _padding = 12.0;
 
   @override

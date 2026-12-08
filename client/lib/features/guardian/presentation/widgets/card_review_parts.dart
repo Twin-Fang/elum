@@ -12,6 +12,7 @@ import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/theme/card_layout.dart';
 import '../../../../shared/models/routine.dart';
 import 'routine_title_edit_label.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 
 export 'card_review_tool_row.dart';
 
@@ -35,7 +36,7 @@ class CardReviewHead extends StatelessWidget {
         Text(
           context.l10n.cardReviewMadeOneAction(count),
           style: context.typo.promptBody.copyWith(
-            color: context.colors.promptMuted,
+            color: context.colors.textSecondary,
           ),
         ),
       ],
@@ -128,7 +129,7 @@ class CardReviewRewardRow extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 20.w),
         decoration: BoxDecoration(
           color: colors.editChipBg,
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(context.space.cardRadius.r),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -198,7 +199,7 @@ class CardReviewReorderHint extends StatelessWidget {
               maxLines: 1,
               softWrap: false,
               style: context.typo.promptBody.copyWith(
-                color: context.colors.promptMuted,
+                color: context.colors.textSecondary,
               ),
             ),
           ),
@@ -224,7 +225,7 @@ class CardReviewReorderTopBar extends StatelessWidget {
       child: SizedBox(
         // 폭을 채워야 `✕` 의 left 가 화면 왼쪽에서 잰다 — 안 채우면 글자 폭에 오그라든다
         width: double.infinity,
-        height: 24.w,
+        height: ElumCircleIconButton.diameter.w,
         child: Stack(
           alignment: Alignment.center,
           clipBehavior: Clip.none,
@@ -235,18 +236,14 @@ class CardReviewReorderTopBar extends StatelessWidget {
                 color: context.colors.textPrimary,
               ),
             ),
-            // 그림이 40×40 안에 20×20 으로 그려져 있다 (x=16, y=67)
+            // 그림이 칸의 절반만 그려져 있어 32 = 보이는 x 16
             Positioned(
               left: 16.w,
-              child: AppPressable(
-                onTap: onClose,
-                scaleDown: AppPressable.scaleIcon,
+              child: ElumCircleIconButton(
+                iconAsset: AppAssets.iconClose,
+                iconSize: 32,
                 semanticLabel: context.l10n.cardReviewReorderCancel,
-                child: SvgPicture.asset(
-                  AppAssets.iconClose,
-                  width: 40.w,
-                  height: 40.w,
-                ),
+                onTap: onClose,
               ),
             ),
           ],
@@ -269,7 +266,6 @@ class CardReviewEmpty extends StatelessWidget {
     return ElumStateBody(
       child: ElumErrorView(
         message: context.l10n.cardReviewEmptyTitle,
-        description: context.l10n.cardReviewEmptyBody,
         // 에러 코드를 함께 보여줘야 제보를 추적할 수 있다
         errorCode: 'E-CARD',
         onRetry: onRetry,

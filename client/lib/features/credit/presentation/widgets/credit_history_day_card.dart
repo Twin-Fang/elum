@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../application/credit_costs.dart';
 import '../../domain/credit_history.dart';
@@ -15,7 +16,7 @@ class CreditHistoryDayCard extends StatelessWidget {
   final CreditHistoryDay day;
 
   /// 날짜 글자 왼쪽 여백 (줄 안쪽 여백과 같음, 내 크레딧 `최근 쓴 내역` 머리글도 맞춤)과 날짜 > 카드 사이 (카드 y26 - 날짜 높이 14)
-  static const dateInsetLeft = 20.0;
+  static const dateInsetLeft = AppSpacing.standardCardInset;
   static const _dateToCardGap = 12.0;
 
   @override

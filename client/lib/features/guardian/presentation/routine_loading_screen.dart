@@ -11,12 +11,14 @@ import '../../../core/layout/layout_context_ext.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_centered_headline.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../core/network/server_error_code.dart';
 import '../../credit/application/credit_top_up_entry.dart';
 import '../../credit/domain/credit_summary.dart';
 import '../application/routine_notifier.dart';
+import '../application/guardian_wait_timing.dart';
 import '../domain/routine_stage.dart';
 import 'widgets/aurora_background.dart';
 import 'lumi_peek.dart';
@@ -87,14 +89,6 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   /// 결과를 기다리는 상한. 무한 로딩을 두지 않는다 (카드 생성은 요청이 살아 있는 동안 에러로 바꾸지 않음).
   Timer? _deadline;
 
-  /// 결과가 온 뒤에도 한 줄을 보여주는 최소 시간.
-  ///
-  /// 0으로 두면 세 줄이 한 프레임에 스쳐 지나가 무엇을 했는지 읽을 수 없다.
-  static const _minVisible = Duration(milliseconds: 300);
-
-  /// 대기를 쪼개는 간격. 통째로 기다리면 도중에 결과가 와도 깨어나지 못한다.
-  static const _tick = Duration(milliseconds: 100);
-
   /// 카드 생성 결과가 온 뒤 진행률 (%)
   static const _completePercent = 100;
 
@@ -151,14 +145,14 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   ///
   /// 고정 시간을 통째로 기다리면 서버가 빨리 답해도 연출이 사용자를 붙잡는다.
   ///
-  /// 그렇다고 0으로 만들지는 않는다 — [_minVisible]만큼은 보여준다.
+  /// 그렇다고 0으로 만들지는 않는다 — [GuardianWaitTiming.routineLoadingMinVisible]만큼은 보여준다.
   Future<void> _hold(Duration full) async {
     var waited = Duration.zero;
     while (waited < full) {
       if (!mounted) return;
-      if (_workDone && waited >= _minVisible) return;
-      await Future<void>.delayed(_tick);
-      waited += _tick;
+      if (_workDone && waited >= GuardianWaitTiming.routineLoadingMinVisible) return;
+      await Future<void>.delayed(GuardianWaitTiming.routineLoadingPollInterval);
+      waited += GuardianWaitTiming.routineLoadingPollInterval;
     }
   }
 
@@ -416,10 +410,9 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
             right: 0,
             child: Column(
               children: [
-                Text(
-                  widget.kind.title,
-                  textAlign: TextAlign.center,
-                  style: context.typo.promptTitle.copyWith(
+                ElumCenteredHeadline(
+                  title: widget.kind.title,
+                  titleStyle: context.typo.promptTitle.copyWith(
                     color: colors.textPrimary,
                   ),
                 ),

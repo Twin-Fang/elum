@@ -15,8 +15,6 @@ class WeeklyReportStatRow extends StatelessWidget {
 
   final WeeklyReport report;
 
-  static const _gap = 8.0;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -33,13 +31,13 @@ class WeeklyReportStatRow extends StatelessWidget {
     return Column(
       children: [
         for (final (rowIndex, stats) in [topStats, bottomStats].indexed) ...[
-          if (rowIndex > 0) SizedBox(height: _gap.h),
+          if (rowIndex > 0) SizedBox(height: context.space.cardGap.h),
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 for (final (index, stat) in stats.indexed) ...[
-                  if (index > 0) SizedBox(width: _gap.w),
+                  if (index > 0) SizedBox(width: context.space.cardGap.w),
                   Expanded(child: _StatBox(iconAsset: stat.iconAsset, count: stat.count, label: stat.label)),
                 ],
               ],

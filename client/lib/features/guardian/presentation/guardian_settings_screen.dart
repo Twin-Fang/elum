@@ -134,7 +134,6 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
       // 뒤로가기 아래로 내려간다.
       title: context.l10n.guardianSettingsTitle,
       // 줄이 x=16 에서 시작한다. 뼈대 기본 여백(24)이면 8 만큼 안쪽으로 밀린다.
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 올린 묶음 머리 글이 제목 줄 밑에서 반쯤 잘린 채 보이지 않게 윗변 흐림
       isTopScrollFaded: true,
@@ -171,7 +170,7 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
             ),
           ],
         ),
-        _groupGap,
+        _sectionGap,
         // 이 기기에만 저장되는 이룸이 화면 설정 3개 (이룸이 기기는 그 기기 설정에서 따로)
         SettingsGroup(
           header: context.l10n.guardianSettingsDeviceElumiScreenHeader,
@@ -181,7 +180,7 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
             _ScreenAwakeTile(),
           ],
         ),
-        _groupGap,
+        _sectionGap,
         // 안내: 보호자 가이드, 이룸 설계 원리 소개 (사용법 다시 보기는 일과관리 `?` 버튼, #1001)
         SettingsGroup(
           children: [
@@ -249,8 +248,9 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
     );
   }
 
-  /// 묶음 사이 (Figma `1579:8112` gap 16)
-  Widget get _groupGap => SizedBox(height: 16.h);
+  /// 제목 없는 묶음 사이 · 제목 붙은 묶음 앞뒤
+  Widget get _groupGap => SizedBox(height: context.space.cardGap.h);
+  Widget get _sectionGap => SizedBox(height: context.space.sectionGap.h);
 }
 
 /// 알림 줄: 기기 알림이 꺼져 있으면 제목 아래 작은 글 + 어두운 알약 `켜기` (앱이 앞으로 돌아오면 다시 확인), 켜져 있으면 그대로

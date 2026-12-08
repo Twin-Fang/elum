@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/credit_repository.dart';
+import 'credit_summary_provider.dart';
 
 /// 크레딧 잔액 다시 받기: 다른 기능이 크레딧을 쓴 뒤 잔액 표시를 갱신
 ///

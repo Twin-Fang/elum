@@ -11,6 +11,7 @@ import 'elum_error_code_text.dart';
 import 'elum_overlay_transition.dart';
 import 'elum_state_icon.dart';
 import '../theme/app_typography.dart';
+import '../theme/app_spacing.dart';
 
 /// 팝업 위쪽에 놓이는 원형 아이콘.
 ///
@@ -135,22 +136,38 @@ Future<T?> _showElumDialogRoute<T>({
   required bool barrierDismissible,
 }) {
   final navigator = Navigator.of(context, rootNavigator: true);
+  return navigator.push<T>(
+    elumDialogRoute<T>(
+      context: context,
+      navigator: navigator,
+      barrierDismissible: barrierDismissible,
+      barrierLabel: context.l10n.commonPopupClose,
+      builder: builder,
+    ),
+  );
+}
+
+/// 팝업 라우트 만들기. 닫히는 모습이 끝나는 것(`completed`)까지 기다려야 하는 곳(공지)이 직접 씀
+RawDialogRoute<T> elumDialogRoute<T>({
+  required BuildContext context,
+  required NavigatorState navigator,
+  required bool barrierDismissible,
+  required String barrierLabel,
+  required WidgetBuilder builder,
+}) {
   // 띄운 자리의 테마를 팝업에 그대로 입힌다 (showDialog 와 같음)
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  return navigator.push<T>(
-    RawDialogRoute<T>(
-      barrierDismissible: barrierDismissible,
-      // 배경 막을 읽어 줄 이름. 안 넘기면 기본값이 영어 `Dismiss` 로 읽힌다.
-      barrierLabel: context.l10n.commonPopupClose,
-      // 시안의 dim — 검정 50%.
-      barrierColor: context.colors.dialogScrim,
-      transitionDuration: ElumOverlayTransition.overlayDuration,
-      transitionBuilder: ElumOverlayTransition.rise,
-      // **화면 전체 가운데에 둔다.** 안전영역(SafeArea)을 두르면 위 59·아래 21이 다른 만큼
-      // 팝업이 19 아래로 내려간다. 시안(`732:5702`·`931:4879`)은 프레임 정중앙이다.
-      pageBuilder: (dialogContext, animation, secondaryAnimation) =>
-          themes.wrap(Builder(builder: builder)),
-    ),
+  return RawDialogRoute<T>(
+    barrierDismissible: barrierDismissible,
+    // 배경 막을 읽어 줄 이름. 안 넘기면 기본값이 영어 `Dismiss` 로 읽힌다.
+    barrierLabel: barrierLabel,
+    // 시안의 dim — 검정 50%.
+    barrierColor: context.colors.dialogScrim,
+    transitionDuration: ElumOverlayTransition.overlayDuration,
+    transitionBuilder: ElumOverlayTransition.rise,
+    // **화면 전체 가운데에 둔다.** 안전영역(SafeArea)을 두르면 위 59·아래 21이 다른 만큼
+    // 팝업이 19 아래로 내려간다. 시안(`732:5702`·`931:4879`)은 프레임 정중앙이다.
+    pageBuilder: (dialogContext, animation, secondaryAnimation) => themes.wrap(Builder(builder: builder)),
   );
 }
 
@@ -305,7 +322,7 @@ class ElumDialogSurface extends StatelessWidget {
 
   /// 시안 실측 — 카드 322 폭, 좌우 36 여백 (393 − 36×2 = 321).
   static const cardWidth = 322.0;
-  static const radius = 20.0;
+  static const radius = AppSpacing.standardCardRadius;
 
   /// 카드 안쪽 여백 `24 14 14` — 위가 넓은 것은 아이콘이 숨 쉴 자리다.
   static const defaultPadTop = 24.0;
@@ -367,7 +384,7 @@ class ElumDialogButtonRow extends StatelessWidget {
   }
 }
 
-/// 팝업 버튼 하나 — 높이 54 · 모서리 8 · 18/w600 (시안 `팝업` 931:4878 공통).
+/// 팝업 버튼 하나: 높이 52 · 알약 · 18/w600 (보조 버튼과 같은 크기)
 class ElumDialogButton extends StatelessWidget {
   const ElumDialogButton({
     super.key,
@@ -388,15 +405,13 @@ class ElumDialogButton extends StatelessWidget {
   /// 문구가 두 줄로 꺾일 수 있는 버튼(공지의 관리자 문구). 줄마다 가운데로 맞춘다.
   final bool centerLines;
 
-  static const height = 54.0;
-  static const radius = 8.0;
 
   /// 문구가 두 줄로 꺾일 때 가장자리에 붙지 않게 둔다. 한 줄 문구는 가운데라 영향이 없다.
   static const _padH = 8.0;
   static const _padV = 8.0;
 
-  /// 손가락 자리 최소 44 (docs/08 §7-2). 높이는 `.h` 로 줄어드는데, 세로가 짧은
-  /// 휴대폰(640)에서는 54 가 41 이 된다. 852 기준 화면에서는 54 그대로라 시안과 같다.
+  /// 손가락 자리 최소 44. 높이는 `.h` 로 줄어드는데, 세로가 짧은
+  /// 휴대폰(640)에서는 52 가 39 가 된다.
   static const _minTap = 44.0;
 
   @override
@@ -429,10 +444,10 @@ class ElumDialogButton extends StatelessWidget {
         hasTapHaptic: true,
         // Container 로 둔다 — 설정 화면 테스트가 버튼 문구 뒤의 면 색을 Container 로 찾는다.
         child: Container(
-          constraints: BoxConstraints(minHeight: math.max(height.h, _minTap)),
+          constraints: BoxConstraints(minHeight: math.max(context.space.mediumButtonH.h, _minTap)),
           decoration: BoxDecoration(
             color: bg,
-            borderRadius: BorderRadius.circular(radius.r),
+            borderRadius: BorderRadius.circular(context.space.buttonRadius),
           ),
           padding: EdgeInsets.symmetric(horizontal: _padH.w, vertical: _padV),
           child: Center(

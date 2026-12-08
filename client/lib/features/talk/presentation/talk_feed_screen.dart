@@ -40,7 +40,6 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
   /// 고른 분류. null 이면 전체
   RoutineTemplateCategory? _selectedCategory;
 
-
   /// 안전영역 > 제목 (시안 y=87, 상태 바 59 아래)
   static const _titleTop = 28.0;
 
@@ -250,7 +249,7 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
         AppReveal(
           index: 1,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: space.screenH.w),
+            padding: EdgeInsets.symmetric(horizontal: space.textLineH.w),
             child: Text(
               context.l10n.talkLatestTitle,
               style: context.typo.talkSectionTitle.copyWith(

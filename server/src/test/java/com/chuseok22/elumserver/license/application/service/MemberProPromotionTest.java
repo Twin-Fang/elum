@@ -2,6 +2,7 @@ package com.chuseok22.elumserver.license.application.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -10,11 +11,16 @@ import com.chuseok22.elumserver.license.core.PlanType;
 import com.chuseok22.elumserver.license.core.SubscriptionSource;
 import com.chuseok22.elumserver.license.core.SubscriptionStatus;
 import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
+import com.chuseok22.elumserver.member.application.service.MemberSignupTimeService;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -35,6 +41,9 @@ class MemberProPromotionTest {
 
   @Mock
   private SignupProEvent signupProEvent;
+
+  @Mock
+  private MemberSignupTimeService memberSignupTimeService;
 
   @InjectMocks
   private MemberProPromotion memberProPromotion;
@@ -119,5 +128,37 @@ class MemberProPromotionTest {
       .isEmpty();
     verify(existingMemberProGift, never()).giftEndsAt(any());
     verify(signupProEvent, never()).trialEndsAt(any());
+  }
+
+  // --- 일괄 판정: 받는 범위 규칙은 단건과 같은 함수 ---
+
+  @Test
+  @DisplayName("일괄 판정은 가입 시각을 한 번에 읽어 넘기고, 회원마다 단건과 같은 받는 범위로 거른다")
+  @SuppressWarnings("unchecked")
+  void findPromotions_readsSignupAtOnceAndAppliesSameRangeRules() {
+    LocalDateTime signupAt = LocalDateTime.of(2026, 3, 1, 9, 0);
+    Subscription endedManual = row(SubscriptionSource.MANUAL, PlanType.PRO, NOW.minusDays(1));
+    Subscription endedStore = row(SubscriptionSource.APPLE_IAP, PlanType.PRO, NOW.minusDays(1));
+    List<String> memberIds = List.of("noRow", "endedManual", "endedStore");
+    when(memberSignupTimeService.findSignupAts(memberIds)).thenReturn(Map.of("noRow", signupAt, "endedManual", signupAt));
+    when(existingMemberProGift.giftEndsAt(any(), any())).thenReturn(Optional.of(EARLIER));
+    when(signupProEvent.trialEndsAt(any(), any())).thenReturn(Optional.of(LATER));
+
+    Map<String, MemberProPromotion.Promotion> promotions = memberProPromotion.findPromotions(
+      memberIds, Map.of("endedManual", endedManual, "endedStore", endedStore), NOW);
+
+    // 행 없음: 체험(더 늦게 끝남), 끝난 수동 Pro: 선물만(체험은 회수 우회라 안 받음), 끝난 스토어 행: 둘 다 아님
+    assertThat(promotions).containsOnlyKeys("noRow", "endedManual");
+    assertThat(promotions.get("noRow")).isEqualTo(new MemberProPromotion.Promotion(SubscriptionSource.PROMO, LATER));
+    assertThat(promotions.get("endedManual")).isEqualTo(new MemberProPromotion.Promotion(SubscriptionSource.PRO_GIFT, EARLIER));
+    verify(signupProEvent, never()).trialEndsAt(eq("endedManual"), any());
+    verify(existingMemberProGift, never()).giftEndsAt(eq("endedStore"), any());
+    verify(memberSignupTimeService, never()).findSignupAt(any());
+
+    // 판정에 넘기는 가입 시각은 한 번에 읽은 값 (없는 회원은 빈 값)
+    ArgumentCaptor<Function<String, Optional<LocalDateTime>>> finder = ArgumentCaptor.forClass(Function.class);
+    verify(existingMemberProGift).giftEndsAt(eq("noRow"), finder.capture());
+    assertThat(finder.getValue().apply("noRow")).contains(signupAt);
+    assertThat(finder.getValue().apply("endedStore")).isEmpty();
   }
 }

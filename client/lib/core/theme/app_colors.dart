@@ -43,6 +43,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.textSecondary,
     required this.textPlaceholder,
     required this.textFieldHint,
+    required this.circleButtonBorder,
     required this.border,
     required this.chipLabel,
     required this.pinDotEmpty,
@@ -116,7 +117,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.sheetFieldFocusBorder,
     required this.infoHighlightPeachFill,
     required this.infoHighlightPeachAccent,
-    required this.infoCardShadow,
+    required this.closeIcon,
     required this.celebrationGlow,
     required this.celebrationGaugeTrack,
     required this.celebrationGaugeFill,
@@ -323,7 +324,6 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.proPlanCtaStart,
     required this.proPlanCtaEnd,
     required this.proPlanCtaText,
-    required this.proPlanCtaShadow,
     required this.proPlanHeroGlow,
     required this.proPlanProCardRing,
     required this.proPlanProCardShadow,
@@ -371,6 +371,9 @@ class AppColors extends ThemeExtension<AppColors> {
 
   /// 입력칸 안내 글 (placeholder). 테두리·자르는 선 같은 옅은 회색은 [textPlaceholder]
   final Color textFieldHint;
+
+  /// 상단 원형 버튼의 옅은 1px 테두리
+  final Color circleButtonBorder;
 
   /// 기본 테두리 (1px)
   final Color border;
@@ -511,8 +514,6 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 한마디 입력칸 안내 글자 (#242634 40%, 시안 1870:9451)
   final Color talkNoteHint;
 
-
-
   // 캐릭터 카드는 캐릭터마다 다르다
   // (Figma 온보딩_캐릭터_여우 204:1121 / 온보딩_캐릭터_고양이 204:1134)
   final Color foxSelectedFill;
@@ -563,8 +564,8 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color infoHighlightPeachFill;
   // 피치 띠 강조
   final Color infoHighlightPeachAccent;
-  // 작은 카드 그림자 (보라 기 8%, 떠 있는 느낌만)
-  final Color infoCardShadow;
+  // 닫기 x 색 (시트 머리 x 와 같은 회색)
+  final Color closeIcon;
   // 보상 축하 그림 뒤 빛 (민트 55%)
   final Color celebrationGlow;
   // 보상 축하 게이지 빈 칸
@@ -645,7 +646,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 옆 메뉴 고른 칸 바탕 (웜그레이 판 #EEE9E6 — 시안 판 색) (#798)
   final Color navSelectedFill;
 
-  /// 하단 바 · 옆 메뉴 고르지 않은 칸 아이콘·글자 (#242634 20%, 시안 1666:7082, #835). 고른 칸은 navIconSelected
+  /// 하단 바 · 옆 메뉴 고르지 않은 칸 아이콘·글자. 고른 칸(navIconSelected)과 한눈에 갈리게 밝게, 아이콘 대비 3:1 이상
   final Color navItemUnselected;
 
   /// 일과관리 묶음(폴더) 칸 바탕 (#DDD9D9, 시안 1664:6876 회색 2x2 폴더)
@@ -1242,9 +1243,6 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Pro 미리보기 버튼 글자
   final Color proPlanCtaText;
 
-  /// Pro 미리보기 버튼 그림자 (35%)
-  final Color proPlanCtaShadow;
-
   /// 요금제 화면 머리 민트 빛 (가운데 > 배경으로 사라짐)
   final Color proPlanHeroGlow;
 
@@ -1344,14 +1342,19 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 내 정보 내 요금제 카드(Free) 루미 뒤 둥근 자리
   final Color proPlanMyCardFreeHalo;
 
+  /// 읽어야 하는 보조 글 회색: 흰 5.56 · 아이보리 5.01 · 웜그레이 4.62 : 1
+  /// (2026-12-08 소유자 결정: 피클 UI 기준, #1644). 흐려야 뜻이 있는 것(안내 글 · 꺼짐 · 꺾쇠 · 손잡이)에는 쓰지 않음
+  static const Color readableMutedText = Color(0xFF66686F);
+
   static const light = AppColors(
     background: Color(0xFFF7F2EF),
     surface: Color(0xFFFFFFFF),
     textPrimary: Color(0xFF242634),
-    textSecondary: Color(0xFF898B98),
+    textSecondary: readableMutedText,
     textPlaceholder: Color(0xFFDADADA),
     // 입력칸 안내 글: 흰 칸 위에서 읽히는 진하기 (예전 DADADA 는 거의 안 보임, 본문 회색 898B98 보다 옅게, ux-standard §3)
     textFieldHint: Color(0xFFAEB0B7),
+    circleButtonBorder: Color(0xFFE6E0DC),
     border: Color(0xFFEFEFEF),
     chipLabel: Color(0xFF000000),
     pinDotEmpty: Color(0xFFCDC8C3),
@@ -1388,7 +1391,7 @@ class AppColors extends ThemeExtension<AppColors> {
     talkOriginBandAction: Color(0xFF242634),
     talkCardBorder: Color(0xFFEEE9E6),
     talkTitleText: Color(0xFF000000),
-    talkMetaText: Color(0xFF74757D),
+    talkMetaText: readableMutedText,
     talkMetaIcon: Color(0xFFCACACA),
     talkPopularCardFill: Color(0xFFEEE9E6),
     metaDivider: Color(0xFFD9D3CF),
@@ -1432,7 +1435,7 @@ class AppColors extends ThemeExtension<AppColors> {
     sheetFieldFocusBorder: Color(0xFF40BBA6),
     infoHighlightPeachFill: Color(0xFFFFF1E6),
     infoHighlightPeachAccent: Color(0xFFEB9B73),
-    infoCardShadow: Color(0x14230D60),
+    closeIcon: Color(0xFF74757D),
     celebrationGlow: Color(0x8C7BFFE5),
     celebrationGaugeTrack: Color(0xFFEFEFEF),
     celebrationGaugeFill: Color(0xFF55CFBA),
@@ -1458,9 +1461,9 @@ class AppColors extends ThemeExtension<AppColors> {
     navBackground: Color(0xFFF7F2EF),
     navDivider: Color(0xFFEEE9E6),
     navIconSelected: Color(0xFF242634),
-    navIconUnselected: Color(0x33242634),
+    navIconUnselected: Color(0xFF85878F),
     navSelectedFill: Color(0xFFEEE9E6),
-    navItemUnselected: Color(0x33242634),
+    navItemUnselected: Color(0xFF85878F),
     folderFill: Color(0xFFDDD9D9),
     folderStroke: Color(0xFFBFBDBD),
     libraryTileLabel: Color(0xFF000000),
@@ -1518,7 +1521,7 @@ class AppColors extends ThemeExtension<AppColors> {
     routineTileSwiped: Color(0xFFD7D3D1),
     routineSwipeDelete: Color(0xFFDA5050),
     routineSwipeEdit: Color(0xFFF8C905),
-    routineTileLabel: Color(0xFF74757D),
+    routineTileLabel: readableMutedText,
     routineTileReward: Color(0xB3000000),
     routineDragHandle: Color(0xFFCACACA),
     routineCreateStart: Color(0xFFA2B1EB),
@@ -1534,13 +1537,13 @@ class AppColors extends ThemeExtension<AppColors> {
     coachBubble: Color(0xF2242634),
     starsNumberStart: Color(0xFFFFDD00),
     editChipBg: Color(0xFFEEE9E6),
-    editChipLabel: Color(0xFF74757D),
-    topBarActionText: Color(0xFF74757D),
-    sheetFieldLabelText: Color(0xFF74757D),
+    editChipLabel: readableMutedText,
+    topBarActionText: readableMutedText,
+    sheetFieldLabelText: readableMutedText,
     sheetScrim: Color(0x80000000),
     dialogScrim: Color.from(alpha: 0.5, red: 0, green: 0, blue: 0),
     cardViewerScrim: Color.from(alpha: 0.7, red: 0, green: 0, blue: 0),
-    rewardLineLead: Color(0xFF74757D),
+    rewardLineLead: readableMutedText,
     editChipPressedBg: Color(0xFFD7D3D1),
     tabletSceneSkyTop: Color(0xFFDDE6FF),
     tabletSceneSkyBottom: Color(0xFFFFF4E6),
@@ -1561,7 +1564,7 @@ class AppColors extends ThemeExtension<AppColors> {
     rewardBannerBg: Color(0xFFFFF3D6),
     linkTimer: Color(0xFFDA5050),
     linkRetryChipBg: Color(0xFFEEE9E6),
-    linkLaterLabel: Color(0xFF74757D),
+    linkLaterLabel: readableMutedText,
     loginButtonShadow: Color(0x0D000000),
     loginAppleBg: Color(0xFF000000),
     loginAppleLabel: Color(0xFFFFFFFF),
@@ -1569,8 +1572,8 @@ class AppColors extends ThemeExtension<AppColors> {
     settingsDestructive: Color(0xFFDA5050),
     settingsChevron: Color(0xFFCACACA),
     settingsCardLabel: Color(0xFF000000),
-    settingsCardValue: Color(0xFF74757D),
-    myInfoMetaText: Color(0xFF74757D),
+    settingsCardValue: readableMutedText,
+    myInfoMetaText: readableMutedText,
     myInfoMutedIcon: Color(0xFFCACACA),
     routineTitleEditIcon: Color(0xFFCACACA),
     toastBackground: Color(0xFF242634),
@@ -1580,9 +1583,9 @@ class AppColors extends ThemeExtension<AppColors> {
     settingsToggleOff: Color(0xFFD7D3D1),
     settingsGroupBg: Color(0xFFFFFFFF),
     settingsGroupDivider: Color(0xFFEFEFEF),
-    settingsGroupLabel: Color(0xFF74757D),
+    settingsGroupLabel: readableMutedText,
     segmentedTabAccent: Color(0xFF55CFBA),
-    segmentedTabUnselectedLabel: Color(0xFF74757D),
+    segmentedTabUnselectedLabel: readableMutedText,
     peopleMeBadgeBg: Color(0xFFD7D3D1),
     peopleMeBadgeText: Color(0xFFFFFFFF),
     // 녹색 계열 연한 배지 — 상태(완료·진행)와 겹치지 않는 보조 표시
@@ -1592,12 +1595,12 @@ class AppColors extends ThemeExtension<AppColors> {
     peopleCaregiverChipText: Color(0xFFAC6744),
     peopleRowBg: Color(0xFFEEE9E6),
     peopleTextPrimary: Color(0xFF000000),
-    peopleTextSecondary: Color(0xFF74757D),
+    peopleTextSecondary: readableMutedText,
     peopleGuardianChipBorder: Color(0xFF93DBCC),
     peopleCaregiverChipBorder: Color(0xFFF9C6AD),
     peopleChevron: Color(0xFFCACACA),
     peopleEditPlaceholder: Color(0x33000000),
-    peopleEditChipIdleText: Color(0x4D000000),
+    peopleEditChipIdleText: readableMutedText,
     cardPhotoSlotDash: Color(0xFFDADADA),
     creditCardBg: Color(0xFFFFFFFF),
     creditBarTrack: Color(0xFFEEE9E6),
@@ -1606,13 +1609,13 @@ class AppColors extends ThemeExtension<AppColors> {
     creditAccentText: Color(0xFF242634),
     creditNoticeBg: Color(0xFFEEE9E6),
     creditNumberText: Color(0xFFBAA0F9),
-    creditMutedText: Color(0xFF9B97A4),
-    creditHistoryMutedText: Color(0xFF74757D),
+    creditMutedText: readableMutedText,
+    creditHistoryMutedText: readableMutedText,
     notificationIconBackground: Color(0xFFAEE4D9),
     notificationIconForeground: Color(0xFFFFFFFF),
     notificationUnreadDot: Color(0xFF55CFBA),
     notificationRowText: Color(0xFF000000),
-    notificationMutedText: Color(0xFF74757D),
+    notificationMutedText: readableMutedText,
     notificationPermissionBannerBg: Color(0xFFEEE9E6),
     notificationFeedbackQuoteBg: Color(0xFFFFFFFF),
     notificationBellIcon: Color(0xFF74757D),
@@ -1632,7 +1635,7 @@ class AppColors extends ThemeExtension<AppColors> {
     stepBadge3: Color(0xFFF4BDA2),
     stepBadge4: Color(0xFFECE0AE),
     noticeImagePlaceholder: Color(0xFFF7F2EF),
-    noticeHideLabel: Color(0xFF74757D),
+    noticeHideLabel: readableMutedText,
     proPlanBadgeStart: Color(0xFFFFE27A),
     proPlanBadgeEnd: Color(0xFFFFC97A),
     proPlanBadgeText: Color(0xFF3B2B00),
@@ -1640,7 +1643,6 @@ class AppColors extends ThemeExtension<AppColors> {
     proPlanCtaStart: Color(0xFF55CFBA),
     proPlanCtaEnd: Color(0xFF3FB7C9),
     proPlanCtaText: Color(0xFFFFFFFF),
-    proPlanCtaShadow: Color(0x593FB7C9),
     proPlanHeroGlow: Color(0xFFD8F5EE),
     proPlanProCardRing: Color(0xFF55CFBA),
     proPlanProCardShadow: Color(0x5955CFBA),
@@ -1693,6 +1695,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? textSecondary,
     Color? textPlaceholder,
     Color? textFieldHint,
+    Color? circleButtonBorder,
     Color? border,
     Color? chipLabel,
     Color? pinDotEmpty,
@@ -1766,7 +1769,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? sheetFieldFocusBorder,
     Color? infoHighlightPeachFill,
     Color? infoHighlightPeachAccent,
-    Color? infoCardShadow,
+    Color? closeIcon,
     Color? celebrationGlow,
     Color? celebrationGaugeTrack,
     Color? celebrationGaugeFill,
@@ -1973,7 +1976,6 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? proPlanCtaStart,
     Color? proPlanCtaEnd,
     Color? proPlanCtaText,
-    Color? proPlanCtaShadow,
     Color? proPlanHeroGlow,
     Color? proPlanProCardRing,
     Color? proPlanProCardShadow,
@@ -2015,6 +2017,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textSecondary: textSecondary ?? this.textSecondary,
       textPlaceholder: textPlaceholder ?? this.textPlaceholder,
       textFieldHint: textFieldHint ?? this.textFieldHint,
+      circleButtonBorder: circleButtonBorder ?? this.circleButtonBorder,
       border: border ?? this.border,
       chipLabel: chipLabel ?? this.chipLabel,
       pinDotEmpty: pinDotEmpty ?? this.pinDotEmpty,
@@ -2088,7 +2091,7 @@ class AppColors extends ThemeExtension<AppColors> {
       sheetFieldFocusBorder: sheetFieldFocusBorder ?? this.sheetFieldFocusBorder,
       infoHighlightPeachFill: infoHighlightPeachFill ?? this.infoHighlightPeachFill,
       infoHighlightPeachAccent: infoHighlightPeachAccent ?? this.infoHighlightPeachAccent,
-      infoCardShadow: infoCardShadow ?? this.infoCardShadow,
+      closeIcon: closeIcon ?? this.closeIcon,
       celebrationGlow: celebrationGlow ?? this.celebrationGlow,
       celebrationGaugeTrack: celebrationGaugeTrack ?? this.celebrationGaugeTrack,
       celebrationGaugeFill: celebrationGaugeFill ?? this.celebrationGaugeFill,
@@ -2298,7 +2301,6 @@ class AppColors extends ThemeExtension<AppColors> {
       proPlanCtaStart: proPlanCtaStart ?? this.proPlanCtaStart,
       proPlanCtaEnd: proPlanCtaEnd ?? this.proPlanCtaEnd,
       proPlanCtaText: proPlanCtaText ?? this.proPlanCtaText,
-      proPlanCtaShadow: proPlanCtaShadow ?? this.proPlanCtaShadow,
       proPlanHeroGlow: proPlanHeroGlow ?? this.proPlanHeroGlow,
       proPlanProCardRing: proPlanProCardRing ?? this.proPlanProCardRing,
       proPlanProCardShadow: proPlanProCardShadow ?? this.proPlanProCardShadow,
@@ -2345,6 +2347,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       textPlaceholder: Color.lerp(textPlaceholder, other.textPlaceholder, t)!,
       textFieldHint: Color.lerp(textFieldHint, other.textFieldHint, t)!,
+      circleButtonBorder: Color.lerp(circleButtonBorder, other.circleButtonBorder, t)!,
       border: Color.lerp(border, other.border, t)!,
       chipLabel: Color.lerp(chipLabel, other.chipLabel, t)!,
       pinDotEmpty: Color.lerp(pinDotEmpty, other.pinDotEmpty, t)!,
@@ -2458,7 +2461,7 @@ class AppColors extends ThemeExtension<AppColors> {
       sheetFieldFocusBorder: Color.lerp(sheetFieldFocusBorder, other.sheetFieldFocusBorder, t)!,
       infoHighlightPeachFill: Color.lerp(infoHighlightPeachFill, other.infoHighlightPeachFill, t)!,
       infoHighlightPeachAccent: Color.lerp(infoHighlightPeachAccent, other.infoHighlightPeachAccent, t)!,
-      infoCardShadow: Color.lerp(infoCardShadow, other.infoCardShadow, t)!,
+      closeIcon: Color.lerp(closeIcon, other.closeIcon, t)!,
       celebrationGlow: Color.lerp(celebrationGlow, other.celebrationGlow, t)!,
       celebrationGaugeTrack: Color.lerp(celebrationGaugeTrack, other.celebrationGaugeTrack, t)!,
       celebrationGaugeFill: Color.lerp(celebrationGaugeFill, other.celebrationGaugeFill, t)!,
@@ -2820,7 +2823,6 @@ class AppColors extends ThemeExtension<AppColors> {
       proPlanCtaStart: Color.lerp(proPlanCtaStart, other.proPlanCtaStart, t)!,
       proPlanCtaEnd: Color.lerp(proPlanCtaEnd, other.proPlanCtaEnd, t)!,
       proPlanCtaText: Color.lerp(proPlanCtaText, other.proPlanCtaText, t)!,
-      proPlanCtaShadow: Color.lerp(proPlanCtaShadow, other.proPlanCtaShadow, t)!,
       proPlanHeroGlow: Color.lerp(proPlanHeroGlow, other.proPlanHeroGlow, t)!,
       proPlanProCardRing: Color.lerp(proPlanProCardRing, other.proPlanProCardRing, t)!,
       proPlanProCardShadow: Color.lerp(proPlanProCardShadow, other.proPlanProCardShadow, t)!,

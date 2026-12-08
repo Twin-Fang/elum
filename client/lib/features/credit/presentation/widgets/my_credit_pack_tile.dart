@@ -79,17 +79,21 @@ class MyCreditPackTile extends StatelessWidget {
                     SizedBox(height: space.xs.h / 2),
                     // 원래 값 자리는 할인 없는 칸도 비워 둠 (칸마다 값 높이가 같게)
                     Text(
-                      listPriceLabel ?? '-',
+                      listPriceLabel ?? '',
                       style: context.typo.creditCaption.copyWith(
                         color: colors.textSecondary,
                         decoration: listPriceLabel == null ? null : TextDecoration.lineThrough,
                       ),
                     ),
                     SizedBox(height: space.xs.h / 2),
-                    Text(
-                      offer.price.label,
-                      textAlign: TextAlign.center,
-                      style: context.typo.creditTitle.copyWith(color: colors.textPrimary),
+                    // 큰 글자에서 값이 두 줄로 꺾이지 않게 칸 폭에 맞춰 줄임
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        offer.price.label,
+                        maxLines: 1,
+                        style: context.typo.creditTitle.copyWith(color: colors.textPrimary),
+                      ),
                     ),
                   ],
                 ),

@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/l10n/date_labels.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
+import '../../../core/theme/routine_row_layout.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_label_chip.dart';
@@ -29,8 +30,6 @@ import '../../subscription/domain/plan_benefit.dart';
 class WeeklyPlanScreen extends ConsumerWidget {
   const WeeklyPlanScreen({super.key});
 
-  /// 머리 > 첫 묶음 24 · 요일 묶음 사이 24 · 라벨 > 줄 8 · 줄 사이 8
-  static const _topGap = 24.0;
   static const _sectionGap = 24.0;
 
   @override
@@ -45,7 +44,7 @@ class WeeklyPlanScreen extends ConsumerWidget {
     final body = switch (planAsync) {
       AsyncValue(:final value?) when value.schedules.isEmpty && access.shouldShowTeaserFor(PlanBenefit.routineSchedule) =>
         ListView(
-          padding: EdgeInsets.only(top: WeeklyPlanScreen._topGap.h),
+          padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h),
           children: [
             ProTeaser(
               title: context.l10n.proTeaserWeeklyPlanTitle,
@@ -99,7 +98,7 @@ class _PlanBody extends StatelessWidget {
 
     return ListView(
       padding: EdgeInsets.only(
-        top: WeeklyPlanScreen._topGap.h,
+        top: ElumScaffold.topBarToContent.h,
         bottom: space.xl.h,
       ),
       children: [
@@ -205,8 +204,7 @@ class _DaySection extends StatelessWidget {
 class _EmptyPlan extends StatelessWidget {
   const _EmptyPlan();
 
-  /// 최소 높이 (일과 줄 68) · 안쪽 좌우 18 · 위아래 16
-  static const _minHeight = 68.0;
+  /// 안쪽 좌우 18 · 위아래 16 (최소 높이는 일과 줄과 같은 RoutineRowLayout)
   static const _paddingHorizontal = 18.0;
   static const _paddingVertical = 16.0;
 
@@ -217,7 +215,7 @@ class _EmptyPlan extends StatelessWidget {
     final space = context.space;
     final l10n = context.l10n;
     return Container(
-      constraints: BoxConstraints(minHeight: _minHeight.h),
+      constraints: BoxConstraints(minHeight: RoutineRowLayout.minHeight.h),
       padding: EdgeInsets.symmetric(
         horizontal: _paddingHorizontal.w,
         vertical: _paddingVertical.h,

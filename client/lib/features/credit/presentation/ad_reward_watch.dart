@@ -11,6 +11,7 @@ import '../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../application/ad_reward_flow.dart';
 import '../application/credit_top_up_entry.dart';
+import '../application/credit_summary_provider.dart';
 import '../data/credit_repository.dart';
 import 'credit_granted_celebration.dart';
 

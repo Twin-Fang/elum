@@ -31,8 +31,6 @@ import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditLedgerR
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditLedgerRepository.AccountTotal;
 import com.chuseok22.elumserver.license.application.service.EntitlementService;
 import com.chuseok22.elumserver.license.core.PlanType;
-import com.chuseok22.elumserver.license.core.SubscriptionStatus;
-import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionRepository;
 import com.chuseok22.elumserver.member.infrastructure.entity.Member;
 import com.chuseok22.elumserver.member.infrastructure.entity.ProfileGuardian;
 import com.chuseok22.elumserver.member.infrastructure.repository.MemberRepository;
@@ -82,7 +80,6 @@ public class AdminCreditQueryService {
   private final AiCreditJobRepository jobRepository;
   private final AiCreditLedgerRepository ledgerRepository;
   private final AiCallLogRepository aiCallLogRepository;
-  private final SubscriptionRepository subscriptionRepository;
   private final MemberRepository memberRepository;
   private final ProfileGuardianRepository profileGuardianRepository;
   private final EntitlementService entitlementService;
@@ -96,13 +93,13 @@ public class AdminCreditQueryService {
     CreditPolicyService policyService, CreditAccountService accountService,
     AiCreditAccountRepository accountRepository, AiCreditGrantRepository grantRepository,
     AiCreditJobRepository jobRepository, AiCreditLedgerRepository ledgerRepository,
-    AiCallLogRepository aiCallLogRepository, SubscriptionRepository subscriptionRepository,
-    MemberRepository memberRepository, ProfileGuardianRepository profileGuardianRepository,
+    AiCallLogRepository aiCallLogRepository, MemberRepository memberRepository,
+    ProfileGuardianRepository profileGuardianRepository,
     EntitlementService entitlementService, AiDailyBudgetGuard dailyBudgetGuard,
     AdminCreditJobQueryService jobQueryService
   ) {
     this(policyService, accountService, accountRepository, grantRepository, jobRepository, ledgerRepository,
-      aiCallLogRepository, subscriptionRepository, memberRepository, profileGuardianRepository,
+      aiCallLogRepository, memberRepository, profileGuardianRepository,
       entitlementService, dailyBudgetGuard, jobQueryService, Clock.systemDefaultZone());
   }
 
@@ -110,8 +107,8 @@ public class AdminCreditQueryService {
     CreditPolicyService policyService, CreditAccountService accountService,
     AiCreditAccountRepository accountRepository, AiCreditGrantRepository grantRepository,
     AiCreditJobRepository jobRepository, AiCreditLedgerRepository ledgerRepository,
-    AiCallLogRepository aiCallLogRepository, SubscriptionRepository subscriptionRepository,
-    MemberRepository memberRepository, ProfileGuardianRepository profileGuardianRepository,
+    AiCallLogRepository aiCallLogRepository, MemberRepository memberRepository,
+    ProfileGuardianRepository profileGuardianRepository,
     EntitlementService entitlementService, AiDailyBudgetGuard dailyBudgetGuard,
     AdminCreditJobQueryService jobQueryService, Clock clock
   ) {
@@ -122,7 +119,6 @@ public class AdminCreditQueryService {
     this.jobRepository = jobRepository;
     this.ledgerRepository = ledgerRepository;
     this.aiCallLogRepository = aiCallLogRepository;
-    this.subscriptionRepository = subscriptionRepository;
     this.memberRepository = memberRepository;
     this.profileGuardianRepository = profileGuardianRepository;
     this.entitlementService = entitlementService;
@@ -256,7 +252,7 @@ public class AdminCreditQueryService {
     int safePage = Math.max(page, 0);
     int from = Math.min(safePage * size, rows.size());
     int to = Math.min(from + size, rows.size());
-    List<AdminCreditWeekRow> pageRows = withMembers(rows.subList(from, to), now);
+    List<AdminCreditWeekRow> pageRows = withMembers(rows.subList(from, to));
     return new PageImpl<>(pageRows, PageRequest.of(safePage, size), rows.size());
   }
 
@@ -270,8 +266,8 @@ public class AdminCreditQueryService {
     };
   }
 
-  /// 페이지에 실린 줄에만 회원 아이디·호칭·플랜을 붙인다(쿼리 셋).
-  private List<AdminCreditWeekRow> withMembers(List<AdminCreditWeekRow> rows, LocalDateTime now) {
+  /// 페이지에 실린 줄에만 회원 아이디·호칭·플랜을 붙인다 (플랜은 앱과 같은 planOf: 구독·선물·체험 Pro)
+  private List<AdminCreditWeekRow> withMembers(List<AdminCreditWeekRow> rows) {
     List<String> memberIds = rows.stream().map(AdminCreditWeekRow::memberId).filter(id -> id != null).toList();
     if (memberIds.isEmpty()) {
       return rows;
@@ -279,12 +275,9 @@ public class AdminCreditQueryService {
     Map<String, String> usernames = memberRepository.findAllById(memberIds).stream()
       .collect(Collectors.toMap(Member::getId, Member::getUsername, (a, b) -> a));
     Map<String, String> nicknames = nicknames(memberIds);
-    Set<String> pro = new HashSet<>(subscriptionRepository.findMemberIdsWithEffectivePlan(
-      PlanType.PRO, SubscriptionStatus.ACTIVE, now));
     return rows.stream()
       .map(row -> row.memberId() == null ? row : row.withMember(
-        usernames.get(row.memberId()), nicknames.get(row.memberId()),
-        pro.contains(row.memberId()) ? PlanType.PRO : PlanType.FREE))
+        usernames.get(row.memberId()), nicknames.get(row.memberId()), entitlementService.planOf(row.memberId())))
       .toList();
   }
 

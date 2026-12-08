@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import '../logger/app_logger.dart';
 import '../storage/local_storage.dart';
 import 'app_config.dart';
 
@@ -114,7 +115,7 @@ void applyServerTuning(
   dio.options
     ..connectTimeout = tuning.connectTimeout
     ..receiveTimeout = tuning.receiveTimeout;
-  void warn(Object e) => debugPrint('[config] 시간값을 저장하지 못했다 — 이번 실행만 적용: $e');
+  void warn(Object e) => AppLogger.error('서버 시간값 저장 (이번 실행만 적용)', e);
   // 저장소는 실패를 동기 예외로도, 실패한 Future 로도 알린다. 둘 다 잡지 않으면 비동기
   // 실패가 처리되지 않은 채 남는다.
   try {

@@ -23,9 +23,6 @@ class MyInfoElumiGroup extends ConsumerWidget {
 
   final List<ProfileSummary> profiles;
 
-  /// 이룸이 카드 사이 (화면 카드 간격과 같음)
-  static const _cardGap = 16.0;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final activeId = ref.watch(activeProfileProvider)?.id;
@@ -35,7 +32,7 @@ class MyInfoElumiGroup extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final (index, profile) in profiles.indexed) ...[
-          if (index > 0) SizedBox(height: _cardGap.h),
+          if (index > 0) SizedBox(height: context.space.cardGap.h),
           _ElumiCard(
             profile: profile,
             isActive: hasSeveral && profile.id == activeId,
@@ -43,7 +40,7 @@ class MyInfoElumiGroup extends ConsumerWidget {
           ),
         ],
         if (hasSeveral) ...[
-          SizedBox(height: _cardGap.h),
+          SizedBox(height: context.space.cardGap.h),
           SettingsGroup(
             children: [
               SettingsTile(

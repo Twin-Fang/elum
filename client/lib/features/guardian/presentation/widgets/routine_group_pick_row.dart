@@ -3,10 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/theme/routine_row_layout.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../shared/models/routine.dart';
 import 'library_routine_tile.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 일과 고르기 한 줄 (시안 1877:9941): 그림 + 제목 + `카드 N장` + 누른 순서 번호
 ///
@@ -25,16 +27,9 @@ class RoutineGroupPickRow extends StatelessWidget {
   final int? order;
   final VoidCallback onTap;
 
-  /// 줄 높이 · 둥글기 · 고른 줄 테두리 두께 (시안 361×68 r20, 2px 안쪽)
-  static const _height = 68.0;
-  static const _radius = 20.0;
+  /// 둥글기 · 고른 줄 테두리 두께 (시안 361×68 r20, 2px 안쪽, 줄 높이는 RoutineRowLayout)
+  static const _radius = AppSpacing.standardCardRadius;
   static const _selectedStrokeWidth = 2.0;
-
-  /// 그림 한 변 · 둥글기 · 줄 왼쪽 여백 · 그림과 글 사이 (시안 52 r12, 8 / 8)
-  static const _thumbnailSize = 52.0;
-  static const _thumbnailRadius = 12.0;
-  static const _thumbnailInset = 8.0;
-  static const _thumbnailToText = 8.0;
 
   /// 제목과 `카드 N장` 사이
   static const _titleToCount = 8.0;
@@ -57,7 +52,7 @@ class RoutineGroupPickRow extends StatelessWidget {
         onTap: onTap,
         scaleDown: AppPressable.scaleCard,
         child: Container(
-          height: _height.h,
+          height: RoutineRowLayout.minHeight.h,
           decoration: BoxDecoration(
             // 고른 줄 민트 (목표 칩과 같은 선택색)
             color: isPicked ? colors.goalSelectedFill : colors.surface,
@@ -75,9 +70,9 @@ class RoutineGroupPickRow extends StatelessWidget {
               : null,
           child: Row(
             children: [
-              SizedBox(width: _thumbnailInset.w),
+              SizedBox(width: RoutineRowLayout.thumbnailInset.w),
               _Thumbnail(routine: routine),
-              SizedBox(width: _thumbnailToText.w),
+              SizedBox(width: RoutineRowLayout.thumbnailToText.w),
               Expanded(
                 child: ContentLocale(
                   language: routine.language,
@@ -111,7 +106,7 @@ class RoutineGroupPickRow extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(width: _thumbnailToText.w),
+              SizedBox(width: RoutineRowLayout.thumbnailToText.w),
               _OrderCircle(number: number),
               SizedBox(width: _orderInsetRight.w),
             ],
@@ -130,10 +125,10 @@ class _Thumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(RoutineGroupPickRow._thumbnailRadius.r);
+    final radius = BorderRadius.circular(RoutineRowLayout.thumbnailRadius.r);
     return Container(
-      width: RoutineGroupPickRow._thumbnailSize.w,
-      height: RoutineGroupPickRow._thumbnailSize.w,
+      width: RoutineRowLayout.thumbnailSize.w,
+      height: RoutineRowLayout.thumbnailSize.w,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: context.colors.surface,

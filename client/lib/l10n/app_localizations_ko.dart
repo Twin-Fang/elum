@@ -85,7 +85,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creditResetFallbackMonth => '다음 달 1일 0시';
 
   @override
-  String get creditBlockedBusy => '이미 일과를 만들고 있어요.\n다 만든 뒤에 새 일과를 만들 수 있어요';
+  String get creditBlockedBusy => '지금 만드는 일과가 끝나면 돼요';
 
   @override
   String get adRewardPreparing => '광고를 준비하고 있어요';
@@ -443,13 +443,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get onboardingCharacterDescription => '선택한 친구가 홈과 보상 화면에서 함께해요';
+  String get onboardingCharacterDescription => '홈과 보상 화면에 나와요';
 
   @override
   String get onboardingImageStyleTitle => '카드 그림은 어떤 방식으로\n만들까요?';
 
   @override
-  String get onboardingImageStyleDescription => '나중에 설정에서 바꿀 수 있어요';
+  String get onboardingImageStyleDescription => '나중에 바꿀 수 있어요';
 
   @override
   String onboardingImageStyleCreditIntroWeek(int count) {
@@ -478,8 +478,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingNameTitle => '이룸이를 어떻게\n불러드릴까요?';
 
   @override
-  String get onboardingNameDescription =>
-      '이룸에서는 쓰는 사람을 이룸이라고 불러요\n실명이 아니어도 괜찮아요';
+  String get onboardingNameDescription => '쓰는 사람을 이룸이라고 불러요\n별명도 괜찮아요';
 
   @override
   String get onboardingNameHint => '이름을 입력해 주세요';
@@ -562,8 +561,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkStatusRevokeConfirmTitle => '연결을 끊을까요?';
 
   @override
-  String get linkStatusRevokeConfirmMessage =>
-      '이룸이 기기에서 일과를 볼 수 없어요\n다시 연결하려면 새 코드를 만들면 돼요';
+  String get linkStatusRevokeConfirmMessage => '이룸이 기기에서 일과가 안 보여요';
 
   @override
   String get linkStatusRevokeConfirmAction => '연결 끊기';
@@ -593,9 +591,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get linkStatusRevokeButton => '연결 끊기';
-
-  @override
-  String get linkStatusRevokeHint => '끊으면 이룸이 기기에서\n일과를 볼 수 없어요';
 
   @override
   String get linkStatusEmpty => '연결된 기기가 없어요';
@@ -657,8 +652,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkEnterTitle => '보호자에게서 받은 코드를\n입력해 주세요';
 
   @override
-  String get linkEnterGuide =>
-      '코드는 보호자 기기의 이 자리에 있어요\n내 정보 → 톱니바퀴 → 이룸이 기기 연결하기';
+  String get linkEnterGuide => '보호자 기기에서 확인해요\n내 정보 → 톱니바퀴 → 이룸이 기기 연결하기';
 
   @override
   String get linkEnterGuidePath => '내 정보 → 톱니바퀴 → 이룸이 기기 연결하기';
@@ -707,8 +701,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardiansEditTitle => '내 이름 변경하기';
 
   @override
-  String get guardiansEditDescription =>
-      '이룸이를 함께 돌보는 사람에게 보이는 이름이에요.\n실명이 아니어도 괜찮아요';
+  String get guardiansEditDescription => '함께 돌보는 사람에게 보여요';
 
   @override
   String get guardiansEditNameHint => '엄마, 아빠, 선생님';
@@ -780,11 +773,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardiansEmptyMessage => '함께하는 사람을 찾지 못했어요';
 
   @override
-  String get guardiansAloneHint => '아직 혼자 돌보고 있어요. 가족이나 선생님을 초대해보세요';
-
-  @override
-  String get guardiansNameScopeHint =>
-      '여기 이름은 함께 돌보는 사람에게만 보여요. 이야기에는 내 정보의 닉네임이 보여요';
+  String get guardiansNameScopeHint => '이야기에는 닉네임이 보여요';
 
   @override
   String get guardiansInviteAction => '다른 보호자 초대하기';
@@ -794,12 +783,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guardiansLeaveAction => '함께 돌보기 그만두기';
-
-  @override
-  String get guardiansLeaveHintAlone => '혼자 돌보고 있어서 그만두면 이룸이와 일과, 별이 모두 사라져요';
-
-  @override
-  String get guardiansLeaveHintWithOthers => '내가 만든 일과만 사라져요';
 
   @override
   String inviteCodeGuestJoinedTitle(String name) {
@@ -834,12 +817,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get inviteCodeHeaderTitle => '함께할 보호자에게\n코드를 알려 주세요';
-
-  @override
-  String inviteCodeAsk(String name, String batchim) {
-    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '을', 'other': '를'});
-    return '코드를 받은 분이 $name$_temp0 함께 돌봐요';
-  }
 
   @override
   String get inviteCodeNoProfileMessage => '함께 돌볼 이룸이가 없어요';
@@ -901,10 +878,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get inviteEnterTitle => '초대 코드를\n입력해 주세요';
-
-  @override
-  String get inviteEnterDescriptionFromLink =>
-      '링크로 받은 초대 코드예요. 맞으면 시작하기를 눌러 주세요';
 
   @override
   String get inviteEnterDescriptionManual =>
@@ -1119,8 +1092,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationFeedbackSheetBody => '알려 주셔서 고마워요';
 
   @override
-  String notificationFeedbackSentOn(int month, int day) {
-    return '$month월 $day일에 보낸 의견';
+  String notificationFeedbackSentOn(String date) {
+    return '$date에 보낸 의견';
   }
 
   @override
@@ -1177,7 +1150,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinChangeCreateTitle => '이 기기에서 쓸\n비밀암호를 정해 주세요';
 
   @override
-  String get pinChangeCreateDescription => '비밀암호는 기기마다 따로 정해요\n예전 기기와 같아도 괜찮아요';
+  String get pinChangeCreateDescription => '기기마다 따로 정해요';
 
   @override
   String get pinModeHint => '보호자모드로 변경할 때 사용하는 암호예요';
@@ -1190,9 +1163,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pinChangeConfirmTitle => '비밀암호를 한 번 더\n입력해 주세요';
-
-  @override
-  String get pinChangeConfirmHint => '이제 곧 비밀암호 변경이 끝나요';
 
   @override
   String get pinChangeHeaderTitle => '비밀암호 변경하기';
@@ -1228,7 +1198,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rewardWhyTitle => '보상이 왜 필요한가요?';
 
   @override
-  String get rewardWhyDescription => '일과를 마치면 좋은 일이 생긴다는 걸 알면 다음에도 해내고 싶어져요';
+  String get rewardWhyDescription => '마치면 좋은 일이 생겨야 또 하고 싶어요';
 
   @override
   String get rewardWhyJourneyTitle => '목표는 보상 없이도 스스로 하는 거예요';
@@ -1258,31 +1228,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rewardWhyStepRightAwayTitle => '끝나면 바로';
 
   @override
-  String get rewardWhyStepRightAwayBody => '약속한 일과를 마치자마자 줘요. 늦으면 왜 받는지 잊어요';
+  String get rewardWhyStepRightAwayBody => '늦으면 왜 받는지 잊어요';
 
   @override
   String get rewardWhyStepSmallTitle => '작게 자주';
 
   @override
-  String get rewardWhyStepSmallBody => '한 달 뒤 선물보다 오늘 줄 수 있는 작은 것이 잘 통해요';
+  String get rewardWhyStepSmallBody => '오늘 줄 수 있는 것이 좋아요';
 
   @override
   String get rewardWhyStepPraiseTitle => '점점 칭찬으로';
 
   @override
-  String get rewardWhyStepPraiseBody => '줄 때마다 칭찬도 함께 해요. 익숙해지면 보상을 조금씩 줄여요';
+  String get rewardWhyStepPraiseBody => '익숙해지면 보상은 줄여요';
 
   @override
-  String get rewardWhyOptionalNote => '정하지 않아도 일과는 만들 수 있어요';
+  String get rewardWhyOptionalNote => '안 정해도 괜찮아요';
 
   @override
   String get rewardWhyConfirm => '알겠어요';
 
   @override
   String get rewardHeadlineTitle => '일과가 끝나면\n어떤 보상을 줄까요?';
-
-  @override
-  String get rewardHeadlineBody => '일과를 완료하는 데 큰 동기가 될 거예요';
 
   @override
   String get rewardLater => '나중에 할게요';
@@ -1359,9 +1326,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get draftRoutinesEmptyTitle => '만들다 만 일과가 없어요';
 
   @override
-  String get draftRoutinesEmptyBody => '일과를 만들다 그만두면 여기에 남아요';
-
-  @override
   String get cardReviewDeleteConfirmTitle => '카드를 지울까요?';
 
   @override
@@ -1395,15 +1359,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardImageGeneratingLabel => '그림을 만들고 있어요';
 
   @override
-  String get cardImageNoCreditToast =>
-      '크레딧이 모자라 기본 그림을 넣었어요. 카드 고치기에서 AI 그림을 그릴 수 있어요';
+  String get cardImageNoCreditToast => '크레딧이 모자라 기본 그림을 넣었어요';
 
   @override
   String get cardImageUnavailableToast => '그림을 만들지 못해 기본 그림을 넣었어요';
 
   @override
-  String get cardImageMissingAfterCreateToast =>
-      '그림을 만들지 못한 카드는 기본 그림으로 넣었어요. 카드 고치기에서 AI 그림을 그릴 수 있어요';
+  String get cardImageMissingAfterCreateToast => '못 그린 카드는 기본 그림을 넣었어요';
 
   @override
   String get cardReviewReorderDone => '완료';
@@ -1559,7 +1521,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get feedbackFailedTitle => '의견을 보내지 못했어요';
 
   @override
-  String get feedbackFailedFallback => '적은 글은 그대로 있어요. 잠시 후 다시 보내 주세요';
+  String get feedbackFailedFallback => '글은 남아 있어요. 다시 보내 주세요';
 
   @override
   String get guardianSettingsLogout => '로그아웃';
@@ -1643,9 +1605,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardReviewEmptyTitle => '만들어진 카드가 없어요';
 
   @override
-  String get cardReviewEmptyBody => '일과를 처음부터 다시 만들어 주세요';
-
-  @override
   String get cardReviewEmptyAction => '다시 만들기';
 
   @override
@@ -1727,10 +1686,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardPhotoPermissionGalleryTitle => '사진을 볼 수 없어요';
 
   @override
-  String get cardPhotoPermissionCameraBody => '기기 설정에서 카메라를 켜면 사진을 찍을 수 있어요';
+  String get cardPhotoPermissionCameraBody => '기기 설정에서 카메라를 켜 주세요';
 
   @override
-  String get cardPhotoPermissionGalleryBody => '기기 설정에서 사진 접근을 켜면 고를 수 있어요';
+  String get cardPhotoPermissionGalleryBody => '기기 설정에서 사진을 허용해 주세요';
 
   @override
   String get cardPhotoSettingsFailedTitle => '설정을 열지 못했어요';
@@ -1786,7 +1745,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creditExhaustedMonth => '이번 달 크레딧을 모두 사용했어요';
 
   @override
-  String get creditExhaustedStillOk => '만든 일과 보기와 직접 고치기는 계속 할 수 있어요';
+  String get creditExhaustedStillOk => '만든 일과는 계속 쓸 수 있어요';
 
   @override
   String get creditInfoLabel => 'AI 크레딧 안내';
@@ -2118,9 +2077,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get modeSwitchBlockedTitle => '보호자 기기에서\n열어 주세요';
 
   @override
-  String get modeSwitchBlockedDescription => '이 기기에서는 보호자 화면을 열 수 없어요';
-
-  @override
   String get modeSwitchBlockedBack => '돌아가기';
 
   @override
@@ -2300,9 +2256,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creditHistoryEmptyTitle => '아직 사용한 크레딧이 없어요';
 
   @override
-  String get creditHistoryEmptyBody => '일과를 만들면 여기에 기록돼요';
-
-  @override
   String get creditHistoryLoadFailed => '사용 내역을 불러오지 못했어요';
 
   @override
@@ -2328,9 +2281,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reminderSheetTitle => '언제 알려 드릴까요?';
 
   @override
-  String get reminderSheetBody => '정한 시각에 이 기기로 알림이 와요';
-
-  @override
   String get reminderRepeatDaily => '매일 같은 시각에 알리기';
 
   @override
@@ -2352,8 +2302,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get reminderPermissionDeniedTitle => '알림이 꺼져 있어요';
 
   @override
-  String get reminderPermissionDeniedBody =>
-      '기기 설정에서 이룸 알림을 허용하면 일과 시간을 알려 드려요';
+  String get reminderPermissionDeniedBody => '기기 설정에서 알림을 켜 주세요';
 
   @override
   String get reminderFailedTitle => '알림을 맞추지 못했어요';
@@ -2622,8 +2571,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianNicknameSheetTitle => '닉네임 바꾸기';
 
   @override
-  String get guardianNicknameSheetDescription =>
-      '이야기를 쓸 때 보이는 닉네임이에요.\n닉네임은 7일에 한 번 바꿀 수 있어요';
+  String get guardianNicknameSheetDescription => '이야기에 보여요. 7일에 한 번 바꿔요';
 
   @override
   String get guardianNicknameSheetHint => '닉네임을 적어 주세요';
@@ -2654,9 +2602,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get routineLibraryEmptyTitle => '아직 만든 일과가 없어요';
-
-  @override
-  String get routineLibraryEmptyBody => '아래 새로 만들기를 눌러 첫 일과를 만들어 보세요';
 
   @override
   String get routineLibraryLoadFailedFallback => '일과를 불러오지 못했어요';
@@ -2756,8 +2701,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get onboardingExampleDescription =>
-      '고른 분류의 예시 일과를 넣어 둘게요.\n여러 개 골라도 돼요.';
+  String get onboardingExampleDescription => '예시 일과를 넣어 드려요';
 
   @override
   String get onboardingExampleSkip => '건너뛰기';
@@ -2991,10 +2935,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationSettingsGuideTitle => '설정에서 알림을 켜 주세요';
 
   @override
-  String get notificationSettingsGuideBody =>
-      '알림을 한 번 꺼 두면 기기 설정에서만 다시 켤 수 있어요';
-
-  @override
   String get notificationSettingsGuideStepOpen => '아래 설정 열기 버튼을 눌러요';
 
   @override
@@ -3032,9 +2972,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get updateSuggestionTitle => '새 버전이 나왔어요';
-
-  @override
-  String get updateSuggestionBody => '업데이트하면 고친 점과 새 기능을 바로 쓸 수 있어요';
 
   @override
   String get updateSuggestionLater => '나중에';
@@ -3217,7 +3154,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkImportSheetTitle => '일과로 가져오기';
 
   @override
-  String get talkImportSheetHint => '일과에 추가한 뒤 이룸이에게 맞게 고칠 수 있어요';
+  String get talkImportSheetHint => '가져온 뒤 고칠 수 있어요';
 
   @override
   String get talkImportElumiLabel => '이룸이';
@@ -3425,8 +3362,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkSharePickEmpty => '올릴 수 있는 일과가 없어요';
 
   @override
-  String get talkSharePickEmptyHint =>
-      '일과 관리에 있는 내 일과만 올릴 수 있어요. 이미 올렸거나 이야기에서 가져온 일과는 빠져요. 예시 일과는 제목이나 카드를 고치면 올릴 수 있어요.';
+  String get talkSharePickEmptyHint => '내가 만든 일과만 올릴 수 있어요';
 
   @override
   String get talkSharePickFailed => '일과를 불러오지 못했어요';
@@ -3497,8 +3433,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '링크를 받은 사람만 볼 수 있어요. 이야기에는 올라가지 않아요.\n보낸 뒤에도 일과 관리에서 링크를 끌 수 있어요';
 
   @override
-  String get talkLinkResendGuide =>
-      '이미 보낸 링크가 있어요. 처음 보낸 모습 그대로 같은 링크를 다시 보내요.\n바꾼 내용을 보내려면 링크를 끄고 다시 보내 주세요';
+  String get talkLinkResendGuide => '처음 보낸 모습 그대로 다시 보내요\n바꾸려면 링크를 끄고 다시 만들어요';
 
   @override
   String get talkLinkPhotoTitle => '사진을 어떻게 보낼까요?';
@@ -3547,7 +3482,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkCommentDeleteDone => '댓글을 지웠어요';
 
   @override
-  String get talkImportAgainHint => '이미 넣은 일과예요. 완료를 누르면 일과 관리에 하나 더 생겨요';
+  String get talkImportAgainHint => '이미 있어요. 하나 더 생겨요';
 
   @override
   String get talkShareDiscardTitle => '적은 내용을 지울까요?';
@@ -3559,7 +3494,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkShareDiscardAction => '지우기';
 
   @override
-  String get talkShareTitleRenameGuide => '고치면 일과 관리의 일과 이름도 함께 바뀌어요';
+  String get talkShareTitleRenameGuide => '일과 이름도 함께 바뀌어요';
 
   @override
   String get talkSharePickEmptyAction => '일과 관리로 가기';
@@ -3767,8 +3702,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardExportUpsellTitle => 'Pro면 원하는 모양으로 저장할 수 있어요';
 
   @override
-  String get cardExportUpsellBody =>
-      '일과 한 장, 오려 쓰는 카드, 한 장에 여러 장, 가로 용지, 디자인까지 골라요';
+  String get cardExportUpsellBody => '여러 장, 가로, 디자인을 골라요';
 
   @override
   String get modeSwitchToPurchase => '결제는 보호자만 할 수 있어요';
@@ -4216,9 +4150,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyReportEmptyTitle => '이 주에는 보낸 일과가 없어요';
 
   @override
-  String get weeklyReportEmptyBody => '일과를 보내면 이룸이가 마친 기록이 여기에 모여요';
-
-  @override
   String get weeklyReportNoCompletionThisWeekTitle => '이번 주는 아직 기록이 없어요';
 
   @override
@@ -4501,14 +4432,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineSchedulePaused => '반복 쉬는 중';
 
   @override
-  String get routineSchedulePausedNote =>
-      '지금은 반복을 쉬고 있어요. 정해 둔 요일과 시각은 남아 있어서 Pro를 쓰면 다시 돌아가요';
+  String get routineSchedulePausedNote => 'Pro를 쓰면 반복이 다시 켜져요';
 
   @override
   String get routineScheduleSheetTitle => '반복 정하기';
 
   @override
-  String get routineScheduleSheetBody => '고른 요일마다 이 일과가 오늘 일과로 가요';
+  String get routineScheduleSheetBody => '고른 요일마다 보내요';
 
   @override
   String get routineScheduleDaysLabel => '요일';
@@ -4527,7 +4457,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '이룸이 기기의 설정에서 이룸 알림을 켜 주세요';
 
   @override
-  String get routineScheduleElumiNoDevice => '이룸이 기기를 연결하면 그 시각에 알림이 가요';
+  String get routineScheduleElumiNoDevice => '기기를 연결하면 알림이 가요';
 
   @override
   String get routineScheduleSave => '저장하기';
@@ -4574,7 +4504,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyPlanEmptyTitle => '아직 요일을 정한 일과가 없어요';
 
   @override
-  String get weeklyPlanEmptyBody => '일과 관리에서 일과를 누르고 반복을 정해 보세요';
+  String get weeklyPlanEmptyBody => '일과에서 반복을 정해요';
 
   @override
   String get weeklyPlanLoadFailed => '주간 계획을 불러오지 못했어요';
@@ -4664,7 +4594,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get memoryHeroBody => '내가 고친 방식을 기억해서 다음 일과를 그렇게 만들어요. 나만 봐요';
+  String get memoryHeroBody => '고친 방식을 다음에도 써요. 나만 봐요';
 
   @override
   String get memoryStatApplied => '적용 중';
@@ -4852,7 +4782,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proOnlyFreeAlternative => '지금 쓰던 기능은 그대로 쓸 수 있어요';
 
   @override
-  String get proOnlyFreeAlternativeAiImage => '지금은 기본 그림이나 사진으로 카드를 만들 수 있어요';
+  String get proOnlyFreeAlternativeAiImage => '지금은 기본 그림이나 사진을 써요';
 
   @override
   String get proOnlyFreeAlternativeSchedule => '지금은 일과를 직접 보내면 돼요';
@@ -4867,16 +4797,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proOnlyFreeAlternativeCardExport => '지금은 기본 디자인으로 저장할 수 있어요';
 
   @override
-  String get proTeaserWeeklyReportBenefit => '한 주 동안 해낸 일과를 한 장으로 정리해 보낼 수 있어요';
+  String get proTeaserWeeklyReportBenefit => '해낸 일과를 모아 보내요';
 
   @override
-  String get proTeaserRoutineMemoryBenefit => '내가 고친 방식을 기억해 다음 일과를 더 알맞게 만들어요';
+  String get proTeaserRoutineMemoryBenefit => '고친 대로 다음 일과를 만들어요';
 
   @override
   String get proTeaserCardThemeBenefit => '카드를 여러 디자인으로 저장할 수 있어요';
 
   @override
-  String get proTeaserWeeklyPlanBenefit => '매일 아침 일과를 새로 보내지 않아도 돼요';
+  String get proTeaserWeeklyPlanBenefit => '아침마다 안 보내도 돼요';
 
   @override
   String get proTeaserSampleRoutineMorning => '아침 준비하기';
@@ -4998,10 +4928,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardFirstDrawSheetTitle => 'AI 그림을 그릴까요?';
 
   @override
-  String get cardRedrawSheetBody => '고치고 싶은 점을 적거나 골라 주세요. 비워 두면 그대로 다시 그려요';
-
-  @override
-  String get cardFirstDrawSheetBody => '원하는 점을 적거나 골라 주세요. 새 그림을 보고 고를 수 있어요';
+  String get cardRedrawSheetBody => '비워 두면 그대로 다시 그려요';
 
   @override
   String get cardRedrawRequestLabel => '고치고 싶은 점';
@@ -5051,8 +4978,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardCandidateSheetTitle => '어떤 그림으로 할까요?';
 
   @override
-  String get cardCandidateSheetBody =>
-      '고른 그림만 이룸이에게 보여요\n어느 그림을 골라도 쓴 크레딧은 돌아오지 않아요';
+  String get cardCandidateSheetBody => '쓴 크레딧은 돌아오지 않아요';
 
   @override
   String get cardCandidateCurrentLabel => '지금 그림';
@@ -5074,9 +5000,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get planHeroHeadline => '이룸이만을 위한 카드로 바뀌어요';
-
-  @override
-  String get planHeroSubline => '같은 일과도 Pro로 만들면 이렇게 달라져요';
 
   @override
   String get planHeroFreeTag => 'Free 이모지';
@@ -5165,7 +5088,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myPlanFreeBodyMonth => '매달 받는 크레딧으로 일과를 만들어요';
 
   @override
-  String get proTeaserWeeklyPlanTitle => '요일과 시각만 정해 두면 그날 일과가 준비돼요';
+  String get proTeaserWeeklyPlanTitle => '정한 요일에 일과가 준비돼요';
 
   @override
   String get proTeaserWeeklyReportTitle => '한 주를 한 장으로 받아 봐요';
@@ -5174,8 +5097,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proTeaserRoutineMemoryTitle => '이룸이에게 맞춘 방식을 기억해요';
 
   @override
-  String get proTeaserCardLayoutBenefit =>
-      '한 장에 여러 장, 가로 용지, 일과 한 장으로 저장할 수 있어요';
+  String get proTeaserCardLayoutBenefit => '여러 장, 가로 용지도 돼요';
 
   @override
   String get homeSuggestionDismissLabel => '괜찮아요';
@@ -5196,10 +5118,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeSuggestionTalkShareTitle => '이야기에 올려 볼까요?';
 
   @override
-  String homeSuggestionTalkShareBody(String routine, String batchim) {
-    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '을', 'other': '를'});
-    return '다른 보호자도 $routine$_temp0 가져다 쓸 수 있어요';
-  }
+  String get homeSuggestionTalkShareBody => '다른 보호자도 쓸 수 있어요';
 
   @override
   String get homeSuggestionTalkShareAction => '올리기';
@@ -5223,15 +5142,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardSplitSheetTitle => '이렇게 나눠 볼까요?';
 
   @override
-  String cardSplitSheetDescription(String title, int count) {
-    return '$title 카드를 작은 단계 $count개로 나눠 봤어요';
+  String cardSplitSheetDescription(int count) {
+    return '작은 단계 $count개로 나눴어요';
   }
 
   @override
-  String get cardSplitAlreadyShortDescription => '행동이 하나라서 더 나누지 않았어요';
-
-  @override
-  String get cardSplitDefaultPictureNote => '그림은 기본 그림으로 들어가요. 나중에 바꿀 수 있어요';
+  String get cardSplitDefaultPictureNote => '그림은 나중에 바꿀 수 있어요';
 
   @override
   String get cardSplitKeepButton => '그대로 두기';
@@ -5280,7 +5196,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get creditTopUpAdOff => '지금은 광고로 받을 수 없어요';
 
   @override
-  String get creditTopUpAdDailyLimit => '오늘은 다 받았어요. 내일 다시 볼 수 있어요';
+  String get creditTopUpAdDailyLimit => '내일 다시 받을 수 있어요';
 
   @override
   String creditTopUpAdDuration(int count) {
@@ -5309,10 +5225,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proFeatureMarkLabel => '자세히 보기';
 
   @override
-  String get proExplainAiImageStylesReason => '카드 글에 맞는 그림이라 이룸이가 더 쉽게 알아봐요';
+  String get proExplainAiImageStylesReason => '글에 맞는 그림이라 알아보기 쉬워요';
 
   @override
-  String get proExplainCardSplitReason => '어려운 행동을 작은 단계로 나눠 한 걸음씩 따라 할 수 있어요';
+  String get proExplainCardSplitReason => '어려운 행동을 한 걸음씩 해요';
 
   @override
   String get proExplainFreeImageRegenerateReason =>
@@ -5351,9 +5267,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lowCreditNoticeTitleEmpty => '크레딧을 다 썼어요';
-
-  @override
-  String get lowCreditNoticeBody => '광고를 보면 바로 더 받을 수 있어요';
 
   @override
   String get lowCreditNoticeAction => '광고 보고 받기';
@@ -5403,7 +5316,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get creditGuideKeepGoing => '시작한 일과는 크레딧이 모자라도 끝까지 만들어져요';
+  String get creditGuideKeepGoing => '시작한 일과는 끝까지 만들어요';
 
   @override
   String get creditGuideRefillWeek => '매주 월요일 0시에 다시 채워져요';
@@ -5495,10 +5408,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianSettingsAboutElum => '이룸은 이렇게 만들었어요';
 
   @override
-  String get notificationIntroTitle => '알림을 꼭 켜 주세요';
-
-  @override
-  String get notificationIntroBody => '켜 두면 이룸이 소식을 놓치지 않고 바로 알려 드려요';
+  String get notificationIntroTitle => '알림을 켜 주세요';
 
   @override
   String get notificationIntroRoutineDone => '이룸이가 일과를 마쳤을 때';
@@ -5516,10 +5426,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationIntroCreditRefilledMonth => '이번 달 크레딧이 다시 채워졌을 때';
 
   @override
-  String get homeAutoSendUpsellTitle => '⏰ 매일 같은 시각에 자동으로 보내 볼까요?';
+  String get homeAutoSendUpsellTitle => '⏰ 매일 자동으로 보낼까요?';
 
   @override
-  String get homeAutoSendUpsellBody => '요일과 시각을 정해 두면 그때 이룸이 기기로 보내 드려요';
+  String get homeAutoSendUpsellBody => '요일과 시각만 정해요';
 
   @override
   String get homeAutoSendUpsellAction => '자세히 보기';
@@ -5544,9 +5454,6 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '이는', 'other': '는'});
     return '$name$_temp0 어느 기기로\n쓰나요?';
   }
-
-  @override
-  String get onboardingDeviceUsageDescription => '나중에 설정에서 기기를 연결할 수도 있어요';
 
   @override
   String get onboardingDeviceUsageOtherWord => '다른 기기';
@@ -5582,7 +5489,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeNextStepMakeTitle => '첫 일과를 만들어 볼까요?';
 
   @override
-  String get homeNextStepMakeBody => '할 일을 적으면 행동 카드로 바꿔 드려요';
+  String get homeNextStepMakeBody => '적으면 행동 카드가 돼요';
 
   @override
   String get homeNextStepMakeAction => '일과 만들기';
@@ -5591,16 +5498,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeNextStepSendTitle => '만들던 일과가 있어요';
 
   @override
-  String get homeNextStepSendBody => '카드를 확인하고 저장하면 이룸이 기기로 가요';
+  String get homeNextStepSendBody => '확인하고 저장하면 보내져요';
 
   @override
   String get homeNextStepSendAction => '이어서 만들기';
 
   @override
   String get homeNextStepLinkTitle => '이룸이 기기도 연결해 볼까요?';
-
-  @override
-  String get homeNextStepLinkBody => '한 기기에서도 사용 가능해요';
 
   @override
   String get homeNextStepLinkDecline => '이 기기에서 쓸게요';
@@ -5668,10 +5572,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todayRoutineEmptyTodayTitle => '오늘 보낸 일과가 없어요';
 
   @override
-  String get todayRoutineEmptyTodayBody => '만들어 둔 일과를 일과 관리에서 바로 보낼 수 있어요';
-
-  @override
-  String get notificationEmptyBody => '이룸이가 일과를 끝내면 여기로 알려 드려요';
+  String get notificationEmptyBody => '일과가 끝나면 알려 드려요';
 
   @override
   String get notificationEmptyOpenSettings => '알림 설정';
@@ -5785,7 +5686,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockScreenElumiIntroTitle => '일과 시간에 화면을 켜면 지금 할 카드 한 장을 크게 보여 줘요';
 
   @override
-  String get lockScreenIntroNoAdsNote => '잠금화면에는 광고와 결제가 나오지 않아요. 언제든 끌 수 있어요';
+  String get lockScreenIntroNoAdsNote => '광고 없이 보여요. 언제든 꺼요';
 
   @override
   String get lockScreenIntervalTitle => '얼마나 자주 보여 줄까요';
@@ -5818,8 +5719,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockScreenPermissionOverlayTitle => '다른 앱 위에 표시';
 
   @override
-  String get lockScreenPermissionOverlayReason =>
-      '목록에서 이룸을 눌러 허용해 주세요. 잠금화면 위에 카드를 띄울 때 필요해요';
+  String get lockScreenPermissionOverlayReason => '목록에서 이룸을 눌러 허용해 주세요';
 
   @override
   String get lockScreenPermissionNotificationTitle => '알림 허용';
@@ -5946,13 +5846,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineSentViewOnElumiScreen => '이룸이 화면에서 보기';
 
   @override
-  String homeNextStepFirstTryTitle(String name, String batchim) {
-    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '이', 'other': '가'});
-    return '아직 $name$_temp0 카드를 안 해 봤어요';
-  }
-
-  @override
-  String get homeNextStepFirstTryBody => '이룸이 화면을 열어 첫 카드를 함께 해 봐요';
+  String get homeNextStepFirstTryTitle => '첫 카드를 함께 해 볼까요?';
 
   @override
   String get homeNextStepFirstTryOpenElumi => '이룸이 화면 열기';
@@ -6004,8 +5898,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiInfoSwitchToThis => '이 이룸이로 바꾸기';
 
   @override
-  String get elumiInfoCareOnlyActiveFooter =>
-      '기기 연결, 함께하는 사람, AI 메모리는 지금 보는 이룸이만 바꿀 수 있어요';
+  String get elumiInfoCareOnlyActiveFooter => '지금 보는 이룸이만 바꿀 수 있어요';
 
   @override
   String get creditPurchaseReason => '꾸러미를 사서 받았어요';
@@ -6082,7 +5975,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianNicknameEmptyHint => '새 닉네임을 적어 주세요';
 
   @override
-  String get guardianNicknameUnchangedHint => '지금 닉네임과 같아요. 바꿀 닉네임을 적어 주세요';
+  String get guardianNicknameUnchangedHint => '지금 닉네임과 같아요';
 
   @override
   String cardSheetFieldCounter(int count, int max) {
@@ -6110,8 +6003,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardAddPictureLater => '나중에';
 
   @override
-  String get cardAddPicturePhotoNote => '카드를 추가하면 바로 사진을 고를 수 있어요';
+  String get cardAddPicturePhotoNote => '추가하면 사진을 고를 수 있어요';
 
   @override
-  String get cardAddPictureLaterNote => '고치기에서 언제든 그림을 넣을 수 있어요';
+  String get cardAddPictureLaterNote => '나중에 넣어도 돼요';
 }

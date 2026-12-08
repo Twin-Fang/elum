@@ -8,7 +8,9 @@ import '../layout/app_text_scale.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pop_in.dart';
 import 'app_reveal.dart';
+import 'elum_back_button.dart';
 import 'elum_scaffold.dart';
+import 'kept_text.dart';
 
 /// 화면 상단 제목 블록 — 온보딩 6개 화면이 동일한 리듬을 공유한다. (선택) 제목 옆 3D 그림 · 들어올 때 차례로 떠오름
 ///
@@ -72,7 +74,7 @@ class ElumHeader extends StatelessWidget {
   static const _titleY = 131.0;
 
   /// 뒤로가기 하단 (y=79 + 40). 뼈대 밖에서 쓸 때의 폴백값이다.
-  static const _backBoxBottom = 119.0;
+  static const _backBoxBottom = ElumScaffold.backBoxTop + ElumBackButton.boxSize;
 
   /// 제목 하단(199) → 설명(211)
   static const _titleToDescription = 12.0;
@@ -86,7 +88,7 @@ class ElumHeader extends StatelessWidget {
         ElumScaffoldTopScope.maybeOf(context) ??
         (hasBackButton ? _backBoxBottom : 0.0);
 
-    // 뒤로가기가 있으면 뼈대가 119까지 소비했다 → 남은 간격은 131-119=12.
+    // 뒤로가기가 있으면 뼈대가 111까지 씀 > 남은 간격 20
     // 없으면 화면 최상단부터이므로 SafeArea를 뺀 만큼 띄운다.
     final y = titleY ?? _titleY;
     final topGap = consumedTop > 0
@@ -123,16 +125,25 @@ class ElumHeader extends StatelessWidget {
     Widget revealed(int index, Widget child) =>
         shouldRevealOnEnter ? AppReveal(index: index, child: child) : child;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(height: topGap),
-        revealed(0, titleRow),
-        if (description != null) ...[
-          SizedBox(height: _titleToDescription.h),
-          revealed(1, _description(context)),
+    // 제목 선(판 바깥선)까지 뼈대 여백에서 모자란 만큼
+    final consumedHorizontal = ElumScaffoldTopScope.horizontalOf(context);
+    final sideInset = consumedHorizontal == null
+        ? 0.0
+        : (context.space.screenH - consumedHorizontal).clamp(0.0, context.space.screenH);
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: sideInset.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: topGap),
+          revealed(0, titleRow),
+          if (description != null) ...[
+            SizedBox(height: _titleToDescription.h),
+            revealed(1, _description(context)),
+          ],
         ],
-      ],
+      ),
     );
   }
 
@@ -145,24 +156,31 @@ class ElumHeader extends StatelessWidget {
     );
     final text = description!;
     final at = marked == null ? -1 : text.indexOf(marked);
-    if (marked == null || at < 0) return Text(text, style: style);
+    if (marked == null || at < 0) return KeptText(text, style: style);
 
+    // 어절 단위 줄바꿈: 조각 경계도 붙어 있으면 한 어절로 본다 (밑줄 앞뒤 조사). 낭독기에는 원문
+    final keptParts = keepWordsParts([
+      text.substring(0, at),
+      marked,
+      text.substring(at + marked.length),
+    ], locale: context.appLocale);
     return Text.rich(
       TextSpan(
         style: style,
         children: [
-          TextSpan(text: text.substring(0, at)),
+          TextSpan(text: keptParts[0]),
           TextSpan(
-            text: marked,
+            text: keptParts[1],
             // 밑줄도 글자와 같은 연한 회색이다 (시안 1274:7909)
             style: TextStyle(
               decoration: TextDecoration.underline,
               decorationColor: context.colors.textSecondary,
             ),
           ),
-          TextSpan(text: text.substring(at + marked.length)),
+          TextSpan(text: keptParts[2]),
         ],
       ),
+      semanticsLabel: text,
     );
   }
 }

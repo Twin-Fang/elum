@@ -90,11 +90,6 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
   /// 성공 팝업을 두 번 띄우지 않는다. 폴링이 한 박자 늦게 또 돌 수 있다.
   bool _celebrated = false;
 
-  /// 설정 진입 시안(`1027:4617`)의 뒤로가기 y와 제목 y.
-  /// 설정 묶음은 전부 67/147 이다 — 온보딩 계열(79/131)과 12·16씩 다르다.
-  static const _settingsBackTop = ElumScaffold.settingsBackTop;
-  static const _settingsTitleY = 147.0;
-
   /// 온보딩 시안의 `링크로 보내기`(y=593~659)와 `시작하기`(y=675) 사이 (Figma 1532:6801).
   static const _onboardingButtonGap = 16.0;
 
@@ -264,7 +259,6 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
     return ElumScaffold(
       onBack: context.popOrHome,
       title: fromSettings ? context.l10n.linkCodeSettingsTitle : null,
-      backTop: fromSettings ? _settingsBackTop : null,
       // 온보딩 시안은 연결되기 전에도 버튼을 **보여주되 누를 수 없게** 둔다
       // (732:5334): 다음 할 일을 알려주는 이정표라 자리를 비우지 않는다.
       // 설정 시안(`1532:6671`)은 `링크로 보내기` 하나가 하단 버튼이다.
@@ -309,7 +303,7 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
               hasBackButton: true,
               // 설정 시안은 제목이 147에서 시작한다 — 뒤로가기 줄에 제목이 함께
               // 서면서 머리가 107에서 끝나기 때문이다.
-              titleY: fromSettings ? _settingsTitleY : null,
+              titleY: fromSettings ? ElumScaffold.subPageTitleY : null,
               title: context.l10n.linkCodeAskTitle(_elumiName, batchimOf(_elumiName)),
               // 코드를 한 번도 못 받았으면 설명은 그대로 두고 아래 코드 자리에 실패 + 다시 시도 (막다른 길 없게)
               // 받아 둔 코드가 있는데 새로 받기만 실패했으면 설명 자리에 이유 (서버 문구가 기본 문구를 이김)

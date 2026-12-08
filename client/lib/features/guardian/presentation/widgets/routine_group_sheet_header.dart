@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../domain/routine_group.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 
 /// 묶음 시트 머리 (시트 제목 결 1759:9649): 이름 700/20 왼쪽 x=24(그 자리에서 고침) · 편집/완료 · ✕ > 일과 N개
 class RoutineGroupSheetHeader extends StatelessWidget {
@@ -32,7 +32,6 @@ class RoutineGroupSheetHeader extends StatelessWidget {
   /// 제목이 본문보다 더 들어가는 폭 (24 - 16) · 제목 > 개수 · ✕ 한 변
   static const _textInset = 8.0;
   static const _titleToCount = 4.0;
-  static const _closeIconSize = 24.0;
 
   @override
   Widget build(BuildContext context) {
@@ -93,23 +92,11 @@ class RoutineGroupSheetHeader extends StatelessWidget {
             ),
           ),
           // ✕ 닫기
-          AppPressable(
-            onTap: () => Navigator.of(context).pop(),
-            scaleDown: AppPressable.scaleIcon,
+          ElumCircleIconButton(
+            iconAsset: AppAssets.iconClose,
+            iconSize: 30,
             semanticLabel: l10n.commonClose,
-            child: Padding(
-              padding: EdgeInsets.all(space.xs.w),
-              child: SvgPicture.asset(
-                AppAssets.iconClose,
-                width: _closeIconSize.w,
-                height: _closeIconSize.w,
-                excludeFromSemantics: true,
-                colorFilter: ColorFilter.mode(
-                  colors.settingsGroupLabel,
-                  BlendMode.srcIn,
-                ),
-              ),
-            ),
+            onTap: () => Navigator.of(context).pop(),
           ),
         ],
       ),

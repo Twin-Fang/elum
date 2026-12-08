@@ -129,7 +129,7 @@ class ElumErrorView extends StatelessWidget {
               Text(
                 description!,
                 textAlign: TextAlign.center,
-                style: typo.promptBody.copyWith(color: colors.promptMuted),
+                style: typo.promptBody.copyWith(color: colors.textSecondary),
               ),
             // 다시 시도 버튼 > 에러 코드 줄 (링크 글에 코드를 섞지 않음, #1171)
             if (onRetry != null) ...[

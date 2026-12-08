@@ -5,6 +5,7 @@ import '../../../../core/assets/app_assets.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_error_code_text.dart';
 import '../../../../core/widgets/elum_state_body.dart';
+import '../../../../core/widgets/kept_text.dart';
 
 /// 일과 만들기 로딩이 실패했을 때의 본문: 그림, 제목, 설명, 에러 코드를 가운데 한 묶음으로
 /// 버튼은 여기 두지 않는다 (흐름 화면 공통 스캐폴드의 하단 고정 CTA가 맡는다)
@@ -43,16 +44,16 @@ class RoutineFailureBody extends StatelessWidget {
               fit: BoxFit.contain,
             ),
             SizedBox(height: space.lg),
-            Text(
+            KeptText(
               message,
               textAlign: TextAlign.center,
               style: typo.promptTitle.copyWith(color: colors.textPrimary),
             ),
             SizedBox(height: space.sm),
-            Text(
+            KeptText(
               description,
               textAlign: TextAlign.center,
-              style: typo.promptBody.copyWith(color: colors.promptMuted),
+              style: typo.promptBody.copyWith(color: colors.textSecondary),
             ),
             // 에러 코드: 앱 공통 작은 회색 한 줄
             if (errorCode case final errorCode?) ...[

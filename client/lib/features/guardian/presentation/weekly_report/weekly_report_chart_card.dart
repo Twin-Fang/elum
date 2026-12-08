@@ -20,7 +20,7 @@ class WeeklyReportChartCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(context.space.cardRadius.r),
       ),
       child: Padding(
-        padding: EdgeInsets.all(context.space.md.w),
+        padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w, vertical: context.space.md.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

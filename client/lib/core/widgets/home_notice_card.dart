@@ -3,10 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../assets/app_assets.dart';
-import '../haptics/tap_haptics.dart';
 import '../theme/app_motion.dart';
 import '../theme/theme_context_ext.dart';
-import 'app_pressable.dart';
+import 'elum_close_button.dart';
 import 'elum_dialog.dart';
 import 'elum_row_card.dart';
 import 'kept_text.dart';
@@ -17,7 +16,7 @@ class HomeNoticeCard extends StatelessWidget {
   const HomeNoticeCard({
     super.key,
     required this.title,
-    required this.body,
+    this.body,
     required this.actionLabel,
     required this.onAction,
     required this.onDismiss,
@@ -28,7 +27,7 @@ class HomeNoticeCard extends StatelessWidget {
 
   /// 제목 (앞에 이모지 1개까지, 문구에 포함)
   final String title;
-  final String body;
+  final String? body;
   final String actionLabel;
 
   /// 왼쪽 타일 그림 (종류마다 다름)
@@ -55,9 +54,7 @@ class HomeNoticeCard extends StatelessWidget {
   /// 제목 > 설명 간격
   static const _titleToBody = 4.0;
 
-  /// 닫기 x: 보이는 크기 10, 누름 영역 36 (카드 오른쪽 위 모서리). 글은 x 자리만큼 비켜 둠
-  static const _closeIconSize = 10.0;
-  static const _closeTapSize = 36.0;
+  /// 닫기 x 자리(카드 오른쪽 위 44 칸): 글은 x 보다 안쪽으로 비켜 둠
   static const _closeTextGap = 20.0;
 
   @override
@@ -90,8 +87,10 @@ class HomeNoticeCard extends StatelessWidget {
                             title,
                             style: typo.creditTitle.copyWith(color: colors.textPrimary, fontWeight: FontWeight.w700),
                           ),
-                          SizedBox(height: _titleToBody.h),
-                          KeptText(body, style: typo.creditBody.copyWith(color: colors.textSecondary)),
+                          if (body case final body?) ...[
+                            SizedBox(height: _titleToBody.h),
+                            KeptText(body, style: typo.creditBody.copyWith(color: colors.textSecondary)),
+                          ],
                         ],
                       ),
                     ),
@@ -114,28 +113,7 @@ class HomeNoticeCard extends StatelessWidget {
             ),
           ),
         ),
-        Positioned(
-          top: 0,
-          right: 0,
-          child: AppPressable(
-            onTap: withTapHaptic(onDismiss),
-            scaleDown: AppPressable.scaleIcon,
-            semanticLabel: dismissLabel,
-            child: SizedBox(
-              width: _closeTapSize.w,
-              height: _closeTapSize.w,
-              child: Center(
-                child: SvgPicture.asset(
-                  AppAssets.iconClose,
-                  width: _closeIconSize.w,
-                  height: _closeIconSize.w,
-                  excludeFromSemantics: true,
-                  colorFilter: ColorFilter.mode(colors.textSecondary, BlendMode.srcIn),
-                ),
-              ),
-            ),
-          ),
-        ),
+        Positioned(top: 0, right: 0, child: ElumCloseButton(onTap: onDismiss, semanticLabel: dismissLabel)),
       ],
     );
   }

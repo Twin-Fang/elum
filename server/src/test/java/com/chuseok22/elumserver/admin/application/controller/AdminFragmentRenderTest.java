@@ -19,8 +19,10 @@ import com.chuseok22.elumserver.admin.application.list.AdminListQuery;
 import com.chuseok22.elumserver.admin.application.list.AdminListRow;
 import com.chuseok22.elumserver.admin.application.list.AdminMemberList;
 import com.chuseok22.elumserver.admin.application.list.AdminRoutineList;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.license.core.PlanType;
 import com.chuseok22.elumserver.license.core.SubscriptionHistoryAction;
+import com.chuseok22.elumserver.license.core.SubscriptionSource;
 import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
 import com.chuseok22.elumserver.license.infrastructure.entity.SubscriptionHistory;
 import com.chuseok22.elumserver.member.infrastructure.entity.Member;
@@ -209,16 +211,16 @@ class AdminFragmentRenderTest {
     member.setId("m1");
     member.setUsername("parent1");
     member.setStatus(MemberStatus.ACTIVE);
-    Subscription subscription = new Subscription();
-    subscription.setPlan(plan);
-    subscription.setExpiresAt(plan == PlanType.PRO ? LocalDateTime.of(2026, 12, 1, 0, 0) : null);
+    AppliedPlan appliedPlan = plan == PlanType.PRO
+      ? AppliedPlan.pro(SubscriptionSource.MANUAL, LocalDateTime.of(2099, 12, 1, 0, 0))
+      : AppliedPlan.FREE;
     SubscriptionHistory change = null;
     if (changedAt != null) {
       change = new SubscriptionHistory();
       change.setChangedAt(changedAt);
       change.setChangedBy(changedBy);
     }
-    return AdminMemberResponse.of(member, null, 2, null, null, subscription, change);
+    return AdminMemberResponse.of(member, null, 2, null, null, appliedPlan, change);
   }
 
   @Test
@@ -237,10 +239,13 @@ class AdminFragmentRenderTest {
 
     String html = engine.process("admin/members", contextWith(model));
 
-    assertThat(html).contains("요금제").contains("프로 (~2026-12-01 00:00)").contains("2026-10-18 09:05 · admin1");
+    assertThat(html).contains("요금제").contains("프로 · 관리자 발급 (~2099-12-01 00:00)").contains("2026-10-18 09:05 · admin1");
+    // 적용 요금제의 출처는 색 배지 (관리자 발급 info), 무료는 글자 그대로
+    assertThat(html).contains("badge-info");
     assertThat(html).contains("변경 이력 없음");
     // 요금제 필터 칩: 선택된 PRO 는 활성이고 전체 칩은 필터를 해제한다
-    assertThat(html).contains("aria-label=\"요금제\"").contains("plan=PRO");
+    // 필터는 구독 행 기준이라 이름으로 구분한다 (표의 요금제 열은 선물·체험까지 합친 적용 요금제)
+    assertThat(html).contains("aria-label=\"구독 요금제\"").contains("plan=PRO").contains("구독 중 Pro");
     // 요금제 열 헤더는 정렬 링크 (현재 내림차순이라 다음은 오름차순)
     assertThat(html).contains("요금제 ▼").contains("sort=plan,asc");
   }
@@ -262,10 +267,12 @@ class AdminFragmentRenderTest {
 
     String html = engine.process("admin/member-detail", contextWith(Map.of("member",
       AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(),
-        AdminSubscriptionSummary.from(proSubscription), history, null))));
+        AdminSubscriptionSummary.from(proSubscription), AppliedPlan.pro(SubscriptionSource.MANUAL, null), history, null))));
 
     assertThat(html).contains("data-grant-pro-form").contains("name=\"reason\"").doesNotContain("name=\"memo\"");
     assertThat(html).contains("data-revoke-pro-form");
+    // 머리 배지: 적용 요금제 + 출처
+    assertThat(html).contains("data-applied-plan").contains("data-applied-plan-source").contains("관리자 발급");
     assertThat(html).contains("data-plan-history").contains("무료 → 프로").contains("프로 → 무료")
       .contains("30일 (~2026-11-17 09:05)").contains("admin2").contains("기간 오입력");
     assertThat(html).as("사유는 이스케이프된다").contains("베타 &lt;테스터&gt;").doesNotContain("<테스터>");
@@ -274,9 +281,51 @@ class AdminFragmentRenderTest {
 
     String freeHtml = engine.process("admin/member-detail", contextWith(Map.of("member",
       AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(),
-        AdminSubscriptionSummary.none(), List.of(), null))));
+        AdminSubscriptionSummary.none(), AppliedPlan.FREE, List.of(), null))));
     assertThat(freeHtml).doesNotContain("data-revoke-pro-form").contains("아직 요금제를 바꾼 기록이 없어요")
       .contains("변경 이력 없음");
+  }
+
+  @Test
+  @DisplayName("회원 상세: 구독 행 없이 선물로 Pro 인 회원은 머리에 프로 + 출처 배지가 나오고 Free 라고 말하지 않는다 (#1626)")
+  void memberDetail_showsGiftProWithSourceBadge() {
+    Member member = new Member();
+    member.setId("m1");
+    member.setUsername("parent1");
+    member.setStatus(MemberStatus.ACTIVE);
+
+    String html = engine.process("admin/member-detail", contextWith(Map.of("member",
+      AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(), AdminSubscriptionSummary.none(),
+        AppliedPlan.pro(SubscriptionSource.PRO_GIFT, LocalDateTime.of(2099, 12, 31, 0, 0)), List.of(), null))));
+
+    assertThat(html).containsPattern("data-applied-plan[^>]*>프로<").contains("기존 가입자 Pro 선물").contains("badge-warning");
+    assertThat(html).doesNotContain("지금은 Free로 동작");
+    // 회수 폼은 구독 행 기준이라 구독 Pro 가 아니면 나오지 않는다
+    assertThat(html).doesNotContain("data-revoke-pro-form");
+  }
+
+  @Test
+  @DisplayName("회원 상세: 만료된 관리자 Pro 라도 선물로 계속 Pro 면 '선물·체험으로 Pro 동작'을, 정말 Free 면 'Free로 동작'을 보인다 (#1626)")
+  void memberDetail_expiredSubscriptionNoteFollowsAppliedPlan() {
+    Member member = new Member();
+    member.setId("m1");
+    member.setUsername("parent1");
+    member.setStatus(MemberStatus.ACTIVE);
+    Subscription expiredManualPro = new Subscription();
+    expiredManualPro.setPlan(PlanType.PRO);
+    expiredManualPro.setSource(SubscriptionSource.MANUAL);
+    expiredManualPro.setExpiresAt(LocalDateTime.of(2020, 1, 1, 0, 0));
+    AdminSubscriptionSummary expiredSummary = AdminSubscriptionSummary.from(expiredManualPro);
+
+    String giftHtml = engine.process("admin/member-detail", contextWith(Map.of("member",
+      AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(), expiredSummary,
+        AppliedPlan.pro(SubscriptionSource.PRO_GIFT, LocalDateTime.of(2099, 12, 31, 0, 0)), List.of(), null))));
+    assertThat(giftHtml).contains("구독 기간 지남 — 선물·체험으로 Pro 동작").doesNotContain("지금은 Free로 동작");
+
+    String freeHtml = engine.process("admin/member-detail", contextWith(Map.of("member",
+      AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(), expiredSummary,
+        AppliedPlan.FREE, List.of(), null))));
+    assertThat(freeHtml).contains("기간 지남 — 지금은 Free로 동작").doesNotContain("선물·체험으로 Pro 동작");
   }
 
   @Test
@@ -287,7 +336,7 @@ class AdminFragmentRenderTest {
     member.setUsername("parent1");
     member.setStatus(MemberStatus.ACTIVE);
     AdminMemberDetailResponse detail = AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(),
-      AdminSubscriptionSummary.none(), List.of(), null);
+      AdminSubscriptionSummary.none(), AppliedPlan.FREE, List.of(), null);
 
     String loadedHtml = engine.process("admin/member-detail", contextWith(Map.of("member", detail,
       "creditSummary", new AdminMemberCreditSummary(false, true, 1234, 300, 50, 120, true, CreditPeriodUnit.WEEK))));
@@ -309,7 +358,7 @@ class AdminFragmentRenderTest {
     member.setStatus(MemberStatus.ACTIVE);
     String activeHtml = engine.process("admin/member-detail", contextWith(Map.of("member",
       AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(),
-        AdminSubscriptionSummary.none(), List.of(), null))));
+        AdminSubscriptionSummary.none(), AppliedPlan.FREE, List.of(), null))));
 
     // 확인창 조각은 레이아웃이 한 번만 넣는다 (두 번이면 스크립트가 다른 dialog 를 붙잡는다)
     assertThat(activeHtml.split("<dialog", -1)).hasSize(2);
@@ -322,7 +371,7 @@ class AdminFragmentRenderTest {
     member.setStatus(MemberStatus.WITHDRAWN);
     String withdrawnHtml = engine.process("admin/member-detail", contextWith(Map.of("member",
       AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(),
-        AdminSubscriptionSummary.none(), List.of(), null))));
+        AdminSubscriptionSummary.none(), AppliedPlan.FREE, List.of(), null))));
     assertThat(withdrawnHtml).containsPattern("/purge\"[^>]*data-confirm-typed-name=\"parent1\"");
   }
 }

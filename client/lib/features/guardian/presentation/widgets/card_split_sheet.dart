@@ -14,6 +14,7 @@ import '../../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../subscription/application/plan_paywall_entry.dart';
 import '../../application/card_split_controller.dart';
 import '../../domain/card_split.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 화면 오류 코드 (서버 코드가 없을 때)
 const cardSplitErrorCode = 'E-CARD-SPLIT';
@@ -165,7 +166,7 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
     final space = context.space;
     return ElumSheetFrame(
       title: l10n.cardSplitSheetTitle,
-      description: l10n.cardSplitSheetDescription(widget.originalTitle, _drafts.length),
+      description: l10n.cardSplitSheetDescription(_drafts.length),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -209,14 +210,13 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
   }
 
   /// 목록 판 모서리 (줄 카드와 같은 20)
-  static const _listRadius = 20.0;
+  static const _listRadius = AppSpacing.standardCardRadius;
 
   /// `그대로 두기` 가 한 줄에 들어가게 넓힘
   static const _cancelButtonWidth = 120.0;
 
   Widget _alreadyShortFrame(BuildContext context) => ElumSheetFrame(
     title: context.l10n.cardSplitAlreadyShort,
-    description: context.l10n.cardSplitAlreadyShortDescription,
     child: ElumButton(label: context.l10n.commonConfirm, onPressed: () => Navigator.of(context).pop()),
   );
 

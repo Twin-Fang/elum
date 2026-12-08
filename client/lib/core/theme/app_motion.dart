@@ -84,6 +84,24 @@ abstract final class AppMotion {
   /// 누르는 순간 끝나 아무것도 막지 않는다. 나머지 아이콘은 앞쪽 0.66 안에서 멎는다.
   static const tabIconSelect = Duration(milliseconds: 1000);
 
+  /// 기다림 화면의 루미가 나왔다 > 흔들고 > 들어간 뒤 쉬는 한 바퀴 (LumiPeek, 반복).
+  ///
+  /// [emphasis](500)를 넘긴다. 네 구간(나옴 · 흔들기 · 들어감 · 쉼)이 한 호흡으로 읽혀야 하고,
+  /// 기다리는 화면에서 아무것도 막지 않는다. 동작 줄이기면 반복하지 않는다.
+  static const lumiPeekCycle = Duration(milliseconds: 5200);
+
+  /// 로그인 장면이 아주 느리게 상하로 떠다니는 한 주기 (반복, 동작 줄이기면 멈춤).
+  ///
+  /// [float](2400)보다 느리다. 장면 전체가 움직여서 빠르면 어지럽고, 정지 화면이 아니게만 보이면 된다.
+  /// [emphasis](500) 상한 밖: 아무것도 막지 않는 배경 반복이다.
+  static const loginSceneFloat = Duration(milliseconds: 3600);
+
+  /// 카드 순서 변경에서 이웃 사이 틈이 벌어지고 닫히는 시간 ([decelerate] 와 함께)
+  static const reorderGap = Duration(milliseconds: 220);
+
+  /// 보관함 정리 모드에서 칸이 한 번 기울어지는 시간 (왕복의 절반, 반복, 동작 줄이기면 멈춤)
+  static const arrangeJiggleHalfPeriod = Duration(milliseconds: 260);
+
   // --- Curve ---
 
   /// 일반 상태 변화
@@ -103,11 +121,23 @@ abstract final class AppMotion {
   /// [springOut] 은 잔진동이 길어 등장에 쓰면 흔들려 보인다. 이 곡선은 한 번만 넘는다.
   static const springPop = Cubic(0.34, 1.56, 0.64, 1);
 
+  /// 끝을 살짝 넘었다 돌아오는 등장 (코치 시범의 묶음 칸 · 루미가 나올 때)
+  static const overshootOut = Curves.easeOutBack;
+
+  /// 점점 빨라지며 빠져나감 (루미가 들어갈 때)
+  static const accelerate = Curves.easeInCubic;
+
+  /// 사라짐 (바뀌는 안내 문구가 빠질 때)
+  static const exit = Curves.easeIn;
+
   // --- stagger ---
 
   /// 리스트 아이템이 순차 등장하는 간격.
   /// 동시에 팍 뜨지 않게 `index * staggerDelayMs`로 지연을 준다.
   static const staggerDelayMs = 30;
+
+  /// [staggerDelayMs] 의 Duration 형 (칸 수를 곱해 씀: `AppMotion.listStagger * 2`)
+  static const listStagger = Duration(milliseconds: staggerDelayMs);
 
   /// 장면 연출(시작 화면 등)에서 요소 그룹이 순차 등장하는 간격.
   ///
@@ -147,8 +177,19 @@ abstract final class AppMotion {
   /// 톡 튀어나오는 등장 시작 크기 (AppPopIn: 0.7 > 1)
   static const popInStartScale = 0.7;
 
-  /// 누름 축소 비율 (버튼). AppPressable.scaleButton 원본
-  static const pressScale = 0.97;
+  /// 누름 축소 비율: 버튼 · 판(카드·줄) · 원형 아이콘. AppPressable.scale* 원본
+  static const pressScale = 0.96;
+  static const pressScaleCard = 0.98;
+  static const pressScaleIcon = 0.88;
+
+  /// 동작 줄이기일 때 누른 동안의 투명도 (크기 대신 밝기로만 반응)
+  static const pressedOpacityWhenReducedMotion = 0.7;
+
+  /// 바닥 시트가 올라오는 시간
+  static const sheet = Duration(milliseconds: 350);
+
+  /// 가운데 팝업이 커지며 나타나는 시작 크기 (0.94 > 1, [springPop])
+  static const dialogStartScale = 0.94;
 
   /// 보상 축하(AppCelebration) 전체: 그림 튐 > 빛 쓸기 > 이유 한 줄 > 게이지 차오름
   ///

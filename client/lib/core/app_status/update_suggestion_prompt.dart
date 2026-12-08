@@ -121,7 +121,7 @@ class _UpdateSuggestionCard extends StatelessWidget {
   }
 }
 
-/// 제목 + 설명 (폰은 가운데, 태블릿은 왼쪽 정렬)
+/// 제목 (폰은 가운데, 태블릿은 왼쪽 정렬)
 class _UpdateSuggestionText extends StatelessWidget {
   const _UpdateSuggestionText({required this.textAlign});
 
@@ -143,12 +143,6 @@ class _UpdateSuggestionText extends StatelessWidget {
           l10n.updateSuggestionTitle,
           textAlign: textAlign,
           style: typo.sheetTitle.copyWith(color: colors.sheetTitleText),
-        ),
-        SizedBox(height: 8.h),
-        Text(
-          l10n.updateSuggestionBody,
-          textAlign: textAlign,
-          style: typo.sheetDescription.copyWith(color: colors.sheetTitleText),
         ),
       ],
     );

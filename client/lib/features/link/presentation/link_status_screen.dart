@@ -160,20 +160,16 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: _listTopGap.h),
+          SizedBox(height: ElumScaffold.topBarToContent.h),
           for (final (index, device) in devices.indexed) ...[
             LinkDeviceGroup(
               device: device,
               // 여러 대면 이름 모르는 기기에 번호를 붙여 구분
               fallbackTitle: isMany ? l10n.linkDeviceNumbered(index + 1) : null,
-              // 끊으면 어떻게 되는지 — 마지막 카드 아래 한 번만 (명세 §8-5)
-              footer: index == devices.length - 1
-                  ? l10n.linkStatusRevokeHint
-                  : null,
               onDisconnect: busy ? null : () => _confirmAndRevoke(device),
               isLoading: isBusy(device.linkId),
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.cardGap.h),
           ],
           // 연결된 기기가 있어도 태블릿 등을 더 붙일 수 있다. 돌아오면 이 화면이 그대로 남는다.
           SettingsGroup(
@@ -184,7 +180,7 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
               ),
             ],
           ),
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: context.space.cardGap.h),
         ],
       ),
     );
@@ -197,7 +193,7 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(height: _listTopGap.h),
+        SizedBox(height: ElumScaffold.topBarToContent.h),
         Container(
           constraints: BoxConstraints(minHeight: _emptyTileHeight.h),
           padding: EdgeInsets.symmetric(horizontal: SettingsTile.cardPadLeft.w),
@@ -213,7 +209,7 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
             ),
           ),
         ),
-        SizedBox(height: _groupGap.h),
+        SizedBox(height: context.space.cardGap.h),
         SettingsGroup(
           children: [
             SettingsTile(
@@ -225,12 +221,6 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
       ],
     );
   }
-
-  /// 스크롤 고정 머리 아래 첫 카드까지 (설정 화면 y=131 과 같음)
-  static const _listTopGap = 24.0;
-
-  /// 묶음 사이 (시안 1532:7501 gap 16)
-  static const _groupGap = 16.0;
 
   /// 빈 상태 줄 높이 (홈 빈 상태 361×68)
   static const _emptyTileHeight = 68.0;

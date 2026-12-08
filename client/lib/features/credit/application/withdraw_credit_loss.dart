@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/logger/app_logger.dart';
-import '../data/credit_repository.dart';
+import 'credit_summary_provider.dart';
 import '../domain/credit_breakdown.dart';
 
 /// 회원탈퇴로 사라지는 크레딧: 남은 전체 · 그중 결제로 산 것

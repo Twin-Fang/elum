@@ -19,18 +19,15 @@ import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditJobRepo
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditJobRepository.AccountOverage;
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditLedgerRepository;
 import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditLedgerRepository.AccountTotal;
+import com.chuseok22.elumserver.license.application.service.EntitlementService;
 import com.chuseok22.elumserver.license.core.PlanType;
-import com.chuseok22.elumserver.license.core.SubscriptionStatus;
-import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionRepository;
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -39,6 +36,7 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * 관리자 크레딧 정책 쓰기: 발행(즉시 적용 포함), 발행 영향 미리보기, 현재 정책·이력 조회
  * 계정마다 잠근 안에서 이번 주 지급을 고치고 원장에 관리자 아이디(actor)와 사유를 남김
+ * 회원 요금제는 앱과 같은 EntitlementService.planOf (구독 Pro + 선물·체험 Pro)
  */
 @Slf4j
 @Service
@@ -54,7 +52,7 @@ public class AdminCreditPolicyService {
   private final AiCreditJobRepository jobRepository;
   private final AiCreditLedgerRepository ledgerRepository;
   private final AiCallLogRepository aiCallLogRepository;
-  private final SubscriptionRepository subscriptionRepository;
+  private final EntitlementService entitlementService;
   private final SystemConfigService systemConfigService;
   private final Clock clock;
 
@@ -64,18 +62,18 @@ public class AdminCreditPolicyService {
     CreditPolicyService policyService, CreditAccountService accountService,
     AiCreditAccountRepository accountRepository, AiCreditGrantRepository grantRepository,
     AiCreditJobRepository jobRepository, AiCreditLedgerRepository ledgerRepository,
-    AiCallLogRepository aiCallLogRepository, SubscriptionRepository subscriptionRepository,
+    AiCallLogRepository aiCallLogRepository, EntitlementService entitlementService,
     SystemConfigService systemConfigService
   ) {
     this(policyService, accountService, accountRepository, grantRepository, jobRepository, ledgerRepository,
-      aiCallLogRepository, subscriptionRepository, systemConfigService, Clock.systemDefaultZone());
+      aiCallLogRepository, entitlementService, systemConfigService, Clock.systemDefaultZone());
   }
 
   AdminCreditPolicyService(
     CreditPolicyService policyService, CreditAccountService accountService,
     AiCreditAccountRepository accountRepository, AiCreditGrantRepository grantRepository,
     AiCreditJobRepository jobRepository, AiCreditLedgerRepository ledgerRepository,
-    AiCallLogRepository aiCallLogRepository, SubscriptionRepository subscriptionRepository,
+    AiCallLogRepository aiCallLogRepository, EntitlementService entitlementService,
     SystemConfigService systemConfigService, Clock clock
   ) {
     this.policyService = policyService;
@@ -85,7 +83,7 @@ public class AdminCreditPolicyService {
     this.jobRepository = jobRepository;
     this.ledgerRepository = ledgerRepository;
     this.aiCallLogRepository = aiCallLogRepository;
-    this.subscriptionRepository = subscriptionRepository;
+    this.entitlementService = entitlementService;
     this.systemConfigService = systemConfigService;
     this.clock = clock;
   }
@@ -118,7 +116,6 @@ public class AdminCreditPolicyService {
   private int applyToCurrentWeek(AiCreditPolicy published, String actor, String reason) {
     LocalDateTime now = LocalDateTime.now(clock);
     CreditPeriod period = accountService.currentPeriod(now);
-    Set<String> proMembers = proMemberIds(now);
     int adjusted = 0;
     for (String accountId : grantRepository.findAccountIdsByPeriodKeyAndSource(period.key(), CreditGrantSource.WEEKLY)) {
       AiCreditAccount account = accountService.lockAccountById(accountId);
@@ -126,7 +123,7 @@ public class AdminCreditPolicyService {
       if (grant == null) {
         continue;
       }
-      int newAmount = published.weeklyGrantFor(planOf(account.getMemberId(), proMembers));
+      int newAmount = published.weeklyGrantFor(entitlementService.planOf(account.getMemberId()));
       int diff = newAmount - grant.getAmount();
       if (diff == 0) {
         continue;
@@ -162,7 +159,6 @@ public class AdminCreditPolicyService {
     LocalDateTime now = LocalDateTime.now(clock);
     CreditPeriod thisWeek = accountService.currentPeriod(now);
     AiCreditPolicy current = policyService.current();
-    Set<String> proMembers = proMemberIds(now);
 
     Map<String, PlanType> planByAccount = new HashMap<>();
     long proAccounts = 0;
@@ -170,7 +166,7 @@ public class AdminCreditPolicyService {
       if (account.getMemberId() == null) {
         continue;
       }
-      PlanType plan = planOf(account.getMemberId(), proMembers);
+      PlanType plan = entitlementService.planOf(account.getMemberId());
       planByAccount.put(account.getId(), plan);
       if (plan == PlanType.PRO) {
         proAccounts++;
@@ -230,15 +226,13 @@ public class AdminCreditPolicyService {
     long immediateAccounts = 0;
     long immediateDelta = 0;
     if (immediate) {
-      Map<String, String> memberByAccount = new HashMap<>();
-      for (AiCreditAccount account : accountRepository.findAll()) {
-        memberByAccount.put(account.getId(), account.getMemberId());
-      }
       for (AiCreditGrant grant : grantRepository.findByPeriodKey(thisWeek.key())) {
         if (grant.getSource() != CreditGrantSource.WEEKLY) {
           continue;
         }
-        int diff = grantOf(draft, planOf(memberByAccount.get(grant.getAccountId()), proMembers)) - grant.getAmount();
+        // 위에서 판정한 요금제 재사용 (떼어진 계정은 맵에 없어 Free)
+        PlanType plan = planByAccount.getOrDefault(grant.getAccountId(), PlanType.FREE);
+        int diff = grantOf(draft, plan) - grant.getAmount();
         if (diff != 0) {
           immediateAccounts++;
           immediateDelta += diff;
@@ -281,16 +275,5 @@ public class AdminCreditPolicyService {
   /// 버전 이력, 최신부터.
   public List<AiCreditPolicy> policyHistory() {
     return policyService.history();
-  }
-
-  /// 지금 Pro 로 동작하는 회원 — 계정마다 planOf 를 부르지 않으려고 한 번에 읽는다.
-  private Set<String> proMemberIds(LocalDateTime now) {
-    return new HashSet<>(subscriptionRepository.findMemberIdsWithEffectivePlan(
-      PlanType.PRO, SubscriptionStatus.ACTIVE, now));
-  }
-
-  /// 떼어진 계정(회원 없음)은 Free 로 본다 — 예약 서비스와 같은 규칙.
-  private static PlanType planOf(String memberId, Set<String> proMembers) {
-    return memberId != null && proMembers.contains(memberId) ? PlanType.PRO : PlanType.FREE;
   }
 }

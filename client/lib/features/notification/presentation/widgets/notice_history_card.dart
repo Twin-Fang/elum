@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/date_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/text/keep_words.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../shared/utils/open_notice_link.dart';
@@ -20,7 +21,7 @@ class NoticeHistoryCard extends StatefulWidget {
 }
 
 class _NoticeHistoryCardState extends State<NoticeHistoryCard> {
-  static const _padding = 16.0;
+  static const _padding = AppSpacing.standardCardInset;
   static const _imageRatio = 16 / 10; // 팝업과 같은 그림 비율
   static const _imageToTitle = 12.0;
   static const _titleToBody = 8.0;

@@ -129,7 +129,6 @@ class _KindChip extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  static const _minHeight = 42.0;
   static const _padH = 24.0;
   static const _borderWidth = 1.0;
 
@@ -148,7 +147,7 @@ class _KindChip extends StatelessWidget {
       child: AppPressable(
         onTap: onTap,
         child: Container(
-          constraints: BoxConstraints(minHeight: _minHeight.h),
+          constraints: BoxConstraints(minHeight: context.space.inlineButtonH.h),
           // 테두리는 칩 크기 안쪽이라 고른 칩만 두께만큼 여백을 덜어 두 칩의 크기를 맞춤
           padding: EdgeInsets.symmetric(
             horizontal: (isSelected ? _padH - _borderWidth : _padH).w,
@@ -156,7 +155,7 @@ class _KindChip extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected ? selectedBackground : colors.surface,
-            borderRadius: BorderRadius.circular(_minHeight.r),
+            borderRadius: BorderRadius.circular(context.space.pillRadius),
             border: isSelected ? Border.all(color: selectedBorder, width: _borderWidth) : null,
           ),
           child: Text(

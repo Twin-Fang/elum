@@ -9,9 +9,10 @@ import '../../../../core/widgets/ai_credit_bar.dart';
 import '../../../../core/widgets/elum_error_code_text.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
 import '../../../credit/application/credit_costs.dart';
-import '../../../credit/data/credit_repository.dart';
+import '../../../credit/application/credit_summary_provider.dart';
 import '../../../credit/domain/credit_period_unit.dart';
 import 'ai_credit_summary_view.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 // 막대 부품은 core (내 크레딧 화면과 함께 씀). 이 파일을 import 하던 곳이 그대로 쓰게 다시 내보냄
 export '../../../../core/widgets/ai_credit_bar.dart';
@@ -30,9 +31,6 @@ class AiCreditCard extends ConsumerWidget {
   static const barKey = ValueKey('ai-credit-bar');
   static const contentKey = ValueKey('ai-credit-content');
   static const infoKey = ValueKey('ai-credit-info');
-
-  /// 카드 아래 → 첫 설정 줄. 카드가 없으면 이 간격도 없다.
-  static const _gapBelow = 16.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,7 +51,7 @@ class AiCreditCard extends ConsumerWidget {
     if (card == null) return const SizedBox.shrink();
 
     return Padding(
-      padding: EdgeInsets.only(bottom: _gapBelow.h),
+      padding: EdgeInsets.only(bottom: context.space.cardGap.h),
       child: AiCreditFrame(
         padBottom: hasHistoryLink ? AiCreditFrame.padBottomWithHistoryLink : null,
         child: card,
@@ -71,7 +69,7 @@ class AiCreditFrame extends StatelessWidget {
   /// 아래 안쪽 여백을 바꿀 때만 넘긴다. 비우면 위와 같다.
   final double? padBottom;
 
-  static const _radius = 20.0;
+  static const _radius = AppSpacing.standardCardRadius;
   static const _padH = 20.0;
   static const _padV = 20.0;
 

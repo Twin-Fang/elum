@@ -3,9 +3,9 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../shared/models/action_card.dart';
 import 'card_review_drag_overlay.dart';
@@ -73,9 +73,6 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
 
   /// 가장자리 자동 스크롤의 최고 속도(px/s). 더 빠르면 카드가 두세 장씩 밀린다.
   static const _edgeSpeed = 360.0;
-
-  /// 자리가 벌어지고 닫히는 시간
-  static const _slotDuration = Duration(milliseconds: 220);
 
   final _areaKey = GlobalKey();
 
@@ -215,7 +212,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
     if (_dragId != null || widget.cards.length < 2 || !_scroll.hasClients) {
       return;
     }
-    HapticFeedback.mediumImpact();
+    playMediumHaptic();
     final local = _toLocal(d.globalPosition);
     setState(() {
       _dragId = card.id;
@@ -300,7 +297,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
     // 새로 그려진 카드가 처음부터 새 색으로 서서 섞이는 움직임이 없다.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _dragId != null) return;
-      HapticFeedback.selectionClick();
+      playTapHaptic();
       setState(() => _shown = _indexOf(widget.cards));
     });
   }
@@ -433,7 +430,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
                     key: const ValueKey('spacer_trailing'),
                     isOpen: trailingGap,
                     fullWidth: _ext * scale,
-                    slotDuration: _slotDuration,
+                    slotDuration: AppMotion.reorderGap,
                   ),
                   SizedBox(width: _pad * scale),
                 ],
@@ -463,7 +460,7 @@ class _CardReviewReorderListState extends State<CardReviewReorderList>
       isDragged: card.id == _dragId,
       isLanding: _landing,
       hasGapBefore: gapBefore,
-      slotDuration: _slotDuration,
+      slotDuration: AppMotion.reorderGap,
       cardBody: CardReviewReorderCard(
         card: card,
         // 색·번호는 안착한 뒤에 새 자리로 바뀐다

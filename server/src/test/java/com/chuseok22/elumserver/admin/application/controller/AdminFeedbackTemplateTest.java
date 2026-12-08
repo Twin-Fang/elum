@@ -11,7 +11,8 @@ import com.chuseok22.elumserver.ai.core.AiCallType;
 import com.chuseok22.elumserver.ai.infrastructure.entity.AiCallLog;
 import com.chuseok22.elumserver.feedback.core.FeedbackStatus;
 import com.chuseok22.elumserver.feedback.infrastructure.entity.Feedback;
-import com.chuseok22.elumserver.license.core.PlanType;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
+import com.chuseok22.elumserver.license.core.SubscriptionSource;
 import com.chuseok22.elumserver.member.infrastructure.entity.MemberStatus;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -76,7 +77,8 @@ class AdminFeedbackTemplateTest {
     succeededCall.setModel("gemini-2.5-flash");
     succeededCall.setSuccess(true);
     succeededCall.setEstimatedCostUsd(0.0012);
-    return new AdminFeedbackSenderPanel(false, true, memberId, "하늘보호자", MemberStatus.ACTIVE, PlanType.PRO,
+    return new AdminFeedbackSenderPanel(false, true, memberId, "하늘보호자", MemberStatus.ACTIVE,
+      AppliedPlan.pro(SubscriptionSource.PRO_GIFT, LocalDateTime.of(2099, 12, 31, 0, 0)),
       new AdminMemberCreditSummary(false, true, 1234, 300, 50, 120, false, CreditPeriodUnit.WEEK),
       List.of(failedCall, succeededCall), LocalDateTime.of(2026, 10, 8, 17, 54, 44));
   }
@@ -217,7 +219,8 @@ class AdminFeedbackTemplateTest {
     assertThat(html).contains("action=\"/admin/feedback/f1/note\"").contains("maxlength=\"2000\"")
       .contains("&lt;script&gt;alert(3)&lt;/script&gt; 다시 연락").doesNotContain("<script>alert(3)")
       .contains("2026-10-09 09:00").contains("· kimchi");
-    assertThat(html).contains("보낸 회원").contains("하늘보호자").contains("프로").contains("활성")
+    // 구독 행 없이 선물로 Pro 인 회원: 프로 + 출처 배지
+    assertThat(html).contains("보낸 회원").contains("하늘보호자").contains("프로").contains("기존 가입자 Pro 선물").contains("활성")
       .contains("data-member-credit-summary").contains("1,234")
       .contains("gpt-image-1-mini").contains("&lt;b&gt;quota&lt;/b&gt;").doesNotContain("<b>quota")
       // 칸에는 앞 77자 + ... (전체 문구는 title)

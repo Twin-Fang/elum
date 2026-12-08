@@ -384,13 +384,15 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       AsyncValue(:final value?) when value.isEmpty => LibraryEmptyState(
         bottomSpace: bottomSpace,
       ),
-      AsyncValue(:final error?) => ElumErrorView.failure(
-        error,
-        fallback: context.l10n.routineLibraryLoadFailedFallback,
-        fallbackCode: 'E-LIB',
-        onRetry: () => ref
-          ..invalidate(routineLibraryProvider)
-          ..invalidate(routineGroupsProvider),
+      AsyncValue(:final error?) => ElumStateBody(
+        child: ElumErrorView.failure(
+          error,
+          fallback: context.l10n.routineLibraryLoadFailedFallback,
+          fallbackCode: 'E-LIB',
+          onRetry: () => ref
+            ..invalidate(routineLibraryProvider)
+            ..invalidate(routineGroupsProvider),
+        ),
       ),
       _ => const ElumStateBody.loading(),
     };

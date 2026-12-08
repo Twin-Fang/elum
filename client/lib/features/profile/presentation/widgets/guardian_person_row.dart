@@ -3,10 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_label_chip.dart';
 import '../../../../core/widgets/elum_spinner.dart';
 import '../../domain/guardian_member.dart';
+import '../../../../core/widgets/elum_inline_button.dart';
 
 /// 내 줄의 이름 변경 버튼 키 (테스트 · 문구와 무관하게 찾기 위함)
 const guardianRenameButtonKey = ValueKey('guardianRenameButton');
@@ -103,43 +103,6 @@ class _RenameButton extends StatelessWidget {
 
   final VoidCallback? onTap;
 
-  static const _padH = 20.0;
-  static const _padV = 10.0;
-  static const _radius = 8.0;
-
-  /// 손가락이 닿는 최소 높이 (보이는 버튼보다 크게)
-  static const _minTouchHeight = 44.0;
-
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Semantics(
-      button: true,
-      enabled: onTap != null,
-      child: AppPressable(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: _minTouchHeight.h),
-          child: Center(
-            widthFactor: 1,
-            child: Opacity(
-              opacity: onTap == null ? 0.5 : 1,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: _padH.w, vertical: _padV.h),
-                decoration: BoxDecoration(
-                  color: colors.surface,
-                  borderRadius: BorderRadius.circular(_radius.r),
-                ),
-                child: Text(
-                  context.l10n.guardiansRenameAction,
-                  maxLines: 1,
-                  style: context.typo.peopleRenameLabel.copyWith(color: colors.peopleTextPrimary),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ElumInlineButton(label: context.l10n.guardiansRenameAction, onTap: onTap);
 }

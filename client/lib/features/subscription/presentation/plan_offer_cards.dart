@@ -6,6 +6,7 @@ import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../application/plan_offer_labels.dart';
 import '../domain/plan_catalog.dart';
+import '../../../core/theme/app_spacing.dart';
 
 /// 기간 고르기 (#1189 시안 A): 1년 > 1개월 카드. 1년에 `N% 아껴요` 띠 + `한 달에 X원 꼴` (스토어 가격으로 계산, 같은 통화일 때만)
 /// 체험 안내는 결제 버튼 아래 한 줄과 법적 안내에만 둠 (#1265: 세 번 겹쳤음)
@@ -81,7 +82,7 @@ class _OfferCard extends StatelessWidget {
   /// 안쪽 위아래 14 · 좌우 16 · 모서리 18 · 라디오 > 글 12 · 이름 > 설명 2 · 글 > 가격 8
   static const _padV = 14.0;
   static const _padH = 16.0;
-  static const _cardRadius = 18.0;
+  static const _cardRadius = AppSpacing.standardCardRadius;
   static const _radioToText = 12.0;
   static const _nameToCaption = 2.0;
   static const _textToPrice = 8.0;

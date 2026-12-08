@@ -7,6 +7,7 @@ import '../../../app/lock_screen_settings_tile.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/state/busy_state_mixin.dart';
+import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_info_tile.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/device/screen_awake.dart';
@@ -63,12 +64,6 @@ class ElumiSettingsScreen extends ConsumerStatefulWidget {
 // 같은 요청이 두 번 나가면 두 번째는 404 로 돌아오므로 진행 중엔 잠근다.
 class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
     with BusyStateMixin<ElumiSettingsScreen> {
-  /// 스크롤 영역 시작 > 첫 묶음 (보호자 설정 y=131 과 같음)
-  static const _listTopGap = 24.0;
-
-  /// 묶음 사이 (시안 1532:7501 gap 16)
-  static const _groupGap = 16.0;
-
   /// 진행 중 잠금 열쇠 (연결 끊기 한 가지)
   static const _disconnectBusyKey = 'disconnect';
 
@@ -157,13 +152,14 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // 보호자 설정과 같은 자리에서 첫 묶음이 시작한다 (스크롤 영역 위 8 + 16)
-            SizedBox(height: _listTopGap.h),
+            SizedBox(height: ElumScaffold.topBarToContent.h),
             // 묶음 3개 (보호자 설정 1532:7501 결): 소리·진동·화면 켜 두기 > 약관·앱 정보 > 연결 끊기
             // 읽을거리와 되돌릴 수 없는 동작을 섞지 않는다 — 연결 끊기는 맨 아래 묶음이다.
             SettingsGroup(
               children: [
                 // 카드를 체크할 때 진동 · 칭찬 소리 (#777). 보호자 설정과 같은 값
                 SettingsSwitchTile(
+                  hasTapHaptic: false,
                   label: context.l10n.elumiSettingsHapticLabel,
                   leadingIllustrationAsset: AppAssets.featureIconVibration,
                   value: ref.watch(childHapticOnProvider),
@@ -171,6 +167,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                       ref.read(childHapticOnProvider.notifier).set(on),
                 ),
                 SettingsSwitchTile(
+                  hasTapHaptic: false,
                   label: context.l10n.elumiSettingsPraiseSoundLabel,
                   leadingIllustrationAsset: AppAssets.featureIconPraiseSound,
                   value: ref.watch(childPraiseSoundOnProvider),
@@ -179,6 +176,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 ),
                 // 일과 진행 화면 켜 두기 (#970). 보호자 설정과 같은 값
                 SettingsSwitchTile(
+                  hasTapHaptic: false,
                   label: context.l10n.elumiSettingsScreenAwakeLabel,
                   leadingIllustrationAsset: AppAssets.featureIconScreenAwake,
                   value: ref.watch(childScreenAwakeOnProvider),
@@ -192,7 +190,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 ),
               ],
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.cardGap.h),
             SettingsGroup(
               children: [
                 SettingsTile(
@@ -208,7 +206,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 const AppInfoTile(leadingIllustrationAsset: AppAssets.featureIconAppInfo),
               ],
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.cardGap.h),
             SettingsGroup(
               children: [
                 // 위험 줄은 글자만 빨강 (§4-2)
@@ -220,7 +218,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 ),
               ],
             ),
-            SizedBox(height: _listTopGap.h),
+            SizedBox(height: context.space.lg.h),
           ],
         ),
       ),

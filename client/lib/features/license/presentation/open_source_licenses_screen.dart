@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/kept_text.dart';
 
 import '../../../core/l10n/l10n_context.dart';
@@ -25,8 +26,7 @@ class OpenSourceLicensesScreen extends StatelessWidget {
   static const _horizontalPadding = 16.0;
   // 뒤로가기 하단(107) > 안내 글 (약관 목록 첫 묶음과 같음)
   static const _headToBody = 24.0;
-  static const _groupGap = 24.0;
-  static const _guideInset = 16.0;
+  static const _guideInset = AppSpacing.standardCardInset;
   static const _guideLineHeight = 1.4;
 
   @override
@@ -53,7 +53,7 @@ class OpenSourceLicensesScreen extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             SettingsGroup(
               header: l10n.licenseGroupArtwork,
               children: const [
@@ -61,7 +61,7 @@ class OpenSourceLicensesScreen extends StatelessWidget {
                 _BundledLicenseTile(kind: BundledLicenseKind.twemoji),
               ],
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             SettingsGroup(
               header: l10n.licenseGroupFonts,
               children: const [
@@ -69,7 +69,7 @@ class OpenSourceLicensesScreen extends StatelessWidget {
                 _BundledLicenseTile(kind: BundledLicenseKind.tmoneyRoundWind),
               ],
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             SettingsGroup(
               header: l10n.licenseGroupSoftware,
               children: [

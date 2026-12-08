@@ -9,6 +9,7 @@ import '../../../../core/router/pop_or_home.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_error_view.dart';
+import '../../../../core/widgets/faded_scroll_view.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
@@ -30,6 +31,8 @@ import 'weekly_report_save_sheet.dart';
 import 'weekly_report_sections.dart';
 import 'weekly_report_share_capture.dart';
 import 'weekly_report_week_picker.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
+import '../../../../core/assets/app_assets.dart';
 
 /// 화면 에러 코드 (서버 코드가 없을 때 보임)
 abstract final class WeeklyReportErrorCode {
@@ -57,8 +60,6 @@ class WeeklyReportScreen extends ConsumerStatefulWidget {
 
 class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
   static const _horizontalPadding = 16.0;
-  static const _pickerTopGap = 8.0;
-  static const _sectionGap = 16.0;
   static const _scrollBottomGap = 24.0;
   static const _files = CardExportFiles();
 
@@ -119,7 +120,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: _pickerTopGap.h),
+          SizedBox(height: ElumScaffold.topBarToContent.h),
           if (isFullAccess || freePreviewWeekStart != null) ...[
             WeeklyReportWeekPicker(
               weekStart: weekStart,
@@ -133,7 +134,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
                 weekNotifier.showNextWeek();
               },
             ),
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: context.space.sectionGap.h),
           ],
           Expanded(child: _body(context, reportAsync, weekStart, isViewable: isViewable, isFreePreview: isFreePreview)),
         ],
@@ -184,11 +185,13 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
           ),
         );
       }
-      return ElumStateBody(child: ElumErrorView(message: l10n.weeklyReportNotIncluded, compact: true));
+      return ElumStateBody(
+        child: ElumEmptyState(illustrationAsset: AppAssets.emptyStateReportWeek, title: l10n.weeklyReportNotIncluded),
+      );
     }
     return switch (reportAsync) {
       AsyncData(value: final report) when !report.hasRecords => SingleChildScrollView(
-        child: WeeklyReportEmptyCard(title: l10n.weeklyReportEmptyTitle, description: l10n.weeklyReportEmptyBody),
+        child: WeeklyReportEmptyCard(title: l10n.weeklyReportEmptyTitle),
       ),
       AsyncData(value: final report) => _reportBody(context, report, isFreePreview: isFreePreview),
       AsyncError(:final error) => ElumStateBody(
@@ -208,13 +211,15 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
     final actions = watchProUpsellActions(context, ref, highlight: PlanBenefit.weeklyReport);
     // 살 수 있을 때만 권유 (판매 꺼짐이면 미리 보기 한 줄만)
     final canPromote = isFreePreview && ref.watch(planAccessProvider).shouldPromoteBenefit(PlanBenefit.weeklyReport);
-    return SingleChildScrollView(
+    // 주 고르기 줄 밑 · 아래 버튼 위에서 잘린 판이 흐려지며 지나감
+    return FadedScrollView(
+      shouldFadeTop: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (isFreePreview) ...[
             _FreePreviewNote(actions: canPromote ? actions : null),
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: context.space.sectionGap.h),
           ],
           WeeklyReportSections(
             report: report,
@@ -227,7 +232,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
           ),
           // 다 읽은 자리에서 다음 주도 받을지 묻기 (주간 리포트 혜택을 맨 위로 연 요금제 화면)
           if (canPromote) ...[
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             ProUpsellButton(
               style: ProUpsellStyle.outlined,
               label: context.l10n.weeklyReportNextWeekUpsell,

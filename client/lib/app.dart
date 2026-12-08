@@ -13,6 +13,7 @@ import 'core/dev/dev_locale_override.dart';
 import 'core/dev/dev_tools_overlay.dart';
 import 'core/l10n/app_l10n.dart';
 import 'core/l10n/current_l10n.dart';
+import 'core/logger/app_logger.dart';
 import 'core/layout/adaptive_screen_scale.dart';
 import 'core/layout/app_text_scale.dart';
 import 'core/network/session_expiry.dart';
@@ -179,7 +180,7 @@ class _ElumAppState extends ConsumerState<ElumApp> {
     }
     storage.setResumeOnElumiScreen(onElumi).catchError((Object e) {
       // 저장에 실패해도 화면은 그대로 쓸 수 있다. 다음에 켤 때 보호자 홈이 열릴 뿐이다.
-      debugPrint('[E-SCREEN-SAVE] 마지막 화면 저장 실패: $e');
+      AppLogger.error('E-SCREEN-SAVE 마지막 화면 저장', e);
     });
   }
 

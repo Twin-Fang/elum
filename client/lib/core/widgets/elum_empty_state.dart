@@ -66,7 +66,7 @@ class ElumEmptyState extends StatelessWidget {
         : typo.subtitle.copyWith(color: colors.textPrimary);
     final bodyStyle = _isInline
         ? typo.creditBody.copyWith(color: colors.textSecondary)
-        : typo.promptBody.copyWith(color: colors.promptMuted);
+        : typo.promptBody.copyWith(color: colors.textSecondary);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [

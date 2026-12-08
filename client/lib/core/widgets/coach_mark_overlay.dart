@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../haptics/tap_haptics.dart';
 import '../l10n/l10n_context.dart';
 import '../layout/layout_context_ext.dart';
 import '../assets/app_assets.dart';
@@ -80,7 +80,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   /// 글·점·닫기는 막이 어느 정도 내려앉은 뒤에 떠오른다. 막과 같이 나타나면 한 덩어리로 툭 뜬다.
   late final Animation<double> _contentFade = CurvedAnimation(
     parent: _enter,
-    curve: const Interval(0.35, 1, curve: Curves.easeOut),
+    curve: const Interval(0.35, 1, curve: AppMotion.entry),
   );
 
   CoachHole? _from;
@@ -258,7 +258,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
 
   void _tap() {
     if (!widget.visible) return;
-    HapticFeedback.selectionClick();
+    playTapHaptic();
     if (widget.index + 1 >= widget.steps.length) {
       widget.onClose();
     } else {
@@ -368,7 +368,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
                         AnimatedSwitcher(
                           duration: reduce ? Duration.zero : AppMotion.normal,
                           switchInCurve: AppMotion.entry,
-                          switchOutCurve: Curves.easeIn,
+                          switchOutCurve: AppMotion.exit,
                           layoutBuilder: (current, previous) => Stack(
                             fit: StackFit.expand,
                             children: [...previous, ?current],
@@ -484,7 +484,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
               builder: (context, child) {
                 final dy = reduce
                     ? 0.0
-                    : Curves.easeInOut.transform(_bob.value) * _bobDistance;
+                    : AppMotion.standard.transform(_bob.value) * _bobDistance;
                 return Transform.translate(
                   offset: Offset(0, below ? dy : -dy),
                   // 아래를 가리키는 그림이라 위에 놓을 때 180° 돌린다.

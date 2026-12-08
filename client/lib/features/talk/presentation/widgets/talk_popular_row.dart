@@ -33,7 +33,7 @@ class TalkPopularRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: space.screenH.w),
+          padding: EdgeInsets.symmetric(horizontal: space.textLineH.w),
           child: Text(
             context.l10n.talkPopularTitle,
             style: context.typo.talkSectionTitle.copyWith(
@@ -44,7 +44,7 @@ class TalkPopularRow extends StatelessWidget {
         SizedBox(height: _titleToCards.h),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-          // 제목은 화면 여백 24, 카드 줄은 16 (시안 1806:7480)
+          // 제목은 글선, 카드 줄은 판 바깥선
           padding: EdgeInsets.symmetric(horizontal: _rowInset.w),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,

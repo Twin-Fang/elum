@@ -344,7 +344,7 @@ abstract interface class LocalStorage {
 
   /// 계정 범위 값 전부 지우기: 로그아웃·탈퇴·다른 계정 로그인
   ///
-  /// 지우는 키는 `SharedPrefsStorage.accountScopedKeys` 분류표 한 곳이 정한다.
+  /// 지우는 키는 `StorageKeys.accountScopedKeys` 분류표 한 곳이 정한다.
   /// 기기 범위(언어·소리·안내 본 기록·서버 설정 캐시)는 남긴다.
   Future<void> clearAll();
 

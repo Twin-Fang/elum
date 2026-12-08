@@ -9,17 +9,16 @@ import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/storage/guardian_lock_store.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/pin_forgot_dialog.dart';
+import '../../../core/widgets/pin_entry_parts.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../application/pin_change_controller.dart';
 import '../../onboarding/domain/onboarding_profile.dart';
-import '../../onboarding/presentation/widgets/pin_keypad.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/router/routes.dart';
@@ -289,21 +288,13 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
       context.l10n.pinChangeCreateConfirmTitle,
       context.l10n.pinModeHint,
     ),
-    // 바꾸기는 시안 `1274:9661` — 제목이 `비밀암호를`, 설명은 끝이 가까웠다는 말이다
-    _Step.confirm => (
-      context.l10n.pinChangeConfirmTitle,
-      context.l10n.pinChangeConfirmHint,
-    ),
+    // 바꾸기는 시안 `1274:9661` — 제목이 `비밀암호를`, 설명 없음
+    _Step.confirm => (context.l10n.pinChangeConfirmTitle, null),
   };
 
   /// 설명 하단 → 점. 온보딩 비밀번호 화면(`238:1996`)과 같은 값이다.
   static const _descriptionToDots = 72.0;
 
-  /// 바꾸기(설정에서 들어옴)는 시안(`1027:4683` 외)이 설정 계열 머리를 쓴다 — 뒤로가기 줄(y=67)에
-  /// `비밀암호 변경하기` 제목이 서고 큰 제목은 y=148 에서 시작한다. 점 자리(y≈299)는 그대로라
-  /// 설명과 점 사이가 그만큼(17) 줄어든다.
-  static const _changeBackTop = ElumScaffold.settingsBackTop;
-  static const _changeTitleY = 148.0;
   static const _changeDescriptionToDots = 55.0;
 
   @override
@@ -329,7 +320,6 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
         // 저장 전 나가기는 잠금 없이 보호자 홈을 여는 통로가 될 수 없다.
         onBack: _onBack,
         title: change ? context.l10n.pinChangeHeaderTitle : null,
-        backTop: change ? _changeBackTop : null,
         // 온보딩처럼 **다 맞았을 때만** 버튼이 나타난다. 나타나는 것이 신호다.
         bottomButton: _canSave
             ? ElumButton(
@@ -352,7 +342,7 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
               child: ElumHeader(
                 key: ValueKey(_step),
                 title: title,
-                titleY: change ? _changeTitleY : null,
+                titleY: change ? ElumScaffold.subPageTitleY : null,
                 // 바꾸기의 틀림 안내는 설명 자리에 붉게 (시안 `1274:9466` — #DA5050).
                 // 만들기는 온보딩처럼 점 아래 줄(PinErrorMessage)
                 // 설명이 없는 단계도 한 줄 자리를 잡아 둠 (틀림 안내가 끼어들 때 점이 밀리지 않게)
@@ -365,23 +355,13 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
             SizedBox(
               height: (change ? _changeDescriptionToDots : _descriptionToDots).h,
             ),
-            // 실제 입력칸은 투명이라 낭독기에서 빠진다. 키패드를 여는 길은 이 점
-            // 자리뿐이라 이름을 준다. 넣은 숫자는 암호라 읽지 않는다.
-            Semantics(
-              container: true,
-              button: true,
-              label: context.l10n.pinChangeInputLabel,
-              child: GestureDetector(
-                onTap: _focusNode.requestFocus,
-                behavior: HitTestBehavior.opaque,
-                child: AppShake(
-                  trigger: _mismatchCount,
-                  child: PinVerifyingPulse(
-                    isVerifying: busy && _step == _Step.verify,
-                    child: PinDots(length: _len, filled: _current.length),
-                  ),
-                ),
-              ),
+            PinDotsEntry(
+              semanticLabel: context.l10n.pinChangeInputLabel,
+              focusNode: _focusNode,
+              length: _len,
+              filledCount: _current.length,
+              mismatchCount: _mismatchCount,
+              isVerifying: busy && _step == _Step.verify,
             ),
             if (!change) PinErrorMessage(message: errorMessage),
             // 지금 암호를 묻는 단계에만 (잊었으면 다시 로그인해 새로 정한다)

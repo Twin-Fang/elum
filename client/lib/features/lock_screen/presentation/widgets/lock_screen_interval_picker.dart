@@ -5,6 +5,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_choice_chip.dart';
 import '../../application/lock_screen_providers.dart';
+import '../../../../core/widgets/elum_section_label.dart';
 
 /// 띄우는 간격 고르기: 제목 > 알약 칩 4개 (켤 때마다 · 30분 · 1시간 · 3시간)
 class LockScreenIntervalPicker extends StatelessWidget {
@@ -23,13 +24,7 @@ class LockScreenIntervalPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          context.l10n.lockScreenIntervalTitle,
-          style: context.typo.creditTitle.copyWith(
-            color: context.colors.textPrimary,
-          ),
-        ),
-        SizedBox(height: space.xs.h),
+        ElumSectionLabel(text: context.l10n.lockScreenIntervalTitle),
         Wrap(
           spacing: space.xs.w,
           runSpacing: space.xs.h,

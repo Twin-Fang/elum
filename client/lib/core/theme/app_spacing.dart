@@ -28,6 +28,16 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     required this.checkRadius,
     required this.iconSm,
     required this.pillRadius,
+    required this.cardInset,
+    required this.sectionGap,
+    required this.sectionLabelGap,
+    required this.cardGap,
+    required this.mediumButtonH,
+    required this.inlineButtonH,
+    required this.chipH,
+    required this.chipPaddingH,
+    required this.innerRadius,
+    required this.sheetRadius,
   });
 
   final double xs;
@@ -36,10 +46,13 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   final double lg;
   final double xl;
 
-  /// 좌우 기본 여백 — 제목·설명·입력필드가 모두 x=24
+  /// 판 바깥선 (화면 좌우): 판 · 버튼 · 입력칸 · 큰 화면 제목이 서는 선
   final double screenH;
 
-  // 하단 CTA 버튼 (360×66, r18, x=16)
+  /// 글선: 판 안 글 · 구역 제목 · 꼬리말이 서는 선 (16 + 20)
+  double get textLineH => screenH + cardInset;
+
+  // 버튼 크기 4단: 주 66 · 보조 52 · 줄 안 44 · 칩 36. 글자 버튼과 칩은 모두 알약 ([buttonRadius])
   final double buttonH;
   final double buttonRadius;
   final double buttonMarginH;
@@ -48,7 +61,7 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   final double fieldH;
   final double fieldRadius;
 
-  /// 선택 카드 radius (목표 칩·캐릭터 카드)
+  /// 판(카드) 모서리
   final double cardRadius;
 
   /// 기본 테두리 두께
@@ -87,19 +100,57 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   /// 끝이 둥근 알약 모서리 (높이와 무관하게 반원, PRO 배지 · Free 칩 · 할인 띠)
   final double pillRadius;
 
+  // --- 글선 · 구역 리듬 (2026-12-08 소유자 결정: 피클 UI 기준, #1644) ---
+
+  /// 카드 안 글선 = 카드 왼쪽 + 이 값. 구역 제목 · 머리 · 꼬리 글도 같은 선
+  final double cardInset;
+
+  /// 제목 붙은 구역의 앞뒤
+  final double sectionGap;
+
+  /// 구역 제목 > 카드
+  final double sectionLabelGap;
+
+  /// 제목 없는 같은 묶음 카드 사이 (목록 줄 사이는 [xs])
+  final double cardGap;
+
+  /// 보조 버튼 · 팝업 버튼 · 카드 안 버튼 높이
+  final double mediumButtonH;
+
+  /// 줄 안 버튼 높이 (목록 줄 오른쪽 · 흐르는 글 사이)
+  final double inlineButtonH;
+
+  /// 칩 높이 · 좌우 안쪽
+  final double chipH;
+  final double chipPaddingH;
+
+  // --- 모서리: 판 24 · 판 안의 판 20 · 시트 위 32 · 버튼과 칩은 알약 ---
+
+  final double innerRadius;
+  final double sheetRadius;
+
+  /// `const` 자리에서 쓰는 같은 원본
+  static const double standardCardRadius = 24;
+  static const double standardInnerRadius = 20;
+  static const double standardSheetRadius = 32;
+  static const double standardPillRadius = 100;
+
+  /// [cardInset] 값. `const` 자리(설정 줄 안쪽 여백)에서 같은 원본을 씀
+  static const double standardCardInset = 20;
+
   static const standard = AppSpacing(
     xs: 8,
     sm: 12,
     md: 16,
     lg: 24,
     xl: 32,
-    screenH: 24,
+    screenH: 16,
     buttonH: 66,
-    buttonRadius: 18,
+    buttonRadius: standardPillRadius,
     buttonMarginH: 16,
     fieldH: 68,
-    fieldRadius: 20,
-    cardRadius: 20,
+    fieldRadius: standardCardRadius,
+    cardRadius: standardCardRadius,
     borderWidth: 1,
     selectedBorderWidth: 2,
     // Figma 실측 — 화면 최상단 기준 절대 y좌표
@@ -110,7 +161,17 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     checkSize: 24,
     checkRadius: 8,
     iconSm: 20,
-    pillRadius: 100,
+    pillRadius: standardPillRadius,
+    cardInset: standardCardInset,
+    sectionGap: 32,
+    sectionLabelGap: 12,
+    cardGap: 12,
+    mediumButtonH: 52,
+    inlineButtonH: 44,
+    chipH: 36,
+    chipPaddingH: 14,
+    innerRadius: standardInnerRadius,
+    sheetRadius: standardSheetRadius,
   );
 
   @override
@@ -136,6 +197,16 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     double? checkRadius,
     double? iconSm,
     double? pillRadius,
+    double? cardInset,
+    double? sectionGap,
+    double? sectionLabelGap,
+    double? cardGap,
+    double? mediumButtonH,
+    double? inlineButtonH,
+    double? chipH,
+    double? chipPaddingH,
+    double? innerRadius,
+    double? sheetRadius,
   }) {
     return AppSpacing(
       xs: xs ?? this.xs,
@@ -159,6 +230,16 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
       checkRadius: checkRadius ?? this.checkRadius,
       iconSm: iconSm ?? this.iconSm,
       pillRadius: pillRadius ?? this.pillRadius,
+      cardInset: cardInset ?? this.cardInset,
+      sectionGap: sectionGap ?? this.sectionGap,
+      sectionLabelGap: sectionLabelGap ?? this.sectionLabelGap,
+      cardGap: cardGap ?? this.cardGap,
+      mediumButtonH: mediumButtonH ?? this.mediumButtonH,
+      inlineButtonH: inlineButtonH ?? this.inlineButtonH,
+      chipH: chipH ?? this.chipH,
+      chipPaddingH: chipPaddingH ?? this.chipPaddingH,
+      innerRadius: innerRadius ?? this.innerRadius,
+      sheetRadius: sheetRadius ?? this.sheetRadius,
     );
   }
 
@@ -188,6 +269,16 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
       checkRadius: lerpDouble(checkRadius, other.checkRadius, t),
       iconSm: lerpDouble(iconSm, other.iconSm, t),
       pillRadius: lerpDouble(pillRadius, other.pillRadius, t),
+      cardInset: lerpDouble(cardInset, other.cardInset, t),
+      sectionGap: lerpDouble(sectionGap, other.sectionGap, t),
+      sectionLabelGap: lerpDouble(sectionLabelGap, other.sectionLabelGap, t),
+      cardGap: lerpDouble(cardGap, other.cardGap, t),
+      mediumButtonH: lerpDouble(mediumButtonH, other.mediumButtonH, t),
+      inlineButtonH: lerpDouble(inlineButtonH, other.inlineButtonH, t),
+      chipH: lerpDouble(chipH, other.chipH, t),
+      chipPaddingH: lerpDouble(chipPaddingH, other.chipPaddingH, t),
+      innerRadius: lerpDouble(innerRadius, other.innerRadius, t),
+      sheetRadius: lerpDouble(sheetRadius, other.sheetRadius, t),
     );
   }
 

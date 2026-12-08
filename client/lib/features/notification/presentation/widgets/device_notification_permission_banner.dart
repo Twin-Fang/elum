@@ -6,8 +6,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_pressable.dart';
 import '../../application/device_notification_permission_controller.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/elum_inline_button.dart';
 
 /// 기기 알림이 꺼져 있을 때만 보이는 띠: 종+사선 아이콘 + 한 줄 + 검정 `켜기` (시안 1732:8433)
 /// 설정 앱에서 돌아오면(resume) 권한을 다시 확인해 띠를 걷음
@@ -22,9 +23,9 @@ class DeviceNotificationPermissionBanner extends ConsumerStatefulWidget {
 class _DeviceNotificationPermissionBannerState
     extends ConsumerState<DeviceNotificationPermissionBanner>
     with WidgetsBindingObserver {
-  /// 띠 56 높이(최소) · 모서리 20 · 왼쪽 20 · 오른쪽 12 (시안 1732:8433 실측 11 > 간격 단계)
+  /// 띠 56 높이(최소) · 판 모서리 · 왼쪽 20 · 오른쪽 12 (시안 1732:8433 실측 11 > 간격 단계)
   static const _minHeight = 56.0;
-  static const _radius = 20.0;
+  static const _radius = AppSpacing.standardCardRadius;
   static const _paddingLeft = 20.0;
   static const _paddingRight = 12.0;
 
@@ -33,10 +34,7 @@ class _DeviceNotificationPermissionBannerState
   static const _iconHeight = 20.0;
   static const _iconToTextGap = 12.0;
 
-  /// `켜기` 버튼 (높이 34, 좌우 20, 모서리 8)
-  static const _buttonHeight = 34.0;
-  static const _buttonPaddingH = 20.0;
-  static const _buttonRadius = 8.0;
+  /// 글 > `켜기` 버튼
   static const _textToButtonGap = 8.0;
 
   @override
@@ -90,22 +88,11 @@ class _DeviceNotificationPermissionBannerState
             ),
           ),
           SizedBox(width: _textToButtonGap.w),
-          AppPressable(
+          ElumInlineButton(
+            label: l10n.notificationTurnOnDeviceNotification,
             onTap: () => controller.turnOn(context),
-            child: Container(
-              height: _buttonHeight.h,
-              padding: EdgeInsets.symmetric(horizontal: _buttonPaddingH.w),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: colors.buttonEnabled,
-                borderRadius: BorderRadius.circular(_buttonRadius.r),
-              ),
-              child: Text(
-                l10n.notificationTurnOnDeviceNotification,
-                style: context.typo.notificationBannerButton
-                    .copyWith(color: colors.buttonEnabledText),
-              ),
-            ),
+            backgroundColor: colors.buttonEnabled,
+            labelColor: colors.buttonEnabledText,
           ),
         ],
       ),

@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 PROMO_DIR = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = PROMO_DIR.parents[2]
 FONT_DIR = REPO_ROOT / 'client/assets/fonts'
-LOGO_PATH = REPO_ROOT / 'client/assets/images/logo_elum.svg'
+LOGO_PATH = REPO_ROOT / 'brand/logo_elum.svg'
 
 # 스토어 규격 (가로, 세로 픽셀): App Store 6.9형·6.5형, Google Play 휴대폰 9:16
 STORE_SIZES = {

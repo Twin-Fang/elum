@@ -11,6 +11,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/collapse_while_keyboard_open.dart';
+import '../../../../core/widgets/elum_bottom_fade.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/elum_toast.dart';
@@ -266,27 +267,7 @@ class RoutineFlowScaffold extends ConsumerWidget {
                         : Stack(
                             children: [
                               Positioned.fill(child: child),
-                              if (MediaQuery.viewInsetsOf(context).bottom <= 0)
-                                Positioned(
-                                  left: 0,
-                                  right: 0,
-                                  bottom: 0,
-                                  height: ElumScaffold.bottomFadeHeight.h,
-                                  child: IgnorePointer(
-                                    child: DecoratedBox(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          begin: Alignment.topCenter,
-                                          end: Alignment.bottomCenter,
-                                          colors: [
-                                            context.colors.background.withValues(alpha: 0),
-                                            context.colors.background,
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                              if (MediaQuery.viewInsetsOf(context).bottom <= 0) const ElumBottomFade(),
                             ],
                           ),
                   ),

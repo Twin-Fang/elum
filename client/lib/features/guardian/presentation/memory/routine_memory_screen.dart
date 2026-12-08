@@ -17,9 +17,11 @@ import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/elum_circle_icon_button.dart';
 import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
 import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_quick_menu_sheet.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
+import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/widgets/min_tap_target.dart';
 import '../../../../core/widgets/pro_teaser.dart';
@@ -51,8 +53,6 @@ class RoutineMemoryScreen extends ConsumerStatefulWidget {
 }
 
 class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
-  static const _titleRowTop = ElumScaffold.settingsBackTop;
-  static const _topGap = 8.0;
   static const _sectionGap = 16.0;
   static const _exportFile = 'routine_memory.json';
 
@@ -61,19 +61,29 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
   @override
   Widget build(BuildContext context) {
     final access = ref.watch(planAccessProvider);
+    final isTeaser = access.shouldShowTeaserFor(PlanBenefit.routineMemory);
+    // 메뉴는 메모리를 받은 뒤에만 (내보낼 · 지울 것이 있어야 함)
+    final loadedMemory = isTeaser ? null : ref.watch(routineMemoryControllerProvider).value;
     return ElumScaffold(
       onBack: context.popOrHome,
       // 머리 제목: 설정에서 누른 이름 그대로 (어느 화면인지 바로 보이게)
       title: context.l10n.guardianSettingsRoutineMemory,
-      backTop: _titleRowTop,
       horizontalPadding: 16,
-      child: access.shouldShowTeaserFor(PlanBenefit.routineMemory) ? _proTeaser(context) : _memoryBody(context),
+      // 메뉴: 상단 바 오른쪽 동그라미 ⋯ (#1458)
+      trailing: loadedMemory == null
+          ? null
+          : ElumCircleIconButton(
+              iconAsset: AppAssets.iconMenuDots,
+              semanticLabel: context.l10n.memoryMenuLabel,
+              onTap: () => _openMenu(context, loadedMemory),
+            ),
+      child: isTeaser ? _proTeaser(context) : _memoryBody(context),
     );
   }
 
   Widget _proTeaser(BuildContext context) => SingleChildScrollView(
     child: Padding(
-      padding: EdgeInsets.symmetric(vertical: _sectionGap.h),
+      padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h, bottom: _sectionGap.h),
       child: ProTeaser(
         title: context.l10n.proTeaserRoutineMemoryTitle,
         benefit: context.l10n.proTeaserRoutineMemoryBenefit,
@@ -110,27 +120,18 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
     final controller = ref.read(routineMemoryControllerProvider.notifier);
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.only(top: _topGap.h, bottom: _sectionGap.h),
-        // 들어올 때 차례로 떠오름 (메뉴 > 머리 카드 > 목록)
+        padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h, bottom: _sectionGap.h),
+        // 들어올 때 차례로 떠오름 (머리 카드 > 목록)
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: revealInOrder([
-            // 메뉴: 앱 머리 줄 바로 가기와 같은 동그라미 ⋯ (#1458)
-            Align(
-              alignment: Alignment.centerRight,
-              child: ElumCircleIconButton(
-                iconAsset: AppAssets.iconMenuDots,
-                semanticLabel: l10n.memoryMenuLabel,
-                onTap: () => _openMenu(context, memory),
-              ),
-            ),
             RoutineMemoryHeroCard(
               elumiName: elumiName,
               memory: memory,
               selectedTab: _tab,
               onTabSelected: (tab) => setState(() => _tab = tab),
             ),
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: space.sectionGap.h),
             // 자동 찾기가 꺼져 있으면 목록은 흐리게 (읽고 고칠 수는 있음)
             Opacity(
               opacity: memory.isEnabled ? 1 : AppEffects.inactiveContentOpacity,
@@ -139,7 +140,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
                 duration: AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast,
                 child: KeyedSubtree(
                   key: ValueKey(_tab),
-                  child: memory.hasNothing ? _EmptyBody() : _list(context, memory),
+                  child: memory.hasNothing ? const _EmptyBody() : _list(context, memory),
                 ),
               ),
             ),
@@ -176,16 +177,10 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: space.xs.w),
-          child: Row(
-            children: [
-              Expanded(child: Text(header, style: context.typo.settingsGroupLabel.copyWith(color: colors.settingsGroupLabel))),
-              if (hint != null) Text(hint, style: context.typo.creditCaption.copyWith(color: colors.textSecondary)),
-            ],
-          ),
+        ElumSectionLabel(
+          text: header,
+          trailing: hint == null ? null : Text(hint, style: context.typo.creditCaption.copyWith(color: colors.textSecondary)),
         ),
-        SizedBox(height: space.xs.h),
         if (rows.isEmpty)
           Padding(
             padding: EdgeInsets.symmetric(vertical: space.md.h),
@@ -199,7 +194,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
           DecoratedBox(
             decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(space.cardRadius.r)),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: space.md.w, vertical: space.xs.h),
+              padding: EdgeInsets.symmetric(horizontal: space.cardInset.w, vertical: space.xs.h),
               child: Column(children: rows),
             ),
           ),
@@ -229,7 +224,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
           child: AppPressable(
             onTap: () => _runSave(context, () => controller.setEnabled(!memory.isEnabled)),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: context.space.xs.w, vertical: context.space.xs.h),
+              padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w, vertical: context.space.xs.h),
               child: Row(
                 children: [
                   Expanded(child: Text(l10n.memoryAutoFind, style: context.typo.settingsTileLabel.copyWith(color: colors.textPrimary))),
@@ -240,7 +235,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
           ),
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.space.xs.w),
+          padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w),
           child: Text(l10n.memoryAutoFindNote(memory.autoApplyCount), style: context.typo.creditCaption.copyWith(color: colors.textSecondary)),
         ),
       ],
@@ -355,18 +350,18 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
 
 enum _MenuChoice { export, clear }
 
-
-
-/// 규칙·기록이 하나도 없음: 그림 + 안내
+/// 규칙·기록이 하나도 없음: 그림 + 안내 (공통 빈 상태, 칸 안 크기)
 class _EmptyBody extends StatelessWidget {
+  const _EmptyBody();
+
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: context.space.lg.h),
-      child: Text(
-        context.l10n.memoryEmptyTitle,
-        textAlign: TextAlign.center,
-        style: context.typo.creditBody.copyWith(color: context.colors.textSecondary),
+      child: ElumEmptyState(
+        size: ElumEmptyStateSize.inline,
+        illustrationAsset: AppAssets.emptyStateNoRoutines,
+        title: context.l10n.memoryEmptyTitle,
       ),
     );
   }

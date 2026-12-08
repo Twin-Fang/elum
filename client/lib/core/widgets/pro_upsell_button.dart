@@ -79,8 +79,7 @@ class _OutlinedUpsellButton extends StatelessWidget {
   final String label;
   final VoidCallback? onTap;
 
-  /// 최소 높이 52 (민트 버튼과 같음) · 테두리 2
-  static const _minHeight = 52.0;
+  /// 테두리 2 (높이는 민트 버튼과 같음)
   static const _borderWidth = 2.0;
 
   @override
@@ -95,7 +94,7 @@ class _OutlinedUpsellButton extends StatelessWidget {
         onTap: onTap,
         child: Container(
           width: double.infinity,
-          constraints: BoxConstraints(minHeight: _minHeight.h),
+          constraints: BoxConstraints(minHeight: space.mediumButtonH.h),
           padding: EdgeInsets.symmetric(horizontal: space.md.w, vertical: space.xs.h),
           alignment: Alignment.center,
           decoration: BoxDecoration(

@@ -17,6 +17,7 @@ import 'guardian_bottom_nav.dart';
 import 'guardian_tab.dart';
 import 'guardian_tab_icon.dart';
 import 'guardian_tab_pressable.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 태블릿 보호자 옆 메뉴: 로고 · 이룸이 카드 · 칸 4개 · 맨 아래 이룸이 화면 (#798 시안 T3)
 ///
@@ -39,7 +40,7 @@ class GuardianSideNav extends ConsumerWidget {
   static const _logoWidth = 80.0;
   static const _badgeSize = 40.0;
   static const _itemIconSize = 24.0;
-  static const _itemRadius = 14.0;
+  static const _itemRadius = AppSpacing.standardPillRadius;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

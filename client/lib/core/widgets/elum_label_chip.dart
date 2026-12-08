@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
+import '../../core/theme/app_spacing.dart';
 
 /// 이름 옆 작은 칩 (나 · 보호자 · 선생님): 함께하는 사람 줄, 내 정보 닉네임 카드
 ///
@@ -22,7 +23,7 @@ class ElumLabelChip extends StatelessWidget {
 
   static const _padH = 12.0;
   static const _padV = 6.0;
-  static const _radius = 8.0;
+  static const _radius = AppSpacing.standardPillRadius;
   static const _borderWidth = 1.0;
 
   @override

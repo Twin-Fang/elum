@@ -3,6 +3,7 @@ package com.chuseok22.elumserver.admin.application.list;
 import com.chuseok22.elumserver.admin.application.dto.response.AdminMemberResponse;
 import com.chuseok22.elumserver.admin.application.format.AdminAccountKindBadges;
 import com.chuseok22.elumserver.admin.application.format.AdminDateFormatter;
+import com.chuseok22.elumserver.admin.application.format.AdminPlanBadges;
 import com.chuseok22.elumserver.admin.application.list.AdminListDefinition.Filter;
 import com.chuseok22.elumserver.admin.application.list.AdminCsvExporter.CsvColumn;
 import com.chuseok22.elumserver.admin.application.list.AdminListDefinition.Column;
@@ -21,12 +22,12 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * 회원 목록 선언: 열, 검색(회원 id 조각·아이디·보호자 닉네임·이룸이 호칭), 필터 8개(요금제, 상태, 로그인 제공자, 계정 종류, 가입일·최근 활동 기간), 정렬 허용 열, 응답 > 표 행·CSV 변환
+ * 회원 목록 선언: 열, 검색(회원 id 조각·아이디·보호자 닉네임·이룸이 호칭), 필터 8개(구독 요금제, 상태, 로그인 제공자, 계정 종류, 가입일·최근 활동 기간), 정렬 허용 열, 응답 > 표 행·CSV 변환
  * 정렬은 isSortable 열만 허용되고 그 밖은 기본 정렬(가입일 최신순)로 돌아감
  */
 public final class AdminMemberList {
 
-  /// 필터 키: plan 은 지금 유효한 요금제, status 는 계정 상태
+  /// 필터 키: plan 은 구독 행 기준 요금제(DB 쿼리라 선물·체험 Pro 는 구독 Pro 아님으로 나옴), status 는 계정 상태
   public static final String FILTER_PLAN = "plan";
   public static final String FILTER_STATUS = "status";
   /// 필터 키: 가입일 기간 (yyyy-MM-dd, 비우면 제한 없음 — 가입 추이 막대에서 넘어옴)
@@ -58,6 +59,8 @@ public final class AdminMemberList {
   private static final String COLUMN_CURRENT_WEEK_CREDIT = "currentWeekCredit";
   private static final String CREDIT_DETAIL_PATH = "/admin/credits/members/";
   private static final String PROVIDER_DELIMITER = ", ";
+  /// 요금제 열: 요금제와 출처 사이 ("프로 · 관리자 발급")
+  private static final String PLAN_SOURCE_DELIMITER = " · ";
   private static final String NO_HISTORY_TEXT = "변경 이력 없음";
   private static final String BLANK_TEXT = "-";
 
@@ -82,9 +85,10 @@ public final class AdminMemberList {
       new Column(COLUMN_PLAN_LAST_CHANGED, "요금제 마지막 변경", false)),
     List.of("id", "username", "nickname", "profileNickname"),
     List.of(
-      new Filter(FILTER_PLAN, "요금제", List.of(
-        new Option(PlanType.FREE.name(), PlanType.FREE.getLabel()),
-        new Option(PlanType.PRO.name(), PlanType.PRO.getLabel()))),
+      // 표의 요금제 열은 선물·체험까지 합친 적용 요금제라, 구독 행으로만 거르는 이 필터는 이름으로 구분
+      new Filter(FILTER_PLAN, "구독 요금제", List.of(
+        new Option(PlanType.FREE.name(), "구독 Pro 아님"),
+        new Option(PlanType.PRO.name(), "구독 중 Pro"))),
       new Filter(FILTER_STATUS, "상태", List.of(
         new Option(MemberStatus.ACTIVE.name(), MemberStatus.ACTIVE.getLabel()),
         new Option(MemberStatus.SUSPENDED.name(), MemberStatus.SUSPENDED.getLabel()),
@@ -186,10 +190,18 @@ public final class AdminMemberList {
     cells.put(SORT_LAST_ACTIVITY, dateFormatter.format(member.lastActivityAt()));
     cells.put(SORT_CREATED_AT, dateFormatter.format(member.createdAt()));
     cells.put(COLUMN_PLAN_LAST_CHANGED, lastChangedText(member, dateFormatter));
+    Map<String, String> cellTones = new LinkedHashMap<>();
     String accountKindTone = AdminAccountKindBadges.toneOf(member.accountKind());
+    if (accountKindTone != null) {
+      cellTones.put(COLUMN_ACCOUNT_KIND, accountKindTone);
+    }
+    // Pro 는 출처 색 배지, 무료는 글자 그대로
+    String planSourceTone = member.plan() == PlanType.PRO ? AdminPlanBadges.toneOf(member.planSource()) : null;
+    if (planSourceTone != null) {
+      cellTones.put(SORT_PLAN, planSourceTone);
+    }
     return new AdminListRow("/admin/members/" + member.id(), cells,
-      Map.of(COLUMN_CURRENT_WEEK_CREDIT, CREDIT_DETAIL_PATH + member.id()),
-      accountKindTone == null ? Map.of() : Map.of(COLUMN_ACCOUNT_KIND, accountKindTone));
+      Map.of(COLUMN_CURRENT_WEEK_CREDIT, CREDIT_DETAIL_PATH + member.id()), cellTones);
   }
 
   /**
@@ -223,11 +235,14 @@ public final class AdminMemberList {
   }
 
 
+  // 적용 요금제 > 표 글: 무료는 "무료", Pro 는 "프로 · 출처 (~종료일)"
   private static String planText(AdminMemberResponse member, AdminDateFormatter dateFormatter) {
-    if (member.plan() == PlanType.PRO && member.planExpiresAt() != null) {
-      return member.plan().getLabel() + " (~" + dateFormatter.format(member.planExpiresAt()) + ")";
+    if (member.plan() != PlanType.PRO) {
+      return member.plan().getLabel();
     }
-    return member.plan().getLabel();
+    String sourceText = member.planSource() == null ? "" : PLAN_SOURCE_DELIMITER + member.planSource().getLabel();
+    String expiresText = member.planExpiresAt() == null ? "" : " (~" + dateFormatter.format(member.planExpiresAt()) + ")";
+    return member.plan().getLabel() + sourceText + expiresText;
   }
 
   private static String statusText(AdminMemberResponse member, AdminDateFormatter dateFormatter) {

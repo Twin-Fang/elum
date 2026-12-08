@@ -5,10 +5,24 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 
 import java.util.HashMap;
 import java.util.Map;
+import com.google.firebase.messaging.MessagingErrorCode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class FcmPushSenderTest {
+
+  @Test
+  @DisplayName("다른 Firebase 프로젝트 토큰(SENDER_ID_MISMATCH)도 무효로 본다: 아니면 같은 토큰으로 매번 실패를 되풀이한다")
+  void senderMismatch_isInvalidToken_butTransientErrorsAreNot() {
+    assertThat(FcmPushSender.isInvalidTokenError(MessagingErrorCode.SENDER_ID_MISMATCH)).isTrue();
+    assertThat(FcmPushSender.isInvalidTokenError(MessagingErrorCode.UNREGISTERED)).isTrue();
+    assertThat(FcmPushSender.isInvalidTokenError(MessagingErrorCode.INVALID_ARGUMENT)).isTrue();
+    // 일시 장애는 토큰을 지우면 안 됨
+    assertThat(FcmPushSender.isInvalidTokenError(MessagingErrorCode.UNAVAILABLE)).isFalse();
+    assertThat(FcmPushSender.isInvalidTokenError(MessagingErrorCode.QUOTA_EXCEEDED)).isFalse();
+    assertThat(FcmPushSender.isInvalidTokenError(MessagingErrorCode.INTERNAL)).isFalse();
+    assertThat(FcmPushSender.isInvalidTokenError(null)).isFalse();
+  }
 
   @Test
   @DisplayName("data 의 null·빈 값 항목은 FCM 에 넘기기 전에 뺀다")

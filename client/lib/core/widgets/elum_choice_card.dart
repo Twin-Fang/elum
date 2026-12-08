@@ -6,6 +6,7 @@ import '../text/keep_words.dart';
 import '../theme/app_motion.dart';
 import '../theme/theme_context_ext.dart';
 import 'kept_text.dart';
+import '../theme/app_spacing.dart';
 
 /// 둘 중 하나 고르기 카드: 앞 낱말만 색을 달리한 제목 > 설명 한 줄, 고르면 테두리·바탕 강조 (#1535)
 /// 쓰는 곳 2개: 역할 선택(보호자, 이룸이) · 온보딩 기기 고르기. 누름·고른 상태 낭독은 SelectableGroup 이 맡음
@@ -30,7 +31,7 @@ class ElumChoiceCard extends StatelessWidget {
 
   /// Figma 344×96 (`732:5176`) 은 최소 높이: 큰 글자에서 카드가 늘어남
   static const _minimumHeight = 96.0;
-  static const _horizontalPadding = 24.0;
+  static const _horizontalPadding = AppSpacing.standardCardInset;
   static const _titleToDescription = 12.0;
 
   @override

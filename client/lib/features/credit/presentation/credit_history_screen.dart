@@ -40,10 +40,6 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
   /// 첫 날짜가 y131 에서 시작한다: 스크롤 고정 영역(115) 아래로 8 + 16 (설정 메인과 같다)
   static const _firstDateTopGap = 16.0;
 
-  /// 날짜 묶음 사이 (Figma `1589:8519` gap 24)
-  static const _dayGap = 24.0;
-
-
   @override
   void initState() {
     super.initState();
@@ -71,7 +67,6 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
     return ElumScaffold(
       onBack: context.popOrHome,
       title: context.l10n.creditHistoryTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 올린 날짜 머리글이 제목 줄 밑에서 반쯤 잘린 채 보이지 않게 윗변 흐림
       isTopScrollFaded: true,
@@ -101,7 +96,7 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
     final footers = <Widget>[
       if (state.isLoadingMore)
         Padding(
-          padding: EdgeInsets.only(bottom: _dayGap.h),
+          padding: EdgeInsets.only(bottom: context.space.lg.h),
           child: Center(
             child: ElumSpinner(
               size: 24.w,
@@ -126,7 +121,7 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
         final dayIndex = index - 1;
         if (dayIndex < days.length) {
           return Padding(
-            padding: EdgeInsets.only(bottom: _dayGap.h),
+            padding: EdgeInsets.only(bottom: context.space.lg.h),
             child: CreditHistoryDayCard(day: days[dayIndex]),
           );
         }
@@ -144,7 +139,6 @@ class _EmptyBody extends StatelessWidget {
   Widget build(BuildContext context) => ElumEmptyState(
     illustrationAsset: AppAssets.notificationsEmptyLumi,
     title: context.l10n.creditHistoryEmptyTitle,
-    body: context.l10n.creditHistoryEmptyBody,
   );
 }
 

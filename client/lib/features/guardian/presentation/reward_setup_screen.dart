@@ -12,9 +12,11 @@ import '../../../core/network/app_failure.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/elum_centered_headline.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/faded_scroll_view.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/min_tap_target.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/show_failure.dart';
@@ -342,8 +344,6 @@ class _RewardLayout {
   /// 상단바 끝(111) → 반짝임(185).
   static double get topToSparkles => 74.h;
 
-  /// 제목 끝(311) → 부제(323).
-  static double get titleToBody => 12.h;
 
   /// 부제 끝(341) → 입력칸(389).
   static double get bodyToInput => 48.h;
@@ -368,21 +368,10 @@ class _Headline extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    return Column(
-      children: [
-        Text(
-          // 줄바꿈 위치는 시안이 정한 대로다
-          context.l10n.rewardHeadlineTitle,
-          textAlign: TextAlign.center,
-          style: context.typo.promptTitle.copyWith(color: colors.textPrimary),
-        ),
-        SizedBox(height: _RewardLayout.titleToBody),
-        Text(
-          context.l10n.rewardHeadlineBody,
-          textAlign: TextAlign.center,
-          style: context.typo.promptBody.copyWith(color: colors.promptMuted),
-        ),
-      ],
+    // 줄바꿈 위치는 시안이 정한 대로 (제목의 \n), 그 줄 안에서만 어절 단위
+    return ElumCenteredHeadline(
+      title: context.l10n.rewardHeadlineTitle,
+      titleStyle: context.typo.promptTitle.copyWith(color: colors.textPrimary),
     );
   }
 }
@@ -463,7 +452,7 @@ class _HelpLink extends StatelessWidget {
           ),
           SizedBox(width: _gap.w),
           Flexible(
-            child: Text(
+            child: KeptText(
               context.l10n.rewardWhyTitle,
               style: context.typo.helpLink.copyWith(color: color),
             ),

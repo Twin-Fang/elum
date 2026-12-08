@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../haptics/tap_haptics.dart';
 import '../theme/app_motion.dart';
 
 /// [trigger] 값이 바뀌면 자식을 한 번 흔들어 잘못된 입력을 알린다.
@@ -69,7 +69,7 @@ class _AppShakeState extends State<AppShake>
     super.didUpdateWidget(old);
     if (widget.trigger == old.trigger) return;
 
-    if (widget.haptic) HapticFeedback.lightImpact();
+    if (widget.haptic) playLightHaptic();
     if (AppMotion.isReducedMotionOf(context)) return;
     _controller.forward(from: 0);
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/assets/app_assets.dart';
@@ -10,7 +9,6 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_reveal.dart';
-import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../../member/application/member_providers.dart';
@@ -20,6 +18,8 @@ import 'widgets/my_info_elumi_group.dart';
 import 'widgets/my_info_nickname_card.dart';
 import 'widgets/my_plan_card.dart';
 import '../../subscription/domain/plan_benefit.dart';
+import '../../../core/widgets/elum_circle_icon_button.dart';
+import '../../../core/widgets/character_badge.dart';
 
 /// 하단 바 내정보 칸의 첫 화면 (시안 1736:8780): 내 요금제 > AI 크레딧 > 닉네임 > 이룸이 > 바로가기
 ///
@@ -28,16 +28,11 @@ import '../../subscription/domain/plan_benefit.dart';
 class GuardianMyInfoScreen extends ConsumerWidget {
   const GuardianMyInfoScreen({super.key});
 
-  /// 카드 묶음 사이 간격 (시안 gap 16)
-  static const _groupGap = 16.0;
-
   /// 시안 실측: 제목 줄 왼쪽 24 · 카드 좌우 16 · 제목 줄 > 첫 카드 20
   static const _cardsH = 16.0;
   static const _titleToCards = 20.0;
 
   /// 설정 톱니 그림 24 · 누름 영역 44
-  static const _gearIconSize = 24.0;
-  static const _gearTapSize = 44.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,14 +48,14 @@ class GuardianMyInfoScreen extends ConsumerWidget {
     // 위에서부터 차례로 나타날 묶음 (크레딧이 꺼져 있으면 자리도 간격도 없음 > 카드가 아래 간격을 가짐)
     final sections = <Widget>[
       const MyPlanCard(),
-      SizedBox(height: _groupGap.h),
+      SizedBox(height: context.space.cardGap.h),
       const AiCreditCard(),
       MyInfoNicknameCard(account: account),
       if (profiles != null && profiles.isNotEmpty) ...[
-        SizedBox(height: _groupGap.h),
+        SizedBox(height: context.space.cardGap.h),
         MyInfoElumiGroup(profiles: profiles),
       ],
-      SizedBox(height: _groupGap.h),
+      SizedBox(height: context.space.cardGap.h),
       _buildShortcuts(context, ref),
     ];
 
@@ -105,7 +100,7 @@ class GuardianMyInfoScreen extends ConsumerWidget {
     ];
   }
 
-  /// 제목 줄: 제목 | 설정 톱니 (톱니 누름 영역이 오른쪽 여백을 겸함)
+  /// 제목 줄: 제목 | 설정 톱니
   Widget _buildTitleRow(BuildContext context) {
     final space = context.space;
     final colors = context.colors;
@@ -113,41 +108,29 @@ class GuardianMyInfoScreen extends ConsumerWidget {
       padding: EdgeInsets.fromLTRB(
         space.screenH.w,
         space.sm.h,
-        space.screenH.w - (_gearTapSize - _gearIconSize) / 2,
+        space.screenH.w,
         0,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              context.l10n.guardianTabMe,
-              style: context.typo.libraryTitle.copyWith(
-                color: colors.textPrimary,
-              ),
-            ),
-          ),
-          AppPressable(
-            onTap: () => context.push(Routes.guardianSettings),
-            scaleDown: AppPressable.scaleIcon,
-            semanticLabel: context.l10n.guardianSettingsTitle,
-            child: SizedBox(
-              width: _gearTapSize.w,
-              height: _gearTapSize.w,
-              child: Center(
-                child: SvgPicture.asset(
-                  AppAssets.iconSettings,
-                  width: _gearIconSize.w,
-                  height: _gearIconSize.w,
-                  colorFilter: ColorFilter.mode(
-                    colors.myInfoMetaText,
-                    BlendMode.srcIn,
-                  ),
-                  excludeFromSemantics: true,
+      // 다른 탭 제목 줄(오른쪽 캐릭터 배지 높이)과 같은 높이 > 제목이 같은 자리
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: CharacterBadge.size.w),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                context.l10n.guardianTabMe,
+                style: context.typo.libraryTitle.copyWith(
+                  color: colors.textPrimary,
                 ),
               ),
             ),
-          ),
-        ],
+            ElumCircleIconButton(
+              iconAsset: AppAssets.iconSettings,
+              semanticLabel: context.l10n.guardianSettingsTitle,
+              onTap: () => context.push(Routes.guardianSettings),
+            ),
+          ],
+        ),
       ),
     );
   }

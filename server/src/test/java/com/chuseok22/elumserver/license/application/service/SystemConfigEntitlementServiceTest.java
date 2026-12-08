@@ -6,10 +6,14 @@ import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.license.core.Entitlement;
 import com.chuseok22.elumserver.license.core.PlanType;
 import com.chuseok22.elumserver.license.core.SubscriptionSource;
@@ -19,8 +23,10 @@ import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionRe
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,6 +42,9 @@ class SystemConfigEntitlementServiceTest {
 
   @Mock
   private SubscriptionRepository subscriptionRepository;
+
+  @Mock
+  private SubscriptionService subscriptionService;
 
   @Mock
   private SystemConfigService systemConfigService;
@@ -153,6 +162,75 @@ class SystemConfigEntitlementServiceTest {
   void blankMemberId_isFreeWithoutQuery() {
     assertThat(entitlementService.planOf(null)).isEqualTo(PlanType.FREE);
     assertThat(entitlementService.planOf(" ")).isEqualTo(PlanType.FREE);
+  }
+
+  // --- 적용 요금제: 출처와 종료 시각 (관리자 화면 배지) ---
+
+  @Test
+  @DisplayName("적용 요금제는 planOf 와 같은 판정에 출처·종료 시각을 붙인다 — 구독 행 출처, 선물, 체험, Free")
+  void appliedPlanOf_carriesSourceAndEnd() {
+    LocalDateTime proEndsAt = LocalDateTime.now().plusDays(5);
+    Subscription manualPro = subscription(PlanType.PRO, SubscriptionStatus.ACTIVE, proEndsAt);
+    manualPro.setSource(SubscriptionSource.MANUAL);
+    when(subscriptionRepository.findByMemberId("manual")).thenReturn(Optional.of(manualPro));
+    when(subscriptionRepository.findByMemberId("gift")).thenReturn(Optional.empty());
+    when(subscriptionRepository.findByMemberId("free")).thenReturn(Optional.of(signupFreeRow()));
+    LocalDateTime giftEndsAt = LocalDateTime.now().plusDays(80);
+    when(memberProPromotion.findPromotion(eq("gift"), any(), any()))
+      .thenReturn(Optional.of(new MemberProPromotion.Promotion(SubscriptionSource.PRO_GIFT, giftEndsAt)));
+    when(memberProPromotion.findPromotion(eq("free"), any(), any())).thenReturn(Optional.empty());
+
+    assertThat(entitlementService.appliedPlanOf("manual")).isEqualTo(AppliedPlan.pro(SubscriptionSource.MANUAL, proEndsAt));
+    assertThat(entitlementService.appliedPlanOf("gift")).isEqualTo(AppliedPlan.pro(SubscriptionSource.PRO_GIFT, giftEndsAt));
+    assertThat(entitlementService.appliedPlanOf("free")).isEqualTo(AppliedPlan.FREE);
+    // 구독 행이 이미 Pro 면 선물·체험은 묻지 않는다 (구독이 우선)
+    verify(memberProPromotion, never()).findPromotion(eq("manual"), any(), any());
+  }
+
+  @Test
+  @DisplayName("일괄 판정은 구독 행을 한 번에 읽고, 지금 Pro 구독이 아닌 회원만 선물·체험 판정에 넘긴다 — 회원마다 단건 조회하지 않는다")
+  void appliedPlansOf_readsSubscriptionsOnce_askingPromotionOnlyForNonProSubscribers() {
+    Subscription manualPro = subscription(PlanType.PRO, SubscriptionStatus.ACTIVE, null);
+    manualPro.setSource(SubscriptionSource.MANUAL);
+    Subscription endedPro = subscription(PlanType.PRO, SubscriptionStatus.ACTIVE, LocalDateTime.now().minusDays(1));
+    endedPro.setSource(SubscriptionSource.MANUAL);
+    Map<String, Subscription> rows = Map.of("manual", manualPro, "ended", endedPro);
+    LocalDateTime giftEndsAt = LocalDateTime.now().plusDays(80);
+    when(subscriptionService.findAllByMemberIds(List.of("manual", "ended", "gift", "free"))).thenReturn(rows);
+    when(memberProPromotion.findPromotions(eq(List.of("ended", "gift", "free")), eq(rows), any()))
+      .thenReturn(Map.of("gift", new MemberProPromotion.Promotion(SubscriptionSource.PRO_GIFT, giftEndsAt)));
+
+    Map<String, AppliedPlan> plans = entitlementService.appliedPlansOf(List.of("manual", "ended", "gift", "free", "gift", " "));
+
+    assertThat(plans).containsOnlyKeys("manual", "ended", "gift", "free");
+    assertThat(plans.get("manual")).isEqualTo(AppliedPlan.pro(SubscriptionSource.MANUAL, null));
+    assertThat(plans.get("ended")).isEqualTo(AppliedPlan.FREE);
+    assertThat(plans.get("gift")).isEqualTo(AppliedPlan.pro(SubscriptionSource.PRO_GIFT, giftEndsAt));
+    assertThat(plans.get("free")).isEqualTo(AppliedPlan.FREE);
+    verify(subscriptionRepository, never()).findByMemberId(any());
+  }
+
+  @Test
+  @DisplayName("일괄 판정은 회원을 1000명씩 끊어 조회한다 — 한 번에 너무 많은 IN 값을 넘기지 않는다")
+  void appliedPlansOf_splitsLargeBatchesIntoChunks() {
+    List<String> memberIds = IntStream.range(0, SystemConfigEntitlementService.BATCH_QUERY_CHUNK_SIZE + 1)
+      .mapToObj(index -> "m" + index).toList();
+    when(subscriptionService.findAllByMemberIds(any())).thenReturn(Map.of());
+    when(memberProPromotion.findPromotions(any(), any(), any())).thenReturn(Map.of());
+
+    Map<String, AppliedPlan> plans = entitlementService.appliedPlansOf(memberIds);
+
+    assertThat(plans).hasSize(memberIds.size());
+    verify(subscriptionService, times(2)).findAllByMemberIds(any());
+  }
+
+  @Test
+  @DisplayName("일괄 판정의 조회 실패는 Free 로 바꾸지 않고 예외로 알린다 — 관리자 숫자가 조용히 틀리지 않게")
+  void appliedPlansOf_failureIsNotHiddenAsFree() {
+    when(subscriptionService.findAllByMemberIds(any())).thenThrow(new RuntimeException("DB 장애"));
+
+    assertThatThrownBy(() -> entitlementService.appliedPlansOf(List.of("m1")))
+      .isInstanceOf(RuntimeException.class).hasMessage("DB 장애");
   }
 
   // --- 권한 조회 ---

@@ -3,14 +3,17 @@ package com.chuseok22.elumserver.admin.application.dto.response;
 import java.time.LocalDateTime;
 
 /**
- * 대시보드 집계 한 벌: 회원, 요금제 분포, 일과, 오늘 AI 호출, 지금 적용 중 설정 요약, 지금·오늘 숫자, 확인할 일
+ * 대시보드 집계 한 벌: 회원, 요금제 분포(앱에 적용되는 Pro + 구독 중 Pro), 일과, 오늘 AI 호출, 지금 적용 중 설정 요약, 지금·오늘 숫자, 확인할 일
  * aggregatedAt: 집계한 시각 (60초 캐시라 화면 시각보다 늦을 수 있음)
  */
 public record AdminDashboardSummary(
   long memberCount,
   long activeMemberCount,
   long suspendedMemberCount,
+  /// 앱에 실제로 Pro 가 적용되는 회원 수 (구독 + 선물·체험)
   long proMemberCount,
+  /// 구독 행이 지금 Pro 인 회원 수 (proMemberCount 에서 선물·체험만 뺀 것)
+  long subscribedProMemberCount,
   long freeMemberCount,
   AdminRoutineStatusCounts routineStats,
   TodayAiStats todayAiStats,
