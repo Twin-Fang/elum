@@ -10,6 +10,7 @@
 
 | 문서 | 내용 |
 | --- | --- |
+| [docs/DESIGN.md](./docs/DESIGN.md) | **가장 먼저** — 색·좌우 선·모서리·버튼 4단·상단 바·눌림의 지금 값. 화면을 만들거나 고치기 전 |
 | [docs/figma-frames.md](./docs/figma-frames.md) | **화면 지도** — 전체 프레임 노드 ID + 대조 현황. 화면을 건드리기 전에 |
 | [docs/design-language.md](./docs/design-language.md) | **디자인 입맛** — 철학·반복 패턴·하지 않는 것·체크리스트. **시안 없이 새 화면을 만들기 전에** (AI 브레인스토밍 프롬프트에도 붙인다) |
 | [docs/design-system.md](./docs/design-system.md) | 색·타이포·간격·컴포넌트 토큰 (Figma 추출값) |
