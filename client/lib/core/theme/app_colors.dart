@@ -116,7 +116,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.sheetFieldFocusBorder,
     required this.infoHighlightPeachFill,
     required this.infoHighlightPeachAccent,
-    required this.infoCardShadow,
+    required this.closeIcon,
     required this.celebrationGlow,
     required this.celebrationGaugeTrack,
     required this.celebrationGaugeFill,
@@ -563,8 +563,8 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color infoHighlightPeachFill;
   // 피치 띠 강조
   final Color infoHighlightPeachAccent;
-  // 작은 카드 그림자 (보라 기 8%, 떠 있는 느낌만)
-  final Color infoCardShadow;
+  // 닫기 x 색 (시트 머리 x 와 같은 회색)
+  final Color closeIcon;
   // 보상 축하 그림 뒤 빛 (민트 55%)
   final Color celebrationGlow;
   // 보상 축하 게이지 빈 칸
@@ -1432,7 +1432,7 @@ class AppColors extends ThemeExtension<AppColors> {
     sheetFieldFocusBorder: Color(0xFF40BBA6),
     infoHighlightPeachFill: Color(0xFFFFF1E6),
     infoHighlightPeachAccent: Color(0xFFEB9B73),
-    infoCardShadow: Color(0x14230D60),
+    closeIcon: Color(0xFF74757D),
     celebrationGlow: Color(0x8C7BFFE5),
     celebrationGaugeTrack: Color(0xFFEFEFEF),
     celebrationGaugeFill: Color(0xFF55CFBA),
@@ -1766,7 +1766,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? sheetFieldFocusBorder,
     Color? infoHighlightPeachFill,
     Color? infoHighlightPeachAccent,
-    Color? infoCardShadow,
+    Color? closeIcon,
     Color? celebrationGlow,
     Color? celebrationGaugeTrack,
     Color? celebrationGaugeFill,
@@ -2088,7 +2088,7 @@ class AppColors extends ThemeExtension<AppColors> {
       sheetFieldFocusBorder: sheetFieldFocusBorder ?? this.sheetFieldFocusBorder,
       infoHighlightPeachFill: infoHighlightPeachFill ?? this.infoHighlightPeachFill,
       infoHighlightPeachAccent: infoHighlightPeachAccent ?? this.infoHighlightPeachAccent,
-      infoCardShadow: infoCardShadow ?? this.infoCardShadow,
+      closeIcon: closeIcon ?? this.closeIcon,
       celebrationGlow: celebrationGlow ?? this.celebrationGlow,
       celebrationGaugeTrack: celebrationGaugeTrack ?? this.celebrationGaugeTrack,
       celebrationGaugeFill: celebrationGaugeFill ?? this.celebrationGaugeFill,
@@ -2458,7 +2458,7 @@ class AppColors extends ThemeExtension<AppColors> {
       sheetFieldFocusBorder: Color.lerp(sheetFieldFocusBorder, other.sheetFieldFocusBorder, t)!,
       infoHighlightPeachFill: Color.lerp(infoHighlightPeachFill, other.infoHighlightPeachFill, t)!,
       infoHighlightPeachAccent: Color.lerp(infoHighlightPeachAccent, other.infoHighlightPeachAccent, t)!,
-      infoCardShadow: Color.lerp(infoCardShadow, other.infoCardShadow, t)!,
+      closeIcon: Color.lerp(closeIcon, other.closeIcon, t)!,
       celebrationGlow: Color.lerp(celebrationGlow, other.celebrationGlow, t)!,
       celebrationGaugeTrack: Color.lerp(celebrationGaugeTrack, other.celebrationGaugeTrack, t)!,
       celebrationGaugeFill: Color.lerp(celebrationGaugeFill, other.celebrationGaugeFill, t)!,
