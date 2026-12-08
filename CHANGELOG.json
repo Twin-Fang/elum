@@ -1,15 +1,44 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-01T00:30:37Z",
-    "currentVersion": "2.111.2",
+    "lastUpdated": "2026-12-08T12:37:53Z",
+    "currentVersion": "2.112.0",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 363
+    "totalReleases": 364
   },
   "releases": [
+    {
+      "version": "2.112.0",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-08",
+      "pr_number": 1657,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **버그 수정**\n  * 큰 글자에서 제목과 안내 글이 잘리던 문제를 고쳤어요\n  * 홈 안내 카드의 닫기 버튼이 잘 보여요\n\n* **개선**\n  * 화면마다 달랐던 여백과 버튼 모양을 맞췄어요\n  * 설명 글은 줄이고 흐린 글씨는 또렷해졌어요\n  * 버튼을 누를 때 반응이 더 잘 느껴져요",
+      "parsed_changes": {
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "큰 글자에서 제목과 안내 글이 잘리던 문제를 고쳤어요",
+            "홈 안내 카드의 닫기 버튼이 잘 보여요"
+          ]
+        },
+        "개선": {
+          "title": "개선",
+          "items": [
+            "화면마다 달랐던 여백과 버튼 모양을 맞췄어요",
+            "설명 글은 줄이고 흐린 글씨는 또렷해졌어요",
+            "버튼을 누를 때 반응이 더 잘 느껴져요"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "2.111.2",
       "project_type": "flutter",
