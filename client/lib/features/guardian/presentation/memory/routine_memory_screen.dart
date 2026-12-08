@@ -52,9 +52,7 @@ class RoutineMemoryScreen extends ConsumerStatefulWidget {
   ConsumerState<RoutineMemoryScreen> createState() => _RoutineMemoryScreenState();
 }
 
-class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
-  static const _titleRowTop = ElumScaffold.settingsBackTop;
-  static const _topGap = 8.0;
+class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {  static const _topGap = 8.0;
   static const _sectionGap = 16.0;
   static const _exportFile = 'routine_memory.json';
 
@@ -67,7 +65,6 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
       onBack: context.popOrHome,
       // 머리 제목: 설정에서 누른 이름 그대로 (어느 화면인지 바로 보이게)
       title: context.l10n.guardianSettingsRoutineMemory,
-      backTop: _titleRowTop,
       horizontalPadding: 16,
       child: access.shouldShowTeaserFor(PlanBenefit.routineMemory) ? _proTeaser(context) : _memoryBody(context),
     );

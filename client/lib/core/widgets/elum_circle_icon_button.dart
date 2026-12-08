@@ -6,15 +6,19 @@ import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 import 'pro_badge.dart';
 
-/// 머리 줄 바로 가기 동그라미: 연한 바탕(단계 줄 색) 지름 40 + 아이콘 20, 누르는 자리 48
-///
-/// 일과 상세 ↓ 카드 저장하기 · 일과 관리 📅 주간 계획이 같은 모양. Free 에게 권하는 입구면 아래 가장자리에 PRO 배지
+/// 상단 아이콘 버튼 한 벌: 지름 48 원 + 옅은 1px 테두리 (뒤로 · 설정 · 닫기 · 알림 · 더보기 · 머리 줄 바로 가기)
 class ElumCircleIconButton extends StatelessWidget {
   const ElumCircleIconButton({
     super.key,
     required this.iconAsset,
     required this.semanticLabel,
     required this.onTap,
+    this.iconSize = defaultIconSize,
+    this.iconColor,
+    this.backgroundColor,
+    this.borderColor,
+    this.touchSize = diameter,
+    this.overlay,
     this.shouldShowProBadge = false,
   });
 
@@ -22,45 +26,67 @@ class ElumCircleIconButton extends StatelessWidget {
 
   /// 낭독 이름 (글자가 없는 버튼이라 필수)
   final String semanticLabel;
-  final VoidCallback onTap;
+
+  /// null 이면 꺼진 버튼 (눌림 반응 없음)
+  final VoidCallback? onTap;
+
+  /// 그림 한 변 (여백이 그려진 그림은 크게)
+  final double iconSize;
+
+  /// 기본: 본문색 · 흰 원 · 옅은 테두리. 어두운 바탕 위 화면만 바꿈
+  final Color? iconColor;
+  final Color? backgroundColor;
+  final Color? borderColor;
+
+  /// 누름 상자 한 변. 이룸이 화면은 64 (이룸이 최소 터치)
+  final double touchSize;
+
+  /// 원 위에 겹치는 표시 (안 읽음 점). 원 기준 좌표
+  final Widget? overlay;
 
   /// Free 라 들어가면 Pro 미리 보기인 입구 (`PlanAccess.shouldShowTeaserFor`)
   final bool shouldShowProBadge;
 
-  /// 동그라미 지름 · 아이콘 한 변 (카드 저장하기 시안 export-button-v2 E)
-  static const _circleDiameter = 40.0;
-  static const _iconSize = 20.0;
+  static const diameter = 48.0;
+  static const defaultIconSize = 22.0;
 
-  /// 동그라미 바깥 여백 (누르는 자리 48 확보)
-  static const _touchPadding = 4.0;
-
-  /// PRO 배지 튀어나옴 (동그라미 아래 가장자리에 걸침: 가운데 아이콘 20 의 아래 끝 30 밑에서 시작)
-  static const _badgeHang = 13.0;
+  /// PRO 배지 튀어나옴 (원 아래 가장자리에 걸침)
+  static const _badgeHang = 9.0;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final overlay = this.overlay;
     final circle = Container(
-      width: _circleDiameter.w,
-      height: _circleDiameter.w,
-      alignment: Alignment.center,
-      // 단계 줄과 같은 바탕색: 시트·화면 바탕보다 한 단계 진해 눌리는 버튼으로 보임
-      decoration: BoxDecoration(color: colors.editChipBg, shape: BoxShape.circle),
-      child: SvgPicture.asset(
-        iconAsset,
-        width: _iconSize.w,
-        height: _iconSize.w,
-        excludeFromSemantics: true,
-        colorFilter: ColorFilter.mode(colors.sheetTitleText, BlendMode.srcIn),
+      width: diameter.w,
+      height: diameter.w,
+      decoration: BoxDecoration(
+        color: backgroundColor ?? colors.surface,
+        shape: BoxShape.circle,
+        border: Border.all(color: borderColor ?? colors.circleButtonBorder),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          SvgPicture.asset(
+            iconAsset,
+            width: iconSize.w,
+            height: iconSize.w,
+            excludeFromSemantics: true,
+            colorFilter: ColorFilter.mode(iconColor ?? colors.textPrimary, BlendMode.srcIn),
+          ),
+          ?overlay,
+        ],
       ),
     );
     return AppPressable(
       onTap: onTap,
       scaleDown: AppPressable.scaleIcon,
       semanticLabel: semanticLabel,
-      child: Padding(
-        padding: EdgeInsets.all(_touchPadding.w),
-        child: ProBadgeHang(isShown: shouldShowProBadge, hang: _badgeHang, child: circle),
+      // 정사각형이라 가로세로 모두 .w
+      child: SizedBox.square(
+        dimension: touchSize.w,
+        child: Center(child: ProBadgeHang(isShown: shouldShowProBadge, hang: _badgeHang, child: circle)),
       ),
     );
   }

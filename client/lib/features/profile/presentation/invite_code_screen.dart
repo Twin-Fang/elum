@@ -80,8 +80,6 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
   /// 폴링 요청이 아직 돌고 있다. 응답이 3초보다 늦을 때 요청이 쌓이지 않게 한다.
   bool _polling = false;
 
-  /// 설정 묶음 시안의 머리: 뒤로가기 y=67, 제목 y=147.
-  static const _settingsBackTop = ElumScaffold.settingsBackTop;
   static const _settingsTitleY = 147.0;
 
   @override
@@ -259,7 +257,6 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
     return ElumScaffold(
       onBack: context.popOrHome,
       title: context.l10n.inviteCodeTitle,
-      backTop: _settingsBackTop,
       // 만들지 못했거나 이룸이가 없으면 보낼 코드가 없어 꺼진다
       bottomButton: IssuedCodeShareButton(
         issued: failure == null && !_loading && !_noProfile ? issued : null,

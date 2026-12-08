@@ -41,15 +41,12 @@ class TalkRoutinePicker extends ConsumerWidget {
     return switch (routines) {
       // 0건: 왜 없는지 + 일과 관리로 가는 길 (막다른 화면이 되지 않게)
       AsyncData(value: final routines) when routines.isEmpty => ElumStateBody(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.space.screenH.w),
-          child: ElumEmptyState(
-            illustrationAsset: AppAssets.emptyStateNoRoutines,
-            title: l10n.talkSharePickEmpty,
-            body: l10n.talkSharePickEmptyHint,
-            actionLabel: l10n.talkSharePickEmptyAction,
-            onAction: () => context.go(Routes.guardianManage),
-          ),
+        child: ElumEmptyState(
+          illustrationAsset: AppAssets.emptyStateNoRoutines,
+          title: l10n.talkSharePickEmpty,
+          body: l10n.talkSharePickEmptyHint,
+          actionLabel: l10n.talkSharePickEmptyAction,
+          onAction: () => context.go(Routes.guardianManage),
         ),
       ),
       AsyncData(value: final routines) => ListView(

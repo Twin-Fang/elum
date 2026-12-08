@@ -81,9 +81,12 @@ class ImageStyleScreen extends ConsumerWidget {
             SizedBox(height: space.headerToContent),
             // 크레딧이 처음 나오는 자리: 얼마나 받고 어디에 쓰는지 한 줄 (크레딧이 꺼지면 비용 문장과 함께 숨김)
             if (creditCosts != null) ...[
-              Text(
-                ref.watch(creditPeriodUnitProvider).creditIntro(context.l10n, ref.watch(creditGrantPerPeriodProvider)),
-                style: context.typo.creditCaption.copyWith(color: context.colors.textSecondary),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: space.cardInset.w),
+                child: Text(
+                  ref.watch(creditPeriodUnitProvider).creditIntro(context.l10n, ref.watch(creditGrantPerPeriodProvider)),
+                  style: context.typo.creditCaption.copyWith(color: context.colors.textSecondary),
+                ),
               ),
               SizedBox(height: space.xs.h),
             ],

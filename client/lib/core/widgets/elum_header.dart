@@ -8,6 +8,7 @@ import '../layout/app_text_scale.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pop_in.dart';
 import 'app_reveal.dart';
+import 'elum_back_button.dart';
 import 'elum_scaffold.dart';
 import 'kept_text.dart';
 
@@ -73,7 +74,7 @@ class ElumHeader extends StatelessWidget {
   static const _titleY = 131.0;
 
   /// 뒤로가기 하단 (y=79 + 40). 뼈대 밖에서 쓸 때의 폴백값이다.
-  static const _backBoxBottom = 119.0;
+  static const _backBoxBottom = ElumScaffold.backBoxTop + ElumBackButton.boxSize;
 
   /// 제목 하단(199) → 설명(211)
   static const _titleToDescription = 12.0;
@@ -87,7 +88,7 @@ class ElumHeader extends StatelessWidget {
         ElumScaffoldTopScope.maybeOf(context) ??
         (hasBackButton ? _backBoxBottom : 0.0);
 
-    // 뒤로가기가 있으면 뼈대가 119까지 소비했다 → 남은 간격은 131-119=12.
+    // 뒤로가기가 있으면 뼈대가 111까지 씀 > 남은 간격 20
     // 없으면 화면 최상단부터이므로 SafeArea를 뺀 만큼 띄운다.
     final y = titleY ?? _titleY;
     final topGap = consumedTop > 0
@@ -124,16 +125,25 @@ class ElumHeader extends StatelessWidget {
     Widget revealed(int index, Widget child) =>
         shouldRevealOnEnter ? AppReveal(index: index, child: child) : child;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(height: topGap),
-        revealed(0, titleRow),
-        if (description != null) ...[
-          SizedBox(height: _titleToDescription.h),
-          revealed(1, _description(context)),
+    // 제목 선(titleInsetH)까지 뼈대 여백에서 모자란 만큼
+    final consumedHorizontal = ElumScaffoldTopScope.horizontalOf(context);
+    final sideInset = consumedHorizontal == null
+        ? 0.0
+        : (context.space.titleInsetH - consumedHorizontal).clamp(0.0, context.space.titleInsetH);
+
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: sideInset.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: topGap),
+          revealed(0, titleRow),
+          if (description != null) ...[
+            SizedBox(height: _titleToDescription.h),
+            revealed(1, _description(context)),
+          ],
         ],
-      ],
+      ),
     );
   }
 

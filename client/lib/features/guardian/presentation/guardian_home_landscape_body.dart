@@ -59,7 +59,7 @@ class GuardianHomeLandscapeBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: revealInOrder([
               // 인사말은 머리말 안쪽 여백만큼 당겨 버튼·목록과 왼쪽 끝을 맞춤
-              Transform.translate(offset: Offset(-space.screenH.w, 0), child: greeting),
+              Transform.translate(offset: Offset(-space.titleInsetH.w, 0), child: greeting),
               SizedBox(height: _greetingToButton.h),
               createButton,
               SizedBox(height: _buttonToSections.h),

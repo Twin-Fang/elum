@@ -361,7 +361,6 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
       onBack: context.popOrHome,
       isBackEnabled: !_sending,
       title: _isOpenedFromSettings ? context.l10n.inviteEnterSettingsTitle : null,
-      backTop: _isOpenedFromSettings ? ElumScaffold.settingsBackTop : null,
       // 여섯 칸을 다 채워야 켜진다. 보내는 중에는 다시 누를 수 없다 (첫 요청이 합류시키면 두 번째는 409).
       bottomButton: ElumButton(
         label: context.l10n.inviteEnterStartButton,

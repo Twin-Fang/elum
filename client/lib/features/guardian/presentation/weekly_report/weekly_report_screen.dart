@@ -30,6 +30,8 @@ import 'weekly_report_save_sheet.dart';
 import 'weekly_report_sections.dart';
 import 'weekly_report_share_capture.dart';
 import 'weekly_report_week_picker.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
+import '../../../../core/assets/app_assets.dart';
 
 /// 화면 에러 코드 (서버 코드가 없을 때 보임)
 abstract final class WeeklyReportErrorCode {
@@ -183,7 +185,9 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
           ),
         );
       }
-      return ElumStateBody(child: ElumErrorView(message: l10n.weeklyReportNotIncluded, compact: true));
+      return ElumStateBody(
+        child: ElumEmptyState(illustrationAsset: AppAssets.emptyStateReportWeek, title: l10n.weeklyReportNotIncluded),
+      );
     }
     return switch (reportAsync) {
       AsyncData(value: final report) when !report.hasRecords => SingleChildScrollView(

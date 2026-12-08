@@ -32,7 +32,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
 
   /// 제목 줄(뒤로가기 상자와 같은 높이) 오른쪽 끝 여백
   static const _gearRight = 16.0;
-  static const _titleRowTop = ElumScaffold.settingsBackTop;
+  static const _titleRowTop = ElumScaffold.backBoxTop;
 
   late int _selectedTabIndex = widget.isNoticeTabInitiallySelected
       ? _noticeTabIndex

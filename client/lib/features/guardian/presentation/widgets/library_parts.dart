@@ -84,7 +84,7 @@ class LibraryManageHeader extends ConsumerWidget {
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        space.screenH.w,
+        space.titleInsetH.w,
         space.sm.h,
         space.screenH.w,
         0,

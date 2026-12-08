@@ -18,7 +18,6 @@ font-literal  lib/core/widgets/login_scene.dart  fontSize
 font-literal  lib/core/widgets/login_scene.dart  fontSize
 material-color  lib/core/widgets/inset_shadow.dart  Colors.black
 material-color  lib/features/guardian/presentation/widgets/card_review_reorder_card.dart  Colors.black
-material-color  lib/features/guardian/presentation/widgets/step_card_viewer.dart  Colors.white
 material-color  lib/shared/example_card_image/example_card_art.dart  Colors.white
 material-color  lib/shared/pictogram/pictogram_art.dart  Colors.white
 radius  lib/features/guardian/presentation/widgets/coach_demo_content.dart  6
@@ -38,7 +37,6 @@ spacing  lib/features/guardian/presentation/guardian_home_landscape_body.dart  2
 spacing  lib/features/guardian/presentation/lumi_peek.dart  31
 spacing  lib/features/guardian/presentation/lumi_peek.dart  37
 spacing  lib/features/guardian/presentation/widgets/home_coach_mark.dart  3
-spacing  lib/features/guardian/presentation/widgets/routine_flow_top_bar.dart  26
 spacing  lib/features/guardian/presentation/widgets/routine_summary_tile.dart  21
 spacing  lib/features/guardian/presentation/widgets/routine_summary_tile.dart  3
 spacing  lib/features/guardian/presentation/widgets/routine_summary_tile.dart  7

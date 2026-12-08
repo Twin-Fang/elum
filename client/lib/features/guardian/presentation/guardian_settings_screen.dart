@@ -134,7 +134,6 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
       // 뒤로가기 아래로 내려간다.
       title: context.l10n.guardianSettingsTitle,
       // 줄이 x=16 에서 시작한다. 뼈대 기본 여백(24)이면 8 만큼 안쪽으로 밀린다.
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 올린 묶음 머리 글이 제목 줄 밑에서 반쯤 잘린 채 보이지 않게 윗변 흐림
       isTopScrollFaded: true,

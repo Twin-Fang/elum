@@ -100,13 +100,17 @@ class ImageStyleChoiceList extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (routineNote != null) ...[
-          Align(
-            alignment: Alignment.centerLeft,
-            child: CreditCostLabel(
+          Padding(
+            // 판 위 곁말은 글선
+            padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: CreditCostLabel(
               text: routineNote,
               textAlign: TextAlign.start,
               style: context.typo.creditCaption.copyWith(
                 color: context.colors.textSecondary,
+              ),
               ),
             ),
           ),

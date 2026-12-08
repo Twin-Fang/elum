@@ -13,6 +13,7 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     required this.lg,
     required this.xl,
     required this.screenH,
+    required this.titleInsetH,
     required this.buttonH,
     required this.buttonRadius,
     required this.buttonMarginH,
@@ -48,6 +49,12 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
 
   /// 좌우 기본 여백 — 제목·설명·입력필드가 모두 x=24
   final double screenH;
+
+  /// 큰 화면 제목의 좌우 선 (판 바깥선보다 8 안쪽, 소유자 결정 전까지 시안 자리 유지)
+  final double titleInsetH;
+
+  /// 글선: 판 안 글 · 구역 제목 · 꼬리말이 서는 선 (16 + 20)
+  double get textLineH => screenH + cardInset;
 
   // 버튼 크기 4단: 주 66 · 보조 52 · 줄 안 44 · 칩 36. 글자 버튼과 칩은 모두 알약 ([buttonRadius])
   final double buttonH;
@@ -141,7 +148,8 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     md: 16,
     lg: 24,
     xl: 32,
-    screenH: 24,
+    screenH: 16,
+    titleInsetH: 24,
     buttonH: 66,
     buttonRadius: standardPillRadius,
     buttonMarginH: 16,
@@ -179,6 +187,7 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     double? lg,
     double? xl,
     double? screenH,
+    double? titleInsetH,
     double? buttonH,
     double? buttonRadius,
     double? buttonMarginH,
@@ -212,6 +221,7 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
       lg: lg ?? this.lg,
       xl: xl ?? this.xl,
       screenH: screenH ?? this.screenH,
+      titleInsetH: titleInsetH ?? this.titleInsetH,
       buttonH: buttonH ?? this.buttonH,
       buttonRadius: buttonRadius ?? this.buttonRadius,
       buttonMarginH: buttonMarginH ?? this.buttonMarginH,
@@ -250,6 +260,7 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
       lg: lerpDouble(lg, other.lg, t),
       xl: lerpDouble(xl, other.xl, t),
       screenH: lerpDouble(screenH, other.screenH, t),
+      titleInsetH: lerpDouble(titleInsetH, other.titleInsetH, t),
       buttonH: lerpDouble(buttonH, other.buttonH, t),
       buttonRadius: lerpDouble(buttonRadius, other.buttonRadius, t),
       buttonMarginH: lerpDouble(buttonMarginH, other.buttonMarginH, t),

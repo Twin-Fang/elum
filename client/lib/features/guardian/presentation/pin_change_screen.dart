@@ -295,10 +295,6 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
   /// 설명 하단 → 점. 온보딩 비밀번호 화면(`238:1996`)과 같은 값이다.
   static const _descriptionToDots = 72.0;
 
-  /// 바꾸기(설정에서 들어옴)는 시안(`1027:4683` 외)이 설정 계열 머리를 쓴다 — 뒤로가기 줄(y=67)에
-  /// `비밀암호 변경하기` 제목이 서고 큰 제목은 y=148 에서 시작한다. 점 자리(y≈299)는 그대로라
-  /// 설명과 점 사이가 그만큼(17) 줄어든다.
-  static const _changeBackTop = ElumScaffold.settingsBackTop;
   static const _changeTitleY = 148.0;
   static const _changeDescriptionToDots = 55.0;
 
@@ -325,7 +321,6 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
         // 저장 전 나가기는 잠금 없이 보호자 홈을 여는 통로가 될 수 없다.
         onBack: _onBack,
         title: change ? context.l10n.pinChangeHeaderTitle : null,
-        backTop: change ? _changeBackTop : null,
         // 온보딩처럼 **다 맞았을 때만** 버튼이 나타난다. 나타나는 것이 신호다.
         bottomButton: _canSave
             ? ElumButton(

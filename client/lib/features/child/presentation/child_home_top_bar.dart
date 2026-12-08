@@ -17,6 +17,7 @@ import 'mode_switch_screen.dart';
 import '../../../core/storage/local_storage.dart';
 import '../../member/application/member_providers.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/widgets/elum_circle_icon_button.dart';
 
 /// 이룸이 홈 상단 줄. **휴대폰 종류에 따라 시안이 둘이다**.
 ///
@@ -78,7 +79,7 @@ class ChildHomeTopBar extends ConsumerWidget {
 
       return Padding(
         padding: EdgeInsets.fromLTRB(
-          space.screenH,
+          space.titleInsetH,
           _guardianTop,
           space.screenH,
           0,
@@ -107,37 +108,24 @@ class ChildHomeTopBar extends ConsumerWidget {
       );
     }
 
-    // 이룸이 휴대폰 (1197:6774) — 별 + 설정 톱니. 톱니가 별 오른쪽 x345 에 선다.
-    // 누를 자리를 그림보다 12 씩 키운 만큼 바깥 여백·간격에서 뺀다.
-    // 그림이 시안 자리(별 배지 오른쪽 끝 x321 → 톱니 x345~369)에 그대로 선다.
-    const overhang = (_gearHit - _gearIcon) / 2;
-
-    final gear = AppPressable(
+    // 이룸이 휴대폰: 별 + 설정 톱니. 톱니는 누를 자리 64
+    final gear = ElumCircleIconButton(
+      iconAsset: AppAssets.iconSettings,
+      iconSize: _gearIcon,
+      semanticLabel: context.l10n.childHomeSettingsLabel,
+      touchSize: _gearHit,
       // 보호자 설정처럼 설정 페이지로 간다 (바텀시트가 아니다)
       onTap: () {
         playChildHaptic(context, ChildHapticKind.tap);
         context.push(Routes.childSettings);
       },
-      scaleDown: AppPressable.scaleIcon,
-      semanticLabel: context.l10n.childHomeSettingsLabel,
-      child: SizedBox(
-        width: _gearHit.w,
-        height: _gearHit.w,
-        child: Center(
-          child: SvgPicture.asset(
-            AppAssets.iconSettings,
-            // 정사각형 아이콘 — 가로세로 모두 .w
-            width: _gearIcon.w,
-            height: _gearIcon.w,
-            excludeFromSemantics: true,
-          ),
-        ),
-      ),
     );
+    // 누를 자리가 원보다 넓은 만큼 바깥 여백·간격에서 뺌
+    const overhang = (_gearHit - ElumCircleIconButton.diameter) / 2;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        space.screenH,
+        space.titleInsetH,
         _elumiTop,
         (space.screenH - overhang).w,
         0,

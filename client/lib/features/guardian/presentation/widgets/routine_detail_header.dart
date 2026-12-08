@@ -99,18 +99,22 @@ class RoutineDetailHeader extends StatelessWidget {
                   semanticLabel: context.l10n.routineTitleEdit,
                   onTap: onTitleEditTap,
                 ),
-              if (onExportTap case final onExportTap?)
+              if (onExportTap case final onExportTap?) ...[
+                SizedBox(width: 8.w),
                 ElumCircleIconButton(
                   iconAsset: AppAssets.iconDownload,
                   semanticLabel: context.l10n.cardExportOpen,
                   onTap: onExportTap,
                 ),
-              if (onMoreTap case final onMoreTap?)
+              ],
+              if (onMoreTap case final onMoreTap?) ...[
+                SizedBox(width: 8.w),
                 ElumCircleIconButton(
                   iconAsset: AppAssets.iconMenuDots,
                   semanticLabel: context.l10n.routineDetailMore,
                   onTap: onMoreTap,
                 ),
+              ],
             ],
           ),
           if (caption != null) ...[

@@ -79,7 +79,7 @@ class MyCreditPackTile extends StatelessWidget {
                     SizedBox(height: space.xs.h / 2),
                     // 원래 값 자리는 할인 없는 칸도 비워 둠 (칸마다 값 높이가 같게)
                     Text(
-                      listPriceLabel ?? '-',
+                      listPriceLabel ?? '',
                       style: context.typo.creditCaption.copyWith(
                         color: colors.textSecondary,
                         decoration: listPriceLabel == null ? null : TextDecoration.lineThrough,
