@@ -62,7 +62,7 @@ class RoutineDetailHeader extends StatelessWidget {
     if (onTitleEditTap == null) return title;
     return AppPressable(
       onTap: onTitleEditTap,
-      scaleDown: AppPressable.scaleNone,
+      scaleDown: AppPressable.scaleCard,
       semanticLabel: context.l10n.routineTitleEdit,
       child: title,
     );

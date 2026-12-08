@@ -209,7 +209,7 @@ class SettingsTile extends StatelessWidget {
       // 읽기 프로그램이 "앱 정보, v1.24.1" 한 덩어리로 읽게 묶는다.
       return MergeSemantics(child: row);
     }
-    return AppPressable(onTap: loading ? null : onTap, child: row);
+    return AppPressable(onTap: loading ? null : onTap, scaleDown: AppPressable.scaleCard, child: row);
   }
 }
 

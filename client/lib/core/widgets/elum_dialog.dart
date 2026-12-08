@@ -135,22 +135,38 @@ Future<T?> _showElumDialogRoute<T>({
   required bool barrierDismissible,
 }) {
   final navigator = Navigator.of(context, rootNavigator: true);
+  return navigator.push<T>(
+    elumDialogRoute<T>(
+      context: context,
+      navigator: navigator,
+      barrierDismissible: barrierDismissible,
+      barrierLabel: context.l10n.commonPopupClose,
+      builder: builder,
+    ),
+  );
+}
+
+/// 팝업 라우트 만들기. 닫히는 모습이 끝나는 것(`completed`)까지 기다려야 하는 곳(공지)이 직접 씀
+RawDialogRoute<T> elumDialogRoute<T>({
+  required BuildContext context,
+  required NavigatorState navigator,
+  required bool barrierDismissible,
+  required String barrierLabel,
+  required WidgetBuilder builder,
+}) {
   // 띄운 자리의 테마를 팝업에 그대로 입힌다 (showDialog 와 같음)
   final themes = InheritedTheme.capture(from: context, to: navigator.context);
-  return navigator.push<T>(
-    RawDialogRoute<T>(
-      barrierDismissible: barrierDismissible,
-      // 배경 막을 읽어 줄 이름. 안 넘기면 기본값이 영어 `Dismiss` 로 읽힌다.
-      barrierLabel: context.l10n.commonPopupClose,
-      // 시안의 dim — 검정 50%.
-      barrierColor: context.colors.dialogScrim,
-      transitionDuration: ElumOverlayTransition.overlayDuration,
-      transitionBuilder: ElumOverlayTransition.rise,
-      // **화면 전체 가운데에 둔다.** 안전영역(SafeArea)을 두르면 위 59·아래 21이 다른 만큼
-      // 팝업이 19 아래로 내려간다. 시안(`732:5702`·`931:4879`)은 프레임 정중앙이다.
-      pageBuilder: (dialogContext, animation, secondaryAnimation) =>
-          themes.wrap(Builder(builder: builder)),
-    ),
+  return RawDialogRoute<T>(
+    barrierDismissible: barrierDismissible,
+    // 배경 막을 읽어 줄 이름. 안 넘기면 기본값이 영어 `Dismiss` 로 읽힌다.
+    barrierLabel: barrierLabel,
+    // 시안의 dim — 검정 50%.
+    barrierColor: context.colors.dialogScrim,
+    transitionDuration: ElumOverlayTransition.overlayDuration,
+    transitionBuilder: ElumOverlayTransition.rise,
+    // **화면 전체 가운데에 둔다.** 안전영역(SafeArea)을 두르면 위 59·아래 21이 다른 만큼
+    // 팝업이 19 아래로 내려간다. 시안(`732:5702`·`931:4879`)은 프레임 정중앙이다.
+    pageBuilder: (dialogContext, animation, secondaryAnimation) => themes.wrap(Builder(builder: builder)),
   );
 }
 

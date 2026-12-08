@@ -54,6 +54,7 @@ class ElumChoiceChip extends StatelessWidget {
       enabled: onTap != null,
       child: AppPressable(
         onTap: onTap,
+        hasTapHaptic: true,
         child: AnimatedContainer(
           duration: AppMotion.fast,
           curve: AppMotion.standard,

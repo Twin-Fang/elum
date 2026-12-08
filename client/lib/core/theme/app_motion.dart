@@ -177,8 +177,19 @@ abstract final class AppMotion {
   /// 톡 튀어나오는 등장 시작 크기 (AppPopIn: 0.7 > 1)
   static const popInStartScale = 0.7;
 
-  /// 누름 축소 비율 (버튼). AppPressable.scaleButton 원본
-  static const pressScale = 0.97;
+  /// 누름 축소 비율: 버튼 · 판(카드·줄) · 원형 아이콘. AppPressable.scale* 원본
+  static const pressScale = 0.96;
+  static const pressScaleCard = 0.98;
+  static const pressScaleIcon = 0.88;
+
+  /// 동작 줄이기일 때 누른 동안의 투명도 (크기 대신 밝기로만 반응)
+  static const pressedOpacityWhenReducedMotion = 0.7;
+
+  /// 바닥 시트가 올라오는 시간
+  static const sheet = Duration(milliseconds: 350);
+
+  /// 가운데 팝업이 커지며 나타나는 시작 크기 (0.94 > 1, [springPop])
+  static const dialogStartScale = 0.94;
 
   /// 보상 축하(AppCelebration) 전체: 그림 튐 > 빛 쓸기 > 이유 한 줄 > 게이지 차오름
   ///
