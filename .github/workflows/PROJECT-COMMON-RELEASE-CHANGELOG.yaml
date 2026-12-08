@@ -51,7 +51,9 @@ name: RELEASE CHANGELOG
 
 # 릴리스 PR: main > deploy (위 설명의 develop > main 에 해당)
 on:
-  pull_request_target:
+  # pull_request_target 금지: 공개 저장소는 GitHub 기본 차단 (job 없이 startup_failure)
+  # 릴리스 PR 은 같은 저장소라 pull_request 로도 토큰·secrets 동일
+  pull_request:
     types: [opened]
     branches: ["deploy"]
 
