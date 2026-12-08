@@ -8,6 +8,7 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/state/busy_state_mixin.dart';
+import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/character_badge.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
@@ -49,9 +50,6 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
 
   /// 첫 줄 위치: 설정 묶음 화면과 같은 자리
   static const _contentTop = 24.0;
-
-  /// 묶음 사이 (설정 묶음과 같음)
-  static const _groupGap = 16.0;
 
   ElumiInfoEditor get _editor => ref.read(elumiInfoEditorProvider);
 
@@ -212,7 +210,7 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
               ),
             ],
           ),
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: context.space.sectionGap.h),
           _careGroup(profile),
         ],
       ),

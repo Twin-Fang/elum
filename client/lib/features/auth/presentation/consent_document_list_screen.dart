@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/settings_group.dart';
@@ -60,9 +61,6 @@ class ConsentDocumentListScreen extends ConsumerWidget {
   /// 고정 영역 하단(115) > 첫 묶음 제목(131)
   static const _firstGroupTop = 16.0;
 
-  /// 첫 묶음 카드 하단(383) > 두 번째 묶음 제목(407)
-  static const _groupGap = 24.0;
-
   Widget _list(BuildContext context, ConsentBundle? bundle) {
     final space = context.space;
 
@@ -89,7 +87,7 @@ class ConsentDocumentListScreen extends ConsumerWidget {
             items: bundle.requiredItems.toList(),
           ),
           if (bundle.optionalItems.isNotEmpty) ...[
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             _ConsentGroup(
               title: context.l10n.consentGroupOptional,
               items: bundle.optionalItems.toList(),
@@ -109,11 +107,8 @@ class _ConsentGroup extends StatelessWidget {
   final String title;
   final List<ConsentItem> items;
 
-  /// 제목 하단 > 카드 상단 (제목 높이 16, 카드 y=28)
-  static const _titleToCardGap = 12.0;
-
   /// 제목 글자 시작선: 카드 왼쪽에서 20
-  static const _titleLeft = 20.0;
+  static const _titleLeft = AppSpacing.standardCardInset;
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +125,7 @@ class _ConsentGroup extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: _titleToCardGap.h),
+        SizedBox(height: context.space.sectionLabelGap.h),
         SettingsGroup(
           children: [
             for (final item in items)

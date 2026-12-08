@@ -3,9 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_animated_fraction.dart';
 import '../../../../core/widgets/app_reveal.dart';
+import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../domain/weekly_report.dart';
 import '../../domain/weekly_report_trend.dart';
@@ -31,12 +33,11 @@ class WeeklyReportSections extends StatelessWidget {
   /// 견본 화면용 주별 추이 점. null 이면 지난 리포트 목록으로 그린다
   final List<WeeklyReportTrendPoint>? sampleTrendPoints;
 
-  /// 묶음 사이 (설정 묶음 간격 16)
-  static const _groupGap = 16.0;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final cardGap = context.space.cardGap.h;
+    final sectionGap = context.space.sectionGap.h;
     final insights = report.insights;
     final sampleTrendPoints = this.sampleTrendPoints;
     final noCompletionCard = report.completedRoutineCount == 0 ? this.noCompletionCard : null;
@@ -45,42 +46,36 @@ class WeeklyReportSections extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: revealInOrder([
         WeeklyReportSummaryDonut(report: report),
-        SizedBox(height: _groupGap.h),
+        SizedBox(height: cardGap),
         if (noCompletionCard != null) ...[
           noCompletionCard,
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: cardGap),
           WeeklyReportDayBars(days: report.days),
         ] else ...[
           // 가장 보고 싶은 요일별 막대를 첫 화면 안에 (#1302)
           WeeklyReportDayBars(days: report.days),
-          SizedBox(height: _groupGap.h),
           if (insights != null) ...[
+            SizedBox(height: cardGap),
             WeeklyReportInsightCards(insights: insights),
-            SizedBox(height: _groupGap.h),
           ],
-          Padding(
-            padding: EdgeInsets.only(left: context.space.xs.w, bottom: context.space.xs.h),
-            child: Text(
-              l10n.weeklyReportRecordSection,
-              style: context.typo.settingsGroupLabel.copyWith(color: context.colors.settingsGroupLabel),
-            ),
-          ),
+          SizedBox(height: sectionGap),
+          ElumSectionLabel(text: l10n.weeklyReportRecordSection),
           WeeklyReportStatRow(report: report),
         ],
         if (sampleTrendPoints != null) ...[
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: cardGap),
           WeeklyReportTrendCard(points: sampleTrendPoints, highlightedWeekStart: report.weekStart),
         ] else
           WeeklyReportTrendSection(report: report),
         if (report.routines.isNotEmpty) ...[
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: sectionGap),
           SettingsGroup(
             header: l10n.weeklyReportRoutinesSection,
             children: [for (final routine in report.routines) _RoutineRecordRow(routine: routine)],
           ),
         ],
         if (report.remainingSteps.isNotEmpty) ...[
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: sectionGap),
           SettingsGroup(
             header: l10n.weeklyReportRemainingSection,
             children: [for (final step in report.remainingSteps) _RemainingCardRow(step: step)],
@@ -100,7 +95,7 @@ class _RoutineRecordRow extends StatelessWidget {
   static const _barHeight = 8.0;
   static const _barRadius = 4.0;
   static const _titleToBar = 8.0;
-  static const _padLeft = 20.0;
+  static const _padLeft = AppSpacing.standardCardInset;
   static const _padRight = 16.0;
   static const _padVertical = 12.0;
   static const _titleToValue = 12.0;
@@ -168,7 +163,7 @@ class _RemainingCardRow extends StatelessWidget {
 
   final WeeklyReportRemainingStep step;
 
-  static const _padLeft = 20.0;
+  static const _padLeft = AppSpacing.standardCardInset;
   static const _padRight = 16.0;
   static const _padVertical = 12.0;
   static const _titleToValue = 12.0;

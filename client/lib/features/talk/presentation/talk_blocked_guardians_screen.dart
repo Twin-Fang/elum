@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/app_pressable.dart';
@@ -152,7 +153,7 @@ class _UnblockButton extends StatelessWidget {
   final String nickname;
   final VoidCallback onTap;
 
-  static const _padH = 16.0;
+  static const _padH = AppSpacing.standardCardInset;
   static const _padV = 10.0;
   static const _radius = 8.0;
 

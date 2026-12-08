@@ -21,6 +21,7 @@ import '../../../../core/widgets/elum_empty_state.dart';
 import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_quick_menu_sheet.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
+import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/widgets/min_tap_target.dart';
 import '../../../../core/widgets/pro_teaser.dart';
@@ -131,7 +132,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
               selectedTab: _tab,
               onTabSelected: (tab) => setState(() => _tab = tab),
             ),
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: space.sectionGap.h),
             // 자동 찾기가 꺼져 있으면 목록은 흐리게 (읽고 고칠 수는 있음)
             Opacity(
               opacity: memory.isEnabled ? 1 : AppEffects.inactiveContentOpacity,
@@ -177,16 +178,10 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: space.xs.w),
-          child: Row(
-            children: [
-              Expanded(child: Text(header, style: context.typo.settingsGroupLabel.copyWith(color: colors.settingsGroupLabel))),
-              if (hint != null) Text(hint, style: context.typo.creditCaption.copyWith(color: colors.textSecondary)),
-            ],
-          ),
+        ElumSectionLabel(
+          text: header,
+          trailing: hint == null ? null : Text(hint, style: context.typo.creditCaption.copyWith(color: colors.textSecondary)),
         ),
-        SizedBox(height: space.xs.h),
         if (rows.isEmpty)
           Padding(
             padding: EdgeInsets.symmetric(vertical: space.md.h),
@@ -200,7 +195,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
           DecoratedBox(
             decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(space.cardRadius.r)),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: space.md.w, vertical: space.xs.h),
+              padding: EdgeInsets.symmetric(horizontal: space.cardInset.w, vertical: space.xs.h),
               child: Column(children: rows),
             ),
           ),
@@ -230,7 +225,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
           child: AppPressable(
             onTap: () => _runSave(context, () => controller.setEnabled(!memory.isEnabled)),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: context.space.xs.w, vertical: context.space.xs.h),
+              padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w, vertical: context.space.xs.h),
               child: Row(
                 children: [
                   Expanded(child: Text(l10n.memoryAutoFind, style: context.typo.settingsTileLabel.copyWith(color: colors.textPrimary))),
@@ -241,7 +236,7 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
           ),
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.space.xs.w),
+          padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w),
           child: Text(l10n.memoryAutoFindNote(memory.autoApplyCount), style: context.typo.creditCaption.copyWith(color: colors.textSecondary)),
         ),
       ],

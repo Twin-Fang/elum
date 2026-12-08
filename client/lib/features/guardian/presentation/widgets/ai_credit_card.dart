@@ -31,9 +31,6 @@ class AiCreditCard extends ConsumerWidget {
   static const contentKey = ValueKey('ai-credit-content');
   static const infoKey = ValueKey('ai-credit-info');
 
-  /// 카드 아래 → 첫 설정 줄. 카드가 없으면 이 간격도 없다.
-  static const _gapBelow = 16.0;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(creditSummaryProvider);
@@ -53,7 +50,7 @@ class AiCreditCard extends ConsumerWidget {
     if (card == null) return const SizedBox.shrink();
 
     return Padding(
-      padding: EdgeInsets.only(bottom: _gapBelow.h),
+      padding: EdgeInsets.only(bottom: context.space.cardGap.h),
       child: AiCreditFrame(
         padBottom: hasHistoryLink ? AiCreditFrame.padBottomWithHistoryLink : null,
         child: card,

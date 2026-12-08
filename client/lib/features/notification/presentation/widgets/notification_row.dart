@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/text/keep_words.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../application/notification_day_grouping.dart';
@@ -31,7 +32,7 @@ class NotificationRow extends StatelessWidget {
   final VoidCallback onTap;
 
   /// 좌우 10 · 위아래 10 (아이콘 36 과 합쳐 줄 최소 높이 56)
-  static const _paddingH = 10.0;
+  static const _paddingLeft = AppSpacing.standardCardInset;
   static const _paddingV = 10.0;
 
   /// 아이콘 상자 36 (모서리 12) · 그림 16
@@ -44,6 +45,8 @@ class NotificationRow extends StatelessWidget {
   static const _textToTimeGap = 8.0;
   static const _timeToDotGap = 6.0;
   static const _unreadDotSize = 8.0;
+  // 안 읽음 점 자리를 뺀 만큼 > 시각 끝선이 오른쪽 글선(20)에 섬
+  static const _paddingRight = _paddingLeft - _timeToDotGap - _unreadDotSize;
   static const _lineGap = 4.0;
 
   /// 제목 최대 2줄 · 설명 1줄
@@ -64,7 +67,7 @@ class NotificationRow extends StatelessWidget {
       onTap: onTap,
       scaleDown: AppPressable.scaleCard,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: _paddingH.w, vertical: _paddingV.h),
+        padding: EdgeInsets.fromLTRB(_paddingLeft.w, _paddingV.h, _paddingRight.w, _paddingV.h),
         decoration: BoxDecoration(
           color: colors.creditCardBg,
           borderRadius: BorderRadius.circular(context.space.cardRadius.r),

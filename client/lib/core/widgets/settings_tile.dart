@@ -8,6 +8,7 @@ import '../assets/app_assets.dart';
 import '../l10n/l10n_context.dart';
 import '../layout/app_text_scale.dart';
 import '../text/keep_words.dart';
+import '../theme/app_spacing.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 import 'elum_spinner.dart';
@@ -91,7 +92,7 @@ class SettingsTile extends StatelessWidget {
 
   /// 묶음 카드 줄 (Figma `1532:7501`)
   static const cardHeight = 56.0;
-  static const cardPadLeft = 20.0;
+  static const cardPadLeft = AppSpacing.standardCardInset;
   static const cardPadRight = 16.0;
 
   /// 묶음 카드 줄의 화살표 (24×24 상자)와 값·화살표 사이

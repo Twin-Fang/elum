@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../../../core/widgets/settings_switch_tile.dart';
 import '../../../../core/widgets/show_failure.dart';
@@ -17,9 +18,6 @@ class NotificationSettingRows extends ConsumerWidget {
   });
 
   final NotificationSettings settings;
-
-  /// 두 카드 사이 간격
-  static const _groupGap = 16.0;
 
   /// 스위치 하나 > 저장, 실패하면 팝업 (값은 컨트롤러가 되돌림)
   Future<void> _onSettingToggled(
@@ -76,7 +74,7 @@ class NotificationSettingRows extends ConsumerWidget {
         SettingsGroup(
           children: [_buildSwitchTile(context, ref, NotificationSettingField.all)],
         ),
-        SizedBox(height: _groupGap.h),
+        SizedBox(height: context.space.cardGap.h),
         SettingsGroup(
           children: [
             for (final type in NotificationSettingField.types)
