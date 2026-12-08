@@ -39,6 +39,7 @@ class ElumScaffold extends StatelessWidget {
     this.isBackButtonVisible = true,
     this.title,
     this.headerCenter,
+    this.trailing,
     this.horizontalPadding,
     this.isBottomButtonAboveKeyboard = false,
     this.isTopScrollFaded = false,
@@ -57,6 +58,7 @@ class ElumScaffold extends StatelessWidget {
     this.belowButton,
     this.bottomBanner,
     this.isBackEnabled = true,
+    this.trailing,
     this.horizontalPadding,
     this.isBottomButtonAboveKeyboard = false,
     this.isTopScrollFaded = false,
@@ -107,6 +109,9 @@ class ElumScaffold extends StatelessWidget {
   /// 뒤로가기 줄 가운데에 놓는 위젯 (온보딩 단계 점, #1535). [title] 이 있으면 쓰지 않음
   final Widget? headerCenter;
 
+  /// 상단 바 오른쪽 원형 버튼 (알림 설정 · 더보기). [onBack] 이 없으면 줄째 없음
+  final Widget? trailing;
+
   /// 본문 좌우 여백. 기본은 [AppSpacing.screenH](16). 본문이 화면 끝까지 쓰는 화면만 0
   final double? horizontalPadding;
 
@@ -134,8 +139,14 @@ class ElumScaffold extends StatelessWidget {
   /// 지나가고, 마지막 버튼 아래는 홈 표시줄 위 [bottomButtonToSafeArea] (시안 1870:9443 바닥 56 - 홈 표시줄 34, 시트 바닥 22 와 같음)
   static const bottomFadeHeight = ElumBottomFade.defaultHeight;
 
-  /// 머리 줄 아래 흐림 높이 ([isTopScrollFaded]): 설정 계열 첫 내용까지 거리(뒤로가기 줄 아래 24)와 같음
-  static const topFadeHeight = 24.0;
+  /// 상단 바 아래 > 첫 내용 (모든 하위 화면 공통)
+  static const topBarToContent = 24.0;
+
+  /// 하위 화면의 큰 질문 제목 y (상단 바 아래 [topBarToContent])
+  static const subPageTitleY = backBoxTop + _backBoxSize + topBarToContent;
+
+  /// 머리 줄 아래 흐림 높이 ([isTopScrollFaded]): 첫 내용까지 거리와 같음
+  static const topFadeHeight = topBarToContent;
   static const bottomButtonToSafeArea = 22.0;
 
   /// 주 버튼 ↔ 보조 버튼 간격 (보조 버튼 판 48 과 한 묶음으로 12)
@@ -245,6 +256,8 @@ class ElumScaffold extends StatelessWidget {
                           onTap: isBackEnabled ? onBack : null,
                         ),
                       ),
+                    if (trailing case final trailing?)
+                      Positioned(right: space.screenH.w, child: trailing),
                   ],
                 ),
               ],

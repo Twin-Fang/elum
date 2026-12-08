@@ -14,9 +14,6 @@ import '../widgets/guide_tip_card.dart';
 class GuideListScreen extends StatelessWidget {
   const GuideListScreen({super.key});
 
-  /// 머리 고정 영역 아래 · 첫 묶음 위 (약관 목록과 같은 리듬)
-  static const _listTop = 24.0;
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -25,7 +22,7 @@ class GuideListScreen extends StatelessWidget {
       title: l10n.guardianSettingsGuides,
       horizontalPadding: 16,
       child: SingleChildScrollView(
-        padding: EdgeInsets.only(top: _listTop.h),
+        padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h),
         child: SettingsGroup(
           children: [
             for (final tip in GuideTip.values)

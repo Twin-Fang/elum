@@ -19,9 +19,6 @@ class MintGradientButton extends StatelessWidget {
   /// 진행 중: 글자 대신 스피너, 누르지 못함
   final bool isLoading;
 
-  /// 그림자 아래 8 · 번짐 20
-  static const _shadowOffsetY = 8.0;
-  static const _shadowBlur = 20.0;
   static const _spinnerSize = 24.0;
 
   @override
@@ -42,13 +39,6 @@ class MintGradientButton extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(colors: [colors.proPlanCtaStart, colors.proPlanCtaEnd]),
             borderRadius: BorderRadius.circular(space.buttonRadius.r),
-            boxShadow: [
-              BoxShadow(
-                color: colors.proPlanCtaShadow,
-                offset: Offset(0, _shadowOffsetY.h),
-                blurRadius: _shadowBlur.r,
-              ),
-            ],
           ),
           child: isLoading
               ? ElumSpinner(size: _spinnerSize.w, color: colors.proPlanCtaText)

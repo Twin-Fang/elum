@@ -19,6 +19,7 @@ import 'widgets/my_info_nickname_card.dart';
 import 'widgets/my_plan_card.dart';
 import '../../subscription/domain/plan_benefit.dart';
 import '../../../core/widgets/elum_circle_icon_button.dart';
+import '../../../core/widgets/character_badge.dart';
 
 /// 하단 바 내정보 칸의 첫 화면 (시안 1736:8780): 내 요금제 > AI 크레딧 > 닉네임 > 이룸이 > 바로가기
 ///
@@ -105,27 +106,31 @@ class GuardianMyInfoScreen extends ConsumerWidget {
     final colors = context.colors;
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        space.titleInsetH.w,
+        space.screenH.w,
         space.sm.h,
         space.screenH.w,
         0,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              context.l10n.guardianTabMe,
-              style: context.typo.libraryTitle.copyWith(
-                color: colors.textPrimary,
+      // 다른 탭 제목 줄(오른쪽 캐릭터 배지 높이)과 같은 높이 > 제목이 같은 자리
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: CharacterBadge.size.w),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                context.l10n.guardianTabMe,
+                style: context.typo.libraryTitle.copyWith(
+                  color: colors.textPrimary,
+                ),
               ),
             ),
-          ),
-          ElumCircleIconButton(
-            iconAsset: AppAssets.iconSettings,
-            semanticLabel: context.l10n.guardianSettingsTitle,
-            onTap: () => context.push(Routes.guardianSettings),
-          ),
-        ],
+            ElumCircleIconButton(
+              iconAsset: AppAssets.iconSettings,
+              semanticLabel: context.l10n.guardianSettingsTitle,
+              onTap: () => context.push(Routes.guardianSettings),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -13,8 +13,6 @@ import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_section_label.dart';
 import '../../../core/widgets/elum_state_body.dart';
-import '../../../core/widgets/pro_badge.dart';
-import '../../subscription/application/plan_status_providers.dart';
 import '../../member/application/plan_access.dart';
 import '../../subscription/application/credit_pack_catalog.dart';
 import '../../subscription/application/credit_purchase_notifier.dart';
@@ -33,8 +31,6 @@ import 'widgets/my_credit_subscribe_card.dart';
 class MyCreditScreen extends ConsumerWidget {
   const MyCreditScreen({super.key});
 
-  static const _headerTopGap = 8.0;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // 받음 > 축하 창, 되돌릴 수 없는 실패 > 팝업 (한 번씩)
@@ -52,7 +48,7 @@ class MyCreditScreen extends ConsumerWidget {
       title: context.l10n.myCreditTitle,
       horizontalPadding: 16,
       child: Padding(
-        padding: EdgeInsets.only(top: _headerTopGap.h),
+        padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h),
         child: switch (async) {
           AsyncData(value: final summary) when !summary.enabled => ElumStateBody(
             child: ElumEmptyState(
@@ -94,13 +90,6 @@ class _Body extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 제목은 가운데 제목 줄, 요금제 배지만 오른쪽 위
-          Align(
-            alignment: Alignment.centerRight,
-            // 홈 · 내 정보와 같은 요금제 칩 하나
-            child: PlanTierChip(tier: planTierOf(ref.watch(planStatusProvider))),
-          ),
-          SizedBox(height: context.space.xs.h),
           stagger(0, MyCreditBalanceCard(summary: summary)),
           if (hasPackSection) ...[
             SizedBox(height: context.space.sectionGap.h),

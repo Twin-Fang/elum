@@ -80,8 +80,6 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
   /// 폴링 요청이 아직 돌고 있다. 응답이 3초보다 늦을 때 요청이 쌓이지 않게 한다.
   bool _polling = false;
 
-  static const _settingsTitleY = 147.0;
-
   @override
   void initState() {
     super.initState();
@@ -268,7 +266,7 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             ElumHeader(
-              titleY: _settingsTitleY,
+              titleY: ElumScaffold.subPageTitleY,
               title: context.l10n.inviteCodeHeaderTitle,
             ),
             IssuedCodePanel(

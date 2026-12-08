@@ -86,7 +86,7 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // 시안 — 첫 줄 윗변이 y=131 (머리 영역 끝 107 에서 24, 1045:4910)
-          SizedBox(height: 24.h),
+          SizedBox(height: ElumScaffold.topBarToContent.h),
           Expanded(
             child: drafts.when(
               // 로딩과 0건을 **구분한다.** 같은 화면으로 두면 느린 연결에서

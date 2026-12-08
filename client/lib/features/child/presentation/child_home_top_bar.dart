@@ -79,7 +79,7 @@ class ChildHomeTopBar extends ConsumerWidget {
 
       return Padding(
         padding: EdgeInsets.fromLTRB(
-          space.titleInsetH,
+          space.screenH,
           _guardianTop,
           space.screenH,
           0,
@@ -125,7 +125,7 @@ class ChildHomeTopBar extends ConsumerWidget {
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        space.titleInsetH,
+        space.screenH,
         _elumiTop,
         (space.screenH - overhang).w,
         0,

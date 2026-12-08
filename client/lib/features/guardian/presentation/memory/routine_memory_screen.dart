@@ -52,7 +52,7 @@ class RoutineMemoryScreen extends ConsumerStatefulWidget {
   ConsumerState<RoutineMemoryScreen> createState() => _RoutineMemoryScreenState();
 }
 
-class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {  static const _topGap = 8.0;
+class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {
   static const _sectionGap = 16.0;
   static const _exportFile = 'routine_memory.json';
 
@@ -61,18 +61,29 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {  st
   @override
   Widget build(BuildContext context) {
     final access = ref.watch(planAccessProvider);
+    final isTeaser = access.shouldShowTeaserFor(PlanBenefit.routineMemory);
+    // 메뉴는 메모리를 받은 뒤에만 (내보낼 · 지울 것이 있어야 함)
+    final loadedMemory = isTeaser ? null : ref.watch(routineMemoryControllerProvider).value;
     return ElumScaffold(
       onBack: context.popOrHome,
       // 머리 제목: 설정에서 누른 이름 그대로 (어느 화면인지 바로 보이게)
       title: context.l10n.guardianSettingsRoutineMemory,
       horizontalPadding: 16,
-      child: access.shouldShowTeaserFor(PlanBenefit.routineMemory) ? _proTeaser(context) : _memoryBody(context),
+      // 메뉴: 상단 바 오른쪽 동그라미 ⋯ (#1458)
+      trailing: loadedMemory == null
+          ? null
+          : ElumCircleIconButton(
+              iconAsset: AppAssets.iconMenuDots,
+              semanticLabel: context.l10n.memoryMenuLabel,
+              onTap: () => _openMenu(context, loadedMemory),
+            ),
+      child: isTeaser ? _proTeaser(context) : _memoryBody(context),
     );
   }
 
   Widget _proTeaser(BuildContext context) => SingleChildScrollView(
     child: Padding(
-      padding: EdgeInsets.symmetric(vertical: _sectionGap.h),
+      padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h, bottom: _sectionGap.h),
       child: ProTeaser(
         title: context.l10n.proTeaserRoutineMemoryTitle,
         benefit: context.l10n.proTeaserRoutineMemoryBenefit,
@@ -109,20 +120,11 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {  st
     final controller = ref.read(routineMemoryControllerProvider.notifier);
     return SingleChildScrollView(
       child: Padding(
-        padding: EdgeInsets.only(top: _topGap.h, bottom: _sectionGap.h),
-        // 들어올 때 차례로 떠오름 (메뉴 > 머리 카드 > 목록)
+        padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h, bottom: _sectionGap.h),
+        // 들어올 때 차례로 떠오름 (머리 카드 > 목록)
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: revealInOrder([
-            // 메뉴: 앱 머리 줄 바로 가기와 같은 동그라미 ⋯ (#1458)
-            Align(
-              alignment: Alignment.centerRight,
-              child: ElumCircleIconButton(
-                iconAsset: AppAssets.iconMenuDots,
-                semanticLabel: l10n.memoryMenuLabel,
-                onTap: () => _openMenu(context, memory),
-              ),
-            ),
             RoutineMemoryHeroCard(
               elumiName: elumiName,
               memory: memory,
@@ -347,8 +349,6 @@ class _RoutineMemoryScreenState extends ConsumerState<RoutineMemoryScreen> {  st
 }
 
 enum _MenuChoice { export, clear }
-
-
 
 /// 규칙·기록이 하나도 없음: 그림 + 안내 (공통 빈 상태, 칸 안 크기)
 class _EmptyBody extends StatelessWidget {

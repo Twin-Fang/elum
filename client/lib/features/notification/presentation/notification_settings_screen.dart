@@ -17,8 +17,6 @@ import 'widgets/notification_setting_rows.dart';
 class NotificationSettingsScreen extends ConsumerWidget {
   const NotificationSettingsScreen({super.key});
 
-  /// 제목 줄 아래 첫 카드까지 24 · 띠 아래 24
-  static const _topGap = 24.0;
   static const _bannerBottomGap = 24.0;
   static const _horizontalPadding = 16.0;
 
@@ -34,7 +32,7 @@ class NotificationSettingsScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: _topGap.h),
+              SizedBox(height: ElumScaffold.topBarToContent.h),
               // 띠는 꺼짐 동안만 보이지만, 설정 앱에서 돌아올 때 다시 확인하려고 항상 붙여 둔다
               const DeviceNotificationPermissionBanner(),
               if (isPermissionOff) SizedBox(height: _bannerBottomGap.h),

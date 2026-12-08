@@ -324,7 +324,6 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.proPlanCtaStart,
     required this.proPlanCtaEnd,
     required this.proPlanCtaText,
-    required this.proPlanCtaShadow,
     required this.proPlanHeroGlow,
     required this.proPlanProCardRing,
     required this.proPlanProCardShadow,
@@ -514,8 +513,6 @@ class AppColors extends ThemeExtension<AppColors> {
 
   /// 한마디 입력칸 안내 글자 (#242634 40%, 시안 1870:9451)
   final Color talkNoteHint;
-
-
 
   // 캐릭터 카드는 캐릭터마다 다르다
   // (Figma 온보딩_캐릭터_여우 204:1121 / 온보딩_캐릭터_고양이 204:1134)
@@ -1246,9 +1243,6 @@ class AppColors extends ThemeExtension<AppColors> {
   /// Pro 미리보기 버튼 글자
   final Color proPlanCtaText;
 
-  /// Pro 미리보기 버튼 그림자 (35%)
-  final Color proPlanCtaShadow;
-
   /// 요금제 화면 머리 민트 빛 (가운데 > 배경으로 사라짐)
   final Color proPlanHeroGlow;
 
@@ -1649,7 +1643,6 @@ class AppColors extends ThemeExtension<AppColors> {
     proPlanCtaStart: Color(0xFF55CFBA),
     proPlanCtaEnd: Color(0xFF3FB7C9),
     proPlanCtaText: Color(0xFFFFFFFF),
-    proPlanCtaShadow: Color(0x593FB7C9),
     proPlanHeroGlow: Color(0xFFD8F5EE),
     proPlanProCardRing: Color(0xFF55CFBA),
     proPlanProCardShadow: Color(0x5955CFBA),
@@ -1983,7 +1976,6 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? proPlanCtaStart,
     Color? proPlanCtaEnd,
     Color? proPlanCtaText,
-    Color? proPlanCtaShadow,
     Color? proPlanHeroGlow,
     Color? proPlanProCardRing,
     Color? proPlanProCardShadow,
@@ -2309,7 +2301,6 @@ class AppColors extends ThemeExtension<AppColors> {
       proPlanCtaStart: proPlanCtaStart ?? this.proPlanCtaStart,
       proPlanCtaEnd: proPlanCtaEnd ?? this.proPlanCtaEnd,
       proPlanCtaText: proPlanCtaText ?? this.proPlanCtaText,
-      proPlanCtaShadow: proPlanCtaShadow ?? this.proPlanCtaShadow,
       proPlanHeroGlow: proPlanHeroGlow ?? this.proPlanHeroGlow,
       proPlanProCardRing: proPlanProCardRing ?? this.proPlanProCardRing,
       proPlanProCardShadow: proPlanProCardShadow ?? this.proPlanProCardShadow,
@@ -2832,7 +2823,6 @@ class AppColors extends ThemeExtension<AppColors> {
       proPlanCtaStart: Color.lerp(proPlanCtaStart, other.proPlanCtaStart, t)!,
       proPlanCtaEnd: Color.lerp(proPlanCtaEnd, other.proPlanCtaEnd, t)!,
       proPlanCtaText: Color.lerp(proPlanCtaText, other.proPlanCtaText, t)!,
-      proPlanCtaShadow: Color.lerp(proPlanCtaShadow, other.proPlanCtaShadow, t)!,
       proPlanHeroGlow: Color.lerp(proPlanHeroGlow, other.proPlanHeroGlow, t)!,
       proPlanProCardRing: Color.lerp(proPlanProCardRing, other.proPlanProCardRing, t)!,
       proPlanProCardShadow: Color.lerp(proPlanProCardShadow, other.proPlanProCardShadow, t)!,

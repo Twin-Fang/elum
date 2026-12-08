@@ -90,8 +90,6 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
   /// 성공 팝업을 두 번 띄우지 않는다. 폴링이 한 박자 늦게 또 돌 수 있다.
   bool _celebrated = false;
 
-  static const _settingsTitleY = 147.0;
-
   /// 온보딩 시안의 `링크로 보내기`(y=593~659)와 `시작하기`(y=675) 사이 (Figma 1532:6801).
   static const _onboardingButtonGap = 16.0;
 
@@ -305,7 +303,7 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
               hasBackButton: true,
               // 설정 시안은 제목이 147에서 시작한다 — 뒤로가기 줄에 제목이 함께
               // 서면서 머리가 107에서 끝나기 때문이다.
-              titleY: fromSettings ? _settingsTitleY : null,
+              titleY: fromSettings ? ElumScaffold.subPageTitleY : null,
               title: context.l10n.linkCodeAskTitle(_elumiName, batchimOf(_elumiName)),
               // 코드를 한 번도 못 받았으면 설명은 그대로 두고 아래 코드 자리에 실패 + 다시 시도 (막다른 길 없게)
               // 받아 둔 코드가 있는데 새로 받기만 실패했으면 설명 자리에 이유 (서버 문구가 기본 문구를 이김)

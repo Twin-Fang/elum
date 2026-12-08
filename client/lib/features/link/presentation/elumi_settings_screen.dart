@@ -64,9 +64,6 @@ class ElumiSettingsScreen extends ConsumerStatefulWidget {
 // 같은 요청이 두 번 나가면 두 번째는 404 로 돌아오므로 진행 중엔 잠근다.
 class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
     with BusyStateMixin<ElumiSettingsScreen> {
-  /// 스크롤 영역 시작 > 첫 묶음 (보호자 설정 y=131 과 같음)
-  static const _listTopGap = 24.0;
-
   /// 진행 중 잠금 열쇠 (연결 끊기 한 가지)
   static const _disconnectBusyKey = 'disconnect';
 
@@ -155,7 +152,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // 보호자 설정과 같은 자리에서 첫 묶음이 시작한다 (스크롤 영역 위 8 + 16)
-            SizedBox(height: _listTopGap.h),
+            SizedBox(height: ElumScaffold.topBarToContent.h),
             // 묶음 3개 (보호자 설정 1532:7501 결): 소리·진동·화면 켜 두기 > 약관·앱 정보 > 연결 끊기
             // 읽을거리와 되돌릴 수 없는 동작을 섞지 않는다 — 연결 끊기는 맨 아래 묶음이다.
             SettingsGroup(
@@ -221,7 +218,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 ),
               ],
             ),
-            SizedBox(height: _listTopGap.h),
+            SizedBox(height: context.space.lg.h),
           ],
         ),
       ),

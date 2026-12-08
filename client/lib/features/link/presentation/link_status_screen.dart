@@ -160,7 +160,7 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: _listTopGap.h),
+          SizedBox(height: ElumScaffold.topBarToContent.h),
           for (final (index, device) in devices.indexed) ...[
             LinkDeviceGroup(
               device: device,
@@ -193,7 +193,7 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SizedBox(height: _listTopGap.h),
+        SizedBox(height: ElumScaffold.topBarToContent.h),
         Container(
           constraints: BoxConstraints(minHeight: _emptyTileHeight.h),
           padding: EdgeInsets.symmetric(horizontal: SettingsTile.cardPadLeft.w),
@@ -221,9 +221,6 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
       ],
     );
   }
-
-  /// 스크롤 고정 머리 아래 첫 카드까지 (설정 화면 y=131 과 같음)
-  static const _listTopGap = 24.0;
 
   /// 빈 상태 줄 높이 (홈 빈 상태 361×68)
   static const _emptyTileHeight = 68.0;
