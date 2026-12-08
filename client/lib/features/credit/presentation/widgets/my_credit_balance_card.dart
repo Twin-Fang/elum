@@ -13,8 +13,11 @@ import '../../domain/credit_breakdown.dart';
 import '../../domain/credit_period_unit.dart';
 import '../../domain/credit_summary.dart';
 import 'my_credit_kind_labels.dart';
+import '../../../../core/layout/app_text_scale.dart';
+import '../../../../core/widgets/pro_badge.dart';
+import '../../../subscription/application/plan_status_providers.dart';
 
-/// 내 크레딧 위 카드 하나: 표 그림 + `N개 남았어요` > 남은 비율 막대 > 다시 채워지는 때 > 아래 칸 (#1300)
+/// 내 크레딧 위 카드 하나: 표 그림 + `N개 남았어요` · 오른쪽 위 요금제 칩 > 남은 비율 막대 > 다시 채워지는 때 > 아래 칸 (#1300)
 /// 아래 칸 2개 (있을 때만, 구분선 아래): 종류별 개수 (0 아닌 종류가 2개 이상) · Pro 오늘 다시 그리기 칩 (서버 하루 한도를 받았을 때)
 class MyCreditBalanceCard extends ConsumerWidget {
   const MyCreditBalanceCard({super.key, required this.summary});
@@ -35,6 +38,10 @@ class MyCreditBalanceCard extends ConsumerWidget {
     final heldLines = [for (final line in summary.breakdownLines) if (line.remaining > 0) line];
     // 종류가 하나뿐이면 큰 숫자와 같은 값이라 숨김
     final shouldShowBreakdown = heldLines.length > 1;
+    // 홈 · 내 정보와 같은 요금제 칩 하나
+    final planChip = PlanTierChip(tier: planTierOf(ref.watch(planStatusProvider)));
+    // 큰 글자: 칩이 숫자 폭을 빼앗지 않게 윗줄로
+    final isLargeText = AppTextScale.isLargeTextOf(context);
     return DecoratedBox(
       decoration: BoxDecoration(color: colors.surface, borderRadius: BorderRadius.circular(space.cardRadius.r)),
       child: Padding(
@@ -42,12 +49,13 @@ class MyCreditBalanceCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (isLargeText) Align(alignment: Alignment.centerRight, child: planChip),
             // 표 그림 + 큰 숫자 + `개 남았어요` (숫자와 뒷말은 한 글줄이라 기준선이 맞음)
             Row(
               children: [
                 Image.asset(AppAssets.creditTicket, width: _pictureSize.w, excludeFromSemantics: true),
                 SizedBox(width: space.sm.w),
-                Flexible(
+                Expanded(
                   child: Text.rich(
                     TextSpan(
                       children: [
@@ -58,6 +66,11 @@ class MyCreditBalanceCard extends ConsumerWidget {
                     style: TextStyle(color: colors.textPrimary),
                   ),
                 ),
+                if (!isLargeText) ...[
+                  SizedBox(width: space.xs.w),
+                  // 판 오른쪽 위 모서리 선에 맞춤
+                  SizedBox(height: _pictureSize.w, child: Align(alignment: Alignment.topRight, widthFactor: 1, child: planChip)),
+                ],
               ],
             ),
             SizedBox(height: space.md.h),

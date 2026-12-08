@@ -45,8 +45,8 @@ class ChildRoutineTile extends StatelessWidget {
         // 보상이 있으면 한 줄이 늘어 타일이 높아진다. 시안은 92.
         // 최소 높이만 정한다 — 큰 글자 설정에서 내용이 더 높아지면 넘치지 않고 늘어난다.
         constraints: BoxConstraints(minHeight: (routine.hasReward ? 92 : 68).h),
-        // Figma 실측 — 제목 좌 24, 화살표 우 16 (위아래: 이름이 여러 줄로 늘어도 가장자리에 붙지 않게)
-        padding: EdgeInsets.fromLTRB(24.w, space.sm, 16.w, space.sm),
+        // 제목은 글선(판 안 20), 화살표 우 16 (위아래: 이름이 여러 줄로 늘어도 가장자리에 붙지 않게)
+        padding: EdgeInsets.fromLTRB(space.cardInset.w, space.sm, 16.w, space.sm),
         decoration: BoxDecoration(
           color: isDone ? colors.childTileDone : colors.routineTileBg,
           borderRadius: BorderRadius.circular(space.cardRadius),

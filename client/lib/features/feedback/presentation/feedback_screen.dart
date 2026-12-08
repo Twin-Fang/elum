@@ -15,6 +15,7 @@ import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../application/feedback_sender.dart';
 import '../data/feedback_repository.dart';
+import '../../../core/theme/theme_context_ext.dart';
 
 /// 의견 보내기 화면. 글과 (선택) 앱 상태 기록을 보낸다.
 ///
@@ -126,7 +127,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: 24.h),
+              SizedBox(height: ElumScaffold.topBarToContent.h),
               ElumMultilineTextField(
                 controller: _controller,
                 focusNode: _messageFocusNode,
@@ -136,12 +137,16 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                 onChanged: (_) => setState(() {}),
               ),
               SizedBox(height: 8.h),
-              ElumCheckRow(
-                label: l10n.feedbackIncludeLog,
-                checked: _includeLog,
-                onChanged: _sending
-                    ? null
-                    : (v) => setState(() => _includeLog = v),
+              // 판 아래 꼬리 줄은 글선
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w),
+                child: ElumCheckRow(
+                  label: l10n.feedbackIncludeLog,
+                  checked: _includeLog,
+                  onChanged: _sending
+                      ? null
+                      : (v) => setState(() => _includeLog = v),
+                ),
               ),
             ],
           ),

@@ -9,6 +9,8 @@ import 'app_reveal.dart';
 import 'elum_bottom_sheet.dart';
 import 'elum_dialog.dart';
 import 'elum_sheet_frame.dart';
+import 'elum_guide_parts.dart';
+import 'elum_guide_steps.dart';
 
 export 'elum_guide_motion.dart';
 export 'elum_guide_parts.dart';
@@ -61,6 +63,18 @@ class ElumGuidePanel extends StatelessWidget {
   double _sectionGap(BuildContext context) =>
       placement == ElumGuidePlacement.sheet ? context.space.lg : context.space.md;
 
+  /// 시트의 판 없는 줄(소제목 · 단계 · 항목 · 표)은 판 안 글선에, 판은 바깥선 그대로
+  Widget _alignedToTextLine(BuildContext context, Widget row) {
+    final isPlainRow = row is ElumGuideSectionLabel ||
+        row is ElumGuideStepRow ||
+        row is ElumGuideFeatureRow ||
+        row is ElumGuideRow ||
+        row is ElumGuideNote ||
+        row is ElumGuideDivider;
+    if (placement != ElumGuidePlacement.sheet || !isPlainRow) return row;
+    return Padding(padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w), child: row);
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -102,7 +116,10 @@ class ElumGuidePanel extends StatelessWidget {
           ],
         ]),
         // 내용 줄
-        if (content.isNotEmpty) stagger(1, [SizedBox(height: sectionGap.h), ...content]),
+        if (content.isNotEmpty) stagger(1, [
+          SizedBox(height: sectionGap.h),
+          for (final row in content) _alignedToTextLine(context, row),
+        ]),
         // 버튼: 주 버튼 1개 > 보조 버튼 (판끼리 붙지 않게 사이 xs)
         stagger(2, [
           if (primaryAction != null) ...[

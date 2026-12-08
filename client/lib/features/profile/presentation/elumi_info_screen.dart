@@ -48,9 +48,6 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
   static const _badgeSize = 88.0;
   static const _badgeToGroupGap = 24.0;
 
-  /// 첫 줄 위치: 설정 묶음 화면과 같은 자리
-  static const _contentTop = 24.0;
-
   ElumiInfoEditor get _editor => ref.read(elumiInfoEditorProvider);
 
   /// 이름: 시트 > 저장
@@ -173,7 +170,7 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
       );
     }
     return SingleChildScrollView(
-      padding: EdgeInsets.only(top: _contentTop.h, bottom: _contentTop.h),
+      padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h, bottom: context.space.lg.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

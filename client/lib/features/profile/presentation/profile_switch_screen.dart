@@ -100,7 +100,7 @@ class _ProfileSwitchScreenState extends ConsumerState<ProfileSwitchScreen>
       );
     }
     return SingleChildScrollView(
-      padding: EdgeInsets.only(top: _listTopGap.h, bottom: _listTopGap.h),
+      padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h, bottom: context.space.lg.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -117,9 +117,6 @@ class _ProfileSwitchScreenState extends ConsumerState<ProfileSwitchScreen>
       ),
     );
   }
-
-  /// 스크롤 영역 시작 > 첫 카드 (설정 화면 y=131 과 같음)
-  static const _listTopGap = 24.0;
 
   /// 이룸이 카드 사이 (내 정보 이룸이 카드 간격과 같음)
   static const _cardGap = 16.0;

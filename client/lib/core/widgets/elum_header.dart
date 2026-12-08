@@ -125,11 +125,11 @@ class ElumHeader extends StatelessWidget {
     Widget revealed(int index, Widget child) =>
         shouldRevealOnEnter ? AppReveal(index: index, child: child) : child;
 
-    // 제목 선(titleInsetH)까지 뼈대 여백에서 모자란 만큼
+    // 제목 선(판 바깥선)까지 뼈대 여백에서 모자란 만큼
     final consumedHorizontal = ElumScaffoldTopScope.horizontalOf(context);
     final sideInset = consumedHorizontal == null
         ? 0.0
-        : (context.space.titleInsetH - consumedHorizontal).clamp(0.0, context.space.titleInsetH);
+        : (context.space.screenH - consumedHorizontal).clamp(0.0, context.space.screenH);
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: sideInset.w),

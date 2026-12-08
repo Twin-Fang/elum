@@ -9,6 +9,7 @@ import '../../../../core/router/pop_or_home.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_error_view.dart';
+import '../../../../core/widgets/faded_scroll_view.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
@@ -59,7 +60,6 @@ class WeeklyReportScreen extends ConsumerStatefulWidget {
 
 class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
   static const _horizontalPadding = 16.0;
-  static const _pickerTopGap = 8.0;
   static const _scrollBottomGap = 24.0;
   static const _files = CardExportFiles();
 
@@ -120,7 +120,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: _pickerTopGap.h),
+          SizedBox(height: ElumScaffold.topBarToContent.h),
           if (isFullAccess || freePreviewWeekStart != null) ...[
             WeeklyReportWeekPicker(
               weekStart: weekStart,
@@ -211,7 +211,9 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
     final actions = watchProUpsellActions(context, ref, highlight: PlanBenefit.weeklyReport);
     // 살 수 있을 때만 권유 (판매 꺼짐이면 미리 보기 한 줄만)
     final canPromote = isFreePreview && ref.watch(planAccessProvider).shouldPromoteBenefit(PlanBenefit.weeklyReport);
-    return SingleChildScrollView(
+    // 주 고르기 줄 밑 · 아래 버튼 위에서 잘린 판이 흐려지며 지나감
+    return FadedScrollView(
+      shouldFadeTop: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

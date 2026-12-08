@@ -295,7 +295,6 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
   /// 설명 하단 → 점. 온보딩 비밀번호 화면(`238:1996`)과 같은 값이다.
   static const _descriptionToDots = 72.0;
 
-  static const _changeTitleY = 148.0;
   static const _changeDescriptionToDots = 55.0;
 
   @override
@@ -343,7 +342,7 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
               child: ElumHeader(
                 key: ValueKey(_step),
                 title: title,
-                titleY: change ? _changeTitleY : null,
+                titleY: change ? ElumScaffold.subPageTitleY : null,
                 // 바꾸기의 틀림 안내는 설명 자리에 붉게 (시안 `1274:9466` — #DA5050).
                 // 만들기는 온보딩처럼 점 아래 줄(PinErrorMessage)
                 // 설명이 없는 단계도 한 줄 자리를 잡아 둠 (틀림 안내가 끼어들 때 점이 밀리지 않게)

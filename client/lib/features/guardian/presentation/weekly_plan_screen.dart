@@ -30,8 +30,6 @@ import '../../subscription/domain/plan_benefit.dart';
 class WeeklyPlanScreen extends ConsumerWidget {
   const WeeklyPlanScreen({super.key});
 
-  /// 머리 > 첫 묶음 24 · 요일 묶음 사이 24 · 라벨 > 줄 8 · 줄 사이 8
-  static const _topGap = 24.0;
   static const _sectionGap = 24.0;
 
   @override
@@ -46,7 +44,7 @@ class WeeklyPlanScreen extends ConsumerWidget {
     final body = switch (planAsync) {
       AsyncValue(:final value?) when value.schedules.isEmpty && access.shouldShowTeaserFor(PlanBenefit.routineSchedule) =>
         ListView(
-          padding: EdgeInsets.only(top: WeeklyPlanScreen._topGap.h),
+          padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h),
           children: [
             ProTeaser(
               title: context.l10n.proTeaserWeeklyPlanTitle,
@@ -100,7 +98,7 @@ class _PlanBody extends StatelessWidget {
 
     return ListView(
       padding: EdgeInsets.only(
-        top: WeeklyPlanScreen._topGap.h,
+        top: ElumScaffold.topBarToContent.h,
         bottom: space.xl.h,
       ),
       children: [

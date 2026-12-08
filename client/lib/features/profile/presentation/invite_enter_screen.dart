@@ -146,9 +146,6 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
 
   bool get _isOpenedFromSettings => widget.isOpenedFromSettings;
 
-  /// 설정 계열 머리의 큰 제목 y (연결 코드 설정 화면과 같음)
-  static const _settingsTitleY = 147.0;
-
   /// 머리(뒤로가기 아래 ~ 여섯 칸 위) 영역 높이. 뒤로가기 하단 119 + 220 = 여섯 칸 상단 339 (Figma 1532:7114).
   static const _headerRegionHeight = 220.0;
 
@@ -385,7 +382,7 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
               constraints: BoxConstraints(minHeight: _headerRegionHeight.h),
               child: ElumHeader(
                 title: context.l10n.inviteEnterTitle,
-                titleY: _isOpenedFromSettings ? _settingsTitleY : null,
+                titleY: _isOpenedFromSettings ? ElumScaffold.subPageTitleY : null,
                 // 오류 문구는 에러 코드를 그대로 두려고 어절 줄바꿈을 거치지 않는다
                 description:
                     _error?.message(context.l10n) ??

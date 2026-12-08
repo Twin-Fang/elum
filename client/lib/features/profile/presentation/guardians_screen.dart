@@ -65,8 +65,6 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
   static const _leaveKey = 'leave';
   static const _editKey = 'edit';
 
-  // 시안 세로 간격 (머리 > 줄 > 초대 > 그만두기). 첫 내용 위 24 는 다른 설정 하위 화면과 같음
-  static const _topGap = 24.0;
   static const _headerInset = AppSpacing.standardCardInset;
   static const _headingToCaptionGap = 8.0;
   static const _rowGap = 8.0;
@@ -196,7 +194,7 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SizedBox(height: _topGap.h),
+              SizedBox(height: ElumScaffold.topBarToContent.h),
               if (active == null)
                 // 이룸이를 알아내는 중이거나 이룸이가 없다.
                 memberAsync
