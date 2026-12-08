@@ -12,6 +12,7 @@ import '../../application/notification_day_grouping.dart';
 import '../../domain/app_notification.dart';
 import '../../domain/notification_type.dart';
 import 'notification_copy.dart';
+import '../../../../core/layout/app_text_scale.dart';
 
 /// 알림 한 줄 (시안 1724:8346): 민트 네모 아이콘 > (이룸이 이름) 제목 · 오른쪽 위 시각 · 안 읽음 점 > 회색 설명 한 줄
 /// 모든 종류가 같은 틀 (설명이 없는 종류는 제목만, 한 줄이면 아이콘 높이 가운데)
@@ -92,30 +93,7 @@ class NotificationRow extends StatelessWidget {
                       Text(profileName, maxLines: 1, overflow: TextOverflow.ellipsis, style: mutedStyle),
                       SizedBox(height: _lineGap.h),
                     ],
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            // 어절 단위 줄바꿈 (한 글자만 다음 줄로 넘어가지 않게), 낭독기는 원문
-                            keepWords(headline, locale: context.appLocale),
-                            semanticsLabel: headline,
-                            maxLines: _headlineMaxLines,
-                            overflow: TextOverflow.ellipsis,
-                            style: headlineStyle,
-                          ),
-                        ),
-                        SizedBox(width: _textToTimeGap.w),
-                        _TimeAndUnreadDot(
-                          timeLabel: notificationTimeLabel(context, day, notification.occurredAt),
-                          isRead: notification.isRead,
-                          firstLineStyle: headlineStyle,
-                          timeStyle: mutedStyle,
-                          gap: _dotToTimeGap,
-                          dotSize: _unreadDotSize,
-                        ),
-                      ],
-                    ),
+                    ..._headlineAndTime(context, headline: headline, headlineStyle: headlineStyle, timeStyle: mutedStyle),
                     if (detail != null) ...[
                       SizedBox(height: _lineGap.h),
                       Text(detail, maxLines: _detailMaxLines, overflow: TextOverflow.ellipsis, style: mutedStyle),
@@ -128,6 +106,40 @@ class NotificationRow extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// 제목 + (안 읽음 점 · 시각). 큰 글자는 시각을 아랫줄로 내려 제목이 잘리지 않게
+  List<Widget> _headlineAndTime(
+    BuildContext context, {
+    required String headline,
+    required TextStyle headlineStyle,
+    required TextStyle timeStyle,
+  }) {
+    final title = Text(
+      // 어절 단위 줄바꿈 (한 글자만 다음 줄로 넘어가지 않게), 낭독기는 원문
+      keepWords(headline, locale: context.appLocale),
+      semanticsLabel: headline,
+      maxLines: _headlineMaxLines,
+      overflow: TextOverflow.ellipsis,
+      style: headlineStyle,
+    );
+    final time = _TimeAndUnreadDot(
+      timeLabel: notificationTimeLabel(context, day, notification.occurredAt),
+      isRead: notification.isRead,
+      firstLineStyle: headlineStyle,
+      timeStyle: timeStyle,
+      gap: _dotToTimeGap,
+      dotSize: _unreadDotSize,
+    );
+    if (AppTextScale.isLargeTextOf(context)) {
+      return [title, SizedBox(height: _lineGap.h), Align(alignment: Alignment.centerRight, child: time)];
+    }
+    return [
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [Expanded(child: title), SizedBox(width: _textToTimeGap.w), time],
+      ),
+    ];
   }
 }
 
