@@ -187,7 +187,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
     }
     return switch (reportAsync) {
       AsyncData(value: final report) when !report.hasRecords => SingleChildScrollView(
-        child: WeeklyReportEmptyCard(title: l10n.weeklyReportEmptyTitle, description: l10n.weeklyReportEmptyBody),
+        child: WeeklyReportEmptyCard(title: l10n.weeklyReportEmptyTitle),
       ),
       AsyncData(value: final report) => _reportBody(context, report, isFreePreview: isFreePreview),
       AsyncError(:final error) => ElumStateBody(

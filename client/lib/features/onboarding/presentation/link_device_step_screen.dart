@@ -120,7 +120,6 @@ class _LinkDeviceStepScreenState extends ConsumerState<LinkDeviceStepScreen> {
                 illustrationAsset: AppAssets.featureIconLinkDevice,
                 shouldRevealOnEnter: true,
                 title: l10n.onboardingDeviceUsageTitle(name, batchimOf(name)),
-                description: l10n.onboardingDeviceUsageDescription,
               ),
               SizedBox(height: _headerToCardsSpacing.h),
               AppShake(

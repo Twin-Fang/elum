@@ -269,7 +269,6 @@ class CardReviewEmpty extends StatelessWidget {
     return ElumStateBody(
       child: ElumErrorView(
         message: context.l10n.cardReviewEmptyTitle,
-        description: context.l10n.cardReviewEmptyBody,
         // 에러 코드를 함께 보여줘야 제보를 추적할 수 있다
         errorCode: 'E-CARD',
         onRetry: onRetry,

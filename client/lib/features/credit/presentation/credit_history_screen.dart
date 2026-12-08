@@ -140,7 +140,6 @@ class _EmptyBody extends StatelessWidget {
   Widget build(BuildContext context) => ElumEmptyState(
     illustrationAsset: AppAssets.notificationsEmptyLumi,
     title: context.l10n.creditHistoryEmptyTitle,
-    body: context.l10n.creditHistoryEmptyBody,
   );
 }
 

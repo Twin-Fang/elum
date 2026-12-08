@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
-import '../../../core/text/keep_words.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_header.dart';
@@ -391,12 +390,7 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
                 // 오류 문구는 에러 코드를 그대로 두려고 어절 줄바꿈을 거치지 않는다
                 description:
                     _error?.message(context.l10n) ??
-                    (_fromLink
-                        ? keepWords(
-                            context.l10n.inviteEnterDescriptionFromLink,
-                            locale: context.appLocale,
-                          )
-                        : context.l10n.inviteEnterDescriptionManual),
+                    (_fromLink ? null : context.l10n.inviteEnterDescriptionManual),
                 // 코드를 찾는 길(`설정 → 함께하는 사람`)에 밑줄 (Figma 1532:7114)
                 underlinedInDescription: _error == null && !_fromLink
                     ? context.l10n.inviteEnterDescriptionPath

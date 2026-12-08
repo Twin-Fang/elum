@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/widgets/elum_dialog.dart';
@@ -14,7 +13,6 @@ import '../../link/domain/link_status.dart';
 import '../../link/application/issued_code_memory.dart';
 import '../../link/presentation/widgets/issued_code_actions.dart';
 import '../../link/presentation/widgets/issued_code_panel.dart';
-import '../../onboarding/application/onboarding_notifier.dart';
 import '../application/guardians_controller.dart';
 import '../application/invite_code_controller.dart';
 import '../application/profile_session.dart';
@@ -66,10 +64,6 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
 
   /// 연결된 이룸이가 없어 부를 곳이 없다 (E29). 서버 실패가 아니라 앱이 아는 상태다.
   bool _noProfile = false;
-
-  /// 코드를 만들 이룸이 호칭. 서버 조회가 끝나야 알 수 있어 [_issue] 가 정한다.
-  /// 비어 있으면 그릴 때 공용 호칭(`이룸이`)으로 푼다 — 문구를 상태에 굳히지 않는다.
-  String? _name;
 
   Timer? _ticker;
 
@@ -131,11 +125,6 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
       });
       return;
     }
-    final local = ref.read(onboardingProvider).childNickname.trim();
-    _name = active.nickname?.trim().isNotEmpty == true
-        ? active.displayName
-        : (local.isEmpty ? null : local);
-
     final memory = ref.read(issuedCodeMemoryProvider);
     final key = _memoryKey = IssuedCodeMemory.inviteKey(active.id);
     final controller = ref.read(inviteCodeControllerProvider);
@@ -266,7 +255,6 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
   Widget build(BuildContext context) {
     final issued = _issued;
     final failure = _failure;
-    final name = _name ?? context.l10n.commonElumiName;
 
     return ElumScaffold(
       onBack: context.popOrHome,
@@ -285,7 +273,6 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
             ElumHeader(
               titleY: _settingsTitleY,
               title: context.l10n.inviteCodeHeaderTitle,
-              description: context.l10n.inviteCodeAsk(name, batchimOf(name)),
             ),
             IssuedCodePanel(
               loading: _loading,

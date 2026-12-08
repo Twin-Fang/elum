@@ -19,7 +19,7 @@ class ElumInfoCard extends StatelessWidget {
     super.key,
     required this.illustrationAsset,
     required this.title,
-    required this.body,
+    this.body,
     this.layout = ElumInfoCardLayout.leading,
     this.actionLabel,
     this.onAction,
@@ -34,8 +34,8 @@ class ElumInfoCard extends StatelessWidget {
   final String illustrationAsset;
   final String title;
 
-  /// 회색 한 줄 (길면 어절 단위로 줄바꿈, 자르지 않음)
-  final String body;
+  /// 회색 한 줄 (길면 어절 단위로 줄바꿈, 자르지 않음). null 이면 자리도 없음
+  final String? body;
   final ElumInfoCardLayout layout;
 
   /// 행동 알약 글 (onAction 과 함께 있을 때만 보임)
@@ -146,8 +146,10 @@ class ElumInfoCard extends StatelessWidget {
           textAlign: textAlign,
           style: typo.creditTitle.copyWith(color: colors.textPrimary, fontWeight: FontWeight.w700),
         ),
-        SizedBox(height: _titleToBody.h),
-        KeptText(body, textAlign: textAlign, style: typo.creditBody.copyWith(color: colors.textSecondary)),
+        if (body case final body?) ...[
+          SizedBox(height: _titleToBody.h),
+          KeptText(body, textAlign: textAlign, style: typo.creditBody.copyWith(color: colors.textSecondary)),
+        ],
         if (_hasDecline) ...[
           SizedBox(height: context.space.md.h),
           _choiceButtons(context),

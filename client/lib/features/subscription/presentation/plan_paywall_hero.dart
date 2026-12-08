@@ -20,7 +20,6 @@ class PlanPaywallHero extends StatelessWidget {
   static const _padTop = 40.0;
   static const _padBottom = 24.0;
   static const _badgeToTitle = 10.0;
-  static const _titleToSubline = 4.0;
   static const _sublineToCompare = 20.0;
 
   /// 빛 가운데 (오른쪽 위) · 퍼짐 · 배경으로 다 바뀌는 지점
@@ -55,13 +54,6 @@ class PlanPaywallHero extends StatelessWidget {
               textAlign: TextAlign.center,
               style: context.typo.proPlanHeadline.copyWith(color: colors.textPrimary),
             ),
-          ),
-          SizedBox(height: _titleToSubline.h),
-          Text(
-            keepWords(l10n.planHeroSubline, locale: locale),
-            semanticsLabel: l10n.planHeroSubline,
-            textAlign: TextAlign.center,
-            style: context.typo.proPlanSubline.copyWith(color: colors.textSecondary),
           ),
           SizedBox(height: _sublineToCompare.h),
           const _PlanCompareRow(),

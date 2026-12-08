@@ -74,7 +74,7 @@ class _CardRegenerateSheetState extends ConsumerState<CardRegenerateSheet> {
 
     return ElumSheetFrame(
       title: isFirstPicture ? l10n.cardFirstDrawSheetTitle : l10n.cardRegenerateSheetTitle,
-      description: isFirstPicture ? l10n.cardFirstDrawSheetBody : l10n.cardRedrawSheetBody,
+      description: isFirstPicture ? null : l10n.cardRedrawSheetBody,
       // 버튼은 고정 영역: 키보드가 열려도 입력칸만 스크롤되고 버튼은 키보드 위에 남음
       footer: ElumSheetActionRow(
         cancelLabel: l10n.commonCancel,

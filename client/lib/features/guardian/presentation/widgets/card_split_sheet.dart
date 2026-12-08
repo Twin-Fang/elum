@@ -165,7 +165,7 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
     final space = context.space;
     return ElumSheetFrame(
       title: l10n.cardSplitSheetTitle,
-      description: l10n.cardSplitSheetDescription(widget.originalTitle, _drafts.length),
+      description: l10n.cardSplitSheetDescription(_drafts.length),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -216,7 +216,6 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
 
   Widget _alreadyShortFrame(BuildContext context) => ElumSheetFrame(
     title: context.l10n.cardSplitAlreadyShort,
-    description: context.l10n.cardSplitAlreadyShortDescription,
     child: ElumButton(label: context.l10n.commonConfirm, onPressed: () => Navigator.of(context).pop()),
   );
 

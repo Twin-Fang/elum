@@ -288,11 +288,8 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
       context.l10n.pinChangeCreateConfirmTitle,
       context.l10n.pinModeHint,
     ),
-    // 바꾸기는 시안 `1274:9661` — 제목이 `비밀암호를`, 설명은 끝이 가까웠다는 말이다
-    _Step.confirm => (
-      context.l10n.pinChangeConfirmTitle,
-      context.l10n.pinChangeConfirmHint,
-    ),
+    // 바꾸기는 시안 `1274:9661` — 제목이 `비밀암호를`, 설명 없음
+    _Step.confirm => (context.l10n.pinChangeConfirmTitle, null),
   };
 
   /// 설명 하단 → 점. 온보딩 비밀번호 화면(`238:1996`)과 같은 값이다.

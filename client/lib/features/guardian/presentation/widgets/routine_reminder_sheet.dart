@@ -104,10 +104,9 @@ class _RoutineReminderSheetState extends ConsumerState<RoutineReminderSheet> {
     final space = context.space;
     final l10n = context.l10n;
 
-    // 틀: 제목 > 설명 > 시각 바퀴 > 매일 반복 묶음 > 알림 켜기 > (켜져 있으면) 알림 끄기
+    // 틀: 제목 > 시각 바퀴 > 매일 반복 묶음 > 알림 켜기 > (켜져 있으면) 알림 끄기
     return ElumSheetFrame(
       title: l10n.reminderSheetTitle,
-      description: l10n.reminderSheetBody,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -142,7 +142,6 @@ class LibraryEmptyState extends StatelessWidget {
         child: ElumEmptyState(
           illustrationAsset: AppAssets.emptyStateNoRoutines,
           title: context.l10n.routineLibraryEmptyTitle,
-          body: context.l10n.routineLibraryEmptyBody,
         ),
       ),
     );

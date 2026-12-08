@@ -52,7 +52,6 @@ class _NotificationIntroPanel extends ConsumerWidget {
       placement: placement,
       illustration: ElumGuideIllustration(asset: AppAssets.homeNoticeBell, size: illustrationSize),
       title: l10n.notificationIntroTitle,
-      description: l10n.notificationIntroBody,
       // 받는 알림 3개
       content: [
         ElumGuideFeatureRow(iconAsset: AppAssets.iconCheck, title: l10n.notificationIntroRoutineDone),

@@ -385,7 +385,6 @@ class _Empty extends StatelessWidget {
       child: ElumEmptyState(
         illustrationAsset: AppAssets.emptyStateNoRoutines,
         title: context.l10n.draftRoutinesEmptyTitle,
-        body: context.l10n.draftRoutinesEmptyBody,
       ),
     );
   }
