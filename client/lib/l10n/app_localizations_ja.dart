@@ -85,7 +85,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditResetFallbackMonth => '来月1日の0時';
 
   @override
-  String get creditBlockedBusy => 'すでに日課を作っています。\n作り終わったら新しい日課を作れます';
+  String get creditBlockedBusy => '今作っている日課が終わるとできます';
 
   @override
   String get adRewardPreparing => '広告を準備しています';
@@ -442,13 +442,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get onboardingCharacterDescription => '選んだ友だちがホームとごほうび画面で一緒にいます';
+  String get onboardingCharacterDescription => 'ホームとごほうび画面に出てきます';
 
   @override
   String get onboardingImageStyleTitle => 'カードの絵はどんな方法で\n作りますか？';
 
   @override
-  String get onboardingImageStyleDescription => 'あとで設定で変えられます';
+  String get onboardingImageStyleDescription => 'あとで変えられます';
 
   @override
   String onboardingImageStyleCreditIntroWeek(int count) {
@@ -477,7 +477,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingNameTitle => 'Elumiを何と\nお呼びしますか？';
 
   @override
-  String get onboardingNameDescription => 'elumでは使う人をElumiと呼びます\n本名でなくても大丈夫です';
+  String get onboardingNameDescription => '使う人をElumiと呼びます\nニックネームでも大丈夫です';
 
   @override
   String get onboardingNameHint => '名前を入力してください';
@@ -559,8 +559,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkStatusRevokeConfirmTitle => '接続を切りますか？';
 
   @override
-  String get linkStatusRevokeConfirmMessage =>
-      'Elumiの端末で日課を見られなくなります\nまた接続するには新しいコードを作ってください';
+  String get linkStatusRevokeConfirmMessage => 'Elumiの端末で日課が見えなくなります';
 
   @override
   String get linkStatusRevokeConfirmAction => '接続を切る';
@@ -590,9 +589,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get linkStatusRevokeButton => '接続を切る';
-
-  @override
-  String get linkStatusRevokeHint => '切るとElumiの端末で\n日課を見られなくなります';
 
   @override
   String get linkStatusEmpty => '接続された端末がありません';
@@ -651,7 +647,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkEnterTitle => '保護者からもらったコードを\n入力してください';
 
   @override
-  String get linkEnterGuide => 'コードは保護者の端末のここにあります\nマイ情報 → 歯車 → Elumiの端末を接続する';
+  String get linkEnterGuide => '保護者の端末で確認します\nマイ情報 → 歯車 → Elumiの端末を接続する';
 
   @override
   String get linkEnterGuidePath => 'マイ情報 → 歯車 → Elumiの端末を接続する';
@@ -700,8 +696,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardiansEditTitle => '自分の名前を変更する';
 
   @override
-  String get guardiansEditDescription =>
-      'Elumiを一緒に見守る人に表示される名前です。\n本名でなくても大丈夫です';
+  String get guardiansEditDescription => '一緒に見守る人に表示されます';
 
   @override
   String get guardiansEditNameHint => 'ママ、パパ、先生';
@@ -773,11 +768,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardiansEmptyMessage => '一緒に見守る人が見つかりませんでした';
 
   @override
-  String get guardiansAloneHint => '今は一人で見守っています。家族や先生を招待してみましょう';
-
-  @override
-  String get guardiansNameScopeHint =>
-      'ここの名前は一緒に見守る人にだけ表示されます。トークではマイ情報のニックネームが表示されます';
+  String get guardiansNameScopeHint => 'トークにはニックネームが表示されます';
 
   @override
   String get guardiansInviteAction => 'ほかの保護者を招待する';
@@ -787,12 +778,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guardiansLeaveAction => '一緒に見守るのをやめる';
-
-  @override
-  String get guardiansLeaveHintAlone => '一人で見守っているので、やめるとElumiと日課、星がすべて消えます';
-
-  @override
-  String get guardiansLeaveHintWithOthers => '自分が作った日課だけが消えます';
 
   @override
   String inviteCodeGuestJoinedTitle(String name) {
@@ -827,11 +812,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get inviteCodeHeaderTitle => '一緒に見守る保護者に\nコードを伝えてください';
-
-  @override
-  String inviteCodeAsk(String name, String batchim) {
-    return 'コードを受け取った人が$nameを一緒に見守ります';
-  }
 
   @override
   String get inviteCodeNoProfileMessage => '一緒に見守るElumiがいません';
@@ -892,10 +872,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get inviteEnterTitle => '招待コードを\n入力してください';
-
-  @override
-  String get inviteEnterDescriptionFromLink =>
-      'リンクで受け取った招待コードです。正しければ「はじめる」をタップしてください';
 
   @override
   String get inviteEnterDescriptionManual =>
@@ -1168,7 +1144,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinChangeCreateTitle => 'この端末で使う\nパスコードを決めてください';
 
   @override
-  String get pinChangeCreateDescription => 'パスコードは端末ごとに決めます\n前の端末と同じでもかまいません';
+  String get pinChangeCreateDescription => '端末ごとに決めます';
 
   @override
   String get pinModeHint => '保護者モードに切り替えるときに使うパスコードです';
@@ -1181,9 +1157,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pinChangeConfirmTitle => 'パスコードをもう一度\n入力してください';
-
-  @override
-  String get pinChangeConfirmHint => 'もうすぐパスコードの変更が終わります';
 
   @override
   String get pinChangeHeaderTitle => 'パスコードを変更する';
@@ -1219,7 +1192,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rewardWhyTitle => 'ごほうびはなぜ必要ですか？';
 
   @override
-  String get rewardWhyDescription => '終えるといいことがあるとわかると、次もやりたくなります';
+  String get rewardWhyDescription => '終えるといいことがあると、またやりたくなります';
 
   @override
   String get rewardWhyJourneyTitle => '目標は、ごほうびがなくても自分でできることです';
@@ -1249,32 +1222,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rewardWhyStepRightAwayTitle => '終わったらすぐ';
 
   @override
-  String get rewardWhyStepRightAwayBody =>
-      '約束した日課が終わったらすぐにあげます。遅れると、なぜもらえたのか忘れてしまいます';
+  String get rewardWhyStepRightAwayBody => '遅れると、なぜもらえたのか忘れます';
 
   @override
   String get rewardWhyStepSmallTitle => '小さく、こまめに';
 
   @override
-  String get rewardWhyStepSmallBody => '1か月後のプレゼントより、今日あげられる小さなものがよく効きます';
+  String get rewardWhyStepSmallBody => '今日あげられるものがいいです';
 
   @override
   String get rewardWhyStepPraiseTitle => 'だんだんほめ言葉へ';
 
   @override
-  String get rewardWhyStepPraiseBody => 'あげるたびにほめ言葉もそえます。慣れてきたら、ごほうびを少しずつ減らします';
+  String get rewardWhyStepPraiseBody => '慣れてきたら、ごほうびは減らします';
 
   @override
-  String get rewardWhyOptionalNote => '決めなくても日課は作れます';
+  String get rewardWhyOptionalNote => '決めなくても大丈夫です';
 
   @override
   String get rewardWhyConfirm => 'わかりました';
 
   @override
   String get rewardHeadlineTitle => '日課が終わったら\nどんなごほうびをあげますか？';
-
-  @override
-  String get rewardHeadlineBody => '日課をやりとげる大きなやる気になります';
 
   @override
   String get rewardLater => 'あとで決めます';
@@ -1351,9 +1320,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get draftRoutinesEmptyTitle => '作りかけの日課はありません';
 
   @override
-  String get draftRoutinesEmptyBody => '日課を作る途中でやめると、ここに残ります';
-
-  @override
   String get cardReviewDeleteConfirmTitle => 'カードを消しますか？';
 
   @override
@@ -1393,8 +1359,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardImageUnavailableToast => '絵を作れなかったので、基本の絵を入れました';
 
   @override
-  String get cardImageMissingAfterCreateToast =>
-      '絵を作れなかったカードには基本の絵を入れました。「カードを直す」でAIの絵を描けます';
+  String get cardImageMissingAfterCreateToast => '絵を作れなかったカードには基本の絵を入れました';
 
   @override
   String get cardReviewReorderDone => '完了';
@@ -1553,7 +1518,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedbackFailedTitle => 'ご意見を送れませんでした';
 
   @override
-  String get feedbackFailedFallback => '書いた内容はそのまま残っています。しばらくしてからもう一度送ってください';
+  String get feedbackFailedFallback => '内容は残っています。もう一度送ってください';
 
   @override
   String get guardianSettingsLogout => 'ログアウト';
@@ -1637,9 +1602,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardReviewEmptyTitle => '作られたカードはありません';
 
   @override
-  String get cardReviewEmptyBody => '日課を最初から作り直してください';
-
-  @override
   String get cardReviewEmptyAction => '作り直す';
 
   @override
@@ -1721,10 +1683,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardPhotoPermissionGalleryTitle => '写真を見られません';
 
   @override
-  String get cardPhotoPermissionCameraBody => '端末の設定でカメラをオンにすると写真を撮れます';
+  String get cardPhotoPermissionCameraBody => '端末の設定でカメラをオンにしてください';
 
   @override
-  String get cardPhotoPermissionGalleryBody => '端末の設定で写真へのアクセスをオンにすると選べます';
+  String get cardPhotoPermissionGalleryBody => '端末の設定で写真を許可してください';
 
   @override
   String get cardPhotoSettingsFailedTitle => '設定を開けませんでした';
@@ -1780,7 +1742,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditExhaustedMonth => '今月のクレジットをすべて使いました';
 
   @override
-  String get creditExhaustedStillOk => '作った日課を見ることと、自分で直すことは続けてできます';
+  String get creditExhaustedStillOk => '作った日課は引き続き使えます';
 
   @override
   String get creditInfoLabel => 'AIクレジットのご案内';
@@ -2106,9 +2068,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get modeSwitchBlockedTitle => '保護者の端末で\n開いてください';
 
   @override
-  String get modeSwitchBlockedDescription => 'この端末では保護者モードを開けません';
-
-  @override
   String get modeSwitchBlockedBack => '戻る';
 
   @override
@@ -2289,9 +2248,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditHistoryEmptyTitle => 'まだ使ったクレジットはありません';
 
   @override
-  String get creditHistoryEmptyBody => '日課を作るとここに記録されます';
-
-  @override
   String get creditHistoryLoadFailed => '利用履歴を読み込めませんでした';
 
   @override
@@ -2317,9 +2273,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reminderSheetTitle => 'いつお知らせしますか？';
 
   @override
-  String get reminderSheetBody => '決めた時刻にこの端末に通知が届きます';
-
-  @override
   String get reminderRepeatDaily => '毎日同じ時刻にお知らせする';
 
   @override
@@ -2341,8 +2294,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reminderPermissionDeniedTitle => '通知がオフになっています';
 
   @override
-  String get reminderPermissionDeniedBody =>
-      '端末の設定でelumの通知を許可すると、日課の時間をお知らせします';
+  String get reminderPermissionDeniedBody => '端末の設定で通知をオンにしてください';
 
   @override
   String get reminderFailedTitle => 'お知らせを設定できませんでした';
@@ -2611,8 +2563,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianNicknameSheetTitle => 'ニックネームを変える';
 
   @override
-  String get guardianNicknameSheetDescription =>
-      'トークに書くときに表示される名前です。\n名前は7日に1回変えられます';
+  String get guardianNicknameSheetDescription => 'トークに表示されます。7日に1回変えられます';
 
   @override
   String get guardianNicknameSheetHint => '名前を入力してください';
@@ -2642,9 +2593,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get routineLibraryEmptyTitle => 'まだ作った日課がありません';
-
-  @override
-  String get routineLibraryEmptyBody => '下の「+ 日課を作る」から最初の日課を作ってみましょう';
 
   @override
   String get routineLibraryLoadFailedFallback => '日課を読み込めませんでした';
@@ -2742,8 +2690,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get onboardingExampleDescription =>
-      '選んだ分類の例の日課を入れておきます。\n複数選んでもかまいません。';
+  String get onboardingExampleDescription => '例の日課を入れておきます';
 
   @override
   String get onboardingExampleSkip => 'スキップ';
@@ -2977,9 +2924,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationSettingsGuideTitle => '設定で通知をオンにしてください';
 
   @override
-  String get notificationSettingsGuideBody => '一度オフにした通知は、端末の設定からのみオンに戻せます';
-
-  @override
   String get notificationSettingsGuideStepOpen => '下の「設定を開く」をタップします';
 
   @override
@@ -3017,9 +2961,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get updateSuggestionTitle => '新しいバージョンがあります';
-
-  @override
-  String get updateSuggestionBody => 'アップデートすると最新の修正と機能を使えます';
 
   @override
   String get updateSuggestionLater => 'あとで';
@@ -3202,7 +3143,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkImportSheetTitle => '日課に持ってくる';
 
   @override
-  String get talkImportSheetHint => '日課に追加したあと、Elumiに合わせて直せます';
+  String get talkImportSheetHint => '追加したあとで直せます';
 
   @override
   String get talkImportElumiLabel => 'Elumi';
@@ -3409,8 +3350,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkSharePickEmpty => '投稿できる日課がありません';
 
   @override
-  String get talkSharePickEmptyHint =>
-      '日課管理にある自分の日課だけ投稿できます。もう投稿した日課や、トークから持ってきた日課は入りません。例の日課は、タイトルやカードを直すと投稿できます。';
+  String get talkSharePickEmptyHint => '自分で作った日課だけ投稿できます';
 
   @override
   String get talkSharePickFailed => '日課を読み込めませんでした';
@@ -3481,8 +3421,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'リンクを受け取った人だけが見られます。トークには投稿されません。\n送ったあともルーティン管理でリンクをオフにできます';
 
   @override
-  String get talkLinkResendGuide =>
-      'すでに送ったリンクがあります。最初に送った内容のまま同じリンクをもう一度送ります。\n変更を送るには、リンクをオフにしてから送り直してください';
+  String get talkLinkResendGuide => '最初に送った内容のまま送ります\n変えるにはリンクをオフにして作り直します';
 
   @override
   String get talkLinkPhotoTitle => '写真をどう送りますか?';
@@ -3531,7 +3470,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkCommentDeleteDone => 'コメントを削除しました';
 
   @override
-  String get talkImportAgainHint => 'すでに追加したルーティンです。完了を押すともう1つ追加されます';
+  String get talkImportAgainHint => 'すでにあります。もう1つ追加されます';
 
   @override
   String get talkShareDiscardTitle => '書いた内容を消しますか？';
@@ -3543,7 +3482,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkShareDiscardAction => '消す';
 
   @override
-  String get talkShareTitleRenameGuide => '変更すると日課管理の名前も変わります';
+  String get talkShareTitleRenameGuide => '日課の名前も変わります';
 
   @override
   String get talkSharePickEmptyAction => '日課管理へ';
@@ -3751,7 +3690,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardExportUpsellTitle => 'Proなら好きな形で保存できます';
 
   @override
-  String get cardExportUpsellBody => '日課を1枚に、切って使うカード、1枚に複数、横向きの用紙、デザインまで選べます';
+  String get cardExportUpsellBody => '複数枚、横向き、デザインを選べます';
 
   @override
   String get modeSwitchToPurchase => 'お支払いは保護者だけができます';
@@ -4198,9 +4137,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyReportEmptyTitle => 'この週は送った日課がありません';
 
   @override
-  String get weeklyReportEmptyBody => '日課を送ると、Elumiが終えた記録がここに集まります';
-
-  @override
   String get weeklyReportNoCompletionThisWeekTitle => '今週はまだ記録がありません';
 
   @override
@@ -4480,14 +4416,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineSchedulePaused => 'くり返しお休み中';
 
   @override
-  String get routineSchedulePausedNote =>
-      'いまはくり返しをお休みしています。決めた曜日と時刻は残っているので、Proを使うとまた動きます';
+  String get routineSchedulePausedNote => 'Proを使うとくり返しがまた動きます';
 
   @override
   String get routineScheduleSheetTitle => 'いつしますか？';
 
   @override
-  String get routineScheduleSheetBody => '選んだ曜日ごとに、この日課が今日の日課になります';
+  String get routineScheduleSheetBody => '選んだ曜日に送ります';
 
   @override
   String get routineScheduleDaysLabel => '曜日';
@@ -4506,7 +4441,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'Elumiの端末の設定で、elumの通知をオンにしてください';
 
   @override
-  String get routineScheduleElumiNoDevice => 'Elumiの端末をつなぐと、その時刻に通知が届きます';
+  String get routineScheduleElumiNoDevice => '端末をつなぐと通知が届きます';
 
   @override
   String get routineScheduleSave => '保存';
@@ -4553,7 +4488,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyPlanEmptyTitle => 'まだ曜日を決めた日課はありません';
 
   @override
-  String get weeklyPlanEmptyBody => '日課管理で日課をタップして、曜日・時刻を決めてみましょう';
+  String get weeklyPlanEmptyBody => '日課でくり返しを決めます';
 
   @override
   String get weeklyPlanLoadFailed => '週間計画を読み込めませんでした';
@@ -4643,7 +4578,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get memoryHeroBody => 'あなたの直し方を覚えて、次の日課をそのように作ります。見られるのはあなただけです';
+  String get memoryHeroBody => '直し方を次にも使います。自分だけに表示';
 
   @override
   String get memoryStatApplied => '適用中';
@@ -4831,7 +4766,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proOnlyFreeAlternative => '今使っている機能はそのまま使えます';
 
   @override
-  String get proOnlyFreeAlternativeAiImage => '今は基本の絵や写真でカードを作れます';
+  String get proOnlyFreeAlternativeAiImage => '今は基本の絵や写真を使えます';
 
   @override
   String get proOnlyFreeAlternativeSchedule => '今は日課を自分で送れば大丈夫です';
@@ -4846,16 +4781,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proOnlyFreeAlternativeCardExport => '今は基本のデザインで保存できます';
 
   @override
-  String get proTeaserWeeklyReportBenefit => '1週間でできた日課を1枚にまとめて送れます';
+  String get proTeaserWeeklyReportBenefit => 'できた日課をまとめて送れます';
 
   @override
-  String get proTeaserRoutineMemoryBenefit => 'あなたの直し方を覚えて、次の日課をもっとぴったりに作ります';
+  String get proTeaserRoutineMemoryBenefit => '直したとおりに次の日課を作ります';
 
   @override
   String get proTeaserCardThemeBenefit => '印刷用カードをいろいろなデザインで受け取れます';
 
   @override
-  String get proTeaserWeeklyPlanBenefit => '毎朝、日課を送り直さなくて大丈夫です';
+  String get proTeaserWeeklyPlanBenefit => '毎朝送らなくて大丈夫です';
 
   @override
   String get proTeaserSampleRoutineMorning => '朝のしたく';
@@ -4977,10 +4912,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardFirstDrawSheetTitle => 'AIの絵を描きますか？';
 
   @override
-  String get cardRedrawSheetBody => '直したいところを書くか選んでください。空のままなら、そのまま描き直します';
-
-  @override
-  String get cardFirstDrawSheetBody => '希望を書くか選んでください。新しい絵を見てから選べます';
+  String get cardRedrawSheetBody => '空のままなら、そのまま描き直します';
 
   @override
   String get cardRedrawRequestLabel => '直したいところ';
@@ -5030,8 +4962,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardCandidateSheetTitle => 'どの絵にしますか？';
 
   @override
-  String get cardCandidateSheetBody =>
-      '選んだ絵だけがElumiに見えます\nどの絵を選んでも、使ったクレジットは戻りません';
+  String get cardCandidateSheetBody => '使ったクレジットは戻りません';
 
   @override
   String get cardCandidateCurrentLabel => '今の絵';
@@ -5053,9 +4984,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get planHeroHeadline => 'Elumiだけのカードに変わります';
-
-  @override
-  String get planHeroSubline => '同じ日課もProで作るとこんなに変わります';
 
   @override
   String get planHeroFreeTag => 'Free 絵文字';
@@ -5144,7 +5072,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myPlanFreeBodyMonth => '毎月もらえるクレジットで日課を作ります';
 
   @override
-  String get proTeaserWeeklyPlanTitle => '曜日と時刻を決めておけば、その日の日課が用意されます';
+  String get proTeaserWeeklyPlanTitle => '決めた曜日に日課が用意されます';
 
   @override
   String get proTeaserWeeklyReportTitle => '1週間を1枚で受け取れます';
@@ -5153,8 +5081,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proTeaserRoutineMemoryTitle => 'Elumiに合ったやり方を覚えます';
 
   @override
-  String get proTeaserCardLayoutBenefit =>
-      '1枚に複数のカード、横向きの用紙、日課を1枚にまとめた形で受け取れます';
+  String get proTeaserCardLayoutBenefit => '複数枚や横向きもできます';
 
   @override
   String get homeSuggestionDismissLabel => '大丈夫です';
@@ -5174,9 +5101,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeSuggestionTalkShareTitle => 'ストーリーに載せてみますか？';
 
   @override
-  String homeSuggestionTalkShareBody(String routine, String batchim) {
-    return 'ほかの保護者も$routineを使えます';
-  }
+  String get homeSuggestionTalkShareBody => 'ほかの保護者も使えます';
 
   @override
   String get homeSuggestionTalkShareAction => '載せる';
@@ -5200,15 +5125,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardSplitSheetTitle => 'こう分けてみますか？';
 
   @override
-  String cardSplitSheetDescription(String title, int count) {
-    return '「$title」を小さなステップ$countつに分けてみました';
+  String cardSplitSheetDescription(int count) {
+    return '小さなステップ$countつに分けました';
   }
 
   @override
-  String get cardSplitAlreadyShortDescription => '行動が一つなので、これ以上分けませんでした';
-
-  @override
-  String get cardSplitDefaultPictureNote => '絵は基本の絵が入ります。あとで変えられます';
+  String get cardSplitDefaultPictureNote => '絵はあとで変えられます';
 
   @override
   String get cardSplitKeepButton => 'そのままにする';
@@ -5257,7 +5179,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get creditTopUpAdOff => '今は広告でもらえません';
 
   @override
-  String get creditTopUpAdDailyLimit => '今日の分はすべてもらいました。明日また見られます';
+  String get creditTopUpAdDailyLimit => '明日またもらえます';
 
   @override
   String creditTopUpAdDuration(int count) {
@@ -5286,10 +5208,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proFeatureMarkLabel => 'くわしく見る';
 
   @override
-  String get proExplainAiImageStylesReason => 'カードの内容に合った絵なので、Elumiがわかりやすくなります';
+  String get proExplainAiImageStylesReason => '内容に合う絵はわかりやすいです';
 
   @override
-  String get proExplainCardSplitReason => '難しい行動を小さなステップに分けて、一歩ずつまねできます';
+  String get proExplainCardSplitReason => '難しい行動を一歩ずつできます';
 
   @override
   String get proExplainFreeImageRegenerateReason => '気に入るまでクレジットを気にせず絵を直せます';
@@ -5327,9 +5249,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lowCreditNoticeTitleEmpty => 'クレジットを使い切りました';
-
-  @override
-  String get lowCreditNoticeBody => '広告を見ると、すぐにもっともらえます';
 
   @override
   String get lowCreditNoticeAction => '広告を見てもらう';
@@ -5379,7 +5298,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get creditGuideKeepGoing => '始めた日課は、クレジットが足りなくても最後まで作られます';
+  String get creditGuideKeepGoing => '始めた日課は最後まで作ります';
 
   @override
   String get creditGuideRefillWeek => '毎週月曜日0時にまた補充されます';
@@ -5471,10 +5390,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianSettingsAboutElum => 'elumはこうして作りました';
 
   @override
-  String get notificationIntroTitle => '通知をぜひオンにしてください';
-
-  @override
-  String get notificationIntroBody => 'オンにしておくと、Elumiの知らせを逃さずすぐにお知らせします';
+  String get notificationIntroTitle => '通知をオンにしてください';
 
   @override
   String get notificationIntroRoutineDone => 'Elumiが日課を終えたとき';
@@ -5492,10 +5408,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationIntroCreditRefilledMonth => '今月のクレジットが補充されたとき';
 
   @override
-  String get homeAutoSendUpsellTitle => '⏰ 毎日同じ時刻に自動で送ってみませんか？';
+  String get homeAutoSendUpsellTitle => '⏰ 毎日自動で送りますか？';
 
   @override
-  String get homeAutoSendUpsellBody => '曜日と時刻を決めておくと、その時にElumiの端末へ送ります';
+  String get homeAutoSendUpsellBody => '曜日と時刻を決めるだけです';
 
   @override
   String get homeAutoSendUpsellAction => 'くわしく見る';
@@ -5519,9 +5435,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String onboardingDeviceUsageTitle(String name, String batchim) {
     return '$nameはどの端末で\n使いますか？';
   }
-
-  @override
-  String get onboardingDeviceUsageDescription => 'あとで設定から端末をつなぐこともできます';
 
   @override
   String get onboardingDeviceUsageOtherWord => '別の端末';
@@ -5557,7 +5470,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeNextStepMakeTitle => '最初の日課を作ってみましょう';
 
   @override
-  String get homeNextStepMakeBody => 'やることを書くと行動カードにします';
+  String get homeNextStepMakeBody => '書くと行動カードになります';
 
   @override
   String get homeNextStepMakeAction => '日課を作る';
@@ -5566,16 +5479,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeNextStepSendTitle => '作りかけの日課があります';
 
   @override
-  String get homeNextStepSendBody => 'カードを確認して保存するとElumiの端末に届きます';
+  String get homeNextStepSendBody => '確認して保存すると届きます';
 
   @override
   String get homeNextStepSendAction => '続けて作る';
 
   @override
   String get homeNextStepLinkTitle => 'Elumiの端末もつなぎますか？';
-
-  @override
-  String get homeNextStepLinkBody => '1台の端末でも使えます';
 
   @override
   String get homeNextStepLinkDecline => 'この端末で使います';
@@ -5642,10 +5552,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get todayRoutineEmptyTodayTitle => '今日送った日課はありません';
 
   @override
-  String get todayRoutineEmptyTodayBody => '作っておいた日課を日課管理からすぐ送れます';
-
-  @override
-  String get notificationEmptyBody => 'Elumiが日課を終えるとここでお知らせします';
+  String get notificationEmptyBody => '日課が終わるとお知らせします';
 
   @override
   String get notificationEmptyOpenSettings => '通知設定';
@@ -5758,7 +5665,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lockScreenElumiIntroTitle => '日課の時間に画面をつけると、今やるカードを1枚大きく表示します';
 
   @override
-  String get lockScreenIntroNoAdsNote => 'ロック画面に広告やお支払いは表示されません。いつでもオフにできます';
+  String get lockScreenIntroNoAdsNote => '広告なし。いつでもオフにできます';
 
   @override
   String get lockScreenIntervalTitle => 'どのくらいの頻度で表示しますか';
@@ -5791,8 +5698,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lockScreenPermissionOverlayTitle => '他のアプリの上に表示';
 
   @override
-  String get lockScreenPermissionOverlayReason =>
-      '一覧でelumを押して許可してください。ロック画面の上にカードを表示するときに必要です';
+  String get lockScreenPermissionOverlayReason => '一覧でelumを押して許可してください';
 
   @override
   String get lockScreenPermissionNotificationTitle => '通知を許可';
@@ -5919,12 +5825,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routineSentViewOnElumiScreen => 'Elumi画面で見る';
 
   @override
-  String homeNextStepFirstTryTitle(String name, String batchim) {
-    return '$nameはまだカードを試していません';
-  }
-
-  @override
-  String get homeNextStepFirstTryBody => 'Elumi画面を開いて最初のカードを一緒にやってみましょう';
+  String get homeNextStepFirstTryTitle => '最初のカードを一緒にやってみますか？';
 
   @override
   String get homeNextStepFirstTryOpenElumi => 'Elumi画面を開く';
@@ -5976,8 +5877,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get elumiInfoSwitchToThis => 'このElumiに切り替える';
 
   @override
-  String get elumiInfoCareOnlyActiveFooter =>
-      '端末の連携、一緒に見守る人、AIメモリーは今見ているElumiだけ変更できます';
+  String get elumiInfoCareOnlyActiveFooter => '今見ているElumiだけ変更できます';
 
   @override
   String get creditPurchaseReason => 'パックを購入してもらえました';
@@ -6054,8 +5954,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianNicknameEmptyHint => '新しいニックネームを入力してください';
 
   @override
-  String get guardianNicknameUnchangedHint =>
-      '今のニックネームと同じです。新しいニックネームを入力してください';
+  String get guardianNicknameUnchangedHint => '今のニックネームと同じです';
 
   @override
   String cardSheetFieldCounter(int count, int max) {
@@ -6083,8 +5982,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardAddPictureLater => 'あとで';
 
   @override
-  String get cardAddPicturePhotoNote => 'カードを追加するとすぐに写真を選べます';
+  String get cardAddPicturePhotoNote => '追加すると写真を選べます';
 
   @override
-  String get cardAddPictureLaterNote => '直すからいつでも絵を入れられます';
+  String get cardAddPictureLaterNote => 'あとで入れても大丈夫です';
 }

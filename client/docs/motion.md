@@ -110,7 +110,7 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 | `standard` | `easeInOut` | 일반 상태 변화 |
 | `entry` | `easeOut` | 등장·진입 |
 | `decelerate` | `easeOutCubic` | 감속 |
-| `springOut` | `ElasticOutCurve(0.5)` | 버튼 눌림 복귀 |
+| `springOut` | `ElasticOutCurve(0.5)` | 등장 연출 (눌림 복귀는 물리 spring) |
 | `springPop` | `Cubic(0.34, 1.56, 0.64, 1)` | 톡 튀어나오는 등장 (AppPopIn · 축하 그림) — 한 번만 넘는다 |
 | `overshootOut` | `easeOutBack` | 끝을 살짝 넘었다 돌아오는 등장 (코치 시범 묶음 칸 · 루미가 나올 때) |
 | `accelerate` | `easeInCubic` | 점점 빨라지며 빠져나감 (루미가 들어갈 때) |
@@ -147,11 +147,11 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 
 | 상수 | 값 | 적용 대상 |
 | --- | --- | --- |
-| `scaleButton` | 0.97 | 버튼 (CTA, FAB 등) |
-| `scaleCard` | 0.985 | 카드·리스트 아이템 (면적이 넓다) |
-| `scaleIcon` | 0.93 | 아이콘 버튼 (뒤로가기 등 작은 영역) |
+| `scaleButton` | 0.96 | 버튼 (CTA, FAB 등) |
+| `scaleCard` | 0.98 | 카드·리스트 아이템 (면적이 넓다) |
+| `scaleIcon` | 0.88 | 아이콘 버튼 (뒤로가기 등 작은 영역) |
 
-면적이 넓을수록 **덜 줄인다.** 큰 카드를 0.93으로 줄이면 과장돼 보인다.
+면적이 넓을수록 **덜 줄인다.** 큰 카드를 0.88로 줄이면 과장돼 보인다.
 
 **Spring 파라미터**
 
@@ -161,8 +161,8 @@ damping ratio = damping / (2 × √(mass × stiffness))
 
 1.0 미만이면 bounce가 생긴다.
 
-- 버튼·카드: `stiffness: 300, damping: 20` → ratio ≈ 0.65 (살짝 bounce)
-- 아이콘: `stiffness: 300, damping: 30` → ratio ≈ 0.87 (안정적)
+- 모든 누름 복귀: `mass: 1, stiffness: 400, damping: 18` → ratio ≈ 0.45 (한 번 눈에 띄게 튕김)
+- 동작 줄이기면 크기를 바꾸지 않고 옅어지기만 한다
 
 **적용하지 않는 대상**
 

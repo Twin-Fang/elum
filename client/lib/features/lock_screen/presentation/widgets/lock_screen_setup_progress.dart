@@ -24,38 +24,42 @@ class LockScreenSetupProgress extends StatelessWidget {
     final colors = context.colors;
     final space = context.space;
     final progress = totalCount == 0 ? 0.0 : doneCount / totalCount;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          context.l10n.lockScreenSetupProgress(doneCount, totalCount),
-          style: context.typo.creditBody.copyWith(color: colors.textSecondary),
-        ),
-        SizedBox(height: space.xs.h),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(space.pillRadius),
-          child: SizedBox(
-            height: _barHeight.h,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: ColoredBox(color: colors.routineRingTrack),
-                ),
-                TweenAnimationBuilder<double>(
-                  tween: Tween(end: progress),
-                  duration: AppMotion.valueChange,
-                  curve: AppMotion.decelerate,
-                  builder: (context, value, _) => FractionallySizedBox(
-                    widthFactor: value,
-                    heightFactor: 1,
-                    child: ColoredBox(color: colors.routineRingProgress),
+    // 판 위 곁말과 막대도 글선에 맞춤
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: space.cardInset.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.l10n.lockScreenSetupProgress(doneCount, totalCount),
+            style: context.typo.creditBody.copyWith(color: colors.textSecondary),
+          ),
+          SizedBox(height: space.xs.h),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(space.pillRadius),
+            child: SizedBox(
+              height: _barHeight.h,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ColoredBox(color: colors.routineRingTrack),
                   ),
-                ),
-              ],
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(end: progress),
+                    duration: AppMotion.valueChange,
+                    curve: AppMotion.decelerate,
+                    builder: (context, value, _) => FractionallySizedBox(
+                      widthFactor: value,
+                      heightFactor: 1,
+                      child: ColoredBox(color: colors.routineRingProgress),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

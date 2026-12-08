@@ -6,7 +6,7 @@ import '../../../../core/assets/app_assets.dart';
 import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 
 /// 잠금화면 카드 틀: 위 줄(로고 · 닫기 x) > 가운데 본문 > 아래 버튼 묶음
 /// 잠금 엔진 화면과 앱 안 미리 보기가 같은 틀을 씀 (보이는 모습이 같게)
@@ -29,8 +29,8 @@ class LockScreenFrame extends StatelessWidget {
   static const _logoHeight = 30.0;
 
   /// 닫기 x: 보이는 크기 16, 누름 영역 64 (이룸이도 누르기 쉬운 크기)
-  static const _closeIconSize = 16.0;
-  static const closeTapSize = 64.0;
+  static const _closeIconSize = 30.0;
+  static const closeTapSize = ElumCircleIconButton.diameter;
 
   @override
   Widget build(BuildContext context) {
@@ -63,24 +63,10 @@ class LockScreenFrame extends StatelessWidget {
     );
   }
 
-  Widget _closeButton(BuildContext context) => AppPressable(
-    onTap: withTapHaptic(onClose),
-    scaleDown: AppPressable.scaleIcon,
+  Widget _closeButton(BuildContext context) => ElumCircleIconButton(
+    iconAsset: AppAssets.iconClose,
+    iconSize: _closeIconSize,
     semanticLabel: context.l10n.commonClose,
-    child: SizedBox.square(
-      dimension: closeTapSize.w,
-      child: Center(
-        child: SvgPicture.asset(
-          AppAssets.iconClose,
-          width: _closeIconSize.w,
-          height: _closeIconSize.w,
-          excludeFromSemantics: true,
-          colorFilter: ColorFilter.mode(
-            context.colors.textSecondary,
-            BlendMode.srcIn,
-          ),
-        ),
-      ),
-    ),
+    onTap: withTapHaptic(onClose),
   );
 }

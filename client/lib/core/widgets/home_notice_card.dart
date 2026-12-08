@@ -16,7 +16,7 @@ class HomeNoticeCard extends StatelessWidget {
   const HomeNoticeCard({
     super.key,
     required this.title,
-    required this.body,
+    this.body,
     required this.actionLabel,
     required this.onAction,
     required this.onDismiss,
@@ -27,7 +27,7 @@ class HomeNoticeCard extends StatelessWidget {
 
   /// 제목 (앞에 이모지 1개까지, 문구에 포함)
   final String title;
-  final String body;
+  final String? body;
   final String actionLabel;
 
   /// 왼쪽 타일 그림 (종류마다 다름)
@@ -87,8 +87,10 @@ class HomeNoticeCard extends StatelessWidget {
                             title,
                             style: typo.creditTitle.copyWith(color: colors.textPrimary, fontWeight: FontWeight.w700),
                           ),
-                          SizedBox(height: _titleToBody.h),
-                          KeptText(body, style: typo.creditBody.copyWith(color: colors.textSecondary)),
+                          if (body case final body?) ...[
+                            SizedBox(height: _titleToBody.h),
+                            KeptText(body, style: typo.creditBody.copyWith(color: colors.textSecondary)),
+                          ],
                         ],
                       ),
                     ),

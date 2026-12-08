@@ -90,9 +90,6 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
   /// 성공 팝업을 두 번 띄우지 않는다. 폴링이 한 박자 늦게 또 돌 수 있다.
   bool _celebrated = false;
 
-  /// 설정 진입 시안(`1027:4617`)의 뒤로가기 y와 제목 y.
-  /// 설정 묶음은 전부 67/147 이다 — 온보딩 계열(79/131)과 12·16씩 다르다.
-  static const _settingsBackTop = ElumScaffold.settingsBackTop;
   static const _settingsTitleY = 147.0;
 
   /// 온보딩 시안의 `링크로 보내기`(y=593~659)와 `시작하기`(y=675) 사이 (Figma 1532:6801).
@@ -264,7 +261,6 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
     return ElumScaffold(
       onBack: context.popOrHome,
       title: fromSettings ? context.l10n.linkCodeSettingsTitle : null,
-      backTop: fromSettings ? _settingsBackTop : null,
       // 온보딩 시안은 연결되기 전에도 버튼을 **보여주되 누를 수 없게** 둔다
       // (732:5334): 다음 할 일을 알려주는 이정표라 자리를 비우지 않는다.
       // 설정 시안(`1532:6671`)은 `링크로 보내기` 하나가 하단 버튼이다.

@@ -24,7 +24,6 @@ import '../../features/profile/presentation/invite_code_screen.dart';
 import '../../features/profile/presentation/profile_switch_screen.dart';
 import '../../features/talk/presentation/talk_blocked_guardians_screen.dart';
 import '../../features/talk/presentation/talk_my_posts_screen.dart';
-import '../layout/adaptive_page_frame.dart';
 import '../layout/screen_layout_kind.dart';
 import 'app_transitions.dart';
 import 'routes.dart';
@@ -38,10 +37,8 @@ List<RouteBase> guardianSettingsRoutes() => [
   // 결제 직전 보호자 확인: 화면 전환 암호 화면을 그대로 쓰고 맞으면 true 로 닫힌다
   GoRoute(
     path: Routes.guardianPlanPin,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      child: ModeSwitchScreen(target: ModeSwitchTarget.purchase),
-    ),
+    pageBuilder: (context, state) =>
+        slidePage(state, const ModeSwitchScreen(target: ModeSwitchTarget.purchase)),
   ),
   GoRoute(
     path: Routes.guardianTerms,
@@ -124,10 +121,7 @@ List<RouteBase> guardianSettingsRoutes() => [
   ),
   GoRoute(
     path: Routes.guardianDrafts,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      child: DraftRoutinesScreen(),
-    ),
+    pageBuilder: (context, state) => slidePage(state, const DraftRoutinesScreen()),
   ),
   GoRoute(
     path: Routes.guardianRoutineMemory,

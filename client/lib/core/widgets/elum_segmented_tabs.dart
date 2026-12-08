@@ -101,6 +101,7 @@ class _TabCell extends StatelessWidget {
       child: AppPressable(
         onTap: isSelected ? null : onTap,
         scaleDown: AppPressable.scaleCard,
+        hasTapHaptic: true,
         child: SizedBox(
           height: height,
           child: Stack(

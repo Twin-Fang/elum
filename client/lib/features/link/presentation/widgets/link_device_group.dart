@@ -15,7 +15,6 @@ class LinkDeviceGroup extends StatelessWidget {
     required this.device,
     required this.onDisconnect,
     this.fallbackTitle,
-    this.footer,
     this.isLoading = false,
   });
 
@@ -23,9 +22,6 @@ class LinkDeviceGroup extends StatelessWidget {
 
   /// 기기 이름을 모를 때 줄 이름 (여러 대면 `이룸이 기기 2`). null 이면 `이룸이 기기`
   final String? fallbackTitle;
-
-  /// 카드 아래 회색 안내 (끊으면 무슨 일이 생기는지)
-  final String? footer;
 
   /// null 이면 다른 요청을 기다리는 중이라 누를 수 없음
   final VoidCallback? onDisconnect;
@@ -37,7 +33,6 @@ class LinkDeviceGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return SettingsGroup(
-      footer: footer,
       children: [
         _DeviceInfoRow(
           name: device.deviceName ?? fallbackTitle ?? l10n.linkStatusTitle,

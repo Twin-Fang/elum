@@ -50,7 +50,6 @@ class MyCreditScreen extends ConsumerWidget {
       onBack: context.popOrHome,
       isBackEnabled: !isBusy,
       title: context.l10n.myCreditTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: Padding(
         padding: EdgeInsets.only(top: _headerTopGap.h),

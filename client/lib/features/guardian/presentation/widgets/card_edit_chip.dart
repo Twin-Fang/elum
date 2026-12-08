@@ -71,7 +71,8 @@ class CardEditChip extends StatelessWidget {
         child: Align(
           widthFactor: 1,
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+            constraints: BoxConstraints(minHeight: context.space.chipH.h),
+            padding: EdgeInsets.symmetric(horizontal: context.space.chipPaddingH.w, vertical: 4.h),
             decoration: BoxDecoration(
               color: colors.surface,
               borderRadius: BorderRadius.circular(cardEditChipPillRadius),

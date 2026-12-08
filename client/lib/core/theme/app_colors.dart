@@ -43,6 +43,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.textSecondary,
     required this.textPlaceholder,
     required this.textFieldHint,
+    required this.circleButtonBorder,
     required this.border,
     required this.chipLabel,
     required this.pinDotEmpty,
@@ -372,6 +373,9 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 입력칸 안내 글 (placeholder). 테두리·자르는 선 같은 옅은 회색은 [textPlaceholder]
   final Color textFieldHint;
 
+  /// 상단 원형 버튼의 옅은 1px 테두리
+  final Color circleButtonBorder;
+
   /// 기본 테두리 (1px)
   final Color border;
 
@@ -645,7 +649,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// 옆 메뉴 고른 칸 바탕 (웜그레이 판 #EEE9E6 — 시안 판 색) (#798)
   final Color navSelectedFill;
 
-  /// 하단 바 · 옆 메뉴 고르지 않은 칸 아이콘·글자 (#242634 20%, 시안 1666:7082, #835). 고른 칸은 navIconSelected
+  /// 하단 바 · 옆 메뉴 고르지 않은 칸 아이콘·글자. 고른 칸(navIconSelected)과 한눈에 갈리게 밝게, 아이콘 대비 3:1 이상
   final Color navItemUnselected;
 
   /// 일과관리 묶음(폴더) 칸 바탕 (#DDD9D9, 시안 1664:6876 회색 2x2 폴더)
@@ -1356,6 +1360,7 @@ class AppColors extends ThemeExtension<AppColors> {
     textPlaceholder: Color(0xFFDADADA),
     // 입력칸 안내 글: 흰 칸 위에서 읽히는 진하기 (예전 DADADA 는 거의 안 보임, 본문 회색 898B98 보다 옅게, ux-standard §3)
     textFieldHint: Color(0xFFAEB0B7),
+    circleButtonBorder: Color(0xFFE6E0DC),
     border: Color(0xFFEFEFEF),
     chipLabel: Color(0xFF000000),
     pinDotEmpty: Color(0xFFCDC8C3),
@@ -1462,9 +1467,9 @@ class AppColors extends ThemeExtension<AppColors> {
     navBackground: Color(0xFFF7F2EF),
     navDivider: Color(0xFFEEE9E6),
     navIconSelected: Color(0xFF242634),
-    navIconUnselected: readableMutedText,
+    navIconUnselected: Color(0xFF85878F),
     navSelectedFill: Color(0xFFEEE9E6),
-    navItemUnselected: readableMutedText,
+    navItemUnselected: Color(0xFF85878F),
     folderFill: Color(0xFFDDD9D9),
     folderStroke: Color(0xFFBFBDBD),
     libraryTileLabel: Color(0xFF000000),
@@ -1697,6 +1702,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? textSecondary,
     Color? textPlaceholder,
     Color? textFieldHint,
+    Color? circleButtonBorder,
     Color? border,
     Color? chipLabel,
     Color? pinDotEmpty,
@@ -2019,6 +2025,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textSecondary: textSecondary ?? this.textSecondary,
       textPlaceholder: textPlaceholder ?? this.textPlaceholder,
       textFieldHint: textFieldHint ?? this.textFieldHint,
+      circleButtonBorder: circleButtonBorder ?? this.circleButtonBorder,
       border: border ?? this.border,
       chipLabel: chipLabel ?? this.chipLabel,
       pinDotEmpty: pinDotEmpty ?? this.pinDotEmpty,
@@ -2349,6 +2356,7 @@ class AppColors extends ThemeExtension<AppColors> {
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       textPlaceholder: Color.lerp(textPlaceholder, other.textPlaceholder, t)!,
       textFieldHint: Color.lerp(textFieldHint, other.textFieldHint, t)!,
+      circleButtonBorder: Color.lerp(circleButtonBorder, other.circleButtonBorder, t)!,
       border: Color.lerp(border, other.border, t)!,
       chipLabel: Color.lerp(chipLabel, other.chipLabel, t)!,
       pinDotEmpty: Color.lerp(pinDotEmpty, other.pinDotEmpty, t)!,

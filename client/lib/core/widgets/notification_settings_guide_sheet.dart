@@ -38,7 +38,6 @@ class _NotificationSettingsGuidePanel extends StatelessWidget {
       placement: placement,
       illustration: ElumGuideIllustration(asset: AppAssets.homeNoticeBell, size: illustrationSize),
       title: l10n.notificationSettingsGuideTitle,
-      description: l10n.notificationSettingsGuideBody,
       // 순서가 있는 단계라 번호 줄 (iOS 1 > 2 > 3, Android 1 > 2)
       content: [
         for (final (index, stepTitle) in [

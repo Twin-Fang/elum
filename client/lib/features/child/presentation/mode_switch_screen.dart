@@ -245,7 +245,6 @@ class _ModeSwitchScreenState extends ConsumerState<ModeSwitchScreen> {
         ),
         child: ElumHeader(
           title: context.l10n.modeSwitchBlockedTitle,
-          description: context.l10n.modeSwitchBlockedDescription,
         ),
       );
     }

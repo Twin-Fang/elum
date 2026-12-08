@@ -128,6 +128,7 @@ class _SelectableItem extends StatelessWidget {
     final pressable = AppPressable(
       onTap: onTap,
       scaleDown: AppPressable.scaleCard,
+      hasTapHaptic: true,
       child: label == null ? child : ExcludeSemantics(child: child),
     );
     if (label == null) return pressable;

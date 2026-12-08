@@ -32,7 +32,6 @@ class EmptyRoutines extends ConsumerWidget {
           size: ElumEmptyStateSize.inline,
           illustrationAsset: AppAssets.emptyStateNoRoutines,
           title: l10n.todayRoutineEmptyTodayTitle,
-          body: l10n.todayRoutineEmptyTodayBody,
           actionLabel: l10n.weeklyReportGoToManage,
           onAction: () => context.go(Routes.guardianManage),
         ),

@@ -154,9 +154,9 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
     final space = context.space;
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        space.screenH.w,
+        space.titleInsetH.w,
         _titleTop.h,
-        space.screenH.w,
+        space.titleInsetH.w,
         _titleToFixedEnd.h,
       ),
       child: Text(
@@ -250,7 +250,7 @@ class _TalkFeedScreenState extends ConsumerState<TalkFeedScreen> {
         AppReveal(
           index: 1,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: space.screenH.w),
+            padding: EdgeInsets.symmetric(horizontal: space.textLineH.w),
             child: Text(
               context.l10n.talkLatestTitle,
               style: context.typo.talkSectionTitle.copyWith(

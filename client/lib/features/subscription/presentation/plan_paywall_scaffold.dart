@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/min_tap_target.dart';
 import '../application/plan_purchase_notifier.dart';
+import '../../../core/widgets/elum_circle_icon_button.dart';
 
 /// 요금제 화면 틀 (폰 시트 · 태블릿 카드 공통): 스크롤 내용 + 오른쪽 위 ✕ + (있으면) 바닥에 고정한 결제 버튼
 ///
@@ -26,8 +24,7 @@ class PlanPaywallScaffold extends ConsumerStatefulWidget {
 
   /// ✕: 위 12 · 오른쪽 12 · 원 32 · 아이콘 16
   static const _closeInset = 12.0;
-  static const _closeSize = 32.0;
-  static const _closeIconSize = 16.0;
+  static const _closeIconSize = 30.0;
 
   @override
   ConsumerState<PlanPaywallScaffold> createState() => _PlanPaywallScaffoldState();
@@ -103,27 +100,12 @@ class _PlanPaywallScaffoldState extends ConsumerState<PlanPaywallScaffold> {
 
   Widget _closeButton(BuildContext context, {required bool isEnabled}) {
     final colors = context.colors;
-    return Semantics(
-      button: true,
-      enabled: isEnabled,
-      label: context.l10n.commonClose,
-      child: AppPressable(
-        onTap: isEnabled ? Navigator.of(context).pop : null,
-        child: MinTapTarget(
-          child: Container(
-            width: PlanPaywallScaffold._closeSize.w,
-            height: PlanPaywallScaffold._closeSize.w,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: colors.proPlanCloseFill, shape: BoxShape.circle),
-            child: SvgPicture.asset(
-              AppAssets.iconClose,
-              width: PlanPaywallScaffold._closeIconSize.w,
-              height: PlanPaywallScaffold._closeIconSize.w,
-              colorFilter: ColorFilter.mode(colors.textPrimary, BlendMode.srcIn),
-            ),
-          ),
-        ),
-      ),
+    return ElumCircleIconButton(
+      iconAsset: AppAssets.iconClose,
+      iconSize: PlanPaywallScaffold._closeIconSize,
+      semanticLabel: context.l10n.commonClose,
+      onTap: isEnabled ? Navigator.of(context).pop : null,
+      backgroundColor: colors.proPlanCloseFill,
     );
   }
 }

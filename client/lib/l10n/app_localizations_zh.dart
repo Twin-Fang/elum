@@ -85,7 +85,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditResetFallbackMonth => '下个月1日0点';
 
   @override
-  String get creditBlockedBusy => '已经在制作日常了。\n做完后就能制作新的日常';
+  String get creditBlockedBusy => '当前日常做完后即可';
 
   @override
   String get adRewardPreparing => '正在准备广告';
@@ -440,13 +440,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onboardingCharacterDescription => '选好的朋友会在首页和奖励页面陪着你';
+  String get onboardingCharacterDescription => '会出现在首页和奖励页面';
 
   @override
   String get onboardingImageStyleTitle => '卡片图片要用\n哪种方式制作？';
 
   @override
-  String get onboardingImageStyleDescription => '以后可以在设置中修改';
+  String get onboardingImageStyleDescription => '以后可以修改';
 
   @override
   String onboardingImageStyleCreditIntroWeek(int count) {
@@ -475,7 +475,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingNameTitle => '要怎么称呼\nElumi呢？';
 
   @override
-  String get onboardingNameDescription => '在elum里，我们把使用的人叫作Elumi\n不用真实姓名也可以';
+  String get onboardingNameDescription => '我们把使用的人叫作Elumi\n昵称也可以';
 
   @override
   String get onboardingNameHint => '请输入名字';
@@ -557,8 +557,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkStatusRevokeConfirmTitle => '要断开连接吗？';
 
   @override
-  String get linkStatusRevokeConfirmMessage =>
-      'Elumi的设备将看不到日常\n想重新连接，制作新的连接码就可以';
+  String get linkStatusRevokeConfirmMessage => 'Elumi的设备将看不到日常';
 
   @override
   String get linkStatusRevokeConfirmAction => '断开连接';
@@ -588,9 +587,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get linkStatusRevokeButton => '断开连接';
-
-  @override
-  String get linkStatusRevokeHint => '断开后，Elumi的设备\n将看不到日常';
 
   @override
   String get linkStatusEmpty => '没有已连接的设备';
@@ -649,7 +645,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkEnterTitle => '请输入从监护人\n那里拿到的连接码';
 
   @override
-  String get linkEnterGuide => '连接码在监护人设备的这个位置\n我的信息 → 齿轮 → 连接Elumi的设备';
+  String get linkEnterGuide => '请在监护人设备上查看\n我的信息 → 齿轮 → 连接Elumi的设备';
 
   @override
   String get linkEnterGuidePath => '我的信息 → 齿轮 → 连接Elumi的设备';
@@ -698,7 +694,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardiansEditTitle => '修改我的名字';
 
   @override
-  String get guardiansEditDescription => '这是一起照顾Elumi的人看到的名字。\n不用真实姓名也可以';
+  String get guardiansEditDescription => '一起照顾的人能看到';
 
   @override
   String get guardiansEditNameHint => '妈妈、爸爸、老师';
@@ -770,10 +766,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardiansEmptyMessage => '没有找到一起照顾的人';
 
   @override
-  String get guardiansAloneHint => '目前是你一个人在照顾。试着邀请家人或老师吧';
-
-  @override
-  String get guardiansNameScopeHint => '这里的名字只有一起照顾的人能看到。故事区显示的是我的信息里的昵称';
+  String get guardiansNameScopeHint => '故事区显示昵称';
 
   @override
   String get guardiansInviteAction => '邀请其他监护人';
@@ -783,12 +776,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guardiansLeaveAction => '停止一起照顾';
-
-  @override
-  String get guardiansLeaveHintAlone => '只有你一个人在照顾，停止后Elumi、日常和星星都会消失';
-
-  @override
-  String get guardiansLeaveHintWithOthers => '只有我做的日常会消失';
 
   @override
   String inviteCodeGuestJoinedTitle(String name) {
@@ -823,11 +810,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get inviteCodeHeaderTitle => '请把邀请码告诉\n要一起照顾的监护人';
-
-  @override
-  String inviteCodeAsk(String name, String batchim) {
-    return '收到邀请码的人会一起照顾$name';
-  }
 
   @override
   String get inviteCodeNoProfileMessage => '没有可以一起照顾的Elumi';
@@ -887,9 +869,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get inviteEnterTitle => '请输入\n邀请码';
-
-  @override
-  String get inviteEnterDescriptionFromLink => '这是通过链接收到的邀请码。没问题的话请点开始';
 
   @override
   String get inviteEnterDescriptionManual => '邀请码在一起照顾的监护人设备的\n我的信息 → 一起照顾的人 里';
@@ -1161,7 +1140,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinChangeCreateTitle => '请设置这台设备\n要用的密码';
 
   @override
-  String get pinChangeCreateDescription => '每台设备单独设置密码\n和以前的设备一样也可以';
+  String get pinChangeCreateDescription => '每台设备单独设置';
 
   @override
   String get pinModeHint => '切换到监护人模式时使用这个密码';
@@ -1174,9 +1153,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pinChangeConfirmTitle => '请再输入\n一次密码';
-
-  @override
-  String get pinChangeConfirmHint => '马上就改好密码了';
 
   @override
   String get pinChangeHeaderTitle => '修改密码';
@@ -1212,7 +1188,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rewardWhyTitle => '为什么需要奖励？';
 
   @override
-  String get rewardWhyDescription => '知道完成后会有好事发生，下次也会想做到';
+  String get rewardWhyDescription => '完成后有好事，才会想再做';
 
   @override
   String get rewardWhyJourneyTitle => '目标是没有奖励也能自己做到';
@@ -1242,31 +1218,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rewardWhyStepRightAwayTitle => '完成后马上';
 
   @override
-  String get rewardWhyStepRightAwayBody => '约定的日常一完成就给。晚了就会忘记为什么得到';
+  String get rewardWhyStepRightAwayBody => '晚了就会忘记为什么得到';
 
   @override
   String get rewardWhyStepSmallTitle => '小而常给';
 
   @override
-  String get rewardWhyStepSmallBody => '比起一个月后的礼物，今天就能给的小东西更有效';
+  String get rewardWhyStepSmallBody => '今天就能给的最好';
 
   @override
   String get rewardWhyStepPraiseTitle => '慢慢换成表扬';
 
   @override
-  String get rewardWhyStepPraiseBody => '每次给的时候也一起表扬。熟悉以后，慢慢减少奖励';
+  String get rewardWhyStepPraiseBody => '熟悉以后减少奖励';
 
   @override
-  String get rewardWhyOptionalNote => '不设置奖励也可以制作日常';
+  String get rewardWhyOptionalNote => '不设置也可以';
 
   @override
   String get rewardWhyConfirm => '知道了';
 
   @override
   String get rewardHeadlineTitle => '日常完成后\n要给什么奖励？';
-
-  @override
-  String get rewardHeadlineBody => '会成为完成日常的很大动力';
 
   @override
   String get rewardLater => '以后再说';
@@ -1343,9 +1316,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get draftRoutinesEmptyTitle => '没有做到一半的日常';
 
   @override
-  String get draftRoutinesEmptyBody => '制作日常中途停下，会保留在这里';
-
-  @override
   String get cardReviewDeleteConfirmTitle => '要删除卡片吗？';
 
   @override
@@ -1385,8 +1355,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardImageUnavailableToast => '图片没能做好，已放入默认图片';
 
   @override
-  String get cardImageMissingAfterCreateToast =>
-      '没能生成图片的卡片已放入默认图片。可以在“修改卡片”里画AI图片';
+  String get cardImageMissingAfterCreateToast => '没能生成图片的卡片已放入默认图片';
 
   @override
   String get cardReviewReorderDone => '完成';
@@ -1542,7 +1511,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get feedbackFailedTitle => '没能发送意见';
 
   @override
-  String get feedbackFailedFallback => '写好的内容还在。请稍后再发送';
+  String get feedbackFailedFallback => '内容还在。请再发送一次';
 
   @override
   String get guardianSettingsLogout => '退出登录';
@@ -1626,9 +1595,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardReviewEmptyTitle => '没有做好的卡片';
 
   @override
-  String get cardReviewEmptyBody => '请从头重新制作日常';
-
-  @override
   String get cardReviewEmptyAction => '重新制作';
 
   @override
@@ -1710,10 +1676,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardPhotoPermissionGalleryTitle => '无法查看照片';
 
   @override
-  String get cardPhotoPermissionCameraBody => '在设备设置中开启相机后就能拍照';
+  String get cardPhotoPermissionCameraBody => '请在设备设置中开启相机';
 
   @override
-  String get cardPhotoPermissionGalleryBody => '在设备设置中开启照片访问后就能选择';
+  String get cardPhotoPermissionGalleryBody => '请在设备设置中允许访问照片';
 
   @override
   String get cardPhotoSettingsFailedTitle => '没能打开设置';
@@ -1769,7 +1735,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditExhaustedMonth => '本月积分已全部用完';
 
   @override
-  String get creditExhaustedStillOk => '仍然可以查看做好的日常并自己修改';
+  String get creditExhaustedStillOk => '做好的日常仍可使用';
 
   @override
   String get creditInfoLabel => 'AI积分说明';
@@ -2093,9 +2059,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeSwitchBlockedTitle => '请在监护人的\n设备上打开';
 
   @override
-  String get modeSwitchBlockedDescription => '这台设备无法打开监护人模式';
-
-  @override
   String get modeSwitchBlockedBack => '返回';
 
   @override
@@ -2275,9 +2238,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditHistoryEmptyTitle => '还没有使用过积分';
 
   @override
-  String get creditHistoryEmptyBody => '制作日常后会记录在这里';
-
-  @override
   String get creditHistoryLoadFailed => '没能加载使用记录';
 
   @override
@@ -2303,9 +2263,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reminderSheetTitle => '什么时候提醒你？';
 
   @override
-  String get reminderSheetBody => '到设定时间，这台设备会收到通知';
-
-  @override
   String get reminderRepeatDaily => '每天同一时间提醒';
 
   @override
@@ -2327,7 +2284,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reminderPermissionDeniedTitle => '通知已关闭';
 
   @override
-  String get reminderPermissionDeniedBody => '在设备设置中允许elum通知，就能提醒你日常时间';
+  String get reminderPermissionDeniedBody => '请在设备设置中开启通知';
 
   @override
   String get reminderFailedTitle => '没能设置提醒';
@@ -2596,7 +2553,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianNicknameSheetTitle => '修改昵称';
 
   @override
-  String get guardianNicknameSheetDescription => '这是在故事区发帖时显示的名字。\n名字每7天可以修改一次';
+  String get guardianNicknameSheetDescription => '在故事区显示。每7天可改一次';
 
   @override
   String get guardianNicknameSheetHint => '请输入名字';
@@ -2626,9 +2583,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get routineLibraryEmptyTitle => '还没有做好的日常';
-
-  @override
-  String get routineLibraryEmptyBody => '点下面的 + 制作日常，做第一个日常吧';
 
   @override
   String get routineLibraryLoadFailedFallback => '没能加载日常';
@@ -2725,7 +2679,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onboardingExampleDescription => '我们会为所选分类加入示例日常。\n可以选择多个。';
+  String get onboardingExampleDescription => '我们会加入示例日常';
 
   @override
   String get onboardingExampleSkip => '跳过';
@@ -2957,9 +2911,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationSettingsGuideTitle => '请在设置中开启通知';
 
   @override
-  String get notificationSettingsGuideBody => '通知关闭后，只能在设备设置中重新开启';
-
-  @override
   String get notificationSettingsGuideStepOpen => '点击下方的“打开设置”';
 
   @override
@@ -2997,9 +2948,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updateSuggestionTitle => '有新版本了';
-
-  @override
-  String get updateSuggestionBody => '更新后即可使用最新的修复和功能';
 
   @override
   String get updateSuggestionLater => '以后再说';
@@ -3182,7 +3130,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkImportSheetTitle => '拿来当日常';
 
   @override
-  String get talkImportSheetHint => '加入日常后，可以按Elumi的情况修改';
+  String get talkImportSheetHint => '添加后可以修改';
 
   @override
   String get talkImportElumiLabel => 'Elumi';
@@ -3389,8 +3337,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkSharePickEmpty => '没有可以发布的日常';
 
   @override
-  String get talkSharePickEmptyHint =>
-      '只能发布日常管理里自己的日常。已经发布过的、从故事区拿来的日常不包括在内。示例日常修改标题或卡片后就可以发布。';
+  String get talkSharePickEmptyHint => '只能发布自己制作的日常';
 
   @override
   String get talkSharePickFailed => '没能加载日常';
@@ -3459,8 +3406,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkLinkConfirmGuide => '只有收到链接的人才能看到，不会发到故事区。\n发送后也可以在日程管理里关闭链接';
 
   @override
-  String get talkLinkResendGuide =>
-      '已经发送过链接。会按第一次发送时的样子再次发送同一个链接。\n要发送修改后的内容，请先关闭链接再重新发送';
+  String get talkLinkResendGuide => '按第一次发送时的样子再次发送\n要修改请关闭链接后重新制作';
 
   @override
   String get talkLinkPhotoTitle => '照片要怎么发送？';
@@ -3507,7 +3453,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkCommentDeleteDone => '已删除评论';
 
   @override
-  String get talkImportAgainHint => '你已添加过这个日程。点击完成会再添加一份';
+  String get talkImportAgainHint => '已经有了，会再添加一份';
 
   @override
   String get talkShareDiscardTitle => '要丢弃已写的内容吗？';
@@ -3519,7 +3465,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkShareDiscardAction => '丢弃';
 
   @override
-  String get talkShareTitleRenameGuide => '修改后，日常管理中的日程名称也会一起更改';
+  String get talkShareTitleRenameGuide => '日常名称也会一起更改';
 
   @override
   String get talkSharePickEmptyAction => '前往日常管理';
@@ -3726,7 +3672,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardExportUpsellTitle => '升级 Pro 可按任意样式保存';
 
   @override
-  String get cardExportUpsellBody => '一页日常、剪下来用的卡片、一页多张、横向纸张，连设计都能选';
+  String get cardExportUpsellBody => '可选一页多张、横向和设计';
 
   @override
   String get modeSwitchToPurchase => '只有监护人可以付款';
@@ -4171,9 +4117,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReportEmptyTitle => '这一周没有发送日常';
 
   @override
-  String get weeklyReportEmptyBody => '发送日常后，Elumi完成的记录会汇集在这里';
-
-  @override
   String get weeklyReportNoCompletionThisWeekTitle => '本周还没有记录';
 
   @override
@@ -4453,13 +4396,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineSchedulePaused => '重复已暂停';
 
   @override
-  String get routineSchedulePausedNote => '目前重复已暂停。设置好的星期和时间仍然保留，使用 Pro 后会重新开始';
+  String get routineSchedulePausedNote => '使用 Pro 后重复会重新开启';
 
   @override
   String get routineScheduleSheetTitle => '什么时候做？';
 
   @override
-  String get routineScheduleSheetBody => '在选好的每个星期几，这个日常会成为今天的日常';
+  String get routineScheduleSheetBody => '在选好的星期发送';
 
   @override
   String get routineScheduleDaysLabel => '星期';
@@ -4477,7 +4420,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineScheduleElumiNotificationOffHint => '请在Elumi设备的设置中开启elum通知';
 
   @override
-  String get routineScheduleElumiNoDevice => '连接Elumi的设备后，到时间会收到通知';
+  String get routineScheduleElumiNoDevice => '连接设备后会收到通知';
 
   @override
   String get routineScheduleSave => '保存';
@@ -4524,7 +4467,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyPlanEmptyTitle => '还没有设置星期的日常';
 
   @override
-  String get weeklyPlanEmptyBody => '在日常管理中点一个日常，设置星期和时间吧';
+  String get weeklyPlanEmptyBody => '在日常中设置重复';
 
   @override
   String get weeklyPlanLoadFailed => '没能加载每周计划';
@@ -4614,7 +4557,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get memoryHeroBody => '记住你修改的方式，下次就按这个方式制作日常。只有你能看到';
+  String get memoryHeroBody => '你的修改方式下次沿用。仅自己可见';
 
   @override
   String get memoryStatApplied => '使用中';
@@ -4802,7 +4745,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proOnlyFreeAlternative => '现在在用的功能可以照常使用';
 
   @override
-  String get proOnlyFreeAlternativeAiImage => '现在可以用默认图片或照片制作卡片';
+  String get proOnlyFreeAlternativeAiImage => '现在可以用默认图片或照片';
 
   @override
   String get proOnlyFreeAlternativeSchedule => '现在可以自己发送日常';
@@ -4817,16 +4760,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proOnlyFreeAlternativeCardExport => '现在可以用基本设计保存';
 
   @override
-  String get proTeaserWeeklyReportBenefit => '可以把一周完成的日常整理成一页发送';
+  String get proTeaserWeeklyReportBenefit => '汇总完成的日常并发送';
 
   @override
-  String get proTeaserRoutineMemoryBenefit => '记住你修改的方式，让下一个日常更合适';
+  String get proTeaserRoutineMemoryBenefit => '按你的修改制作下一个日常';
 
   @override
   String get proTeaserCardThemeBenefit => '可以下载多种设计的打印卡片';
 
   @override
-  String get proTeaserWeeklyPlanBenefit => '不用每天早上重新发送日常';
+  String get proTeaserWeeklyPlanBenefit => '不用每天早上发送';
 
   @override
   String get proTeaserSampleRoutineMorning => '早上准备';
@@ -4948,10 +4891,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardFirstDrawSheetTitle => '要画AI图片吗？';
 
   @override
-  String get cardRedrawSheetBody => '请写下或选择想修改的地方。留空就按原样重新画';
-
-  @override
-  String get cardFirstDrawSheetBody => '请写下或选择想要的效果。看到新图片后可以再选';
+  String get cardRedrawSheetBody => '留空就按原样重新画';
 
   @override
   String get cardRedrawRequestLabel => '想修改的地方';
@@ -4999,7 +4939,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardCandidateSheetTitle => '要用哪张图片？';
 
   @override
-  String get cardCandidateSheetBody => '只有选中的图片会给Elumi看\n不管选哪张，用掉的积分都不会退还';
+  String get cardCandidateSheetBody => '用掉的积分不会退还';
 
   @override
   String get cardCandidateCurrentLabel => '现在的图片';
@@ -5021,9 +4961,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get planHeroHeadline => '变成专为Elumi制作的卡片';
-
-  @override
-  String get planHeroSubline => '同样的日常，用Pro制作会变成这样';
 
   @override
   String get planHeroFreeTag => 'Free 表情符号';
@@ -5112,7 +5049,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPlanFreeBodyMonth => '用每月获得的积分制作日常';
 
   @override
-  String get proTeaserWeeklyPlanTitle => '只要设好星期和时间，当天的日常就会准备好';
+  String get proTeaserWeeklyPlanTitle => '在设好的星期准备好日常';
 
   @override
   String get proTeaserWeeklyReportTitle => '把一周整理成一页来看';
@@ -5121,7 +5058,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proTeaserRoutineMemoryTitle => '记住适合Elumi的方式';
 
   @override
-  String get proTeaserCardLayoutBenefit => '可以选择一页多张、横向纸张或一页日常';
+  String get proTeaserCardLayoutBenefit => '也支持一页多张和横向';
 
   @override
   String get homeSuggestionDismissLabel => '不用了';
@@ -5141,9 +5078,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeSuggestionTalkShareTitle => '要发到故事里吗？';
 
   @override
-  String homeSuggestionTalkShareBody(String routine, String batchim) {
-    return '其他监护人也可以使用$routine';
-  }
+  String get homeSuggestionTalkShareBody => '其他监护人也可以使用';
 
   @override
   String get homeSuggestionTalkShareAction => '发布';
@@ -5167,15 +5102,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardSplitSheetTitle => '要这样拆分吗？';
 
   @override
-  String cardSplitSheetDescription(String title, int count) {
-    return '把“$title”分成了$count个小步骤';
+  String cardSplitSheetDescription(int count) {
+    return '分成了$count个小步骤';
   }
 
   @override
-  String get cardSplitAlreadyShortDescription => '只有一个动作，所以没有再分';
-
-  @override
-  String get cardSplitDefaultPictureNote => '图片会使用默认图片，之后可以更换';
+  String get cardSplitDefaultPictureNote => '图片之后可以更换';
 
   @override
   String get cardSplitKeepButton => '保持原样';
@@ -5224,7 +5156,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditTopUpAdOff => '现在无法通过广告获得';
 
   @override
-  String get creditTopUpAdDailyLimit => '今天已经领完了。明天可以再看';
+  String get creditTopUpAdDailyLimit => '明天可以再领';
 
   @override
   String creditTopUpAdDuration(int count) {
@@ -5253,10 +5185,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proFeatureMarkLabel => '了解详情';
 
   @override
-  String get proExplainAiImageStylesReason => '图片和卡片内容相符，Elumi更容易看懂';
+  String get proExplainAiImageStylesReason => '图文相符更容易看懂';
 
   @override
-  String get proExplainCardSplitReason => '把难的行动拆成小步骤，Elumi可以一步一步跟着做';
+  String get proExplainCardSplitReason => '难的行动一步一步完成';
 
   @override
   String get proExplainFreeImageRegenerateReason => '不用担心积分，可以改到满意为止';
@@ -5294,9 +5226,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get lowCreditNoticeTitleEmpty => '积分已用完';
-
-  @override
-  String get lowCreditNoticeBody => '看广告就能马上获得更多';
 
   @override
   String get lowCreditNoticeAction => '看广告领取';
@@ -5346,7 +5275,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get creditGuideKeepGoing => '已经开始的日常，积分不够也会做完';
+  String get creditGuideKeepGoing => '开始的日常会做完';
 
   @override
   String get creditGuideRefillWeek => '每周一0点重新补满';
@@ -5438,10 +5367,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianSettingsAboutElum => 'elum是这样设计的';
 
   @override
-  String get notificationIntroTitle => '请一定要开启通知';
-
-  @override
-  String get notificationIntroBody => '开启后，Elumi的消息会马上通知你，不会错过';
+  String get notificationIntroTitle => '请开启通知';
 
   @override
   String get notificationIntroRoutineDone => 'Elumi完成日常时';
@@ -5459,10 +5385,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationIntroCreditRefilledMonth => '本月积分重新补满时';
 
   @override
-  String get homeAutoSendUpsellTitle => '⏰ 要每天在同一时间自动发送吗？';
+  String get homeAutoSendUpsellTitle => '⏰ 要每天自动发送吗？';
 
   @override
-  String get homeAutoSendUpsellBody => '设好星期和时间，到时就会发送到Elumi的设备';
+  String get homeAutoSendUpsellBody => '只需设好星期和时间';
 
   @override
   String get homeAutoSendUpsellAction => '查看详情';
@@ -5486,9 +5412,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String onboardingDeviceUsageTitle(String name, String batchim) {
     return '$name用哪台\n设备？';
   }
-
-  @override
-  String get onboardingDeviceUsageDescription => '之后也可以在设置中连接设备';
 
   @override
   String get onboardingDeviceUsageOtherWord => '另一台设备';
@@ -5524,7 +5447,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeNextStepMakeTitle => '来做第一个日常吧';
 
   @override
-  String get homeNextStepMakeBody => '写下要做的事，我们会把它变成行动卡片';
+  String get homeNextStepMakeBody => '写下来就变成行动卡片';
 
   @override
   String get homeNextStepMakeAction => '制作日常';
@@ -5533,16 +5456,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeNextStepSendTitle => '有还没做完的日常';
 
   @override
-  String get homeNextStepSendBody => '确认卡片并保存后，就会发到Elumi的设备';
+  String get homeNextStepSendBody => '确认并保存后就会发送';
 
   @override
   String get homeNextStepSendAction => '继续制作';
 
   @override
   String get homeNextStepLinkTitle => '也连接Elumi的设备吗？';
-
-  @override
-  String get homeNextStepLinkBody => '一台设备也能用';
 
   @override
   String get homeNextStepLinkDecline => '就用这台设备';
@@ -5609,10 +5529,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todayRoutineEmptyTodayTitle => '今天还没有发送日常';
 
   @override
-  String get todayRoutineEmptyTodayBody => '可以在日常管理里马上发送做好的日常';
-
-  @override
-  String get notificationEmptyBody => 'Elumi完成日常后会在这里通知你';
+  String get notificationEmptyBody => '日常完成后会通知你';
 
   @override
   String get notificationEmptyOpenSettings => '通知设置';
@@ -5725,7 +5642,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockScreenElumiIntroTitle => '到了日常时间，打开屏幕就会大大地显示现在要做的一张卡片';
 
   @override
-  String get lockScreenIntroNoAdsNote => '锁屏上不会出现广告和付款，随时可以关闭';
+  String get lockScreenIntroNoAdsNote => '没有广告，随时可关';
 
   @override
   String get lockScreenIntervalTitle => '多久显示一次？';
@@ -5758,7 +5675,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockScreenPermissionOverlayTitle => '在其他应用上层显示';
 
   @override
-  String get lockScreenPermissionOverlayReason => '请在列表中点elum并允许。在锁屏上显示卡片时需要';
+  String get lockScreenPermissionOverlayReason => '请在列表中点elum并允许';
 
   @override
   String get lockScreenPermissionNotificationTitle => '允许通知';
@@ -5884,12 +5801,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineSentViewOnElumiScreen => '在Elumi画面查看';
 
   @override
-  String homeNextStepFirstTryTitle(String name, String batchim) {
-    return '$name还没有试过卡片';
-  }
-
-  @override
-  String get homeNextStepFirstTryBody => '打开Elumi画面，一起试试第一张卡片';
+  String get homeNextStepFirstTryTitle => '一起试试第一张卡片吗？';
 
   @override
   String get homeNextStepFirstTryOpenElumi => '打开Elumi画面';
@@ -5940,7 +5852,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get elumiInfoSwitchToThis => '切换到这位Elumi';
 
   @override
-  String get elumiInfoCareOnlyActiveFooter => '设备连接、一起照顾的人和AI记忆只能修改当前查看的Elumi';
+  String get elumiInfoCareOnlyActiveFooter => '只能修改当前查看的Elumi';
 
   @override
   String get creditPurchaseReason => '购买礼包获得';
@@ -6017,7 +5929,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianNicknameEmptyHint => '请输入新昵称';
 
   @override
-  String get guardianNicknameUnchangedHint => '与当前昵称相同，请输入新昵称';
+  String get guardianNicknameUnchangedHint => '与当前昵称相同';
 
   @override
   String cardSheetFieldCounter(int count, int max) {
@@ -6045,8 +5957,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardAddPictureLater => '以后再说';
 
   @override
-  String get cardAddPicturePhotoNote => '添加卡片后可以马上选择照片';
+  String get cardAddPicturePhotoNote => '添加后可以选择照片';
 
   @override
-  String get cardAddPictureLaterNote => '随时可以在修改中放入图片';
+  String get cardAddPictureLaterNote => '以后再放也可以';
 }

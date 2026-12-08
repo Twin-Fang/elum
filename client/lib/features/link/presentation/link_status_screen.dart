@@ -166,10 +166,6 @@ class _LinkStatusScreenState extends ConsumerState<LinkStatusScreen>
               device: device,
               // 여러 대면 이름 모르는 기기에 번호를 붙여 구분
               fallbackTitle: isMany ? l10n.linkDeviceNumbered(index + 1) : null,
-              // 끊으면 어떻게 되는지 — 마지막 카드 아래 한 번만 (명세 §8-5)
-              footer: index == devices.length - 1
-                  ? l10n.linkStatusRevokeHint
-                  : null,
               onDisconnect: busy ? null : () => _confirmAndRevoke(device),
               isLoading: isBusy(device.linkId),
             ),

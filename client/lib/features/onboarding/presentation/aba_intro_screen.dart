@@ -38,7 +38,6 @@ class AbaIntroScreen extends StatelessWidget {
       // 온보딩은 역할 선택에서 push 로 들어와 돌아갈 곳이 있음
       onBack: context.popOrHome,
       title: isFromSettings ? l10n.guardianSettingsAboutElum : null,
-      backTop: isFromSettings ? ElumScaffold.settingsBackTop : null,
       horizontalPadding: space.md,
       bottomButton: isFromSettings
           ? null

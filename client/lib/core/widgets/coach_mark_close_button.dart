@@ -3,8 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../assets/app_assets.dart';
-import '../haptics/tap_haptics.dart';
 import '../l10n/l10n_context.dart';
+import 'app_pressable.dart';
 
 /// 코치마크 닫기 ✕ (시안 1291:10802 - 안전영역 아래 8, 왼쪽 18)
 /// 시안은 마지막 단계에만 그렸지만, 첫 단계에서 보고 싶지 않은 사람을 위해 모든 단계에 둠. 터치 영역은 48
@@ -23,28 +23,16 @@ class CoachMarkCloseButton extends StatelessWidget {
     return Positioned(
       left: 18.w - (_hitSize - _iconSize) / 2,
       top: media.padding.top + 8.h - (_hitSize - _iconSize) / 2,
-      child: Semantics(
-        button: true,
-        label: context.l10n.coachCloseHint,
+      child: AppPressable(
         onTap: onClose,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () {
-            playTapHaptic();
-            onClose();
-          },
-          child: SizedBox(
-            width: _hitSize,
-            height: _hitSize,
-            child: Center(
-              child: ExcludeSemantics(
-                child: SvgPicture.asset(
-                  AppAssets.coachClose,
-                  width: _iconSize,
-                  height: _iconSize,
-                ),
-              ),
-            ),
+        scaleDown: AppPressable.scaleIcon,
+        hasTapHaptic: true,
+        semanticLabel: context.l10n.coachCloseHint,
+        child: SizedBox(
+          width: _hitSize,
+          height: _hitSize,
+          child: Center(
+            child: SvgPicture.asset(AppAssets.coachClose, width: _iconSize, height: _iconSize),
           ),
         ),
       ),

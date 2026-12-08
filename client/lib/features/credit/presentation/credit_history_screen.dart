@@ -67,7 +67,6 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
     return ElumScaffold(
       onBack: context.popOrHome,
       title: context.l10n.creditHistoryTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 올린 날짜 머리글이 제목 줄 밑에서 반쯤 잘린 채 보이지 않게 윗변 흐림
       isTopScrollFaded: true,
@@ -140,7 +139,6 @@ class _EmptyBody extends StatelessWidget {
   Widget build(BuildContext context) => ElumEmptyState(
     illustrationAsset: AppAssets.notificationsEmptyLumi,
     title: context.l10n.creditHistoryEmptyTitle,
-    body: context.l10n.creditHistoryEmptyBody,
   );
 }
 

@@ -131,7 +131,7 @@ class GuardianHomeHeader extends ConsumerWidget {
     };
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: space.screenH),
+      padding: EdgeInsets.only(left: space.titleInsetH, right: space.screenH),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: children,

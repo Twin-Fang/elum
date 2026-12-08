@@ -139,7 +139,7 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
   BoxDecoration? _outline(double t, Color color) {
     if (t == 0) return null;
     return BoxDecoration(
-      borderRadius: BorderRadius.circular(20.r),
+      borderRadius: BorderRadius.circular(context.space.cardRadius.r),
       border: Border.all(
         color: color.withValues(alpha: t),
         width: 2.w,
@@ -169,7 +169,7 @@ class _RoutineDetailStepCardState extends State<RoutineDetailStepCard>
                   padding: EdgeInsets.symmetric(horizontal: 18.w),
                   decoration: BoxDecoration(
                     color: colors.editChipBg,
-                    borderRadius: BorderRadius.circular(20.r),
+                    borderRadius: BorderRadius.circular(context.space.cardRadius.r),
                     boxShadow: shadow,
                   ),
                   foregroundDecoration: _outline(t, colors.checkDone),

@@ -53,7 +53,7 @@ class RoutineFailureBody extends StatelessWidget {
             KeptText(
               description,
               textAlign: TextAlign.center,
-              style: typo.promptBody.copyWith(color: colors.promptMuted),
+              style: typo.promptBody.copyWith(color: colors.textSecondary),
             ),
             // 에러 코드: 앱 공통 작은 회색 한 줄
             if (errorCode case final errorCode?) ...[

@@ -18,6 +18,7 @@ class SettingsSwitchTile extends StatelessWidget {
     required this.onChanged,
     this.isInCard = true,
     this.leadingIllustrationAsset,
+    this.hasTapHaptic = true,
   });
 
   final String label;
@@ -30,6 +31,9 @@ class SettingsSwitchTile extends StatelessWidget {
   /// 이름 왼쪽 작은 3D 그림 ([SettingsTile.leadingIllustrationAsset] 과 같은 자리). null 이면 없음
   final String? leadingIllustrationAsset;
 
+  /// 누를 때 가벼운 선택 진동. 이룸이 화면은 끔 (이룸이 진동 스위치를 따르는 화면)
+  final bool hasTapHaptic;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -40,6 +44,8 @@ class SettingsSwitchTile extends StatelessWidget {
       child: ExcludeSemantics(
         child: AppPressable(
           onTap: () => onChanged(!value),
+          scaleDown: AppPressable.scaleCard,
+          hasTapHaptic: hasTapHaptic,
           // 시안 높이는 최소값이다 — 글자가 커지면 줄이 늘어난다.
           child: ConstrainedBox(
             constraints: BoxConstraints(

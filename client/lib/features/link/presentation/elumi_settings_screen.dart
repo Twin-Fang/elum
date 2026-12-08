@@ -162,6 +162,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
               children: [
                 // 카드를 체크할 때 진동 · 칭찬 소리 (#777). 보호자 설정과 같은 값
                 SettingsSwitchTile(
+                  hasTapHaptic: false,
                   label: context.l10n.elumiSettingsHapticLabel,
                   leadingIllustrationAsset: AppAssets.featureIconVibration,
                   value: ref.watch(childHapticOnProvider),
@@ -169,6 +170,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                       ref.read(childHapticOnProvider.notifier).set(on),
                 ),
                 SettingsSwitchTile(
+                  hasTapHaptic: false,
                   label: context.l10n.elumiSettingsPraiseSoundLabel,
                   leadingIllustrationAsset: AppAssets.featureIconPraiseSound,
                   value: ref.watch(childPraiseSoundOnProvider),
@@ -177,6 +179,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 ),
                 // 일과 진행 화면 켜 두기 (#970). 보호자 설정과 같은 값
                 SettingsSwitchTile(
+                  hasTapHaptic: false,
                   label: context.l10n.elumiSettingsScreenAwakeLabel,
                   leadingIllustrationAsset: AppAssets.featureIconScreenAwake,
                   value: ref.watch(childScreenAwakeOnProvider),

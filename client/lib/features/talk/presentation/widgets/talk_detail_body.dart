@@ -65,7 +65,7 @@ class _TalkDetailBodyState extends ConsumerState<TalkDetailBody> {
     final space = context.space;
     final category = post.category;
     final note = post.note;
-    final textInset = EdgeInsets.symmetric(horizontal: space.screenH.w);
+    final textInset = EdgeInsets.symmetric(horizontal: space.titleInsetH.w);
 
     // 들어올 때 칩 > 제목 > 작성 정보 > 한마디 > 카드 > 도움돼요가 차례로 (빈 간격은 순번에서 뺌)
     return Column(

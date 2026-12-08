@@ -157,7 +157,8 @@ class ElumSheetFrame extends StatelessWidget {
                           space.md.w,
                           bottomGap.h + media.padding.bottom,
                         ),
-                        child: footer,
+                        // 아래 버튼은 본문 뒤에 떠오른다
+                        child: AppReveal(delay: AppMotion.listStagger * 4, offset: 12, child: footer),
                       ),
                     ),
                   ],

@@ -41,7 +41,7 @@ class HomeSuggestionCard extends ConsumerWidget {
       HomeSuggestionKind.talkShare => (
         AppAssets.homeNoticeTalkShare,
         l10n.homeSuggestionTalkShareTitle,
-        l10n.homeSuggestionTalkShareBody(routineTitle, batchim),
+        l10n.homeSuggestionTalkShareBody,
         l10n.homeSuggestionTalkShareAction,
       ),
       HomeSuggestionKind.createMore => (

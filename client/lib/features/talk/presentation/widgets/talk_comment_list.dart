@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_spinner.dart';
@@ -158,9 +159,11 @@ class _CommentRow extends StatelessWidget {
     final isHidden = comment.isHidden;
     final name = comment.authorNickname ?? l10n.talkAuthorFallback;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    // 길게 누를 수 있는 판이라 누르는 동안 살짝 줄어든다
+    return AppPressable(
+      onTap: null,
       onLongPress: isHidden ? null : onMenuRequested,
+      scaleDown: AppPressable.scaleCard,
       child: Container(
         padding: EdgeInsets.fromLTRB(
           _padding.w,

@@ -26,7 +26,7 @@ import 'elum_bottom_fade.dart';
 /// (노치가 없는 기기·작은 화면에서 겹침 방지).
 ///
 /// 검증된 공통 리듬 — 온보딩 6개 프레임이 전부 동일하다:
-/// 뒤로가기 y=75 / 제목 y=131 / 설명 y=211 / 첫 콘텐츠 y=279 / 아래 버튼은 홈 표시줄 위 22 ([bottomButtonToSafeArea])
+/// 뒤로가기 상자 y=63 / 제목 y=131 / 설명 y=211 / 첫 콘텐츠 y=279 / 아래 버튼은 홈 표시줄 위 22 ([bottomButtonToSafeArea])
 class ElumScaffold extends StatelessWidget {
   const ElumScaffold({
     super.key,
@@ -39,7 +39,6 @@ class ElumScaffold extends StatelessWidget {
     this.isBackButtonVisible = true,
     this.title,
     this.headerCenter,
-    this.backTop,
     this.horizontalPadding,
     this.isBottomButtonAboveKeyboard = false,
     this.isTopScrollFaded = false,
@@ -48,9 +47,7 @@ class ElumScaffold extends StatelessWidget {
          '하단 고정 버튼과 배너를 함께 쓰면 버튼을 가린다 — 배너는 버튼이 없는 화면에만 둔다',
        );
 
-  /// 하위 화면 머리 (설정 · 약관 · 알림 · 연결 · 크레딧 · 이야기 하위): 뒤로가기 상자 y=[settingsBackTop] + 같은 줄 가운데 제목
-  ///
-  /// 화면마다 `title` 과 `backTop` 두 값을 따로 맞추지 않게 한 묶음으로 둔다 (시안 1022:4467 계열).
+  /// 하위 화면 머리 (설정 · 약관 · 알림 · 연결 · 크레딧 · 이야기 하위): 뒤로가기 + 같은 줄 가운데 제목
   const ElumScaffold.subPage({
     super.key,
     required String this.title,
@@ -65,7 +62,6 @@ class ElumScaffold extends StatelessWidget {
     this.isTopScrollFaded = false,
   }) : isBackButtonVisible = true,
        headerCenter = null,
-       backTop = settingsBackTop,
        assert(
          bottomBanner == null || (bottomButton == null && belowButton == null),
          '하단 고정 버튼과 배너를 함께 쓰면 버튼을 가린다 — 배너는 버튼이 없는 화면에만 둔다',
@@ -111,17 +107,7 @@ class ElumScaffold extends StatelessWidget {
   /// 뒤로가기 줄 가운데에 놓는 위젯 (온보딩 단계 점, #1535). [title] 이 있으면 쓰지 않음
   final Widget? headerCenter;
 
-  /// 뒤로가기 상자의 Figma y. 기본은 79(온보딩 계열).
-  ///
-  /// 설정 묶음 시안(`1022:4467` 등)은 **67**이다. 기본값을 그대로 쓰면 머리가
-  /// 12 내려가 제목과 뒤로가기가 통째로 밀린다 — 줄 위치는 맞는데 머리만
-  /// 어긋나 눈으로는 "대충 비슷해" 보인다.
-  final double? backTop;
-
-  /// 본문 좌우 여백. 기본은 [AppSpacing.screenH](24).
-  ///
-  /// 온보딩_캐릭터(204:1029)만 카드가 x=16에서 시작해 16을 넘긴다.
-  /// 화면이 직접 Padding을 겹쳐 쓰면 기본 24가 그대로 남아 이중 여백이 된다.
+  /// 본문 좌우 여백. 기본은 [AppSpacing.screenH](16). 본문이 화면 끝까지 쓰는 화면만 0
   final double? horizontalPadding;
 
   /// 키보드가 올라오면 하단 버튼·보조 동작을 키보드 바로 위로 올릴지 (입력 한 칸 화면: 이름 입력)
@@ -136,17 +122,13 @@ class ElumScaffold extends StatelessWidget {
   /// 첫 내용이 윗변에서 [topFadeHeight] 이상 떨어진 스크롤 화면만 켠다 (가만히 있을 때 첫 줄이 흐려지지 않게)
   final bool isTopScrollFaded;
 
-  /// Figma 뒤로가기 컴포넌트(`976:4549`) — **40×40 상자가 x=16, y=79** 에 놓인다.
-  ///
-  /// 상자 안에서 24×24 아이콘이 가운데에 오므로 획은 (24, 87)에서 시작한다.
-  /// 아이콘을 (24, 75)에 두고 누름 영역만 40으로 덮으면 **획이 12 위로 뜬다**.
-  /// 상자를 시안대로 두고 아이콘을 가운데 놓으면 둘 다 맞는다.
+  /// 상단 바 하나: 원형 뒤로가기(48)가 x=16, y=63 > 중심 y=87 (제목과 같은 줄). 온보딩 · 하위 화면 공통
   static const _backBoxLeft = 16.0;
-  static const _backBoxY = 79.0;
-
-  /// 설정 묶음 시안(`1022:4467` 등)의 뒤로가기 상자 y. 설정·약관·알림·연결 등 하위 화면이 [backTop] 으로 씀
-  static const settingsBackTop = 67.0;
+  static const backBoxTop = 63.0;
   static const _backBoxSize = ElumBackButton.boxSize;
+
+  /// 가운데 제목 좌우 비움: 뒤로가기 끝(16 + 48) + 8
+  static const _titlePaddingH = 72.0;
 
   /// 화면 아래 주 버튼 띠 표준 (앱 모든 화면, design-language §4-9): 본문이 띠 위 [bottomFadeHeight] 그라데이션 밑으로 흐려지며
   /// 지나가고, 마지막 버튼 아래는 홈 표시줄 위 [bottomButtonToSafeArea] (시안 1870:9443 바닥 56 - 홈 표시줄 34, 시트 바닥 22 와 같음)
@@ -220,7 +202,7 @@ class ElumScaffold extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (onBack != null) ...[
-                SizedBox(height: fromTop(backTop ?? _backBoxY)),
+                SizedBox(height: fromTop(backBoxTop)),
                 // 제목은 뒤로가기 **위에 겹쳐** 가운데에 둔다. Row 로 나란히 두면
                 // 제목이 뒤로가기 폭만큼 오른쪽으로 밀려 화면 중앙에서 벗어난다.
                 Stack(
@@ -231,15 +213,15 @@ class ElumScaffold extends StatelessWidget {
                         width: double.infinity,
                         height: _backBoxSize.w,
                         child: Padding(
-                          // 좌우 같은 값이라 가운데는 그대로다. 뒤로가기(16~56)를
+                          // 좌우 같은 값이라 가운데는 그대로다. 뒤로가기(16~64)를
                           // 침범하지 않게 폭만 좁힌다 — 약관 상세처럼 문서 이름이
                           // 그대로 제목이 되는 화면은 길이를 앱이 정하지 못한다.
-                          padding: EdgeInsets.symmetric(horizontal: 64.w),
+                          padding: EdgeInsets.symmetric(horizontal: _titlePaddingH.w),
                           child: Center(
                             child: Text(
                               title!,
                               maxLines: 1,
-                              // 넘치면 40 높이를 뚫고 두 줄이 된다. 자르고 만다 —
+                              // 넘치면 48 높이를 뚫고 두 줄이 된다. 자르고 만다 —
                               // 제목 때문에 화면이 깨지지는 않게 한다.
                               overflow: TextOverflow.ellipsis,
                               style: context.typo.navTitle.copyWith(
@@ -258,7 +240,7 @@ class ElumScaffold extends StatelessWidget {
                     if (isBackButtonVisible)
                       Padding(
                         padding: EdgeInsets.only(left: _backBoxLeft.w),
-                        // 상자 자체가 40×40이라 누름 영역과 자리가 한 값으로 맞는다
+                        // 상자 자체가 48×48이라 누름 영역과 자리가 한 값으로 맞는다
                         child: ElumBackButton(
                           onTap: isBackEnabled ? onBack : null,
                         ),
@@ -274,8 +256,9 @@ class ElumScaffold extends StatelessWidget {
                   // 뼈대가 위에서 얼마를 썼는지 본문에 알린다 — 헤더가 제목
                   // y를 이어서 계산한다.
                   child: ElumScaffoldTopScope(
+                    consumedHorizontal: horizontalPadding ?? space.screenH,
                     consumedTop: onBack != null
-                        ? (backTop ?? _backBoxY) + _backBoxSize
+                        ? backBoxTop + _backBoxSize
                         : 0,
                     // 본문은 늘 같은 Stack 안에 둠 (버튼이 나타나고 사라질 때 위젯 종류가 바뀌면 안쪽 입력칸이 다시 만들어져 키보드 연결이 끊김)
                     child: Stack(
@@ -373,18 +356,25 @@ class ElumScaffoldTopScope extends InheritedWidget {
   const ElumScaffoldTopScope({
     super.key,
     required this.consumedTop,
+    required this.consumedHorizontal,
     required super.child,
   });
 
   /// 화면 최상단부터 본문이 시작하는 자리까지의 Figma y.
   final double consumedTop;
 
+  /// 뼈대가 본문에 이미 준 좌우 여백. [ElumHeader] 가 제목 선까지 남은 만큼만 더함
+  final double consumedHorizontal;
+
   /// 뼈대 밖에서 쓰이면 null — 그때는 헤더가 직접 넘겨받은 값을 쓴다.
   static double? maybeOf(BuildContext context) => context
       .dependOnInheritedWidgetOfExactType<ElumScaffoldTopScope>()
       ?.consumedTop;
 
+  static double? horizontalOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ElumScaffoldTopScope>()?.consumedHorizontal;
+
   @override
   bool updateShouldNotify(ElumScaffoldTopScope oldWidget) =>
-      oldWidget.consumedTop != consumedTop;
+      oldWidget.consumedTop != consumedTop || oldWidget.consumedHorizontal != consumedHorizontal;
 }

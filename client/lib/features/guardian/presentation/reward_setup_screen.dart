@@ -344,8 +344,6 @@ class _RewardLayout {
   /// 상단바 끝(111) → 반짝임(185).
   static double get topToSparkles => 74.h;
 
-  /// 제목 끝(311) → 부제(323).
-  static double get titleToBody => 12.h;
 
   /// 부제 끝(341) → 입력칸(389).
   static double get bodyToInput => 48.h;
@@ -374,9 +372,6 @@ class _Headline extends StatelessWidget {
     return ElumCenteredHeadline(
       title: context.l10n.rewardHeadlineTitle,
       titleStyle: context.typo.promptTitle.copyWith(color: colors.textPrimary),
-      body: context.l10n.rewardHeadlineBody,
-      bodyStyle: context.typo.promptBody.copyWith(color: colors.promptMuted),
-      titleToBodyGap: _RewardLayout.titleToBody,
     );
   }
 }

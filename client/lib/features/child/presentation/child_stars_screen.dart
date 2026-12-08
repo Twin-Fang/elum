@@ -45,15 +45,13 @@ class ChildStarsScreen extends ConsumerWidget {
   /// 가운데 큰 별 — 후광까지 포함한 에셋이라 자리도 후광 기준이다.
   static const _bigStar = (x: 64.7, y: 195.7, size: 263.7);
 
-  /// 뒤로가기 아이콘 자리 (Figma x=24 · y=87 · 24×24).
-  static const _backIcon = 24.0;
 
   /// 이룸이가 누르는 화면이라 그림보다 훨씬 넓게 받는다 (아동 모드 규칙 64).
   /// 누를 자리를 그림 둘레로 실제로 키운다 — 24 상자 밖으로 넘친 부분은 눌리지 않는다.
   static const _backTouch = 64.0;
 
   /// 누를 자리가 그림보다 한쪽에 넓은 폭 ((64 - 24) / 2)
-  static const _backTouchOverhang = (_backTouch - _backIcon) / 2;
+  static const _backTouchOverhang = (_backTouch - ElumBackButton.boxSize) / 2;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,10 +126,10 @@ class ChildStarsScreen extends ConsumerWidget {
                 ),
               ),
             ),
-            // 뒤로가기 (Figma 그림 x=24 · y=87): 누를 자리 64 를 그림 둘레로 둔다
+            // 뒤로가기 (원 x=16 · 중심 y=87): 누를 자리 64
             Positioned(
-              left: (24 - _backTouchOverhang).w,
-              top: 87.h - _backTouchOverhang.w,
+              left: (16 - _backTouchOverhang).w,
+              top: 87.h - (_backTouch / 2).w,
               child: ElumBackButton(
                 onTap: () {
                   playChildHaptic(context, ChildHapticKind.tap);

@@ -22,7 +22,6 @@ class LowCreditNoticeCard extends ConsumerWidget {
     return HomeNoticeCard(
       tileAsset: AppAssets.featureIconAdPlay,
       title: notice.available <= 0 ? l10n.lowCreditNoticeTitleEmpty : l10n.lowCreditNoticeTitle,
-      body: l10n.lowCreditNoticeBody,
       actionLabel: l10n.lowCreditNoticeAction,
       onAction: () => watchAdForCredits(context, ref),
       onDismiss: () => ref.read(lowCreditNoticeDismissalProvider.notifier).dismiss(notice.period),

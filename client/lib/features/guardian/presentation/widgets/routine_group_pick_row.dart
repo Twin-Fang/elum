@@ -8,6 +8,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../shared/models/routine.dart';
 import 'library_routine_tile.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 일과 고르기 한 줄 (시안 1877:9941): 그림 + 제목 + `카드 N장` + 누른 순서 번호
 ///
@@ -27,7 +28,7 @@ class RoutineGroupPickRow extends StatelessWidget {
   final VoidCallback onTap;
 
   /// 둥글기 · 고른 줄 테두리 두께 (시안 361×68 r20, 2px 안쪽, 줄 높이는 RoutineRowLayout)
-  static const _radius = 20.0;
+  static const _radius = AppSpacing.standardCardRadius;
   static const _selectedStrokeWidth = 2.0;
 
   /// 제목과 `카드 N장` 사이

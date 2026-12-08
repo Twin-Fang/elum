@@ -12,6 +12,7 @@ import '../../../../core/widgets/routine_progress_ring.dart';
 import '../../../../shared/models/routine.dart';
 import 'library_routine_tile.dart';
 import 'routine_tile_meta_line.dart';
+import '../../../../core/widgets/elum_inline_button.dart';
 
 /// 일과 한 줄 (Figma 931:3896 — 361×68, r20, #EEE9E6).
 ///
@@ -239,39 +240,19 @@ class RoutineSummaryTile extends StatelessWidget {
   }
 }
 
-/// 지난 일과를 그대로 다시 만든다 (Figma 931:4449 — r12, 패딩 10/20).
+/// 지난 일과를 그대로 다시 만든다
 class _RerunButton extends StatelessWidget {
   const _RerunButton({required this.onTap});
 
   final VoidCallback onTap;
 
-  static const _radius = 12.0;
-  static const _padH = 20.0;
-  static const _padV = 10.0;
-
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-
-    return AppPressable(
-      onTap: onTap,
-      scaleDown: AppPressable.scaleButton,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: _padH.w, vertical: _padV.h),
-        decoration: BoxDecoration(
-          // 카드보다 밝다 — 카드 위에 얹힌 것이라 같은 색이면 눌리는 자리로 안 보인다.
-          color: colors.background,
-          borderRadius: BorderRadius.circular(_radius.w),
-        ),
-        child: Text(
-          context.l10n.routineTileRerun,
-          style: context.typo.chipLabel.copyWith(
-            color: colors.routineTileLabel,
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ElumInlineButton(
+    label: context.l10n.routineTileRerun,
+    onTap: onTap,
+    // 카드보다 밝게: 카드와 같은 색이면 누르는 자리로 안 보임
+    backgroundColor: context.colors.background,
+  );
 }
 
 /// 순서 바꾸기 손잡이 (Figma 931:4390 — 18×18, 막대 셋).

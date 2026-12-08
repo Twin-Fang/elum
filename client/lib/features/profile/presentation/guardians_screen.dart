@@ -232,9 +232,6 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
   List<Widget> _body(String profileId, String profileName) {
     final async = ref.watch(guardiansProvider(profileId));
     final guardians = async.value;
-    // 목록을 받았고 "나" 외에 아무도 없으면 혼자 돌보는 것
-    final isAlone = guardians != null && guardians.isNotEmpty && guardians.every((g) => g.me);
-    final hasGuardians = guardians != null && guardians.isNotEmpty;
 
     return [
       Padding(
@@ -299,16 +296,6 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           ),
         ),
         // 내 줄만 있으면 비어 보임 (무엇을 하면 되는지 아래에 알림)
-        if (isAlone) ...[
-          SizedBox(height: _rowGap.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: _headerInset.w),
-            child: KeptText(
-              context.l10n.guardiansAloneHint,
-              style: context.typo.peopleCaption.copyWith(color: context.colors.peopleTextSecondary),
-            ),
-          ),
-        ],
       ],
       SizedBox(height: context.space.sectionGap.h),
       SettingsGroup(
@@ -331,11 +318,6 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
         children: [
           SettingsTile(
             label: context.l10n.guardiansLeaveAction,
-            subtitle: hasGuardians
-                ? (isAlone
-                      ? context.l10n.guardiansLeaveHintAlone
-                      : context.l10n.guardiansLeaveHintWithOthers)
-                : null,
             destructive: true,
             loading: isBusy(_leaveKey),
             onTap: (busy || guardians == null || guardians.isEmpty)

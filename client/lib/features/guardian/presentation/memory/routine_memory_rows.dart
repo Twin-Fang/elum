@@ -87,8 +87,9 @@ class MemoryRuleRow extends StatelessWidget {
                 // 스위치는 줄의 누름 반응과 겹치지 않게 따로 받음 (줄이 줄어들며 스위치도 한 번 더 줄던 이중 반응 없음)
                 Semantics(
                   toggled: rule.status == MemoryRuleStatus.active,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
+                  child: AppPressable(
+                    scaleDown: AppPressable.scaleIcon,
+                    hasTapHaptic: true,
                     onTap: () => onSwitchChanged(rule.status != MemoryRuleStatus.active),
                     child: MinTapTarget(child: SettingsToggle(isOn: rule.status == MemoryRuleStatus.active)),
                   ),

@@ -104,7 +104,6 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
         onBack: _leave,
         isBackEnabled: !_sending,
         title: l10n.feedbackTitle,
-        backTop: ElumScaffold.settingsBackTop,
         horizontalPadding: 16,
         // 키보드가 올라와도 보내기 버튼이 키보드 위에 보임
         isBottomButtonAboveKeyboard: true,

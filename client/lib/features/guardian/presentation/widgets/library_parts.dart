@@ -84,7 +84,7 @@ class LibraryManageHeader extends ConsumerWidget {
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        space.screenH.w,
+        space.titleInsetH.w,
         space.sm.h,
         space.screenH.w,
         0,
@@ -142,7 +142,6 @@ class LibraryEmptyState extends StatelessWidget {
         child: ElumEmptyState(
           illustrationAsset: AppAssets.emptyStateNoRoutines,
           title: context.l10n.routineLibraryEmptyTitle,
-          body: context.l10n.routineLibraryEmptyBody,
         ),
       ),
     );

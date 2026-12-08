@@ -40,7 +40,7 @@ class RewardChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final radius = BorderRadius.circular(context.space.cardRadius);
+    final radius = BorderRadius.circular(context.space.pillRadius);
 
     return AppPressable(
       onTap: onTap,
@@ -49,6 +49,7 @@ class RewardChip extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: _blur, sigmaY: _blur),
           child: Container(
+            constraints: BoxConstraints(minHeight: context.space.inlineButtonH.h),
             padding: EdgeInsets.symmetric(
               vertical: _padV.h,
               horizontal: _padH.w,

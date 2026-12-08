@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/text/keep_words.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/elum_dialog.dart';
 import '../../domain/app_notice.dart';
 
 /// 그림 주소를 그릴 수 있는 이미지로 바꾼다. 테스트는 네트워크 대신 메모리 그림을 넣는다.
@@ -105,7 +104,7 @@ class NoticeContent extends StatelessWidget {
   Widget _image(BuildContext context, String url) {
     final placeholder = context.colors.noticeImagePlaceholder;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(ElumDialogButton.radius.r),
+      borderRadius: BorderRadius.circular(context.space.innerRadius.r),
       child: AspectRatio(
         aspectRatio: imageRatio,
         child: Image(

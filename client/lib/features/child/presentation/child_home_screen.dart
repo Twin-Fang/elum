@@ -214,7 +214,7 @@ class ChildHomeScreen extends ConsumerWidget {
                           SizedBox(height: 28.h),
                           Padding(
                             padding: EdgeInsets.symmetric(
-                              horizontal: space.screenH,
+                              horizontal: space.titleInsetH,
                             ),
                             child: greetingText,
                           ),

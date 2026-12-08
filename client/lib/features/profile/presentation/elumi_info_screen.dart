@@ -153,7 +153,6 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
       title: profile == null
           ? null
           : context.l10n.elumiInfoTitle(profile.displayName),
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       child: _content(member, profile),
     );

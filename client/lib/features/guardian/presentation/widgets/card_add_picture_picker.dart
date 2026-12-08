@@ -10,6 +10,7 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../domain/card_add_picture_choice.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 카드 추가하기 시트 맨 위 그림 고르기: 칸 3개 (AI로 그리기 · 사진 넣기 · 나중에), 고른 칸은 목표 고르기와 같은 민트 판 · 테두리
 /// AI 그림 방식이 아니면 AI 칸 없이 2개. 글자가 크면 한 줄에 하나씩
@@ -74,7 +75,7 @@ class _PictureChoiceTile extends StatelessWidget {
   static const _iconToLabel = 6.0;
   static const _paddingV = 14.0;
   static const _paddingH = 6.0;
-  static const _radius = 18.0;
+  static const _radius = AppSpacing.standardInnerRadius;
   static const _selectedBorderWidth = 1.5;
 
   String _label(BuildContext context) => switch (choice) {

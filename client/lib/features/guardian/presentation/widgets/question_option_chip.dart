@@ -43,17 +43,18 @@ class QuestionOptionChip extends StatelessWidget {
     return AppPressable(
       onTap: onTap,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(space.cardRadius),
+        borderRadius: BorderRadius.circular(space.pillRadius),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
           child: AnimatedContainer(
             duration: AppMotion.fast,
             curve: AppMotion.standard,
             // Figma 실측 padding 10×16. 위아래 · 오른쪽 여백은 글과 X 가 각자 가짐 (X 누르는 자리가 칩 높이 전체)
+            constraints: BoxConstraints(minHeight: space.inlineButtonH.h),
             padding: EdgeInsets.only(left: 16.w),
             decoration: BoxDecoration(
               color: isSelected ? colors.textPrimary : colors.glassChip,
-              borderRadius: BorderRadius.circular(space.cardRadius),
+              borderRadius: BorderRadius.circular(space.pillRadius),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
