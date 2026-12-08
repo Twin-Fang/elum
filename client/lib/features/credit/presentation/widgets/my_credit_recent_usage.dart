@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/elum_section_label.dart';
 import '../../application/recent_credit_history_provider.dart';
 import '../../domain/credit_history.dart';
 import 'credit_history_day_card.dart';
@@ -14,11 +15,6 @@ import 'credit_history_day_card.dart';
 /// 불러오는 중, 실패, 0건이면 간격까지 통째로 숨김 (아래 `크레딧 사용 내역` 줄이 전체 보기와 실패 안내를 맡음)
 class MyCreditRecentUsage extends ConsumerWidget {
   const MyCreditRecentUsage({super.key});
-
-  /// 앞 구역과의 간격 · 라벨 > 카드 · 날짜 묶음 사이
-  static const _sectionGap = 24.0;
-  static const _labelToCards = 12.0;
-  static const _dayGap = 16.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,23 +29,15 @@ class MyCreditRecentUsage extends ConsumerWidget {
   }
 
   Widget _section(BuildContext context, List<CreditHistoryEntry> entries) {
-    final colors = context.colors;
     final days = groupCreditHistoryByDay(entries);
     return Padding(
-      padding: EdgeInsets.only(top: _sectionGap.h),
+      padding: EdgeInsets.only(top: context.space.sectionGap.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: EdgeInsets.only(left: context.space.xs.w),
-            child: Text(
-              context.l10n.myCreditRecentLabel,
-              style: context.typo.settingsGroupLabel.copyWith(color: colors.settingsGroupLabel),
-            ),
-          ),
-          SizedBox(height: _labelToCards.h),
+          ElumSectionLabel(text: context.l10n.myCreditRecentLabel),
           for (final (index, day) in days.indexed) ...[
-            if (index > 0) SizedBox(height: _dayGap.h),
+            if (index > 0) SizedBox(height: context.space.lg.h),
             CreditHistoryDayCard(day: day),
           ],
         ],

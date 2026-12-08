@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/server_error_code.dart';
 import '../../../core/state/busy_state_mixin.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_type_confirm_dialog.dart';
 import '../../../core/widgets/elum_error_view.dart';
@@ -66,12 +67,9 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
 
   // 시안 세로 간격 (머리 > 줄 > 초대 > 그만두기). 첫 내용 위 24 는 다른 설정 하위 화면과 같음
   static const _topGap = 24.0;
-  static const _headerInset = 8.0;
+  static const _headerInset = AppSpacing.standardCardInset;
   static const _headingToCaptionGap = 8.0;
-  static const _captionToRowsGap = 16.0;
   static const _rowGap = 8.0;
-  static const _rowsToSectionGap = 40.0;
-  static const _cardGap = 17.0;
 
   Future<void> _leave(String profileId, String profileName, List<Guardian> guardians) async {
     if (busy) return;
@@ -246,10 +244,10 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           children: [
             // 몇 명인지 모르면(목록 전) 제목 없이 설명만
             if (guardians != null)
-              // 가운데 제목(함께하는 사람)과 겹치지 않게 설정 묶음 머리 글 모양 (회색 작은 글)
+              // 가운데 제목(함께하는 사람)과 겹치지 않게 설정 묶음 머리 글 모양 (작은 글)
               KeptText(
                 context.l10n.guardiansPeopleHeader(guardians.length),
-                style: context.typo.settingsGroupLabel.copyWith(color: context.colors.settingsGroupLabel),
+                style: context.typo.settingsGroupLabel.copyWith(color: context.colors.textPrimary),
               ),
             SizedBox(height: _headingToCaptionGap.h),
             KeptText(
@@ -259,7 +257,7 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           ],
         ),
       ),
-      SizedBox(height: _captionToRowsGap.h),
+      SizedBox(height: context.space.sectionLabelGap.h),
       // 이미 받은 목록이 있으면 주기 갱신 실패(오프라인 등)로 목록을 오류 화면으로 바꾸지 않음
       if (async.hasError && guardians == null)
         _StateSlot(
@@ -312,7 +310,7 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           ),
         ],
       ],
-      SizedBox(height: _rowsToSectionGap.h),
+      SizedBox(height: context.space.sectionGap.h),
       SettingsGroup(
         header: context.l10n.guardiansInviteHeader,
         children: [
@@ -326,7 +324,7 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
           ),
         ],
       ),
-      SizedBox(height: _cardGap.h),
+      SizedBox(height: context.space.sectionGap.h),
       // 되돌릴 수 없는 줄은 맨 아래 따로 두고 위험색으로 칠함. 목록을 못 받았으면 몇 명인지
       // 모르므로 누를 수 없고, 혼자인지 모르므로 무엇이 사라지는지도 말하지 않음
       SettingsGroup(

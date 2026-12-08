@@ -64,7 +64,13 @@ homeCardTitle:     Color(0xFF9CADF1),  // 홈 카드 제목  ← 값이 같아�
 | `background` | `#F7F2EF` | 온보딩 화면 배경 |
 | `surface` | `#FFFFFF` | 카드·입력 필드 배경 |
 | `textPrimary` | `#242634` | 제목·본문 |
-| `textSecondary` | `#898B98` | 보조 설명 문구 |
+| `textSecondary` | `#66686F` | 보조 설명 문구 |
+
+**읽는 보조 글 회색은 원본이 하나다** (`AppColors.readableMutedText` `#66686F`, 2026-12-08 소유자 결정: 피클 UI 기준, #1644).
+`textSecondary` · `settingsGroupLabel` · `settingsCardValue` · `myInfoMetaText` · `talkMetaText` · `creditMutedText` ·
+`creditHistoryMutedText` · `notificationMutedText` · `peopleTextSecondary` · `routineTileLabel` · `navItemUnselected` 등 읽는 글 토큰이 이 값을 가리킨다.
+아래 표에서 이 토큰들의 옛 값(`#74757D`)은 시안 값이다. 흐려야 뜻이 있는 것(`textFieldHint` · `textPlaceholder` · `buttonDisabledText` ·
+`settingsChevron` · `sheetHandle` · `rewardEmptyLabel`)과 밤하늘 · AI 흐름 회색은 그대로다.
 | `textPlaceholder` | `#DADADA` | 입력 필드 placeholder |
 | `border` | `#EFEFEF` | 입력 필드 테두리 (1px) |
 
@@ -188,12 +194,12 @@ color: destructive ? colors.textSecondary : colors.textPrimary,
 |---|---|---|
 | `editChipBg` | `#EEE9E6` | 도구 버튼·보상 줄 배경 (110×60 r18 · 333×46 r8) |
 | `editChipPressedBg` | `#D7D3D1` | 순서 변경 모드에서 눌린 `카드 순서 변경` |
-| `editChipLabel` | `#74757D` | 도구 버튼 라벨. **옛 값은 검정이었다** — 옛 칩이 없어졌다 |
-| `rewardLineLead` | `#74757D` | 보상 줄의 `완료 시` (뒤 보상 이름은 `textPrimary`) |
+| `editChipLabel` | `#66686F` | 도구 버튼 라벨. **옛 값은 검정이었다** — 옛 칩이 없어졌다 |
+| `rewardLineLead` | `#66686F` | 보상 줄의 `완료 시` (뒤 보상 이름은 `textPrimary`) |
 | `sheetScrim` | `#000000` 50% | 수정·추가 시트 뒤 막 |
 | `dialogScrim` | `#000000` 50% | 공통 팝업·크레딧 대기·공지 팝업 뒤 막 |
-| `sheetFieldLabelText` | `#74757D` | 시트의 `제목`·`설명` 라벨 |
-| `topBarActionText` | `#74757D` | 상단 `임시저장` |
+| `sheetFieldLabelText` | `#66686F` | 시트의 `제목`·`설명` 라벨 |
+| `topBarActionText` | `#66686F` | 상단 `임시저장` |
 
 | 글자 토큰 | 값 | 어디에 |
 |---|---|---|
@@ -211,14 +217,14 @@ color: destructive ? colors.textSecondary : colors.textPrimary,
 
 `people*` 토큰이 이 화면과 이름 변경 시트의 색을 맡는다. 줄 카드 `peopleRowBg`(#EEE9E6), `나` 배지 `peopleMeBadge*`(#D7D3D1/흰 글),
 구분 칩 `peopleGuardianChip*`(#B5EAEC·#93DBCC·#388E7C)와 `peopleCaregiverChip*`(#FFDAC7·#F9C6AD·#AC6744),
-글자 `peopleTextPrimary`(#000)·`peopleTextSecondary`(#74757D), 꺾쇠 `peopleChevron`(#CACACA),
+글자 `peopleTextPrimary`(#000)·`peopleTextSecondary`(#66686F), 꺾쇠 `peopleChevron`(#CACACA),
 시트 예시 글 `peopleEditPlaceholder`(검정 20%)·고르지 않은 칩 글 `peopleEditChipIdleText`(검정 30%).
 글자는 `people*` 타이포 토큰(Pretendard, 자간 0 고정).
 
 ### 알림 · 알림 설정 (`1724:8346` · `1732:8563` · `1732:8433`, 2026-10-21 덤프)
 
 알림 줄: 아이콘 상자 `notificationIconBackground`(#AEE4D9) · 그림 `notificationIconForeground`(#FFF) · 안 읽음 점 `notificationUnreadDot`(#55CFBA) ·
-문장 `notificationRowText`(#000) · 시각·날짜 머리글·톱니 `notificationMutedText`(#74757D). 글자는 `notificationRowText`(14/w400) · `notificationRowTime`(12/w400).
+문장 `notificationRowText`(#000) · 시각·날짜 머리글·톱니 `notificationMutedText`(#66686F). 글자는 `notificationRowText`(14/w400) · `notificationRowTime`(12/w400).
 줄 틀(#1514): 아이콘 > 제목(최대 2줄, 어절 단위 줄바꿈) · 오른쪽 위 시각·안 읽음 점(제목 첫 줄 높이) > 회색 설명 1줄(운영자 본문 · 보낸 의견 앞부분 · 리포트 기간, 없는 종류는 제목만). 시각은 오늘·어제 시각, 올해 `11월 16일`, 다른 해만 연도 포함.
 의견 처리 시트: 그림 `featureIconFeedbackResolved`(256) · 보낸 의견 칸 바탕 `notificationFeedbackQuoteBg`(#FFFFFF, 크림 시트 위).
 기기 알림 꺼짐 띠: 바탕 `notificationPermissionBannerBg`(#EEE9E6) · `켜기` 글자 `notificationBannerButton`(14/w600).
@@ -303,6 +309,10 @@ Figma 좌표에서 역산한 값.
 | `md` | 16 | 버튼 좌우 여백 (x=16) |
 | `lg` | 24 | 섹션 간격 |
 | `xl` | 32 | 제목 블록 ↔ 콘텐츠 |
+| `cardInset` | 20 | 카드 안 글선. 구역 제목·머리·꼬리도 같은 선 |
+| `sectionGap` | 32 | 제목 붙은 구역의 앞뒤 |
+| `sectionLabelGap` | 12 | 구역 제목 > 카드 (`ElumSectionLabel`) |
+| `cardGap` | 12 | 제목 없는 카드 사이 (목록 줄 사이는 `xs` 8) |
 
 선택 표시 (약관 동의 화면에서 추가):
 
@@ -311,6 +321,8 @@ Figma 좌표에서 역산한 값.
 | `checkSize` | 24 | 체크박스 한 변. 뒤로가기 아이콘(24×24 @x=24,y=75)과 같은 크기 |
 | `checkRadius` | 8 | 체크박스 모서리. 값이 `xs`와 같아도 쓰임이 달라 따로 둔다 |
 | `iconSm` | 20 | 목록 우측 화살표처럼 글에 곁들이는 아이콘 |
+
+`cardInset` · `sectionGap` · `sectionLabelGap` · `cardGap` 4개는 2026-12-08 소유자 결정: 피클 UI 기준 (#1644).
 
 ### 온보딩 공통 수직 리듬 (393×852 기준)
 

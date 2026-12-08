@@ -58,7 +58,6 @@ class WeeklyReportScreen extends ConsumerStatefulWidget {
 class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
   static const _horizontalPadding = 16.0;
   static const _pickerTopGap = 8.0;
-  static const _sectionGap = 16.0;
   static const _scrollBottomGap = 24.0;
   static const _files = CardExportFiles();
 
@@ -133,7 +132,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
                 weekNotifier.showNextWeek();
               },
             ),
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: context.space.sectionGap.h),
           ],
           Expanded(child: _body(context, reportAsync, weekStart, isViewable: isViewable, isFreePreview: isFreePreview)),
         ],
@@ -214,7 +213,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
         children: [
           if (isFreePreview) ...[
             _FreePreviewNote(actions: canPromote ? actions : null),
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: context.space.sectionGap.h),
           ],
           WeeklyReportSections(
             report: report,
@@ -227,7 +226,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
           ),
           // 다 읽은 자리에서 다음 주도 받을지 묻기 (주간 리포트 혜택을 맨 위로 연 요금제 화면)
           if (canPromote) ...[
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             ProUpsellButton(
               style: ProUpsellStyle.outlined,
               label: context.l10n.weeklyReportNextWeekUpsell,

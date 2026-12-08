@@ -7,6 +7,7 @@ import '../../../app/lock_screen_settings_tile.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/state/busy_state_mixin.dart';
+import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_info_tile.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/device/screen_awake.dart';
@@ -65,9 +66,6 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
     with BusyStateMixin<ElumiSettingsScreen> {
   /// 스크롤 영역 시작 > 첫 묶음 (보호자 설정 y=131 과 같음)
   static const _listTopGap = 24.0;
-
-  /// 묶음 사이 (시안 1532:7501 gap 16)
-  static const _groupGap = 16.0;
 
   /// 진행 중 잠금 열쇠 (연결 끊기 한 가지)
   static const _disconnectBusyKey = 'disconnect';
@@ -192,7 +190,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 ),
               ],
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.cardGap.h),
             SettingsGroup(
               children: [
                 SettingsTile(
@@ -208,7 +206,7 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                 const AppInfoTile(leadingIllustrationAsset: AppAssets.featureIconAppInfo),
               ],
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.cardGap.h),
             SettingsGroup(
               children: [
                 // 위험 줄은 글자만 빨강 (§4-2)

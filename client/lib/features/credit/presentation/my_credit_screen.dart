@@ -11,6 +11,7 @@ import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/elum_section_label.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../../core/widgets/pro_badge.dart';
 import '../../subscription/application/plan_status_providers.dart';
@@ -81,12 +82,10 @@ class _Body extends ConsumerWidget {
 
   final CreditSummary summary;
 
-  static const _sectionGap = 24.0;
   static const _bottomGap = 24.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = context.colors;
     final access = ref.watch(planAccessProvider);
     // 꾸러미 판매 꺼짐(빈 목록)이면 구역과 간격을 함께 뺌
     final hasPackSection = !(ref.watch(creditPackOffersProvider).value?.isEmpty ?? false);
@@ -105,25 +104,22 @@ class _Body extends ConsumerWidget {
           SizedBox(height: context.space.xs.h),
           stagger(0, MyCreditBalanceCard(summary: summary)),
           if (hasPackSection) ...[
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             stagger(1, const MyCreditPackSection()),
           ],
           if (access.shouldShowProTeaser) ...[
-            SizedBox(height: _sectionGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             stagger(2, Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Padding(
-                  padding: EdgeInsets.only(left: context.space.xs.w, bottom: context.space.xs.h),
-                  child: Text(context.l10n.myCreditSubscribeLabel, style: context.typo.settingsGroupLabel.copyWith(color: colors.settingsGroupLabel)),
-                ),
+                ElumSectionLabel(text: context.l10n.myCreditSubscribeLabel),
                 const MyCreditSubscribeCard(),
               ],
             )),
           ],
           // 간격은 구역 안에 있어 내역이 없으면 자리째 사라짐
           stagger(3, const MyCreditRecentUsage()),
-          SizedBox(height: _sectionGap.h),
+          SizedBox(height: context.space.sectionGap.h),
           stagger(4, MyCreditMenuGroup(summary: summary)),
           SizedBox(height: _bottomGap.h),
         ],

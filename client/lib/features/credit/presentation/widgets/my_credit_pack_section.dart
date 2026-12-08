@@ -9,6 +9,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_error_code_text.dart';
 import '../../../../core/widgets/elum_error_view.dart';
+import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/elum_spinner.dart';
 import '../../../../core/widgets/mint_gradient_button.dart';
 import '../../../member/application/plan_access.dart';
@@ -43,7 +44,6 @@ class _MyCreditPackSectionState extends ConsumerState<MyCreditPackSection> {
   Widget build(BuildContext context) {
     final async = ref.watch(creditPackOffersProvider);
     final space = context.space;
-    final colors = context.colors;
     final isPro = ref.watch(planAccessProvider.select((access) => access.isPro));
     final l10n = context.l10n;
     return switch (async) {
@@ -51,14 +51,8 @@ class _MyCreditPackSectionState extends ConsumerState<MyCreditPackSection> {
       AsyncData(value: final offers) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: EdgeInsets.only(left: space.xs.w),
-            child: Text(
-              isPro ? l10n.myCreditPackLabelPro : l10n.myCreditPackLabelFree,
-              style: context.typo.settingsGroupLabel.copyWith(color: colors.settingsGroupLabel),
-            ),
-          ),
-          SizedBox(height: space.md.h + _pillRoom.h),
+          ElumSectionLabel(text: isPro ? l10n.myCreditPackLabelPro : l10n.myCreditPackLabelFree),
+          SizedBox(height: _pillRoom.h),
           _tiles(context, offers),
           SizedBox(height: space.md.h),
           _buyArea(context, offers),

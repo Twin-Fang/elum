@@ -28,6 +28,10 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     required this.checkRadius,
     required this.iconSm,
     required this.pillRadius,
+    required this.cardInset,
+    required this.sectionGap,
+    required this.sectionLabelGap,
+    required this.cardGap,
   });
 
   final double xs;
@@ -87,6 +91,23 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   /// 끝이 둥근 알약 모서리 (높이와 무관하게 반원, PRO 배지 · Free 칩 · 할인 띠)
   final double pillRadius;
 
+  // --- 글선 · 구역 리듬 (2026-12-08 소유자 결정: 피클 UI 기준, #1644) ---
+
+  /// 카드 안 글선 = 카드 왼쪽 + 이 값. 구역 제목 · 머리 · 꼬리 글도 같은 선
+  final double cardInset;
+
+  /// 제목 붙은 구역의 앞뒤
+  final double sectionGap;
+
+  /// 구역 제목 > 카드
+  final double sectionLabelGap;
+
+  /// 제목 없는 같은 묶음 카드 사이 (목록 줄 사이는 [xs])
+  final double cardGap;
+
+  /// [cardInset] 값. `const` 자리(설정 줄 안쪽 여백)에서 같은 원본을 씀
+  static const double standardCardInset = 20;
+
   static const standard = AppSpacing(
     xs: 8,
     sm: 12,
@@ -111,6 +132,10 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     checkRadius: 8,
     iconSm: 20,
     pillRadius: 100,
+    cardInset: standardCardInset,
+    sectionGap: 32,
+    sectionLabelGap: 12,
+    cardGap: 12,
   );
 
   @override
@@ -136,6 +161,10 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     double? checkRadius,
     double? iconSm,
     double? pillRadius,
+    double? cardInset,
+    double? sectionGap,
+    double? sectionLabelGap,
+    double? cardGap,
   }) {
     return AppSpacing(
       xs: xs ?? this.xs,
@@ -159,6 +188,10 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
       checkRadius: checkRadius ?? this.checkRadius,
       iconSm: iconSm ?? this.iconSm,
       pillRadius: pillRadius ?? this.pillRadius,
+      cardInset: cardInset ?? this.cardInset,
+      sectionGap: sectionGap ?? this.sectionGap,
+      sectionLabelGap: sectionLabelGap ?? this.sectionLabelGap,
+      cardGap: cardGap ?? this.cardGap,
     );
   }
 
@@ -188,6 +221,10 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
       checkRadius: lerpDouble(checkRadius, other.checkRadius, t),
       iconSm: lerpDouble(iconSm, other.iconSm, t),
       pillRadius: lerpDouble(pillRadius, other.pillRadius, t),
+      cardInset: lerpDouble(cardInset, other.cardInset, t),
+      sectionGap: lerpDouble(sectionGap, other.sectionGap, t),
+      sectionLabelGap: lerpDouble(sectionLabelGap, other.sectionLabelGap, t),
+      cardGap: lerpDouble(cardGap, other.cardGap, t),
     );
   }
 

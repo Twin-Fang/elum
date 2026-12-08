@@ -28,9 +28,6 @@ import '../../subscription/domain/plan_benefit.dart';
 class GuardianMyInfoScreen extends ConsumerWidget {
   const GuardianMyInfoScreen({super.key});
 
-  /// 카드 묶음 사이 간격 (시안 gap 16)
-  static const _groupGap = 16.0;
-
   /// 시안 실측: 제목 줄 왼쪽 24 · 카드 좌우 16 · 제목 줄 > 첫 카드 20
   static const _cardsH = 16.0;
   static const _titleToCards = 20.0;
@@ -53,14 +50,14 @@ class GuardianMyInfoScreen extends ConsumerWidget {
     // 위에서부터 차례로 나타날 묶음 (크레딧이 꺼져 있으면 자리도 간격도 없음 > 카드가 아래 간격을 가짐)
     final sections = <Widget>[
       const MyPlanCard(),
-      SizedBox(height: _groupGap.h),
+      SizedBox(height: context.space.cardGap.h),
       const AiCreditCard(),
       MyInfoNicknameCard(account: account),
       if (profiles != null && profiles.isNotEmpty) ...[
-        SizedBox(height: _groupGap.h),
+        SizedBox(height: context.space.cardGap.h),
         MyInfoElumiGroup(profiles: profiles),
       ],
-      SizedBox(height: _groupGap.h),
+      SizedBox(height: context.space.cardGap.h),
       _buildShortcuts(context, ref),
     ];
 
