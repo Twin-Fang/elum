@@ -21,7 +21,6 @@ material-color  lib/features/guardian/presentation/widgets/card_review_reorder_c
 material-color  lib/features/guardian/presentation/widgets/step_card_viewer.dart  Colors.white
 material-color  lib/shared/example_card_image/example_card_art.dart  Colors.white
 material-color  lib/shared/pictogram/pictogram_art.dart  Colors.white
-radius  lib/features/guardian/presentation/navigation/guardian_side_nav.dart  14
 radius  lib/features/guardian/presentation/widgets/coach_demo_content.dart  6
 radius  lib/features/guardian/presentation/widgets/create_routine_button.dart  2.7
 radius  lib/features/guardian/presentation/widgets/home_coach_mark.dart  34

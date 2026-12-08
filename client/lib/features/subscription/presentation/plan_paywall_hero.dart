@@ -9,6 +9,7 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/text/keep_words.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../../core/theme/app_spacing.dart';
 
 /// 요금제 화면 머리 (#1189 시안 A): 민트 빛 > PRO 배지 > 제목 > 설명 > Free 카드 → Pro 카드
 ///
@@ -121,7 +122,7 @@ class _CompareCard extends StatelessWidget {
 
   /// 안쪽 10 · 카드 모서리 20 · 그림 자리 모서리 16 · 그림 > 이름 8 · 이름 > 설명 2
   static const _cardPadding = 10.0;
-  static const _cardRadius = 20.0;
+  static const _cardRadius = AppSpacing.standardCardRadius;
   static const _pictureRadius = 16.0;
   static const _pictureToTitle = 8.0;
   static const _titleToTag = 2.0;

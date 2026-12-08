@@ -22,8 +22,8 @@ class ConsentAllAgreeButton extends StatelessWidget {
     required this.onTap,
   });
 
-  /// Figma 실측 — 344×68 r20. 최소 높이: 큰 글자에서 문구가 두 줄이 되면 늘어남 (#1535)
-  static const height = 68.0;
+  /// 주 버튼과 같은 66 알약. 최소 높이: 큰 글자에서 문구가 두 줄이 되면 늘어남 (#1535)
+  static const height = 66.0;
 
   /// 큰 글자에서 늘어날 때 문구 위아래 여백
   static const _verticalPadding = 12.0;
@@ -62,7 +62,7 @@ class ConsentAllAgreeButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: _verticalPadding.h),
         decoration: BoxDecoration(
           color: checked ? point : Colors.transparent,
-          borderRadius: BorderRadius.circular(space.cardRadius.r),
+          borderRadius: BorderRadius.circular(space.buttonRadius),
           border: Border.all(
             color: checked ? point : idle,
             width: space.selectedBorderWidth,

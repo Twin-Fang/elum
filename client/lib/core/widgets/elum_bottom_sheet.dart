@@ -5,6 +5,7 @@ import '../layout/layout_context_ext.dart';
 import '../theme/app_motion.dart';
 import '../theme/theme_context_ext.dart';
 import 'elum_overlay_transition.dart';
+import '../theme/app_spacing.dart';
 
 /// 바닥에서 올라오는 시트를 연다.
 ///
@@ -186,7 +187,7 @@ class ElumSheetSurface extends StatelessWidget {
   final Duration? animationDuration;
   final Curve animationCurve;
 
-  static const radius = 20.0;
+  static const radius = AppSpacing.standardSheetRadius;
   static const defaultHandleTop = 14.0;
 
   @override

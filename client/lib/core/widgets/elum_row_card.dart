@@ -6,9 +6,6 @@ import '../layout/app_text_scale.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 
-/// 칩 모양: 알약 (카드 편집 칩과 같은 시안 모서리 100)
-const _chipPillRadius = 100.0;
-
 /// 줄 카드 바탕: 흰 판 · 1px 테두리 · 모서리 20 (시트 입력칸과 같은 모양). 녹음 칸 · 보호자 홈 안내 카드가 함께 씀
 /// 높이는 [minHeight] 부터 글 높이만큼 자람 (글자 배율이 커져도 넘치지 않게)
 class ElumRowCardFrame extends StatelessWidget {
@@ -26,7 +23,7 @@ class ElumRowCardFrame extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
       decoration: BoxDecoration(
         color: colors.surface,
-        borderRadius: BorderRadius.circular(20.r),
+        borderRadius: BorderRadius.circular(context.space.cardRadius.r),
         border: Border.all(color: colors.border),
       ),
       // 낭독기가 카드 내용이 바뀔 때마다 바로 읽는다
@@ -134,10 +131,11 @@ class ElumRowCardChip extends StatelessWidget {
         child: Align(
           widthFactor: 1,
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+            constraints: BoxConstraints(minHeight: context.space.chipH.h),
+            padding: EdgeInsets.symmetric(horizontal: context.space.chipPaddingH.w, vertical: 4.h),
             decoration: BoxDecoration(
               color: colors.editChipBg,
-              borderRadius: BorderRadius.circular(_chipPillRadius),
+              borderRadius: BorderRadius.circular(context.space.pillRadius),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

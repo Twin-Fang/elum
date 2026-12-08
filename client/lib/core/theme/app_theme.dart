@@ -61,7 +61,7 @@ abstract final class AppTheme {
         actionOverflowThreshold: 0.4,
         insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppSpacing.standardCardRadius),
         ),
         // 떠 있는 판의 옅은 그림자 (팝업 `4 4 6` 5% 에 가장 가까운 Material 높이)
         elevation: 2,

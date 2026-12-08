@@ -127,7 +127,7 @@ class TalkDetailViewToggle extends StatelessWidget {
   }
 }
 
-/// 화면 아래 고정 `⬇ 일과로 가져오기` (360×66, 반지름 18, 시안 1813:7658 · 하단 고정 #1301)
+/// 화면 아래 고정 `⬇ 일과로 가져오기` (360×66, 알약, 시안 1813:7658 · 하단 고정 #1301)
 /// 이미 가져온 글은 `✓ 일과관리에 넣었어요` (다시 누르면 시트가 "하나 더 생겨요"를 알린 뒤 넣는다)
 class TalkDetailImportButton extends StatelessWidget {
   const TalkDetailImportButton({
@@ -198,11 +198,9 @@ class TalkHelpfulButton extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onPressed;
 
-  /// 시안: 아이콘 20, 좌우 16 · 위아래 10, 높이 40 알약(모서리 20), 아이콘 > 글자 4
+  /// 아이콘 20, 칩 높이 36 알약, 아이콘 > 글자 4
   static const _iconSize = 20.0;
-  static const _paddingH = 16.0;
-  static const _paddingV = 10.0;
-  static const _radius = 20.0;
+  static const _paddingV = 8.0;
   static const _iconToLabel = 4.0;
 
   @override
@@ -216,18 +214,19 @@ class TalkHelpfulButton extends StatelessWidget {
         // 켜고 끌 때 가벼운 진동 (보호자 화면 누름 진동)
         onTap: withTapHaptic(onPressed),
         child: Container(
+          constraints: BoxConstraints(minHeight: space.chipH.h),
           padding: EdgeInsets.symmetric(
-            horizontal: _paddingH.w,
+            horizontal: space.chipPaddingH.w,
             vertical: _paddingV.h,
           ),
           decoration: BoxDecoration(
             color: isSelected ? colors.goalSelectedFill : colors.editChipBg,
-            borderRadius: BorderRadius.circular(_radius.r),
+            borderRadius: BorderRadius.circular(space.pillRadius),
           ),
           // 테두리는 위에 그려 켜고 꺼도 칩 크기 그대로 (아래 줄이 밀리지 않게)
           foregroundDecoration: isSelected
               ? BoxDecoration(
-                  borderRadius: BorderRadius.circular(_radius.r),
+                  borderRadius: BorderRadius.circular(space.pillRadius),
                   border: Border.all(
                     color: colors.checkDone,
                     width: space.borderWidth,

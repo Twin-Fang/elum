@@ -5,12 +5,12 @@ import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
 import 'elum_spinner.dart';
 
-/// 버튼 높이 2가지: 하단 CTA 66 · 카드 안 48 (보조 버튼과 같은 높이, #1435)
+/// 버튼 높이 2가지: 하단 주 버튼 66 · 카드 안 52 (보조 버튼과 같은 높이). 모서리는 알약
 enum ElumButtonSize { regular, small }
 
 /// 하단 CTA 버튼. Figma 컴포넌트셋 `일반 버튼`(187:299)에 대응한다.
 ///
-/// 360×66 / radius 18 / 텍스트 22·w800.
+/// 360×66 / 알약 / 텍스트 22·w800.
 /// `onPressed`가 null이면 disable variant로 렌더링된다.
 class ElumButton extends StatelessWidget {
   const ElumButton({
@@ -57,7 +57,7 @@ class ElumButton extends StatelessWidget {
   /// 누를 때 가벼운 선택 진동. 이룸이 화면은 끄고 이룸이 진동(`playChildHaptic`)을 따로 울린다
   final bool hasTapHaptic;
 
-  /// 높이: regular 66 (화면 하단) · small 48 (안내 카드 안, 글자 linkLater)
+  /// 높이: regular 66 (화면 하단) · small 52 (안내 카드 안, 글자 linkLater)
   final ElumButtonSize size;
 
   @override
@@ -81,7 +81,7 @@ class ElumButton extends StatelessWidget {
         child: Container(
           width: double.infinity,
           constraints: BoxConstraints(minHeight: _minHeight(context).h),
-          padding: EdgeInsets.symmetric(vertical: space.xs.h),
+          padding: EdgeInsets.symmetric(horizontal: space.md.w, vertical: space.xs.h),
           decoration: BoxDecoration(
             // 보내는 중은 주 버튼 모양 그대로 (꺼짐 판으로 바뀌면 실패한 줄 앎), 꺼짐만 밝은 판
             color:
@@ -153,9 +153,9 @@ class ElumButton extends StatelessWidget {
   static const _labelToCaption = 2.0;
   static const _captionOpacity = 0.7;
 
-  /// regular 66 · small 48 (= xl + md, ElumSecondaryButton 과 같음)
+  /// regular 66 · small 52 (ElumSecondaryButton 과 같음)
   double _minHeight(BuildContext context) {
     final space = context.space;
-    return size == ElumButtonSize.small ? space.xl + space.md : space.buttonH;
+    return size == ElumButtonSize.small ? space.mediumButtonH : space.buttonH;
   }
 }

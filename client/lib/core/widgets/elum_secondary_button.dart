@@ -21,7 +21,7 @@ class ElumSecondaryButton extends StatelessWidget {
   /// null 이면 꺼진 버튼 (글자만 흐리게, 눌림 반응 없음)
   final VoidCallback? onTap;
 
-  /// true: 글자 폭 + 옆 여백 (빈 화면 · 오류 줄 · 암호 아래처럼 흐르는 내용 안)
+  /// true: 글자 폭 + 옆 여백, 높이 44 (빈 화면 · 오류 줄 · 암호 아래처럼 흐르는 내용 안)
   final bool isCompact;
 
   /// 글자 앞 작은 그림 (예시 일과 열기의 겹친 카드)
@@ -44,7 +44,7 @@ class ElumSecondaryButton extends StatelessWidget {
       ),
     );
 
-    // 높이 48 = xl + md (주 버튼 66 보다 낮게 · 큰 글자면 늘어남)
+    // 높이: 폭 가득 52 · 흐르는 글 안 44 (큰 글자면 늘어남)
     // 낭독기: 버튼 역할 · 누를 수 있는지 (ElumButton 과 같음)
     return Semantics(
       container: true,
@@ -55,8 +55,8 @@ class ElumSecondaryButton extends StatelessWidget {
         hasTapHaptic: hasTapHaptic,
         child: Container(
           width: isCompact ? null : double.infinity,
-          constraints: BoxConstraints(minHeight: (space.xl + space.md).h),
-          padding: EdgeInsets.symmetric(horizontal: space.lg.w, vertical: space.xs.h),
+          constraints: BoxConstraints(minHeight: (isCompact ? space.inlineButtonH : space.mediumButtonH).h),
+          padding: EdgeInsets.symmetric(horizontal: (isCompact ? space.md : space.lg).w, vertical: space.xs.h),
           decoration: BoxDecoration(
             color: colors.buttonNeutral,
             borderRadius: BorderRadius.circular(space.buttonRadius.r),

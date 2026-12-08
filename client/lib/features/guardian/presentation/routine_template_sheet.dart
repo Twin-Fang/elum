@@ -9,6 +9,7 @@ import '../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../core/widgets/elum_sheet_frame.dart';
 import '../domain/routine_template.dart';
 import '../domain/routine_template_catalog.dart';
+import '../../../core/theme/app_spacing.dart';
 
 /// 예시 일과 시트 (#777): 카테고리 고르기 > 예시 고르기 > 고른 예시를 돌려준다
 ///
@@ -125,7 +126,7 @@ class _TemplateRow extends StatelessWidget {
   static const _paddingHorizontal = 18.0;
   static const _paddingVertical = 12.0;
   static const _iconToText = 12.0;
-  static const _radius = 20.0;
+  static const _radius = AppSpacing.standardCardRadius;
 
   @override
   Widget build(BuildContext context) {

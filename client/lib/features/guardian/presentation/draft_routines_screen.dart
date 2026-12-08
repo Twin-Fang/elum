@@ -339,7 +339,7 @@ class _DraftTile extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                 decoration: BoxDecoration(
                   color: colors.surface,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(context.space.pillRadius),
                 ),
                 child: Text(
                   context.l10n.draftRoutinesResume,

@@ -5,10 +5,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_reveal.dart';
-import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
@@ -18,6 +16,7 @@ import '../../../core/widgets/show_failure.dart';
 import '../application/talk_blocks_controller.dart';
 import '../domain/talk_block_entry.dart';
 import '../domain/talk_screen_codes.dart';
+import '../../../core/widgets/elum_inline_button.dart';
 
 /// 숨긴 보호자 목록 (내 정보 > 숨긴 보호자): 닉네임 + "다시 보기"로 숨김 풀기
 /// 상태: 받는 중 / 0건 / 실패(다시 하기 + 에러 코드) / 목록
@@ -153,44 +152,10 @@ class _UnblockButton extends StatelessWidget {
   final String nickname;
   final VoidCallback onTap;
 
-  static const _padH = AppSpacing.standardCardInset;
-  static const _padV = 10.0;
-  static const _radius = 8.0;
-
-  /// 손가락이 닿는 최소 높이 (보이는 버튼보다 크게)
-  static const _minTouchHeight = 44.0;
-
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final label = context.l10n.talkUnblockAction;
-    return AppPressable(
-      onTap: onTap,
-      // 닉네임과 합쳐지지 않는 버튼 노드 (줄마다 어느 보호자인지 구분)
-      semanticLabel: '$nickname $label',
-      child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: _minTouchHeight.h),
-        child: Center(
-          widthFactor: 1,
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: _padH.w,
-              vertical: _padV.h,
-            ),
-            decoration: BoxDecoration(
-              color: colors.surface,
-              borderRadius: BorderRadius.circular(_radius.r),
-            ),
-            child: Text(
-              label,
-              maxLines: 1,
-              style: context.typo.peopleRenameLabel.copyWith(
-                color: colors.peopleTextPrimary,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    // 낭독: 줄마다 어느 보호자인지 구분
+    return ElumInlineButton(label: label, semanticLabel: '$nickname $label', onTap: onTap);
   }
 }

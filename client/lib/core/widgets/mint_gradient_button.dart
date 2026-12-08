@@ -19,8 +19,7 @@ class MintGradientButton extends StatelessWidget {
   /// 진행 중: 글자 대신 스피너, 누르지 못함
   final bool isLoading;
 
-  /// 최소 높이 52 · 그림자 아래 8 · 번짐 20
-  static const _minHeight = 52.0;
+  /// 그림자 아래 8 · 번짐 20
   static const _shadowOffsetY = 8.0;
   static const _shadowBlur = 20.0;
   static const _spinnerSize = 24.0;
@@ -37,7 +36,7 @@ class MintGradientButton extends StatelessWidget {
         onTap: isLoading ? null : onTap,
         child: Container(
           width: double.infinity,
-          constraints: BoxConstraints(minHeight: _minHeight.h),
+          constraints: BoxConstraints(minHeight: space.mediumButtonH.h),
           padding: EdgeInsets.symmetric(horizontal: space.md.w, vertical: space.xs.h),
           alignment: Alignment.center,
           decoration: BoxDecoration(

@@ -34,8 +34,7 @@ class ElumChoiceChip extends StatelessWidget {
   /// 글자 뒤 PRO 배지 (Free 에게 잠긴 값: 카드 저장 디자인 칩 등)
   final bool shouldShowProBadge;
 
-  static const _paddingH = 16.0;
-  static const _paddingV = 10.0;
+  static const _paddingV = 4.0;
 
   @override
   Widget build(BuildContext context) {
@@ -59,16 +58,16 @@ class ElumChoiceChip extends StatelessWidget {
           duration: AppMotion.fast,
           curve: AppMotion.standard,
           width: isExpanded ? double.infinity : null,
+          constraints: BoxConstraints(minHeight: context.space.chipH.h),
           padding: EdgeInsets.symmetric(
-            horizontal: _paddingH.w,
+            horizontal: context.space.chipPaddingH.w,
             vertical: _paddingV.h,
           ),
-          alignment: isExpanded ? Alignment.center : null,
           decoration: BoxDecoration(
             color: isSelected ? colors.textPrimary : colors.editChipBg,
-            borderRadius: BorderRadius.circular(context.space.cardRadius.r),
+            borderRadius: BorderRadius.circular(context.space.pillRadius),
           ),
-          child: text,
+          child: Center(widthFactor: isExpanded ? null : 1, heightFactor: 1, child: text),
         ),
       ),
     );

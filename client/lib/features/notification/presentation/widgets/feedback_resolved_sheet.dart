@@ -9,6 +9,7 @@ import '../../../../core/layout/window_size_class.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_guide_panel.dart';
 import '../../domain/app_notification.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 의견 처리 알림을 누르면: 그림 > 제목 > 고마움 한 줄 > 내가 보낸 의견 칸 > 확인
 /// 폰은 아래 시트, 태블릿은 가운데 창. 의견이 지워졌으면 의견 칸 없이 보임
@@ -59,7 +60,7 @@ class _SentFeedbackQuote extends StatelessWidget {
   final DateTime? sentAt;
 
   /// 칸 모서리 16 · 머리글 > 본문 6 · 본문 최대 높이 (넘으면 스크롤)
-  static const _radius = 16.0;
+  static const _radius = AppSpacing.standardInnerRadius;
   static const _labelToBodyGap = 6.0;
   static const _bodyMaxHeight = 160.0;
 

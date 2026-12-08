@@ -10,6 +10,7 @@ import '../../../../shared/models/action_card.dart';
 import '../../domain/talk_preview.dart';
 import 'talk_page_heading.dart';
 import 'talk_share_step_card.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 사진 고르기 (시안 1877:10456): 보호자 사진 카드마다 웜그레이 판 > 카드 > `흐리게 | 그대로` (기본 그대로)
 /// 2열 격자, 고르면 카드 그림이 바로 흐려진다
@@ -103,7 +104,7 @@ class _PhotoChoicePanel extends StatelessWidget {
   /// null 이면 잠긴다 (올리는 중)
   final ValueChanged<bool>? onChoose;
 
-  static const _panelRadius = 16.0;
+  static const _panelRadius = AppSpacing.standardInnerRadius;
   static const _panelInset = 8.0;
   static const _cardToButtons = 8.0;
   static const _buttonGap = 4.0;
@@ -170,7 +171,6 @@ class _BlurChoiceButton extends StatelessWidget {
   final bool isSelected;
   final VoidCallback? onTap;
 
-  static const _radius = 8.0;
   static const _paddingV = 10.0;
 
   @override
@@ -192,7 +192,7 @@ class _BlurChoiceButton extends StatelessWidget {
             color: isSelected
                 ? colors.talkBlurChoiceSelectedFill
                 : colors.talkBlurChoiceFill,
-            borderRadius: BorderRadius.circular(_radius.r),
+            borderRadius: BorderRadius.circular(context.space.pillRadius),
           ),
           child: Text(
             label,

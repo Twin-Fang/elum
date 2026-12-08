@@ -7,6 +7,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/pro_badge.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 도구 버튼 3~4개 — `순서 바꾸기` · `카드 고치기` · `카드 추가` (시안 1173:5574) · `예약` (#1439, 보일 때만)
 ///
@@ -30,7 +31,7 @@ class CardReviewToolRow extends StatelessWidget {
   final CardReviewToolSize size;
 
   /// 도구 버튼 모서리 반지름 (코치마크 구멍도 같은 값)
-  static const buttonRadius = 18.0;
+  static const buttonRadius = AppSpacing.standardInnerRadius;
 
   /// 줄 폭 (시안 110 × 3 + 8 × 2) · 버튼 사이
   static const rowWidth = 346.0;

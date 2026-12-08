@@ -7,6 +7,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pop_in.dart';
 import '../../../member/application/elumi_streak_providers.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 이룸이 홈 연속 기록 판: 큰 불꽃 + `N일 이어서 했어요` + 작은 불꽃 줄 (하루에 하나, 최대 7개)
 /// 별은 모은 별(별 배지·누적 별 화면)만 뜻하므로 날 수에는 불꽃을 씀
@@ -27,7 +28,7 @@ class ChildStreakRow extends ConsumerWidget {
   static const _padding = 16.0;
   static const _flameToText = 12.0;
   static const _textToDays = 8.0;
-  static const _radius = 20.0;
+  static const _radius = AppSpacing.standardCardRadius;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

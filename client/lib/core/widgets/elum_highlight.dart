@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../theme/app_colors.dart';
 import '../theme/theme_context_ext.dart';
 import 'kept_text.dart';
+import '../../core/theme/app_spacing.dart';
 
 /// 하이라이트 띠 색 2가지: 민트 (좋은 소식·다음 할 일) · 피치 (살짝 주의·권유)
 enum ElumHighlightTone { mint, peach }
@@ -26,7 +27,7 @@ class ElumHighlight extends StatelessWidget {
   static const _iconSize = 32.0;
   static const _horizontalPadding = 14.0;
   static const _verticalPadding = 10.0;
-  static const _radius = 16.0;
+  static const _radius = AppSpacing.standardInnerRadius;
   static const _iconToText = 10.0;
 
   Color _fillOf(AppColors colors) => switch (tone) {
