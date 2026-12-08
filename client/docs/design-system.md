@@ -446,7 +446,8 @@ placeholder  #DADADA "이름을 입력해주세요" (중앙 정렬, x=90)
 
 | 부품 | 모양 | 토큰 |
 | --- | --- | --- |
-| `ElumInfoCard` | 3D 그림(왼쪽 56 · 위 96) + 굵은 제목 + 회색 한 줄 + (선택) 민트 행동 알약 · 닫기 x. 흰 판 · 모서리 20 · 옅은 그림자 · 눌림(카드 0.985) | `infoCardShadow` · `infoHighlightMint*` |
+| `ElumInfoCard` | 3D 그림(왼쪽 56 · 위 96) + 굵은 제목 + 회색 한 줄 + (선택) 민트 행동 알약 · 닫기 x. 흰 판 · 1px 테두리 · 모서리 20 · 그림자 없음(홈 안내 카드와 같은 한 겹 판) · 눌림(카드 0.985) | `surface` · `border` · `infoHighlightMint*` |
+| `ElumCloseButton` | 닫기 x 공통: 보이는 x 12 · 누르는 자리 44 · 눌림 햅틱. 홈 안내 카드 둘 · 이야기 공유 링크 줄이 씀 (`icon_close.svg` 는 40 칸에 x 가 20 이라 칸 24 = x 12) | `closeIcon` (#74757D) |
 | `ElumHighlight` | 연한 민트/피치 띠 + 3D 아이콘 32 + 한 줄. 모서리 16 | `infoHighlightMintFill` · `infoHighlightPeachFill` |
 | `ElumEmptyState` | 빈 상태 · 실패 · 오프라인 공통 (#1408). 3D 그림(화면 160 · 칸 안 96, 톡 튐) + 제목 + (한 줄) + (행동 1개: 화면은 채운 버튼, 칸 안은 보조 버튼) + (에러 코드). `ElumErrorView` 전체 화면도 이것을 씀 | `textPrimary` · `textSecondary` · `promptMuted` |
 

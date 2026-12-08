@@ -13,7 +13,7 @@ import '../../../../shared/models/routine.dart';
 import 'grey_tile_shell.dart';
 import 'routine_loading_tile.dart';
 import 'routine_tile_gap.dart';
-import 'empty_past_label.dart';
+import 'empty_tile_label.dart';
 import 'routine_summary_tile.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../application/guardian_home_controller.dart';
@@ -128,7 +128,9 @@ class _PastRoutineSectionState extends ConsumerState<PastRoutineSection> {
       }
       return async.isLoading
           ? const RoutineLoadingTile()
-          : const GreyTileShell(child: EmptyPastLabel());
+          : GreyTileShell(
+              child: EmptyTileLabel(message: context.l10n.todayRoutinePastEmpty),
+            );
     }
 
     // 같은 이름이 두 줄 이상이면 그 줄들만 날짜를 붙여 구분 (다시하기 · 같은 일과를 다른 날 보낸 경우)
