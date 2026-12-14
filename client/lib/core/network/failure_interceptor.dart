@@ -22,6 +22,50 @@ import 'app_failure.dart';
 class FailureInterceptor extends Interceptor {
   const FailureInterceptor();
 
+  /// [describeCause] 결과의 최대 글자 수. 넘으면 자르고 `...` 를 붙인다.
+  static const maxCauseChars = 300;
+
+  /// 응답 없이 끝난 실패의 **원래 예외**를 한 줄로 요약한다 (#1232).
+  ///
+  /// 연결 단계에서 끊기면 dio 는 `DioException [unknown]: null` 만 남기고, 이 인터셉터가
+  /// `error` 를 [AppFailure] 로 덮어쓰면 실제로 던져진 예외(예:
+  /// `HttpException: Connection closed before full header was received`)는
+  /// [AppFailure.cause] 안에만 있다가 버려진다. 그래서 판정과 dio 포장을 벗겨 그 예외의
+  /// 종류와 문구를 남긴다.
+  ///
+  /// - 원래 예외가 없으면 `none` (로그 칸이 비지 않게)
+  /// - 줄바꿈·연속 공백은 공백 하나로 바꾸고 [maxCauseChars] 에서 자른다 (로그 한 줄을 깨지 않게)
+  /// - 문구 속 주소의 쿼리는 지운다. `HttpException` 은 `uri = ...` 를 붙이는데, 쿼리에 인증 코드가
+  ///   실릴 수 있다 (`AppLogInterceptor` 가 주소 쿼리를 가리는 것과 같은 이유)
+  static String describeCause(Object? error) {
+    Object? cause = error;
+    // AppFailure > DioException > 실제 예외. 서로를 감싸도 끝없이 돌지 않게 횟수를 둔다.
+    for (var depth = 0; depth < 4; depth++) {
+      if (cause is AppFailure) {
+        cause = cause.cause;
+      } else if (cause is DioException) {
+        cause = cause.error;
+      } else {
+        break;
+      }
+    }
+    if (cause == null) return 'none';
+
+    final type = cause.runtimeType.toString();
+    var text = cause
+        .toString()
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .replaceAllMapped(
+          RegExp(r'(https?://[^\s?#,]+)[?#][^\s,]*'),
+          (m) => '${m[1]}?(query omitted)',
+        )
+        .trim();
+    if (!text.startsWith(type)) text = text.isEmpty ? type : '$type: $text';
+    return text.length > maxCauseChars
+        ? '${text.substring(0, maxCauseChars)}...'
+        : text;
+  }
+
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     // 이미 붙어 있으면 다시 계산하지 않는다 (재시도로 두 번 흐를 수 있다).
@@ -39,6 +83,8 @@ class FailureInterceptor extends Interceptor {
           'code': failure.server!.code.wire,
         'path': err.requestOptions.path,
         'status': err.response?.statusCode,
+        // 응답 없이 끝났으면(연결 단계 실패) 원래 예외를 남긴다. offline 판정만으로는 원인을 못 가린다
+        if (err.response == null) 'cause': describeCause(err.error),
         // 서버가 준 문구는 사용자용이라 로그에 남겨도 안전하다.
         // **본문 전체는 남기지 않는다** — 보호자 입력 원문이 섞일 수 있다.
         if (failure.serverMessage != null) 'message': failure.serverMessage,
