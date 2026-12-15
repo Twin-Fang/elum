@@ -44,7 +44,6 @@ member WithdrawnMemberService -> adreward.AdRewardSessionRepository
 member WithdrawnMemberService -> ai.AiCallLogRepository
 member WithdrawnMemberService -> auth.AuthIdentityRepository
 member WithdrawnMemberService -> auth.RefreshTokenRepository
-member WithdrawnMemberService -> credit.AiCreditAccountRepository
 member WithdrawnMemberService -> license.SubscriptionRepository
 member WithdrawnMemberService -> link.DeviceLinkRepository
 routine AiDailyBudgetGuard -> ai.AiCallLogRepository
