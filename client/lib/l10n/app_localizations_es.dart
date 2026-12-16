@@ -1088,6 +1088,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando se une un tutor nuevo';
 
   @override
+  String get notificationSettingCreditRefilledMonth =>
+      'Cuando se recargan los créditos del mes';
+
+  @override
   String get notificationSettingCreditRefilled =>
       'Cuando se recargan los créditos de la semana';
 
@@ -1156,6 +1160,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => 'Se unió un tutor nuevo';
+
+  @override
+  String get notificationCreditRefilledMonth =>
+      'Se recargaron los créditos del mes';
 
   @override
   String get notificationCreditRefilled =>
@@ -2293,10 +2301,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dibuja imágenes con IA y envía rutinas automáticamente';
 
   @override
-  String get myCreditPackLabelFree => 'Comprar solo créditos';
-
-  @override
-  String get myCreditPackLabelPro => 'Comprar más créditos';
+  String get myCreditPackLabel => 'Paquetes de créditos';
 
   @override
   String get creditGetMore => 'Conseguir más créditos';
@@ -2355,7 +2360,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2381,6 +2386,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditHistoryFree => 'Sin usar créditos';
+
+  @override
+  String get creditHistoryKindMonthlyGrant =>
+      'Recargamos tus créditos de este mes';
 
   @override
   String get creditHistoryKindWeeklyGrant =>
@@ -5185,9 +5194,9 @@ class AppLocalizationsEs extends AppLocalizations {
       credits,
       locale: localeName,
       other:
-          'Ya usaste los $freeCount dibujos gratis de hoy, usa $credits créditos',
+          'Ya usaste los $freeCount dibujos sin créditos de hoy, usa $credits créditos',
       one:
-          'Ya usaste los $freeCount dibujos gratis de hoy, usa $credits crédito',
+          'Ya usaste los $freeCount dibujos sin créditos de hoy, usa $credits crédito',
     );
     return '$_temp0';
   }
@@ -5197,8 +5206,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Con Pro vuelves a dibujar gratis $count veces al día',
-      one: 'Con Pro vuelves a dibujar gratis $count vez al día',
+      other: 'Con Pro vuelves a dibujar sin créditos $count veces al día',
+      one: 'Con Pro vuelves a dibujar sin créditos $count vez al día',
     );
     return '$_temp0';
   }
@@ -5670,8 +5679,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count gratis más hoy',
-      one: '$count gratis más hoy',
+      other: '$count más hoy sin créditos',
+      one: '$count más hoy sin créditos',
     );
     return '$_temp0';
   }
@@ -5692,9 +5701,9 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Con Pro, el texto de las rutinas no tiene límite y vuelves a dibujar gratis $count veces al día',
+          'Con Pro, el texto de las rutinas no tiene límite y vuelves a dibujar sin créditos $count veces al día',
       one:
-          'Con Pro, el texto de las rutinas no tiene límite y vuelves a dibujar gratis $count vez al día',
+          'Con Pro, el texto de las rutinas no tiene límite y vuelves a dibujar sin créditos $count vez al día',
     );
     return '$_temp0';
   }
@@ -5708,8 +5717,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Con Pro vuelves a dibujar gratis $count veces al día',
-      one: 'Con Pro vuelves a dibujar gratis $count vez al día',
+      other: 'Con Pro vuelves a dibujar sin créditos $count veces al día',
+      one: 'Con Pro vuelves a dibujar sin créditos $count vez al día',
     );
     return '$_temp0';
   }
@@ -5719,8 +5728,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count gratis al día',
-      one: '$count gratis al día',
+      other: '$count al día sin créditos',
+      one: '$count al día sin créditos',
     );
     return '$_temp0';
   }
@@ -5730,7 +5739,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return 'Volver a dibujar hoy: $left/$cap gratis';
+    return 'Volver a dibujar hoy: $left/$cap sin créditos';
   }
 
   @override

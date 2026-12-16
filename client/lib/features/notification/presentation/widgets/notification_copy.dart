@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/date_labels.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../credit/domain/credit_period_unit.dart';
 import '../../application/notification_day_grouping.dart';
 import '../../domain/app_notification.dart';
 import '../../domain/notification_type.dart';
 
 /// 알림 한 줄 문구: 종류 + 제목·건수 > 한 문장 (제목을 모르면 제목 없는 문장)
-String notificationHeadline(AppLocalizations l10n, AppNotification notification) {
+String notificationHeadline(AppLocalizations l10n, AppNotification notification, CreditPeriodUnit periodUnit) {
   final title = notification.routineTitle;
   switch (notification.type) {
     case NotificationType.routineCompleted:
@@ -24,7 +25,7 @@ String notificationHeadline(AppLocalizations l10n, AppNotification notification)
     case NotificationType.coGuardianJoined:
       return l10n.notificationCoGuardianJoined;
     case NotificationType.creditRefilled:
-      return l10n.notificationCreditRefilled;
+      return periodUnit.notificationCreditRefilled(l10n);
     case NotificationType.feedbackResolved:
       return l10n.notificationFeedbackResolved;
     case NotificationType.talkPostCommented:

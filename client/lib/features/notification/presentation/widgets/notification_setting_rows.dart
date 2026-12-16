@@ -7,6 +7,8 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../../../core/widgets/settings_switch_tile.dart';
 import '../../../../core/widgets/show_failure.dart';
+import '../../../credit/application/credit_costs.dart';
+import '../../../credit/domain/credit_period_unit.dart';
 import '../../application/notification_settings_controller.dart';
 import '../../domain/notification_settings.dart';
 
@@ -45,19 +47,19 @@ class NotificationSettingRows extends ConsumerWidget {
   ) =>
       SettingsSwitchTile(
         isInCard: true,
-        label: _labelOf(context.l10n, field),
+        label: _labelOf(context.l10n, field, ref.watch(creditPeriodUnitProvider)),
         value: settings.valueOf(field),
         onChanged: (isOn) => _onSettingToggled(context, ref, field, isOn),
       );
 
   /// 스위치 > 줄 이름
-  static String _labelOf(AppLocalizations l10n, NotificationSettingField field) =>
+  static String _labelOf(AppLocalizations l10n, NotificationSettingField field, CreditPeriodUnit periodUnit) =>
       switch (field) {
         NotificationSettingField.all => l10n.notificationSettingAll,
         NotificationSettingField.routineCompleted => l10n.notificationSettingRoutineCompleted,
         NotificationSettingField.routineSent => l10n.notificationSettingRoutineSent,
         NotificationSettingField.coGuardianJoined => l10n.notificationSettingCoGuardianJoined,
-        NotificationSettingField.creditRefilled => l10n.notificationSettingCreditRefilled,
+        NotificationSettingField.creditRefilled => periodUnit.notificationSettingCreditRefilled(l10n),
         NotificationSettingField.feedbackResolved => l10n.notificationSettingFeedbackResolved,
         NotificationSettingField.talkCommented => l10n.notificationSettingTalkCommented,
         NotificationSettingField.talkImported => l10n.notificationSettingTalkImported,

@@ -1862,6 +1862,12 @@ abstract class AppLocalizations {
   /// **'새 보호자가 함께할 때'**
   String get notificationSettingCoGuardianJoined;
 
+  /// notificationSettingCreditRefilled 의 월 단위 크레딧 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 달 크레딧이 채워졌을 때'**
+  String get notificationSettingCreditRefilledMonth;
+
   /// 알림 설정: 크레딧 충전 푸시 스위치
   ///
   /// In ko, this message translates to:
@@ -1957,6 +1963,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'새 보호자가 함께하기 시작했어요'**
   String get notificationCoGuardianJoined;
+
+  /// notificationCreditRefilled 의 월 단위 크레딧 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 달 크레딧이 채워졌어요'**
+  String get notificationCreditRefilledMonth;
 
   /// 알림 줄: 주간 크레딧이 다시 채워짐
   ///
@@ -2627,7 +2639,7 @@ abstract class AppLocalizations {
   /// 회원탈퇴 확인 팝업에 덧붙이는 줄. 남은 크레딧 중 결제로 산 크레딧이 있을 때 (#1303)
   ///
   /// In ko, this message translates to:
-  /// **'남은 크레딧 {count, plural, other{{count}개}}도 사라져요\n산 크레딧 {purchased, plural, other{{purchased}개}}도 들어 있어요'**
+  /// **'남은 크레딧 {count, plural, other{{count}개}}도 사라져요\n구매한 크레딧 {purchased, plural, other{{purchased}개}}도 들어 있어요'**
   String guardianSettingsWithdrawCreditsWithPurchasedNotice(
     int count,
     int purchased,
@@ -3845,10 +3857,10 @@ abstract class AppLocalizations {
   /// **'보너스'**
   String get myCreditKindBonus;
 
-  /// 내 크레딧 종류 이름: 산 크레딧
+  /// 내 크레딧 종류 이름: 구매한 크레딧
   ///
   /// In ko, this message translates to:
-  /// **'산 크레딧'**
+  /// **'구매한 크레딧'**
   String get myCreditKindPurchased;
 
   /// 내 크레딧 구독 카드 위 작은 제목
@@ -3863,17 +3875,11 @@ abstract class AppLocalizations {
   /// **'AI 그림도 그리고 일과도 알아서 보내요'**
   String get myCreditSubscribeBody;
 
-  /// 내 크레딧 꾸러미 구역 제목 (Free: 구독 카드 아래라 크레딧만 사는 것임을 말함)
+  /// 내 크레딧 꾸러미 구역 제목 (creditTopUpPackLink 와 같은 이름)
   ///
   /// In ko, this message translates to:
-  /// **'크레딧만 따로 사기'**
-  String get myCreditPackLabelFree;
-
-  /// 내 크레딧 꾸러미 구역 제목 (Pro)
-  ///
-  /// In ko, this message translates to:
-  /// **'크레딧 더 사기'**
-  String get myCreditPackLabelPro;
+  /// **'크레딧 꾸러미'**
+  String get myCreditPackLabel;
 
   /// 크레딧 부족 팝업 버튼: 내 크레딧 화면의 꾸러미로
   ///
@@ -3944,7 +3950,7 @@ abstract class AppLocalizations {
   /// 사용 내역 줄의 부제: 종류와 시각. 예: 카드 그림 4장・오전 11:23
   ///
   /// In ko, this message translates to:
-  /// **'{kind}・{time}'**
+  /// **'{kind} · {time}'**
   String creditHistoryDetail(String kind, String time);
 
   /// 사용 내역 종류: AI 일과 글 만들기 (사용)
@@ -3976,6 +3982,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'크레딧 없이'**
   String get creditHistoryFree;
+
+  /// creditHistoryKindWeeklyGrant 의 월 단위 크레딧 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 달 크레딧을 채워드렸어요'**
+  String get creditHistoryKindMonthlyGrant;
 
   /// 사용 내역 종류: 주간 지급 (Figma 1589:8444)
   ///
@@ -8414,13 +8426,13 @@ abstract class AppLocalizations {
   /// 다시 그리기 비용 (Pro, 오늘 무료 횟수를 다 씀). freeCount 는 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{credits, plural, other{오늘 무료 {freeCount}번을 다 썼어요, 크레딧 {credits}개를 써요}}'**
+  /// **'{credits, plural, other{오늘 크레딧 없이 그리는 {freeCount}번을 다 썼어요, 크레딧 {credits}개를 써요}}'**
   String cardRegenerateCostProUsedUp(int credits, int freeCount);
 
   /// 다시 그리기 시트 (Free) 사실 한 줄. count 는 서버 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{Pro는 하루 {count}번 무료로 다시 그려요}}'**
+  /// **'{count, plural, other{Pro는 하루 {count}번 크레딧 없이 다시 그려요}}'**
   String cardRegenerateProFact(int count);
 
   /// 카드 추가 시트 버튼 위 비용 한 줄 (AI 그림 방식일 때)
@@ -9128,7 +9140,7 @@ abstract class AppLocalizations {
   /// Pro 다시 그리기 값: 오늘 남은 무료 횟수
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{오늘 {count}번 더 무료}}'**
+  /// **'{count, plural, other{오늘 {count}번 더 크레딧 없이}}'**
   String creditGuideRegenerateFreeToday(int count);
 
   /// 크레딧 안내 설명 줄
@@ -9152,7 +9164,7 @@ abstract class AppLocalizations {
   /// Free 에게 보이는 Pro 사실 한 줄 (비교 문구 금지). count 는 서버 하루 무료 다시 그리기 한도
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{Pro는 일과 글이 제한 없고, 다시 그리기는 하루 {count}번 무료예요}}'**
+  /// **'{count, plural, other{Pro는 일과 글이 제한 없고, 다시 그리기는 하루 {count}번 크레딧 없이 해요}}'**
   String creditGuideProFactBoth(int count);
 
   /// Free 에게 보이는 Pro 사실 한 줄 (글만)
@@ -9164,13 +9176,13 @@ abstract class AppLocalizations {
   /// Free 에게 보이는 Pro 사실 한 줄 (다시 그리기만). count 는 서버 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{Pro는 다시 그리기가 하루 {count}번 무료예요}}'**
+  /// **'{count, plural, other{Pro는 다시 그리기를 하루 {count}번 크레딧 없이 해요}}'**
   String creditGuideProFactRegenerate(int count);
 
   /// Pro 다시 그리기 값: 서버 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{하루 {count}번 무료}}'**
+  /// **'{count, plural, other{하루 {count}번 크레딧 없이}}'**
   String creditGuideRegenerateFreeDaily(int count);
 
   /// 크레딧 안내 창 버튼
@@ -9182,7 +9194,7 @@ abstract class AppLocalizations {
   /// Pro 다시 그리기 칩 (내 크레딧 위 카드). left 는 오늘 남은 횟수, cap 은 서버 하루 한도
   ///
   /// In ko, this message translates to:
-  /// **'다시 그리기 오늘 {left}/{cap}번 무료'**
+  /// **'다시 그리기 오늘 {left}/{cap}번 크레딧 없이'**
   String myCreditFreeRegenerateToday(int left, int cap);
 
   /// 내 크레딧 맨 아래 글자 버튼 (크레딧 안내 창)
