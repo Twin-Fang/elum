@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/batchim.dart';
+import '../../../core/l10n/elumi_care_path.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/widgets/elum_button.dart';
@@ -354,6 +355,8 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // 함께하는 보호자 휴대폰에서 코드를 찾는 길
+    final guidePath = elumiCarePath(context.l10n, context.l10n.guardianSettingsPeople);
     return ElumScaffold(
       onBack: context.popOrHome,
       isBackEnabled: !_sending,
@@ -386,10 +389,10 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
                 // 오류 문구는 에러 코드를 그대로 두려고 어절 줄바꿈을 거치지 않는다
                 description:
                     _error?.message(context.l10n) ??
-                    (_fromLink ? null : context.l10n.inviteEnterDescriptionManual),
-                // 코드를 찾는 길(`설정 → 함께하는 사람`)에 밑줄 (Figma 1532:7114)
+                    (_fromLink ? null : context.l10n.inviteEnterDescriptionManual(guidePath)),
+                // 코드를 찾는 길에 밑줄 (Figma 1532:7114)
                 underlinedInDescription: _error == null && !_fromLink
-                    ? context.l10n.inviteEnterDescriptionPath
+                    ? guidePath
                     : null,
               ),
             ),

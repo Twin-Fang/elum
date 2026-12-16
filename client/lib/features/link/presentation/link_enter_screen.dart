@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/elumi_care_path.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/router/app_router.dart';
@@ -249,6 +250,8 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final error = _error;
+    // 보호자 휴대폰에서 코드를 찾는 길
+    final guidePath = elumiCarePath(l10n, l10n.guardianSettingsLinkConnect);
 
     return ElumScaffold(
       onBack: _back,
@@ -275,9 +278,9 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
               // 안내(시안 문구)의 밑줄 친 부분이 보호자 휴대폰에서 코드를 찾는 길이다.
               description:
                   error?.message(l10n) ??
-                  (_linkLost ? l10n.linkEnterLinkLost : l10n.linkEnterGuide),
+                  (_linkLost ? l10n.linkEnterLinkLost : l10n.linkEnterGuide(guidePath)),
               underlinedInDescription: error == null && !_linkLost
-                  ? l10n.linkEnterGuidePath
+                  ? guidePath
                   : null,
             ),
           ),

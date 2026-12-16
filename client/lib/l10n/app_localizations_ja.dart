@@ -513,7 +513,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinSaveFailedTitle => '設定を保存できませんでした';
 
   @override
-  String get pinSaveFailedFallback => 'しばらくしてから「はじめる」をもう一度タップしてください';
+  String get pinSaveFailedFallback => 'しばらくしてから「次へ」をもう一度タップしてください';
 
   @override
   String get elumiSettingsTitle => '設定';
@@ -647,10 +647,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkEnterTitle => '保護者からもらったコードを\n入力してください';
 
   @override
-  String get linkEnterGuide => '保護者の端末で確認します\nマイ情報 → 歯車 → Elumiの端末を接続する';
-
-  @override
-  String get linkEnterGuidePath => 'マイ情報 → 歯車 → Elumiの端末を接続する';
+  String linkEnterGuide(String path) {
+    return '保護者の端末で確認します\n$path';
+  }
 
   @override
   String get linkEnterLinkLost => '接続が切れました\n保護者から新しい接続コードをもらって入力してください';
@@ -808,7 +807,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inviteCodeTitle => '招待コード';
 
   @override
-  String get inviteCodeShareButton => 'リンクで送る';
+  String get inviteCodeShareButton => 'リンクを共有';
 
   @override
   String get inviteCodeHeaderTitle => '一緒に見守る保護者に\nコードを伝えてください';
@@ -874,11 +873,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inviteEnterTitle => '招待コードを\n入力してください';
 
   @override
-  String get inviteEnterDescriptionManual =>
-      'コードは一緒に見守る保護者の端末の\nマイ情報 → 一緒に見守る人にあります';
-
-  @override
-  String get inviteEnterDescriptionPath => 'マイ情報 → 一緒に見守る人';
+  String inviteEnterDescriptionManual(String path) {
+    return 'コードは一緒に見守る保護者の端末の\n$pathにあります';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => 'リンクで受け取った招待コード';
