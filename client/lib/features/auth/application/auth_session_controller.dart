@@ -22,6 +22,10 @@ class AuthSessionController {
   bool consumeGuardianPinSetupPermit() =>
       _ref.read(authRepositoryProvider).consumeGuardianPinSetupPermit();
 
+  /// 방금 합류한 보호자에게 암호가 없음: 만들 때까지 보호자 화면을 닫고 만들기를 허가
+  void requireGuardianPinSetup() =>
+      _ref.read(authRepositoryProvider).restoreGuardianPinRequirement(lockMissing: true);
+
   /// 암호 만들기 대기를 끈다.
   void finishGuardianPinSetup() =>
       _ref.read(authRepositoryProvider).finishGuardianPinSetup();

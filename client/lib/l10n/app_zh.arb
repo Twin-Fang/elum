@@ -1705,5 +1705,8 @@
   "@pinLockedSentence": {"description": "비밀암호 잠김 팝업 문장. 남은 분", "placeholders": {"minutes": {"type": "int"}}},
   "pinForgotConfirmTitle": "您是监护人吗?",
   "pinForgotConfirmMessage": "重新登录成功后，\n当前密码会被删除并重新设置",
-  "modeSwitchToElumiSettings": "只有监护人可以更改设置"
+  "modeSwitchToElumiSettings": "只有监护人可以更改设置",
+  "modeSwitchNoPinTitle": "还没有密码",
+  "modeSwitchNoPinMessage": "用监护人账号重新登录后\n即可设置",
+  "pinChangeJoinDescription": "这是锁定监护人画面的数字"
 }

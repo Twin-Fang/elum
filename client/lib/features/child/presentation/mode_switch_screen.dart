@@ -8,6 +8,7 @@ import '../../../core/l10n/current_l10n.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
@@ -97,7 +98,7 @@ class _ModeSwitchScreenState extends ConsumerState<ModeSwitchScreen> {
   /// 암호가 없는 휴대폰은 **비교 없이 통과시키지 않는다.** 연결 암호로 붙은 이룸이 휴대폰과
   /// 다시 로그인한 보호자 휴대폰이 실제로 이 상태가 되므로 열어 줄 수 없다.
   ///
-  /// - 보호자 휴대폰: 암호를 새로 만들게 한다. 정한 사람만 아는 값이 생기므로 막은 것이다.
+  /// - 보호자 휴대폰: 보호자 계정으로 다시 로그인한 뒤에만 암호를 만들게 한다.
   /// - 이룸이 휴대폰: 암호를 만들게 하면 이룸이가 직접 정해 들어올 수 있다. 막고
   ///   안내만 보인다.
   Future<void> _guardGuardianEntry() async {
@@ -118,7 +119,26 @@ class _ModeSwitchScreenState extends ConsumerState<ModeSwitchScreen> {
       return;
     }
     // 잠금 부재는 보호자 재로그인으로 처리해 이룸이의 임의 암호 생성을 막는다.
-    context.go(Routes.login);
+    await _askSignInForNewPin();
+  }
+
+  /// 비밀암호가 없는 보호자 휴대폰: 이유 팝업 > 다시 로그인(뒤로가기 있음) 또는 닫고 이룸이 화면
+  Future<void> _askSignInForNewPin() async {
+    final l10n = context.l10n;
+    final isSignInChosen = await showElumDialog<bool>(
+      context: context,
+      title: l10n.modeSwitchNoPinTitle,
+      message: l10n.modeSwitchNoPinMessage,
+      barrierDismissible: false,
+      actions: [
+        ElumDialogAction(label: l10n.commonClose, value: false, tone: ElumDialogTone.neutral),
+        ElumDialogAction(label: l10n.pinForgotRelogin, value: true),
+      ],
+    );
+    if (!mounted) return;
+    if (isSignInChosen == true) await context.push(Routes.loginPinRecovery);
+    // 로그인에 성공하면 화면이 바뀌어 여기 오지 않음. 뒤로 오면 이룸이 화면으로
+    if (mounted) context.popOrHome();
   }
 
   @override

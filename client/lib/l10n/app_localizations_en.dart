@@ -6321,4 +6321,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeSwitchToElumiSettings => 'Only a guardian can change settings';
+
+  @override
+  String get modeSwitchNoPinTitle => 'No passcode yet';
+
+  @override
+  String get modeSwitchNoPinMessage =>
+      'Sign in again with the guardian account\nto create one';
+
+  @override
+  String get pinChangeJoinDescription =>
+      'This number locks the guardian screen';
 }

@@ -251,6 +251,10 @@ abstract final class Routes {
   static const elumiDisconnectGuardianCheck = '$modeSwitch?to=disconnectDevice';
   static const createRoutineGuardianCheck = '$modeSwitch?to=createRoutine';
 
+  /// 초대 코드로 합류한 직후의 비밀암호 만들기 (만든 뒤 온보딩 다음 자리로 이어짐)
+  static const guardianPinFromJoinValue = 'join';
+  static const guardianPinCreateAfterJoin = '$guardianPinChange?from=$guardianPinFromJoinValue';
+
   /// 이룸이 기기 설정을 열기 전 보호자 확인 (#1632)
   static const elumiSettingsGuardianCheck = '$modeSwitch?to=elumiSettings';
 

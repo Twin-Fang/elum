@@ -6000,4 +6000,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get modeSwitchToElumiSettings => '設定は保護者だけが変更できます';
+
+  @override
+  String get modeSwitchNoPinTitle => '暗証番号がまだありません';
+
+  @override
+  String get modeSwitchNoPinMessage => '保護者のアカウントでもう一度ログインすると\n作れます';
+
+  @override
+  String get pinChangeJoinDescription => '保護者の画面をロックする番号です';
 }

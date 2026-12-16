@@ -1714,5 +1714,8 @@
   "@pinLockedSentence": {"description": "비밀암호 잠김 팝업 문장. 남은 분", "placeholders": {"minutes": {"type": "int"}}},
   "pinForgotConfirmTitle": "Are you the guardian?",
   "pinForgotConfirmMessage": "After you sign in again,\nthe current passcode is removed and you set a new one",
-  "modeSwitchToElumiSettings": "Only a guardian can change settings"
+  "modeSwitchToElumiSettings": "Only a guardian can change settings",
+  "modeSwitchNoPinTitle": "No passcode yet",
+  "modeSwitchNoPinMessage": "Sign in again with the guardian account\nto create one",
+  "pinChangeJoinDescription": "This number locks the guardian screen"
 }
