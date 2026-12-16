@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_motion.dart';
+import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_bottom_sheet.dart';
-import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../../shared/models/routine.dart';
 import '../../child/application/child_routine_notifier.dart';
@@ -38,7 +38,7 @@ class GuardianHomeDetailPane extends ConsumerWidget {
     );
   }
 
-  /// 칸 내용 4가지: 상세 / 오늘 일과 받는 중 / 받기 실패(코드, 다시 시도) / 0건(일과 관리로 가기)
+  /// 칸 내용 4가지: 상세 / 오늘 일과 받는 중 / 받기 실패(코드, 다시 시도) / 0건(안내 한 줄)
   Widget _buildContent(BuildContext context, WidgetRef ref) {
     final routine = this.routine;
     if (routine == null) {
@@ -57,14 +57,13 @@ class GuardianHomeDetailPane extends ConsumerWidget {
         );
       }
       if (todayRoutines.isLoading) return const ElumStateBody.loading(key: ValueKey('detail-pane-loading'));
+      // 빈 상태 그림·버튼은 왼쪽 목록에 있음 > 여기는 안내 한 줄만
       return Center(
         key: const ValueKey('detail-pane-empty'),
-        child: ElumEmptyState(
-          size: ElumEmptyStateSize.inline,
-          illustrationAsset: AppAssets.emptyStateNoRoutines,
-          title: l10n.guardianHomeDetailEmptyTitle,
-          actionLabel: l10n.weeklyReportGoToManage,
-          onAction: () => context.go(Routes.guardianManage),
+        child: KeptText(
+          l10n.guardianHomeDetailNoRoutine,
+          style: context.typo.creditBody.copyWith(color: context.colors.textSecondary),
+          textAlign: TextAlign.center,
         ),
       );
     }

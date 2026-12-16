@@ -6168,6 +6168,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine =>
+      'Send a routine to see its cards here';
+
+  @override
   String get guardianHomeDetailEmptyTitle =>
       'Tap a routine to see its cards here';
 

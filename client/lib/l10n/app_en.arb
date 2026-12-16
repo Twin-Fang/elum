@@ -1666,6 +1666,7 @@
   "guardianSettingsGuides": "Caregiver guides",
   "guardianHomeElumiTodayProgress": "Elumi today {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "Elumi finished {done} of {total} routines today. Tap to go to Elumi mode",
+  "guardianHomeDetailNoRoutine": "Send a routine to see its cards here",
   "guardianHomeDetailEmptyTitle": "Tap a routine to see its cards here",
   "cardReviewSaveWithSchedule": "Sends every {summary} once saved",
   "guardianSettingsDeviceElumiScreenHeader": "Elumi screen on this device",

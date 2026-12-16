@@ -14,10 +14,7 @@ import '../../application/home_next_step.dart';
 /// 「다음에 할 일」 카드 한 장 (홈 맨 위, 안내 카드보다 먼저): 3D 그림 + 제목 + 한 줄 + 행동 1개 (+ 보조 1개 · 닫기 x)
 /// 단계가 바뀌면 새 카드가 떠오름. none 이면 자리 없음. 판매·광고 없음
 class HomeNextStepCard extends ConsumerWidget {
-  const HomeNextStepCard({super.key, required this.onCreateRoutine, required this.bottomGap});
-
-  /// 첫 일과 만들기 (홈 만들기 버튼과 같은 크레딧 확인)
-  final Future<void> Function() onCreateRoutine;
+  const HomeNextStepCard({super.key, required this.bottomGap});
 
   /// 카드 아래 간격 (카드가 보일 때만)
   final double bottomGap;
@@ -65,8 +62,9 @@ class HomeNextStepCard extends ConsumerWidget {
         illustrationAsset: AppAssets.celebrationFirstRoutine,
         title: l10n.homeNextStepMakeTitle,
         body: l10n.homeNextStepMakeBody,
-        actionLabel: l10n.homeNextStepMakeAction,
-        onAction: onCreateRoutine,
+        // 만들기 버튼은 홈 위쪽 하나만 (#1636)
+        actionLabel: null,
+        onAction: null,
         secondary: null,
       ),
       HomeNextStep.sendFirstRoutine => (
@@ -124,7 +122,7 @@ typedef _NextStepContent = ({
   String illustrationAsset,
   String title,
   String? body,
-  String actionLabel,
-  VoidCallback onAction,
+  String? actionLabel,
+  VoidCallback? onAction,
   ({String label, VoidCallback onTap})? secondary,
 });

@@ -6286,6 +6286,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine =>
+      'Envía una rutina para ver aquí sus tarjetas';
+
+  @override
   String get guardianHomeDetailEmptyTitle =>
       'Toca una rutina para ver aquí sus tarjetas';
 

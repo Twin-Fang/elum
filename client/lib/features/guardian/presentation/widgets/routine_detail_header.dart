@@ -81,7 +81,7 @@ class RoutineDetailHeader extends StatelessWidget {
       //
       // 위는 **12**다. 16 으로 두어 손잡이가 시안보다 4 내려가 있었다.
       // 아래 제목까지의 간격에서 그 4 를 되돌려 주므로 목록은 제자리다.
-      padding: EdgeInsets.fromLTRB(24.w, 12.h, 24.w, 8.h),
+      padding: EdgeInsets.fromLTRB(24.w, ElumSheetSurface.defaultHandleTop.h, 24.w, 8.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

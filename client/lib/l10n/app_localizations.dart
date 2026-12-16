@@ -10061,6 +10061,12 @@ abstract class AppLocalizations {
   /// **'이룸이가 오늘 일과 {total}개 중 {done}개를 마쳤어요. 누르면 지금 할 일과를 자세히 봐요'**
   String guardianHomeElumiTodayProgressSemantics(int done, int total);
 
+  /// 가로 태블릿 홈 오른쪽 상세 칸: 오늘 일과가 없을 때 안내 한 줄 (#1636)
+  ///
+  /// In ko, this message translates to:
+  /// **'일과를 보내면 여기에서 카드를 볼 수 있어요'**
+  String get guardianHomeDetailNoRoutine;
+
   /// 가로 태블릿 홈 오른쪽 상세 칸: 고른 일과가 없을 때 (#1455)
   ///
   /// In ko, this message translates to:

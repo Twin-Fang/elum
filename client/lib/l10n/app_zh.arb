@@ -1647,6 +1647,7 @@
   "guardianSettingsGuides": "看护者指南",
   "guardianHomeElumiTodayProgress": "Elumi 今天 {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "今天完成了{total}个日程中的{done}个。点击去Elumi模式",
+  "guardianHomeDetailNoRoutine": "发送日程后，即可在这里查看卡片",
   "guardianHomeDetailEmptyTitle": "点击日程即可在这里查看卡片",
   "routineSentViewOnElumiScreen": "在Elumi画面查看",
   "homeNextStepFirstTryTitle": "一起试试第一张卡片吗？",
