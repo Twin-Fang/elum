@@ -6007,4 +6007,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => '나중에 넣어도 돼요';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return '비밀암호를 5번 틀려서 잠겼어요\n$minutes분 뒤에 다시 해 주세요';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => '보호자가 맞나요?';
+
+  @override
+  String get pinForgotConfirmMessage => '다시 로그인에 성공하면\n지금 비밀암호가 지워지고 새로 만들어요';
+
+  @override
+  String get modeSwitchToElumiSettings => '설정은 보호자만 바꿀 수 있어요';
 }

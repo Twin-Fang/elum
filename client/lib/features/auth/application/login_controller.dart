@@ -25,8 +25,8 @@ class LoginController {
   /// 마지막으로 로그인한 제공자 이름.
   String? lastLoginProviderName() => _ref.read(localStorageProvider).lastLoginProvider;
 
-  Future<AuthResult> signIn(OAuthProvider provider) =>
-      _ref.read(authRepositoryProvider).signInWith(provider);
+  Future<AuthResult> signIn(OAuthProvider provider, {bool isPinRecovery = false}) =>
+      _ref.read(authRepositoryProvider).signInWith(provider, isPinRecovery: isPinRecovery);
 
   /// 로그인 성공 뒤: 이전 계정 메모리 상태 버리기 > 새 계정으로 푸시 토큰 다시 등록
   ///

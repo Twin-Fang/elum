@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'features/child/application/mode_switch_controller.dart';
 import 'features/ads/data/ad_consent.dart';
 import 'core/app_status/app_status_gate.dart';
 import 'core/app_status/app_status_repository.dart';
@@ -62,6 +63,8 @@ class _ElumAppState extends ConsumerState<ElumApp> {
     hasToken: () => ref.read(authRepositoryProvider).hasSession,
     requiresGuardianPinSetup: () =>
         ref.read(authRepositoryProvider).guardianPinSetupPending,
+    // 이룸이 화면으로 넘겨 둔 보호자 휴대폰 > 비밀암호 전에는 보호자 화면 잠금 (#1632)
+    isHandedToElumi: () => ref.read(localStorageProvider).resumeOnElumiScreen,
     // 이룸이 휴대폰은 로그인이 아니라 연결로 붙는다
     isElumiDevice: () => ref.read(localStorageProvider).isElumiDevice,
     // 역할을 고르기 전에는 보호자·이룸이 어느 쪽 화면도 열지 않는다
@@ -243,6 +246,8 @@ class _ElumAppState extends ConsumerState<ElumApp> {
         markCardChecked: (routine, card) =>
             ref.read(childRoutineProvider.notifier).markCheckedFromWidget(routine: routine, card: card),
         startRoutineCreation: _startRoutineCreationFromWidget,
+        isHandedToElumi: () => ref.read(localStorageProvider).resumeOnElumiScreen,
+        unlockGuardian: () => ref.read(modeSwitchControllerProvider).unlockGuardian(),
       );
       // 위젯에서 체크해 둔 카드 > 진행 기록 (이룸이 기기, #1465 2단계)
       _widgetCheckProcessor = WidgetCheckProcessor(

@@ -17,4 +17,8 @@ class ModeSwitchController {
 
   Future<bool> verifyPin(String entered) =>
       _ref.read(localStorageProvider).verifyPin(entered);
+
+  /// 비밀암호를 맞힌 뒤 보호자 화면 잠금 풀기 (이동보다 먼저, #1632)
+  Future<void> unlockGuardian() =>
+      _ref.read(localStorageProvider).setResumeOnElumiScreen(false);
 }

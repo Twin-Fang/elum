@@ -40,6 +40,9 @@ String? resolveRedirect(
 
   /// 방금 인증한 보호자가 이 휴대폰 잠금을 아직 만들지 않았는가.
   bool requiresGuardianPinSetup = false,
+
+  /// 보호자 휴대폰을 이룸이 화면으로 넘겨 둔 상태인가. 비밀암호를 맞히면 풀림 (#1632)
+  bool isHandedToElumi = false,
 }) {
   // 잠금을 만들기 전에는 보호자 화면이 열리지 않는다 — 암호 만들기만 통과시킨다.
   if (requiresGuardianPinSetup &&
@@ -63,6 +66,17 @@ String? resolveRedirect(
   // 이룸이 휴대폰 토큰은 서버도 403 으로 막으므로 열어 봐야 실패 화면만 본다.
   if (isElumiDevice && _guardianOnlyPaths.any(path.startsWith)) {
     return hasSession ? Routes.child : Routes.login;
+  }
+
+  // 이룸이에게 넘겨 둔 휴대폰: 들어온 길(위젯·잠금화면·알림·링크)과 상관없이 보호자 화면 대신 이룸이 홈 (#1632)
+  // 암호 만들기가 먼저인 경우 제외 (위 규칙과 서로 되돌리는 것 방지)
+  if (isHandedToElumi &&
+      hasSession &&
+      !requiresGuardianPinSetup &&
+      (path == Routes.guardian ||
+          path.startsWith('${Routes.guardian}/') ||
+          _guardianOnlyPaths.any(path.startsWith))) {
+    return Routes.child;
   }
 
   // 가입 절차도 로그인이 있어야 한다. 계정이 없으면 동의를 기록할 곳도,

@@ -6306,4 +6306,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => 'You can add it later';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return 'Locked after 5 wrong passcodes\nTry again in $minutes min';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => 'Are you the guardian?';
+
+  @override
+  String get pinForgotConfirmMessage =>
+      'After you sign in again,\nthe current passcode is removed and you set a new one';
+
+  @override
+  String get modeSwitchToElumiSettings => 'Only a guardian can change settings';
 }

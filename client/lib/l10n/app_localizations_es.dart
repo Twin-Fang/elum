@@ -6426,4 +6426,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => 'Puedes añadirla después';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return 'Bloqueado tras 5 códigos incorrectos\nInténtalo de nuevo en $minutes min';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => '¿Eres la persona cuidadora?';
+
+  @override
+  String get pinForgotConfirmMessage =>
+      'Al volver a iniciar sesión,\nel código actual se borra y creas uno nuevo';
+
+  @override
+  String get modeSwitchToElumiSettings =>
+      'Solo la persona cuidadora puede cambiar los ajustes';
 }

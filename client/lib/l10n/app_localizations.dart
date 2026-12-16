@@ -3737,7 +3737,7 @@ abstract class AppLocalizations {
   /// **'보호자 계정으로 다시 로그인하면\n새 비밀암호를 정할 수 있어요'**
   String get pinForgotMessage;
 
-  /// 비밀암호를 잊었을 때 팝업의 주 버튼. 이 기기에서 로그아웃하고 로그인 화면으로 간다
+  /// 비밀암호를 잊었을 때 팝업의 주 버튼. 로그아웃하지 않고 로그인 화면을 연다 (성공해야 암호를 지움)
   ///
   /// In ko, this message translates to:
   /// **'다시 로그인'**
@@ -10312,6 +10312,30 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'나중에 넣어도 돼요'**
   String get cardAddPictureLaterNote;
+
+  /// 비밀암호 잠김 팝업 문장. 남은 분
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀암호를 5번 틀려서 잠겼어요\n{minutes}분 뒤에 다시 해 주세요'**
+  String pinLockedSentence(int minutes);
+
+  /// 비밀암호 찾기 두 번째 확인 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'보호자가 맞나요?'**
+  String get pinForgotConfirmTitle;
+
+  /// 비밀암호 찾기 두 번째 확인 팝업 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 로그인에 성공하면\n지금 비밀암호가 지워지고 새로 만들어요'**
+  String get pinForgotConfirmMessage;
+
+  /// 이룸이 기기 설정 전 암호 화면 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'설정은 보호자만 바꿀 수 있어요'**
+  String get modeSwitchToElumiSettings;
 }
 
 class _AppLocalizationsDelegate

@@ -1700,5 +1700,10 @@
   "cardAddPicturePhoto": "放入照片",
   "cardAddPictureLater": "以后再说",
   "cardAddPicturePhotoNote": "添加后可以选择照片",
-  "cardAddPictureLaterNote": "以后再放也可以"
+  "cardAddPictureLaterNote": "以后再放也可以",
+  "pinLockedSentence": "密码输错5次，已锁定\n请{minutes}分钟后再试",
+  "@pinLockedSentence": {"description": "비밀암호 잠김 팝업 문장. 남은 분", "placeholders": {"minutes": {"type": "int"}}},
+  "pinForgotConfirmTitle": "您是监护人吗?",
+  "pinForgotConfirmMessage": "重新登录成功后，\n当前密码会被删除并重新设置",
+  "modeSwitchToElumiSettings": "只有监护人可以更改设置"
 }

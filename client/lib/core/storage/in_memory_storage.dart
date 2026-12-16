@@ -205,6 +205,9 @@ class InMemoryStorage implements LocalStorage {
   Future<bool> verifyPin(String pin) async => await hasPin() && _pin == pin;
 
   @override
+  Future<void> clearPin() async => _pin = null;
+
+  @override
   String? get accessToken => _accessToken;
 
   @override

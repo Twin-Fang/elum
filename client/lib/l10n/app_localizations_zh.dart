@@ -5961,4 +5961,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => '以后再放也可以';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return '密码输错5次，已锁定\n请$minutes分钟后再试';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => '您是监护人吗?';
+
+  @override
+  String get pinForgotConfirmMessage => '重新登录成功后，\n当前密码会被删除并重新设置';
+
+  @override
+  String get modeSwitchToElumiSettings => '只有监护人可以更改设置';
 }
