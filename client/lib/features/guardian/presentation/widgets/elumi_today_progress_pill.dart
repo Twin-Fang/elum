@@ -62,7 +62,7 @@ class ElumiTodayProgressPill extends ConsumerWidget {
                 width: _checkIconSize.w,
                 height: _checkIconSize.w,
                 colorFilter: ColorFilter.mode(
-                  isAllFinished ? colors.surface : colors.routineRingProgress,
+                  isAllFinished ? colors.textPrimary : colors.routineRingProgress,
                   BlendMode.srcIn,
                 ),
               ),
@@ -74,7 +74,7 @@ class ElumiTodayProgressPill extends ConsumerWidget {
                 ),
                 maxLines: 1,
                 style: context.typo.creditBody.copyWith(
-                  color: isAllFinished ? colors.surface : colors.textPrimary,
+                  color: colors.textPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               ),

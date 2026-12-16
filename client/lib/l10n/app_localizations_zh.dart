@@ -511,7 +511,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinSaveFailedTitle => '没能保存设置';
 
   @override
-  String get pinSaveFailedFallback => '请稍后再点一次开始';
+  String get pinSaveFailedFallback => '请稍后再点一次下一步';
 
   @override
   String get elumiSettingsTitle => '设置';
@@ -645,10 +645,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkEnterTitle => '请输入从监护人\n那里拿到的连接码';
 
   @override
-  String get linkEnterGuide => '请在监护人设备上查看\n我的信息 → 齿轮 → 连接Elumi的设备';
-
-  @override
-  String get linkEnterGuidePath => '我的信息 → 齿轮 → 连接Elumi的设备';
+  String linkEnterGuide(String path) {
+    return '请在监护人设备上查看\n$path';
+  }
 
   @override
   String get linkEnterLinkLost => '连接已断开\n请向监护人领取新的连接码并输入';
@@ -806,7 +805,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inviteCodeTitle => '邀请码';
 
   @override
-  String get inviteCodeShareButton => '用链接发送';
+  String get inviteCodeShareButton => '分享链接';
 
   @override
   String get inviteCodeHeaderTitle => '请把邀请码告诉\n要一起照顾的监护人';
@@ -871,10 +870,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inviteEnterTitle => '请输入\n邀请码';
 
   @override
-  String get inviteEnterDescriptionManual => '邀请码在一起照顾的监护人设备的\n我的信息 → 一起照顾的人 里';
-
-  @override
-  String get inviteEnterDescriptionPath => '我的信息 → 一起照顾的人';
+  String inviteEnterDescriptionManual(String path) {
+    return '邀请码在一起照顾的监护人设备的\n$path 里';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => '通过链接收到的邀请码';
@@ -1014,6 +1012,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationSettingCoGuardianJoined => '有新监护人加入时';
 
   @override
+  String get notificationSettingCreditRefilledMonth => '本月积分补满时';
+
+  @override
   String get notificationSettingCreditRefilled => '本周积分补满时';
 
   @override
@@ -1066,6 +1067,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => '有新监护人开始一起照顾了';
+
+  @override
+  String get notificationCreditRefilledMonth => '本月积分已补满';
 
   @override
   String get notificationCreditRefilled => '本周积分已补满';
@@ -2123,10 +2127,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myCreditSubscribeBody => '可以画AI图片，日常也会自动发送';
 
   @override
-  String get myCreditPackLabelFree => '单独购买积分';
-
-  @override
-  String get myCreditPackLabelPro => '再买一些积分';
+  String get myCreditPackLabel => '积分礼包';
 
   @override
   String get creditGetMore => '获取更多积分';
@@ -2181,7 +2182,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2200,6 +2201,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creditHistoryFree => '不用积分';
+
+  @override
+  String get creditHistoryKindMonthlyGrant => '本月积分已补满';
 
   @override
   String get creditHistoryKindWeeklyGrant => '本周积分已补满';
@@ -4821,7 +4825,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '今天的$freeCount次免费已用完，将使用$credits个积分',
+      other: '今天$freeCount次不用积分的机会已用完，将使用$credits个积分',
     );
     return '$_temp0';
   }
@@ -4831,7 +4835,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro每天可免费重新画$count次',
+      other: 'Pro每天可不用积分重新画$count次',
     );
     return '$_temp0';
   }
@@ -5269,7 +5273,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '今天还可免费$count次',
+      other: '今天还可不用积分$count次',
     );
     return '$_temp0';
   }
@@ -5288,7 +5292,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro的日常文字不限，重新画每天免费$count次',
+      other: 'Pro的日常文字不限，重新画每天$count次不用积分',
     );
     return '$_temp0';
   }
@@ -5301,7 +5305,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro重新画每天免费$count次',
+      other: 'Pro重新画每天$count次不用积分',
     );
     return '$_temp0';
   }
@@ -5311,7 +5315,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '每天免费$count次',
+      other: '每天$count次不用积分',
     );
     return '$_temp0';
   }
@@ -5321,7 +5325,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return '今天重新画免费 $left/$cap次';
+    return '今天重新画不用积分 $left/$cap次';
   }
 
   @override
@@ -5835,6 +5839,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine => '发送日程后，即可在这里查看卡片';
+
+  @override
   String get guardianHomeDetailEmptyTitle => '点击日程即可在这里查看卡片';
 
   @override
@@ -5961,4 +5968,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => '以后再放也可以';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return '密码输错5次，已锁定\n请$minutes分钟后再试';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => '您是监护人吗?';
+
+  @override
+  String get pinForgotConfirmMessage => '重新登录成功后，\n当前密码会被删除并重新设置';
+
+  @override
+  String get modeSwitchToElumiSettings => '只有监护人可以更改设置';
+
+  @override
+  String get modeSwitchNoPinTitle => '还没有密码';
+
+  @override
+  String get modeSwitchNoPinMessage => '用监护人账号重新登录后\n即可设置';
+
+  @override
+  String get pinChangeJoinDescription => '这是锁定监护人画面的数字';
 }

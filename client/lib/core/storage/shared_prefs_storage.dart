@@ -55,6 +55,9 @@ class SharedPrefsStorage extends SharedPrefsAccess
   Future<bool> verifyPin(String pin) => _guardianLock.verifyPin(pin);
 
   @override
+  Future<void> clearPin() => _guardianLock.clear();
+
+  @override
   Future<void> clearChildProfile() async {
     for (final key in [
       StorageKeys.childNickname,

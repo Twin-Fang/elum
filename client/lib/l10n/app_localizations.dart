@@ -950,10 +950,10 @@ abstract class AppLocalizations {
   /// **'설정을 저장하지 못했어요'**
   String get pinSaveFailedTitle;
 
-  /// 온보딩 저장 실패 시 서버가 문구를 못 줄 때의 기본 안내 (화면에 남아 시작하기로 다시 보냄)
+  /// 온보딩 저장 실패 시 서버가 문구를 못 줄 때의 기본 안내 (화면에 남아 다음으로 다시 보냄)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 시작하기를 다시 눌러 주세요'**
+  /// **'잠시 후 다음을 다시 눌러 주세요'**
   String get pinSaveFailedFallback;
 
   /// 이룸이 기기 설정 페이지 제목
@@ -1196,17 +1196,11 @@ abstract class AppLocalizations {
   /// **'보호자에게서 받은 코드를\n입력해 주세요'**
   String get linkEnterTitle;
 
-  /// 이룸이 기기의 코드 입력 안내. linkEnterGuidePath 를 문장 안에 그대로 포함해야 밑줄이 그려진다
+  /// 이룸이 기기의 코드 입력 안내. path 는 보호자 기기에서 가는 길(elumiCarePath), 화면이 밑줄을 그음
   ///
   /// In ko, this message translates to:
-  /// **'보호자 기기에서 확인해요\n내 정보 → 톱니바퀴 → 이룸이 기기 연결하기'**
-  String get linkEnterGuide;
-
-  /// linkEnterGuide 안에서 밑줄을 그을 부분. 안내문에 똑같이 들어 있어야 한다
-  ///
-  /// In ko, this message translates to:
-  /// **'내 정보 → 톱니바퀴 → 이룸이 기기 연결하기'**
-  String get linkEnterGuidePath;
+  /// **'보호자 기기에서 확인해요\n{path}'**
+  String linkEnterGuide(String path);
 
   /// 연결이 밖에서 끊겨 코드 입력 화면으로 돌아왔을 때 설명(다음 행동 포함)
   ///
@@ -1487,7 +1481,7 @@ abstract class AppLocalizations {
   /// 초대 링크를 공유 시트로 보내는 하단 버튼
   ///
   /// In ko, this message translates to:
-  /// **'링크로 보내기'**
+  /// **'링크 공유하기'**
   String get inviteCodeShareButton;
 
   /// 초대 코드 화면의 머리 제목
@@ -1610,17 +1604,11 @@ abstract class AppLocalizations {
   /// **'초대 코드를\n입력해 주세요'**
   String get inviteEnterTitle;
 
-  /// 직접 입력할 때의 설명(코드를 받는 길)
+  /// 직접 입력할 때의 설명. path 는 코드를 받는 길(elumiCarePath), 화면이 밑줄을 그음
   ///
   /// In ko, this message translates to:
-  /// **'코드는 함께하는 보호자 기기의\n내 정보 → 함께하는 사람에 있어요'**
-  String get inviteEnterDescriptionManual;
-
-  /// 직접 입력 설명(inviteEnterDescriptionManual) 안에서 밑줄을 긋는 길 안내. 설명 문구에 그대로 들어 있어야 함
-  ///
-  /// In ko, this message translates to:
-  /// **'내 정보 → 함께하는 사람'**
-  String get inviteEnterDescriptionPath;
+  /// **'코드는 함께하는 보호자 기기의\n{path}에 있어요'**
+  String inviteEnterDescriptionManual(String path);
 
   /// 화면 낭독기가 읽는 여섯 칸의 이름(링크로 받았을 때)
   ///
@@ -1874,6 +1862,12 @@ abstract class AppLocalizations {
   /// **'새 보호자가 함께할 때'**
   String get notificationSettingCoGuardianJoined;
 
+  /// notificationSettingCreditRefilled 의 월 단위 크레딧 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 달 크레딧이 채워졌을 때'**
+  String get notificationSettingCreditRefilledMonth;
+
   /// 알림 설정: 크레딧 충전 푸시 스위치
   ///
   /// In ko, this message translates to:
@@ -1969,6 +1963,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'새 보호자가 함께하기 시작했어요'**
   String get notificationCoGuardianJoined;
+
+  /// notificationCreditRefilled 의 월 단위 크레딧 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 달 크레딧이 채워졌어요'**
+  String get notificationCreditRefilledMonth;
 
   /// 알림 줄: 주간 크레딧이 다시 채워짐
   ///
@@ -2639,7 +2639,7 @@ abstract class AppLocalizations {
   /// 회원탈퇴 확인 팝업에 덧붙이는 줄. 남은 크레딧 중 결제로 산 크레딧이 있을 때 (#1303)
   ///
   /// In ko, this message translates to:
-  /// **'남은 크레딧 {count, plural, other{{count}개}}도 사라져요\n산 크레딧 {purchased, plural, other{{purchased}개}}도 들어 있어요'**
+  /// **'남은 크레딧 {count, plural, other{{count}개}}도 사라져요\n구매한 크레딧 {purchased, plural, other{{purchased}개}}도 들어 있어요'**
   String guardianSettingsWithdrawCreditsWithPurchasedNotice(
     int count,
     int purchased,
@@ -3737,7 +3737,7 @@ abstract class AppLocalizations {
   /// **'보호자 계정으로 다시 로그인하면\n새 비밀암호를 정할 수 있어요'**
   String get pinForgotMessage;
 
-  /// 비밀암호를 잊었을 때 팝업의 주 버튼. 이 기기에서 로그아웃하고 로그인 화면으로 간다
+  /// 비밀암호를 잊었을 때 팝업의 주 버튼. 로그아웃하지 않고 로그인 화면을 연다 (성공해야 암호를 지움)
   ///
   /// In ko, this message translates to:
   /// **'다시 로그인'**
@@ -3857,10 +3857,10 @@ abstract class AppLocalizations {
   /// **'보너스'**
   String get myCreditKindBonus;
 
-  /// 내 크레딧 종류 이름: 산 크레딧
+  /// 내 크레딧 종류 이름: 구매한 크레딧
   ///
   /// In ko, this message translates to:
-  /// **'산 크레딧'**
+  /// **'구매한 크레딧'**
   String get myCreditKindPurchased;
 
   /// 내 크레딧 구독 카드 위 작은 제목
@@ -3875,17 +3875,11 @@ abstract class AppLocalizations {
   /// **'AI 그림도 그리고 일과도 알아서 보내요'**
   String get myCreditSubscribeBody;
 
-  /// 내 크레딧 꾸러미 구역 제목 (Free: 구독 카드 아래라 크레딧만 사는 것임을 말함)
+  /// 내 크레딧 꾸러미 구역 제목 (creditTopUpPackLink 와 같은 이름)
   ///
   /// In ko, this message translates to:
-  /// **'크레딧만 따로 사기'**
-  String get myCreditPackLabelFree;
-
-  /// 내 크레딧 꾸러미 구역 제목 (Pro)
-  ///
-  /// In ko, this message translates to:
-  /// **'크레딧 더 사기'**
-  String get myCreditPackLabelPro;
+  /// **'크레딧 꾸러미'**
+  String get myCreditPackLabel;
 
   /// 크레딧 부족 팝업 버튼: 내 크레딧 화면의 꾸러미로
   ///
@@ -3956,7 +3950,7 @@ abstract class AppLocalizations {
   /// 사용 내역 줄의 부제: 종류와 시각. 예: 카드 그림 4장・오전 11:23
   ///
   /// In ko, this message translates to:
-  /// **'{kind}・{time}'**
+  /// **'{kind} · {time}'**
   String creditHistoryDetail(String kind, String time);
 
   /// 사용 내역 종류: AI 일과 글 만들기 (사용)
@@ -3988,6 +3982,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'크레딧 없이'**
   String get creditHistoryFree;
+
+  /// creditHistoryKindWeeklyGrant 의 월 단위 크레딧 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 달 크레딧을 채워드렸어요'**
+  String get creditHistoryKindMonthlyGrant;
 
   /// 사용 내역 종류: 주간 지급 (Figma 1589:8444)
   ///
@@ -8426,13 +8426,13 @@ abstract class AppLocalizations {
   /// 다시 그리기 비용 (Pro, 오늘 무료 횟수를 다 씀). freeCount 는 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{credits, plural, other{오늘 무료 {freeCount}번을 다 썼어요, 크레딧 {credits}개를 써요}}'**
+  /// **'{credits, plural, other{오늘 크레딧 없이 그리는 {freeCount}번을 다 썼어요, 크레딧 {credits}개를 써요}}'**
   String cardRegenerateCostProUsedUp(int credits, int freeCount);
 
   /// 다시 그리기 시트 (Free) 사실 한 줄. count 는 서버 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{Pro는 하루 {count}번 무료로 다시 그려요}}'**
+  /// **'{count, plural, other{Pro는 하루 {count}번 크레딧 없이 다시 그려요}}'**
   String cardRegenerateProFact(int count);
 
   /// 카드 추가 시트 버튼 위 비용 한 줄 (AI 그림 방식일 때)
@@ -9140,7 +9140,7 @@ abstract class AppLocalizations {
   /// Pro 다시 그리기 값: 오늘 남은 무료 횟수
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{오늘 {count}번 더 무료}}'**
+  /// **'{count, plural, other{오늘 {count}번 더 크레딧 없이}}'**
   String creditGuideRegenerateFreeToday(int count);
 
   /// 크레딧 안내 설명 줄
@@ -9164,7 +9164,7 @@ abstract class AppLocalizations {
   /// Free 에게 보이는 Pro 사실 한 줄 (비교 문구 금지). count 는 서버 하루 무료 다시 그리기 한도
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{Pro는 일과 글이 제한 없고, 다시 그리기는 하루 {count}번 무료예요}}'**
+  /// **'{count, plural, other{Pro는 일과 글이 제한 없고, 다시 그리기는 하루 {count}번 크레딧 없이 해요}}'**
   String creditGuideProFactBoth(int count);
 
   /// Free 에게 보이는 Pro 사실 한 줄 (글만)
@@ -9176,13 +9176,13 @@ abstract class AppLocalizations {
   /// Free 에게 보이는 Pro 사실 한 줄 (다시 그리기만). count 는 서버 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{Pro는 다시 그리기가 하루 {count}번 무료예요}}'**
+  /// **'{count, plural, other{Pro는 다시 그리기를 하루 {count}번 크레딧 없이 해요}}'**
   String creditGuideProFactRegenerate(int count);
 
   /// Pro 다시 그리기 값: 서버 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{count, plural, other{하루 {count}번 무료}}'**
+  /// **'{count, plural, other{하루 {count}번 크레딧 없이}}'**
   String creditGuideRegenerateFreeDaily(int count);
 
   /// 크레딧 안내 창 버튼
@@ -9194,7 +9194,7 @@ abstract class AppLocalizations {
   /// Pro 다시 그리기 칩 (내 크레딧 위 카드). left 는 오늘 남은 횟수, cap 은 서버 하루 한도
   ///
   /// In ko, this message translates to:
-  /// **'다시 그리기 오늘 {left}/{cap}번 무료'**
+  /// **'다시 그리기 오늘 {left}/{cap}번 크레딧 없이'**
   String myCreditFreeRegenerateToday(int left, int cap);
 
   /// 내 크레딧 맨 아래 글자 버튼 (크레딧 안내 창)
@@ -10073,6 +10073,12 @@ abstract class AppLocalizations {
   /// **'이룸이가 오늘 일과 {total}개 중 {done}개를 마쳤어요. 누르면 지금 할 일과를 자세히 봐요'**
   String guardianHomeElumiTodayProgressSemantics(int done, int total);
 
+  /// 가로 태블릿 홈 오른쪽 상세 칸: 오늘 일과가 없을 때 안내 한 줄 (#1636)
+  ///
+  /// In ko, this message translates to:
+  /// **'일과를 보내면 여기에서 카드를 볼 수 있어요'**
+  String get guardianHomeDetailNoRoutine;
+
   /// 가로 태블릿 홈 오른쪽 상세 칸: 고른 일과가 없을 때 (#1455)
   ///
   /// In ko, this message translates to:
@@ -10312,6 +10318,48 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'나중에 넣어도 돼요'**
   String get cardAddPictureLaterNote;
+
+  /// 비밀암호 잠김 팝업 문장. 남은 분
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀암호를 5번 틀려서 잠겼어요\n{minutes}분 뒤에 다시 해 주세요'**
+  String pinLockedSentence(int minutes);
+
+  /// 비밀암호 찾기 두 번째 확인 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'보호자가 맞나요?'**
+  String get pinForgotConfirmTitle;
+
+  /// 비밀암호 찾기 두 번째 확인 팝업 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 로그인에 성공하면\n지금 비밀암호가 지워지고 새로 만들어요'**
+  String get pinForgotConfirmMessage;
+
+  /// 이룸이 기기 설정 전 암호 화면 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'설정은 보호자만 바꿀 수 있어요'**
+  String get modeSwitchToElumiSettings;
+
+  /// 암호가 없는 보호자 휴대폰에서 배지를 눌렀을 때 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀암호가 아직 없어요'**
+  String get modeSwitchNoPinTitle;
+
+  /// 위 팝업 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'보호자 계정으로 다시 로그인하면\n만들 수 있어요'**
+  String get modeSwitchNoPinMessage;
+
+  /// 초대 합류 직후 비밀암호 만들기 화면의 설명 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'보호자 화면을 잠그는 번호예요'**
+  String get pinChangeJoinDescription;
 }
 
 class _AppLocalizationsDelegate

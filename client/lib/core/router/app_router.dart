@@ -68,6 +68,7 @@ GoRouter createRouter({
   bool Function()? isElumiDevice,
   bool Function()? hasRole,
   bool Function()? requiresGuardianPinSetup,
+  bool Function()? isHandedToElumi,
   void Function(InviteLink link)? onInviteLink,
   void Function(InviteLink link)? onLinkCodeLink,
   void Function(TalkPostLink link)? onTalkPostLink,
@@ -121,6 +122,7 @@ GoRouter createRouter({
         hasRole: hasRole?.call() ?? true,
         modeSwitchTo: state.uri.queryParameters['to'],
         requiresGuardianPinSetup: requiresGuardianPinSetup?.call() ?? false,
+        isHandedToElumi: isHandedToElumi?.call() ?? false,
       );
     },
     routes: [

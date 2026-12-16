@@ -40,7 +40,21 @@ String? resolveRedirect(
 
   /// 방금 인증한 보호자가 이 휴대폰 잠금을 아직 만들지 않았는가.
   bool requiresGuardianPinSetup = false,
+
+  /// 보호자 휴대폰을 이룸이 화면으로 넘겨 둔 상태인가. 비밀암호를 맞히면 풀림 (#1632)
+  bool isHandedToElumi = false,
 }) {
+  // 이룸이에게 넘겨 둔 휴대폰: 들어온 길(위젯·잠금화면·알림·링크)과 상관없이 보호자 화면 대신 이룸이 홈 (#1632)
+  // 암호 만들기 규칙보다 먼저 — 암호가 없어도 이룸이에게 만들기 화면이 뜨면 안 됨 (#1633)
+  // 보호자는 배지 > 다시 로그인으로 넘겨 둔 상태를 풀고 만듦
+  if (isHandedToElumi &&
+      hasSession &&
+      (path == Routes.guardian ||
+          path.startsWith('${Routes.guardian}/') ||
+          _guardianOnlyPaths.any(path.startsWith))) {
+    return Routes.child;
+  }
+
   // 잠금을 만들기 전에는 보호자 화면이 열리지 않는다 — 암호 만들기만 통과시킨다.
   if (requiresGuardianPinSetup &&
       hasSession &&

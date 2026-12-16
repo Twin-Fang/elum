@@ -31,7 +31,7 @@ StreamSubscription<String>? startLockScreenRouteOpener({
 
 /// 홈 화면 위젯에서 누른 경로 > 앱 화면 (잠금화면과 같은 경로 값, #1465)
 /// `check:<일과>:<카드>`(마지막 카드 "다 했어요"): 그 카드를 체크하고 일과 카드 화면을 엶 > 앱의 칭찬 흐름
-/// `create`(빠른 만들기): 보호자 기기면 일과 만들기 시작
+/// `create`(빠른 만들기): 보호자 기기면 일과 만들기 시작. 이룸이 화면으로 넘겨 둔 상태면 비밀암호 먼저
 StreamSubscription<String>? startHomeWidgetRouteOpener({
   required HomeWidgetBridge bridge,
   required GoRouter router,
@@ -39,6 +39,8 @@ StreamSubscription<String>? startHomeWidgetRouteOpener({
   required Future<List<Routine>> Function() loadTodayRoutines,
   required bool Function(Routine routine, ActionCard card) markCardChecked,
   required Future<void> Function() startRoutineCreation,
+  required bool Function() isHandedToElumi,
+  required Future<void> Function() unlockGuardian,
 }) {
   if (!bridge.isSupported) return null;
   return _startRouteOpener(
@@ -50,6 +52,8 @@ StreamSubscription<String>? startHomeWidgetRouteOpener({
     loadTodayRoutines: loadTodayRoutines,
     markCardChecked: markCardChecked,
     startRoutineCreation: startRoutineCreation,
+    isHandedToElumi: isHandedToElumi,
+    unlockGuardian: unlockGuardian,
   );
 }
 
@@ -63,6 +67,8 @@ StreamSubscription<String> _startRouteOpener({
   required Future<List<Routine>> Function() loadTodayRoutines,
   bool Function(Routine routine, ActionCard card)? markCardChecked,
   Future<void> Function()? startRoutineCreation,
+  bool Function()? isHandedToElumi,
+  Future<void> Function()? unlockGuardian,
 }) {
   void open(String route) {
     AppLogger.info('[$source] open route : $route');
@@ -80,8 +86,7 @@ StreamSubscription<String> _startRouteOpener({
     }
     if (route == LockScreenRoutes.create && !isElumiDevice() && startRoutineCreation != null) {
       // 홈의 [새 일과 만들기] 와 같은 길 (크레딧 확인 > 흐름 초기화 > 입력 화면)
-      router.go(Routes.guardian);
-      _openWhenHomeReady(router, () => unawaited(startRoutineCreation()));
+      unawaited(_startCreationAsGuardian(router, isHandedToElumi, unlockGuardian, startRoutineCreation));
       return;
     }
     if (route == LockScreenRoutes.home || route == LockScreenRoutes.create) {
@@ -95,6 +100,24 @@ StreamSubscription<String> _startRouteOpener({
     }),
   );
   return openedRoutes.listen(open);
+}
+
+/// 위젯 「새 일과」: (넘겨 둔 휴대폰이면 비밀암호 먼저) > 보호자 홈 > 일과 만들기
+Future<void> _startCreationAsGuardian(
+  GoRouter router,
+  bool Function()? isHandedToElumi,
+  Future<void> Function()? unlockGuardian,
+  Future<void> Function() startRoutineCreation,
+) async {
+  if (isHandedToElumi?.call() ?? false) {
+    final isConfirmed = await router.push<bool>(Routes.createRoutineGuardianCheck);
+    // 닫거나 틀린 채 돌아감: 이룸이 화면에 머묾
+    if (isConfirmed != true) return;
+    // 확인 화면이 닫히며 이룸이 화면으로 다시 기록됨 > 이동 직전에 한 번 더 풂
+    await unlockGuardian?.call();
+  }
+  router.go(Routes.guardian);
+  _openWhenHomeReady(router, () => unawaited(startRoutineCreation()));
 }
 
 /// 오늘 일과에서 찾아 카드 화면 열기 (못 받거나 없으면 이룸이 홈에 머묾)

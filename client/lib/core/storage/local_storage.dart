@@ -111,6 +111,9 @@ abstract interface class LocalStorage {
   Future<bool> hasPin();
   Future<bool> verifyPin(String pin);
 
+  /// 이 휴대폰의 비밀암호를 지움 (잊었을 때 다시 로그인이 성공한 뒤)
+  Future<void> clearPin();
+
   // --- 인증 ---
   // Figma에 로그인 화면이 없어 아이 이름을 아이디로 쓴다.
   // 자격증명은 nickname + 고정 비밀번호에서 나오므로 따로 보관하지 않는다.

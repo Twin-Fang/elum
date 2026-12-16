@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/date_labels.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
-import '../../../core/theme/routine_row_layout.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_label_chip.dart';
 import '../../../core/widgets/elum_scaffold.dart';
@@ -24,7 +27,7 @@ import '../../subscription/domain/plan_benefit.dart';
 
 /// 주간 계획 (#782): 월 ~ 일 요일마다 반복 일과를 시각 순으로. 누르면 그 일과의 반복 시트
 ///
-/// 상태: 불러오는 중 / 실패(다시 하기 + 코드) / 예약 0건(글만 든 웜그레이 줄) / 요일 묶음.
+/// 상태: 불러오는 중 / 실패(다시 하기 + 코드) / 예약 0건(빈 상태 + 일과 관리로 가기) / 요일 묶음.
 /// 위에는 이룸이 기기 알림 상태와 Pro 끝남 멈춤 안내를 한 줄씩 (해당할 때만)
 /// Free · 판매 중 · 예약 0건이면 Pro 미리 보기 (견본 주간 계획) (멈춘 예약이 있으면 실제 계획을 보임)
 class WeeklyPlanScreen extends ConsumerWidget {
@@ -35,8 +38,9 @@ class WeeklyPlanScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final planAsync = ref.watch(routineSchedulePlanProvider);
+    final libraryAsync = ref.watch(routineLibraryProvider);
     final routineById = {
-      for (final routine in ref.watch(routineLibraryProvider).value ?? const <Routine>[])
+      for (final routine in libraryAsync.value ?? const <Routine>[])
         routine.id: routine,
     };
 
@@ -54,6 +58,18 @@ class WeeklyPlanScreen extends ConsumerWidget {
             ),
           ],
         ),
+      // 예약은 있는데 일과 목록이 아직 없음: 빈 요일 대신 실패·로딩
+      AsyncValue(:final value?) when value.schedules.isNotEmpty && !libraryAsync.hasValue =>
+        libraryAsync.hasError
+            ? ElumStateBody(
+                child: ElumErrorView.failure(
+                  libraryAsync.error,
+                  fallback: context.l10n.weeklyPlanLoadFailed,
+                  fallbackCode: 'E-WEEKLY-ROUTINES',
+                  onRetry: () => ref.invalidate(routineLibraryProvider),
+                ),
+              )
+            : const ElumStateBody.loading(),
       AsyncValue(:final value?) => _PlanBody(plan: value, routineById: routineById),
       AsyncValue(:final error?) => ElumStateBody(
         child: ElumErrorView.failure(
@@ -200,45 +216,20 @@ class _DaySection extends StatelessWidget {
   }
 }
 
-/// 예약 0건 (보호자 빈 상태 결): 글만 든 웜그레이 줄 — 제목 + 안내 한 줄 (글자가 커지면 칸도 늘어남)
+/// 예약 0건: 그림 · 제목 · 안내 한 줄 > 일과 관리로 가기 (다른 빈 상태와 같은 모양)
 class _EmptyPlan extends StatelessWidget {
   const _EmptyPlan();
 
-  /// 안쪽 좌우 18 · 위아래 16 (최소 높이는 일과 줄과 같은 RoutineRowLayout)
-  static const _paddingHorizontal = 18.0;
-  static const _paddingVertical = 16.0;
-
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final typo = context.typo;
-    final space = context.space;
     final l10n = context.l10n;
-    return Container(
-      constraints: BoxConstraints(minHeight: RoutineRowLayout.minHeight.h),
-      padding: EdgeInsets.symmetric(
-        horizontal: _paddingHorizontal.w,
-        vertical: _paddingVertical.h,
-      ),
-      decoration: BoxDecoration(
-        color: colors.routineTileBg,
-        borderRadius: BorderRadius.circular(space.cardRadius),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.weeklyPlanEmptyTitle,
-            style: typo.routineTileTitle.copyWith(color: colors.textPrimary),
-          ),
-          SizedBox(height: space.xs.h),
-          Text(
-            l10n.weeklyPlanEmptyBody,
-            style: typo.routineTileMeta.copyWith(color: colors.routineTileLabel),
-          ),
-        ],
-      ),
+    return ElumEmptyState(
+      size: ElumEmptyStateSize.inline,
+      illustrationAsset: AppAssets.emptyStateNoRoutines,
+      title: l10n.weeklyPlanEmptyTitle,
+      body: l10n.weeklyPlanEmptyBody,
+      actionLabel: l10n.weeklyReportGoToManage,
+      onAction: () => context.go(Routes.guardianManage),
     );
   }
 }

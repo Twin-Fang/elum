@@ -548,7 +548,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pinSaveFailedTitle => 'No se pudieron guardar tus ajustes';
 
   @override
-  String get pinSaveFailedFallback => 'Toca Empezar de nuevo en un momento';
+  String get pinSaveFailedFallback => 'Toca Siguiente de nuevo en un momento';
 
   @override
   String get elumiSettingsTitle => 'Ajustes';
@@ -690,12 +690,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkEnterTitle => 'Escribe el código que\nte dio el tutor';
 
   @override
-  String get linkEnterGuide =>
-      'Míralo en el dispositivo del tutor\nMi información → engranaje → Conectar el dispositivo de Elumi';
-
-  @override
-  String get linkEnterGuidePath =>
-      'Mi información → engranaje → Conectar el dispositivo de Elumi';
+  String linkEnterGuide(String path) {
+    return 'Míralo en el dispositivo del tutor\n$path';
+  }
 
   @override
   String get linkEnterLinkLost =>
@@ -865,7 +862,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get inviteCodeTitle => 'Código de invitación';
 
   @override
-  String get inviteCodeShareButton => 'Enviar como enlace';
+  String get inviteCodeShareButton => 'Compartir enlace';
 
   @override
   String get inviteCodeHeaderTitle =>
@@ -940,11 +937,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get inviteEnterTitle => 'Introduce el\ncódigo de invitación';
 
   @override
-  String get inviteEnterDescriptionManual =>
-      'El código está en el dispositivo del otro tutor,\nen Mi información → Tutores';
-
-  @override
-  String get inviteEnterDescriptionPath => 'Mi información → Tutores';
+  String inviteEnterDescriptionManual(String path) {
+    return 'El código está en el dispositivo del otro tutor,\nen $path';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => 'Código de invitación del enlace';
@@ -1093,6 +1088,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando se une un tutor nuevo';
 
   @override
+  String get notificationSettingCreditRefilledMonth =>
+      'Cuando se recargan los créditos del mes';
+
+  @override
   String get notificationSettingCreditRefilled =>
       'Cuando se recargan los créditos de la semana';
 
@@ -1161,6 +1160,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => 'Se unió un tutor nuevo';
+
+  @override
+  String get notificationCreditRefilledMonth =>
+      'Se recargaron los créditos del mes';
 
   @override
   String get notificationCreditRefilled =>
@@ -2298,10 +2301,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Dibuja imágenes con IA y envía rutinas automáticamente';
 
   @override
-  String get myCreditPackLabelFree => 'Comprar solo créditos';
-
-  @override
-  String get myCreditPackLabelPro => 'Comprar más créditos';
+  String get myCreditPackLabel => 'Paquetes de créditos';
 
   @override
   String get creditGetMore => 'Conseguir más créditos';
@@ -2360,7 +2360,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2386,6 +2386,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditHistoryFree => 'Sin usar créditos';
+
+  @override
+  String get creditHistoryKindMonthlyGrant =>
+      'Recargamos tus créditos de este mes';
 
   @override
   String get creditHistoryKindWeeklyGrant =>
@@ -5190,9 +5194,9 @@ class AppLocalizationsEs extends AppLocalizations {
       credits,
       locale: localeName,
       other:
-          'Ya usaste los $freeCount dibujos gratis de hoy, usa $credits créditos',
+          'Ya usaste los $freeCount dibujos sin créditos de hoy, usa $credits créditos',
       one:
-          'Ya usaste los $freeCount dibujos gratis de hoy, usa $credits crédito',
+          'Ya usaste los $freeCount dibujos sin créditos de hoy, usa $credits crédito',
     );
     return '$_temp0';
   }
@@ -5202,8 +5206,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Con Pro vuelves a dibujar gratis $count veces al día',
-      one: 'Con Pro vuelves a dibujar gratis $count vez al día',
+      other: 'Con Pro vuelves a dibujar sin créditos $count veces al día',
+      one: 'Con Pro vuelves a dibujar sin créditos $count vez al día',
     );
     return '$_temp0';
   }
@@ -5675,8 +5679,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count gratis más hoy',
-      one: '$count gratis más hoy',
+      other: '$count más hoy sin créditos',
+      one: '$count más hoy sin créditos',
     );
     return '$_temp0';
   }
@@ -5697,9 +5701,9 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Con Pro, el texto de las rutinas no tiene límite y vuelves a dibujar gratis $count veces al día',
+          'Con Pro, el texto de las rutinas no tiene límite y vuelves a dibujar sin créditos $count veces al día',
       one:
-          'Con Pro, el texto de las rutinas no tiene límite y vuelves a dibujar gratis $count vez al día',
+          'Con Pro, el texto de las rutinas no tiene límite y vuelves a dibujar sin créditos $count vez al día',
     );
     return '$_temp0';
   }
@@ -5713,8 +5717,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Con Pro vuelves a dibujar gratis $count veces al día',
-      one: 'Con Pro vuelves a dibujar gratis $count vez al día',
+      other: 'Con Pro vuelves a dibujar sin créditos $count veces al día',
+      one: 'Con Pro vuelves a dibujar sin créditos $count vez al día',
     );
     return '$_temp0';
   }
@@ -5724,8 +5728,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count gratis al día',
-      one: '$count gratis al día',
+      other: '$count al día sin créditos',
+      one: '$count al día sin créditos',
     );
     return '$_temp0';
   }
@@ -5735,7 +5739,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return 'Volver a dibujar hoy: $left/$cap gratis';
+    return 'Volver a dibujar hoy: $left/$cap sin créditos';
   }
 
   @override
@@ -6291,6 +6295,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine =>
+      'Envía una rutina para ver aquí sus tarjetas';
+
+  @override
   String get guardianHomeDetailEmptyTitle =>
       'Toca una rutina para ver aquí sus tarjetas';
 
@@ -6426,4 +6434,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => 'Puedes añadirla después';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return 'Bloqueado tras 5 códigos incorrectos\nInténtalo de nuevo en $minutes min';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => '¿Eres la persona cuidadora?';
+
+  @override
+  String get pinForgotConfirmMessage =>
+      'Al volver a iniciar sesión,\nel código actual se borra y creas uno nuevo';
+
+  @override
+  String get modeSwitchToElumiSettings =>
+      'Solo la persona cuidadora puede cambiar los ajustes';
+
+  @override
+  String get modeSwitchNoPinTitle => 'Aún no hay código';
+
+  @override
+  String get modeSwitchNoPinMessage =>
+      'Vuelve a iniciar sesión con la cuenta cuidadora\npara crearlo';
+
+  @override
+  String get pinChangeJoinDescription =>
+      'Este número bloquea la pantalla de la persona cuidadora';
 }

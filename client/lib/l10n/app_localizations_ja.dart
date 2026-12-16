@@ -513,7 +513,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinSaveFailedTitle => '設定を保存できませんでした';
 
   @override
-  String get pinSaveFailedFallback => 'しばらくしてから「はじめる」をもう一度タップしてください';
+  String get pinSaveFailedFallback => 'しばらくしてから「次へ」をもう一度タップしてください';
 
   @override
   String get elumiSettingsTitle => '設定';
@@ -647,10 +647,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkEnterTitle => '保護者からもらったコードを\n入力してください';
 
   @override
-  String get linkEnterGuide => '保護者の端末で確認します\nマイ情報 → 歯車 → Elumiの端末を接続する';
-
-  @override
-  String get linkEnterGuidePath => 'マイ情報 → 歯車 → Elumiの端末を接続する';
+  String linkEnterGuide(String path) {
+    return '保護者の端末で確認します\n$path';
+  }
 
   @override
   String get linkEnterLinkLost => '接続が切れました\n保護者から新しい接続コードをもらって入力してください';
@@ -808,7 +807,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inviteCodeTitle => '招待コード';
 
   @override
-  String get inviteCodeShareButton => 'リンクで送る';
+  String get inviteCodeShareButton => 'リンクを共有';
 
   @override
   String get inviteCodeHeaderTitle => '一緒に見守る保護者に\nコードを伝えてください';
@@ -874,11 +873,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inviteEnterTitle => '招待コードを\n入力してください';
 
   @override
-  String get inviteEnterDescriptionManual =>
-      'コードは一緒に見守る保護者の端末の\nマイ情報 → 一緒に見守る人にあります';
-
-  @override
-  String get inviteEnterDescriptionPath => 'マイ情報 → 一緒に見守る人';
+  String inviteEnterDescriptionManual(String path) {
+    return 'コードは一緒に見守る保護者の端末の\n$pathにあります';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => 'リンクで受け取った招待コード';
@@ -1018,6 +1015,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationSettingCoGuardianJoined => '新しい保護者が加わったとき';
 
   @override
+  String get notificationSettingCreditRefilledMonth => '今月のクレジットが補充されたとき';
+
+  @override
   String get notificationSettingCreditRefilled => '今週のクレジットが補充されたとき';
 
   @override
@@ -1070,6 +1070,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => '新しい保護者が加わりました';
+
+  @override
+  String get notificationCreditRefilledMonth => '今月のクレジットが補充されました';
 
   @override
   String get notificationCreditRefilled => '今週のクレジットが補充されました';
@@ -2132,10 +2135,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myCreditSubscribeBody => 'AIの絵も描けて、日課も自動で送ります';
 
   @override
-  String get myCreditPackLabelFree => 'クレジットだけ買う';
-
-  @override
-  String get myCreditPackLabelPro => 'クレジットをもっと買う';
+  String get myCreditPackLabel => 'クレジットパック';
 
   @override
   String get creditGetMore => 'クレジットをもっともらう';
@@ -2191,7 +2191,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2210,6 +2210,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get creditHistoryFree => 'クレジットなし';
+
+  @override
+  String get creditHistoryKindMonthlyGrant => '今月のクレジットを補充しました';
 
   @override
   String get creditHistoryKindWeeklyGrant => '今週のクレジットを補充しました';
@@ -4842,7 +4845,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '今日の無料$freeCount回を使い切りました。クレジットを$credits個使います',
+      other: '今日のクレジットなし$freeCount回を使い切りました。クレジットを$credits個使います',
     );
     return '$_temp0';
   }
@@ -4852,7 +4855,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Proは1日$count回まで無料で描き直せます',
+      other: 'Proは1日$count回までクレジットなしで描き直せます',
     );
     return '$_temp0';
   }
@@ -5292,7 +5295,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '今日はあと$count回無料',
+      other: '今日はあと$count回クレジットなし',
     );
     return '$_temp0';
   }
@@ -5311,7 +5314,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Proは日課の文が制限なしで、描き直しは1日$count回無料です',
+      other: 'Proは日課の文が制限なしで、描き直しは1日$count回クレジットなしです',
     );
     return '$_temp0';
   }
@@ -5324,7 +5327,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Proは描き直しが1日$count回無料です',
+      other: 'Proは描き直しが1日$count回クレジットなしです',
     );
     return '$_temp0';
   }
@@ -5334,7 +5337,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '1日$count回無料',
+      other: '1日$count回クレジットなし',
     );
     return '$_temp0';
   }
@@ -5344,7 +5347,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return '描き直し 今日$left/$cap回無料';
+    return '描き直し 今日$left/$cap回クレジットなし';
   }
 
   @override
@@ -5860,6 +5863,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine => '日課を送るとここでカードを見られます';
+
+  @override
   String get guardianHomeDetailEmptyTitle => '日課をタップするとここにカードが表示されます';
 
   @override
@@ -5986,4 +5992,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => 'あとで入れても大丈夫です';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return '暗証番号を5回間違えたためロックされました\n$minutes分後にもう一度お試しください';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => '保護者の方ですか?';
+
+  @override
+  String get pinForgotConfirmMessage => 'もう一度ログインすると\n今の暗証番号が消えて、新しく作ります';
+
+  @override
+  String get modeSwitchToElumiSettings => '設定は保護者だけが変更できます';
+
+  @override
+  String get modeSwitchNoPinTitle => '暗証番号がまだありません';
+
+  @override
+  String get modeSwitchNoPinMessage => '保護者のアカウントでもう一度ログインすると\n作れます';
+
+  @override
+  String get pinChangeJoinDescription => '保護者の画面をロックする番号です';
 }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../onboarding/application/onboarding_exit_route.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/state/busy_state_mixin.dart';
@@ -15,6 +16,7 @@ import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/pin_forgot_dialog.dart';
 import '../../../core/widgets/pin_entry_parts.dart';
+import '../../../core/widgets/pin_locked_dialog.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../application/pin_change_controller.dart';
@@ -31,13 +33,16 @@ import '../../../core/router/routes.dart';
 /// 지금 암호를 **먼저 묻는다.** 보호자 화면이 열린 휴대폰을 이룸이가 들고 있을 때
 /// 바로 바꿀 수 있으면 보호자 화면을 지키는 암호가 의미를 잃는다.
 class PinChangeScreen extends ConsumerStatefulWidget {
-  const PinChangeScreen({super.key, this.createOnly = false});
+  const PinChangeScreen({super.key, this.createOnly = false, this.isAfterJoin = false});
 
   /// 암호가 없는 휴대폰이 보호자 화면에 들어오려고 처음 만드는 경우.
   ///
   /// 문구가 "바꾸기"가 아니라 "만들기"가 되고, 저장하면 설정으로 돌아가는 대신
   /// 보호자 홈으로 들어간다. 입력 단계는 설정과 같다.
   final bool createOnly;
+
+  /// 초대 합류 직후: 왜 만드는지 안내하고, 만든 뒤 온보딩 다음 자리로 감
+  final bool isAfterJoin;
 
   @override
   ConsumerState<PinChangeScreen> createState() => _PinChangeScreenState();
@@ -101,15 +106,15 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
     }
   }
 
-  /// 실패 팝업: 받은 오류를 그대로 넘겨 서버·저장소 문구와 코드를 살림 (잠김은 앱이 정한 상태라 코드만)
+  /// 실패 팝업: 잠김은 이유·남은 시간, 그 밖에는 받은 오류를 넘겨 서버·저장소 문구와 코드를 살림
   Future<void> _showPinFailure(Object error) {
-    final isLocked = error is GuardianPinLocked;
+    if (error is GuardianPinLocked) return showPinLocked(context, error);
     return showFailure(
       context,
-      isLocked ? null : error,
+      error,
       title: widget.createOnly ? context.l10n.pinChangeCreateFailedTitle : context.l10n.pinChangeFailedTitle,
       fallback: context.l10n.commonRetryLater,
-      fallbackCode: isLocked ? 'E-PIN-LOCKED' : 'E-PIN',
+      fallbackCode: 'E-PIN',
     );
   }
 
@@ -233,11 +238,11 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
     if (mounted) context.go(Routes.login);
   }
 
-  /// 지금 암호를 잊었을 때: 안내 팝업 > 다시 로그인 고르면 로그아웃(잠금도 지움) > 로그인 화면
+  /// 지금 암호를 잊었을 때: 팝업 두 번 > 로그인 화면 (로그아웃하지 않음)
   Future<void> _onForgotPin() async {
     final isReloginChosen = await confirmPinForgotRelogin(context);
     if (!isReloginChosen || !mounted) return;
-    await _logoutToLogin();
+    await context.push(Routes.loginPinRecovery);
   }
 
   Future<void> _save() async {
@@ -262,7 +267,11 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
       // 방금 만든 암호가 곧 통과의 증거다. 암호 만들기 대기를 끄지 않으면
       // 경로 가드가 보호자 홈 진입을 다시 이 화면으로 돌려보낸다.
       ref.read(authSessionControllerProvider).finishGuardianPinSetup();
-      context.go(Routes.guardian);
+      final next = widget.isAfterJoin
+          ? await ref.read(onboardingExitRouteProvider).resolveAfterProfileReady()
+          : Routes.guardian;
+      if (!mounted) return;
+      context.go(next);
     } else {
       context.popOrHome();
     }
@@ -277,10 +286,10 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
   (String, String?) get _copy => switch (_step) {
     // 시안(`1027:4683`)은 설명이 없다
     _Step.verify => (context.l10n.pinChangeVerifyTitle, null),
-    // 다시 로그인한 기기: 왜 또 만드는지 (잠금은 기기마다 따로)
+    // 만들기 이유: 초대 합류 직후는 잠금의 쓰임, 다시 로그인한 기기는 기기마다 따로
     _Step.enter when widget.createOnly => (
       context.l10n.pinChangeCreateTitle,
-      context.l10n.pinChangeCreateDescription,
+      widget.isAfterJoin ? context.l10n.pinChangeJoinDescription : context.l10n.pinChangeCreateDescription,
     ),
     _Step.enter => (context.l10n.pinChangeEnterTitle, context.l10n.pinModeHint),
     // 만들기는 온보딩 재입력(238:2767)과 같은 문구다

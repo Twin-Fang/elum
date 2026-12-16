@@ -249,6 +249,18 @@ abstract final class Routes {
 
   /// 이룸이 기기 연결 끊기 전 보호자 확인 (ModeSwitchTarget.disconnectDevice, 맞으면 true 로 닫힘, #1531)
   static const elumiDisconnectGuardianCheck = '$modeSwitch?to=disconnectDevice';
+  static const createRoutineGuardianCheck = '$modeSwitch?to=createRoutine';
+
+  /// 초대 코드로 합류한 직후의 비밀암호 만들기 (만든 뒤 온보딩 다음 자리로 이어짐)
+  static const guardianPinFromJoinValue = 'join';
+  static const guardianPinCreateAfterJoin = '$guardianPinChange?from=$guardianPinFromJoinValue';
+
+  /// 이룸이 기기 설정을 열기 전 보호자 확인 (#1632)
+  static const elumiSettingsGuardianCheck = '$modeSwitch?to=elumiSettings';
+
+  /// 비밀암호를 잊어 다시 로그인 (`login?recover=1`, 뒤로가기 있음)
+  static const loginRecoverQuery = 'recover';
+  static const loginPinRecovery = '$login?$loginRecoverQuery=1';
 
   /// 잠금화면 카드 미리 보기 (견본 요약)
   static const lockScreenPreview = '/lock-screen/preview';

@@ -20,7 +20,8 @@ String creditHistoryKindLabel(AppLocalizations l10n, CreditHistoryEntry entry, C
           : l10n.creditHistoryKindCardImages(entry.cardCount!),
     CreditHistoryKind.cardImage => l10n.creditHistoryKindCardImage,
     CreditHistoryKind.imageRegenerate => l10n.creditHistoryKindImageRegenerate,
-    CreditHistoryKind.weeklyGrant => l10n.creditHistoryKindWeeklyGrant,
+    CreditHistoryKind.weeklyGrant =>
+      periodUnit.isMonth ? l10n.creditHistoryKindMonthlyGrant : l10n.creditHistoryKindWeeklyGrant,
     CreditHistoryKind.adReward => l10n.creditHistoryKindAdReward,
     CreditHistoryKind.adminBonus => l10n.creditHistoryKindAdminBonus,
     CreditHistoryKind.otherGrant => l10n.creditHistoryKindOtherGrant,

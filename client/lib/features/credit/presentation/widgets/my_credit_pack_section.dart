@@ -12,7 +12,6 @@ import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/elum_spinner.dart';
 import '../../../../core/widgets/mint_gradient_button.dart';
-import '../../../member/application/plan_access.dart';
 import '../../../subscription/application/credit_pack_catalog.dart';
 import '../../../subscription/application/credit_purchase_coordinator.dart';
 import '../../../subscription/application/credit_purchase_notifier.dart';
@@ -37,22 +36,17 @@ class _MyCreditPackSectionState extends ConsumerState<MyCreditPackSection> {
 
   static const _tileGap = 10.0;
 
-  /// 칸 위로 할인율 알약이 걸치는 만큼의 여백 (칸 위쪽에만 둠)
-  static const _pillRoom = 12.0;
-
   @override
   Widget build(BuildContext context) {
     final async = ref.watch(creditPackOffersProvider);
     final space = context.space;
-    final isPro = ref.watch(planAccessProvider.select((access) => access.isPro));
     final l10n = context.l10n;
     return switch (async) {
       AsyncData(value: final offers) when offers.isEmpty => const SizedBox.shrink(),
       AsyncData(value: final offers) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ElumSectionLabel(text: isPro ? l10n.myCreditPackLabelPro : l10n.myCreditPackLabelFree),
-          SizedBox(height: _pillRoom.h),
+          ElumSectionLabel(text: l10n.myCreditPackLabel),
           _tiles(context, offers),
           SizedBox(height: space.md.h),
           _buyArea(context, offers),

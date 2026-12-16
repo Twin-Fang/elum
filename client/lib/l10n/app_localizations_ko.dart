@@ -514,7 +514,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinSaveFailedTitle => '설정을 저장하지 못했어요';
 
   @override
-  String get pinSaveFailedFallback => '잠시 후 시작하기를 다시 눌러 주세요';
+  String get pinSaveFailedFallback => '잠시 후 다음을 다시 눌러 주세요';
 
   @override
   String get elumiSettingsTitle => '설정';
@@ -652,10 +652,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkEnterTitle => '보호자에게서 받은 코드를\n입력해 주세요';
 
   @override
-  String get linkEnterGuide => '보호자 기기에서 확인해요\n내 정보 → 톱니바퀴 → 이룸이 기기 연결하기';
-
-  @override
-  String get linkEnterGuidePath => '내 정보 → 톱니바퀴 → 이룸이 기기 연결하기';
+  String linkEnterGuide(String path) {
+    return '보호자 기기에서 확인해요\n$path';
+  }
 
   @override
   String get linkEnterLinkLost => '연결이 끊어졌어요\n보호자에게 새 연결 코드를 받아 입력해 주세요';
@@ -813,7 +812,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteCodeTitle => '초대 코드';
 
   @override
-  String get inviteCodeShareButton => '링크로 보내기';
+  String get inviteCodeShareButton => '링크 공유하기';
 
   @override
   String get inviteCodeHeaderTitle => '함께할 보호자에게\n코드를 알려 주세요';
@@ -880,11 +879,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteEnterTitle => '초대 코드를\n입력해 주세요';
 
   @override
-  String get inviteEnterDescriptionManual =>
-      '코드는 함께하는 보호자 기기의\n내 정보 → 함께하는 사람에 있어요';
-
-  @override
-  String get inviteEnterDescriptionPath => '내 정보 → 함께하는 사람';
+  String inviteEnterDescriptionManual(String path) {
+    return '코드는 함께하는 보호자 기기의\n$path에 있어요';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => '링크로 받은 초대 코드';
@@ -1024,6 +1021,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationSettingCoGuardianJoined => '새 보호자가 함께할 때';
 
   @override
+  String get notificationSettingCreditRefilledMonth => '이번 달 크레딧이 채워졌을 때';
+
+  @override
   String get notificationSettingCreditRefilled => '이번 주 크레딧이 채워졌을 때';
 
   @override
@@ -1076,6 +1076,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => '새 보호자가 함께하기 시작했어요';
+
+  @override
+  String get notificationCreditRefilledMonth => '이번 달 크레딧이 채워졌어요';
 
   @override
   String get notificationCreditRefilled => '이번 주 크레딧이 채워졌어요';
@@ -1451,7 +1454,7 @@ class AppLocalizationsKo extends AppLocalizations {
       locale: localeName,
       other: '$purchased개',
     );
-    return '남은 크레딧 $_temp0도 사라져요\n산 크레딧 $_temp1도 들어 있어요';
+    return '남은 크레딧 $_temp0도 사라져요\n구매한 크레딧 $_temp1도 들어 있어요';
   }
 
   @override
@@ -2132,7 +2135,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myCreditKindBonus => '보너스';
 
   @override
-  String get myCreditKindPurchased => '산 크레딧';
+  String get myCreditKindPurchased => '구매한 크레딧';
 
   @override
   String get myCreditSubscribeLabel => '구독하면';
@@ -2141,10 +2144,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myCreditSubscribeBody => 'AI 그림도 그리고 일과도 알아서 보내요';
 
   @override
-  String get myCreditPackLabelFree => '크레딧만 따로 사기';
-
-  @override
-  String get myCreditPackLabelPro => '크레딧 더 사기';
+  String get myCreditPackLabel => '크레딧 꾸러미';
 
   @override
   String get creditGetMore => '크레딧 더 받기';
@@ -2199,7 +2199,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2218,6 +2218,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get creditHistoryFree => '크레딧 없이';
+
+  @override
+  String get creditHistoryKindMonthlyGrant => '이번 달 크레딧을 채워드렸어요';
 
   @override
   String get creditHistoryKindWeeklyGrant => '이번 주 크레딧을 채워드렸어요';
@@ -4858,7 +4861,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '오늘 무료 $freeCount번을 다 썼어요, 크레딧 $credits개를 써요',
+      other: '오늘 크레딧 없이 그리는 $freeCount번을 다 썼어요, 크레딧 $credits개를 써요',
     );
     return '$_temp0';
   }
@@ -4868,7 +4871,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro는 하루 $count번 무료로 다시 그려요',
+      other: 'Pro는 하루 $count번 크레딧 없이 다시 그려요',
     );
     return '$_temp0';
   }
@@ -5310,7 +5313,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '오늘 $count번 더 무료',
+      other: '오늘 $count번 더 크레딧 없이',
     );
     return '$_temp0';
   }
@@ -5329,7 +5332,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro는 일과 글이 제한 없고, 다시 그리기는 하루 $count번 무료예요',
+      other: 'Pro는 일과 글이 제한 없고, 다시 그리기는 하루 $count번 크레딧 없이 해요',
     );
     return '$_temp0';
   }
@@ -5342,7 +5345,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro는 다시 그리기가 하루 $count번 무료예요',
+      other: 'Pro는 다시 그리기를 하루 $count번 크레딧 없이 해요',
     );
     return '$_temp0';
   }
@@ -5352,7 +5355,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '하루 $count번 무료',
+      other: '하루 $count번 크레딧 없이',
     );
     return '$_temp0';
   }
@@ -5362,7 +5365,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return '다시 그리기 오늘 $left/$cap번 무료';
+    return '다시 그리기 오늘 $left/$cap번 크레딧 없이';
   }
 
   @override
@@ -5881,6 +5884,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine => '일과를 보내면 여기에서 카드를 볼 수 있어요';
+
+  @override
   String get guardianHomeDetailEmptyTitle => '일과를 누르면 여기에서 카드를 볼 수 있어요';
 
   @override
@@ -6007,4 +6013,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => '나중에 넣어도 돼요';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return '비밀암호를 5번 틀려서 잠겼어요\n$minutes분 뒤에 다시 해 주세요';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => '보호자가 맞나요?';
+
+  @override
+  String get pinForgotConfirmMessage => '다시 로그인에 성공하면\n지금 비밀암호가 지워지고 새로 만들어요';
+
+  @override
+  String get modeSwitchToElumiSettings => '설정은 보호자만 바꿀 수 있어요';
+
+  @override
+  String get modeSwitchNoPinTitle => '비밀암호가 아직 없어요';
+
+  @override
+  String get modeSwitchNoPinMessage => '보호자 계정으로 다시 로그인하면\n만들 수 있어요';
+
+  @override
+  String get pinChangeJoinDescription => '보호자 화면을 잠그는 번호예요';
 }

@@ -5,6 +5,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'child_star_badge.dart';
 
+import '../application/mode_switch_controller.dart';
+import '../../../core/widgets/show_failure.dart';
+import '../../../core/logger/app_logger.dart';
 import '../../../core/haptics/child_haptics.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/theme_context_ext.dart';
@@ -48,6 +51,28 @@ class ChildHomeTopBar extends ConsumerWidget {
 
   /// 보호자 휴대폰에서 별 배지 오른쪽 끝(x297)과 캐릭터 배지(x313) 사이.
   static const _starToBadgeGap = 16.0;
+
+  /// 이룸이 기기 설정: 이 기기에 보호자 암호가 있으면 확인 뒤 염 (#1632)
+  /// 암호가 없는 이룸이 전용 기기는 바로 염. 암호를 읽지 못하면 열지 않음
+  Future<void> _openElumiSettings(BuildContext context, WidgetRef ref) async {
+    try {
+      final hasPin = await ref.read(modeSwitchControllerProvider).hasPin();
+      if (!context.mounted) return;
+      if (hasPin && await context.push<bool>(Routes.elumiSettingsGuardianCheck) != true) return;
+    } catch (e, stack) {
+      AppLogger.error('[elumi settings] pin read failed', e, stack);
+      if (!context.mounted) return;
+      await showFailure(
+        context,
+        e,
+        title: context.l10n.modeSwitchReadFailedTitle,
+        fallback: context.l10n.modeSwitchReadFailedFallback,
+        fallbackCode: 'E-PIN-READ',
+      );
+      return;
+    }
+    if (context.mounted) await context.push(Routes.childSettings);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -117,7 +142,7 @@ class ChildHomeTopBar extends ConsumerWidget {
       // 보호자 설정처럼 설정 페이지로 간다 (바텀시트가 아니다)
       onTap: () {
         playChildHaptic(context, ChildHapticKind.tap);
-        context.push(Routes.childSettings);
+        _openElumiSettings(context, ref);
       },
     );
     // 누를 자리가 원보다 넓은 만큼 바깥 여백·간격에서 뺌

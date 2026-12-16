@@ -11,6 +11,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/router/pop_or_home.dart';
+import '../../../core/widgets/elum_back_button.dart';
 import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../core/widgets/login_scene.dart';
@@ -38,7 +40,10 @@ import '../../../core/router/routes.dart';
 /// **시안(`726:4924`·`726:4925`·`726:4926`)이 고른 문구는
 /// `로그인`이다.** `계속하기`도 허용되지만 셋 다 애플이 허용하는 말이라 시안을 따른다.
 class LoginScreen extends ConsumerStatefulWidget {
-  const LoginScreen({super.key});
+  const LoginScreen({super.key, this.isPinRecovery = false});
+
+  /// 비밀암호를 잊어 들어온 로그인: 뒤로가기가 있고, 성공해야 암호를 지움 (#1632)
+  final bool isPinRecovery;
 
   /// 이 기기가 iOS인 척한다 — **시안 대조 전용**.
   ///
@@ -90,7 +95,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final l10n = context.l10n;
     setState(() => _pending = provider);
 
-    final result = await ref.read(loginControllerProvider).signIn(provider);
+    final result = await ref
+        .read(loginControllerProvider)
+        .signIn(provider, isPinRecovery: widget.isPinRecovery);
 
     if (!mounted) return;
 
@@ -224,16 +231,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final scaffold = Scaffold(
       body: LoginScene(
         layout: _isIos ? LoginSceneLayout.ios : LoginSceneLayout.android,
         // 버전은 버튼 묶음과 따로 얹는다 — 버튼 배치를 건드리지 않는다.
         overlay: Stack(
-          children: [_buttons(context), const LoginVersionCorner()],
+          children: [
+            _buttons(context),
+            const LoginVersionCorner(),
+            if (widget.isPinRecovery) _backButton(context),
+          ],
         ),
       ),
     );
+    // 로그인 진행 중 뒤로가기 차단 (화면이 사라지면 성공 뒤 이동을 못 함)
+    return PopScope(canPop: _pending == null, child: scaffold);
   }
+
+  /// 암호 찾기에서만: 암호 화면으로 돌아가기 (로그인 진행 중에는 끔)
+  Widget _backButton(BuildContext context) => SafeArea(
+    child: Align(
+      alignment: Alignment.topLeft,
+      child: Padding(
+        padding: EdgeInsets.all(_sideInset.w),
+        child: ElumBackButton(onTap: _pending == null ? context.popOrHome : null),
+      ),
+    ),
+  );
 
   /// 제공자 버튼 묶음. 시작 화면의 CTA가 있던 자리(화면 하단)에 얹는다.
   ///

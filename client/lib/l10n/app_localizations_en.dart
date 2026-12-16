@@ -540,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinSaveFailedTitle => 'Couldn\'t save your settings';
 
   @override
-  String get pinSaveFailedFallback => 'Tap Start again in a moment';
+  String get pinSaveFailedFallback => 'Tap Next again in a moment';
 
   @override
   String get elumiSettingsTitle => 'Settings';
@@ -679,11 +679,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkEnterTitle => 'Enter the code you got\nfrom the guardian';
 
   @override
-  String get linkEnterGuide =>
-      'Check on the guardian\'s device\nMy info → gear → Connect Elumi\'s device';
-
-  @override
-  String get linkEnterGuidePath => 'My info → gear → Connect Elumi\'s device';
+  String linkEnterGuide(String path) {
+    return 'Check on the guardian\'s device\n$path';
+  }
 
   @override
   String get linkEnterLinkLost =>
@@ -850,7 +848,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteCodeTitle => 'Invite code';
 
   @override
-  String get inviteCodeShareButton => 'Send as a link';
+  String get inviteCodeShareButton => 'Share link';
 
   @override
   String get inviteCodeHeaderTitle =>
@@ -922,11 +920,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteEnterTitle => 'Enter the\ninvite code';
 
   @override
-  String get inviteEnterDescriptionManual =>
-      'The code is on a co-guardian\'s device,\nin My info → Co-guardians';
-
-  @override
-  String get inviteEnterDescriptionPath => 'My info → Co-guardians';
+  String inviteEnterDescriptionManual(String path) {
+    return 'The code is on a co-guardian\'s device,\nin $path';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => 'Invite code from the link';
@@ -1072,6 +1068,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationSettingCoGuardianJoined => 'When a new guardian joins';
 
   @override
+  String get notificationSettingCreditRefilledMonth =>
+      'When this month\'s credits are refilled';
+
+  @override
   String get notificationSettingCreditRefilled =>
       'When this week\'s credits are refilled';
 
@@ -1130,6 +1130,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => 'A new guardian joined';
+
+  @override
+  String get notificationCreditRefilledMonth =>
+      'This month\'s credits are refilled';
 
   @override
   String get notificationCreditRefilled => 'This week\'s credits are refilled';
@@ -2234,7 +2238,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myCreditKindBonus => 'Bonus';
 
   @override
-  String get myCreditKindPurchased => 'Bought';
+  String get myCreditKindPurchased => 'Purchased';
 
   @override
   String get myCreditSubscribeLabel => 'When you subscribe';
@@ -2244,10 +2248,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Draw AI pictures and send routines automatically';
 
   @override
-  String get myCreditPackLabelFree => 'Buy credits only';
-
-  @override
-  String get myCreditPackLabelPro => 'Buy more credits';
+  String get myCreditPackLabel => 'Credit packs';
 
   @override
   String get creditGetMore => 'Get more credits';
@@ -2306,7 +2307,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2331,6 +2332,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditHistoryFree => 'No credits used';
+
+  @override
+  String get creditHistoryKindMonthlyGrant =>
+      'Your credits were refilled this month';
 
   @override
   String get creditHistoryKindWeeklyGrant =>
@@ -5097,8 +5102,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: 'Used all $freeCount free redraws today, uses $credits credits',
-      one: 'Used all $freeCount free redraws today, uses $credits credit',
+      other:
+          'Used all $freeCount no-credit redraws today, uses $credits credits',
+      one: 'Used all $freeCount no-credit redraws today, uses $credits credit',
     );
     return '$_temp0';
   }
@@ -5108,8 +5114,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro redraws for free up to $count times a day',
-      one: 'Pro redraws for free $count time a day',
+      other: 'Pro redraws without credits up to $count times a day',
+      one: 'Pro redraws without credits $count time a day',
     );
     return '$_temp0';
   }
@@ -5569,8 +5575,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count free left today',
-      one: '$count free left today',
+      other: '$count left today without credits',
+      one: '$count left today without credits',
     );
     return '$_temp0';
   }
@@ -5591,9 +5597,9 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'With Pro, routine text is unlimited and redraws are free $count times a day',
+          'With Pro, routine text is unlimited and $count redraws a day need no credits',
       one:
-          'With Pro, routine text is unlimited and redraws are free $count time a day',
+          'With Pro, routine text is unlimited and $count redraw a day needs no credits',
     );
     return '$_temp0';
   }
@@ -5606,8 +5612,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'With Pro, redraws are free $count times a day',
-      one: 'With Pro, redraws are free $count time a day',
+      other: 'With Pro, $count redraws a day need no credits',
+      one: 'With Pro, $count redraw a day needs no credits',
     );
     return '$_temp0';
   }
@@ -5617,8 +5623,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count free a day',
-      one: '$count free a day',
+      other: '$count a day without credits',
+      one: '$count a day without credits',
     );
     return '$_temp0';
   }
@@ -5628,7 +5634,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return 'Redraws today: $left/$cap free';
+    return 'Redraws today: $left/$cap without credits';
   }
 
   @override
@@ -6172,6 +6178,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine =>
+      'Send a routine to see its cards here';
+
+  @override
   String get guardianHomeDetailEmptyTitle =>
       'Tap a routine to see its cards here';
 
@@ -6306,4 +6316,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => 'You can add it later';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return 'Locked after 5 wrong passcodes\nTry again in $minutes min';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => 'Are you the guardian?';
+
+  @override
+  String get pinForgotConfirmMessage =>
+      'After you sign in again,\nthe current passcode is removed and you set a new one';
+
+  @override
+  String get modeSwitchToElumiSettings => 'Only a guardian can change settings';
+
+  @override
+  String get modeSwitchNoPinTitle => 'No passcode yet';
+
+  @override
+  String get modeSwitchNoPinMessage =>
+      'Sign in again with the guardian account\nto create one';
+
+  @override
+  String get pinChangeJoinDescription =>
+      'This number locks the guardian screen';
 }
