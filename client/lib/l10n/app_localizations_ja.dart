@@ -5857,6 +5857,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine => '日課を送るとここでカードを見られます';
+
+  @override
   String get guardianHomeDetailEmptyTitle => '日課をタップするとここにカードが表示されます';
 
   @override

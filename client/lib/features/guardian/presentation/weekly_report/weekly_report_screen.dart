@@ -109,11 +109,12 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
       onBack: context.popOrHome,
       title: l10n.weeklyReportTitle,
       horizontalPadding: _horizontalPadding,
-      bottomButton: canSave
+      // 주를 옮겨 받는 중에도 자리 유지 (못 누름)
+      bottomButton: canSave || (reportAsync?.isLoading ?? false)
           ? ElumButton(
               label: l10n.weeklyReportSave,
               loading: _isSaving,
-              onPressed: _isSaving ? null : () => _save(report),
+              onPressed: canSave && !_isSaving ? () => _save(report) : null,
             )
           : null,
       belowButton: isViewable ? ElumSecondaryButton(label: l10n.weeklyReportPastReports, onTap: _openPastWeeks) : null,

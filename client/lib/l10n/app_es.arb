@@ -1647,6 +1647,7 @@
   "guardianSettingsGuides": "Guías para cuidadores",
   "guardianHomeElumiTodayProgress": "Elumi hoy {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "Elumi terminó {done} de {total} rutinas hoy. Toca para ir al modo Elumi",
+  "guardianHomeDetailNoRoutine": "Envía una rutina para ver aquí sus tarjetas",
   "guardianHomeDetailEmptyTitle": "Toca una rutina para ver aquí sus tarjetas",
   "routineSentViewOnElumiScreen": "Ver en la pantalla de Elumi",
   "homeNextStepFirstTryTitle": "¿Probamos juntos la primera tarjeta?",

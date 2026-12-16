@@ -5833,6 +5833,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine => '发送日程后，即可在这里查看卡片';
+
+  @override
   String get guardianHomeDetailEmptyTitle => '点击日程即可在这里查看卡片';
 
   @override

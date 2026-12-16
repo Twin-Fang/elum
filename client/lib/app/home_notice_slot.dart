@@ -68,7 +68,7 @@ class _HomeNoticeSlotState extends ConsumerState<HomeNoticeSlot> with WidgetsBin
 
   Widget _cardOf(HomeNoticeKind kind) => switch (kind) {
     HomeNoticeKind.memoryObservation => const MemoryObservationNoticeCard(),
-    HomeNoticeKind.nextStep => HomeNextStepCard(onCreateRoutine: widget.onCreateRoutine, bottomGap: 0),
+    HomeNoticeKind.nextStep => const HomeNextStepCard(bottomGap: 0),
     HomeNoticeKind.lowCredit => const LowCreditNoticeCard(),
     HomeNoticeKind.suggestion => HomeSuggestionCard(onCreateRoutine: widget.onCreateRoutine),
     HomeNoticeKind.autoSendUpsell => const HomeAutoSendUpsellCard(),

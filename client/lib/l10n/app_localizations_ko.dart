@@ -5878,6 +5878,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get guardianHomeDetailNoRoutine => '일과를 보내면 여기에서 카드를 볼 수 있어요';
+
+  @override
   String get guardianHomeDetailEmptyTitle => '일과를 누르면 여기에서 카드를 볼 수 있어요';
 
   @override

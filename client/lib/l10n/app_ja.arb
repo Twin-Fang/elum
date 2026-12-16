@@ -1647,6 +1647,7 @@
   "guardianSettingsGuides": "保護者ガイド",
   "guardianHomeElumiTodayProgress": "Elumi 今日 {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "今日の日課{total}件のうち{done}件を終えました。タップでElumi画面へ",
+  "guardianHomeDetailNoRoutine": "日課を送るとここでカードを見られます",
   "guardianHomeDetailEmptyTitle": "日課をタップするとここにカードが表示されます",
   "routineSentViewOnElumiScreen": "Elumi画面で見る",
   "homeNextStepFirstTryTitle": "最初のカードを一緒にやってみますか？",
