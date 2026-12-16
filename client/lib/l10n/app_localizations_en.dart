@@ -540,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinSaveFailedTitle => 'Couldn\'t save your settings';
 
   @override
-  String get pinSaveFailedFallback => 'Tap Start again in a moment';
+  String get pinSaveFailedFallback => 'Tap Next again in a moment';
 
   @override
   String get elumiSettingsTitle => 'Settings';
@@ -679,11 +679,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkEnterTitle => 'Enter the code you got\nfrom the guardian';
 
   @override
-  String get linkEnterGuide =>
-      'Check on the guardian\'s device\nMy info → gear → Connect Elumi\'s device';
-
-  @override
-  String get linkEnterGuidePath => 'My info → gear → Connect Elumi\'s device';
+  String linkEnterGuide(String path) {
+    return 'Check on the guardian\'s device\n$path';
+  }
 
   @override
   String get linkEnterLinkLost =>
@@ -850,7 +848,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteCodeTitle => 'Invite code';
 
   @override
-  String get inviteCodeShareButton => 'Send as a link';
+  String get inviteCodeShareButton => 'Share link';
 
   @override
   String get inviteCodeHeaderTitle =>
@@ -922,11 +920,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteEnterTitle => 'Enter the\ninvite code';
 
   @override
-  String get inviteEnterDescriptionManual =>
-      'The code is on a co-guardian\'s device,\nin My info → Co-guardians';
-
-  @override
-  String get inviteEnterDescriptionPath => 'My info → Co-guardians';
+  String inviteEnterDescriptionManual(String path) {
+    return 'The code is on a co-guardian\'s device,\nin $path';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => 'Invite code from the link';

@@ -950,10 +950,10 @@ abstract class AppLocalizations {
   /// **'설정을 저장하지 못했어요'**
   String get pinSaveFailedTitle;
 
-  /// 온보딩 저장 실패 시 서버가 문구를 못 줄 때의 기본 안내 (화면에 남아 시작하기로 다시 보냄)
+  /// 온보딩 저장 실패 시 서버가 문구를 못 줄 때의 기본 안내 (화면에 남아 다음으로 다시 보냄)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 시작하기를 다시 눌러 주세요'**
+  /// **'잠시 후 다음을 다시 눌러 주세요'**
   String get pinSaveFailedFallback;
 
   /// 이룸이 기기 설정 페이지 제목
@@ -1196,17 +1196,11 @@ abstract class AppLocalizations {
   /// **'보호자에게서 받은 코드를\n입력해 주세요'**
   String get linkEnterTitle;
 
-  /// 이룸이 기기의 코드 입력 안내. linkEnterGuidePath 를 문장 안에 그대로 포함해야 밑줄이 그려진다
+  /// 이룸이 기기의 코드 입력 안내. path 는 보호자 기기에서 가는 길(elumiCarePath), 화면이 밑줄을 그음
   ///
   /// In ko, this message translates to:
-  /// **'보호자 기기에서 확인해요\n내 정보 → 톱니바퀴 → 이룸이 기기 연결하기'**
-  String get linkEnterGuide;
-
-  /// linkEnterGuide 안에서 밑줄을 그을 부분. 안내문에 똑같이 들어 있어야 한다
-  ///
-  /// In ko, this message translates to:
-  /// **'내 정보 → 톱니바퀴 → 이룸이 기기 연결하기'**
-  String get linkEnterGuidePath;
+  /// **'보호자 기기에서 확인해요\n{path}'**
+  String linkEnterGuide(String path);
 
   /// 연결이 밖에서 끊겨 코드 입력 화면으로 돌아왔을 때 설명(다음 행동 포함)
   ///
@@ -1487,7 +1481,7 @@ abstract class AppLocalizations {
   /// 초대 링크를 공유 시트로 보내는 하단 버튼
   ///
   /// In ko, this message translates to:
-  /// **'링크로 보내기'**
+  /// **'링크 공유하기'**
   String get inviteCodeShareButton;
 
   /// 초대 코드 화면의 머리 제목
@@ -1610,17 +1604,11 @@ abstract class AppLocalizations {
   /// **'초대 코드를\n입력해 주세요'**
   String get inviteEnterTitle;
 
-  /// 직접 입력할 때의 설명(코드를 받는 길)
+  /// 직접 입력할 때의 설명. path 는 코드를 받는 길(elumiCarePath), 화면이 밑줄을 그음
   ///
   /// In ko, this message translates to:
-  /// **'코드는 함께하는 보호자 기기의\n내 정보 → 함께하는 사람에 있어요'**
-  String get inviteEnterDescriptionManual;
-
-  /// 직접 입력 설명(inviteEnterDescriptionManual) 안에서 밑줄을 긋는 길 안내. 설명 문구에 그대로 들어 있어야 함
-  ///
-  /// In ko, this message translates to:
-  /// **'내 정보 → 함께하는 사람'**
-  String get inviteEnterDescriptionPath;
+  /// **'코드는 함께하는 보호자 기기의\n{path}에 있어요'**
+  String inviteEnterDescriptionManual(String path);
 
   /// 화면 낭독기가 읽는 여섯 칸의 이름(링크로 받았을 때)
   ///

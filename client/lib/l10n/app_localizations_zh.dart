@@ -511,7 +511,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinSaveFailedTitle => '没能保存设置';
 
   @override
-  String get pinSaveFailedFallback => '请稍后再点一次开始';
+  String get pinSaveFailedFallback => '请稍后再点一次下一步';
 
   @override
   String get elumiSettingsTitle => '设置';
@@ -645,10 +645,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkEnterTitle => '请输入从监护人\n那里拿到的连接码';
 
   @override
-  String get linkEnterGuide => '请在监护人设备上查看\n我的信息 → 齿轮 → 连接Elumi的设备';
-
-  @override
-  String get linkEnterGuidePath => '我的信息 → 齿轮 → 连接Elumi的设备';
+  String linkEnterGuide(String path) {
+    return '请在监护人设备上查看\n$path';
+  }
 
   @override
   String get linkEnterLinkLost => '连接已断开\n请向监护人领取新的连接码并输入';
@@ -806,7 +805,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inviteCodeTitle => '邀请码';
 
   @override
-  String get inviteCodeShareButton => '用链接发送';
+  String get inviteCodeShareButton => '分享链接';
 
   @override
   String get inviteCodeHeaderTitle => '请把邀请码告诉\n要一起照顾的监护人';
@@ -871,10 +870,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inviteEnterTitle => '请输入\n邀请码';
 
   @override
-  String get inviteEnterDescriptionManual => '邀请码在一起照顾的监护人设备的\n我的信息 → 一起照顾的人 里';
-
-  @override
-  String get inviteEnterDescriptionPath => '我的信息 → 一起照顾的人';
+  String inviteEnterDescriptionManual(String path) {
+    return '邀请码在一起照顾的监护人设备的\n$path 里';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => '通过链接收到的邀请码';

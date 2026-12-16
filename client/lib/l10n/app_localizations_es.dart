@@ -548,7 +548,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pinSaveFailedTitle => 'No se pudieron guardar tus ajustes';
 
   @override
-  String get pinSaveFailedFallback => 'Toca Empezar de nuevo en un momento';
+  String get pinSaveFailedFallback => 'Toca Siguiente de nuevo en un momento';
 
   @override
   String get elumiSettingsTitle => 'Ajustes';
@@ -690,12 +690,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkEnterTitle => 'Escribe el código que\nte dio el tutor';
 
   @override
-  String get linkEnterGuide =>
-      'Míralo en el dispositivo del tutor\nMi información → engranaje → Conectar el dispositivo de Elumi';
-
-  @override
-  String get linkEnterGuidePath =>
-      'Mi información → engranaje → Conectar el dispositivo de Elumi';
+  String linkEnterGuide(String path) {
+    return 'Míralo en el dispositivo del tutor\n$path';
+  }
 
   @override
   String get linkEnterLinkLost =>
@@ -865,7 +862,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get inviteCodeTitle => 'Código de invitación';
 
   @override
-  String get inviteCodeShareButton => 'Enviar como enlace';
+  String get inviteCodeShareButton => 'Compartir enlace';
 
   @override
   String get inviteCodeHeaderTitle =>
@@ -940,11 +937,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get inviteEnterTitle => 'Introduce el\ncódigo de invitación';
 
   @override
-  String get inviteEnterDescriptionManual =>
-      'El código está en el dispositivo del otro tutor,\nen Mi información → Tutores';
-
-  @override
-  String get inviteEnterDescriptionPath => 'Mi información → Tutores';
+  String inviteEnterDescriptionManual(String path) {
+    return 'El código está en el dispositivo del otro tutor,\nen $path';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => 'Código de invitación del enlace';
