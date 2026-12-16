@@ -5986,4 +5986,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cardAddPictureLaterNote => 'あとで入れても大丈夫です';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return '暗証番号を5回間違えたためロックされました\n$minutes分後にもう一度お試しください';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => '保護者の方ですか?';
+
+  @override
+  String get pinForgotConfirmMessage => 'もう一度ログインすると\n今の暗証番号が消えて、新しく作ります';
+
+  @override
+  String get modeSwitchToElumiSettings => '設定は保護者だけが変更できます';
 }

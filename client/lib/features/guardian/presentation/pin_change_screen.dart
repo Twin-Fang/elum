@@ -15,6 +15,7 @@ import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/pin_forgot_dialog.dart';
 import '../../../core/widgets/pin_entry_parts.dart';
+import '../../../core/widgets/pin_locked_dialog.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../application/pin_change_controller.dart';
@@ -101,15 +102,15 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
     }
   }
 
-  /// 실패 팝업: 받은 오류를 그대로 넘겨 서버·저장소 문구와 코드를 살림 (잠김은 앱이 정한 상태라 코드만)
+  /// 실패 팝업: 잠김은 이유·남은 시간, 그 밖에는 받은 오류를 넘겨 서버·저장소 문구와 코드를 살림
   Future<void> _showPinFailure(Object error) {
-    final isLocked = error is GuardianPinLocked;
+    if (error is GuardianPinLocked) return showPinLocked(context, error);
     return showFailure(
       context,
-      isLocked ? null : error,
+      error,
       title: widget.createOnly ? context.l10n.pinChangeCreateFailedTitle : context.l10n.pinChangeFailedTitle,
       fallback: context.l10n.commonRetryLater,
-      fallbackCode: isLocked ? 'E-PIN-LOCKED' : 'E-PIN',
+      fallbackCode: 'E-PIN',
     );
   }
 
@@ -233,11 +234,11 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
     if (mounted) context.go(Routes.login);
   }
 
-  /// 지금 암호를 잊었을 때: 안내 팝업 > 다시 로그인 고르면 로그아웃(잠금도 지움) > 로그인 화면
+  /// 지금 암호를 잊었을 때: 팝업 두 번 > 로그인 화면 (로그아웃하지 않음)
   Future<void> _onForgotPin() async {
     final isReloginChosen = await confirmPinForgotRelogin(context);
     if (!isReloginChosen || !mounted) return;
-    await _logoutToLogin();
+    await context.push(Routes.loginPinRecovery);
   }
 
   Future<void> _save() async {

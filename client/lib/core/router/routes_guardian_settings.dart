@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/consent_document_list_screen.dart';
@@ -192,7 +193,11 @@ List<RouteBase> guardianSettingsRoutes() => [
     pageBuilder: (context, state) => slidePage(
       state,
       // 암호가 없는 휴대폰이 보호자 화면에 들어올 때 거치는 길이다
-      PinChangeScreen(createOnly: state.uri.queryParameters['from'] == 'login'),
+      // key: 바꾸기 화면 위에서 암호를 찾고 만들기로 다시 올 때 이전 단계 상태를 버림 (#1632)
+      PinChangeScreen(
+        key: ValueKey(state.uri.queryParameters['from']),
+        createOnly: state.uri.queryParameters['from'] == 'login',
+      ),
     ),
   ),
 ];

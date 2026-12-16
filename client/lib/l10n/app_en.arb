@@ -1709,5 +1709,10 @@
   "cardAddPicturePhoto": "Add a photo",
   "cardAddPictureLater": "Later",
   "cardAddPicturePhotoNote": "Pick a photo after adding",
-  "cardAddPictureLaterNote": "You can add it later"
+  "cardAddPictureLaterNote": "You can add it later",
+  "pinLockedSentence": "Locked after 5 wrong passcodes\nTry again in {minutes} min",
+  "@pinLockedSentence": {"description": "비밀암호 잠김 팝업 문장. 남은 분", "placeholders": {"minutes": {"type": "int"}}},
+  "pinForgotConfirmTitle": "Are you the guardian?",
+  "pinForgotConfirmMessage": "After you sign in again,\nthe current passcode is removed and you set a new one",
+  "modeSwitchToElumiSettings": "Only a guardian can change settings"
 }

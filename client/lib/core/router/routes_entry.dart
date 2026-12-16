@@ -38,7 +38,9 @@ List<RouteBase> entryRoutes() => [
     path: Routes.login,
     pageBuilder: (context, state) => fadePage(
       state,
-      const LoginScreen(),
+      LoginScreen(
+        isPinRecovery: state.uri.queryParameters[Routes.loginRecoverQuery] == '1',
+      ),
       // 태블릿에서 폰 비율 열 바깥도 같은 배경으로 채운다
       backdrop: const LoginSceneBackdrop(),
     ),
