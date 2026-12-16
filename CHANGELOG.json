@@ -1,15 +1,49 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-08T12:37:53Z",
-    "currentVersion": "2.112.0",
+    "lastUpdated": "2026-12-16T23:12:13Z",
+    "currentVersion": "2.112.1",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 364
+    "totalReleases": 365
   },
   "releases": [
+    {
+      "version": "2.112.1",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-16",
+      "pr_number": 1670,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **새 기능**\n  * 넘겨 둔 휴대폰의 보호자 화면을 비밀암호로 보호\n\n* **버그 수정**\n  * 초대 코드로 합류한 보호자도 비밀암호를 만들도록 수정\n  * 연결 코드와 초대 코드 위치 안내를 바로잡음\n\n* **개선**\n  * 주간 계획과 홈의 로딩·빈 화면 정리\n  * 크레딧 안내 문구와 권유 순서 정리",
+      "parsed_changes": {
+        "새_기능": {
+          "title": "새 기능",
+          "items": [
+            "넘겨 둔 휴대폰의 보호자 화면을 비밀암호로 보호"
+          ]
+        },
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "초대 코드로 합류한 보호자도 비밀암호를 만들도록 수정",
+            "연결 코드와 초대 코드 위치 안내를 바로잡음"
+          ]
+        },
+        "개선": {
+          "title": "개선",
+          "items": [
+            "주간 계획과 홈의 로딩·빈 화면 정리",
+            "크레딧 안내 문구와 권유 순서 정리"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "2.112.0",
       "project_type": "flutter",
