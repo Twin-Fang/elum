@@ -1021,6 +1021,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notificationSettingCoGuardianJoined => '새 보호자가 함께할 때';
 
   @override
+  String get notificationSettingCreditRefilledMonth => '이번 달 크레딧이 채워졌을 때';
+
+  @override
   String get notificationSettingCreditRefilled => '이번 주 크레딧이 채워졌을 때';
 
   @override
@@ -1073,6 +1076,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => '새 보호자가 함께하기 시작했어요';
+
+  @override
+  String get notificationCreditRefilledMonth => '이번 달 크레딧이 채워졌어요';
 
   @override
   String get notificationCreditRefilled => '이번 주 크레딧이 채워졌어요';
@@ -1448,7 +1454,7 @@ class AppLocalizationsKo extends AppLocalizations {
       locale: localeName,
       other: '$purchased개',
     );
-    return '남은 크레딧 $_temp0도 사라져요\n산 크레딧 $_temp1도 들어 있어요';
+    return '남은 크레딧 $_temp0도 사라져요\n구매한 크레딧 $_temp1도 들어 있어요';
   }
 
   @override
@@ -2129,7 +2135,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myCreditKindBonus => '보너스';
 
   @override
-  String get myCreditKindPurchased => '산 크레딧';
+  String get myCreditKindPurchased => '구매한 크레딧';
 
   @override
   String get myCreditSubscribeLabel => '구독하면';
@@ -2138,10 +2144,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myCreditSubscribeBody => 'AI 그림도 그리고 일과도 알아서 보내요';
 
   @override
-  String get myCreditPackLabelFree => '크레딧만 따로 사기';
-
-  @override
-  String get myCreditPackLabelPro => '크레딧 더 사기';
+  String get myCreditPackLabel => '크레딧 꾸러미';
 
   @override
   String get creditGetMore => '크레딧 더 받기';
@@ -2196,7 +2199,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2215,6 +2218,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get creditHistoryFree => '크레딧 없이';
+
+  @override
+  String get creditHistoryKindMonthlyGrant => '이번 달 크레딧을 채워드렸어요';
 
   @override
   String get creditHistoryKindWeeklyGrant => '이번 주 크레딧을 채워드렸어요';
@@ -4855,7 +4861,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '오늘 무료 $freeCount번을 다 썼어요, 크레딧 $credits개를 써요',
+      other: '오늘 크레딧 없이 그리는 $freeCount번을 다 썼어요, 크레딧 $credits개를 써요',
     );
     return '$_temp0';
   }
@@ -4865,7 +4871,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro는 하루 $count번 무료로 다시 그려요',
+      other: 'Pro는 하루 $count번 크레딧 없이 다시 그려요',
     );
     return '$_temp0';
   }
@@ -5307,7 +5313,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '오늘 $count번 더 무료',
+      other: '오늘 $count번 더 크레딧 없이',
     );
     return '$_temp0';
   }
@@ -5326,7 +5332,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro는 일과 글이 제한 없고, 다시 그리기는 하루 $count번 무료예요',
+      other: 'Pro는 일과 글이 제한 없고, 다시 그리기는 하루 $count번 크레딧 없이 해요',
     );
     return '$_temp0';
   }
@@ -5339,7 +5345,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro는 다시 그리기가 하루 $count번 무료예요',
+      other: 'Pro는 다시 그리기를 하루 $count번 크레딧 없이 해요',
     );
     return '$_temp0';
   }
@@ -5349,7 +5355,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '하루 $count번 무료',
+      other: '하루 $count번 크레딧 없이',
     );
     return '$_temp0';
   }
@@ -5359,7 +5365,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return '다시 그리기 오늘 $left/$cap번 무료';
+    return '다시 그리기 오늘 $left/$cap번 크레딧 없이';
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -8,6 +9,7 @@ import '../../../../core/text/keep_words.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
+import '../../../credit/application/credit_costs.dart';
 import '../../application/notification_day_grouping.dart';
 import '../../domain/app_notification.dart';
 import '../../domain/notification_type.dart';
@@ -16,7 +18,7 @@ import '../../../../core/layout/app_text_scale.dart';
 
 /// 알림 한 줄 (시안 1724:8346): 민트 네모 아이콘(안 읽음 점) > (이룸이 이름) 제목 · 오른쪽 위 시각 > 회색 설명 한 줄
 /// 모든 종류가 같은 틀 (설명이 없는 종류는 제목만, 한 줄이면 아이콘 높이 가운데)
-class NotificationRow extends StatelessWidget {
+class NotificationRow extends ConsumerWidget {
   const NotificationRow({
     super.key,
     required this.notification,
@@ -51,11 +53,11 @@ class NotificationRow extends StatelessWidget {
   static const _detailMaxLines = 1;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = context.colors;
     final typo = context.typo;
     final profileName = notification.profileName;
-    final headline = notificationHeadline(context.l10n, notification);
+    final headline = notificationHeadline(context.l10n, notification, ref.watch(creditPeriodUnitProvider));
     final detail = notificationDetailLine(context.l10n, notification);
     final headlineStyle = typo.notificationRowText.copyWith(color: colors.notificationRowText);
     final mutedStyle = typo.notificationRowTime.copyWith(color: colors.notificationMutedText);

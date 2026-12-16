@@ -1015,6 +1015,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationSettingCoGuardianJoined => '新しい保護者が加わったとき';
 
   @override
+  String get notificationSettingCreditRefilledMonth => '今月のクレジットが補充されたとき';
+
+  @override
   String get notificationSettingCreditRefilled => '今週のクレジットが補充されたとき';
 
   @override
@@ -1067,6 +1070,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => '新しい保護者が加わりました';
+
+  @override
+  String get notificationCreditRefilledMonth => '今月のクレジットが補充されました';
 
   @override
   String get notificationCreditRefilled => '今週のクレジットが補充されました';
@@ -2129,10 +2135,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myCreditSubscribeBody => 'AIの絵も描けて、日課も自動で送ります';
 
   @override
-  String get myCreditPackLabelFree => 'クレジットだけ買う';
-
-  @override
-  String get myCreditPackLabelPro => 'クレジットをもっと買う';
+  String get myCreditPackLabel => 'クレジットパック';
 
   @override
   String get creditGetMore => 'クレジットをもっともらう';
@@ -2188,7 +2191,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2207,6 +2210,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get creditHistoryFree => 'クレジットなし';
+
+  @override
+  String get creditHistoryKindMonthlyGrant => '今月のクレジットを補充しました';
 
   @override
   String get creditHistoryKindWeeklyGrant => '今週のクレジットを補充しました';
@@ -4839,7 +4845,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '今日の無料$freeCount回を使い切りました。クレジットを$credits個使います',
+      other: '今日のクレジットなし$freeCount回を使い切りました。クレジットを$credits個使います',
     );
     return '$_temp0';
   }
@@ -4849,7 +4855,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Proは1日$count回まで無料で描き直せます',
+      other: 'Proは1日$count回までクレジットなしで描き直せます',
     );
     return '$_temp0';
   }
@@ -5289,7 +5295,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '今日はあと$count回無料',
+      other: '今日はあと$count回クレジットなし',
     );
     return '$_temp0';
   }
@@ -5308,7 +5314,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Proは日課の文が制限なしで、描き直しは1日$count回無料です',
+      other: 'Proは日課の文が制限なしで、描き直しは1日$count回クレジットなしです',
     );
     return '$_temp0';
   }
@@ -5321,7 +5327,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Proは描き直しが1日$count回無料です',
+      other: 'Proは描き直しが1日$count回クレジットなしです',
     );
     return '$_temp0';
   }
@@ -5331,7 +5337,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '1日$count回無料',
+      other: '1日$count回クレジットなし',
     );
     return '$_temp0';
   }
@@ -5341,7 +5347,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return '描き直し 今日$left/$cap回無料';
+    return '描き直し 今日$left/$cap回クレジットなし';
   }
 
   @override

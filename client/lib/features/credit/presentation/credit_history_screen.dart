@@ -98,10 +98,7 @@ class _CreditHistoryScreenState extends ConsumerState<CreditHistoryScreen> {
         Padding(
           padding: EdgeInsets.only(bottom: context.space.lg.h),
           child: Center(
-            child: ElumSpinner(
-              size: 24.w,
-              color: context.colors.creditHistoryMutedText,
-            ),
+            child: ElumSpinner.wait(),
           ),
         ),
       if (state.moreFailure case final failure?)

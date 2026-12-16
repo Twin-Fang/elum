@@ -49,6 +49,14 @@ enum CreditPeriodUnit {
         : l10n.onboardingImageStyleCreditIntroWeek(grantPerPeriod);
   }
 
+  /// 알림 설정의 크레딧 줄 이름
+  String notificationSettingCreditRefilled(AppLocalizations l10n) =>
+      isMonth ? l10n.notificationSettingCreditRefilledMonth : l10n.notificationSettingCreditRefilled;
+
+  /// 알림함의 크레딧 알림 한 줄
+  String notificationCreditRefilled(AppLocalizations l10n) =>
+      isMonth ? l10n.notificationCreditRefilledMonth : l10n.notificationCreditRefilled;
+
   /// 알림 켜기 안내 셋째 줄 (주간 리포트 권한 없을 때)
   String notificationIntroCreditRefilled(AppLocalizations l10n) =>
       isMonth ? l10n.notificationIntroCreditRefilledMonth : l10n.notificationIntroCreditRefilledWeek;

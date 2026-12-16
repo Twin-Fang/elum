@@ -1012,6 +1012,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationSettingCoGuardianJoined => '有新监护人加入时';
 
   @override
+  String get notificationSettingCreditRefilledMonth => '本月积分补满时';
+
+  @override
   String get notificationSettingCreditRefilled => '本周积分补满时';
 
   @override
@@ -1064,6 +1067,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notificationCoGuardianJoined => '有新监护人开始一起照顾了';
+
+  @override
+  String get notificationCreditRefilledMonth => '本月积分已补满';
 
   @override
   String get notificationCreditRefilled => '本周积分已补满';
@@ -2121,10 +2127,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myCreditSubscribeBody => '可以画AI图片，日常也会自动发送';
 
   @override
-  String get myCreditPackLabelFree => '单独购买积分';
-
-  @override
-  String get myCreditPackLabelPro => '再买一些积分';
+  String get myCreditPackLabel => '积分礼包';
 
   @override
   String get creditGetMore => '获取更多积分';
@@ -2179,7 +2182,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2198,6 +2201,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get creditHistoryFree => '不用积分';
+
+  @override
+  String get creditHistoryKindMonthlyGrant => '本月积分已补满';
 
   @override
   String get creditHistoryKindWeeklyGrant => '本周积分已补满';
@@ -4819,7 +4825,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '今天的$freeCount次免费已用完，将使用$credits个积分',
+      other: '今天$freeCount次不用积分的机会已用完，将使用$credits个积分',
     );
     return '$_temp0';
   }
@@ -4829,7 +4835,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro每天可免费重新画$count次',
+      other: 'Pro每天可不用积分重新画$count次',
     );
     return '$_temp0';
   }
@@ -5267,7 +5273,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '今天还可免费$count次',
+      other: '今天还可不用积分$count次',
     );
     return '$_temp0';
   }
@@ -5286,7 +5292,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro的日常文字不限，重新画每天免费$count次',
+      other: 'Pro的日常文字不限，重新画每天$count次不用积分',
     );
     return '$_temp0';
   }
@@ -5299,7 +5305,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro重新画每天免费$count次',
+      other: 'Pro重新画每天$count次不用积分',
     );
     return '$_temp0';
   }
@@ -5309,7 +5315,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '每天免费$count次',
+      other: '每天$count次不用积分',
     );
     return '$_temp0';
   }
@@ -5319,7 +5325,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String myCreditFreeRegenerateToday(int left, int cap) {
-    return '今天重新画免费 $left/$cap次';
+    return '今天重新画不用积分 $left/$cap次';
   }
 
   @override
