@@ -1705,5 +1705,8 @@
   "@pinLockedSentence": {"description": "비밀암호 잠김 팝업 문장. 남은 분", "placeholders": {"minutes": {"type": "int"}}},
   "pinForgotConfirmTitle": "¿Eres la persona cuidadora?",
   "pinForgotConfirmMessage": "Al volver a iniciar sesión,\nel código actual se borra y creas uno nuevo",
-  "modeSwitchToElumiSettings": "Solo la persona cuidadora puede cambiar los ajustes"
+  "modeSwitchToElumiSettings": "Solo la persona cuidadora puede cambiar los ajustes",
+  "modeSwitchNoPinTitle": "Aún no hay código",
+  "modeSwitchNoPinMessage": "Vuelve a iniciar sesión con la cuenta cuidadora\npara crearlo",
+  "pinChangeJoinDescription": "Este número bloquea la pantalla de la persona cuidadora"
 }

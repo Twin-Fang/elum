@@ -6442,4 +6442,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get modeSwitchToElumiSettings =>
       'Solo la persona cuidadora puede cambiar los ajustes';
+
+  @override
+  String get modeSwitchNoPinTitle => 'Aún no hay código';
+
+  @override
+  String get modeSwitchNoPinMessage =>
+      'Vuelve a iniciar sesión con la cuenta cuidadora\npara crearlo';
+
+  @override
+  String get pinChangeJoinDescription =>
+      'Este número bloquea la pantalla de la persona cuidadora';
 }

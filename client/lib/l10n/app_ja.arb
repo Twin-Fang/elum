@@ -1705,5 +1705,8 @@
   "@pinLockedSentence": {"description": "비밀암호 잠김 팝업 문장. 남은 분", "placeholders": {"minutes": {"type": "int"}}},
   "pinForgotConfirmTitle": "保護者の方ですか?",
   "pinForgotConfirmMessage": "もう一度ログインすると\n今の暗証番号が消えて、新しく作ります",
-  "modeSwitchToElumiSettings": "設定は保護者だけが変更できます"
+  "modeSwitchToElumiSettings": "設定は保護者だけが変更できます",
+  "modeSwitchNoPinTitle": "暗証番号がまだありません",
+  "modeSwitchNoPinMessage": "保護者のアカウントでもう一度ログインすると\n作れます",
+  "pinChangeJoinDescription": "保護者の画面をロックする番号です"
 }

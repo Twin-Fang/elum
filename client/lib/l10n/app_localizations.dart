@@ -10336,6 +10336,24 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'설정은 보호자만 바꿀 수 있어요'**
   String get modeSwitchToElumiSettings;
+
+  /// 암호가 없는 보호자 휴대폰에서 배지를 눌렀을 때 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀암호가 아직 없어요'**
+  String get modeSwitchNoPinTitle;
+
+  /// 위 팝업 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'보호자 계정으로 다시 로그인하면\n만들 수 있어요'**
+  String get modeSwitchNoPinMessage;
+
+  /// 초대 합류 직후 비밀암호 만들기 화면의 설명 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'보호자 화면을 잠그는 번호예요'**
+  String get pinChangeJoinDescription;
 }
 
 class _AppLocalizationsDelegate

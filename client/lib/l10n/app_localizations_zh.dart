@@ -5975,4 +5975,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get modeSwitchToElumiSettings => '只有监护人可以更改设置';
+
+  @override
+  String get modeSwitchNoPinTitle => '还没有密码';
+
+  @override
+  String get modeSwitchNoPinMessage => '用监护人账号重新登录后\n即可设置';
+
+  @override
+  String get pinChangeJoinDescription => '这是锁定监护人画面的数字';
 }

@@ -134,7 +134,7 @@ class AuthRepository {
   bool _guardianPinSetupAllowed = false;
   bool guardianPinSetupPending = false;
 
-  /// 앱 시작 때 세션은 있는데 이 휴대폰에 잠금이 없으면 암호 만들기를 다시 세운다.
+  /// 앱 시작 때·초대 합류 직후, 세션은 있는데 이 휴대폰에 잠금이 없으면 암호 만들기를 세운다.
   ///
   /// 로그인 직후 메모리에만 있던 대기 표시는 앱을 끄면 사라져, 만들기를 건너뛴 채
   /// 재시작하면 잠금 없이 보호자 홈이 열린다. 이룸이 휴대폰·역할 미정은 대상이 아니다.

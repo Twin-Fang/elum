@@ -193,10 +193,11 @@ List<RouteBase> guardianSettingsRoutes() => [
     pageBuilder: (context, state) => slidePage(
       state,
       // 암호가 없는 휴대폰이 보호자 화면에 들어올 때 거치는 길이다
-      // key: 바꾸기 화면 위에서 암호를 찾고 만들기로 다시 올 때 이전 단계 상태를 버림 (#1632)
+      // key: 바꾸기 <-> 만들기 사이에만 이전 단계 상태를 버림 (합류 뒤 만들기는 다른 길로 다시 와도 유지)
       PinChangeScreen(
-        key: ValueKey(state.uri.queryParameters['from']),
-        createOnly: state.uri.queryParameters['from'] == 'login',
+        key: ValueKey(state.uri.queryParameters['from'] != null),
+        createOnly: const {'login', Routes.guardianPinFromJoinValue}.contains(state.uri.queryParameters['from']),
+        isAfterJoin: state.uri.queryParameters['from'] == Routes.guardianPinFromJoinValue,
       ),
     ),
   ),

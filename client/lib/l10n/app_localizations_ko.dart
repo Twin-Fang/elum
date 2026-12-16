@@ -6021,4 +6021,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get modeSwitchToElumiSettings => '설정은 보호자만 바꿀 수 있어요';
+
+  @override
+  String get modeSwitchNoPinTitle => '비밀암호가 아직 없어요';
+
+  @override
+  String get modeSwitchNoPinMessage => '보호자 계정으로 다시 로그인하면\n만들 수 있어요';
+
+  @override
+  String get pinChangeJoinDescription => '보호자 화면을 잠그는 번호예요';
 }
