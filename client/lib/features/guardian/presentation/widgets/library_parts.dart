@@ -28,7 +28,7 @@ import '../../../../core/widgets/elum_state_body.dart';
 
 /// 제목 + 오른쪽 📅 주간 계획 동그라미(Free 는 PRO) + (폰만) 오른쪽 위 이룸이 화면 배지. 태블릿은 옆 메뉴에 입구가 있다
 class LibraryManageHeader extends ConsumerWidget {
-  const LibraryManageHeader();
+  const LibraryManageHeader({super.key});
 
   /// 입구 2개를 제목 옆 한 줄에 둘 수 있는 최소 폭 (393 폰은 제목이 한 글자씩 꺾여 아래 줄로 내림)
   static const _twoEntriesInlineMinWidth = 480.0;
@@ -129,7 +129,7 @@ class LibraryManageHeader extends ConsumerWidget {
 
 /// 원본이 하나도 없을 때: 화면 한 장 빈 상태 공통 모양 (그림 > 제목 > 한 줄). 만들기는 아래 `+ 새로 만들기` 가 맡는다
 class LibraryEmptyState extends StatelessWidget {
-  const LibraryEmptyState({required this.bottomSpace});
+  const LibraryEmptyState({super.key, required this.bottomSpace});
 
   /// 아래 `+ 새로 만들기` 자리만큼 비운다 (가운데가 버튼에 가리지 않게)
   final double bottomSpace;
@@ -151,6 +151,7 @@ class LibraryEmptyState extends StatelessWidget {
 /// 가운데 아래 `+ 새로 만들기` (글자가 있는 둥근 버튼 — 무엇을 하는지 바로 보이게, 시안 1664:6876)
 class CreateRoutineFab extends StatelessWidget {
   const CreateRoutineFab({
+    super.key,
     required this.isBusy,
     required this.onTap,
     this.isLoading = false,
