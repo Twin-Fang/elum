@@ -122,7 +122,6 @@ class _NoticeHistoryCardState extends State<NoticeHistoryCard> {
               ElumDialogButton(
                 label: keepWords(button.label, locale: context.appLocale),
                 semanticsLabel: button.label,
-                centerLines: true,
                 onTap: () => _onButtonPressed(button.url),
               ),
             ],

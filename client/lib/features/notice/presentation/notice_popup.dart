@@ -188,7 +188,6 @@ class _NoticePopupCardState extends State<NoticePopupCard> {
                   // 관리자가 쓴 문구라 길 수 있다(최대 20자). 말줄임 없이 어절에서 꺾는다 (R2)
                   label: keepWords(button.label, locale: context.appLocale),
                   semanticsLabel: button.label,
-                  centerLines: true,
                   onTap: _open,
                 ),
             ],

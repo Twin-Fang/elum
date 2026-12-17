@@ -56,16 +56,11 @@ class ElumDialogAction<T> {
     required this.label,
     this.value,
     this.tone = ElumDialogTone.primary,
-    this.centerLines = false,
   });
 
   final String label;
   final T? value;
   final ElumDialogTone tone;
-
-  /// 문구가 두 줄로 꺾일 수 있는 버튼 — 줄마다 가운데로 맞춘다.
-  /// 두 버튼이 나란한 팝업에서 긴 문구(광고 보고 더 만들기)가 꺾일 때 쓴다.
-  final bool centerLines;
 }
 
 /// 앱 공통 팝업 (Figma `팝업` 732:5835).
@@ -287,7 +282,6 @@ class ElumDialogCard<T> extends StatelessWidget {
                   ElumDialogButton(
                     label: action.label,
                     tone: action.tone,
-                    centerLines: action.centerLines,
                     onTap: () => Navigator.of(context).pop(action.value),
                   ),
               ],
@@ -396,7 +390,6 @@ class ElumDialogButton extends StatelessWidget {
     required this.onTap,
     this.tone = ElumDialogTone.primary,
     this.semanticsLabel,
-    this.centerLines = false,
   });
 
   /// 보이는 문구. 공지처럼 어절 단위로 끊으려면 표시를 넣은 문구를 주고
@@ -406,12 +399,8 @@ class ElumDialogButton extends StatelessWidget {
   final ElumDialogTone tone;
   final String? semanticsLabel;
 
-  /// 문구가 두 줄로 꺾일 수 있는 버튼(공지의 관리자 문구). 줄마다 가운데로 맞춘다.
-  final bool centerLines;
-
-
   /// 문구가 두 줄로 꺾일 때 가장자리에 붙지 않게 둔다. 한 줄 문구는 가운데라 영향이 없다.
-  static const padH = 8.0;
+  static const padH = 16.0;
   static const _padV = 8.0;
 
   /// 손가락 자리 최소 44. 높이는 `.h` 로 줄어드는데, 세로가 짧은
@@ -458,9 +447,8 @@ class ElumDialogButton extends StatelessWidget {
             child: Text(
               label,
               semanticsLabel: semanticsLabel,
-              // 한 줄 문구에 가운데 정렬을 걸면 글자가 0.1px 쯤 밀려 기존 팝업 골든이
-              // 전부 깨진다. 꺾일 수 있는 문구에만 건다.
-              textAlign: centerLines ? TextAlign.center : null,
+              // 큰 글자에서 두 줄로 꺾여도 줄마다 가운데 (#1673)
+              textAlign: TextAlign.center,
               style: context.typo.dialogAction.copyWith(color: fg),
             ),
           ),
