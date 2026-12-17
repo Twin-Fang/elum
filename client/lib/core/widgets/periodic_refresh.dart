@@ -64,7 +64,10 @@ class _PeriodicRefreshState extends State<PeriodicRefresh>
       _stop();
       return;
     }
-    if (wasVisible == false && _isAppResumed) _refresh();
+    // didChangeDependencies 는 빌드 중 > provider 무효화는 프레임 뒤에 (#1676)
+    if (wasVisible == false && _isAppResumed) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
+    }
     _startIfActive();
   }
 
