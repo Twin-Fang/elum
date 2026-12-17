@@ -7,6 +7,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_button_row.dart';
 import '../../../../core/widgets/reorder_finger_follow.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../../shared/models/routine.dart';
@@ -347,22 +348,28 @@ class _RoutineGroupSheetState extends ConsumerState<_RoutineGroupSheet> {
         ),
         SizedBox(height: space.sm.h),
         // 일과 넣기(보조, 웜그레이 + 남색 글) · 사이 8 · 오늘 보내기
-        Row(
-          children: [
-            Expanded(
+        // 문구가 칸을 넘으면 위아래로 (#1673)
+        ElumButtonRow(
+          gap: space.xs.w,
+          slots: [
+            ElumButtonSlot(
               flex: 2,
+              label: l10n.routineGroupSheetAdd,
+              style: context.typo.button,
+              padding: space.md.w,
               child: ElumButton(
                 label: l10n.routineGroupSheetAdd,
                 backgroundColor: context.colors.buttonNeutral,
                 labelColor: context.colors.buttonNeutralText,
-                onPressed: _isSaving
-                    ? null
-                    : () => _close(GroupSheetAction.addRoutines),
+                onPressed: _isSaving ? null : () => _close(GroupSheetAction.addRoutines),
               ),
             ),
-            SizedBox(width: space.xs.w),
-            Expanded(
+            ElumButtonSlot(
               flex: 3,
+              isPrimary: true,
+              label: l10n.routineLibrarySendToday,
+              style: context.typo.button,
+              padding: space.md.w,
               child: ElumButton(
                 label: l10n.routineLibrarySendToday,
                 loading: _isSaving,

@@ -5,6 +5,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_button_row.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
 import '../../domain/routine_memory.dart';
@@ -71,16 +72,23 @@ class _MemoryRuleSheet extends StatelessWidget {
               ),
           ],
           SizedBox(height: space.md.h),
-          Row(
-            children: [
-              if (primaryAction != null) ...[
-                Expanded(
+          // 문구가 칸을 넘으면 위아래로 (#1673)
+          ElumButtonRow(
+            gap: space.xs.w,
+            slots: [
+              if (primaryAction != null)
+                ElumButtonSlot(
+                  isPrimary: true,
+                  label: primaryAction.$2,
+                  style: context.typo.button,
+                  padding: space.md.w,
                   child: ElumButton(label: primaryAction.$2, onPressed: () => Navigator.of(context).pop(primaryAction.$1)),
                 ),
-                SizedBox(width: space.xs.w),
-              ],
-              Expanded(
-                // 지우기는 보조 버튼 (주 동작과 같은 무게로 두지 않음, 누르면 확인 팝업)
+              // 지우기는 보조 버튼 (주 동작과 같은 무게로 두지 않음, 누르면 확인 팝업)
+              ElumButtonSlot(
+                label: l10n.memoryRuleDelete,
+                style: context.typo.linkLater,
+                padding: space.lg.w,
                 child: ElumSecondaryButton(
                   label: l10n.memoryRuleDelete,
                   onTap: () => Navigator.of(context).pop(MemoryRuleSheetAction.delete),

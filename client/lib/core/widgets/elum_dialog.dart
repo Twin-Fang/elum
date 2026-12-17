@@ -7,6 +7,7 @@ import '../l10n/l10n_context.dart';
 import '../text/keep_words.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
+import 'elum_button_row.dart';
 import 'elum_error_code_text.dart';
 import 'elum_overlay_transition.dart';
 import 'elum_state_icon.dart';
@@ -356,14 +357,11 @@ class ElumDialogSurface extends StatelessWidget {
   }
 }
 
-/// 버튼 줄. 하나면 꽉 채우고, 둘이면 반씩 나눈다.
-///
-/// **두 버튼 높이를 맞춘다.** 한쪽 문구만 두 줄로 꺾이면(공지의 긴 버튼 문구) 그쪽만
-/// 키가 커져 줄이 들쭉날쭉해진다. 한 줄일 때는 둘 다 최소 높이라 모양이 같다.
+/// 버튼 줄. 하나면 꽉 채우고, 둘이면 반씩 나눈다. 반 폭에 한 줄로 안 들어가면 위아래로 쌓는다 (#1673)
 class ElumDialogButtonRow extends StatelessWidget {
   const ElumDialogButtonRow({super.key, required this.children});
 
-  final List<Widget> children;
+  final List<ElumDialogButton> children;
 
   /// 두 개일 때 사이 4.
   ///
@@ -373,13 +371,19 @@ class ElumDialogButtonRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final row = <Widget>[];
-    for (final (i, child) in children.indexed) {
-      if (i > 0) row.add(SizedBox(width: gap.w));
-      row.add(Expanded(child: child));
-    }
-    return IntrinsicHeight(
-      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: row),
+    return ElumButtonRow(
+      gap: gap.w,
+      slots: [
+        for (final button in children)
+          ElumButtonSlot(
+            label: button.label,
+            style: context.typo.dialogAction,
+            padding: ElumDialogButton.padH.w,
+            // 주 동작은 뒤쪽 버튼
+            isPrimary: button == children.last,
+            child: button,
+          ),
+      ],
     );
   }
 }
@@ -407,7 +411,7 @@ class ElumDialogButton extends StatelessWidget {
 
 
   /// 문구가 두 줄로 꺾일 때 가장자리에 붙지 않게 둔다. 한 줄 문구는 가운데라 영향이 없다.
-  static const _padH = 8.0;
+  static const padH = 8.0;
   static const _padV = 8.0;
 
   /// 손가락 자리 최소 44. 높이는 `.h` 로 줄어드는데, 세로가 짧은
@@ -449,7 +453,7 @@ class ElumDialogButton extends StatelessWidget {
             color: bg,
             borderRadius: BorderRadius.circular(context.space.buttonRadius),
           ),
-          padding: EdgeInsets.symmetric(horizontal: _padH.w, vertical: _padV),
+          padding: EdgeInsets.symmetric(horizontal: padH.w, vertical: _padV),
           child: Center(
             child: Text(
               label,
