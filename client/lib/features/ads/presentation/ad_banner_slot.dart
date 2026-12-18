@@ -9,6 +9,7 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 
 import '../data/ad_banner_loader.dart';
+import '../application/ad_banner_timing.dart';
 import '../application/ad_gate.dart';
 import '../../../core/config/ad_ids.dart';
 
@@ -48,8 +49,6 @@ class AdBannerSlot extends ConsumerStatefulWidget {
 }
 
 class _AdBannerSlotState extends ConsumerState<AdBannerSlot> {
-  static const _retryDelays = [Duration(seconds: 30), Duration(seconds: 60)];
-
   /// 목록 사이 틀: 안쪽 여백 · 라벨↔배너 간격
   static const _framePadding = 12.0;
   static const _labelGap = 6.0;
@@ -89,8 +88,8 @@ class _AdBannerSlotState extends ConsumerState<AdBannerSlot> {
       setState(() => _banner = result);
       return;
     }
-    if (_attempt < _retryDelays.length) {
-      _retry = Timer(_retryDelays[_attempt++], _load);
+    if (_attempt < AdBannerTiming.retryDelays.length) {
+      _retry = Timer(AdBannerTiming.retryDelays[_attempt++], _load);
     }
   }
 

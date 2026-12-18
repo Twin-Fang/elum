@@ -3,6 +3,7 @@ package com.chuseok22.elumserver.admin.application.controller;
 import com.chuseok22.elumserver.admin.application.dto.response.AdminImageProviderView;
 import com.chuseok22.elumserver.admin.application.dto.response.SettingRow;
 import com.chuseok22.elumserver.admin.application.service.AdminTextProviderService;
+import com.chuseok22.elumserver.admin.application.service.ControlTowerAttentionService;
 import com.chuseok22.elumserver.admin.application.service.SettingsEditorService;
 import com.chuseok22.elumserver.admin.application.service.SettingsSection;
 import com.chuseok22.elumserver.admin.application.service.SystemConfigOverviewService;
@@ -53,14 +54,16 @@ public class AdminConfigController {
   private final MemberPickerService memberPickerService;
   private final AdminTextProviderService adminTextProviderService;
   private final SettingsEditorService settingsEditorService;
+  private final ControlTowerAttentionService controlTowerAttentionService;
 
-  /// 시스템 설정: 지금 적용 중 요약 + 다른 화면 바로가기 + 앱·회원·한도·메일 설정
+  /// 시스템 설정: 지금 적용 중 요약 + 다른 화면 바로가기 + 관제소 연동 + 앱·회원·한도·메일 설정
   @GetMapping("/admin/settings")
   public String settings(Model model) {
     List<SettingRow> allRows = overviewService.buildRows();
     LocalDateTime now = LocalDateTime.now();
     model.addAttribute("overview", overviewService.buildOverview(allRows, now));
     model.addAttribute("sectionLinks", settingsEditorService.sectionLinksOf(allRows));
+    model.addAttribute("controlTowerPanel", controlTowerAttentionService.buildPanel());
     model.addAttribute("editor", settingsEditorService.buildEditor(SettingsSection.SYSTEM, allRows, now.toLocalDate()));
     return "admin/settings";
   }
@@ -107,7 +110,7 @@ public class AdminConfigController {
   ) {
     try {
       rejectValueNotReady(key, value);
-      systemConfigService.update(key, value, actorOf(principal), reason);
+      systemConfigService.update(key, value, AdminActor.nameOf(principal), reason);
       return Map.of("ok", true, "message", key.getLabel() + " 설정을 저장했습니다.");
     } catch (CustomException e) {
       // reason: 입력칸 옆에 그대로 보일 이유 (입력값은 화면에 그대로 둠)
@@ -128,7 +131,7 @@ public class AdminConfigController {
       // 키 없는 제공자로 바꾸면 그 순간부터 카드 생성이 전부 실패한다. 화면 버튼이
       // 먼저 막지만, 요청을 직접 보내면 뚫리므로 여기서 한 번 더 막는다.
       rejectValueNotReady(key, value);
-      systemConfigService.update(key, value, actorOf(principal), reason);
+      systemConfigService.update(key, value, AdminActor.nameOf(principal), reason);
       redirectAttributes.addFlashAttribute("message", key.getLabel() + " 설정을 저장했습니다.");
     } catch (CustomException e) {
       redirectAttributes.addFlashAttribute("errorMessage", key.getLabel() + " 저장 실패: " + failureReason(e));
@@ -257,13 +260,8 @@ public class AdminConfigController {
     Principal principal,
     RedirectAttributes redirectAttributes
   ) {
-    systemConfigService.resetToDefault(key, actorOf(principal), reason);
+    systemConfigService.resetToDefault(key, AdminActor.nameOf(principal), reason);
     redirectAttributes.addFlashAttribute("message", key.getLabel() + " 설정을 기본값으로 복원했습니다.");
     return SettingsSection.of(key).redirectView();
-  }
-
-  /// 이력의 변경자 — 로그인한 관리자 아이디. 세션이 없으면(테스트 등) 서비스가 system 으로 적는다.
-  private static String actorOf(Principal principal) {
-    return principal == null ? null : principal.getName();
   }
 }

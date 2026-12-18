@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 홈 화면 앱 이름: 한국어(기본 values) 이룸, 그 밖의 언어 ELUM (#1419) -->
+    <string name="app_name">ELUM</string>
+    <!-- 잠금화면 카드 상태 알림 (LockScreenNotification): 채널 이름·설명, 제목, 본문 4종, 액션 3개. 다른 언어는 values-<언어>/ -->
+    <string name="lock_screen_channel_name">Tarjeta en la pantalla de bloqueo</string>
+    <string name="lock_screen_channel_description">Aviso silencioso que se muestra mientras la tarjeta de la pantalla de bloqueo está activada</string>
+    <string name="lock_screen_notification_title">Tarjeta de elum en la pantalla de bloqueo</string>
+    <string name="lock_screen_notification_idle">Enciende la pantalla para ver las rutinas de hoy</string>
+    <string name="lock_screen_notification_progress">Rutinas de Elumi hoy %1$d/%2$d</string>
+    <string name="lock_screen_notification_elumi">A la hora de la rutina, enciende la pantalla para ver la tarjeta que toca ahora</string>
+    <string name="lock_screen_notification_paused">En pausa hasta las %1$s</string>
+    <string name="lock_screen_action_show_now">Ver ahora</string>
+    <string name="lock_screen_action_pause">Pausar 1 hora</string>
+    <string name="lock_screen_action_resume">Volver a activar</string>
+    <!-- 홈 위젯 3종 (#1465): 이름·설명, 루미 한마디 8상태(보호자·이룸이 기기), 다음 일과, 연속·별, 그림 설명 -->
+    <string name="widget_today_name">Hoy con Lumi</string>
+    <string name="widget_today_description">Muestra la cara de Lumi y el avance de las rutinas de hoy</string>
+    <string name="widget_now_name">Tarjeta de ahora</string>
+    <string name="widget_now_description">Muestra en grande la tarjeta que toca ahora</string>
+    <string name="widget_streak_name">Estrellas y racha</string>
+    <string name="widget_streak_description">Muestra los días seguidos y las estrellas reunidas</string>
+    <string name="widget_message_stale_guardian">¿Vemos las rutinas de hoy con Lumi?</string>
+    <string name="widget_message_stale_elumi">¿Vemos lo que toca hoy con Lumi?</string>
+    <string name="widget_message_empty_guardian">¿Creamos la rutina de hoy?</string>
+    <string name="widget_message_empty_elumi">Hoy es día de descanso</string>
+    <string name="widget_message_done_guardian">¡Las rutinas de hoy están hechas!</string>
+    <string name="widget_message_done_elumi">¡Hoy lo hiciste todo! Genial</string>
+    <string name="widget_message_night">Mañana lo hacemos juntos otra vez</string>
+    <string name="widget_message_evening">Lumi te está esperando</string>
+    <string name="widget_message_morning_guardian">¡Buenos días! Rutinas de hoy: %1$d</string>
+    <string name="widget_message_morning_elumi">¡Buenos días! Tareas de hoy: %1$d</string>
+    <string name="widget_message_ready_guardian">Rutinas de hoy esperando: %1$d</string>
+    <string name="widget_message_ready_elumi">¿Empezamos? Tareas: %1$d</string>
+    <string name="widget_message_progress_guardian">Hoy: %1$d/%2$d hechas</string>
+    <string name="widget_message_progress_elumi">¡Muy bien! %1$d/%2$d</string>
+    <string name="widget_next_routine">Siguiente · %1$s</string>
+    <string name="widget_streak_days">%1$d días seguidos</string>
+    <string name="widget_star_count">Estrellas: %1$d</string>
+    <string name="widget_lumi_description">Lumi</string>
+    <string name="widget_card_picture_description">Imagen de la tarjeta</string>
+    <string name="widget_check_done">¡Listo!</string>
+    <string name="widget_check_praise">¡Muy bien!</string>
+    <string name="widget_continue_in_app">Sigue en la app</string>
+    <string name="widget_routine_list_name">Rutinas de hoy</string>
+    <string name="widget_routine_list_description">Mira tus rutinas de hoy de un vistazo</string>
+    <string name="widget_routine_list_header">Rutinas de hoy</string>
+    <string name="widget_quick_create_name">Crear rápido</string>
+    <string name="widget_quick_create_description">Crea una rutina nueva al instante</string>
+    <string name="widget_quick_create_button">Nueva rutina</string>
+    <string name="widget_preview_routine_1">Prepararse por la mañana</string>
+    <string name="widget_preview_routine_2">Ir a la escuela</string>
+    <string name="widget_preview_routine_3">Prepararse para dormir</string>
+</resources>

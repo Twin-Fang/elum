@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/l10n/batchim.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/config/ad_ids.dart';
 import '../../../ads/presentation/ad_banner_slot.dart';
@@ -12,7 +13,7 @@ import '../../../../shared/models/routine.dart';
 import 'grey_tile_shell.dart';
 import 'routine_loading_tile.dart';
 import 'routine_tile_gap.dart';
-import 'empty_past_label.dart';
+import 'empty_tile_label.dart';
 import 'routine_summary_tile.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../application/guardian_home_controller.dart';
@@ -96,7 +97,11 @@ class _PastRoutineSectionState extends ConsumerState<PastRoutineSection> {
       return;
     }
     ref.refreshRoutines();
-    showElumToast(context, l10n.todayRoutineCopied(copy.value!.displayTitle));
+    final copiedTitle = copy.value!.displayTitle;
+    showElumToast(
+      context,
+      l10n.todayRoutineCopied(copiedTitle, batchimOf(copiedTitle)),
+    );
   }
 
   @override
@@ -123,20 +128,27 @@ class _PastRoutineSectionState extends ConsumerState<PastRoutineSection> {
       }
       return async.isLoading
           ? const RoutineLoadingTile()
-          : const GreyTileShell(child: EmptyPastLabel());
+          : GreyTileShell(
+              child: EmptyTileLabel(message: context.l10n.todayRoutinePastEmpty),
+            );
     }
 
+    // 같은 이름이 두 줄 이상이면 그 줄들만 날짜를 붙여 구분 (다시하기 · 같은 일과를 다른 날 보낸 경우)
+    final titleCounts = <String, int>{};
+    for (final routine in routines) {
+      titleCounts.update(routine.displayTitle, (count) => count + 1, ifAbsent: () => 1);
+    }
     return Column(
       children: [
         for (final (index, routine) in routines.indexed) ...[
           if (index > 0) SizedBox(height: routineTileGap.h),
           Builder(
             builder: (context) {
-              // **날짜와 다시하기를 붙이지 않는다.** 시안(931:3896)에서 둘 다
-              // 빠졌다 — 지난 일과도 오늘 일과와 같은 68 짜리 줄이다.
-              // 다시하기는 줄을 눌러 여는 시트 안에 있다.
+              // 다시하기는 붙이지 않는다 (시안 931:3896, 줄을 눌러 여는 시트 안에 있다).
+              // 날짜는 같은 이름이 겹칠 때만 (그 밖에는 시안대로 68 짜리 줄)
               return RoutineSummaryTile(
                 routine: routine,
+                showDate: (titleCounts[routine.displayTitle] ?? 0) > 1,
                 // 지난 일과는 서버가 셈해 둔 값이 기준이다. 기기 기록은 오늘 것만 있다.
                 progress: routine.progressPercent / 100,
                 creatorName: shouldShowCreator

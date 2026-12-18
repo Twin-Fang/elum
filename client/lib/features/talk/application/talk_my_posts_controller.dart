@@ -65,4 +65,14 @@ class TalkMyPostsController extends AsyncNotifier<TalkFeedState> {
     state = AsyncData(current.copyWith(hasLoadMoreFailed: false));
     await loadMore();
   }
+
+  /// 처음부터 다시 받기 (당겨서 새로고침). 받아 둔 목록이 있으면 실패해도 그대로 두고 던진다 (화면이 실패 팝업)
+  Future<void> refresh() async {
+    final previousState = state.value;
+    final refreshedState = await AsyncValue.guard(build);
+    if (!ref.mounted) return;
+    final failure = refreshedState.error;
+    if (failure != null && previousState != null) throw failure;
+    state = refreshedState;
+  }
 }

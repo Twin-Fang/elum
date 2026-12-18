@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../theme/app_motion.dart';
 
 /// 정해진 자리에서 천천히 반짝이는 별 밭 (밤하늘 배경·장면 그림 공용)
 ///
@@ -43,7 +44,7 @@ class _TwinkleStarFieldState extends State<TwinkleStarField>
   void didChangeDependencies() {
     super.didChangeDependencies();
     // 접근성 설정은 실행 중에도 바뀐다
-    final shouldAnimate = !MediaQuery.disableAnimationsOf(context);
+    final shouldAnimate = !AppMotion.isReducedMotionOf(context);
     if (shouldAnimate && !_controller.isAnimating) {
       _controller.repeat();
     } else if (!shouldAnimate && _controller.isAnimating) {

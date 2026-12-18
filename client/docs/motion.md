@@ -77,17 +77,22 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 
 `lib/core/theme/app_motion.dart` 한 곳에서 관리한다. **화면에서 숫자를 직접 쓰지 않는다.**
 
-### Duration — 5단계
+### Duration — 5단계 (+ 용도가 묶인 긴 것)
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
-| `instant` | 100ms | 터치 피드백 |
+| `instant` | 150ms | 누르는 즉시 바뀌는 작은 상태 (스위치 손잡이 · 줄 눌림 바탕 · 머리 그림자) |
 | `fast` | 200ms | 기본 UI 전환, 선택 상태 변경 |
 | `normal` | 300ms | 카드·리스트 등장, 상태 변경 |
 | `slow` | 400ms | 페이지 전환, 모달 등장 |
 | `emphasis` | 500ms | 온보딩, 특수 진입 |
 | `ambient` | 700ms | **배경 색이 번지는 것만** — 일과 만들기 오로라 (#380) |
 | `tabIconSelect` | 1000ms | **보호자 칸 아이콘 고름 동작만** — 하단 바·옆 메뉴 (#934) |
+| `coachArrowLoop` | 900ms | 코치마크 화살표 한 번 오감 (반복, 동작 줄이기면 멈춤) |
+| `lumiPeekCycle` | 5200ms | 기다림 화면 루미가 나왔다 들어가 쉬는 한 바퀴 (반복) |
+| `loginSceneFloat` | 3600ms | 로그인 장면이 느리게 떠다니는 한 주기 (반복) |
+| `reorderGap` | 220ms | 카드 순서 변경에서 이웃 사이 틈이 벌어지고 닫힘 |
+| `arrangeJiggleHalfPeriod` | 260ms | 보관함 정리 모드 칸이 한 번 기울어짐 (반복) |
 
 `ambient`·`tabIconSelect`만 500을 넘는다. 500 상한의 이유는 "넘으면 기다리게 된다"인데 배경은
 아무것도 막지 않는다 — 글자·버튼은 페이지 전환(`slow`)에 맞춰 이미 자리를 잡고 눌린다.
@@ -98,22 +103,31 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 
 > **800ms는 너무 느리다.** RomRom이 페이지 전환에 800ms를 쓰다 400ms로 줄였다.
 
-### Curve — 4종
+### Curve — 8종
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
 | `standard` | `easeInOut` | 일반 상태 변화 |
 | `entry` | `easeOut` | 등장·진입 |
 | `decelerate` | `easeOutCubic` | 감속 |
-| `springOut` | `ElasticOutCurve(0.5)` | 버튼 눌림 복귀 |
+| `springOut` | `ElasticOutCurve(0.5)` | 등장 연출 (눌림 복귀는 물리 spring) |
+| `springPop` | `Cubic(0.34, 1.56, 0.64, 1)` | 톡 튀어나오는 등장 (AppPopIn · 축하 그림) — 한 번만 넘는다 |
+| `overshootOut` | `easeOutBack` | 끝을 살짝 넘었다 돌아오는 등장 (코치 시범 묶음 칸 · 루미가 나올 때) |
+| `accelerate` | `easeInCubic` | 점점 빨라지며 빠져나감 (루미가 들어갈 때) |
+| `exit` | `easeIn` | 사라짐 (바뀌는 안내 문구가 빠질 때) |
 
-### stagger
+기능 화면에서 `Curves.easeOutCubic` · `easeOut` · `easeInOut` 을 쓰지 않는다 — 각각 `decelerate` · `entry` · `standard` 와 같은 값이다 (#1530).
 
-| 토큰 | 값 | 용도 |
+### stagger — 쓰임마다 하나 (#1530)
+
+| 쓰임 | 토큰 · 위젯 | 간격 |
 | --- | --- | --- |
-| `staggerDelayMs` | 30ms | 리스트 아이템이 순차 등장하는 간격 |
+| 목록 줄 (설정 · 이야기 · 알림 · 리포트) | `AppReveal(index:)` · `revealInOrder([...])` (`staggerStep`, 상한 `maxStaggerIndex` 8) | 50ms |
+| 한 화면의 카드 묶음 (내 정보 · 내 크레딧) | `AppReveal(delay: sectionStagger * n)` | 70ms |
+| 장면 연출 (시작 화면 · 설계 원리 소개 · 이룸이 완료) | `sceneStagger` | 120ms |
+| 시트 머리 > 본문 (ElumSheetFrame 안) | `listStagger` × 2 | 60ms |
 
-리스트가 **동시에 팍 뜨지 않게** 한다. `index * staggerDelayMs`로 지연을 준다.
+화면에서 `Duration(milliseconds: staggerDelayMs * index)` 처럼 순번 지연을 손으로 계산하지 않는다 — 상한과 리듬이 화면마다 갈라진다.
 
 > 아이템이 20개를 넘으면 마지막 아이템이 600ms 뒤에 뜬다. 긴 목록은 **화면에 보이는
 > 앞쪽 몇 개까지만** stagger를 걸고 나머지는 즉시 표시한다.
@@ -133,11 +147,11 @@ offset(t) = A · e^(−λt) · sin(2π·c·t)
 
 | 상수 | 값 | 적용 대상 |
 | --- | --- | --- |
-| `scaleButton` | 0.97 | 버튼 (CTA, FAB 등) |
-| `scaleCard` | 0.985 | 카드·리스트 아이템 (면적이 넓다) |
-| `scaleIcon` | 0.93 | 아이콘 버튼 (뒤로가기 등 작은 영역) |
+| `scaleButton` | 0.96 | 버튼 (CTA, FAB 등) |
+| `scaleCard` | 0.98 | 카드·리스트 아이템 (면적이 넓다) |
+| `scaleIcon` | 0.88 | 아이콘 버튼 (뒤로가기 등 작은 영역) |
 
-면적이 넓을수록 **덜 줄인다.** 큰 카드를 0.93으로 줄이면 과장돼 보인다.
+면적이 넓을수록 **덜 줄인다.** 큰 카드를 0.88로 줄이면 과장돼 보인다.
 
 **Spring 파라미터**
 
@@ -147,8 +161,8 @@ damping ratio = damping / (2 × √(mass × stiffness))
 
 1.0 미만이면 bounce가 생긴다.
 
-- 버튼·카드: `stiffness: 300, damping: 20` → ratio ≈ 0.65 (살짝 bounce)
-- 아이콘: `stiffness: 300, damping: 30` → ratio ≈ 0.87 (안정적)
+- 모든 누름 복귀: `mass: 1, stiffness: 400, damping: 18` → ratio ≈ 0.45 (한 번 눈에 띄게 튕김)
+- 동작 줄이기면 크기를 바꾸지 않고 옅어지기만 한다
 
 **적용하지 않는 대상**
 
@@ -160,19 +174,47 @@ damping ratio = damping / (2 × √(mass × stiffness))
 카드 전체가 `AppPressable`인데 안에 메뉴 버튼이 있으면, 메뉴를 눌러도 **카드가 같이 줄어든다.**
 버튼을 `AppPressable` 바깥 형제로 빼거나 `Stack > Positioned`로 분리한다.
 
-### AppFadeSlideIn — 등장
+### AppReveal — 등장
 
-opacity 0→1 + 아래에서 살짝 올라오기. `delay`로 stagger를 만든다.
-기본값은 `normal`(300ms) + `entry` curve.
+opacity 0→1 + 아래에서 16px 올라오기. 지연 = `delay` + `index` × `staggerStep`(50ms, index 상한 8).
+기본값은 `normal`(300ms) + `entry` curve. 목록은 `revealInOrder([...])`로 감싸면 빈 간격을 빼고 순번을 매긴다.
 
-### AppSkeleton — 로딩 → 콘텐츠
+### AppPopIn · AppCountUp · AppCelebration (#1407)
 
-`AnimatedSwitcher` 기반으로 `fast`(200ms) fade 전환한다.
+| 위젯 | 움직임 | 토큰 |
+| --- | --- | --- |
+| `AppPopIn` | 0.7배·투명 > 끝을 살짝 넘었다가 1배 | `emphasis` · `springPop` |
+| `AppCountUp` | 숫자를 from > to 로 셈 | `countUp`(=`valueChange` 800) · `decelerate` |
+| `AppCelebration` | 그림 튐 > 뒤 빛 번짐·그림 위 빛 쓸기 > 제목·이유 한 줄 > 이전 → 이후 게이지, 시작 햅틱 | `celebrationSequence`(1800) |
+| `ProMemberCardSurface(hasShineSweep)` | 금빛 회원 카드 위로 빛 띠가 한 번 지나감 (판이 자리 잡은 `slow` 뒤) | `shineSweep`(700) · `standard` |
 
-**빈 화면이나 스피너만 띄우지 않는다.** 로딩 상태는 실제 콘텐츠의 형태를 미리 보여준다.
+모두 동작 줄이기면 끝 모습으로 바로 보인다 (`AppMotion.isReducedMotionOf`).
 
-> 단, 화면 구조가 복잡해 스켈레톤이 오히려 혼란스러우면 스피너가 낫다.
-> RomRom도 홈탭은 레이어드 레이아웃이라 스켈레톤을 포기하고 스피너로 되돌렸다.
+### CollapseWhileKeyboardOpen — 키보드가 열려 있는 동안 접힘 (#1607)
+
+키보드가 열려 입력칸에 포커스가 있는 동안 높이와 투명도가 0 으로 줄고(`normal` · `standard`), 키보드가 내려가기 시작하면 바로 펼쳐진다.
+같은 자리에서 크기와 투명도만 바꾸므로 이웃 입력칸이 다시 만들어지지 않는다(키보드 연결 유지). 접힌 동안은 눌림 · 포커스 · 낭독에서 빠진다.
+키보드 높이만 보면 키보드 종류를 바꿀 때 잘못 펼쳐지고, 포커스만 보면 하드웨어 키보드에서도 접혀서 둘을 함께 본다. 동작 줄이기면 전환 없이 바로 바뀐다.
+쓰는 곳: 일과 만들기 하단 묶음의 부가 줄(`aboveButton` · `belowButton`)과 단계 머리 그림(`RoutineFlowStepIcon`).
+
+### 화면 코드의 `Duration(` · `Curves.` 금지 (#1407)
+
+`tool/check_design_rules.dart` 의 `motion-literal` 규칙이 `lib/features/**/presentation/**` 와 `lib/core/widgets/**` 에서 잡는다 (동결 0줄).
+- 애니메이션 값은 이 화면만 쓰는 주기 · 곡선도 `AppMotion` 에 이름과 이유를 달아 둔다. 토큰에 없으면 토큰을 먼저 더한다.
+- 애니메이션이 아닌 시간(재시도 · 최소 표시 · 화면 체류 · 타이머)은 기능의 `application/` 상수로 둔다 (예: `GuardianWaitTiming` · `AdBannerTiming` · `OnboardingWaitTiming`).
+- `Duration(seconds:` · `minutes:` · `hours:` · `days:` 는 대기 · 주기 · 날짜 계산이라 이 규칙이 보지 않는다 (애니메이션 긴 반복은 `AppMotion` 에 둔다).
+
+### 로딩 · 빈 상태 · 실패 — 스켈레톤은 쓰지 않는다 (2026-11-29 결정, #1530)
+
+화면마다 구조가 달라(격자 · 카드 묶음 · 흐름) 스켈레톤이 오히려 혼란스럽다. RomRom도 레이어드 화면에서 스켈레톤을 포기하고 스피너로 되돌렸다.
+
+| 상태 | 부품 | 규칙 |
+| --- | --- | --- |
+| 화면 한 장 로딩 | `ElumStateBody.loading()` (굵기 4) | `Center(ElumSpinner())` 를 화면에 직접 두지 않는다 |
+| 버튼 · 줄 안 로딩 | `ElumSpinner(size:, color:, strokeWidth:)` | Material `CircularProgressIndicator` 직접 금지 |
+| 화면 한 장 빈 상태 | `ElumEmptyState` (그림 > 제목 > 한 줄 > 행동 1개) | 화면 한 장이 비면 반드시 이것. 빈 `SizedBox` · 손잡이만 남은 시트 금지 |
+| 목록 사이 한 줄 빈 상태 | `TalkEmptyLine` 같은 회색 글 한 줄 | 위에 다른 내용이 있는 칸 안에서만 |
+| 실패 | `ElumErrorView.failure` (에러 코드 포함) | |
 
 ## 페이지 전환 규칙
 
@@ -180,8 +222,8 @@ opacity 0→1 + 아래에서 살짝 올라오기. `delay`로 stagger를 만든�
 | --- | --- | --- |
 | 온보딩 단계 진행 | 수평 슬라이드 (SharedAxis) | `slow` |
 | 상세 화면 진입 | 수평 슬라이드 | `slow` |
-| 탭 전환 | fade | `normal` |
-| 모달·바텀시트 | 아래에서 위로 + fade | `slow` |
+| 탭 전환 (보호자 칸) | 새 칸이 흐려진 상태에서 나타남 (`FadeBranchContainer`) | `normal` |
+| 모달·바텀시트 | 바닥 시트: 아래에서 위로 (막은 흐려짐) · 팝업: 흐려짐 + 16 올라옴 · 옆 패널: 흐려짐 + 오른쪽에서 · 카드 크게 보기 · 안내 무대: 흐려짐 | `slow` (들어올 때 · 나갈 때 같음) |
 | 시작 화면 → 홈 | fade | `slow` |
 | 일과 만들기 흐름 **안** | 글자만 fade through + 8% 슬라이드, 배경은 제자리에서 색만 번짐 | 글자 `slow` · 배경 `ambient` |
 
@@ -219,6 +261,17 @@ Planet 아래 끝은 **투명한 색**이다(보상만 `#FF3CA1`, 나머지 `#3C
 
 흐름 바깥에서 들어올 때는 흐름 전체가 한 장으로 `slidePage`된다. 플랫폼 기본 페이지로 두면
 iOS 뒤로 밀기가 흐름을 통째로 닫아 **나가기 확인(#242 · #387)을 건너뛴다.**
+
+### 어느 전환을 쓰는가 (#1530)
+
+| 무엇 | 부르는 것 | 동작 줄이기 |
+| --- | --- | --- |
+| 하위 화면 · 상세 (설정 계열 · 온보딩 단계 · 이야기 하위 · 이룸이 일과 진행 · 화면 전환 암호) | `slidePage` (경로) · `slideRoute` (경로 없이 Navigator, 돌려받을 값이 있을 때) | 흐려짐만 |
+| 맥락 전환 (시작 · 로그인 · 보호자 칸 첫 화면 · 이룸이 홈 · 밤하늘 화면 · 잠금 화면 미리 보기) | `fadePage` | 그대로 (흐려짐) |
+| 일과 만들기 흐름 안 | `flowPage` | 글자 흐려짐만, 배경 즉시 |
+| 시트 · 팝업 · 옆 패널 · 크게 보기 | `showElumSheet` · `showElumDialog*` · `ElumOverlayTransition` | 밀리지 않고 흐려짐 (시트는 200ms) |
+
+`builder:` 경로 · `MaterialPageRoute` · `CupertinoPageRoute` 는 쓰지 않는다 — 플랫폼 기본 전환은 이웃 화면과 움직임이 다르고 태블릿 가운데 열에 담기지 않는다 (`check_design_rules` 의 `platform-page-route`).
 
 **뒤로가기는 진입의 역방향이어야 한다.** 들어올 때 오른쪽에서 왔으면 나갈 때 오른쪽으로 간다.
 
@@ -277,7 +330,7 @@ iOS 뒤로 밀기가 흐름을 통째로 닫아 **나가기 확인(#242 · #387)
 
 - 거리는 아이콘 24 기준 viewBox 단위다. 시간표는 `guardian_tab_icon_motion.dart` 한 곳에 있다.
 - 이미 고른 칸을 다시 눌러도 한 번 더 재생한다. 진행 중이면 처음부터 다시(겹쳐 쌓이지 않음).
-- 고를 때 `HapticFeedback.selectionClick` 한 번 (이룸이 진동 스위치와 무관한 시스템 선택 진동).
+- 고를 때 `playTapHaptic` 한 번 (이룸이 진동 스위치와 무관한 시스템 선택 진동).
 - 동작 줄이기를 켜면 눌림·고름 동작을 모두 끄고 색만 바로 바꾼다.
 
 ## 접근성 — 애니메이션 끄기 ⚠️
@@ -286,13 +339,23 @@ OS 접근성 설정에서 "동작 줄이기"를 켠 사용자가 있다. 움직�
 경우가 실제로 있으며, **아동 모드에서는 더 중요하다.**
 
 ```dart
-// 반복·배경 애니메이션은 이 설정을 반드시 확인한다
-final reduceMotion = MediaQuery.disableAnimationsOf(context);
+// 반복·배경 애니메이션은 이 설정을 반드시 확인한다 (판정은 이 한 곳, MediaQuery 직접 읽기는 규칙 검사가 막음)
+final isReducedMotion = AppMotion.isReducedMotionOf(context);
 ```
 
 - **반복 애니메이션**(배경 그라데이션 이동 등)은 정지하고 정적 상태로 보여준다
 - 컨트롤러를 만들지 않거나 `repeat()`을 걸지 않는다 — 보이지 않아도 배터리를 쓴다
 - 일회성 전환은 유지해도 되지만, 길면 짧게 한다
+- 반복 연출은 `didChangeDependencies` 에서 판정해 `repeat()` 을 걸지 않는다 (예: `LumiPeek` 은 다 나온 자리, 정리 모드 칸은 기울기 0)
+
+## 눌림 진동 (#1530)
+
+| 부품 | 기본 | 이룸이 화면 |
+| --- | --- | --- |
+| `ElumButton` · `ElumDialogButton` · `ElumSecondaryButton` | 누르면 `selectionClick` 한 번 (`AppPressable(hasTapHaptic: true)`) | `hasTapHaptic: false` + `onTap` 안에서 `playChildHaptic` (이룸이 진동 스위치를 따름) |
+| 그 밖의 `AppPressable` (카드 · 아이콘) | 진동 없음 | — |
+
+호출부에서 버튼 부품 콜백을 `withTapHaptic` 으로 다시 감싸지 않는다 (두 번 울림).
 
 ## 성능
 
@@ -333,22 +396,23 @@ final reduceMotion = MediaQuery.disableAnimationsOf(context);
 경고색을 쓰지 않기로 한 이상, 실패를 알릴 통로가 문구뿐이면 놓치기 쉽다. 움직임이
 그 자리를 대신한다 — 다만 **질책이 아니라 "다시 해보자"로 읽히는 크기**여야 한다.
 
-> Timer·debounce 같은 **애니메이션이 아닌 Duration**은 토큰으로 바꾸지 않는다.
-> `SetupDoneScreen.holdDuration`(1600ms)이 그 예다 — 화면 체류 시간이지 모션이 아니다.
+> Timer·debounce 같은 **애니메이션이 아닌 Duration**은 토큰으로 바꾸지 않는다. 기능의 `application/` 에
+> 이름 있는 상수로 둔다 (예: `OnboardingWaitTiming.splashAutoAdvanceDelay` 1700ms — 화면 체류 시간이지 모션이 아니다).
 
-## 적용 현황 (2026-07-22 갱신)
+## 적용 현황 (2026-11-29 갱신, #1530)
 
 | 항목 | 상태 |
 | --- | --- |
-| `AppMotion` 토큰 | 적용 중 (`sceneStagger` 추가 — 장면 연출용 120ms) |
-| `AppPressable` | 적용 중 |
-| `AppFadeSlideIn` | **구현 완료** (`core/widgets/app_fade_slide_in.dart`) — 시작 화면 적용 |
-| `AppSkeleton` | 도입 예정 |
-| 페이지 전환 규칙 | **온보딩 구간 적용** (`core/router/app_transitions.dart` — slidePage/fadePage). 그 외 구간 미적용 |
+| `AppMotion` 토큰 | 적용 중. 동작 줄이기 판정 `isReducedMotionOf` 한 곳 |
+| `AppPressable` | 적용 중. 뒤로가기는 `ElumBackButton` 하나 (앱 전체) |
+| `AppReveal` · `revealInOrder` | 적용 중 (목록 · 시트 · 머리) |
+| 스켈레톤 | 쓰지 않음 (위 결정) |
+| 페이지 전환 규칙 | **모든 경로 적용** (`core/router/app_transitions.dart` — slidePage · fadePage · flowPage · slideRoute). 보호자 칸은 `FadeBranchContainer` |
+| 시트 · 팝업 움직임 | `core/widgets/elum_overlay_transition.dart` 하나 |
 
-> 화면 고유 안무 값(시작 화면 idle 주기 3.4s·2.6s 등)은 다른 화면과 공유되지 않고
-> 배수 회피를 화면 단위로 조율해야 하므로 **AppMotion에 넣지 않고 화면의 private
-> 상수로 둔다.** WHY 주석을 반드시 남긴다.
+> 화면 고유 안무 값(주기 · 곡선)도 **`AppMotion` 에 이름과 이유를 달아 둔다** — 톤을 바꿀 때 한 파일에서
+> 찾게 하려는 것이다. 주기끼리 배수가 되지 않게(패턴이 눈에 보임) 값 옆 주석에 남긴다.
+> `seconds:` 로 쓴 긴 주기는 규칙이 보지 않으므로 화면 안 상수로 두어도 된다.
 
 **새 화면을 만들 때 이 문서를 먼저 본다.** 기존 화면은 손대는 김에 함께 옮긴다 —
 한꺼번에 고치는 작업을 만들지 않기 위해서다.

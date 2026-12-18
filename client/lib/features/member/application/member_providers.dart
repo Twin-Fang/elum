@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dio_provider.dart';
 import '../data/member_repository.dart';
+import '../domain/member.dart';
 
 /// 회원 정보. 실패하면 null이고 화면은 로컬 온보딩 값으로 fallback한다.
 final memberProvider = FutureProvider<Member?>((ref) {

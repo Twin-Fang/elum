@@ -71,6 +71,13 @@ public final class SecurityPaths {
    */
   public static final String API_INTERNAL_MATCHER = "/api/internal/**";
   /**
+   * 관제소(suh-project-control)가 확인할 일을 모아 가는 곳 (#1229).
+   *
+   * <p><b>관리자·API 보안 체인 어디에도 걸리지 않는다</b>(/admin/**, /api/** 밖). 로그인·JWT 가 없고
+   * 인증은 컨트롤러가 X-Control-Token 을 환경 변수 토큰과 상수 시간 비교로 확인한다. 점검 중에도 연다.
+   */
+  public static final String CONTROL_ATTENTION = "/control/attention";
+  /**
    * 서버 성능 지표 (#1222). 같은 NAS 의 Prometheus 만 수집기 전용 토큰으로 부름
    *
    * <p>공개 도메인과 같은 포트라 체인 밖에 두면 누구나 읽음. 지표 경로 하나만 열고 나머지 actuator 는 전부 막음

@@ -7,6 +7,7 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_segmented_tabs.dart';
 import '../application/unread_summary_provider.dart';
+import 'widgets/device_notification_permission_banner.dart';
 import 'widgets/notification_settings_gear_button.dart';
 import 'widgets/notice_history_tab.dart';
 import 'widgets/notification_list_tab.dart';
@@ -29,10 +30,6 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   /// 뒤로가기 줄 아래 탭까지 간격
   static const _titleToTabsGap = 8.0;
 
-  /// 제목 줄(뒤로가기 상자와 같은 높이) 오른쪽 끝 여백
-  static const _gearRight = 16.0;
-  static const _titleRowTop = ElumScaffold.settingsBackTop;
-
   late int _selectedTabIndex = widget.isNoticeTabInitiallySelected
       ? _noticeTabIndex
       : _notificationTabIndex;
@@ -45,14 +42,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final l10n = context.l10n;
     final summary = ref.watch(unreadSummaryProvider).value;
 
-    // 톱니는 스캐폴드 제목 줄 위에 겹쳐 놓음 (제목 줄 y = 뒤로가기 backTop)
-    final safeTop = MediaQuery.paddingOf(context).top;
-    final gearTop = _titleRowTop.h < safeTop ? 0.0 : _titleRowTop.h - safeTop;
-
-    final scaffold = ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       title: l10n.notificationTabNotifications,
-      backTop: ElumScaffold.settingsBackTop,
+      trailing: const NotificationSettingsGearButton(),
       // 탭 밑줄이 화면 폭 끝까지 가도록 여백은 안쪽 위젯이 각자 둔다
       horizontalPadding: 0,
       child: Column(
@@ -76,6 +69,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
               if (index == _noticeTabIndex) _isNoticeTabOpened = true;
             }),
           ),
+          // 알림 탭 맨 위: 기기 알림이 꺼져 있으면 꺼짐 띠 (목록이 비어도 보임)
+          if (_selectedTabIndex == _notificationTabIndex)
+            Padding(
+              padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 0),
+              child: const DeviceNotificationPermissionBanner(),
+            ),
           Expanded(
             child: IndexedStack(
               index: _selectedTabIndex,
@@ -87,18 +86,6 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           ),
         ],
       ),
-    );
-
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        scaffold,
-        Positioned(
-          top: safeTop + gearTop,
-          right: _gearRight.w,
-          child: const NotificationSettingsGearButton(),
-        ),
-      ],
     );
   }
 }

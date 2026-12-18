@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.license.application.service.store;
 
+import com.chuseok22.elumserver.license.infrastructure.store.apple.AppleSignedDataVerifier.AppleVerifyContext;
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigValueValidator;
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
@@ -25,6 +26,11 @@ public class StoreSubscriptionSettings {
     return isFlagOn(ConfigKey.SUBSCRIPTION_GOOGLE_ENABLED);
   }
 
+  /// 매일 환불 재확인 켜짐 (관리자 "지금 확인"은 이 값과 관계없음)
+  public boolean isRefundRecheckEnabled() {
+    return isFlagOn(ConfigKey.STORE_REFUND_RECHECK_ENABLED);
+  }
+
   public boolean isAppleSandboxAllowed() {
     return isFlagOn(ConfigKey.SUBSCRIPTION_APPLE_ALLOW_SANDBOX);
   }
@@ -45,6 +51,11 @@ public class StoreSubscriptionSettings {
     } catch (NumberFormatException e) {
       return null;
     }
+  }
+
+  /// Apple 서명 검증 입력: 번들 ID · 앱 ID · Sandbox 허용 (구독·크레딧 구매가 같은 규칙)
+  public AppleVerifyContext appleVerifyContext() {
+    return new AppleVerifyContext(appleBundleId(), appleAppAppleId(), isAppleSandboxAllowed());
   }
 
   public Set<String> appleProductIds() {

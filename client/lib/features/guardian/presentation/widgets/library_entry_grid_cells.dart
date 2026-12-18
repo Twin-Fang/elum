@@ -131,7 +131,7 @@ extension _LibraryGridCells on _LibraryEntryGridState {
     _scroll.animateTo(
       offset,
       duration: AppMotion.normal,
-      curve: Curves.easeOutCubic,
+      curve: AppMotion.decelerate,
     );
   }
 
@@ -152,11 +152,12 @@ extension _LibraryGridCells on _LibraryEntryGridState {
     return LibraryGridGeometry(
       columns: columns,
       tileWidth: (width - paddingX * 2 - spacingX * (columns - 1)) / columns,
-      // 그림 칸 + 이름 두 줄이 들어가는 높이 (글자 크기 설정 반영)
+      // 그림 칸 + 이름 두 줄 (+ 반복 한 줄)이 들어가는 높이 (글자 크기 설정 반영)
       tileHeight:
           LibraryRoutineTile.iconSize.w +
           space.xs.h +
-          _twoLineLabelHeight(context),
+          _twoLineLabelHeight(context) +
+          (widget.shouldReserveScheduleLine ? LibraryRoutineTile.scheduleLineHeightOf(context) : 0),
       iconSize: LibraryRoutineTile.iconSize.w,
       spacingX: spacingX,
       spacingY: space.md.h,
@@ -225,7 +226,7 @@ extension _LibraryGridCells on _LibraryEntryGridState {
                 key: ValueKey('cell-${entry.id}'),
                 rect: geometry.slotRect(slot),
                 duration: AppMotion.fast,
-                curve: Curves.easeOutCubic,
+                curve: AppMotion.decelerate,
                 child: Opacity(
                   // 끄는 칸의 제자리는 비워 둔다 (손가락 밑의 들린 칸이 그 칸이다)
                   opacity: entry.id == _dragId ? 0 : 1,

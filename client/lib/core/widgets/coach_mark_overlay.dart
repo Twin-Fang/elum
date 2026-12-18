@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../haptics/tap_haptics.dart';
 import '../l10n/l10n_context.dart';
 import '../layout/layout_context_ext.dart';
 import '../assets/app_assets.dart';
@@ -30,11 +30,11 @@ class CoachMarkOverlay extends StatefulWidget {
     required this.onNext,
     required this.onClose,
     required this.onDismissed,
-    this.footerTopOffset,
   });
 
-  /// 아래 점과 안내 문구가 차지하는 자리. 말풍선·시범 메뉴·토스트가 여기를 침범하지 않게 한다.
-  static const bottomReserve = 176.0;
+  /// 아래 진행 알약이 차지하는 자리 (안전영역 위, 알약 + 위아래 간격). 말풍선·시범 메뉴가 여기를 침범하지 않게 한다
+  static const bottomReserve =
+      CoachMarkFooter.bottomGap * 2 + CoachMarkFooter.height;
 
   final List<CoachMarkStep> steps;
   final int index;
@@ -50,9 +50,6 @@ class CoachMarkOverlay extends StatefulWidget {
 
   /// 사라지는 연출이 끝났을 때. 이제 위젯을 치워도 된다.
   final VoidCallback onDismissed;
-
-  /// 아래 점·문구를 위로 옮길 때 화면 맨 위에서 띄울 거리 (픽셀). 없으면 닫기 버튼 바로 아래
-  final double? footerTopOffset;
 
   @override
   State<CoachMarkOverlay> createState() => _CoachMarkOverlayState();
@@ -77,13 +74,13 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   /// 화살표가 대상 쪽으로 살짝 오갔다 온다. 등속이면 기계 같아 보여 이징을 탄다.
   late final AnimationController _bob = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
+    duration: AppMotion.coachArrowLoop,
   );
 
   /// 글·점·닫기는 막이 어느 정도 내려앉은 뒤에 떠오른다. 막과 같이 나타나면 한 덩어리로 툭 뜬다.
   late final Animation<double> _contentFade = CurvedAnimation(
     parent: _enter,
-    curve: const Interval(0.35, 1, curve: Curves.easeOut),
+    curve: const Interval(0.35, 1, curve: AppMotion.entry),
   );
 
   CoachHole? _from;
@@ -104,7 +101,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   /// 처음 나타날 때 구멍이 대상보다 얼마나 넓게 시작하는가.
   static const _introSpread = 28.0;
 
-  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+  bool get _isReducedMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   void initState() {
@@ -116,7 +113,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_reduceMotion) {
+    if (_isReducedMotion) {
       _bob.stop();
     } else if (!_bob.isAnimating && widget.visible) {
       _bob.repeat(reverse: true);
@@ -192,9 +189,9 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
     }
 
     final (hole, anchorX) = measured;
-    final canTravel = animate && !first && _to != null && !_reduceMotion;
+    final canTravel = animate && !first && _to != null && !_isReducedMotion;
     // 처음 나타날 때는 넓게 열린 구멍이 대상으로 좁혀 들어온다 — 스포트라이트가 내려앉는 느낌.
-    final intro = first && !_reduceMotion;
+    final intro = first && !_isReducedMotion;
     setState(() {
       _from = canTravel
           ? _hole
@@ -215,7 +212,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
       _move.value = 1;
     }
     if (first) {
-      if (_reduceMotion) {
+      if (_isReducedMotion) {
         _enter.value = 1;
       } else {
         _enter.forward();
@@ -261,7 +258,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
 
   void _tap() {
     if (!widget.visible) return;
-    HapticFeedback.selectionClick();
+    playTapHaptic();
     if (widget.index + 1 >= widget.steps.length) {
       widget.onClose();
     } else {
@@ -296,7 +293,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
     final textAlign = step.align == CoachMarkAlign.end
         ? TextAlign.right
         : TextAlign.center;
-    final reduce = _reduceMotion;
+    final reduce = _isReducedMotion;
 
     return BlockSemantics(
       child: PopScope(
@@ -355,7 +352,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
                             fit: StackFit.expand,
                             children: [
                               if (_move.isCompleted)
-                                step.demoBuilder!(context, _to!.rect),
+                                step.demoBuilder!(context, _to!),
                             ],
                           ),
                         ),
@@ -371,7 +368,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
                         AnimatedSwitcher(
                           duration: reduce ? Duration.zero : AppMotion.normal,
                           switchInCurve: AppMotion.entry,
-                          switchOutCurve: Curves.easeIn,
+                          switchOutCurve: AppMotion.exit,
                           layoutBuilder: (current, previous) => Stack(
                             fit: StackFit.expand,
                             children: [...previous, ?current],
@@ -407,9 +404,8 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
                           index: widget.index,
                           isLast: last,
                           isMotionReduced: reduce,
-                          // 대상이 아래 문구 자리에 닿으면 말풍선이 거기를 쓴다 — 문구를 위로 옮긴다
+                          // 대상이 아래 알약 자리에 닿으면 말풍선이 거기를 쓴다 — 알약을 ✕ 줄로 옮긴다
                           isAtTop: _isTargetInFooterZone(context),
-                          topOffset: widget.footerTopOffset,
                         ),
                         CoachMarkCloseButton(onClose: _close),
                       ],
@@ -423,7 +419,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
     );
   }
 
-  /// 가리키는 대상이 아래 점·문구 자리(바닥 [CoachMarkOverlay.bottomReserve])에 걸치는가
+  /// 가리키는 대상이 아래 진행 알약 자리(바닥 [CoachMarkOverlay.bottomReserve])에 걸치는가
   bool _isTargetInFooterZone(BuildContext context) {
     final hole = _to;
     if (hole == null) return false;
@@ -434,7 +430,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
             CoachMarkOverlay.bottomReserve.h;
   }
 
-  /// 화살표 + 글. 아래에 자리가 모자라면 위에 놓고 화살표를 뒤집는다.
+  /// 화살표 + 글 판. 아래에 자리가 모자라면 위에 놓고 화살표를 뒤집는다.
   Widget _buildBubble(
     BuildContext context, {
     required CoachHole hole,
@@ -448,15 +444,18 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
     final size = media.size;
     final arrow = Size(_arrowW.w, _arrowH.h);
     final gap = _arrowToText.h;
+    final colors = context.colors;
+    final panelPadding = context.space.md;
 
-    // 글 높이를 먼저 잰다 — 글자 크기를 키운 사람은 석 줄이 될 수 있다.
+    // 판 높이를 먼저 잰다 — 글자 크기를 키운 사람은 석 줄이 될 수 있다
     final painter = TextPainter(
       text: TextSpan(children: spans),
       textAlign: textAlign,
       textDirection: TextDirection.ltr,
       textScaler: media.textScaler,
-    )..layout(maxWidth: size.width - _sideMargin.w * 2);
-    final need = arrow.height + gap + painter.height;
+    )..layout(maxWidth: size.width - (_sideMargin.w + panelPadding.w) * 2);
+    final need =
+        arrow.height + gap + painter.height + panelPadding.h * 2;
     final roomBelow =
         size.height -
         media.padding.bottom -
@@ -465,7 +464,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
     final roomAbove = hole.rect.top - media.padding.top;
     final below = roomBelow >= need || roomBelow >= roomAbove;
 
-    final reduce = _reduceMotion;
+    final reduce = _isReducedMotion;
     return CustomMultiChildLayout(
       delegate: CoachBubbleLayout(
         anchorX: anchorX,
@@ -485,7 +484,7 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
               builder: (context, child) {
                 final dy = reduce
                     ? 0.0
-                    : Curves.easeInOut.transform(_bob.value) * _bobDistance;
+                    : AppMotion.standard.transform(_bob.value) * _bobDistance;
                 return Transform.translate(
                   offset: Offset(0, below ? dy : -dy),
                   // 아래를 가리키는 그림이라 위에 놓을 때 180° 돌린다.
@@ -503,10 +502,24 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
             ),
           ),
         ),
+        // 진한 판: 뒤 화면 글자와 겹쳐 읽히지 않게 (#1294)
         LayoutId(
           id: CoachBubbleLayout.textId,
           child: ExcludeSemantics(
-            child: Text.rich(TextSpan(children: spans), textAlign: textAlign),
+            child: Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: panelPadding.w,
+                vertical: panelPadding.h,
+              ),
+              decoration: BoxDecoration(
+                color: colors.coachBubble,
+                borderRadius: BorderRadius.circular(context.space.cardRadius.r),
+              ),
+              child: Text.rich(
+                TextSpan(children: spans),
+                textAlign: textAlign,
+              ),
+            ),
           ),
         ),
       ],

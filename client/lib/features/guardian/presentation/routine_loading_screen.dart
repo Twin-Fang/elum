@@ -3,20 +3,22 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/assets/app_assets.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/layout/layout_context_ext.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_centered_headline.dart';
+import '../../../core/widgets/elum_secondary_button.dart';
+import '../../../core/widgets/gem_loading_centerpiece.dart';
 import '../../../core/network/server_error_code.dart';
+import '../../credit/application/credit_top_up_entry.dart';
 import '../../credit/domain/credit_summary.dart';
 import '../application/routine_notifier.dart';
+import '../application/guardian_wait_timing.dart';
 import '../domain/routine_stage.dart';
 import 'widgets/aurora_background.dart';
 import 'lumi_peek.dart';
@@ -78,16 +80,24 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   /// 양쪽에서 각각 넘겨 화면이 두 번 쌓이는 것을 막는다.
   var _navigated = false;
 
-  /// 결과를 기다리는 상한. 무한 로딩을 두지 않는다.
+  /// 결과가 와서 넘어가기 직전인가 (카드 생성만): 100% 와 보석 반짝임 한 번을 보여 줌
+  var _isComplete = false;
+
+  /// 뒤로가기로 떠났는가: 반짝임을 보여 주는 동안 떠났으면 다음 화면을 올리지 않음
+  var _hasLeft = false;
+
+  /// 결과를 기다리는 상한. 무한 로딩을 두지 않는다 (카드 생성은 요청이 살아 있는 동안 에러로 바꾸지 않음).
   Timer? _deadline;
 
-  /// 결과가 온 뒤에도 한 줄을 보여주는 최소 시간.
-  ///
-  /// 0으로 두면 세 줄이 한 프레임에 스쳐 지나가 무엇을 했는지 읽을 수 없다.
-  static const _minVisible = Duration(milliseconds: 300);
+  /// 카드 생성 결과가 온 뒤 진행률 (%)
+  static const _completePercent = 100;
 
-  /// 대기를 쪼개는 간격. 통째로 기다리면 도중에 결과가 와도 깨어나지 못한다.
-  static const _tick = Duration(milliseconds: 100);
+  // 가운데 보석 (#1548): 제목 > 진행률 > 보석 > 체크리스트 세로 리듬 (852 높이 기준 y)
+  // 제목 y, 보석 상자 위 y · 한 변, 체크리스트 y
+  static const _titleTopY = 225.0;
+  static const _gemTopY = 315.0;
+  static const _gemBoxSize = 300.0;
+  static const _checklistTopY = 625.0;
 
   @override
   void initState() {
@@ -106,9 +116,13 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   }
 
   /// 상한을 넘겼다 — 기다리기를 그만두고 에러 코드와 재시도를 보여준다.
+  /// 카드 생성 요청과 시간 초과 뒤 재확인이 살아 있으면 기다림 화면을 유지한다:
+  /// 곧 결과가 오거나, 끝내 못 받았을 때 notifier 가 진짜 실패로 바꾼다
   void _onTimeout() {
     if (!mounted || _navigated || _workDone) return;
-    ref.read(routineFlowProvider.notifier).failOnTimeout();
+    final notifier = ref.read(routineFlowProvider.notifier);
+    if (widget.kind == RoutineLoadingKind.generate && notifier.isCreatingRoutine) return;
+    notifier.failOnTimeout();
   }
 
   /// 스텝을 하나씩 드러낸다. 각자 정해진 [RoutineStage.hold]만큼 머문다.
@@ -131,14 +145,14 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   ///
   /// 고정 시간을 통째로 기다리면 서버가 빨리 답해도 연출이 사용자를 붙잡는다.
   ///
-  /// 그렇다고 0으로 만들지는 않는다 — [_minVisible]만큼은 보여준다.
+  /// 그렇다고 0으로 만들지는 않는다 — [GuardianWaitTiming.routineLoadingMinVisible]만큼은 보여준다.
   Future<void> _hold(Duration full) async {
     var waited = Duration.zero;
     while (waited < full) {
       if (!mounted) return;
-      if (_workDone && waited >= _minVisible) return;
-      await Future<void>.delayed(_tick);
-      waited += _tick;
+      if (_workDone && waited >= GuardianWaitTiming.routineLoadingMinVisible) return;
+      await Future<void>.delayed(GuardianWaitTiming.routineLoadingPollInterval);
+      waited += GuardianWaitTiming.routineLoadingPollInterval;
     }
   }
 
@@ -195,6 +209,18 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
     _tryNavigate();
   }
 
+  /// 크레딧 부족 > 크레딧 더 받기 시트. 광고로 받으면 받은 순간 창의 `이어서 만들기` 가 이 화면의 다시 하기
+  Future<void> _openCreditTopUp() => openCreditTopUpAfterShortage(
+    context,
+    ref,
+    retry: (
+      label: context.l10n.creditTopUpRoutineContinue,
+      run: () async {
+        if (mounted) await _retry();
+      },
+    ),
+  );
+
   /// 카드 생성. **`POST /api/routines`는 AI 호출이라 한 번이 곧 비용이다.**
   ///
   /// notifier에도 가드가 있지만 여기서 한 번 더 막는다 — 이 화면이 재생성되면
@@ -217,9 +243,17 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   /// 두 조건이 **모두** 충족됐을 때만 넘어간다.
   ///
   /// 연출이 끝나도 결과가 없으면 기다리고, 결과가 와도 연출이 남았으면 기다린다.
-  void _tryNavigate() {
+  /// 카드 생성은 넘기기 전 100% 와 보석 반짝임을 한 번 보여 준다.
+  Future<void> _tryNavigate() async {
     if (_navigated || !_stagesDone || !_workDone || !mounted) return;
     _navigated = true;
+
+    // 카드 생성 끝: 실제 결과가 온 뒤라 100% 가 참 > 보석 반짝임이 퍼지는 동안만 머묾 (준비는 질문이 이어져 바로 넘김)
+    if (widget.kind == RoutineLoadingKind.generate) {
+      setState(() => _isComplete = true);
+      if (!AppMotion.isReducedMotionOf(context)) await Future<void>.delayed(AppMotion.celebrationEntrance);
+      if (!mounted || _hasLeft) return;
+    }
 
     context.pushReplacement(switch (widget.kind) {
       RoutineLoadingKind.prepare =>
@@ -245,11 +279,13 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
   /// 이미 나간 AI 요청은 되돌릴 수 없고, 결과는 상태에 남아 재진입 시 쓰인다.
   void _handleBack() {
     _navigated = true;
+    _hasLeft = true;
     context.popOrHome();
   }
 
-  /// 지금 보여줄 진행률 — 마지막으로 드러난 스텝의 값.
+  /// 지금 보여줄 진행률 — 마지막으로 드러난 스텝의 값 (카드 생성 결과가 오면 100).
   int get _percent {
+    if (_isComplete) return _completePercent;
     if (_revealed == 0) return widget.kind.stages.first.percent;
     return widget.kind.stages[_revealed - 1].percent;
   }
@@ -265,6 +301,8 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
     final flow = ref.watch(routineFlowProvider);
     if (flow.step == RoutineFlowStep.error) {
       final blocked = isCreditBlockingCode(flow.errorCode);
+      // 크레딧 부족만 받아서 풀 수 있음 (진행 중 · 동결은 크레딧을 받아도 같음) > 주 버튼이 `크레딧 더 받기`
+      final canTopUp = flow.errorCode == ServerErrorCode.aiCreditInsufficient.wire;
       // 입력에 할 행동이 없다: 오류가 아니라 안내. 다시 해도 같아 적은 글이 남은 입력 화면으로 보낸다
       final needsBetterInput =
           flow.errorCode == ServerErrorCode.routineInputNotActionable.wire;
@@ -281,37 +319,29 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
         leave: RoutineLeave.discard,
         // 버튼은 다른 흐름 화면처럼 시안 자리(y=675)에 고정한다.
         // 크레딧 부족·진행 중·동결은 다시 해도 같다 — 홈으로가 주 버튼이다.
-        pinCtaToFigmaY: true,
         bottomButton: ElumButton(
           label: needsBetterInput
               ? context.l10n.routineLoadingEditInput
+              : canTopUp
+              ? context.l10n.creditGetMore
               : blocked
               ? context.l10n.routineLoadingHome
               : context.l10n.routineLoadingRetry,
           onPressed: needsBetterInput
               ? () => context.go(Routes.routineInput)
+              : canTopUp
+              ? _openCreditTopUp
               : blocked
               ? () => context.go(Routes.guardian)
               : _retry,
         ),
         // 다시 해도 같은 실패가 반복될 때 빠져나갈 길. 같은 무게의 버튼으로 두지 않는다.
-        belowButton: blocked
+        // 크레딧 부족은 받으러 가지 않을 때 홈으로 나갈 길로 둔다
+        belowButton: blocked && !canTopUp
             ? null
-            : Center(
-                child: AppPressable(
-                  onTap: () => context.go(Routes.guardian),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: context.space.md),
-                    child: Text(
-                      context.l10n.routineLoadingHome,
-                      style: context.typo.linkLater.copyWith(
-                        color: colors.linkLaterLabel,
-                        decoration: TextDecoration.underline,
-                        decorationColor: colors.linkLaterLabel,
-                      ),
-                    ),
-                  ),
-                ),
+            : ElumSecondaryButton(
+                label: context.l10n.routineLoadingHome,
+                onTap: () => context.go(Routes.guardian),
               ),
         child: RoutineFailureBody(
           // 준비 로딩은 질문을 받다 실패한 것이다 — 카드는 아직 시작도 안 했다.
@@ -373,23 +403,16 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
             child: LumiPeek(side: widget.kind.lumiSide),
           ),
 
-          // sparkles y=225 → 제목 y=285 → 진행률 y=363
+          // 제목 > 진행률. 작은 반짝이 아이콘은 가운데 보석이 대신함 (#1548)
           Positioned(
-            top: (225 - topBarH).h,
+            top: (_titleTopY - topBarH).h,
             left: 0,
             right: 0,
             child: Column(
               children: [
-                SvgPicture.asset(
-                  AppAssets.iconSparklesLarge,
-                  width: 30.w,
-                  height: 36.h,
-                ),
-                SizedBox(height: space.lg),
-                Text(
-                  widget.kind.title,
-                  textAlign: TextAlign.center,
-                  style: context.typo.promptTitle.copyWith(
+                ElumCenteredHeadline(
+                  title: widget.kind.title,
+                  titleStyle: context.typo.promptTitle.copyWith(
                     color: colors.textPrimary,
                   ),
                 ),
@@ -397,6 +420,7 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
                 SizedBox(height: space.sm),
                 // 진행률 숫자(70 → 80 등)가 단계마다 튀지 않게 세면서 올라간다.
                 // 진행 중임을 알리는 스피너는 [RoutineLoadingStageRow]가 보여준다.
+                // 글자색은 체크리스트 끝난 줄과 같은 진하기 (오로라 위 40% 잉크는 너무 옅어 안 읽힘)
                 TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: _percent.toDouble()),
                   duration: AppMotion.slow,
@@ -404,7 +428,7 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
                   builder: (context, value, _) => Text(
                     context.l10n.routineLoadingPercent(value.round()),
                     style: context.typo.promptBody.copyWith(
-                      color: colors.promptMuted,
+                      color: colors.stageDone,
                     ),
                   ),
                 ),
@@ -412,14 +436,29 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
             ),
           ),
 
-          // 체크리스트 — Figma x=54, y=569. 줄 간격 34(569→603→637).
+          // 가운데 보석: 진행률만큼 빛이 차고, 카드 생성이 끝나면 반짝임 한 번.
+          // 한 변은 폭 · 높이 중 작은 비율(.r)로 > 태블릿 가로에서도 체크리스트와 겹치지 않음
+          Positioned(
+            top: (_gemTopY - topBarH).h,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: GemLoadingCenterpiece(
+                size: _gemBoxSize.r,
+                progress: _percent / _completePercent,
+                isComplete: _isComplete,
+              ),
+            ),
+          ),
+
+          // 체크리스트 — Figma x=54 (y 는 보석 아래로 내림, #1548). 줄 간격 34.
           // 좌측 정렬해야 체크 아이콘이 한 줄로 선다.
           //
           // **오른쪽은 54로 묶지 않는다.** 시안 첫 줄이 x=353까지 가는데(폭 299)
           // 양쪽 54면 285밖에 안 남아 `…가려 / 요`로 꺾이고, 그 아래 두 줄까지
           // 통째로 밀린다. 화면 밖으로 나가지 않을 만큼만 남긴다.
           Positioned(
-            top: (569 - topBarH).h,
+            top: (_checklistTopY - topBarH).h,
             left: 54.w,
             right: space.screenH.w,
             child: Column(
@@ -429,8 +468,8 @@ class _RoutineLoadingScreenState extends ConsumerState<RoutineLoadingScreen> {
                   if (index > 0) SizedBox(height: 14.h),
                   RoutineLoadingStageRow(
                     stage: stage,
-                    // 뒤에 드러난 스텝이 있으면 이 스텝은 끝난 것이다
-                    isDone: index < _revealed - 1,
+                    // 뒤에 드러난 스텝이 있거나 결과가 왔으면 끝난 것
+                    isDone: index < _revealed - 1 || _isComplete,
                     isVisible: index < _revealed,
                   ),
                 ],

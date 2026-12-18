@@ -2,15 +2,17 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-import '../assets/app_assets.dart';
 import '../l10n/l10n_context.dart';
 import '../text/keep_words.dart';
 import '../theme/theme_context_ext.dart';
 import 'app_pressable.dart';
+import 'elum_button_row.dart';
 import 'elum_error_code_text.dart';
+import 'elum_overlay_transition.dart';
+import 'elum_state_icon.dart';
 import '../theme/app_typography.dart';
+import '../theme/app_spacing.dart';
 
 /// 팝업 위쪽에 놓이는 원형 아이콘.
 ///
@@ -54,16 +56,11 @@ class ElumDialogAction<T> {
     required this.label,
     this.value,
     this.tone = ElumDialogTone.primary,
-    this.centerLines = false,
   });
 
   final String label;
   final T? value;
   final ElumDialogTone tone;
-
-  /// 문구가 두 줄로 꺾일 수 있는 버튼 — 줄마다 가운데로 맞춘다.
-  /// 두 버튼이 나란한 팝업에서 긴 문구(광고 보고 더 만들기)가 꺾일 때 쓴다.
-  final bool centerLines;
 }
 
 /// 앱 공통 팝업 (Figma `팝업` 732:5835).
@@ -75,6 +72,7 @@ class ElumDialogAction<T> {
 /// 확장 지점은 셋이다.
 ///
 /// - [icon] 위쪽 원형 아이콘. 없으면 그 자리가 통째로 사라진다
+/// - [illustrationAsset] 위쪽 그림 (루미 등 PNG). 아이콘 대신 쓰며 실패가 아닌 안내에 둔다
 /// - [message] 제목 아래 설명. 없으면 생략한다
 /// - [actions] 버튼. 비우면 `확인` 하나가 선다. 두 개면 가로로 나눈다
 ///
@@ -90,27 +88,21 @@ Future<T?> showElumDialog<T>({
   required String title,
   String? message,
   ElumDialogIcon? icon,
+  String? illustrationAsset,
   List<ElumDialogAction<T>> actions = const [],
   bool barrierDismissible = false,
   bool keepWordsInMessage = false,
   bool keepWordsInTitle = false,
   String? code,
 }) {
-  return showDialog<T>(
+  return _showElumDialogRoute<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    // 배경 막을 읽어 줄 이름. 안 넘기면 기본값이 영어 `Dismiss` 로 읽힌다.
-    barrierLabel: context.l10n.commonPopupClose,
-    // 시안의 dim — 검정 50%.
-    barrierColor: context.colors.dialogScrim,
-    // **화면 전체 가운데에 둔다.** 기본값(true)은 안전영역 안에서 가운데를
-    // 잡아, 위 59·아래 21이 다른 만큼 팝업이 19 아래로 내려간다.
-    // 시안(`732:5702`·`931:4879`)은 프레임 정중앙이다.
-    useSafeArea: false,
     builder: (context) => ElumDialogCard<T>(
       title: title,
       message: message,
       icon: icon,
+      illustrationAsset: illustrationAsset,
       actions: actions,
       keepWordsInMessage: keepWordsInMessage,
       keepWordsInTitle: keepWordsInTitle,
@@ -126,14 +118,52 @@ Future<T?> showElumDialogContent<T>({
   required WidgetBuilder builder,
   bool barrierDismissible = false,
 }) {
-  return showDialog<T>(
+  return _showElumDialogRoute<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierLabel: context.l10n.commonPopupClose,
-    barrierColor: context.colors.dialogScrim,
-    useSafeArea: false,
-    useRootNavigator: true,
     builder: builder,
+  );
+}
+
+/// 팝업 라우트 공통: 맨 위 화면 · 시안 막(검정 50%) · 화면 정중앙 · 흐려짐 + 살짝 올라옴 ([ElumOverlayTransition.rise])
+Future<T?> _showElumDialogRoute<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+  required bool barrierDismissible,
+}) {
+  final navigator = Navigator.of(context, rootNavigator: true);
+  return navigator.push<T>(
+    elumDialogRoute<T>(
+      context: context,
+      navigator: navigator,
+      barrierDismissible: barrierDismissible,
+      barrierLabel: context.l10n.commonPopupClose,
+      builder: builder,
+    ),
+  );
+}
+
+/// 팝업 라우트 만들기. 닫히는 모습이 끝나는 것(`completed`)까지 기다려야 하는 곳(공지)이 직접 씀
+RawDialogRoute<T> elumDialogRoute<T>({
+  required BuildContext context,
+  required NavigatorState navigator,
+  required bool barrierDismissible,
+  required String barrierLabel,
+  required WidgetBuilder builder,
+}) {
+  // 띄운 자리의 테마를 팝업에 그대로 입힌다 (showDialog 와 같음)
+  final themes = InheritedTheme.capture(from: context, to: navigator.context);
+  return RawDialogRoute<T>(
+    barrierDismissible: barrierDismissible,
+    // 배경 막을 읽어 줄 이름. 안 넘기면 기본값이 영어 `Dismiss` 로 읽힌다.
+    barrierLabel: barrierLabel,
+    // 시안의 dim — 검정 50%.
+    barrierColor: context.colors.dialogScrim,
+    transitionDuration: ElumOverlayTransition.overlayDuration,
+    transitionBuilder: ElumOverlayTransition.rise,
+    // **화면 전체 가운데에 둔다.** 안전영역(SafeArea)을 두르면 위 59·아래 21이 다른 만큼
+    // 팝업이 19 아래로 내려간다. 시안(`732:5702`·`931:4879`)은 프레임 정중앙이다.
+    pageBuilder: (dialogContext, animation, secondaryAnimation) => themes.wrap(Builder(builder: builder)),
   );
 }
 
@@ -144,6 +174,7 @@ class ElumDialogCard<T> extends StatelessWidget {
     required this.title,
     this.message,
     this.icon,
+    this.illustrationAsset,
     this.actions = const [],
     this.keepWordsInMessage = false,
     this.keepWordsInTitle = false,
@@ -153,6 +184,9 @@ class ElumDialogCard<T> extends StatelessWidget {
   final String title;
   final String? message;
   final ElumDialogIcon? icon;
+
+  /// 위쪽 그림 자산 경로 (PNG). [icon] 이 있으면 아이콘이 먼저다
+  final String? illustrationAsset;
   final List<ElumDialogAction<T>> actions;
 
   /// 설명을 낱말 단위로 줄바꿈한다 — [showElumDialog] 참조.
@@ -169,13 +203,18 @@ class ElumDialogCard<T> extends StatelessWidget {
 
   /// 아이콘 40 · 아이콘↔제목 20 · 제목 묶음↔버튼 32
   static const _iconSize = 40.0;
+
+  /// 그림 96 · 그림↔제목 12
+  static const _illustrationSize = 96.0;
+  static const _illustrationToTitle = 12.0;
   static const _iconToTitle = 20.0;
   static const _bodyToActions = 32.0;
 
-  static String _iconAsset(ElumDialogIcon icon) => switch (icon) {
-    ElumDialogIcon.success => AppAssets.dialogCheck,
-    ElumDialogIcon.trash => AppAssets.dialogTrash,
-    ElumDialogIcon.alert => AppAssets.dialogAlert,
+  /// 팝업 아이콘 > 평면 상태 원판 (#1551)
+  static ElumStateKind _stateKindOf(ElumDialogIcon icon) => switch (icon) {
+    ElumDialogIcon.success => ElumStateKind.success,
+    ElumDialogIcon.trash => ElumStateKind.delete,
+    ElumDialogIcon.alert => ElumStateKind.failure,
   };
 
   @override
@@ -197,12 +236,16 @@ class ElumDialogCard<T> extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              SvgPicture.asset(
-                _iconAsset(icon!),
-                width: _iconSize.w,
-                height: _iconSize.w,
-              ),
+              ElumStateIcon(kind: _stateKindOf(icon!), size: _iconSize),
               SizedBox(height: _iconToTitle.h),
+            ] else if (illustrationAsset case final asset?) ...[
+              Image.asset(
+                asset,
+                width: _illustrationSize.w,
+                height: _illustrationSize.w,
+                excludeFromSemantics: true,
+              ),
+              SizedBox(height: _illustrationToTitle.h),
             ],
             Text(
               keepWordsInTitle ? keepWords(title, locale: context.appLocale) : title,
@@ -239,7 +282,6 @@ class ElumDialogCard<T> extends StatelessWidget {
                   ElumDialogButton(
                     label: action.label,
                     tone: action.tone,
-                    centerLines: action.centerLines,
                     onTap: () => Navigator.of(context).pop(action.value),
                   ),
               ],
@@ -275,7 +317,7 @@ class ElumDialogSurface extends StatelessWidget {
 
   /// 시안 실측 — 카드 322 폭, 좌우 36 여백 (393 − 36×2 = 321).
   static const cardWidth = 322.0;
-  static const radius = 20.0;
+  static const radius = AppSpacing.standardCardRadius;
 
   /// 카드 안쪽 여백 `24 14 14` — 위가 넓은 것은 아이콘이 숨 쉴 자리다.
   static const defaultPadTop = 24.0;
@@ -309,14 +351,11 @@ class ElumDialogSurface extends StatelessWidget {
   }
 }
 
-/// 버튼 줄. 하나면 꽉 채우고, 둘이면 반씩 나눈다.
-///
-/// **두 버튼 높이를 맞춘다.** 한쪽 문구만 두 줄로 꺾이면(공지의 긴 버튼 문구) 그쪽만
-/// 키가 커져 줄이 들쭉날쭉해진다. 한 줄일 때는 둘 다 최소 높이라 모양이 같다.
+/// 버튼 줄. 하나면 꽉 채우고, 둘이면 반씩 나눈다. 반 폭에 한 줄로 안 들어가면 위아래로 쌓는다 (#1673)
 class ElumDialogButtonRow extends StatelessWidget {
   const ElumDialogButtonRow({super.key, required this.children});
 
-  final List<Widget> children;
+  final List<ElumDialogButton> children;
 
   /// 두 개일 때 사이 4.
   ///
@@ -326,18 +365,24 @@ class ElumDialogButtonRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final row = <Widget>[];
-    for (final (i, child) in children.indexed) {
-      if (i > 0) row.add(SizedBox(width: gap.w));
-      row.add(Expanded(child: child));
-    }
-    return IntrinsicHeight(
-      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: row),
+    return ElumButtonRow(
+      gap: gap.w,
+      slots: [
+        for (final button in children)
+          ElumButtonSlot(
+            label: button.label,
+            style: context.typo.dialogAction,
+            padding: ElumDialogButton.padH.w,
+            // 주 동작은 뒤쪽 버튼
+            isPrimary: button == children.last,
+            child: button,
+          ),
+      ],
     );
   }
 }
 
-/// 팝업 버튼 하나 — 높이 54 · 모서리 8 · 18/w600 (시안 `팝업` 931:4878 공통).
+/// 팝업 버튼 하나: 높이 52 · 알약 · 18/w600 (보조 버튼과 같은 크기)
 class ElumDialogButton extends StatelessWidget {
   const ElumDialogButton({
     super.key,
@@ -345,7 +390,6 @@ class ElumDialogButton extends StatelessWidget {
     required this.onTap,
     this.tone = ElumDialogTone.primary,
     this.semanticsLabel,
-    this.centerLines = false,
   });
 
   /// 보이는 문구. 공지처럼 어절 단위로 끊으려면 표시를 넣은 문구를 주고
@@ -355,18 +399,12 @@ class ElumDialogButton extends StatelessWidget {
   final ElumDialogTone tone;
   final String? semanticsLabel;
 
-  /// 문구가 두 줄로 꺾일 수 있는 버튼(공지의 관리자 문구). 줄마다 가운데로 맞춘다.
-  final bool centerLines;
-
-  static const height = 54.0;
-  static const radius = 8.0;
-
   /// 문구가 두 줄로 꺾일 때 가장자리에 붙지 않게 둔다. 한 줄 문구는 가운데라 영향이 없다.
-  static const _padH = 8.0;
+  static const padH = 16.0;
   static const _padV = 8.0;
 
-  /// 손가락 자리 최소 44 (docs/08 §7-2). 높이는 `.h` 로 줄어드는데, 세로가 짧은
-  /// 휴대폰(640)에서는 54 가 41 이 된다. 852 기준 화면에서는 54 그대로라 시안과 같다.
+  /// 손가락 자리 최소 44. 높이는 `.h` 로 줄어드는데, 세로가 짧은
+  /// 휴대폰(640)에서는 52 가 39 가 된다.
   static const _minTap = 44.0;
 
   @override
@@ -395,21 +433,22 @@ class ElumDialogButton extends StatelessWidget {
       enabled: isEnabled,
       child: AppPressable(
         onTap: onTap,
+        // 버튼 부품 공통: 누르면 가벼운 선택 진동 (ElumButton · ElumSecondaryButton 과 같음)
+        hasTapHaptic: true,
         // Container 로 둔다 — 설정 화면 테스트가 버튼 문구 뒤의 면 색을 Container 로 찾는다.
         child: Container(
-          constraints: BoxConstraints(minHeight: math.max(height.h, _minTap)),
+          constraints: BoxConstraints(minHeight: math.max(context.space.mediumButtonH.h, _minTap)),
           decoration: BoxDecoration(
             color: bg,
-            borderRadius: BorderRadius.circular(radius.r),
+            borderRadius: BorderRadius.circular(context.space.buttonRadius),
           ),
-          padding: EdgeInsets.symmetric(horizontal: _padH.w, vertical: _padV),
+          padding: EdgeInsets.symmetric(horizontal: padH.w, vertical: _padV),
           child: Center(
             child: Text(
               label,
               semanticsLabel: semanticsLabel,
-              // 한 줄 문구에 가운데 정렬을 걸면 글자가 0.1px 쯤 밀려 기존 팝업 골든이
-              // 전부 깨진다. 꺾일 수 있는 문구에만 건다.
-              textAlign: centerLines ? TextAlign.center : null,
+              // 큰 글자에서 두 줄로 꺾여도 줄마다 가운데 (#1673)
+              textAlign: TextAlign.center,
               style: context.typo.dialogAction.copyWith(color: fg),
             ),
           ),

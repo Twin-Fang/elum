@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_motion.dart';
+import '../../../../core/router/routes.dart';
+import '../../../../core/theme/routine_row_layout.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_fade_slide_in.dart';
+import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_error_view.dart';
-import '../../../../core/widgets/elum_empty_illustration.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
 import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/widgets/routine_preview_hook.dart';
 import '../../../../core/widgets/settings_tile.dart';
@@ -16,7 +19,6 @@ import '../../../../shared/models/routine.dart';
 import '../../../guardian/application/routine_providers.dart';
 import '../../application/talk_shareable_routines_provider.dart';
 import '../../domain/talk_screen_codes.dart';
-import 'talk_empty_message.dart';
 import 'talk_page_heading.dart';
 
 /// 일과 고르기: 올릴 수 있는 일과를 일과관리 줄 모양(웜그레이 68 · 그림 · 제목 · 카드 수 · 꺾쇠)으로, 누르면 그 일과로 다음 단계
@@ -26,11 +28,10 @@ class TalkRoutinePicker extends ConsumerWidget {
 
   final ValueChanged<String> onSelected;
 
-  /// 목록 좌우 · 머리 > 첫 줄 · 줄 사이 · 차례로 떠오르는 줄 수 상한
+  /// 목록 좌우 · 머리 > 첫 줄 · 줄 사이
   static const _listInsetH = 16.0;
   static const _headingToList = 16.0;
   static const _rowGap = 8.0;
-  static const _maxStaggerCount = 8;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,20 +39,14 @@ class TalkRoutinePicker extends ConsumerWidget {
     final routines = ref.watch(talkShareableRoutinesProvider);
 
     return switch (routines) {
+      // 0건: 왜 없는지 + 일과 관리로 가는 길 (막다른 화면이 되지 않게)
       AsyncData(value: final routines) when routines.isEmpty => ElumStateBody(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.space.screenH.w),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const ElumEmptyIllustration(),
-              SizedBox(height: context.space.lg),
-              TalkEmptyMessage(
-                title: l10n.talkSharePickEmpty,
-                body: l10n.talkSharePickEmptyHint,
-              ),
-            ],
-          ),
+        child: ElumEmptyState(
+          illustrationAsset: AppAssets.emptyStateNoRoutines,
+          title: l10n.talkSharePickEmpty,
+          body: l10n.talkSharePickEmptyHint,
+          actionLabel: l10n.talkSharePickEmptyAction,
+          onAction: () => context.go(Routes.guardianManage),
         ),
       ),
       AsyncData(value: final routines) => ListView(
@@ -66,14 +61,11 @@ class TalkRoutinePicker extends ConsumerWidget {
           SizedBox(height: _headingToList.h),
           for (var index = 0; index < routines.length; index++) ...[
             if (index > 0) SizedBox(height: _rowGap.h),
-            AppFadeSlideIn(
+            AppReveal(
               key: ValueKey(routines[index].id),
               offset: 8,
-              delay: Duration(
-                milliseconds:
-                    AppMotion.staggerDelayMs *
-                    (index < _maxStaggerCount ? index + 1 : _maxStaggerCount),
-              ),
+              // 제목 다음부터 (순번 상한은 AppReveal 이 둔다)
+              index: index + 1,
               child: _ShareableRoutineRow(
                 routine: routines[index],
                 onTap: () => onSelected(routines[index].id),
@@ -104,18 +96,10 @@ class _ShareableRoutineRow extends ConsumerWidget {
   final Routine routine;
   final VoidCallback onTap;
 
-  /// 일과관리 줄과 같은 높이 68 · 그림 쪽 8 · 오른쪽 16 · 위아래 8 · 제목 > 카드 수 8 (시안 x 24 · 84, 꺾쇠 x 337)
-  static const _minHeight = 68.0;
-  static const _padLeft = 8.0;
+  /// 오른쪽 16 · 위아래 8 · 글 > 꺾쇠 8 (그림 쪽 여백 · 높이 · 그림 · 제목 > 카드 수는 일과관리 줄과 같은 RoutineRowLayout, 시안 꺾쇠 x 337)
   static const _padRight = 16.0;
   static const _padV = 8.0;
-  static const _titleToMeta = 8.0;
   static const _textToChevron = 8.0;
-
-  /// 첫 카드 그림 한 변 · 둥글기 · 그림 > 글 (시안 52 · 12 · 8)
-  static const _thumbnailSize = 52.0;
-  static const _thumbnailRadius = 12.0;
-  static const _thumbnailToText = 8.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,9 +112,9 @@ class _ShareableRoutineRow extends ConsumerWidget {
         onTap: onTap,
         scaleDown: AppPressable.scaleCard,
         child: Container(
-          constraints: BoxConstraints(minHeight: _minHeight.h),
+          constraints: BoxConstraints(minHeight: RoutineRowLayout.minHeight.h),
           padding: EdgeInsets.fromLTRB(
-            _padLeft.w,
+            RoutineRowLayout.thumbnailInset.w,
             _padV.h,
             _padRight.w,
             _padV.h,
@@ -142,13 +126,13 @@ class _ShareableRoutineRow extends ConsumerWidget {
           child: Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(_thumbnailRadius.w),
+                borderRadius: BorderRadius.circular(RoutineRowLayout.thumbnailRadius.w),
                 child: SizedBox.square(
-                  dimension: _thumbnailSize.w,
+                  dimension: RoutineRowLayout.thumbnailSize.w,
                   child: buildThumbnail(routine),
                 ),
               ),
-              SizedBox(width: _thumbnailToText.w),
+              SizedBox(width: RoutineRowLayout.thumbnailToText.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -163,7 +147,7 @@ class _ShareableRoutineRow extends ConsumerWidget {
                         height: 1.2,
                       ),
                     ),
-                    SizedBox(height: _titleToMeta.h),
+                    SizedBox(height: RoutineRowLayout.titleToMeta.h),
                     Text(
                       context.l10n.talkDetailStepCount(routine.steps.length),
                       style: typo.routineTileMeta.copyWith(

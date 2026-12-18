@@ -16,6 +16,8 @@ import '../../application/notification_list_controller.dart';
 import '../../application/notification_navigator.dart';
 import '../../application/notification_target.dart';
 import '../../domain/app_notification.dart';
+import '../../domain/notification_type.dart';
+import 'feedback_resolved_sheet.dart';
 import 'notification_copy.dart';
 import 'notification_row.dart';
 import 'notifications_empty_body.dart';
@@ -35,8 +37,6 @@ class _NotificationListTabState extends ConsumerState<NotificationListTab> {
 
   static const _sidePadding = 16.0;
   static const _rowGap = 8.0;
-  /// 묶음 사이 24 = 마지막 줄 아래 _rowGap 8 + 16 (시안 1724:8346)
-  static const _groupGap = 16.0;
 
   /// 목록 실패·당겨서 새로고침 실패 공통 에러 코드
   static const _screenErrorCode = 'E-NOTIF-LIST';
@@ -63,6 +63,11 @@ class _NotificationListTabState extends ConsumerState<NotificationListTab> {
 
   void _onRowTapped(AppNotification notification) {
     ref.read(notificationListControllerProvider.notifier).markRead(notification.id);
+    // 의견 처리는 갈 화면이 없어 보낸 의견을 시트로 다시 보여 줌
+    if (notification.type == NotificationType.feedbackResolved) {
+      showFeedbackResolvedSheet(context, notification);
+      return;
+    }
     ref
         .read(notificationNavigatorProvider)
         .open(context, NotificationTarget.fromNotification(notification));
@@ -112,7 +117,7 @@ class _NotificationListTabState extends ConsumerState<NotificationListTab> {
       ),
       children: [
         for (var index = 0; index < groups.length; index++) ...[
-          if (index > 0) SizedBox(height: _groupGap.h),
+          if (index > 0) SizedBox(height: context.space.lg.h),
           _DayHeader(
             label: notificationDayLabel(context.l10n, groups[index].$1),
             // 전체 읽음은 맨 위 머리글 줄에만 둔다
@@ -158,9 +163,6 @@ class _DayHeader extends StatelessWidget {
   final bool hasMarkAllRead;
   final VoidCallback onMarkAllRead;
 
-  /// 머리글 > 첫 줄 8 (시안 1724:8346)
-  static const _bottomGap = 8.0;
-
   @override
   Widget build(BuildContext context) {
     final mutedStyle = context.typo.creditHistoryDate.copyWith(
@@ -168,7 +170,13 @@ class _DayHeader extends StatelessWidget {
     );
 
     return Padding(
-      padding: EdgeInsets.only(bottom: _bottomGap.h),
+      // 날짜 머리글 · `모두 읽음` 은 줄 안 글선에 맞춤
+      padding: EdgeInsets.fromLTRB(
+        context.space.cardInset.w,
+        0,
+        context.space.cardInset.w,
+        context.space.sectionLabelGap.h,
+      ),
       child: Row(
         children: [
           Expanded(child: Text(label, style: mutedStyle)),

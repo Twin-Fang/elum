@@ -12,6 +12,9 @@ abstract final class Routes {
   /// 약관 동의 뒤 보호자·이룸이가 갈라지는 지점 (명세 §4-3)
   static const roleSelect = '/role';
 
+  /// 이룸 설계 원리(ABA) 소개. 역할 선택에서 보호자를 고른 뒤, 이름 입력 앞에 한 번 선다 (#1277)
+  static const onboardingAbaIntro = '/onboarding/aba-intro';
+
   static const onboardingName = '/onboarding/name';
   static const onboardingExampleCategories = '/onboarding/example-categories';
   static const onboardingCharacter = '/onboarding/character';
@@ -19,7 +22,10 @@ abstract final class Routes {
   /// 카드 그림 방식. 캐릭터 다음, 비밀암호 앞. 건너뛸 수 있다.
   static const onboardingImageStyle = '/onboarding/image-style';
   static const onboardingPin = '/onboarding/pin';
-  static const cardCompletion = '/onboarding/card-completion';
+
+  /// 이룸이 기기 연결 단계. 비밀암호(초대 합류) 뒤, 알림 켜기 안내 앞. 기기가 이미 붙어 있으면 서지 않음
+  static const onboardingLinkDevice = '/onboarding/link-device';
+
 
   /// 보호자 하단 바(폰)·옆 메뉴(태블릿) 4칸: 홈 · 일과관리 · 이야기 · 내정보 (#798)
   /// 칸 순서와 아이콘은 `GuardianTab` 한 곳이 정한다.
@@ -44,10 +50,21 @@ abstract final class Routes {
   /// 일과를 링크로 보내기 (사진 > 링크 만들기 > 공유 시트). extra 는 [TalkLinkShareRouteArgs]
   static const guardianTalkLinkShare = '/guardian/talk/link';
 
+  /// 이룸 설계 원리(ABA) 소개 다시 보기 (설정 > 약관 및 정보). 온보딩 소개와 같은 내용 (#1277)
+  static const guardianAboutElum = '/guardian/about-elum';
+
+  /// 보호자 가이드 목록 (설정 > 약관 및 정보, #1455)
+  static const guardianGuides = '/guardian/guides';
+
+  /// 가이드 글 앱 안 읽기: `?slug={GuideTip.slug}`
+  static const guardianGuideArticle = '/guardian/guides/article';
+  static const guideSlugQuery = 'slug';
+  static String guardianGuideArticleOf(String slug) => '$guardianGuideArticle?$guideSlugQuery=$slug';
+
   /// 오픈소스 라이선스 (설정 > 약관 및 정보)
   static const guardianLicenses = '/guardian/licenses';
 
-  /// 카드 인쇄용으로 받기 (#1073). extra 로 Routine 을 넘긴다
+  /// 카드 저장하기 (#1073 · #1461). extra 로 Routine 을 넘긴다
   static const guardianCardExport = '/guardian/card-export';
 
   /// 결제 직전 보호자 암호 확인. 맞으면 true 로 닫힌다 (push 로 연다)
@@ -59,18 +76,22 @@ abstract final class Routes {
   /// 주간 리포트 (#1074, Pro). 내 정보 바로가기에서 연다
   static const guardianWeeklyReport = '/guardian/weekly-report';
 
+  /// 주간 리포트의 그 주: `/guardian/weekly-report?weekStart=2026-11-02&from=notification`
+  /// weekStart null 이면 이번 주. 알림에서 열면 from=notification (Free 에게 판매 판 대신 요약)
+  static String guardianWeeklyReportOf(String? weekStart, {bool isFromNotification = false}) {
+    final queryParameters = {
+      'weekStart': ?weekStart,
+      if (isFromNotification) weeklyReportFromQuery: weeklyReportFromNotificationValue,
+    };
+    return Uri(path: guardianWeeklyReport, queryParameters: queryParameters.isEmpty ? null : queryParameters).toString();
+  }
+
+  /// [guardianWeeklyReport] 의 진입 쿼리: `from=notification` 이면 알림에서 들어옴
+  static const weeklyReportFromQuery = 'from';
+  static const weeklyReportFromNotificationValue = 'notification';
+
   /// 주간 계획: 요일별 반복 일과 (#782)
   static const guardianWeeklyPlan = '/guardian/weekly-plan';
-
-  /// 전문가 일과 목록 (일과관리 > 전문가 일과, Pro). 탭 바를 덮는 화면이라 셸 밖에 둔다
-  static const guardianExpertRoutines = '/guardian/expert-routines';
-
-  /// 전문가 일과 미리 보기
-  static const guardianExpertRoutine = '/guardian/expert-routines/:expertRoutineId';
-
-  /// 전문가 일과 미리 보기 경로: `/guardian/expert-routines/{id}`
-  static String guardianExpertRoutineOf(String expertRoutineId) =>
-      '/guardian/expert-routines/${Uri.encodeComponent(expertRoutineId)}';
 
   /// 숨긴 보호자 목록 (내 정보 > 숨긴 보호자)
   static const guardianTalkBlocks = '/guardian/talk/blocks';
@@ -108,14 +129,14 @@ abstract final class Routes {
   /// 의견 보내기. 시안이 없어 임시 화면이다.
   static const guardianFeedback = '/guardian/settings/feedback';
 
-  /// 그림 방식 선택. 시안이 없어 임시 화면이다.
-  static const guardianImageStyle = '/guardian/settings/image-style';
-
   /// 이룸이별 AI 메모 (Pro). 시안이 없어 설정 묶음 카드 모양을 따른다.
   static const guardianRoutineMemory = '/guardian/settings/routine-memory';
 
   /// 크레딧 사용 내역 (Figma `1589:8359`). 설정 크레딧 카드에서 들어온다.
   static const guardianCreditHistory = '/guardian/settings/credit-history';
+
+  /// 내 크레딧: 종류별 잔액 · 구독 안내 · 꾸러미 구매
+  static const guardianMyCredit = '/guardian/settings/my-credit';
 
   /// 함께하는 사람. 시안이 없어 임시 화면이다.
   static const guardianPeople = '/guardian/settings/people';
@@ -144,6 +165,13 @@ abstract final class Routes {
   /// 설정에서 들어온다. 임시 화면이다.
   static const inviteEnter = '/onboarding/invite';
 
+  /// [inviteEnter] 의 진입 쿼리: `from=settings` 이면 설정 계열 머리(가운데 제목 · 뒤로가기 y67)
+  static const inviteEnterFromQuery = 'from';
+  static const inviteEnterFromSettingsValue = 'settings';
+
+  /// 설정(함께하는 사람)에서 여는 초대 코드 넣기
+  static const inviteEnterFromSettings = '$inviteEnter?$inviteEnterFromQuery=$inviteEnterFromSettingsValue';
+
   /// 이룸이 휴대폰 연결 상태·끊기 (명세 §8-5). 연결된 뒤에만 설정에서 들어온다.
   static const guardianLinkStatus = '/guardian/settings/link-status';
   static const routineInput = '/guardian/routine/input';
@@ -165,8 +193,30 @@ abstract final class Routes {
   static const routineGenerating = '/guardian/routine/generating';
   static const routineReview = '/guardian/routine/review';
 
+  /// 첫 일과 보내기 축하 (카드 확인 저장 · 일과관리 보내기). extra 는 [RoutineSentRouteArgs]
+  static const guardianRoutineSent = '/guardian/routine-sent';
+
+  /// 이룸이가 끝낸 일과 축하: `?routineId=` (완료 알림이 연다)
+  static const guardianRoutineDone = '/guardian/routine-done';
+
+  /// [guardianRoutineDone] 의 일과 id 쿼리 이름
+  static const routineDoneRoutineIdQuery = 'routineId';
+
+  /// 끝낸 일과 축하 경로: `/guardian/routine-done?routineId={id}`
+  static String guardianRoutineDoneOf(String routineId) => Uri(
+    path: guardianRoutineDone,
+    queryParameters: {routineDoneRoutineIdQuery: routineId},
+  ).toString();
+
   /// 연결 암호 만들기 (보호자). 온보딩 직후와 설정에서 들어온다.
   static const linkCode = '/guardian/link';
+
+  /// [linkCode] 의 진입 쿼리: `from=onboarding` 이면 `나중에 할게요` 가 있고 끝나면 온보딩을 이어 감
+  static const linkCodeFromQuery = 'from';
+  static const linkCodeFromOnboardingValue = 'onboarding';
+
+  /// 온보딩 연결 단계에서 여는 연결 암호 화면
+  static const linkCodeFromOnboarding = '$linkCode?$linkCodeFromQuery=$linkCodeFromOnboardingValue';
 
   /// 연결 암호 넣기 (이룸이 휴대폰). **로그인 전에 서는 화면이다.**
   static const linkEnter = '/link/enter';
@@ -190,7 +240,34 @@ abstract final class Routes {
 
   /// 모드 전환 PIN. `?to=child|guardian`으로 방향을 준다.
   static const modeSwitch = '/mode-switch';
+
+  /// 잠금화면 카드 설정 (Android, 보호자 설정 · 이룸이 설정 공통, 카드 종류는 기기 역할로)
+  static const lockScreenSettings = '/lock-screen';
+
+  /// 이룸이 기기 잠금화면 카드 설정 전 보호자 암호 확인 (맞으면 true 로 닫힘, ModeSwitchTarget.lockScreen.name 과 같은 값)
+  static const lockScreenGuardianCheck = '$modeSwitch?to=lockScreen';
+
+  /// 이룸이 기기 연결 끊기 전 보호자 확인 (ModeSwitchTarget.disconnectDevice, 맞으면 true 로 닫힘, #1531)
+  static const elumiDisconnectGuardianCheck = '$modeSwitch?to=disconnectDevice';
+  static const createRoutineGuardianCheck = '$modeSwitch?to=createRoutine';
+
+  /// 초대 코드로 합류한 직후의 비밀암호 만들기 (만든 뒤 온보딩 다음 자리로 이어짐)
+  static const guardianPinFromJoinValue = 'join';
+  static const guardianPinCreateAfterJoin = '$guardianPinChange?from=$guardianPinFromJoinValue';
+
+  /// 이룸이 기기 설정을 열기 전 보호자 확인 (#1632)
+  static const elumiSettingsGuardianCheck = '$modeSwitch?to=elumiSettings';
+
+  /// 비밀암호를 잊어 다시 로그인 (`login?recover=1`, 뒤로가기 있음)
+  static const loginRecoverQuery = 'recover';
+  static const loginPinRecovery = '$login?$loginRecoverQuery=1';
+
+  /// 잠금화면 카드 미리 보기 (견본 요약)
+  static const lockScreenPreview = '/lock-screen/preview';
 }
 
 /// [Routes.guardianTalkLinkShare] 의 extra: 보낼 일과 id, 이미 켜진 링크가 있는가
 typedef TalkLinkShareRouteArgs = ({String routineId, bool hasActiveLink});
+
+/// [Routes.guardianRoutineSent] 의 extra: 보낸 일과 id (보낸 뒤 AI 메모 확인용, 없으면 null)
+typedef RoutineSentRouteArgs = ({String? routineId});

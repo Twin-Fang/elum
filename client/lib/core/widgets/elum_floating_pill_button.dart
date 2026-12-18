@@ -35,10 +35,10 @@ class ElumFloatingPillButton extends StatelessWidget {
   static const FloatingActionButtonLocation location =
       FloatingActionButtonLocation.centerFloat;
 
-  /// 아이콘 한 변 · 아이콘과 글자 사이 · 좌우 여백 (시안: 폭 = 30 + 12 + 8 + 글자 + 30)
+  /// 아이콘 한 변 · 아이콘과 글자 사이 · 좌우 여백
   static const iconSize = 12.0;
   static const _iconToLabel = 8.0;
-  static const _horizontalPadding = 30.0;
+  static const _horizontalPadding = 24.0;
 
   /// 그림자 (#242634 25%, 아래 4, 흐림 20)
   static const _shadowAlpha = 0.25;

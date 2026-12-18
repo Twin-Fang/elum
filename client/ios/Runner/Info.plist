@@ -25,6 +25,9 @@
 	<array>
 		<string>en</string>
 		<string>ko</string>
+		<string>ja</string>
+		<string>zh-Hans</string>
+		<string>es</string>
 	</array>
 	<!-- 홈 화면에 보이는 이름. 한국어만 지원하는 서비스라 한글로 둔다 (이슈 #289). -->
 	<key>CFBundleDisplayName</key>
@@ -104,6 +107,8 @@
 	<string>Elum uses the camera to take a photo to use as a card picture.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Elum uses your photo library to choose a photo to use as a card picture.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Elum saves your cards to your photos.</string>
 	<!-- 보호자가 카드를 자기 목소리로 녹음한다 (Pro). 거부해도 카드는 기본 목소리로 읽힌다 -->
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Elum uses the microphone to record your voice reading a card.</string>

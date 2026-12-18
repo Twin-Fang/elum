@@ -118,7 +118,7 @@ abstract final class AppConfig {
   /// 두 곳에 다른 주소를 두면 사용자가 어디로 보내야 하는지 헷갈리고,
   /// 한쪽만 고쳤을 때 조용히 어긋난다.
   static String get supportEmail =>
-      _string('ELUM_SUPPORT_EMAIL', 'chan4760@gmail.com');
+      _string('ELUM_SUPPORT_EMAIL', 'chan4760@naver.com');
 
   // --- 스토어 (강제 업데이트 화면이 보낸다) ---
   // `.env` 에 두지 않는다. 환경마다 달라지는 값이 아니라 앱 자체의 식별자라서,
@@ -195,13 +195,19 @@ abstract final class AppConfig {
   /// 이용약관 주소. 비면 앱 안 약관 화면을 연다 (유료 약관 게시 전)
   static String get termsOfUseUrl => _string('ELUM_TERMS_OF_USE_URL', '');
 
+  /// 소개 사이트 주소 (끝에 / 포함). site/site_config.py `SITE_URL` 과 같은 값, 안내 글 링크의 뿌리
+  static const siteBaseUrl = 'https://elum.suhsaechan.kr/';
+
   /// 개인정보처리방침 게시 주소 (consent_documents 본문과 같은 내용)
   static String get privacyPolicyUrl => _string(
     'ELUM_PRIVACY_POLICY_URL',
-    'https://twin-fang.github.io/elum/privacy.html',
+    'https://elum.suhsaechan.kr/privacy.html',
   );
 
   /// 스토어 구독 관리 화면 주소. [productId] 가 있으면 Play 는 그 구독을 바로 연다
+  /// Play 스토어 코드 입력 화면 (프로모션 코드, Android)
+  static final playCodeRedemptionUrl = Uri.https('play.google.com', '/redeem');
+
   static Uri? subscriptionManagementUrl(
     TargetPlatform platform, {
     String? productId,

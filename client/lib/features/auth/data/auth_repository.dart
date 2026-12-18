@@ -134,7 +134,7 @@ class AuthRepository {
   bool _guardianPinSetupAllowed = false;
   bool guardianPinSetupPending = false;
 
-  /// 앱 시작 때 세션은 있는데 이 휴대폰에 잠금이 없으면 암호 만들기를 다시 세운다.
+  /// 앱 시작 때·초대 합류 직후, 세션은 있는데 이 휴대폰에 잠금이 없으면 암호 만들기를 세운다.
   ///
   /// 로그인 직후 메모리에만 있던 대기 표시는 앱을 끄면 사라져, 만들기를 건너뛴 채
   /// 재시작하면 잠금 없이 보호자 홈이 열린다. 이룸이 휴대폰·역할 미정은 대상이 아니다.
@@ -163,7 +163,10 @@ class AuthRepository {
   ///
   /// 실패는 **결과에 담아 돌려준다.** 저장소 필드에 남겨 화면이 꺼내 보게 하면
   /// 요청이 겹칠 때 엉뚱한 실패가 딸려 나온다.
-  Future<AuthResult> signInWith(OAuthProvider provider) async {
+  ///
+  /// [isPinRecovery]: 비밀암호를 잊어 다시 로그인하는 경우. 계정 확인까지 성공해야 암호를 지우고,
+  /// 그 전에 실패·취소하면 로그인 상태와 암호가 그대로 남는다 (#1632)
+  Future<AuthResult> signInWith(OAuthProvider provider, {bool isPinRecovery = false}) async {
     _guardianPinSetupAllowed = false;
     final sdkResult = await _sdk.signIn(provider);
 
@@ -180,6 +183,7 @@ class AuthRepository {
             data: {'token': providerToken},
           ),
           lastLoginProviderName: provider.name,
+          isPinRecovery: isPinRecovery,
         );
     }
   }
@@ -217,6 +221,7 @@ class AuthRepository {
   Future<AuthResult> _exchange(
     Future<Response<Map<String, dynamic>>> Function() requestTokens, {
     String? lastLoginProviderName,
+    bool isPinRecovery = false,
   }) async {
     _guardianPinSetupAllowed = false;
     _isRestoring = true;
@@ -224,6 +229,8 @@ class AuthRepository {
         _storage.accountMemberId ??
         (_tokens is SecureTokenStore ? _tokens.previousMemberId : null);
     final previousProfile = _storage.selectedProfileId;
+    final previousAccess = _tokens.accessToken;
+    final previousRefresh = _tokens.refreshToken;
     var exchanged = false;
     try {
       final response = await requestTokens();
@@ -245,6 +252,7 @@ class AuthRepository {
         previousOwner,
         previousProfile,
         access,
+        isPinRecovery: isPinRecovery,
       );
       if (lastLoginProviderName != null) {
         await _storage.setLastLoginProvider(lastLoginProviderName);
@@ -252,7 +260,10 @@ class AuthRepository {
       await _tokens.save(accessToken: access, refreshToken: refresh);
       return AuthResult(outcome);
     } on DioException catch (e) {
-      if (exchanged) await _discardIncompleteSession();
+      if (exchanged) {
+        await _discardIncompleteSession();
+        if (isPinRecovery) await _restorePreviousSession(previousOwner, previousAccess, previousRefresh);
+      }
       // 판정은 전역 인터셉터가 이미 해 뒀다. 여기서 본문을 다시 파싱하지 않는다.
       final failure = AppFailure.of(e);
       if (_isOffline(failure)) {
@@ -272,10 +283,23 @@ class AuthRepository {
       return AuthResult(AuthOutcome.failedApi, failure: failure);
     } catch (e) {
       AppLogger.error('소셜 로그인 교환', e);
-      if (exchanged) await _discardIncompleteSession();
+      if (exchanged) {
+        await _discardIncompleteSession();
+        if (isPinRecovery) await _restorePreviousSession(previousOwner, previousAccess, previousRefresh);
+      }
       return AuthResult(AuthOutcome.failed, failure: AppFailure.of(e));
     } finally {
       _isRestoring = false;
+    }
+  }
+
+  /// 암호 찾기 로그인이 중간에 실패: 계정이 바뀌기 전이면 쓰던 로그인 상태 복원
+  Future<void> _restorePreviousSession(String? owner, String? access, String? refresh) async {
+    if (access == null || refresh == null || _storage.accountMemberId != owner) return;
+    try {
+      await _tokens.save(accessToken: access, refreshToken: refresh);
+    } catch (error) {
+      AppLogger.error('이전 세션 복원', error);
     }
   }
 
@@ -296,8 +320,9 @@ class AuthRepository {
   Future<AuthOutcome> _resolveDestination(
     String? previousOwner,
     String? previousProfile,
-    String access,
-  ) async {
+    String access, {
+    bool isPinRecovery = false,
+  }) async {
     final response = await _dio.get<Map<String, dynamic>>(
       '/api/member/me',
       options: Options(
@@ -377,6 +402,8 @@ class AuthRepository {
         selectedId != previousProfile) {
       await _storage.clearChildProfile();
     }
+    // 암호 찾기: 계정 확인이 끝난 뒤에만 지움 (뒤에서 암호 만들기로 이어짐)
+    if (isPinRecovery) await _storage.clearPin();
     await _storage.setAccountMemberId(memberId);
     await _storage.setElumiDevice(false);
     // `연결이 끊어졌어요` 표식은 남긴다 — 끊긴 이룸이 휴대폰은 로그인한 뒤 연결 화면에서 그 말을 듣는다.
@@ -510,13 +537,11 @@ class AuthRepository {
       imageCache: _imageCache,
       resetRoutineReminders: _resetRoutineReminders,
     );
+    // 기기 범위라 clearAll 이 남기는 값: 지운 계정의 `최근 로그인` 배지 제거 (#1303)
+    await _storage.clearLastLoginProvider();
     return null;
   }
 }
-
-/// 앱 전체에서 하나만 쓴다. 갱신 동시성 제어가 인스턴스 안에 있어서
-/// 매번 새로 만들면 묶는 의미가 없다.
-final tokenStoreProvider = Provider<TokenStore>((ref) => SecureTokenStore());
 
 final oAuthSdkProvider = Provider<OAuthSdk>((ref) => OAuthSdk());
 

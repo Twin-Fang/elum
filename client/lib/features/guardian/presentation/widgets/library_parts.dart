@@ -12,6 +12,7 @@ import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/character_badge.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 import '../../../../core/widgets/elum_floating_pill_button.dart';
 import '../../../../core/widgets/elum_spinner.dart';
 import '../../../member/application/plan_access.dart';
@@ -20,12 +21,12 @@ import '../../application/guardian_child_identity.dart';
 import '../../application/routine_schedule_controller.dart';
 import '../../application/routine_manage_coach_notifier.dart';
 import 'coach_help_button.dart';
-import 'grey_tile_shell.dart';
-import 'library_entry_pill.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
+import '../../../../core/widgets/elum_state_body.dart';
 
 // 일과관리 칸 화면 조각: 머리, 빈 상태, `+ 일과 만들기` 버튼 (#805). 격자는 library_entry_grid.dart
 
-/// 제목 + 오른쪽 `주간 계획`·`전문가 일과` 입구(Pro) + (폰만) 오른쪽 위 이룸이 화면 배지. 태블릿은 옆 메뉴에 입구가 있다
+/// 제목 + 오른쪽 📅 주간 계획 동그라미(Free 는 PRO) + (폰만) 오른쪽 위 이룸이 화면 배지. 태블릿은 옆 메뉴에 입구가 있다
 class LibraryManageHeader extends ConsumerWidget {
   const LibraryManageHeader();
 
@@ -37,37 +38,34 @@ class LibraryManageHeader extends ConsumerWidget {
     final space = context.space;
     final isPhone = context.sizeClass == WindowSizeClass.compact;
     final identity = ref.watch(guardianChildIdentityProvider);
-    // 입구 2개: 주간 계획 (Pro 이거나 정해 둔 반복이 있을 때) · 전문가 일과 (Pro, 살 수 없는 동안 Free 에게는 숨김)
-    // 두 입구 같은 알약 · Free 면 Pro 배지 (#1170)
+    // 입구: 주간 계획 (Pro 이거나 정해 둔 반복이 있을 때) · Free 면 Pro 배지
     final access = ref.watch(planAccessProvider);
     final entries = <Widget>[
       if (ref.watch(canShowRoutineScheduleProvider))
-        LibraryEntryPill(
-          label: context.l10n.weeklyPlanEntry,
+        ElumCircleIconButton(
           iconAsset: AppAssets.iconCalendar,
+          semanticLabel: context.l10n.weeklyPlanEntry,
           shouldShowProBadge: access.shouldShowTeaserFor(PlanBenefit.routineSchedule),
           onTap: () => context.push(Routes.guardianWeeklyPlan),
-        ),
-      if (access.shouldShowExpertRoutines)
-        LibraryEntryPill(
-          label: context.l10n.expertRoutineEntry,
-          iconAsset: AppAssets.iconBook,
-          shouldShowProBadge: access.shouldShowTeaserFor(PlanBenefit.expertRoutines),
-          onTap: () => context.push(Routes.guardianExpertRoutines),
         ),
     ];
     // 제목 + 사용법(코치마크) 다시 보기 `?`
     final title = Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Flexible(
           child: Text(
             context.l10n.guardianTabManage,
+            // 제목은 한 줄을 지킨다 (입구 알약이 줄어들어 자리를 내줌)
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
             style: context.typo.libraryTitle.copyWith(
               color: context.colors.textPrimary,
             ),
           ),
         ),
-        SizedBox(width: space.xs.w),
+        // `?` 누름 영역 40 안에 그림 둘레 10 이 있어 따로 띄우지 않음
         CoachHelpButton(
           onTap: () => ref
               .read(routineManageCoachProvider.notifier)
@@ -108,8 +106,18 @@ class LibraryManageHeader extends ConsumerWidget {
           }
           return Row(
             children: [
-              Expanded(child: title),
-              for (final entry in entries) ...[entry, if (isPhone) SizedBox(width: space.xs.w)],
+              title,
+              // 제목이 먼저 자리를 잡고, 남는 폭 안에서 입구가 줄어든다
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(children: entries),
+                  ),
+                ),
+              ),
+              if (isPhone && entries.isNotEmpty) SizedBox(width: space.xs.w),
               ?badge,
             ],
           );
@@ -119,50 +127,21 @@ class LibraryManageHeader extends ConsumerWidget {
   }
 }
 
-/// 원본이 하나도 없을 때 (시안 217:2655): 목록 첫 줄 자리에 글만 든 웜그레이 줄
-/// 보호자 화면 빈 상태는 그림 없이 홈 `EmptyRoutines` 와 같은 칸을 쓴다
+/// 원본이 하나도 없을 때: 화면 한 장 빈 상태 공통 모양 (그림 > 제목 > 한 줄). 만들기는 아래 `+ 새로 만들기` 가 맡는다
 class LibraryEmptyState extends StatelessWidget {
   const LibraryEmptyState({required this.bottomSpace});
 
+  /// 아래 `+ 새로 만들기` 자리만큼 비운다 (가운데가 버튼에 가리지 않게)
   final double bottomSpace;
-
-  /// 빈 상태 두 줄 사이 (홈 `EmptyRoutines` 와 같다)
-  static const _lineGap = 8.0;
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final typo = context.typo;
-    final space = context.space;
-    // 격자 첫 칸과 같은 자리 (판 x=16 · 위 12)
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        space.md.w,
-        space.sm.h,
-        space.md.w,
-        bottomSpace,
-      ),
-      child: GreyTileShell(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l10n.routineLibraryEmptyTitle,
-              style: typo.routineEmptyTitle.copyWith(
-                color: colors.routineTileLabel,
-              ),
-            ),
-            SizedBox(height: _lineGap.h),
-            Text(
-              context.l10n.routineLibraryEmptyBody,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: typo.routineTileMeta.copyWith(
-                color: colors.routineEmptyHint,
-              ),
-            ),
-          ],
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottomSpace),
+      child: ElumStateBody(
+        child: ElumEmptyState(
+          illustrationAsset: AppAssets.emptyStateNoRoutines,
+          title: context.l10n.routineLibraryEmptyTitle,
         ),
       ),
     );
@@ -174,10 +153,14 @@ class CreateRoutineFab extends StatelessWidget {
   const CreateRoutineFab({
     required this.isBusy,
     required this.onTap,
+    this.isLoading = false,
     this.isArranging = false,
   });
 
   final bool isBusy;
+
+  /// 이 버튼이 시작한 일(새 일과 크레딧 확인)을 기다리는 중
+  final bool isLoading;
   final VoidCallback onTap;
 
   /// 정리 상태면 `+ 새로 만들기` 대신 `완료`가 된다 (#837)
@@ -191,14 +174,14 @@ class CreateRoutineFab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconSize = ElumFloatingPillButton.iconSize.w;
     return ElumFloatingPillButton(
       label: isArranging
           ? context.l10n.libraryArrangeDone
           : context.l10n.routineLibraryCreate,
+      // 동작 중에는 눌리지 않음. 스피너는 만들기 확인 중일 때만 (다른 동작의 바쁨 표시는 목록 위)
       onTap: isBusy ? null : onTap,
-      leading: isBusy
-          ? ElumSpinner(size: iconSize, color: context.colors.buttonEnabledText)
+      leading: isLoading
+          ? ElumSpinner(size: ElumFloatingPillButton.iconSize.w, color: context.colors.buttonEnabledText)
           : isArranging
           ? null
           : const ElumFloatingPillPlusIcon(),

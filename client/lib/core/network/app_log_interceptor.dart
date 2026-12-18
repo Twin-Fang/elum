@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 import '../logger/app_logger.dart';
+import 'failure_interceptor.dart';
 
 /// 요청·응답·실패를 의견 첨부 기록에 남기는 인터셉터.
 ///
@@ -106,6 +107,10 @@ class AppLogInterceptor extends Interceptor {
         'type=${err.type.name} message=${err.message ?? '-'} '
         '(${_elapsedMs(o)}ms)',
       );
+      // 응답 없이 끝난 실패는 원래 예외를 함께 적는다 (#1232). 앞 인터셉터가 error 를 판정으로 덮어써도 벗겨 낸다
+      if (response == null) {
+        buffer.write('\n  cause: ${FailureInterceptor.describeCause(err.error)}');
+      }
       final body = describeBody(response?.data, response?.headers.value('content-type'));
       if (body != null) buffer.write('\n  body: $body');
       AppLogger.network(buffer.toString());

@@ -1,3 +1,4 @@
+import '../../../app/lock_screen_snapshot_sync.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -5,36 +6,37 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/logger/app_logger.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/layout/adaptive_page_frame.dart';
 import '../../../core/layout/layout_context_ext.dart';
 import '../../../core/layout/window_size_class.dart';
 import '../../../core/layout/screen_layout_kind.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../credit/application/credit_start_gate.dart';
-import '../../credit/domain/credit_summary.dart';
-import '../../credit/presentation/credit_blocked_dialog.dart';
 import '../../child/application/routine_auto_refresh.dart';
 import '../../profile/application/profile_session.dart';
 import '../application/guardian_child_identity.dart';
 import '../application/example_routine_seeder.dart';
+import '../application/guardian_wait_timing.dart';
 import '../application/home_routines.dart';
+import '../application/store_review_prompter.dart';
 import '../application/home_coach_notifier.dart';
-import '../application/routine_notifier.dart';
+import '../../../core/storage/local_storage.dart';
+import '../../notification/application/push_permission_prompt.dart';
+import '../../../app/notification_intro_prompt.dart';
 import 'guardian_home_header.dart';
+import 'guardian_home_detail_pane.dart';
 import 'guardian_home_landscape_body.dart';
-import 'widgets/create_routine_button.dart';
+import 'guardian_home_sections.dart';
+import 'routine_start_entry.dart';
+import '../../../core/widgets/app_reveal.dart';
+import '../application/routine_providers.dart';
 import 'widgets/coach_mark_start_gate.dart';
 import 'widgets/home_coach_mark.dart';
-import 'widgets/routine_summary_tile.dart';
-import 'widgets/past_routine_section.dart';
-import 'widgets/today_routine_section.dart';
-import '../application/routine_providers.dart';
 import '../../../core/router/routes.dart';
-import '../../../core/state/busy_state_mixin.dart';
 
 /// Figma `보호자_홈`(931:3896 기본 / 931:4179 밀림 / 931:4879 삭제 확인).
 ///
@@ -60,23 +62,21 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
   /// 홈 목록 스크롤. 코치마크가 켜질 때 맨 위로 되돌리고, 떠 있는 동안 잠그는 데 쓴다.
   final _scroll = ScrollController();
 
+  /// 가로 태블릿 오른쪽 상세에 보일 일과 (null 이면 오늘 첫 일과, #1455)
+  String? _selectedRoutineId;
+
   /// Figma 실측 — 카드·버튼은 화면 끝에서 16, 글은 24
   static const _listInset = 16.0;
 
-  /// 머리말 묶음 ↔ 만들기 버튼 32 · 버튼 ↔ 일과 40 · 섹션 사이 32 · 제목 ↔ 카드 8
+  /// 세로 태블릿 오늘 일과 열 수
+  static const _tabletPortraitColumnCount = 2;
+
+  /// 머리말 묶음 ↔ 만들기 버튼 32 · 버튼 ↔ 일과 40
   static const _toCreateButton = 32.0;
   static const _toSections = 40.0;
-  static const _betweenSections = 32.0;
-
-  static const _titleToList = 8.0;
-
-  /// 홈이 이만큼 맨 앞에 머물러야 시작한다. 공지 팝업이 연달아 뜰 때 앞 팝업이 닫히고
-  /// 다음 팝업이 올라오는 찰나에 홈이 잠깐 맨 앞이 된다 — 그때 시작하면 다음 팝업이
-  /// 코치마크 위에 겹친다 (실기기에서 확인).
-  static const _coachSettleFor = Duration(milliseconds: 1200);
 
   @override
-  Duration get coachMarkSettleDuration => _coachSettleFor;
+  Duration get coachMarkSettleDuration => GuardianWaitTiming.homeCoachSettleDelay;
 
   @override
   void initState() {
@@ -92,6 +92,7 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
     showElumToast(
       context,
       '${context.l10n.exampleRoutinesFailed} ($_exampleSeedErrorCode)',
+      state: ElumStateKind.failure,
     );
   }
 
@@ -110,7 +111,7 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
   /// 코치마크를 띄워도 되는 때인지 보고, 맞으면 켠다.
   ///
   /// - 일과 목록을 **받아 온 뒤**여야 한다. 불러오는 중이거나 실패했으면 가리킬 줄이 있는지 모른다.
-  /// - 홈이 맨 위에 있고 화면 전환이 끝난 뒤, [_coachSettleFor] 동안 그대로여야 한다 ([CoachMarkStartGate]).
+  /// - 홈이 맨 위에 있고 화면 전환이 끝난 뒤, [GuardianWaitTiming.homeCoachSettleDelay] 동안 그대로여야 한다 ([CoachMarkStartGate]).
   void _maybeStartCoach() {
     if (!mounted) return;
     // 호출 시점의 값으로 다시 판단한다 — 기다리는 사이 목록이 바뀌었을 수 있다.
@@ -118,8 +119,43 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
     checkCoachMarkStart();
   }
 
+  /// 이번 실행에서 첫 알림 안내 차례를 이미 따졌는가 (코치마크 전 한 번)
+  bool _isNotificationIntroChecked = false;
+
+  /// 알림 안내를 따지거나 띄우는 중인가 (그 사이 다시 불려도 코치마크를 켜지 않게)
+  bool _isNotificationIntroRunning = false;
+
   @override
-  void onCoachMarkStartReady() {
+  void onCoachMarkStartReady() => unawaited(_askNotificationThenStartCoach());
+
+  /// 홈 첫 진입 순서: 알림 안내(폰 시트 · 태블릿 가운데 창) > 시스템 권한 창 > 코치마크 (#1455)
+  /// 코치마크를 이미 봤으면 안내는 공지 런처 몫 (7일 다시 권하기 포함)
+  Future<void> _askNotificationThenStartCoach() async {
+    if (_isNotificationIntroRunning) return;
+    final isCoachSeen = ref.read(localStorageProvider).isHomeCoachSeen;
+    if (isCoachSeen || _isNotificationIntroChecked) {
+      _startCoach();
+      return;
+    }
+    _isNotificationIntroChecked = true;
+    _isNotificationIntroRunning = true;
+    var isIntroShown = false;
+    try {
+      final isIntroDue = await ref.read(pushPermissionPromptProvider).shouldShowIntro();
+      if (!mounted) return;
+      if (isIntroDue) {
+        isIntroShown = true;
+        await showNotificationIntroPrompt(context, ref);
+      }
+    } finally {
+      _isNotificationIntroRunning = false;
+    }
+    if (!mounted) return;
+    // 안내를 띄웠으면 홈이 다시 맨 앞·멈춤인지 처음부터 따짐, 아니면 바로
+    isIntroShown ? checkCoachMarkStart() : _startCoach();
+  }
+
+  void _startCoach() {
     final hasSwipeTarget = ref
         .read(homeRoutinesProvider)
         .any((r) => r.isEditableByMe);
@@ -135,6 +171,30 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
     // 구멍은 다음 프레임 이후에 재므로 이 이동이 먼저 반영된다.
     if (started && _scroll.hasClients) _scroll.jumpTo(0);
   }
+
+  /// 별점 요청 판단이 도는 중인가 (프레임마다 겹쳐 부르지 않게)
+  bool _isStoreReviewCheckRunning = false;
+
+  /// 스토어 별점 요청: 홈이 맨 위·코치마크 꺼짐일 때만 판단 위임 (#1352)
+  Future<void> _maybeRequestStoreReview() async {
+    if (!mounted || _isStoreReviewCheckRunning) return;
+    final isHomeOnTop = ModalRoute.of(context)?.isCurrent ?? false;
+    if (!isHomeOnTop || ref.read(homeCoachProvider).active) return;
+    _isStoreReviewCheckRunning = true;
+    try {
+      await ref
+          .read(storeReviewPrompterProvider)
+          .recordAndMaybeRequest(now: DateTime.now());
+    } catch (error) {
+      // 저장소 실패여도 홈은 그대로 (다음 진입 때 다시 판단)
+      AppLogger.error('StoreReview.prompt', error);
+    } finally {
+      _isStoreReviewCheckRunning = false;
+    }
+  }
+
+  /// 권유 카드 · 다음에 할 일의 `만들기`: 홈 버튼과 같은 크레딧 확인 뒤 일과 만들기
+  Future<void> _startRoutineFromSuggestion() => startRoutineCreation(context, ref);
 
   @override
   Widget build(BuildContext context) {
@@ -162,10 +222,16 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
     final loaded = ref.watch(todayRoutinesProvider).hasValue;
     ref.watch(homeRoutinesProvider);
     if (loaded) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _maybeStartCoach());
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _maybeStartCoach();
+        _maybeRequestStoreReview();
+      });
     }
 
     final coachActive = ref.watch(homeCoachProvider.select((s) => s.active));
+    // 세로 태블릿 바깥 여백: 페이지 여백에서 안쪽 16 을 뺀 만큼
+    final tabletSideInset =
+        (context.layout.pageMarginFor(context.sizeClass).w - _listInset.w).clamp(0.0, double.infinity);
 
     final headerContent = GuardianHomeHeader(
       childName: identity.name,
@@ -182,31 +248,36 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
             padding: EdgeInsets.only(top: space.lg.h),
             child: headerContent,
           );
-    // 코치마크가 가리키는 자리 — 키만 달고 모양은 건드리지 않는다.
+    // 가로 태블릿은 왼쪽 목록 | 오른쪽 상세, 낮은 창(분할 보기)은 한 열로 접는다
+    final metrics = context.layoutMetrics;
+    final hasTwoPanes =
+        metrics.hasTwoPanes;
+    // 세로 태블릿(두 칸 아님): 화면 폭을 다 쓰고 오늘 일과 2열 (#1455)
+    final isTabletSingleColumn = !isPhone && !hasTwoPanes;
+    // 두 칸은 칸 자체가 여백을 가져 안쪽 여백 없음
+    final listInset = hasTwoPanes ? 0.0 : _listInset;
+
+    // 오른쪽 상세에 보일 일과: 고른 일과가 아직 오늘 목록에 있으면 그것, 아니면 첫 일과
+    final todayRoutines = ref.watch(homeRoutinesProvider);
+    final selectedRoutine = hasTwoPanes
+        ? todayRoutines.where((routine) => routine.id == _selectedRoutineId).firstOrNull ??
+              todayRoutines.firstOrNull
+        : null;
+
+    // 코치마크가 가리키는 자리 — 키만 달고 모양은 건드리지 않는다. 버튼은 칸 폭 끝까지
     final createButton = Padding(
-      padding: EdgeInsets.symmetric(horizontal: _listInset.w),
-      child: KeyedSubtree(key: _createKey, child: const _StartRoutineButton()),
+      padding: EdgeInsets.symmetric(horizontal: listInset.w),
+      child: KeyedSubtree(key: _createKey, child: const StartRoutineButton()),
     );
-    final sections = Padding(
-      padding: EdgeInsets.symmetric(horizontal: _listInset.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          RoutineSectionTitle(
-            iconAsset: AppAssets.iconTodayRoutine,
-            label: context.l10n.guardianHomeTodayRoutine,
-          ),
-          SizedBox(height: _titleToList.h),
-          TodayRoutineSection(coachKey: _swipeKey),
-          SizedBox(height: _betweenSections.h),
-          RoutineSectionTitle(
-            iconAsset: AppAssets.iconTimePast,
-            label: context.l10n.guardianHomePastRoutine,
-          ),
-          SizedBox(height: _titleToList.h),
-          const PastRoutineSection(),
-        ],
-      ),
+    final sections = GuardianHomeSections(
+      swipeKey: _swipeKey,
+      onCreateRoutine: _startRoutineFromSuggestion,
+      horizontalInset: listInset,
+      todayColumnCount: isTabletSingleColumn ? _tabletPortraitColumnCount : 1,
+      selectedRoutineId: selectedRoutine?.id,
+      onRoutineSelected: hasTwoPanes
+          ? (routine) => setState(() => _selectedRoutineId = routine.id)
+          : null,
     );
 
     // 코치마크가 떠 있는 동안은 뒤 목록이 움직이지 않게 잠근다 — 구멍은 한 번만 재서
@@ -224,13 +295,6 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
       child: listScroll,
     );
 
-    // 가로 태블릿은 왼쪽 머리말·만들기, 오른쪽 목록 두 칸. 낮은 창(분할 보기)은 한 열로 접는다
-    final metrics = context.layoutMetrics;
-    final hasTwoPanes =
-        metrics.isScaleOverridden &&
-        metrics.isLandscape &&
-        !metrics.isShortHeight;
-
     final scaffold = Scaffold(
       backgroundColor: colors.background,
       body: SafeArea(
@@ -247,6 +311,7 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
                       ),
                       createButton: createButton,
                       sections: sections,
+                      detailPane: GuardianHomeDetailPane(routine: selectedRoutine),
                       listController: _scroll,
                       listPhysics: listPhysics,
                       listScrollWrapper: withPullToRefresh,
@@ -255,16 +320,22 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
                       SingleChildScrollView(
                         controller: _scroll,
                         physics: listPhysics,
-                        padding: EdgeInsets.only(bottom: space.xl),
+                        // 세로 태블릿은 화면 여백까지 (안쪽 16 은 그대로)
+                        padding: EdgeInsets.only(
+                          bottom: space.xl,
+                          left: isTabletSingleColumn ? tabletSideInset : 0,
+                          right: isTabletSingleColumn ? tabletSideInset : 0,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
+                          // 인사 > 만들기 버튼 > 본문 칸이 차례로 떠오름
+                          children: revealInOrder([
                             header,
                             SizedBox(height: _toCreateButton.h),
                             createButton,
                             SizedBox(height: _toSections.h),
                             sections,
-                          ],
+                          ]),
                         ),
                       ),
                     ),
@@ -279,74 +350,24 @@ class _GuardianHomeScreenState extends ConsumerState<GuardianHomeScreen>
     // 받아 둔 목록을 계속 쥐고 있어 마지막 단계를 끝낸 일과가 직전 퍼센트에 머물렀다 —
     // 완료 체크가 나오지 않아 "100% 가 안 뜬다"로 보였다. 이룸이 홈과 같은 주기로 다시 받는다.
     return AdaptivePageFrame(
-      // 태블릿에서 두 칸이 아니면 가운데 열에 담는다 (폰은 그대로 지나간다)
-      kind: hasTwoPanes
-          ? ScreenLayoutKind.adaptive
-          : ScreenLayoutKind.contentColumn,
+      // 태블릿은 세로·가로 모두 화면 폭을 직접 나눈다 (폰은 그대로 지나간다)
+      kind: ScreenLayoutKind.adaptive,
       child: RoutineAutoRefresh(
-        child: Stack(
-          children: [
-            scaffold,
-            // 처음 들어왔을 때만 뜨는 안내. 막은 루트 오버레이에 그려 하단 바까지 덮는다
-            HomeCoachMark(
-              createKey: _createKey,
-              swipeKey: _swipeKey,
-              modeKey: _modeKey,
-            ),
-          ],
+        // 오늘 진행 요약을 잠금화면 카드·iOS 위젯에 맞춤
+        child: LockScreenSnapshotSync(
+          child: Stack(
+            children: [
+              scaffold,
+              // 처음 들어왔을 때만 뜨는 안내. 막은 루트 오버레이에 그려 하단 바까지 덮는다
+              HomeCoachMark(
+                createKey: _createKey,
+                swipeKey: _swipeKey,
+                modeKey: _modeKey,
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
-}
-
-/// `새로운 일과 만들기` + 시작 전 크레딧 확인.
-///
-/// 확인을 기다리는 동안 한 번 더 누르면 입력 화면이 두 번 쌓였다. 확인 중에는
-/// 누름을 무시한다. 확인은 [creditStartCheckTimeout] 안에 끝나 오래 막히지 않는다.
-class _StartRoutineButton extends ConsumerStatefulWidget {
-  const _StartRoutineButton();
-
-  @override
-  ConsumerState<_StartRoutineButton> createState() =>
-      _StartRoutineButtonState();
-}
-
-class _StartRoutineButtonState extends ConsumerState<_StartRoutineButton>
-    with BusyStateMixin<_StartRoutineButton> {
-  @override
-  Widget build(BuildContext context) =>
-      CreateRoutineButton(onTap: _startRoutine, loading: busy);
-
-  /// 일과 만들기 시작. 이전 입력이 남아 있으면 안 되므로 항상 초기화한다.
-  ///
-  /// 이번 주 크레딧을 다 썼으면 들어가지 않고 알린다 — 입력·질문·보상까지
-  /// 다 적은 뒤 마지막에 막히면 적은 것이 헛수고가 된다.
-  Future<void> _startRoutine() async {
-    // 확인하는 동안만 잠근다. 결과가 null 일 수 있어 기록으로 감싸 건너뛴 경우와 가른다.
-    final check = await runBusy(
-      () async => (blocked: await creditBlocksRoutineStart(ref)),
-    );
-    if (check == null || !mounted) return;
-    await continueRoutineStart(context, ref, check.blocked);
-  }
-}
-
-/// 크레딧 확인을 마친 뒤 일과 만들기로 들어간다 (홈 · 일과관리 `+ 일과 만들기` 공통)
-///
-/// 막혔으면 안내만 띄우고 제자리에 남는다. 아니면 흐름 초기화 > 입력 화면.
-Future<void> continueRoutineStart(
-  BuildContext context,
-  WidgetRef ref,
-  CreditSummary? blocked,
-) async {
-  if (blocked != null) {
-    // 안내 + (서버가 켜 둔 경우에만) 광고 보고 더 만들기. 들어가지 않고 제자리에 남는다.
-    await showCreditBlockedDialog(context, ref, blocked);
-    return;
-  }
-  ref.read(routineFlowProvider.notifier).reset();
-  // push 가 끝나기를 기다리지 않는다 — 흐름이 `go` 로 홈에 돌아오면 그 Future 가
-  // 끝나지 않을 수 있고, 그러면 버튼이 영영 눌리지 않는다.
-  context.push(Routes.routineInput);
 }

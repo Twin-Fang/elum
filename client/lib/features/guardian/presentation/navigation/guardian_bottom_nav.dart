@@ -61,7 +61,7 @@ class GuardianBottomNav extends StatelessWidget {
   }
 }
 
-/// 하단 바 칸 하나 (누름 영역 = 칸 전체, 눌림 · 고름 동작은 아이콘만, 고른 칸 · 아닌 칸은 색만 다름)
+/// 하단 바 칸 하나 (누름 영역 = 칸 전체, 눌림 · 고름 동작은 아이콘만, 고른 칸은 진한 색 + 굵은 글자)
 class _BottomNavItem extends StatelessWidget {
   const _BottomNavItem({
     required this.tab,
@@ -104,7 +104,7 @@ class _BottomNavItem extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: AnimatedDefaultTextStyle(
                   duration: GuardianTabIcon.colorChangeDurationOf(context),
-                  style: context.typo.bottomNavLabel.copyWith(color: itemColor),
+                  style: context.typo.bottomNavLabel.copyWith(color: itemColor, fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500),
                   child: Text(label, maxLines: 1, softWrap: false),
                 ),
               ),

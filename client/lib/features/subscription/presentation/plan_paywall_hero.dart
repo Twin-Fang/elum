@@ -9,6 +9,7 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/text/keep_words.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/pro_badge.dart';
+import '../../../core/theme/app_spacing.dart';
 
 /// 요금제 화면 머리 (#1189 시안 A): 민트 빛 > PRO 배지 > 제목 > 설명 > Free 카드 → Pro 카드
 ///
@@ -20,7 +21,6 @@ class PlanPaywallHero extends StatelessWidget {
   static const _padTop = 40.0;
   static const _padBottom = 24.0;
   static const _badgeToTitle = 10.0;
-  static const _titleToSubline = 4.0;
   static const _sublineToCompare = 20.0;
 
   /// 빛 가운데 (오른쪽 위) · 퍼짐 · 배경으로 다 바뀌는 지점
@@ -55,13 +55,6 @@ class PlanPaywallHero extends StatelessWidget {
               textAlign: TextAlign.center,
               style: context.typo.proPlanHeadline.copyWith(color: colors.textPrimary),
             ),
-          ),
-          SizedBox(height: _titleToSubline.h),
-          Text(
-            keepWords(l10n.planHeroSubline, locale: locale),
-            semanticsLabel: l10n.planHeroSubline,
-            textAlign: TextAlign.center,
-            style: context.typo.proPlanSubline.copyWith(color: colors.textSecondary),
           ),
           SizedBox(height: _sublineToCompare.h),
           const _PlanCompareRow(),
@@ -129,7 +122,7 @@ class _CompareCard extends StatelessWidget {
 
   /// 안쪽 10 · 카드 모서리 20 · 그림 자리 모서리 16 · 그림 > 이름 8 · 이름 > 설명 2
   static const _cardPadding = 10.0;
-  static const _cardRadius = 20.0;
+  static const _cardRadius = AppSpacing.standardCardRadius;
   static const _pictureRadius = 16.0;
   static const _pictureToTitle = 8.0;
   static const _titleToTag = 2.0;

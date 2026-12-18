@@ -21,7 +21,6 @@ extension AccountScopedReset on WidgetRef {
   void forgetPreviousAccountRoutines() {
     // 오늘 · 지난 · 전체 — 한쪽만 비우면 화면마다 다른 것을 본다
     refreshRoutines();
-    invalidate(routineSuggestionsProvider);
     // 만들던 일과 입력·질문·카드. 이전 계정의 원문이 새 계정 화면에 남지 않게 한다.
     invalidate(routineFlowProvider);
     // 이야기 계정별 상태: 이용 규칙 동의 기억
@@ -33,7 +32,6 @@ extension AccountScopedReset on WidgetRef {
 extension AccountScopedResetRef on Ref {
   void forgetPreviousAccountRoutines() {
     refreshRoutines();
-    invalidate(routineSuggestionsProvider);
     invalidate(routineFlowProvider);
     // 이야기 계정별 상태: 이용 규칙 동의 기억
     invalidate(talkRulesAgreementProvider);

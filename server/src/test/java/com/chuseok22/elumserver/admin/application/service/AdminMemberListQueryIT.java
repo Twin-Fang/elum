@@ -8,12 +8,15 @@ import com.chuseok22.elumserver.admin.application.list.AdminMemberList;
 import com.chuseok22.elumserver.license.application.service.SubscriptionHistoryService;
 import com.chuseok22.elumserver.license.application.service.SubscriptionService;
 import com.chuseok22.elumserver.license.core.PlanType;
+import com.chuseok22.elumserver.license.core.SubscriptionSource;
 import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
 import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionHistoryRepository;
 import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionRepository;
 import com.chuseok22.elumserver.member.infrastructure.entity.Member;
 import com.chuseok22.elumserver.member.infrastructure.entity.MemberStatus;
 import com.chuseok22.elumserver.member.infrastructure.repository.MemberRepository;
+import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
+import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
@@ -54,6 +57,7 @@ class AdminMemberListQueryIT {
   @Autowired private SubscriptionHistoryRepository subscriptionHistoryRepository;
   @Autowired private SubscriptionRepository subscriptionRepository;
   @Autowired private MemberRepository memberRepository;
+  @Autowired private SystemConfigService systemConfigService;
   @Autowired private TransactionTemplate transactionTemplate;
 
   private final String prefix = "it751_" + UUID.randomUUID().toString().substring(0, 8) + "_";
@@ -86,7 +90,7 @@ class AdminMemberListQueryIT {
   }
 
   @Test
-  @DisplayName("요금제 필터는 지금 유효한 요금제 기준이다 — 만료된 Pro 와 구독 없는 회원은 Free")
+  @DisplayName("구독 요금제 필터는 구독 행이 지금 Pro 인가 기준이다 — 만료된 Pro 와 구독 없는 회원은 구독 Pro 아님")
   void planFilter_usesEffectivePlan() {
     Member pro = newMember("pro");
     Member expired = newMember("expired");
@@ -158,9 +162,10 @@ class AdminMemberListQueryIT {
   }
 
   @Test
-  @DisplayName("대시보드 Pro 수는 유효 Pro 만 센다 — 만료된 Pro 와 탈퇴 회원의 Pro 는 뺀다 (#760)")
-  void countEffectivePro_countsOnlyEffectiveNonWithdrawn() {
-    long before = adminMemberService.countEffectivePro();
+  @DisplayName("대시보드 구독 중 Pro·적용 Pro 수는 유효 Pro 만 센다 — 만료된 Pro 와 탈퇴 회원의 Pro 는 뺀다 (#760)")
+  void countSubscribedPro_countsOnlyEffectiveNonWithdrawn() {
+    long before = adminMemberService.countSubscribedPro();
+    long appliedBefore = adminMemberService.countAppliedPro();
     Member pro = newMember("cpro");
     Member expired = newMember("cexpired");
     Member withdrawn = newMember("cwithdrawn");
@@ -173,6 +178,34 @@ class AdminMemberListQueryIT {
     withdrawn.setStatus(MemberStatus.WITHDRAWN);
     memberRepository.save(withdrawn);
 
-    assertThat(adminMemberService.countEffectivePro() - before).isEqualTo(1);
+    assertThat(adminMemberService.countSubscribedPro() - before).isEqualTo(1);
+    // 적용 Pro 도 같은 회원만 늘어난다 (이 DB 에는 선물·체험 설정이 없다고 보고 구독 Pro 와 같은 증가)
+    assertThat(adminMemberService.countAppliedPro() - appliedBefore).isEqualTo(1);
+  }
+
+  @Test
+  @DisplayName("선물이 켜지면 구독 행 없는 가입자가 목록에서 Pro + 선물로 보이고 적용 Pro 수만 늘어난다 — 구독 중 Pro 수는 그대로 (#1626)")
+  void giftMember_isProInListAndAppliedCount_butNotSubscribedCount() {
+    Member gift = newMember("gift");
+    long subscribedBefore = adminMemberService.countSubscribedPro();
+    long appliedBefore = adminMemberService.countAppliedPro();
+    try {
+      // 방금 만든 회원이 대상이 되게 기준 시각을 내일로
+      systemConfigService.update(ConfigKey.EXISTING_MEMBER_PRO_GIFT_JOINED_BEFORE, LocalDateTime.now().plusDays(1).withNano(0).toString());
+      systemConfigService.update(ConfigKey.EXISTING_MEMBER_PRO_GIFT_ENDS_AT, LocalDateTime.now().plusDays(30).withNano(0).toString());
+      systemConfigService.update(ConfigKey.EXISTING_MEMBER_PRO_GIFT_ENABLED, "true");
+
+      AdminMemberResponse row = adminMemberService.search(query(prefix, Map.of(), null)).getContent().stream()
+        .filter(member -> member.id().equals(gift.getId())).findFirst().orElseThrow();
+      assertThat(row.plan()).isEqualTo(PlanType.PRO);
+      assertThat(row.planSource()).isEqualTo(SubscriptionSource.PRO_GIFT);
+      assertThat(adminMemberService.countAppliedPro()).isGreaterThan(appliedBefore);
+      assertThat(adminMemberService.countSubscribedPro()).isEqualTo(subscribedBefore);
+    } finally {
+      // 선물 설정을 원래대로 (다른 시험·화면에 남지 않게)
+      systemConfigService.resetToDefault(ConfigKey.EXISTING_MEMBER_PRO_GIFT_ENABLED);
+      systemConfigService.resetToDefault(ConfigKey.EXISTING_MEMBER_PRO_GIFT_JOINED_BEFORE);
+      systemConfigService.resetToDefault(ConfigKey.EXISTING_MEMBER_PRO_GIFT_ENDS_AT);
+    }
   }
 }

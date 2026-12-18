@@ -8,7 +8,7 @@ import '../l10n/l10n_context.dart';
 import '../assets/app_assets.dart';
 import '../theme/app_motion.dart';
 import '../theme/theme_context_ext.dart';
-import 'app_fade_slide_in.dart';
+import 'app_reveal.dart';
 
 /// 로그인 장면의 배치값 한 벌. Figma 좌표(393×852)를 그대로 담는다.
 ///
@@ -134,8 +134,8 @@ class LoginSceneFace {
 /// ## 연출 (설계: docs/superpowers/specs/2026-07-22-onboarding-animation-design.md)
 ///
 /// 장면(병아리·줄기·구슬·배경)은 **첫 프레임부터 완성돼 있다** —
-/// 뒤늦게 뜨면 덜 로드된 느낌이 난다. 그 위에 문구 → 로고만
-/// [AppMotion.sceneStagger] 간격으로 차분하게 등장한다.
+/// 뒤늦게 뜨면 덜 로드된 느낌이 난다. 그 위에 문구만 차분하게 등장한다.
+/// 로고는 시작 화면 로고가 이 자리로 올라와 이어지므로 따로 등장하지 않는다 (#1535).
 ///
 /// 등장 후에는 머리 위 새싹 줄기와 청록 구슬만 아주 살짝 상하로 부유한다.
 /// 병아리 몸은 고정한다 — 화면의 절반을 차지해 조금만 움직여도 눈에 걸린다.
@@ -157,10 +157,6 @@ class LoginScene extends StatefulWidget {
 }
 
 class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
-  /// 부유(bob) 주기 — 이 화면 전용 안무 값이라 AppMotion에 두지 않는다.
-  /// 장면 전체가 아주 느리게 상하로 떠다니게 해 정지 화면이 아니게만 한다.
-  static const _floatPeriod = Duration(milliseconds: 3600);
-
   /// 구슬 PNG 상자 폭 (빛 포함 96×94). 본체는 그 안 (30, 30)에 있다.
   static const _orbBoxWidth = 96.0;
 
@@ -171,13 +167,13 @@ class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     // 시작은 didChangeDependencies에서 — 동작 줄이기 설정을 먼저 봐야 한다
-    _float = AnimationController(vsync: this, duration: _floatPeriod);
+    _float = AnimationController(vsync: this, duration: AppMotion.loginSceneFloat);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = AppMotion.isReducedMotionOf(context);
     if (!reduceMotion && !_idleStarted) {
       _idleStarted = true;
       _float.repeat(reverse: true);
@@ -342,7 +338,7 @@ class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
                   constraints: BoxConstraints(
                     minHeight: (layout.titleTop - layout.captionTop).h,
                   ),
-                  child: AppFadeSlideIn(
+                  child: AppReveal(
                     child: _fitLine(
                       context,
                       context.l10n.loginSceneEyebrow,
@@ -357,7 +353,7 @@ class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
                   constraints: BoxConstraints(
                     minHeight: (layout.logoTop - layout.titleTop).h,
                   ),
-                  child: AppFadeSlideIn(
+                  child: AppReveal(
                     child: _fitLine(
                       context,
                       context.l10n.loginSceneTitle,
@@ -368,15 +364,13 @@ class _LoginSceneState extends State<LoginScene> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
-                // 로고 (x=115, 164×60) — 폰트가 아니라 SVG다. 문구 다음에 등장.
+                // 로고 (x=115, 164×60) — 폰트가 아니라 SVG다.
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Padding(
                     padding: EdgeInsets.only(left: 115.w),
-                    child: AppFadeSlideIn(
-                      delay: AppMotion.sceneStagger,
-                      child: SvgPicture.asset(AppAssets.logo, width: 164.w),
-                    ),
+                    // 로고는 떠오르지 않음: 시작 화면 로고가 이 자리로 올라와 fade 로 이어짐 (#1535)
+                    child: SvgPicture.asset(AppAssets.logo, width: 164.w),
                   ),
                 ),
               ],

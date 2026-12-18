@@ -1,7 +1,7 @@
 # ELUM
 
 <!-- AUTO-VERSION-SECTION: DO NOT EDIT MANUALLY -->
-## Latest Version : v2.87.2 (2026-11-04)
+## Latest Version : v2.112.1 (2026-12-16)
 
 **English** · [한국어](README.ko.md) · [简体中文](README.zh.md) · [日本語](README.ja.md)
 
@@ -90,11 +90,11 @@ The stars in the app are a way to celebrate progress. The real rewards, such as 
 
 ## Languages
 
-Korean is available today. English, Chinese, and Japanese are on the way.
+Korean, English, Japanese, Chinese, and Spanish.
 
 ## Help and policies
 
-[Help](https://twin-fang.github.io/elum/) · [Privacy Policy](https://twin-fang.github.io/elum/privacy.html) · [Delete your account and data](https://twin-fang.github.io/elum/delete.html)
+[Help](https://elum.suhsaechan.kr/) · [Privacy Policy](https://elum.suhsaechan.kr/privacy.html) · [Delete your account and data](https://elum.suhsaechan.kr/delete.html)
 
 ## Team
 
@@ -109,3 +109,5 @@ ELUM began at the 2026 hackathon 「장애 플러스 기술」 (Disability Plus 
 ## License
 
 © 2026 Team LUMLUM. All rights reserved. See [LICENSE](./LICENSE).
+
+This repository is public for viewing only, so we do not accept outside pull requests. Ideas and questions are welcome at chan4760@naver.com.

@@ -56,21 +56,6 @@ abstract final class AppAssets {
   // 구글 G 로고 (공식 4색). 로그인 버튼엔 없고 내 정보 가입 방법 배지에만 씀 (#849)
   static const loginGoogle = '$_loginIcons/google.svg';
 
-  /// 공통 팝업의 성공 아이콘 (40×40 원 + 흰 체크). Figma `채크_라운드`(726:4882).
-  /// 원과 체크가 한 파일에 있어 크기만 바꿔 쓰면 된다.
-  static const dialogCheck = 'assets/icon/dialog/check_round.svg';
-
-  /// 공통 팝업의 삭제 아이콘 (40×40 붉은 원 + 흰 휴지통). Figma 931:4877.
-  ///
-  /// 이미 저장된 것을 지울 때만 쓴다. 그 밖의 주의·실패는 [dialogAlert] 다.
-  static const dialogTrash = 'assets/icon/dialog/trash_round.svg';
-
-  /// 주의·실패 팝업 — 붉은 원에 느낌표 (Figma `팝업` 1045:5212 · 1045:5098).
-  ///
-  /// 로그아웃·회원탈퇴·모든 실패가 같은 아이콘을 쓴다. 이룸이 화면도 같다 —
-  /// 시안에 노란 경고가 없다.
-  static const dialogAlert = 'assets/icon/dialog/alert_round.svg';
-
   /// 보호자 하단 바 아이콘 4개 (Flaticon bold rounded, 시안 `네비게이션바` 1666:7082, #835).
   /// 한 가지 색(#242634)으로 받아 두고 고른 칸 · 아닌 칸 색은 코드에서 입힌다
   static const _navIcons = 'assets/icon/nav';
@@ -144,6 +129,9 @@ abstract final class AppAssets {
   /// 로딩 화면의 단계별 완료 표시에 쓴다.
   static const iconCheck = '$_images/icon_check.svg';
 
+  /// 잠금 (24×24, `fi-br-lock` 결). Free 에게 잠긴 Pro 선택지의 라디오 자리 (#1286)
+  static const iconLock = '$_images/icon_lock.svg';
+
   /// 동그란 체크 안의 **체크 표시만** (Figma `채크_라운드` 726:4866).
   ///
   /// `Icons.check` 글리프를 쓰면 안 된다 — 시안의 체크는 가로로 긴 벡터라
@@ -160,6 +148,9 @@ abstract final class AppAssets {
   /// 안드로이드에 없다. 윤곽선으로 뽑아 받았다.
   static const iconQuestionCircle = '$_images/icon_question_circle.svg';
 
+  /// 임시저장 (상단바, 디스켓 선 그림)
+  static const iconDraftSave = '$_images/icon_draft_save.svg';
+
   /// 준비 로딩 화면의 루미 캐릭터 (Figma `262:4675` `Group 26`).
   ///
   /// **`prepare` 화면에만 있다** — 카드 생성 로딩(262:4703)에는 없다.
@@ -170,11 +161,33 @@ abstract final class AppAssets {
   /// 행렬이 걸려 빛 자리가 어긋났다. 병아리 몸통·구슬과 같은 부류다.
   static const lumiThinking = '$_images/lumi_thinking.png';
 
+  /// AI 메모리 위 카드 그림 (공책 든 루미, 투명 PNG 384)
+  static const routineMemoryHero = '$_images/routine_memory_hero.png';
+
+  /// 크레딧 그림 (투명 PNG 256): 정면 = 기본 · 주기 지급 / 보너스(주황) / 구매(보라) / 한 장(살짝 기움) / 여러 장.
+  /// 별은 이룸이 보상 그림이라 크레딧에는 쓰지 않는다.
+  static const creditTicket = '$_images/credit_ticket.png';
+  static const creditTicketBonus = '$_images/credit_ticket_bonus.png';
+  static const creditTicketPurchased = '$_images/credit_ticket_purchased.png';
+  static const creditTicketTilted = '$_images/credit_ticket_tilted.png';
+  static const creditTicketStack = '$_images/credit_ticket_stack.png';
+
+  /// 크레딧 소진 팝업의 루미 (빈 주머니를 들고 앉음, 옆에 표 한 장, 투명 배경)
+  static const creditEmptyLumi = '$_images/credit_empty_lumi.png';
+
+  /// 광고 보상 받은 순간 큰 그림: 민트 표 + 반짝임 (투명 PNG 512, 튀어 오르고 둥실)
+  static const creditRewardBurst = '$_images/credit_reward_burst.png';
+
+  /// 일과 완료 화면 보상 선물 상자 (이미지 하네스 3D, 소개 사이트 보상 칸과 같은 그림)
+  static const rewardGift = '$_images/reward_gift.png';
+
+  /// 보상 안내 시트 단계 그림 3장 (이미지 하네스 3D 256, #1550): 끝나면 바로 · 작게 자주 · 칭찬
+  static const rewardWhyRightAway = '$_images/reward_why_right_away.png';
+  static const rewardWhySmallOften = '$_images/reward_why_small_often.png';
+  static const rewardWhyPraise = '$_images/reward_why_praise.png';
+
   /// 일과 카드 생성 실패 화면의 루미 (빈 카드를 들고 고개를 기울임, 투명 배경).
   static const cardCreationFailedLumi = '$_images/card_creation_failed_lumi.png';
-
-  /// 일시적인 오류 안내 화면의 루미 (민트색 돋보기로 살펴봄, 1254×1254, 투명 배경).
-  static const temporaryErrorLumi = '$_images/temporary_error_lumi.png';
 
   /// 강제 업데이트 안내 카드의 루미 + 다운로드 화살표 (1536×1024, 투명 배경).
   static const updateLumi = '$_images/update_lumi.png';
@@ -194,6 +207,21 @@ abstract final class AppAssets {
   /// 알림 목록이 비었을 때의 루미 (400×400, 투명 배경)
   static const notificationsEmptyLumi = '$_images/notifications_empty_lumi.png';
 
+  /// 홈 안내 카드 타일 그림 4종: 종(알림 꺼짐), 달력과 종이비행기(자동 보내기), 사진 액자(이야기 올리기), 크레용과 빈 카드(일과 더 만들기). 192×192, 투명 배경
+  static const homeNoticeBell = '$_images/home_notice_bell.png';
+  static const homeNoticeAutoSend = '$_images/home_notice_auto_send.png';
+  static const homeNoticeTalkShare = '$_images/home_notice_talk_share.png';
+  static const homeNoticeCreateMore = '$_images/home_notice_create_more.png';
+
+  /// 그림 방식 선택의 `만화 그림` 예시: 서버 카드 그림 인물(만화 아이)이 이 닦는 장면 (280×280, #1258)
+  static const imageStyleCartoon = '$_images/image_style_cartoon.webp';
+
+  /// 온보딩 예시 분류 아이콘 4개 (192×192 투명 WebP, 이미지 하네스 3D 결, #1285)
+  static const exampleCategoryMorning = '$_images/example_category_morning.webp';
+  static const exampleCategorySchool = '$_images/example_category_school.webp';
+  static const exampleCategoryChores = '$_images/example_category_chores.webp';
+  static const exampleCategoryOutside = '$_images/example_category_outside.webp';
+
   /// 그림 방식 선택의 `실사` 예시 (레고 블록 사진, 70×70). Figma `1274:10043`.
   static const imageStyleRealistic = '$_images/image_style_realistic.png';
 
@@ -206,14 +234,21 @@ abstract final class AppAssets {
   /// 머리 비교 Free 카드: 이모지 그림 방식 카드에 실제로 들어가는 그림 (그림 방식 예시와 같은 장면)
   static final planHeroFreePicture = imageStyleEmoji;
 
-  /// 머리 비교 Pro 카드: 예시 일과 `이 닦기` 캐릭터 그림 (새로 그리지 않음)
-  static final planHeroProPicture = exampleRoutineImage('brush_teeth');
+  /// 머리 비교 Pro 카드: 만화 그림 방식 예시와 같은 그림 (Pro 카드에 실제로 나오는 만화 아이)
+  static const planHeroProPicture = imageStyleCartoon;
 
   /// 혜택 묶음 아이콘 4개 (Twemoji): 더 예쁜 카드 🎨 · 일과가 알아서 준비돼요 🗓️ · 한 주를 한눈에 📋 · 넉넉하게, 광고 없이 ✨
   static final planBenefitIconCards = emoji('emoji_artist_palette');
   static final planBenefitIconRoutines = emoji('emoji_spiral_calendar');
   static final planBenefitIconWeek = emoji('emoji_clipboard');
   static final planBenefitIconExtra = emoji('emoji_sparkles');
+
+  /// 내 정보 내 요금제 카드 제목 끝 이모지 (Twemoji): Pro 🎉 · Pro 선물 🎁
+  static final myPlanProEmoji = emoji('emoji_party_popper');
+  static final myPlanGiftEmoji = emoji('emoji_wrapped_gift');
+
+  /// 내 정보 Pro 카드 그림: 왕관 쓴 루미 (384×384, 투명)
+  static const myPlanProLumi = '$_images/my_plan_pro_lumi.png';
 
   // --- 시작 화면 (Figma `시작` 238:1808) ---
 
@@ -334,7 +369,7 @@ abstract final class AppAssets {
   /// 댓글 숫자 앞은 [navComment] 를 같은 크기·색으로 줄여 쓴다 (같은 `fi-br-comment`)
   static const iconThumbsUp = '$_images/icon_thumbs_up.svg';
 
-  /// 이야기 카드 가져간 수 앞 (10×10 #CACACA). Figma `fi-br-download`(1783:6306).
+  /// 이야기 카드 가져간 수 앞 · 일과 상세 받기 버튼 (10×10 #CACACA). Figma `fi-br-download`(1783:6306).
   static const iconDownload = '$_images/icon_download.svg';
 
   /// 이야기 상세 머리 줄 공유하기 (20×20 #74757D). Figma `fi-br-upload`(1877:9863).
@@ -384,8 +419,6 @@ abstract final class AppAssets {
   static const iconStop = '$_images/icon_stop.svg';
   static const iconPlay = '$_images/icon_play.svg';
   static const iconCopy = '$_images/icon_copy.svg';
-  static const iconLanguage = '$_images/icon_language.svg';
-  static const iconEnvelope = '$_images/icon_envelope.svg';
   static const iconBook = '$_images/icon_book.svg';
   static const iconBell = '$_images/icon_bell.svg';
   static const iconBellSlash = '$_images/icon_bell_slash.svg';
@@ -394,20 +427,13 @@ abstract final class AppAssets {
   static const iconComments = '$_images/icon_comments.svg';
   static const iconCoins = '$_images/icon_coins.svg';
   static const iconPaperPlane = '$_images/icon_paper_plane.svg';
-  static const iconApps = '$_images/icon_apps.svg';
+
+  /// 일과 만들기 `예시 일과 둘러보기` 아이콘: 겹친 그림 카드 3장 (128×128 투명 WebP, 이미지 하네스 3D 결, #1287)
+  static const routineTemplateCards = '$_images/routine_template_cards.webp';
 
   /// 아이 홈 상단 별 배지 (50×48). Figma 364:8531 `Group 44`.
   /// 숫자는 SVG에 없다 — 코드에서 겹쳐 그린다.
   static const starBadge = '$_images/star_badge.svg';
-
-  /// 일과 시트 보상 뱃지 안의 별 (Figma 963:4442, 25×24).
-  static const rewardBadgeStar = '$_images/reward_badge_star.svg';
-
-  /// 아이 홈 빈 상태의 시무룩한 루루 (164×164). Figma 382:3220 `루루_슬픔`.
-  static const ruruSad = '$_images/ruru_sad.svg';
-
-  /// 아이 홈 빈 상태의 시무룩한 포포 (164×164). 여우 캐릭터를 골랐을 때 쓴다.
-  static const popoSad = '$_images/popo_sad.svg';
 
   /// 아이_별 화면 가운데 큰 별. Figma 364:8282 `Group 46` · 실제 264×255.
   ///
@@ -441,12 +467,77 @@ abstract final class AppAssets {
   ///
   /// 캐릭터와 별은 후광·그라디언트가 구워진 PNG다 — SVG 필터는 렌더러가 버린다.
   /// 별의 투명도(초록 50%, 분홍 30%)도 그림에 구워져 있어 코드에서 또 주지 않는다.
-  /// 윙크 하는 눈(8×3 획)만 시안이 따로 그려 SVG 로 얹는다.
   static const routineDoneLumi = '$_images/routine_done_lumi.png';
-  static const routineDoneWink = '$_images/routine_done_wink.svg';
+
+  /// 행동카드를 든 루미 (512, 투명). ABA 소개 화면 그림 (#1277)
+  static const abaIntroLumi = '$_images/aba_intro_lumi.png';
   static const routineDoneStarGreen = '$_images/routine_done_star_green.png';
   static const routineDoneStarOrange = '$_images/routine_done_star_orange.png';
   static const routineDoneStarRed = '$_images/routine_done_star_red.png';
   static const routineDoneStarPink = '$_images/routine_done_star_pink.png';
   static const routineDoneStarPurple = '$_images/routine_done_star_purple.png';
+
+  /// ABA 소개 원리 칸 그림 4장 (256, 투명 · 소개 사이트 그림과 같은 원본)
+  static const abaTileSteps = '$_images/aba_tile_steps.png';
+  static const abaTileShow = '$_images/aba_tile_show.png';
+  static const abaTileHelp = '$_images/aba_tile_help.png';
+  static const abaTileReward = '$_images/aba_tile_reward.png';
+
+  // --- 3D 그림 세트 (#1407, 이미지 하네스 docs/image-harness · 루미 규칙) ---
+  // 빈 상태 6 · 축하 4: 512×512 투명 PNG / 기능 아이콘 12: 256×256 투명 PNG
+  // 쓰는 곳: ElumInfoCard · ElumHighlight · AppCelebration (화면 적용은 개편 단계 1~5)
+  static const emptyStateNoRoutines = '$_images/empty_state_no_routines.png';
+  static const emptyStateNotLinked = '$_images/empty_state_not_linked.png';
+  static const emptyStateReportWeek = '$_images/empty_state_report_week.png';
+  static const emptyStateNoNotifications = '$_images/empty_state_no_notifications.png';
+  static const emptyStateError = '$_images/empty_state_error.png';
+  static const emptyStateOffline = '$_images/empty_state_offline.png';
+  static const celebrationFirstRoutine = '$_images/celebration_first_routine.png';
+  static const celebrationSentToDevice = '$_images/celebration_sent_to_device.png';
+  static const celebrationElumiCompleted = '$_images/celebration_elumi_completed.png';
+  static const celebrationStreak = '$_images/celebration_streak.png';
+  static const featureIconSchedule = '$_images/feature_icon_schedule.png';
+  static const featureIconNotification = '$_images/feature_icon_notification.png';
+  static const featureIconReward = '$_images/feature_icon_reward.png';
+  static const featureIconWeeklyReport = '$_images/feature_icon_weekly_report.png';
+  static const featureIconGuide = '$_images/feature_icon_guide.png';
+  static const featureIconLinkDevice = '$_images/feature_icon_link_device.png';
+  static const featureIconStreak = '$_images/feature_icon_streak.png';
+  static const featureIconStar = '$_images/feature_icon_star.png';
+  static const featureIconCalendar = '$_images/feature_icon_calendar.png';
+  static const featureIconLockScreen = '$_images/feature_icon_lock_screen.png';
+  static const featureIconAdPlay = '$_images/feature_icon_ad_play.png';
+  static const featureIconHelp = '$_images/feature_icon_help.png';
+  static const featureIconFeedbackResolved = '$_images/feature_icon_feedback_resolved.png';
+
+  // 설정·내 정보 줄 3D 그림 (#1463): 256×256 투명 PNG, 한 묶음 안 모든 줄이 그림을 씀
+  static const featureIconPin = '$_images/feature_icon_pin.png';
+  static const featureIconImageStyle = '$_images/feature_icon_image_style.png';
+  static const featureIconAiMemory = '$_images/feature_icon_ai_memory.png';
+  static const featureIconVibration = '$_images/feature_icon_vibration.png';
+  static const featureIconPraiseSound = '$_images/feature_icon_praise_sound.png';
+  static const featureIconScreenAwake = '$_images/feature_icon_screen_awake.png';
+  static const featureIconDocument = '$_images/feature_icon_document.png';
+  static const featureIconFeedback = '$_images/feature_icon_feedback.png';
+  static const featureIconLicense = '$_images/feature_icon_license.png';
+  static const featureIconAppInfo = '$_images/feature_icon_app_info.png';
+  static const featureIconLogout = '$_images/feature_icon_logout.png';
+  static const featureIconPeople = '$_images/feature_icon_people.png';
+  static const featureIconDraft = '$_images/feature_icon_draft.png';
+  static const featureIconHidden = '$_images/feature_icon_hidden.png';
+  static const featureIconSwitchElumi = '$_images/feature_icon_switch_elumi.png';
+  static const featureIconName = '$_images/feature_icon_name.png';
+  static const featureIconCharacter = '$_images/feature_icon_character.png';
+
+  /// 세트 목록 (개발자 도구 그림 미리 보기가 차례로 펼침)
+  static const emptyStateIllustrations = [emptyStateNoRoutines, emptyStateNotLinked, emptyStateReportWeek, emptyStateNoNotifications, emptyStateError, emptyStateOffline];
+  static const celebrationIllustrations = [celebrationFirstRoutine, celebrationSentToDevice, celebrationElumiCompleted, celebrationStreak];
+  static const featureIcons = [
+    featureIconSchedule, featureIconNotification, featureIconReward, featureIconWeeklyReport, featureIconGuide, featureIconLinkDevice,
+    featureIconStreak, featureIconStar, featureIconCalendar, featureIconLockScreen, featureIconAdPlay, featureIconHelp,
+    featureIconFeedbackResolved, featureIconPin, featureIconImageStyle, featureIconAiMemory,
+    featureIconVibration, featureIconPraiseSound, featureIconScreenAwake, featureIconDocument, featureIconFeedback,
+    featureIconLicense, featureIconAppInfo, featureIconLogout, featureIconPeople, featureIconDraft, featureIconHidden,
+    featureIconSwitchElumi, featureIconName, featureIconCharacter,
+  ];
 }

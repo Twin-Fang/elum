@@ -3,16 +3,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_text_field.dart';
+import '../../../core/widgets/faded_scroll_view.dart';
+import '../../../core/widgets/keep_visible_while_typing.dart';
 import '../../member/domain/elumi_nickname_policy.dart';
 import '../application/name_controller.dart';
 import '../application/onboarding_notifier.dart';
+import '../domain/onboarding_step.dart';
+import 'widgets/onboarding_step_dots.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/logger/app_logger.dart';
@@ -27,6 +33,7 @@ class NameScreen extends ConsumerStatefulWidget {
 
 class _NameScreenState extends ConsumerState<NameScreen> {
   final _controller = TextEditingController();
+  final _nameFocusNode = FocusNode();
 
   @override
   void initState() {
@@ -45,6 +52,7 @@ class _NameScreenState extends ConsumerState<NameScreen> {
   @override
   void dispose() {
     _controller.dispose();
+    _nameFocusNode.dispose();
     super.dispose();
   }
 
@@ -54,6 +62,15 @@ class _NameScreenState extends ConsumerState<NameScreen> {
   /// 마칠 때 [OnboardingNotifier.complete]가 한 번에 처리한다.
   void _submit() {
     context.push(Routes.onboardingExampleCategories);
+  }
+
+  /// 꺼진 `다음`을 누른 횟수 (이름 칸 흔들기)
+  var _missingNameCount = 0;
+
+  /// 이름 없이 `다음`: 빈 칸으로 커서 + 칸 흔들기 (키보드가 올라온 칸 위로 안내 토스트가 얹히지 않게)
+  void _onSubmitWithoutName() {
+    _nameFocusNode.requestFocus();
+    setState(() => _missingNameCount++);
   }
 
   /// 돌아갈 화면이 있으면 pop. 없으면 고른 역할을 지우고 역할 선택으로 간다.
@@ -90,58 +107,67 @@ class _NameScreenState extends ConsumerState<NameScreen> {
       },
       child: ElumScaffold(
         onBack: _goBack,
+        headerCenter: const OnboardingStepDots(step: OnboardingStep.name),
+        // 키보드가 '다음'을 덮지 않게 버튼을 키보드 위로 올린다
+        isBottomButtonAboveKeyboard: true,
         bottomButton: ElumButton(
           label: context.l10n.commonNext,
           // 진행 조건은 모델이 안다 — 화면마다 재구현하지 않는다
           onPressed: canSubmit ? _submit : null,
+          onPressedWhileDisabled: _onSubmitWithoutName,
         ),
-        // 다른 보호자가 이미 만든 이룸이에 합류하는 길 (Figma 1532:7112, y=765).
-        // 연결 암호의 `나중에 할게요`와 같은 모양이다. 합류하면 이룸이 등록은 건너뛴다.
-        belowButton: Center(
-          child: AppPressable(
-            onTap: () => context.push(Routes.inviteEnter),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: context.space.xs.h),
-              child: Text(
-                context.l10n.onboardingNameInviteLink,
-                style: context.typo.linkLater.copyWith(
-                  color: context.colors.linkLaterLabel,
-                  decoration: TextDecoration.underline,
+        // 다른 보호자가 이미 만든 이룸이에 합류하는 길 (Figma 1532:7112).
+        // 연결 암호의 `나중에 할게요`와 같은 보조 버튼이다. 합류하면 이룸이 등록은 건너뛴다.
+        belowButton: ElumSecondaryButton(
+          label: context.l10n.onboardingNameInviteLink,
+          onTap: () => context.push(Routes.inviteEnter),
+        ),
+        // 키보드 위에 버튼 둘이 올라와 본문이 좁아짐 > 작은 기기·큰 글자에서 넘치지 않게 스크롤 (#1535)
+        child: FadedScrollView(
+          shouldFadeTop: true,
+          hasBottomPadding: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              ElumHeader(
+                // 단계 그림: 별 3D (이룸이를 부를 이름)
+                illustrationAsset: AppAssets.featureIconStar,
+                shouldRevealOnEnter: true,
+                // 시안(204:996) 문구 그대로. `부를까요`로 줄여 두었던 것을 되돌린다.
+                title: context.l10n.onboardingNameTitle,
+                // 이룸이 호칭 첫 소개 + 개인정보 최소수집 안내 (실명 아니어도 됨) — 삭제하지 않는다
+                description: context.l10n.onboardingNameDescription,
+                hasBackButton: true,
+              ),
+              // Figma 설명 하단(227) → 입력 필드(279)
+              SizedBox(height: context.space.headerToContent),
+              // 키보드가 열리면 입력칸 전체가 버튼 위 흐림 위에 서도록 스크롤 칸 안으로 올림 (아래 여백 = 흐림 높이)
+              KeepVisibleWhileTyping(
+                child: Padding(
+                  padding: EdgeInsets.only(bottom: ElumScaffold.bottomFadeHeight.h),
+                  child: AppShake(
+                    trigger: _missingNameCount,
+                    child: ElumTextField(
+                      controller: _controller,
+                      focusNode: _nameFocusNode,
+                      hintText: context.l10n.onboardingNameHint,
+                      // 들어오자마자 입력 (할 일이 이 칸 하나)
+                      isAutofocused: true,
+                      // 서버와 같은 상한 (공백 없는 긴 이름이 이룸이 화면을 깨뜨림 #1129)
+                      maxLength: ElumiNicknamePolicy.maxLength,
+                      // 입력 때 읽음 (빌드 중 ref.read 를 두지 않음)
+                      onChanged: (nickname) => ref.read(onboardingProvider.notifier).setNickname(nickname),
+                      // 완료 키로도 다음 단계로 간다. 이름이 비어 있으면 키보드만 닫는다
+                      onSubmitted: (_) {
+                        FocusScope.of(context).unfocus();
+                        if (ref.read(onboardingProvider).canProceedFromName) _submit();
+                      },
+                    ),
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            ElumHeader(
-              // 시안(204:996) 문구 그대로. `부를까요`로 줄여 두었던 것을 되돌린다.
-              title: context.l10n.onboardingNameTitle,
-              // 개인정보 최소수집 원칙의 UI 표현 — 삭제하지 않는다
-              description: context.l10n.onboardingNameDescription,
-              hasBackButton: true,
-            ),
-            // Figma 설명 하단(227) → 입력 필드(279)
-            SizedBox(height: context.space.headerToContent),
-            ElumTextField(
-              controller: _controller,
-              hintText: context.l10n.onboardingNameHint,
-              // 서버와 같은 상한 (공백 없는 긴 이름이 이룸이 화면을 깨뜨림 #1129)
-              maxLength: ElumiNicknamePolicy.maxLength,
-              // 입력 때 읽음 (빌드 중 ref.read 를 두지 않음)
-              onChanged: (nickname) => ref.read(onboardingProvider.notifier).setNickname(nickname),
-              // 완료 키로도 다음 단계로 간다.
-              //
-              // 키보드가 하단 '다음'을 덮고 있어서, 이름을 다 치고도 무엇을 눌러야
-              // 할지 보이지 않는다. 키보드를 내리는 것만으로는 그 사실을 알 수 없다.
-              // 이름이 비어 있으면 진행 조건을 만족하지 않으므로 닫기만 한다.
-              onSubmitted: (_) {
-                FocusScope.of(context).unfocus();
-                if (ref.read(onboardingProvider).canProceedFromName) _submit();
-              },
-            ),
-          ],
         ),
       ),
     );

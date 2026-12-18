@@ -35,7 +35,7 @@ class _SpeakerGlyphState extends State<ActionCardSpeakerGlyph>
   void didUpdateWidget(ActionCardSpeakerGlyph old) {
     super.didUpdateWidget(old);
     if (widget.speaking == old.speaking) return;
-    if (widget.speaking && !MediaQuery.disableAnimationsOf(context)) {
+    if (widget.speaking && !AppMotion.isReducedMotionOf(context)) {
       _pulse.repeat();
     } else {
       _pulse.stop();
@@ -61,7 +61,7 @@ class _SpeakerGlyphState extends State<ActionCardSpeakerGlyph>
   Widget build(BuildContext context) {
     final size = widget.size;
     final speakingTint = context.colors.checkDone;
-    final reduce = MediaQuery.disableAnimationsOf(context);
+    final reduce = AppMotion.isReducedMotionOf(context);
 
     return SizedBox(
       width: size,

@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/theme/routine_row_layout.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../shared/models/routine.dart';
@@ -89,13 +90,8 @@ class WeeklyPlanRoutineRow extends StatelessWidget {
   final Routine routine;
   final RoutineSchedule schedule;
 
-  /// 홈 일과 줄 실측: 높이 68 · 그림 52 r12 · 그림 둘레 8(그림 > 글 8 포함) · 오른쪽 16 · 제목 > 메타 8
-  static const _minHeight = 68.0;
-  static const _thumbnailSize = 52.0;
-  static const _thumbnailRadius = 12.0;
-  static const _thumbnailInset = 8.0;
+  /// 오른쪽 여백 (그림 · 높이 · 제목 > 메타는 RoutineRowLayout)
   static const _paddingRight = 16.0;
-  static const _titleToMeta = 8.0;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +113,7 @@ class WeeklyPlanRoutineRow extends StatelessWidget {
       onTap: () => RoutineScheduleSheet.show(context, routine),
       scaleDown: AppPressable.scaleCard,
       child: Container(
-        constraints: BoxConstraints(minHeight: _minHeight.h),
+        constraints: BoxConstraints(minHeight: RoutineRowLayout.minHeight.h),
         padding: EdgeInsets.only(right: _paddingRight.w),
         decoration: BoxDecoration(
           color: colors.routineTileBg,
@@ -126,11 +122,11 @@ class WeeklyPlanRoutineRow extends StatelessWidget {
         child: Row(
           children: [
             Padding(
-              padding: EdgeInsets.all(_thumbnailInset.w),
+              padding: EdgeInsets.all(RoutineRowLayout.thumbnailInset.w),
               child: RoutineThumbnailBox(
                 routine: routine,
-                size: _thumbnailSize,
-                radius: _thumbnailRadius,
+                size: RoutineRowLayout.thumbnailSize,
+                radius: RoutineRowLayout.thumbnailRadius,
               ),
             ),
             Expanded(
@@ -147,7 +143,7 @@ class WeeklyPlanRoutineRow extends StatelessWidget {
                       style: typo.routineTileTitle.copyWith(color: colors.textPrimary),
                     ),
                   ),
-                  SizedBox(height: _titleToMeta.h),
+                  SizedBox(height: RoutineRowLayout.titleToMeta.h),
                   Text(
                     meta,
                     maxLines: 1,

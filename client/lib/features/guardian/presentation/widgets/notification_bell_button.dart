@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/periodic_refresh.dart';
 import '../../../notification/application/unread_summary_provider.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 
 /// 머리 줄 종 아이콘 (Figma `alarm` 1724:7739): 안 읽은 알림·공지가 있으면 민트 원, 탭하면 알림 화면
 ///
@@ -18,11 +17,10 @@ import '../../../notification/application/unread_summary_provider.dart';
 class NotificationBellButton extends ConsumerWidget {
   const NotificationBellButton({super.key});
 
-  /// 아이콘 24 · 누르는 영역 44
   static const _iconSize = 24.0;
-  static const _tapSize = 44.0;
+  static const _tapSize = ElumCircleIconButton.diameter;
 
-  /// 누르는 영역 안에서 종이 놓인 여백 (가운데 정렬). 머리 줄이 배지 간격을 맞출 때 뺌
+  /// 원 안에서 종이 놓인 여백 (가운데 정렬). 머리 줄이 배지 간격을 맞출 때 뺌
   static const iconInset = (_tapSize - _iconSize) / 2;
 
   /// 앱이 켜져 있는 동안 도는 갱신 주기 (푸시 수신 갱신은 #828)
@@ -37,34 +35,19 @@ class NotificationBellButton extends ConsumerWidget {
     return PeriodicRefresh(
       interval: _refreshInterval,
       onRefresh: () => ref.read(unreadSummaryProvider.notifier).refresh(),
-      child: AppPressable(
-        onTap: () => _onBellPressed(context, ref),
-        scaleDown: AppPressable.scaleIcon,
+      child: ElumCircleIconButton(
+        iconAsset: AppAssets.notificationBell,
+        iconSize: _iconSize,
+        iconColor: context.colors.notificationBellIcon,
         semanticLabel: _semanticLabelOf(context, hasUnread: hasUnread),
-        child: SizedBox(
-          width: _tapSize.w,
-          height: _tapSize.w,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              SvgPicture.asset(
-                AppAssets.notificationBell,
-                width: _iconSize.w,
-                height: _iconSize.w,
-                colorFilter: ColorFilter.mode(
-                  context.colors.notificationBellIcon,
-                  BlendMode.srcIn,
-                ),
-              ),
-              if (hasUnread)
-                Positioned(
-                  left: (iconInset + _UnreadDot.leftFromIcon).w,
-                  top: (iconInset + _UnreadDot.topFromIcon).w,
-                  child: const _UnreadDot(),
-                ),
-            ],
-          ),
-        ),
+        onTap: () => _onBellPressed(context, ref),
+        overlay: hasUnread
+            ? Positioned(
+                left: (iconInset + _UnreadDot.leftFromIcon).w,
+                top: (iconInset + _UnreadDot.topFromIcon).w,
+                child: const _UnreadDot(),
+              )
+            : null,
       ),
     );
   }

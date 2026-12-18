@@ -52,6 +52,15 @@ class WithdrawCoversMemberReferencesTest {
   /// 탈퇴와 완전 삭제는 이야기 글·댓글·반응·신고·차단 삭제를 이야기 정리 서비스에 맡긴다. 저장소 삭제 호출은 거기 있다.
   private static final Path TALK_CLEANUP_SERVICE = SOURCE_ROOT.resolve(
     "com/chuseok22/elumserver/talk/application/service/TalkCleanupService.java");
+  /// 나가기(GuardianshipService.leaveLocked)가 보호자의 AI 메모리 삭제를 메모리 서비스에 맡긴다. 저장소 삭제 호출은 거기 있다.
+  private static final Path ROUTINE_MEMORY_SERVICE = SOURCE_ROOT.resolve(
+    "com/chuseok22/elumserver/routine/application/service/RoutineMemoryService.java");
+  /// 완전 삭제는 크레딧 구매 기록의 회원 식별자 떼기를 구매 정리 서비스에 맡긴다 (아래 위임 표).
+  private static final Path CREDIT_PURCHASE_CLEANUP_SERVICE = SOURCE_ROOT.resolve(
+    "com/chuseok22/elumserver/credit/application/service/purchase/CreditPurchaseCleanupService.java");
+  /// 완전 삭제는 크레딧 계정의 회원 식별자 떼기를 크레딧 계정 서비스에 맡긴다 (아래 위임 표, #1136).
+  private static final Path CREDIT_ACCOUNT_SERVICE = SOURCE_ROOT.resolve(
+    "com/chuseok22/elumserver/credit/application/service/CreditAccountService.java");
   private static final Path ROUTINE_GROUP_SERVICE = SOURCE_ROOT.resolve(
     "com/chuseok22/elumserver/routine/application/service/RoutineGroupService.java");
 
@@ -60,7 +69,35 @@ class WithdrawCoversMemberReferencesTest {
     "AuthIdentity", "같은 소셜 계정이 다시 오면 이 행으로 이전 계정을 찾는다 — 이메일은 비운다",
     "AiCallLog", "하루·주간 한도를 잇는다 — 식별자를 떼면 재가입한 계정의 사용량이 0 이 된다",
     "AiCreditAccount", "원장은 운영 지표로 남긴다 — purge 에서 member 참조와 신원 해시를 뗀다 (#407)",
+    "AiCreditPurchase", "구매 기록은 크레딧 계정에 묶여 남는다 — 재가입 때 구매분이 이어지고 같은 거래의 두 번 적립을 막는다. purge 에서 member 참조를 뗀다",
     "RoutineGroup", "묶음은 함께 돌보는 이룸이 것이라 남긴다 (V44, 외래키 없음) — purge 에서 만든 사람을 뗀다"
+  );
+
+  /**
+   * 완전 삭제가 다른 도메인의 저장소를 직접 부르지 않고 그 도메인 서비스에 맡기는 표 (#1136).
+   *
+   * <p>서비스는 저장소 필드 이름을 마음대로 짓는다 ({@code accountRepository} 처럼). 그래서 서비스 소스를 통째로
+   * 붙여 "{@code aiCreditAccountRepository.}" 를 글자로 찾으면 위임하자마자 실패한다. 대신 표에 적힌 위임만
+   * 인정하고, <b>그 서비스 메서드가 실제로 그 표의 저장소를 부르는지</b>까지 본다. 이름만 맞는 빈 위임이나
+   * 다른 저장소를 부르는 위임으로는 검사를 통과하지 못한다.
+   *
+   * @param callInPurge     완전 삭제 본문에 있어야 하는 호출
+   * @param service         위임받는 서비스 파일
+   * @param method          그 서비스에서 저장소를 부르는 메서드 시그니처
+   * @param repositoryField 그 서비스가 이 표의 저장소를 담는 필드 이름
+   */
+  private record PurgeDelegation(String callInPurge, Path service, String method, String repositoryField) {
+  }
+
+  /// 표 이름 → 위임. 여기에 없는 표는 완전 삭제 본문(또는 위에서 함께 보는 정리 서비스)이 저장소를 직접 불러야 한다.
+  private static final Map<String, PurgeDelegation> PURGE_DELEGATIONS = Map.of(
+    // 원장은 운영 지표로 남기고 회원과 신원 해시만 뗀다 (#407). 같은 일을 하는 서비스 메서드가 이미 있다
+    "AiCreditAccount", new PurgeDelegation(
+      "creditAccountService.detachMember(", CREDIT_ACCOUNT_SERVICE, "public void detachMember(", "accountRepository"),
+    // 구매 기록은 계정에 묶여 남고 회원 식별자만 뗀다
+    "AiCreditPurchase", new PurgeDelegation(
+      "creditPurchaseCleanupService.detachMemberOf(", CREDIT_PURCHASE_CLEANUP_SERVICE, "public void detachMemberOf(",
+      "aiCreditPurchaseRepository")
   );
 
   @Test
@@ -93,7 +130,13 @@ class WithdrawCoversMemberReferencesTest {
 
     for (String entity : RETAINED_ON_WITHDRAW.keySet()) {
       String repository = repositoryOf(entity);
-      for (String forbidden : List.of(repository + ".delete", repository + ".detach")) {
+      List<String> forbiddenCalls = new ArrayList<>(List.of(repository + ".delete", repository + ".detach"));
+      // 완전 삭제에 맡긴 위임을 탈퇴가 부르면 저장소를 직접 부른 것과 같다
+      PurgeDelegation delegation = PURGE_DELEGATIONS.get(entity);
+      if (delegation != null) {
+        forbiddenCalls.add(delegation.callInPurge());
+      }
+      for (String forbidden : forbiddenCalls) {
         if (withdraw.contains(forbidden)) {
           violations.add("%s — %s".formatted(forbidden, RETAINED_ON_WITHDRAW.get(entity)));
         }
@@ -119,20 +162,30 @@ class WithdrawCoversMemberReferencesTest {
   @Test
   @DisplayName("완전 삭제는 회원을 참조하는 표를 모두 정리한 뒤 계정 행을 지운다")
   void purgeCleansEveryMemberReference() throws IOException {
-    String purge = methodBody(WITHDRAWN_MEMBER_SERVICE, "public void purge(");
-    assertThat(purge).as("완전 삭제도 나가기 규칙으로 이룸이를 정리한다").contains("guardianshipService.leaveAll(");
-    assertThat(purge).as("완전 삭제도 알림 데이터를 지운다").contains("notificationCleanupService.deleteAllOf(");
-    assertThat(purge).as("완전 삭제는 묶음의 만든 사람을 뗀다").contains("routineGroupService.detachCreatorOf(");
-    assertThat(purge).as("완전 삭제도 이야기 데이터를 지운다").contains("talkCleanupService.deleteAllOf(");
-    purge = purge + guardianshipSource() + serviceSource(FEEDBACK_SERVICE) + serviceSource(NOTIFICATION_CLEANUP_SERVICE)
-      + serviceSource(ROUTINE_GROUP_SERVICE) + serviceSource(TALK_CLEANUP_SERVICE);
+    String purgeBody = methodBody(WITHDRAWN_MEMBER_SERVICE, "public void purge(");
+    assertThat(purgeBody).as("완전 삭제도 나가기 규칙으로 이룸이를 정리한다").contains("guardianshipService.leaveAll(");
+    assertThat(purgeBody).as("완전 삭제도 알림 데이터를 지운다").contains("notificationCleanupService.deleteAllOf(");
+    assertThat(purgeBody).as("완전 삭제는 묶음의 만든 사람을 뗀다").contains("routineGroupService.detachCreatorOf(");
+    assertThat(purgeBody).as("완전 삭제도 이야기 데이터를 지운다").contains("talkCleanupService.deleteAllOf(");
+    String purge = purgeBody + guardianshipSource() + serviceSource(FEEDBACK_SERVICE) + serviceSource(NOTIFICATION_CLEANUP_SERVICE)
+      + serviceSource(ROUTINE_GROUP_SERVICE) + serviceSource(TALK_CLEANUP_SERVICE) + serviceSource(ROUTINE_MEMORY_SERVICE);
     List<String> uncovered = new ArrayList<>();
 
     for (String entity : entitiesReferencingMember()) {
       // 지우든(delete…) 식별자를 떼든(detach…) 이 표의 저장소를 불러야 한다.
       String repositoryCall = repositoryOf(entity) + ".";
-      if (!purge.contains(repositoryCall)) {
-        uncovered.add("%s (%s 호출이 없다)".formatted(entity, repositoryCall));
+      if (purge.contains(repositoryCall)) {
+        continue;
+      }
+      // 저장소를 직접 부르지 않았으면 위임 표에 적힌, 실제로 그 저장소를 부르는 서비스에 맡겨야 한다.
+      PurgeDelegation delegation = PURGE_DELEGATIONS.get(entity);
+      if (delegation == null) {
+        uncovered.add("%s (%s 호출이 없고 위임 표에도 없다)".formatted(entity, repositoryCall));
+        continue;
+      }
+      String problem = delegationProblem(entity, delegation, purgeBody);
+      if (problem != null) {
+        uncovered.add(problem);
       }
     }
 
@@ -141,6 +194,48 @@ class WithdrawCoversMemberReferencesTest {
         + "보관 기간이 지난 뒤에도 누구 것인지가 남는다")
       .isEmpty();
     assertThat(purge).contains("memberRepository.delete");
+  }
+
+  @Test
+  @DisplayName("위임 표의 서비스 메서드는 완전 삭제가 부르고, 실제로 그 표의 저장소를 부른다")
+  void purgeDelegationsReachTheirRepository() throws IOException {
+    String purgeBody = methodBody(WITHDRAWN_MEMBER_SERVICE, "public void purge(");
+    List<String> problems = new ArrayList<>();
+    PURGE_DELEGATIONS.forEach((entity, delegation) -> {
+      try {
+        String problem = delegationProblem(entity, delegation, purgeBody);
+        if (problem != null) {
+          problems.add(problem);
+        }
+      } catch (IOException e) {
+        throw new IllegalStateException(e);
+      }
+    });
+    assertThat(problems)
+      .as("위임이 끊기면 그 표는 완전 삭제에서 조용히 빠진다")
+      .isEmpty();
+    // 표 이름이 바뀌었는데 위임 표만 남아 있으면 그 줄은 아무것도 지키지 않는다
+    assertThat(entitiesReferencingMember()).containsAll(PURGE_DELEGATIONS.keySet());
+  }
+
+  /// 위임이 성립하지 않는 이유. 성립하면 null.
+  /// 완전 삭제가 위임 메서드를 부르고, 그 서비스가 이 표의 저장소를 필드로 갖고, 그 메서드가 그 필드를 불러야 성립한다.
+  private static String delegationProblem(String entity, PurgeDelegation delegation, String purgeBody)
+    throws IOException {
+    if (!purgeBody.contains(delegation.callInPurge())) {
+      return "%s (완전 삭제에 %s 호출이 없다)".formatted(entity, delegation.callInPurge());
+    }
+    String serviceSource = serviceSource(delegation.service());
+    String field = "%sRepository %s;".formatted(entity, delegation.repositoryField());
+    if (!serviceSource.contains(field)) {
+      return "%s (%s 에 %s 필드가 없다)".formatted(entity, delegation.service().getFileName(), field);
+    }
+    String method = methodBody(delegation.service(), delegation.method());
+    if (!method.contains(delegation.repositoryField() + ".")) {
+      return "%s (%s 의 %s 가 %s 를 부르지 않는다)".formatted(
+        entity, delegation.service().getFileName(), delegation.method(), delegation.repositoryField());
+    }
+    return null;
   }
 
   /// member_id 로 회원을 참조하는 엔티티 이름들. 외래키(JoinColumn)와 식별자 컬럼(Column) 둘 다 본다.
@@ -172,8 +267,9 @@ class WithdrawCoversMemberReferencesTest {
     assertThat(withdraw).as("탈퇴는 의견을 지운다").contains("feedbackService.deleteAllOf(");
     assertThat(withdraw).as("탈퇴는 알림 데이터를 지운다").contains("notificationCleanupService.deleteAllOf(");
     assertThat(withdraw).as("탈퇴는 이야기 데이터를 지운다").contains("talkCleanupService.deleteAllOf(");
+    assertThat(guardianshipSource()).as("나가기는 보호자의 AI 메모리를 지운다").contains("routineMemoryService.forgetMember(");
     return withdraw + guardianshipSource() + serviceSource(FEEDBACK_SERVICE) + serviceSource(NOTIFICATION_CLEANUP_SERVICE)
-      + serviceSource(TALK_CLEANUP_SERVICE);
+      + serviceSource(TALK_CLEANUP_SERVICE) + serviceSource(ROUTINE_MEMORY_SERVICE);
   }
 
   /// 나가기 서비스 전체(주석 뺀). 나가기·마지막 보호자 정리가 private 도우미에 나뉘어 있어 파일로 본다.

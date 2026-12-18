@@ -12,14 +12,15 @@ import '../../../../core/widgets/elum_state_body.dart';
 import '../../../../core/theme/card_layout.dart';
 import '../../../../shared/models/routine.dart';
 import 'routine_title_edit_label.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
+
+export 'card_review_tool_row.dart';
 
 /// 카드확인 화면의 부품 (시안 `1173:5541` 기본 / `1197:5798` 순서 변경).
 ///
 /// 화면 파일이 300줄을 넘지 않게 나눴다. 좌표는 시안(393×852) 그대로다.
 
-/// 머리 — 회색 반짝임 + `카드 N개를 만들었어요` (시안 1173:5592).
-///
-/// 시안은 `카드 5개를 만들었어요`로 이미 능동형이다.
+/// 머리 — 회색 반짝임 + `한 장에 행동 하나씩, 카드 N개를 만들었어요` (시안 1173:5592 + 한 카드 한 행동 원칙)
 class CardReviewHead extends StatelessWidget {
   const CardReviewHead({super.key, required this.count});
 
@@ -33,9 +34,9 @@ class CardReviewHead extends StatelessWidget {
         SvgPicture.asset(AppAssets.iconSparklesHead, width: 18.w, height: 22.w),
         SizedBox(width: 12.w),
         Text(
-          context.l10n.cardReviewMade(count),
+          context.l10n.cardReviewMadeOneAction(count),
           style: context.typo.promptBody.copyWith(
-            color: context.colors.promptMuted,
+            color: context.colors.textSecondary,
           ),
         ),
       ],
@@ -128,7 +129,7 @@ class CardReviewRewardRow extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 20.w),
         decoration: BoxDecoration(
           color: colors.editChipBg,
-          borderRadius: BorderRadius.circular(8.r),
+          borderRadius: BorderRadius.circular(context.space.cardRadius.r),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -198,137 +199,8 @@ class CardReviewReorderHint extends StatelessWidget {
               maxLines: 1,
               softWrap: false,
               style: context.typo.promptBody.copyWith(
-                color: context.colors.promptMuted,
+                color: context.colors.textSecondary,
               ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 도구 버튼 3개 — `카드 순서 변경` · `이 카드 수정` · `카드 추가` (시안 1173:5574).
-///
-/// 순서 변경 모드에서는 `카드 순서 변경` 만 눌린 색이고 나머지 둘은 흐려진 채
-/// 눌리지 않는다 (시안 1197:5798, 투명도 0.4). 눌린 버튼을 다시 누르면 모드를 나온다.
-class CardReviewToolRow extends StatelessWidget {
-  const CardReviewToolRow({
-    super.key,
-    required this.reorderMode,
-    required this.onReorder,
-    required this.onFinishReorder,
-    required this.onEdit,
-    required this.onAdd,
-    this.reorderKey,
-    this.editKey,
-  });
-
-  /// 도구 버튼 모서리 반지름 (코치마크 구멍도 같은 값)
-  static const buttonRadius = 18.0;
-
-  /// 코치마크가 가리킬 `카드 순서 변경` · `이 카드 수정` 버튼
-  final GlobalKey? reorderKey;
-  final GlobalKey? editKey;
-
-  final bool reorderMode;
-  final VoidCallback onReorder;
-
-  /// 모드 안에서 눌린 `카드 순서 변경` 을 다시 눌렀을 때 — `완료` 와 같다.
-  final VoidCallback onFinishReorder;
-  final VoidCallback onEdit;
-  final VoidCallback onAdd;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      // 110 × 3 + 8 × 2
-      width: 346.w,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _ToolButton(
-            key: reorderKey,
-            icon: AppAssets.iconInterlining,
-            label: context.l10n.cardReviewToolReorder,
-            pressed: reorderMode,
-            // 켜고 끄는 버튼이다 — 눌린 상태에서 다시 누르면 나온다(옮긴 순서는 둔다).
-            // 막아 두면 `완료`·`✕` 로만 나올 수 있어 불편하다.
-            onTap: reorderMode ? onFinishReorder : onReorder,
-          ),
-          _ToolButton(
-            key: editKey,
-            icon: AppAssets.iconPencilEdit,
-            label: context.l10n.cardReviewToolEdit,
-            dimmed: reorderMode,
-            onTap: reorderMode ? null : onEdit,
-          ),
-          _ToolButton(
-            icon: AppAssets.iconPlus,
-            label: context.l10n.cardReviewToolAdd,
-            dimmed: reorderMode,
-            onTap: reorderMode ? null : onAdd,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ToolButton extends StatelessWidget {
-  const _ToolButton({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.pressed = false,
-    this.dimmed = false,
-  });
-
-  final String icon;
-  final String label;
-  final VoidCallback? onTap;
-
-  /// 눌린 색 (#D7D3D1)
-  final bool pressed;
-
-  /// 흐리게 (투명도 0.4)
-  final bool dimmed;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-
-    return Opacity(
-      opacity: dimmed ? 0.4 : 1,
-      child: AppPressable(
-        onTap: onTap,
-        semanticLabel: label,
-        child: Container(
-          width: 110.w,
-          height: 60.h,
-          decoration: BoxDecoration(
-            color: pressed ? colors.editChipPressedBg : colors.editChipBg,
-            borderRadius: BorderRadius.circular(CardReviewToolRow.buttonRadius.r),
-          ),
-          alignment: Alignment.center,
-          // 글꼴을 키워도 버튼 밖으로 넘치지 않게 줄인다
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SvgPicture.asset(icon, width: 16.w, height: 16.w),
-                SizedBox(height: 8.h),
-                Text(
-                  label,
-                  maxLines: 1,
-                  softWrap: false,
-                  style: context.typo.editChipLabel.copyWith(
-                    color: colors.editChipLabel,
-                  ),
-                ),
-              ],
             ),
           ),
         ),
@@ -353,7 +225,7 @@ class CardReviewReorderTopBar extends StatelessWidget {
       child: SizedBox(
         // 폭을 채워야 `✕` 의 left 가 화면 왼쪽에서 잰다 — 안 채우면 글자 폭에 오그라든다
         width: double.infinity,
-        height: 24.w,
+        height: ElumCircleIconButton.diameter.w,
         child: Stack(
           alignment: Alignment.center,
           clipBehavior: Clip.none,
@@ -364,18 +236,14 @@ class CardReviewReorderTopBar extends StatelessWidget {
                 color: context.colors.textPrimary,
               ),
             ),
-            // 그림이 40×40 안에 20×20 으로 그려져 있다 (x=16, y=67)
+            // 그림이 칸의 절반만 그려져 있어 32 = 보이는 x 16
             Positioned(
               left: 16.w,
-              child: AppPressable(
-                onTap: onClose,
-                scaleDown: AppPressable.scaleIcon,
+              child: ElumCircleIconButton(
+                iconAsset: AppAssets.iconClose,
+                iconSize: 32,
                 semanticLabel: context.l10n.cardReviewReorderCancel,
-                child: SvgPicture.asset(
-                  AppAssets.iconClose,
-                  width: 40.w,
-                  height: 40.w,
-                ),
+                onTap: onClose,
               ),
             ),
           ],
@@ -398,7 +266,6 @@ class CardReviewEmpty extends StatelessWidget {
     return ElumStateBody(
       child: ElumErrorView(
         message: context.l10n.cardReviewEmptyTitle,
-        description: context.l10n.cardReviewEmptyBody,
         // 에러 코드를 함께 보여줘야 제보를 추적할 수 있다
         errorCode: 'E-CARD',
         onRetry: onRetry,

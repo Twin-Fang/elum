@@ -136,4 +136,32 @@ class GeminiTextClientImagePromptTest {
     assertThatThrownBy(() -> client.translateImagePrompt("우산을 챙겨요"))
       .isInstanceOf(IllegalStateException.class);
   }
+
+  @Test
+  @DisplayName("그림 문장 번역은 짧은 읽기 제한의 전용 클라이언트로만 나간다 — 기본 클라이언트(30초)로 새면 매달린 번역이 요청을 막는다")
+  void translate_usesDedicatedShortTimeoutClient() {
+    RestClient.Builder defaultBuilder = RestClient.builder().baseUrl("https://gemini.default.test");
+    MockRestServiceServer defaultServer = MockRestServiceServer.bindTo(defaultBuilder).build();
+    RestClient.Builder translateBuilder = RestClient.builder().baseUrl("https://gemini.translate.test");
+    MockRestServiceServer translateServer = MockRestServiceServer.bindTo(translateBuilder).build();
+    SystemConfigService systemConfigService = mock(SystemConfigService.class);
+    PromptTemplateService promptTemplateService = mock(PromptTemplateService.class);
+    when(promptTemplateService.getContent(PromptKey.REALISTIC_IMAGE_PROMPT_TRANSLATE)).thenReturn("Realistic.");
+    when(systemConfigService.getString(ConfigKey.GEMINI_TEXT_MODEL)).thenReturn("gemini-flash-latest");
+    when(systemConfigService.getString(ConfigKey.GEMINI_TEXT_THINKING_BUDGET)).thenReturn("UNSET");
+    when(systemConfigService.getDouble(ConfigKey.GEMINI_TEXT_TEMPERATURE)).thenReturn(0.0);
+    GeminiTextClient splitClient = new GeminiTextClient(
+      defaultBuilder.build(), translateBuilder.build(), new GeminiProperties("key", null, "text-model", "image-model", 1000),
+      promptTemplateService, systemConfigService, aiCallLogService, PictogramCatalogs.mulberryOnly(PictogramCatalog.empty())
+    );
+    translateServer.expect(method(HttpMethod.POST)).andRespond(withSuccess(
+      "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"{\\\"imagePromptEn\\\":\\\"A red umbrella.\\\"}\"}]}}]}",
+      MediaType.APPLICATION_JSON));
+
+    String line = splitClient.translateRealisticImagePrompt("우산을 챙겨요");
+
+    assertThat(line).isEqualTo("A red umbrella.");
+    translateServer.verify();
+    defaultServer.verify();
+  }
 }

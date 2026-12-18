@@ -19,14 +19,11 @@ enum PlanBenefit {
   /// 이룸이별 AI 메모 (내가 고친 일과처럼 만들기)
   routineMemory,
 
-  /// 전문가 일과 가져오기
-  expertRoutines,
+  /// 카드 한 장을 더 작은 2~3장으로 나눈 안 (AI)
+  cardSplit,
 
   /// 카드마다 보호자 목소리
   guardianVoice,
-
-  /// 만든 일과를 다른 언어 사본으로
-  routineTranslate,
 
   /// 일과 만들기 글 몫 크레딧 없이 (카드 그림은 그대로 듦)
   freeRoutineText,
@@ -37,11 +34,14 @@ enum PlanBenefit {
   /// 매주 AI 크레딧 더 많이
   moreWeeklyCredits,
 
-  /// 인쇄용 카드에 로고·워터마크 없음
+  /// 저장한 카드에 로고 띠 없음
   cardExportWithoutWatermark,
 
-  /// 인쇄용 카드 디자인 테마 고르기
+  /// 카드 저장 디자인 고르기 (흑백, 큰 글자)
   cardExportAllThemes,
+
+  /// 카드 저장 모양: 일과 한 장, 오려 쓰는 카드와 용지 방향, 한 장에 넣는 장수
+  cardExportAllLayouts,
 }
 
 /// 요금제 화면 혜택 묶음 4개 (#1189 시안 A). 순서 = 화면 순서, [benefits] = 묶음 안 순서
@@ -52,16 +52,16 @@ enum PlanBenefitGroup {
   prettierCards([
     PlanBenefit.aiImageStyles,
     PlanBenefit.freeImageRegenerate,
+    PlanBenefit.cardExportAllLayouts,
     PlanBenefit.cardExportAllThemes,
     PlanBenefit.cardExportWithoutWatermark,
   ]),
 
-  /// 일과가 알아서 준비돼요: 반복 · 전문가 일과 · 다른 언어 · AI 메모
+  /// 일과가 알아서 준비돼요: 반복 · AI 메모
   readyRoutines([
     PlanBenefit.routineSchedule,
-    PlanBenefit.expertRoutines,
-    PlanBenefit.routineTranslate,
     PlanBenefit.routineMemory,
+    PlanBenefit.cardSplit,
   ]),
 
   /// 한 주를 한눈에: 주간 리포트 · 보호자 목소리

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/settings_group.dart';
@@ -11,6 +12,7 @@ import '../data/consent_document_repository.dart';
 import '../domain/consent_bundle.dart';
 import '../domain/consent_documents.dart';
 import 'consent_document_screen.dart';
+import '../../../core/router/app_transitions.dart';
 
 /// 가입한 뒤에도 약관과 개인정보처리방침을 다시 읽는 화면.
 ///
@@ -27,12 +29,11 @@ class ConsentDocumentListScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final bundle = ref.watch(consentBundleProvider);
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).pop(),
       // 제목은 뒤로가기와 같은 줄에 선다 (Figma `1274:9315`)
       title: context.l10n.consentListTitle,
       // 설정 계열 머리: 뒤로가기 y=67, 줄 x=16
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 스크롤 고정 영역 높이 115 (뒤로가기 하단 107 + 8), 스크롤하는 줄이 제목 아래로 비치지 않게 한다
       child: Padding(
@@ -60,9 +61,6 @@ class ConsentDocumentListScreen extends ConsumerWidget {
   /// 고정 영역 하단(115) > 첫 묶음 제목(131)
   static const _firstGroupTop = 16.0;
 
-  /// 첫 묶음 카드 하단(383) > 두 번째 묶음 제목(407)
-  static const _groupGap = 24.0;
-
   Widget _list(BuildContext context, ConsentBundle? bundle) {
     final space = context.space;
 
@@ -89,7 +87,7 @@ class ConsentDocumentListScreen extends ConsumerWidget {
             items: bundle.requiredItems.toList(),
           ),
           if (bundle.optionalItems.isNotEmpty) ...[
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             _ConsentGroup(
               title: context.l10n.consentGroupOptional,
               items: bundle.optionalItems.toList(),
@@ -109,11 +107,8 @@ class _ConsentGroup extends StatelessWidget {
   final String title;
   final List<ConsentItem> items;
 
-  /// 제목 하단 > 카드 상단 (제목 높이 16, 카드 y=28)
-  static const _titleToCardGap = 12.0;
-
   /// 제목 글자 시작선: 카드 왼쪽에서 20
-  static const _titleLeft = 20.0;
+  static const _titleLeft = AppSpacing.standardCardInset;
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +125,7 @@ class _ConsentGroup extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: _titleToCardGap.h),
+        SizedBox(height: context.space.sectionLabelGap.h),
         SettingsGroup(
           children: [
             for (final item in items)
@@ -138,9 +133,7 @@ class _ConsentGroup extends StatelessWidget {
                 isInCard: true,
                 label: item.label,
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => ConsentDocumentScreen(item: item),
-                  ),
+                  slideRoute<void>(ConsentDocumentScreen(item: item)),
                 ),
               ),
           ],

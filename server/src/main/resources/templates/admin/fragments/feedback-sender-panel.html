@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <!--
-  의견 상세 "보낸 회원" 패널 (#655): 닉네임·요금제·회원 상태, 크레딧 요약, 의견 시각 기준 최근 AI 호출 10건.
+  의견 상세 "보낸 회원" 패널 (#655): 닉네임·적용 요금제(출처 배지)·회원 상태, 크레딧 요약, 의견 시각 기준 최근 AI 호출 10건.
   상태 3개: 불러옴, 회원 없음(완전 삭제), 불러오기 실패. panel 이 null 이면 회원 id 와 링크만.
   도움 방식(supportGoals) 같은 민감 정보는 싣지 않는다.
 -->
@@ -14,9 +14,7 @@
       <h2 class="card-title text-lg">보낸 회원</h2>
       <th:block th:if="${panel != null and panel.isMemberFound()}">
         <span class="font-semibold" th:text="${panel.displayName()}">보호자 닉네임</span>
-        <span class="badge badge-sm"
-              th:classappend="${panel.plan().name() == 'PRO'} ? 'badge-primary' : 'badge-ghost'"
-              th:text="${panel.plan().label}">무료</span>
+        <th:block th:replace="~{admin/fragments/admin-ui :: appliedPlanBadges(${panel.appliedPlan()}, ${panel.appliedPlanSourceTone()})}"></th:block>
         <span th:if="${panel.status().name() == 'ACTIVE'}" class="badge badge-success badge-sm">활성</span>
         <span th:if="${panel.status().name() == 'SUSPENDED'}" class="badge badge-error badge-sm">정지</span>
         <span th:if="${panel.isWithdrawn()}" class="badge badge-ghost badge-sm">탈퇴</span>

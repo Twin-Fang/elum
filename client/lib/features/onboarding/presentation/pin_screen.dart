@@ -3,21 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/state/busy_state_mixin.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/show_failure.dart';
-import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/pin_entry_parts.dart';
 import '../../profile/application/profile_session.dart';
+import '../application/onboarding_exit_route.dart';
 import '../application/onboarding_notifier.dart';
 import '../domain/onboarding_profile.dart';
-import 'widgets/pin_keypad.dart';
+import '../domain/onboarding_step.dart';
+import 'widgets/onboarding_step_dots.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../member/application/member_providers.dart';
-import '../../../core/router/routes.dart';
 
 /// Figma `온보딩_비밀번호` — 보호자 모드 전환용 PIN을 만든다.
 ///
@@ -109,7 +112,7 @@ class _PinScreenState extends ConsumerState<PinScreen>
   /// 재입력 일치 → 키패드를 내려 CTA를 드러낸다.
   ///
   /// 저장은 여기서 하지 않는다(확정할 틈을 남긴다). 다만 키패드를 띄워두면
-  /// 화면 하단의 `시작하기`가 그 뒤에 숨어, 4자리를 두 번 다 넣고도
+  /// 화면 하단의 `다음`이 그 뒤에 숨어, 4자리를 두 번 다 넣고도
   /// 다음에 뭘 해야 할지 알 수 없다 — 실기기 테스트에서 실제로 막혔다.
   /// 점을 누르면 키패드가 다시 올라오므로 되돌릴 길은 남아 있다.
   void _revealConfirmCta() {
@@ -161,7 +164,7 @@ class _PinScreenState extends ConsumerState<PinScreen>
       return;
     }
 
-    // 서버 저장 실패 > 이 화면에 남음 (입력·PIN 유지, `시작하기`를 다시 누르면 다시 보냄).
+    // 서버 저장 실패 > 이 화면에 남음 (입력·PIN 유지, `다음`을 다시 누르면 다시 보냄).
     // 홈으로 넘기면 다시 보낼 길이 없어 서버에 빈 이름·기본 그림 방식이 남는다.
     // 서버가 왜 거절했는지 말해줬으면 그 문구를 그대로 쓴다.
     final failure = result.saveFailure;
@@ -175,7 +178,10 @@ class _PinScreenState extends ConsumerState<PinScreen>
       );
       return;
     }
-    context.go(Routes.guardian);
+    // 이룸이 기기 연결 단계 > 알림 켜기 안내 > 홈 (붙어 있으면 연결 단계 건너뜀)
+    final nextRoute = await ref.read(onboardingExitRouteProvider).resolveAfterProfileReady();
+    if (!mounted) return;
+    context.go(nextRoute);
   }
 
   /// 이룸이를 (없으면) 만들고 온보딩을 서버에 저장한다.
@@ -213,61 +219,71 @@ class _PinScreenState extends ConsumerState<PinScreen>
 
   @override
   Widget build(BuildContext context) {
-    return ElumScaffold(
-      onBack: context.popOrHome,
-      // 시안(238:2924)에는 **입력 중에 버튼이 아예 없다**.
-      //
-      // 비활성 버튼을 깔면 네 자리를 넣고도 "이걸 눌러야 하나" 하고 멈춘다.
-      // 두 번 맞춰 넣으면 그때 나타나므로, **나타나는 것 자체가 다 됐다는 신호**가 된다.
-      bottomButton: _canConfirm
-          ? ElumButton(
-              label: context.l10n.pinStartButton,
-              onPressed: _onComplete,
-              loading: busy,
-            )
-          : null,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ElumHeader(
-            // Figma 238:2767 — 재입력 단계의 제목
-            // 시안 문구 그대로 쓴다 (238:2767 · 238:2924).
-            // `보호자모드`·코드는 **시안 문구를 따른다** (기기만 휴대폰으로 바꾼다).
-            // 근거는 루트 CLAUDE.md 용어 규칙.
-            title: _isConfirmStep
-                ? context.l10n.pinConfirmTitle
-                : context.l10n.pinCreateTitle,
-            // 불일치 안내는 상태가 아니라 플래그로 들고 있다가 그릴 때 문구를 읽는다(언어가 바뀌어도 맞는다)
-            description: _showMismatch
-                ? context.l10n.pinMismatch
-                : context.l10n.pinDescription,
-          ),
-          SizedBox(height: _descriptionToDots.h),
-          // 점을 누르면 키패드가 다시 올라온다 (내려버렸을 때의 탈출구)
-          // 실제 입력칸은 투명(Opacity 0)이라 화면 낭독기에서 빠진다. 키보드를 여는
-          // 길은 이 점 자리뿐이라 이름을 준다. 넣은 숫자는 암호라 읽지 않는다.
-          Semantics(
-            container: true,
-            button: true,
-            label: context.l10n.pinInputSemanticLabel,
-            child: GestureDetector(
-              onTap: _focusNode.requestFocus,
-              behavior: HitTestBehavior.opaque,
-              child: AppShake(
-                trigger: _mismatchCount,
-                child: PinDots(
-                  length: OnboardingProfile.pinLength,
-                  filled: _current.length,
-                ),
+    // 저장 중에는 뒤로가기 버튼·시스템 뒤로가기 모두 막음 (저장이 끝난 뒤 엉뚱한 화면에 남지 않게, #1535)
+    return PopScope(
+      canPop: !busy,
+      child: ElumScaffold(
+        onBack: context.popOrHome,
+        isBackEnabled: !busy,
+        headerCenter: const OnboardingStepDots(step: OnboardingStep.pin),
+        // 시안(238:2924)에는 **입력 중에 버튼이 아예 없다**.
+        //
+        // 비활성 버튼을 깔면 네 자리를 넣고도 "이걸 눌러야 하나" 하고 멈춘다.
+        // 두 번 맞춰 넣으면 그때 나타나므로, **나타나는 것 자체가 다 됐다는 신호**가 된다.
+        bottomButton: _canConfirm
+            ? ElumButton(
+                // 뒤에 기기 고르기 단계가 남아 `시작하기` 대신 `다음` (#1535)
+                label: context.l10n.commonNext,
+                onPressed: _onComplete,
+                loading: busy,
+              )
+            : null,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 만들기 > 한 번 더: 머리를 바꿔 끼우며 흐려지고 새 제목이 떠오름 (동작 줄이기면 바로 바뀜)
+            AnimatedSwitcher(
+              duration: AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast,
+              // 두 머리를 같은 폭·왼쪽 위에 겹침 (기본은 가운데 정렬이라 제목이 흔들림)
+              layoutBuilder: (currentChild, previousChildren) => Stack(
+                fit: StackFit.passthrough,
+                alignment: AlignmentDirectional.topStart,
+                children: [...previousChildren, ?currentChild],
+              ),
+              child: ElumHeader(
+                key: ValueKey(_isConfirmStep),
+                // 단계 그림: 자물쇠 3D (보호자 화면 잠금)
+                illustrationAsset: AppAssets.featureIconLockScreen,
+                shouldRevealOnEnter: true,
+                // Figma 238:2767 — 재입력 단계의 제목
+                // 시안 문구 그대로 쓴다 (238:2767 · 238:2924).
+                // `보호자모드`·코드는 **시안 문구를 따른다** (기기만 휴대폰으로 바꾼다).
+                // 근거는 루트 CLAUDE.md 용어 규칙.
+                title: _isConfirmStep
+                    ? context.l10n.pinConfirmTitle
+                    : context.l10n.pinCreateTitle,
+                description: context.l10n.pinDescription,
               ),
             ),
-          ),
-          PinInputField(
-            controller: _controller,
-            focusNode: _focusNode,
-            maxLength: OnboardingProfile.pinLength,
-          ),
-        ],
+            SizedBox(height: _descriptionToDots.h),
+            PinDotsEntry(
+              semanticLabel: context.l10n.pinInputSemanticLabel,
+              focusNode: _focusNode,
+              length: OnboardingProfile.pinLength,
+              filledCount: _current.length,
+              mismatchCount: _mismatchCount,
+            ),
+            // 불일치 안내는 점 아래 줄. 플래그로 들고 있다가 그릴 때 문구를 읽는다(언어가 바뀌어도 맞는다)
+            PinErrorMessage(
+              message: _showMismatch ? context.l10n.pinMismatch : null,
+            ),
+            PinInputField(
+              controller: _controller,
+              focusNode: _focusNode,
+              maxLength: OnboardingProfile.pinLength,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/assets/app_assets.dart';
-import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../../shared/models/action_card.dart';
 import '../../../child/data/speech_service.dart';
 import '../../../member/application/plan_access.dart';
 import 'action_card_view.dart';
 import '../../../../core/theme/card_layout.dart';
+import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/elum_overlay_transition.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 
 /// 일과 시트에서 카드를 눌러 **크게 보는** 화면 (Figma `보호자_홈_오늘일과_행동단계`
 /// 1274:8864).
@@ -56,17 +57,16 @@ class StepCardViewer extends ConsumerStatefulWidget {
       barrierDismissible: true,
       // 배경 막을 읽어 줄 이름 — 기본값은 영어 `Dismiss` 로 읽힌다
       barrierLabel: context.l10n.cardViewerBarrierLabel,
-      // 시안 `Scrim` — 검정 70%
-      barrierColor: Colors.black.withValues(alpha: 0.7),
-      transitionDuration: const Duration(milliseconds: 180),
+      barrierColor: context.colors.cardViewerScrim,
+      transitionDuration: ElumOverlayTransition.overlayDuration,
       pageBuilder: (context, _, _) => StepCardViewer(
         cards: cards,
         initialIndex: initialIndex.clamp(0, cards.length - 1),
         routineId: routineId,
         language: language,
       ),
-      transitionBuilder: (context, animation, _, child) =>
-          FadeTransition(opacity: animation, child: child),
+      // 화면을 덮는 크게 보기라 밀지 않고 흐려지기만 (팝업과 같은 시간)
+      transitionBuilder: ElumOverlayTransition.fade,
     );
   }
 
@@ -177,24 +177,16 @@ class _StepCardViewerState extends ConsumerState<StepCardViewer> {
           ),
           Positioned(
             top: StepCardViewer.closeTop.h,
-            // 시안 x=328 → 오른쪽에서 25
-            right: 25.w,
-            child: AppPressable(
-              onTap: () => Navigator.of(context).maybePop(),
-              scaleDown: AppPressable.scaleIcon,
+            right: context.space.screenH.w,
+            // 어두운 막 위라 흰 그림 · 옅은 흰 테두리
+            child: ElumCircleIconButton(
+              iconAsset: AppAssets.iconClose,
+              iconSize: 32,
+              iconColor: context.colors.surface,
+              backgroundColor: Colors.transparent,
+              borderColor: context.colors.surface.withValues(alpha: 0.35),
               semanticLabel: context.l10n.cardViewerClose,
-              child: SizedBox(
-                width: StepCardViewer.closeSize.w,
-                height: StepCardViewer.closeSize.w,
-                child: SvgPicture.asset(
-                  AppAssets.iconClose,
-                  // 에셋은 어두운 색이다. 시안(1274:9232)의 X 는 어두운 막 위라 흰색이다.
-                  colorFilter: const ColorFilter.mode(
-                    Colors.white,
-                    BlendMode.srcIn,
-                  ),
-                ),
-              ),
+              onTap: () => Navigator.of(context).maybePop(),
             ),
           ),
         ],

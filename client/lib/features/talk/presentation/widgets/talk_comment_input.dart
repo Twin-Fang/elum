@@ -12,6 +12,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_spinner.dart';
 import '../../domain/talk_text_limits.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 댓글 입력줄 (시안 1806:7485): 바탕색 띠 위 반투명 입력칸 362×52 + 칸 안 보내기
 /// 보내기에 실패하면(false) 적은 글을 그대로 둔다
@@ -40,7 +41,7 @@ class _TalkCommentInputState extends State<TalkCommentInput> {
   static const _barBottom = 4.0;
   static const _sideInset = 16.0;
   static const _fieldMinHeight = 52.0;
-  static const _fieldRadius = 20.0;
+  static const _fieldRadius = AppSpacing.standardPillRadius;
   static const _textLeft = 18.0;
   static const _textVertical = 16.0;
   static const _backdropBlur = 10.0;

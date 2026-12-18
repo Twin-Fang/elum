@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
+import 'field_length_counter.dart';
 
 /// 최근에 쓴 보상 칩 (시안 `1082:4717`).
 ///
@@ -39,7 +40,7 @@ class RewardChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final radius = BorderRadius.circular(context.space.cardRadius);
+    final radius = BorderRadius.circular(context.space.pillRadius);
 
     return AppPressable(
       onTap: onTap,
@@ -48,6 +49,7 @@ class RewardChip extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: _blur, sigmaY: _blur),
           child: Container(
+            constraints: BoxConstraints(minHeight: context.space.inlineButtonH.h),
             padding: EdgeInsets.symmetric(
               vertical: _padV.h,
               horizontal: _padH.w,
@@ -81,6 +83,7 @@ class RewardInputField extends StatelessWidget {
     super.key,
     required this.controller,
     required this.onChanged,
+    this.focusNode,
   });
 
   /// 보상 문구 최대 길이. 이룸이 화면 배너 한 줄에 들어가야 한다.
@@ -97,6 +100,9 @@ class RewardInputField extends StatelessWidget {
 
   final TextEditingController controller;
   final ValueChanged<String> onChanged;
+
+  /// 화면이 쥐는 포커스 (꺼진 `다음`을 누르면 이 칸에 커서). null 이면 칸이 알아서
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -122,23 +128,31 @@ class RewardInputField extends StatelessWidget {
               ),
             ],
           ),
-          child: TextField(
-            controller: controller,
-            onChanged: onChanged,
-            // 글자 수 표시(`12/30`)는 시안에 없다 — 세지 않고 막기만 한다.
-            inputFormatters: [LengthLimitingTextInputFormatter(maxLength)],
-            textInputAction: TextInputAction.done,
-            // 시안(`1082:4823`)은 적은 글자도 안내와 같은 16/400 이다.
-            // 일과 입력(w500)과 다르다.
-            style: context.typo.promptPlaceholder.copyWith(
-              color: colors.textPrimary,
-            ),
-            decoration: InputDecoration.collapsed(
-              hintText: context.l10n.rewardInputHint,
-              hintStyle: context.typo.promptPlaceholder.copyWith(
-                color: colors.promptMuted,
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  focusNode: focusNode,
+                  onChanged: onChanged,
+                  inputFormatters: [LengthLimitingTextInputFormatter(maxLength)],
+                  textInputAction: TextInputAction.done,
+                  // 시안(`1082:4823`)은 적은 글자도 안내와 같은 16/400 이다.
+                  // 일과 입력(w500)과 다르다.
+                  style: context.typo.promptPlaceholder.copyWith(
+                    color: colors.textPrimary,
+                  ),
+                  decoration: InputDecoration.collapsed(
+                    hintText: context.l10n.rewardInputHint,
+                    hintStyle: context.typo.promptPlaceholder.copyWith(
+                      color: colors.promptMuted,
+                    ),
+                  ),
+                ),
               ),
-            ),
+              // 한도(30)에 가까우면 글자 수 (말없이 잘리지 않게, 시안엔 없는 안전장치)
+              FieldLengthCounter(controller: controller, maxLength: maxLength),
+            ],
           ),
         ),
       ),

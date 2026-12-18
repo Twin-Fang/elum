@@ -124,6 +124,13 @@ class AppFailure {
     NetworkFault.cancelled || NetworkFault.none || NetworkFault.app => false,
   };
 
+  /// 요청은 서버에 갔는데 응답만 제때 못 받았다 (서버는 계속 일하고 있을 수 있음).
+  /// 연결이 안 된 실패([NetworkFault.offline]·연결 시간 초과)는 아니다.
+  bool get isResponseTimeout {
+    final error = cause;
+    return error is DioException && error.type == DioExceptionType.receiveTimeout;
+  }
+
   /// 추적용 식별자. 사용자에게는 뜻이 없지만, 제보를 받았을 때 어디서 터졌는지
   /// 가릴 유일한 단서다 (docs 예외처리 규칙).
   ///

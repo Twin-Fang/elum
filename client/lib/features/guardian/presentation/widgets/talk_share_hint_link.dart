@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
-import '../../../../core/widgets/min_tap_target.dart';
+import '../../../../core/widgets/elum_close_button.dart';
 import '../../../../shared/models/routine.dart';
 import '../../../talk/application/talk_my_shared_posts_provider.dart';
 import '../../application/routine_providers.dart';
@@ -88,24 +86,11 @@ class TalkShareHintLink extends ConsumerWidget {
               ),
             ),
           ),
-          AppPressable(
+          ElumCloseButton(
             onTap: () => ref
                 .read(talkShareHintDismissedRoutineIdsProvider.notifier)
                 .dismiss(originalRoutineId),
-            scaleDown: AppPressable.scaleIcon,
             semanticLabel: l10n.commonClose,
-            child: MinTapTarget(
-              child: SvgPicture.asset(
-                AppAssets.iconClose,
-                width: space.md.w,
-                height: space.md.w,
-                excludeFromSemantics: true,
-                colorFilter: ColorFilter.mode(
-                  colors.textSecondary,
-                  BlendMode.srcIn,
-                ),
-              ),
-            ),
           ),
         ],
       ),

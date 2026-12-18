@@ -11,7 +11,6 @@ import com.chuseok22.elumserver.ai.core.NicknamePlaceholder;
 import com.chuseok22.elumserver.ai.core.PromptKey;
 import com.chuseok22.elumserver.ai.core.RoutineCreateAiInput;
 import com.chuseok22.elumserver.ai.core.RoutineQuestionAiInput;
-import com.chuseok22.elumserver.ai.core.RoutineTranslationDraft;
 import com.chuseok22.elumserver.ai.core.TextProvider;
 import com.chuseok22.elumserver.common.infrastructure.logging.LogTextLength;
 import com.chuseok22.elumserver.common.infrastructure.properties.GeminiProperties;
@@ -29,18 +28,22 @@ import java.util.Optional;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 @Slf4j
 @Component
-@RequiredArgsConstructor
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class GeminiTextClient implements TextGenerationClient {
 
   // RestClient 빈 여러 개 (빈 이름으로 명시)
   @Qualifier("geminiRestClient")
   private final RestClient geminiRestClient;
+  /// 그림 문장 번역 전용 (짧은 읽기 제한, GeminiConfig)
+  @Qualifier("geminiImagePromptRestClient")
+  private final RestClient geminiImagePromptRestClient;
   private final GeminiProperties geminiProperties;
   private final PromptTemplateService promptTemplateService;
   private final SystemConfigService systemConfigService;
@@ -50,6 +53,15 @@ public class GeminiTextClient implements TextGenerationClient {
 
   // 공통 JSON 매퍼 (DefaultJsonMapper)
   private final ObjectMapper objectMapper = DefaultJsonMapper.SHARED;
+
+  /// 번역도 같은 클라이언트로 부르는 구성 (시험용)
+  GeminiTextClient(
+    RestClient geminiRestClient, GeminiProperties geminiProperties, PromptTemplateService promptTemplateService,
+    SystemConfigService systemConfigService, AiCallLogService aiCallLogService, PictogramCatalogs pictogramCatalogs
+  ) {
+    this(geminiRestClient, geminiRestClient, geminiProperties, promptTemplateService, systemConfigService,
+      aiCallLogService, pictogramCatalogs);
+  }
 
   @Override
   public TextProvider provider() {
@@ -100,20 +112,24 @@ public class GeminiTextClient implements TextGenerationClient {
   }
 
   @Override
-  public String translateRoutineJson(
-    RoutineTranslationDraft draft, AppLocale sourceLanguage, AppLocale targetLanguage
-  ) {
-    return firstText(callGenerateContent(
-      RoutineTranslateSpec.systemPrompt(sourceLanguage, targetLanguage),
-      RoutineTranslateSpec.userContent(draft, sourceLanguage, targetLanguage),
-      RoutineTranslateSpec.schema(draft.steps().size()), AiCallType.GEMINI_TEXT_TRANSLATE));
-  }
-
-  @Override
   public String buildRoutineMemoryJson(String memoryUserContent) {
     return firstText(callGenerateContent(
       RoutineMemorySpec.SYSTEM_PROMPT, memoryUserContent, RoutineMemorySpec.RESPONSE_SCHEMA,
       AiCallType.GEMINI_TEXT_MEMORY));
+  }
+
+  @Override
+  public String buildWeeklyReportSummaryJson(String summaryUserContent) {
+    return firstText(callGenerateContent(
+      WeeklyReportSummarySpec.systemPromptFor(AiCallContext.currentContentLocale()), summaryUserContent,
+      WeeklyReportSummarySpec.RESPONSE_SCHEMA, AiCallType.GEMINI_TEXT_WEEKLY_REPORT));
+  }
+
+  @Override
+  public String buildCardSplitJson(String splitUserContent) {
+    return firstText(callGenerateContent(
+      CardSplitSpec.systemPromptFor(AiCallContext.currentContentLocale()), splitUserContent,
+      CardSplitSpec.RESPONSE_SCHEMA, AiCallType.GEMINI_TEXT_CARD_SPLIT));
   }
 
   // OpenAiTextClient 가 같은 조립을 재사용한다 — 제공자를 바꿔도 지시가 달라지면 두 제공자를 비교할 수 없다.
@@ -287,7 +303,7 @@ public class GeminiTextClient implements TextGenerationClient {
       model, LogTextLength.of(systemPrompt), LogTextLength.of(userContentText)
     );
     try {
-      GeminiGenerateContentResponse response = geminiRestClient.post()
+      GeminiGenerateContentResponse response = restClientFor(callType).post()
         .uri("/v1beta/models/{model}:generateContent", model)
         .header("x-goog-api-key", geminiProperties.apiKey())
         .body(request)
@@ -311,6 +327,11 @@ public class GeminiTextClient implements TextGenerationClient {
       aiCallLogService.recordFailure(callType, model, elapsedMs, e.getMessage());
       throw e;
     }
+  }
+
+  /// 그림 문장 번역만 짧은 읽기 제한의 클라이언트로, 나머지는 기본
+  private RestClient restClientFor(AiCallType callType) {
+    return callType == AiCallType.GEMINI_TEXT_IMAGE_PROMPT ? geminiImagePromptRestClient : geminiRestClient;
   }
 
   /**

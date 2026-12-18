@@ -5,9 +5,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_pressable.dart';
-import '../../../credit/data/credit_repository.dart';
+import '../../../../core/widgets/ai_credit_bar.dart';
+import '../../../../core/widgets/elum_error_code_text.dart';
+import '../../../../core/widgets/elum_secondary_button.dart';
+import '../../../credit/application/credit_costs.dart';
+import '../../../credit/application/credit_summary_provider.dart';
+import '../../../credit/domain/credit_period_unit.dart';
 import 'ai_credit_summary_view.dart';
+import '../../../../core/theme/app_spacing.dart';
+
+// 막대 부품은 core (내 크레딧 화면과 함께 씀). 이 파일을 import 하던 곳이 그대로 쓰게 다시 내보냄
+export '../../../../core/widgets/ai_credit_bar.dart';
 
 /// 보호자 설정의 `이번 주 AI 생성` 카드.
 ///
@@ -24,9 +32,6 @@ class AiCreditCard extends ConsumerWidget {
   static const contentKey = ValueKey('ai-credit-content');
   static const infoKey = ValueKey('ai-credit-info');
 
-  /// 카드 아래 → 첫 설정 줄. 카드가 없으면 이 간격도 없다.
-  static const _gapBelow = 16.0;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(creditSummaryProvider);
@@ -37,15 +42,16 @@ class AiCreditCard extends ConsumerWidget {
       AsyncData(value: final s) when !s.enabled => null,
       AsyncData(value: final s) => AiCreditSummaryView(summary: s),
       AsyncError(:final error) => _ErrorBody(
+        periodUnit: ref.watch(creditPeriodUnitProvider),
         failure: AppFailure.of(error),
         onRetry: () => ref.invalidate(creditSummaryProvider),
       ),
-      _ => const _LoadingBody(),
+      _ => _LoadingBody(periodUnit: ref.watch(creditPeriodUnitProvider)),
     };
     if (card == null) return const SizedBox.shrink();
 
     return Padding(
-      padding: EdgeInsets.only(bottom: _gapBelow.h),
+      padding: EdgeInsets.only(bottom: context.space.cardGap.h),
       child: AiCreditFrame(
         padBottom: hasHistoryLink ? AiCreditFrame.padBottomWithHistoryLink : null,
         child: card,
@@ -63,7 +69,7 @@ class AiCreditFrame extends StatelessWidget {
   /// 아래 안쪽 여백을 바꿀 때만 넘긴다. 비우면 위와 같다.
   final double? padBottom;
 
-  static const _radius = 20.0;
+  static const _radius = AppSpacing.standardCardRadius;
   static const _padH = 20.0;
   static const _padV = 20.0;
 
@@ -92,20 +98,22 @@ class AiCreditFrame extends StatelessWidget {
 
 /// 불러오는 중. **숫자를 그리지 않는다** — 잠깐이라도 0 이 보이면 다 쓴 줄 안다.
 class _LoadingBody extends StatelessWidget {
-  const _LoadingBody();
+  const _LoadingBody({required this.periodUnit});
+
+  final CreditPeriodUnit periodUnit;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Semantics(
       key: AiCreditCard.loadingKey,
-      label: context.l10n.creditCardLoading,
+      label: periodUnit.cardLoading(context.l10n),
       excludeSemantics: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            context.l10n.creditCardTitle,
+            periodUnit.cardTitle(context.l10n),
             style: context.typo.creditTitle.copyWith(color: colors.textPrimary),
           ),
           SizedBox(height: context.space.md),
@@ -116,16 +124,13 @@ class _LoadingBody extends StatelessWidget {
   }
 }
 
-/// 조회 실패 — 무엇이 안 됐는지 · 다시 하기 · 추적 코드.
+/// 조회 실패 — 무엇이 안 됐는지 · 다시 시도 · 추적 코드.
 class _ErrorBody extends StatelessWidget {
-  const _ErrorBody({required this.failure, required this.onRetry});
+  const _ErrorBody({required this.periodUnit, required this.failure, required this.onRetry});
 
+  final CreditPeriodUnit periodUnit;
   final AppFailure failure;
   final VoidCallback onRetry;
-
-  static const _chipPadH = 16.0;
-  static const _chipPadV = 8.0;
-  static const _chipRadius = 20.0;
 
   @override
   Widget build(BuildContext context) {
@@ -136,13 +141,13 @@ class _ErrorBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 제목과 안내를 한 덩어리로 읽힌다. 다시 하기는 따로 눌러야 하니 밖에 둔다.
+        // 제목과 안내를 한 덩어리로 읽힌다. 다시 시도는 따로 눌러야 하니 밖에 둔다.
         MergeSemantics(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                context.l10n.creditCardTitle,
+                periodUnit.cardTitle(context.l10n),
                 style: context.typo.creditTitle.copyWith(color: colors.textPrimary),
               ),
               SizedBox(height: space.xs),
@@ -165,71 +170,12 @@ class _ErrorBody extends StatelessWidget {
           runSpacing: space.xs,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            AppPressable(
-              onTap: onRetry,
-              semanticLabel: context.l10n.creditCardRetry,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colors.creditNoticeBg,
-                  borderRadius: BorderRadius.circular(_chipRadius.r),
-                ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: _chipPadH.w,
-                    vertical: _chipPadV.h,
-                  ),
-                  child: Text(
-                    context.l10n.creditCardRetry,
-                    style: context.typo.creditBody.copyWith(
-                      color: colors.creditAccentText,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            ElumSecondaryButton(label: context.l10n.commonRetry, onTap: onRetry, isCompact: true),
             // 제보를 받았을 때 어디서 멈췄는지 가릴 유일한 단서다 (docs 예외처리 규칙).
-            Text(
-              failure.badgeOr('E-CREDIT'),
-              style: context.typo.creditCaption.copyWith(color: colors.textSecondary),
-            ),
+            ElumErrorCodeText(failure.badgeOr('E-CREDIT'), textAlign: TextAlign.start),
           ],
         ),
       ],
-    );
-  }
-}
-
-/// 남은 비율 막대 — 숫자와 **함께** 보인다(이슈: 막대만으로는 양을 모른다).
-class AiCreditBar extends StatelessWidget {
-  const AiCreditBar({super.key, required this.ratio, required this.color});
-
-  final double ratio;
-  final Color color;
-
-  static const _height = 10.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final radius = BorderRadius.circular((_height / 2).h);
-    return ClipRRect(
-      borderRadius: radius,
-      child: DecoratedBox(
-        decoration: BoxDecoration(color: context.colors.creditBarTrack),
-        child: SizedBox(
-          height: _height.h,
-          width: double.infinity,
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: FractionallySizedBox(
-              widthFactor: ratio,
-              heightFactor: 1,
-              child: DecoratedBox(
-                decoration: BoxDecoration(color: color, borderRadius: radius),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

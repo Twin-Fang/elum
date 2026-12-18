@@ -5,9 +5,9 @@ import '../../features/guardian/presentation/guardian_home_screen.dart';
 import '../../features/guardian/presentation/guardian_my_info_screen.dart';
 import '../../features/guardian/presentation/navigation/guardian_shell.dart';
 import '../../features/guardian/presentation/card_export/card_export_screen.dart';
-import '../../features/expert_routine/presentation/expert_routine_detail_screen.dart';
-import '../../features/expert_routine/presentation/expert_routine_list_screen.dart';
+import '../../features/guardian/presentation/routine_done_celebration_screen.dart';
 import '../../features/guardian/presentation/routine_manage_screen.dart';
+import '../../features/guardian/presentation/routine_sent_celebration_screen.dart';
 import '../../features/notice/presentation/guardian_notice_launcher.dart';
 import '../../features/talk/presentation/talk_detail_screen.dart';
 import '../../features/talk/presentation/talk_feed_screen.dart';
@@ -17,6 +17,7 @@ import '../../shared/models/routine.dart';
 import '../config/ad_ids.dart';
 import '../layout/screen_layout_kind.dart';
 import 'app_transitions.dart';
+import 'fade_branch_container.dart';
 import 'routes.dart';
 
 /// 보호자 화면: 칸 4개(셸) + 칸 위에 덮는 이야기 글·올리기·링크, 전문가 일과, 인쇄 (설정·내정보 하위 화면은 routes_guardian_settings.dart)
@@ -24,11 +25,17 @@ List<RouteBase> guardianRoutes() => [
   // --- 보호자 모드: 칸 4개 (홈 · 일과관리 · 이야기 · 내정보) ---
   // 가지 순서 = GuardianTab 순서. 칸을 더하면 GuardianTab 과 여기 가지를 함께 늘린다.
   // 칸 안 화면만 가지에 두고, 설정 하위 화면·일과 만들기처럼 바를 덮는 화면은 바깥(루트)에 둔다.
-  StatefulShellRoute.indexedStack(
+  StatefulShellRoute(
     builder: (context, state, navigationShell) => GuardianShell(
       navigationShell: navigationShell,
       adStrip: const AdBottomStripSlot(placement: AdPlacement.bannerHome),
     ),
+    // 칸을 옮기면 본문이 툭 바뀌지 않고 흐려지며 나타난다 (아이콘 고름 동작과 함께)
+    navigatorContainerBuilder: (context, navigationShell, children) =>
+        FadeBranchContainer(
+          currentIndex: navigationShell.currentIndex,
+          children: children,
+        ),
     branches: [
       StatefulShellBranch(
         routes: [
@@ -122,26 +129,29 @@ List<RouteBase> guardianRoutes() => [
       );
     },
   ),
-  // 전문가 일과 목록·미리 보기: 하단 바를 덮는 화면
+  // 첫 일과 보내기 축하: 하단 바를 덮는 맥락 전환이라 fade. extra 가 없으면 일과 id 없이 (AI 메모 확인 생략)
   GoRoute(
-    path: Routes.guardianExpertRoutines,
-    pageBuilder: (context, state) => slidePage(
-      state,
-      const ExpertRoutineListScreen(),
-      layoutKind: ScreenLayoutKind.contentColumn,
-    ),
+    path: Routes.guardianRoutineSent,
+    pageBuilder: (context, state) {
+      final args = state.extra is RoutineSentRouteArgs ? state.extra as RoutineSentRouteArgs : null;
+      return fadePage(
+        state,
+        RoutineSentCelebrationScreen(routineId: args?.routineId),
+      );
+    },
   ),
+  // 끝낸 일과 축하 (완료 알림): 일과 id 가 없으면 화면이 지워진 일과 안내를 보임
   GoRoute(
-    path: Routes.guardianExpertRoutine,
+    path: Routes.guardianRoutineDone,
     pageBuilder: (context, state) => slidePage(
       state,
-      ExpertRoutineDetailScreen(
-        expertRoutineId: state.pathParameters['expertRoutineId'] ?? '',
+      RoutineDoneCelebrationScreen(
+        routineId: state.uri.queryParameters[Routes.routineDoneRoutineIdQuery] ?? '',
       ),
-      layoutKind: ScreenLayoutKind.contentColumn,
     ),
   ),
-  // 인쇄용으로 받기: extra 가 일과가 아니면 카드 없는 일과 화면(안내)이 뜬다
+  // 전문가 일과 목록·미리 보기: 하단 바를 덮는 화면
+  // 카드 저장하기: extra 가 일과가 아니면 카드 없는 일과 화면(안내)이 뜬다
   GoRoute(
     path: Routes.guardianCardExport,
     pageBuilder: (context, state) => slidePage(

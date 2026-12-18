@@ -10,6 +10,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../shared/models/action_card.dart';
 import '../../../guardian/presentation/widgets/action_card_view.dart';
 import '../../../../core/theme/card_layout.dart';
+import '../../../../core/theme/app_motion.dart';
 
 /// 이룸이 일과 상세의 카드 넘기기 — 가운데 카드 한 장과 **가장자리에 걸친 옆 카드**.
 ///
@@ -132,7 +133,7 @@ class ChildCardPager extends StatelessWidget {
     final isSide = index != currentIndex;
     // 동작 줄이기면 크기·선명도를 넘기는 손을 따라 바꾸지 않는다 — 가운데로
     // 넘어가는 순간 한 번에 바뀐다.
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final reduceMotion = AppMotion.isReducedMotionOf(context);
 
     return Padding(
       // 간격의 절반씩 양쪽에 둔다. 폭 비율과 같이 늘고 줄도록 `.w`.

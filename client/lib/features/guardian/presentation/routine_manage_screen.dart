@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/server_error_code.dart';
 import '../../../core/router/routes.dart';
@@ -14,29 +15,34 @@ import '../../talk/application/talk_my_shared_posts_provider.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_error_view.dart';
+import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/elum_spinner.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/routine.dart';
-import '../../credit/application/credit_start_gate.dart';
+import '../application/first_send_celebration.dart';
 import '../application/library_entries.dart';
+import '../application/routine_schedule_controller.dart';
 import '../application/library_talk_import_state.dart';
 import '../application/routine_library_controller.dart';
 import '../application/routine_notifier.dart';
 import '../application/routine_providers.dart';
-import 'guardian_home_screen.dart';
+import 'routine_start_entry.dart';
 import 'library_group_actions.dart';
 import 'routine_link_flow.dart';
 import 'routine_rename_flow.dart';
-import 'routine_translate_flow.dart';
 import 'widgets/library_arrange_exit_scope.dart';
 import 'widgets/library_entry_grid.dart';
 import 'widgets/library_parts.dart';
 import 'widgets/library_quick_menu.dart';
 import 'widgets/routine_manage_coach_mark.dart';
 import 'widgets/routine_detail_sheet.dart';
+import 'widgets/routine_sent_toast.dart';
 import 'card_export/open_card_export.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_state_body.dart';
+import 'routine_reward_edit_entry.dart';
 
 /// 하단 바 일과관리 칸: 만들어 둔 원본 일과를 바탕화면 아이콘처럼 모아 둔다 (#805, 설계 #797)
 ///
@@ -62,7 +68,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
   void _endArranging() => setState(() => _isArranging = false);
 
   @override
-  Future<void> openRoutineDetail(
+  Future<RoutineSheetAction?> openRoutineDetail(
     Routine routine, {
     bool isInGroup = false,
   }) async {
@@ -72,7 +78,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       isLibrary: true,
       isInGroup: isInGroup,
     );
-    if (!mounted) return;
+    if (!mounted) return action;
     switch (action) {
       case RoutineSheetAction.send:
         await _send(routine);
@@ -80,11 +86,14 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
         _editCards(routine);
       case RoutineSheetAction.more:
         await _openMenuSheet(routine);
+      case RoutineSheetAction.editReward:
+        await openRoutineRewardEditor(context, ref, routine);
       case RoutineSheetAction.export:
         openCardExport(context, routine);
       case RoutineSheetAction.rerun || null:
-        return;
+        break;
     }
+    return action;
   }
 
   /// 길게 누른 칸 옆 메뉴
@@ -147,8 +156,6 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
         await chooseGroupFor(routine);
       case LibraryMenuAction.copy:
         await _copy(routine);
-      case LibraryMenuAction.translate:
-        await _translate(routine);
       case LibraryMenuAction.shareToTalk:
         _shareToTalk(routine);
       case LibraryMenuAction.sendLink:
@@ -171,16 +178,28 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
   Future<void> _send(Routine routine) async {
     final l10n = context.l10n;
     if (ref.read(sentTodaySourceIdsProvider).contains(routine.id)) {
-      showElumToast(context, l10n.routineLibraryAlreadySent);
+      showElumToast(context, l10n.routineLibraryAlreadySent, state: ElumStateKind.info);
       return;
     }
+    // 첫 보내기 판정은 보내기 전에 (보낸 뒤에는 오늘 목록에 새 일과가 섞임)
+    final firstSendCelebration = ref.read(firstSendCelebrationProvider);
+    final isFirstSend = firstSendCelebration.isFirstSendBeforeSending();
     final result = await runBusy(
       () => ref.read(routineLibraryControllerProvider).sendToday(routine.id),
     );
     if (result == null || !mounted) return;
     final failure = result.failure;
     if (failure == null) {
-      showElumToast(context, l10n.routineLibrarySent(routine.displayTitle));
+      unawaited(firstSendCelebration.markSent());
+      // 첫 보내기: 축하 화면 (알림 권한 안내는 축하에서 홈으로 갈 때)
+      if (isFirstSend) {
+        unawaited(context.push(Routes.guardianRoutineSent, extra: (routineId: null)));
+        return;
+      }
+      showRoutineSentToastOn(
+        ScaffoldMessenger.maybeOf(context),
+        l10n.routineLibrarySent(routine.displayTitle, batchimOf(routine.displayTitle)),
+      );
       // 일과를 보낸 보호자에게 알림 권한 안내 (한 번만, 기다리지 않음)
       unawaited(ref.read(pushPermissionPromptProvider).maybeAsk(context));
       return;
@@ -188,7 +207,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     // 다른 기기에서 먼저 보냈다 — 실패 팝업이 아니라 안내로 충분하다
     if (failure.server?.code == ServerErrorCode.routineAlreadySentToday) {
       ref.refreshRoutines();
-      showElumToast(context, l10n.routineLibraryAlreadySent);
+      showElumToast(context, l10n.routineLibraryAlreadySent, state: ElumStateKind.info);
       return;
     }
     await showFailure(
@@ -217,14 +236,6 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       fallback: l10n.routineLibraryActionFailedFallback,
       fallbackCode: 'E-LIB-COPY',
     );
-  }
-
-  /// 다른 언어로 만들기: 언어 시트 > 새 일과 > 격자를 그 칸으로 옮기고 상세를 연다 (실패는 흐름이 팝업)
-  Future<void> _translate(Routine routine) async {
-    final created = await translateRoutineWithSheet(context, ref, routine);
-    if (created == null || !mounted) return;
-    ref.read(libraryScrollTargetRoutineIdProvider.notifier).request(created.id);
-    await openRoutineDetail(created);
   }
 
   Future<void> _rename(Routine routine) => renameRoutineWithSheet(
@@ -316,12 +327,13 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
   /// 새 일과: 크레딧 확인 > 일과 만들기 흐름 (홈 버튼과 같은 길)
   @override
   Future<void> startCreateRoutine() async {
-    final check = await runBusy(
-      () async => (blocked: await creditBlocksRoutineStart(ref)),
-    );
-    if (check == null || !mounted) return;
-    await continueRoutineStart(context, ref, check.blocked);
+    setState(() => _isStartingCreate = true);
+    await runBusy(() => startRoutineCreation(context, ref));
+    if (mounted) setState(() => _isStartingCreate = false);
   }
+
+  /// 새 일과 크레딧 확인 중인가 (바쁨 표시를 목록이 아니라 만들기 버튼에)
+  bool _isStartingCreate = false;
 
   // --- 화면 ---
 
@@ -342,7 +354,8 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     final bottomSpace = CreateRoutineFab.scrollBottomSpace.h;
 
     final Widget body = switch (async) {
-      AsyncValue(:final value?) when value.isNotEmpty => LibraryEntryGrid(
+      // 목록이 오면 한 번 떠오름 (스피너에서 툭 바뀌지 않게)
+      AsyncValue(:final value?) when value.isNotEmpty => AppReveal(child: LibraryEntryGrid(
         entries: value,
         sentIds: sentIds,
         bottomSpace: bottomSpace,
@@ -366,19 +379,22 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
         sharedPostIdBySourceRoutineId: sharedPostIdBySourceRoutineId,
         linkPostIdBySourceRoutineId: linkPostIdBySourceRoutineId,
         onScrollTargetHandled: _clearScrollTarget,
-      ),
+        shouldReserveScheduleLine: ref.watch(hasActiveRoutineScheduleProvider),
+      )),
       AsyncValue(:final value?) when value.isEmpty => LibraryEmptyState(
         bottomSpace: bottomSpace,
       ),
-      AsyncValue(:final error?) => ElumErrorView.failure(
-        error,
-        fallback: context.l10n.routineLibraryLoadFailedFallback,
-        fallbackCode: 'E-LIB',
-        onRetry: () => ref
-          ..invalidate(routineLibraryProvider)
-          ..invalidate(routineGroupsProvider),
+      AsyncValue(:final error?) => ElumStateBody(
+        child: ElumErrorView.failure(
+          error,
+          fallback: context.l10n.routineLibraryLoadFailedFallback,
+          fallbackCode: 'E-LIB',
+          onRetry: () => ref
+            ..invalidate(routineLibraryProvider)
+            ..invalidate(routineGroupsProvider),
+        ),
       ),
-      _ => const Center(child: ElumSpinner()),
+      _ => const ElumStateBody.loading(),
     };
 
     final scaffold = Scaffold(
@@ -387,6 +403,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       floatingActionButtonLocation: CreateRoutineFab.location,
       floatingActionButton: CreateRoutineFab(
         isBusy: busy,
+        isLoading: _isStartingCreate,
         isArranging: _isArranging,
         // 정리 상태에서는 가운데 버튼이 `완료`
         onTap: _isArranging ? _endArranging : onCreatePressed,
@@ -400,7 +417,16 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
             children: [
               const LibraryManageHeader(),
               SizedBox(height: space.md.h),
-              Expanded(child: body),
+              // 일과 · 묶음 동작 중이면 목록 위 가운데 스피너 (만들기 확인 중은 만들기 버튼에)
+              Expanded(
+                child: Stack(
+                  children: [
+                    Positioned.fill(child: body),
+                    if (busy && !_isStartingCreate)
+                      const Positioned.fill(child: IgnorePointer(child: Center(child: ElumSpinner()))),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

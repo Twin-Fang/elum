@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
+import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 
+import '../../credit/domain/credit_pack.dart';
 import '../domain/plan_catalog.dart';
 import '../domain/store_purchase_update.dart';
 import 'store_free_trial.dart';
@@ -75,6 +77,35 @@ class StoreBillingClient {
     return PlanCatalog(offers);
   }
 
+  /// 소모성 상품(크레딧 꾸러미) 값 불러오기: 스토어 연결 확인 > 조회 > 상품 id > 스토어 값 (못 찾은 id 는 빠짐)
+  Future<Map<String, CreditPackStorePrice>> loadConsumablePrices(Set<String> productIds) async {
+    if (!await _store.isAvailable()) throw const StoreCatalogException('unavailable');
+    final response = await _store.queryProductDetails(productIds);
+    final error = response.error;
+    if (error != null) throw StoreCatalogException('query:${error.code}');
+    final prices = <String, CreditPackStorePrice>{};
+    for (final product in response.productDetails) {
+      _productsById[product.id] = product;
+      prices[product.id] = CreditPackStorePrice(
+        label: product.price,
+        rawPrice: product.rawPrice,
+        currencyCode: product.currencyCode.isEmpty ? null : product.currencyCode,
+      );
+    }
+    if (prices.isEmpty) throw const StoreCatalogException('empty');
+    return prices;
+  }
+
+  /// 소모성 결제창 열기. Android 는 서버가 consume 하므로 앱이 자동 소비하지 않음 (결과는 [purchaseUpdates])
+  Future<bool> buyConsumable({required String productId, required String accountToken}) async {
+    final product = _productsById[productId];
+    if (product == null) throw StateError('product not loaded: $productId');
+    return _store.buyConsumable(
+      purchaseParam: PurchaseParam(productDetails: product, applicationUserName: accountToken),
+      autoConsume: false,
+    );
+  }
+
   /// 같은 상품 id 중 결제할 것 + 표시 가격 + (Android) 무료 체험
   ///
   /// Android 는 구독 하나가 요금제·혜택마다 따로 오고, 계정이 받을 수 있는 혜택만 옴 >
@@ -131,6 +162,10 @@ class StoreBillingClient {
     }
     await _store.completePurchase(purchase);
   }
+
+  /// iOS 코드 입력 시트 (App Store 프로모션 코드): 받은 상품은 [purchaseUpdates] 로 옴. Android 는 Play 코드 입력 주소를 엶 (plan_actions)
+  Future<void> presentCodeRedemptionSheet() =>
+      _store.getPlatformAddition<InAppPurchaseStoreKitPlatformAddition>().presentCodeRedemptionSheet();
 
   /// 구매 복원: 결과는 [purchaseUpdates] 로 `restored` 가 옴 (되찾을 것이 없으면 아무것도 안 옴)
   Future<void> restore() => _store.restorePurchases();

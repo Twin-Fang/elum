@@ -45,7 +45,8 @@ class AdminDashboardServiceTest {
     when(memberService.count()).thenReturn(10L);
     when(memberService.countActiveWithinDays(7)).thenReturn(4L);
     when(memberService.countSuspended()).thenReturn(1L);
-    when(memberService.countEffectivePro()).thenReturn(3L);
+    when(memberService.countAppliedPro()).thenReturn(5L);
+    when(memberService.countSubscribedPro()).thenReturn(3L);
     when(routineService.getStatusCounts()).thenReturn(new AdminRoutineStatusCounts(5, 1, 2, 2));
     when(monitoringService.getTodayStatsSummary()).thenReturn(new TodayAiStats(0, 0, 0, 0));
     when(configOverviewService.buildRows()).thenReturn(List.of());
@@ -57,19 +58,20 @@ class AdminDashboardServiceTest {
   }
 
   @Test
-  @DisplayName("요금제 분포: Pro 는 유효 Pro 수, Free 는 전체 회원에서 뺀 수")
-  void distributesPlansByEffectivePro() {
+  @DisplayName("요금제 분포: Pro 는 앱에 적용되는 Pro 수(선물·체험 포함), 구독 중 Pro 는 따로, Free 는 전체에서 적용 Pro 를 뺀 수")
+  void distributesPlansByAppliedPro() {
     AdminDashboardSummary summary = dashboardService.summary();
 
-    assertThat(summary.proMemberCount()).isEqualTo(3);
-    assertThat(summary.freeMemberCount()).isEqualTo(7);
+    assertThat(summary.proMemberCount()).isEqualTo(5);
+    assertThat(summary.subscribedProMemberCount()).isEqualTo(3);
+    assertThat(summary.freeMemberCount()).isEqualTo(5);
     assertThat(summary.memberCount()).isEqualTo(10);
   }
 
   @Test
   @DisplayName("Pro 수가 전체보다 많게 읽혀도 Free 는 음수가 되지 않는다")
   void freeCountNeverNegative() {
-    when(memberService.countEffectivePro()).thenReturn(12L);
+    when(memberService.countAppliedPro()).thenReturn(12L);
 
     assertThat(dashboardService.summary().freeMemberCount()).isZero();
   }
@@ -88,7 +90,8 @@ class AdminDashboardServiceTest {
     dashboardService.summary();
 
     verify(memberService, times(1)).count();
-    verify(memberService, times(1)).countEffectivePro();
+    verify(memberService, times(1)).countAppliedPro();
+    verify(memberService, times(1)).countSubscribedPro();
     verify(routineService, times(1)).getStatusCounts();
     verify(monitoringService, times(1)).getTodayStatsSummary();
     verify(configOverviewService, times(1)).buildRows();

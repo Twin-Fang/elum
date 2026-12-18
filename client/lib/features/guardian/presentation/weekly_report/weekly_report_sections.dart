@@ -1,173 +1,193 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/l10n/date_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/routine_progress_ring.dart';
+import '../../../../core/widgets/app_animated_fraction.dart';
+import '../../../../core/widgets/app_reveal.dart';
+import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/settings_group.dart';
-import '../../../../core/widgets/settings_tile.dart';
 import '../../domain/weekly_report.dart';
+import '../../domain/weekly_report_trend.dart';
+import 'weekly_report_day_bars.dart';
+import 'weekly_report_insight_cards.dart';
+import 'weekly_report_stat_row.dart';
+import 'weekly_report_summary_donut.dart';
+import 'weekly_report_trend_card.dart';
+import 'weekly_report_trend_section.dart';
 
-/// 주간 리포트 본문 묶음 4개: 요약(완료율·하루 링) > 한 주 기록 > 일과별 > 남은 카드
+/// 주간 리포트 본문: 완료율 도넛 > 요일별 막대 > 돌아보기 카드(있을 때) > `한 주 기록`: 숫자 > 주별 추이 > 일과별 기록 > 자주 남은 카드
 ///
 /// 사실(횟수)만 보여 준다 — 평가 문구·색으로 잘하고 못함을 가르지 않는다.
+/// 끝낸 일과가 0개인 주는 돌아보기 · 숫자 대신 [noCompletionCard] (있을 때, #1302)
 class WeeklyReportSections extends StatelessWidget {
-  const WeeklyReportSections({super.key, required this.report});
+  const WeeklyReportSections({super.key, required this.report, this.sampleTrendPoints, this.noCompletionCard});
 
   final WeeklyReport report;
 
-  /// 묶음 사이 (설정 묶음 간격 16)
-  static const _groupGap = 16.0;
+  /// 끝낸 일과 0개인 주에 숫자 칸 자리를 대신할 빈 카드. null 이면 숫자 칸 그대로
+  final Widget? noCompletionCard;
+
+  /// 견본 화면용 주별 추이 점. null 이면 지난 리포트 목록으로 그린다
+  final List<WeeklyReportTrendPoint>? sampleTrendPoints;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final cardGap = context.space.cardGap.h;
+    final sectionGap = context.space.sectionGap.h;
+    final insights = report.insights;
+    final sampleTrendPoints = this.sampleTrendPoints;
+    final noCompletionCard = report.completedRoutineCount == 0 ? this.noCompletionCard : null;
+    // 묶음이 위에서부터 차례로 떠오름 (빈 간격은 순번에서 빠짐)
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        _SummaryCard(report: report),
-        SizedBox(height: _groupGap.h),
-        SettingsGroup(
-          header: l10n.weeklyReportFactsSection,
-          children: [
-            SettingsTile(label: l10n.weeklyReportStars, valueText: l10n.weeklyReportCount(report.starsEarned), onTap: null),
-            SettingsTile(
-              label: l10n.weeklyReportRewards,
-              valueText: l10n.weeklyReportCount(report.rewardReachedCount),
-              onTap: null,
-            ),
-            SettingsTile(
-              label: l10n.weeklyReportStreak,
-              valueText: l10n.weeklyReportDays(report.longestCompletedDayStreak),
-              onTap: null,
-            ),
+      children: revealInOrder([
+        WeeklyReportSummaryDonut(report: report),
+        SizedBox(height: cardGap),
+        if (noCompletionCard != null) ...[
+          noCompletionCard,
+          SizedBox(height: cardGap),
+          WeeklyReportDayBars(days: report.days),
+        ] else ...[
+          // 가장 보고 싶은 요일별 막대를 첫 화면 안에 (#1302)
+          WeeklyReportDayBars(days: report.days),
+          if (insights != null) ...[
+            SizedBox(height: cardGap),
+            WeeklyReportInsightCards(insights: insights),
           ],
-        ),
+          SizedBox(height: sectionGap),
+          ElumSectionLabel(text: l10n.weeklyReportRecordSection),
+          WeeklyReportStatRow(report: report),
+        ],
+        if (sampleTrendPoints != null) ...[
+          SizedBox(height: cardGap),
+          WeeklyReportTrendCard(points: sampleTrendPoints, highlightedWeekStart: report.weekStart),
+        ] else
+          WeeklyReportTrendSection(report: report),
         if (report.routines.isNotEmpty) ...[
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: sectionGap),
           SettingsGroup(
             header: l10n.weeklyReportRoutinesSection,
-            children: [
-              for (final routine in report.routines)
-                SettingsTile(
-                  label: routine.title,
-                  valueText: l10n.weeklyReportRoutineValue(routine.sentCount, routine.completedCount),
-                  onTap: null,
-                ),
-            ],
+            children: [for (final routine in report.routines) _RoutineRecordRow(routine: routine)],
           ),
         ],
         if (report.remainingSteps.isNotEmpty) ...[
-          SizedBox(height: _groupGap.h),
+          SizedBox(height: sectionGap),
           SettingsGroup(
             header: l10n.weeklyReportRemainingSection,
-            footer: l10n.weeklyReportRemainingFooter,
-            children: [
-              for (final step in report.remainingSteps)
-                SettingsTile(
-                  label: l10n.weeklyReportRemainingLabel(step.routineTitle, step.stepTitle),
-                  valueText: l10n.weeklyReportTimes(step.remainingCount),
-                  onTap: null,
-                ),
-            ],
+            children: [for (final step in report.remainingSteps) _RemainingCardRow(step: step)],
           ),
         ],
-      ],
+      ]),
     );
   }
 }
 
-/// 요약 카드: 큰 숫자 하나(완료율) + 한 줄 + 월~일 링 7개 (흰 판 r20, 안쪽 20)
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.report});
+/// 일과 한 줄: 이름 · `5번 중 4번` + 아래 진행 막대 (전부 끝냄 민트 · 일부 연한 민트 · 0 회색 받침만)
+class _RoutineRecordRow extends StatelessWidget {
+  const _RoutineRecordRow({required this.routine});
 
-  final WeeklyReport report;
+  final WeeklyReportRoutine routine;
 
-  static const _padding = 20.0;
-  static const _numberToUnit = 8.0;
-  static const _numberToSummary = 8.0;
-  static const _summaryToDays = 20.0;
-  static const _weekdayToRing = 8.0;
+  static const _barHeight = 8.0;
+  static const _barRadius = 4.0;
+  static const _titleToBar = 8.0;
+  static const _padLeft = AppSpacing.standardCardInset;
+  static const _padRight = 16.0;
+  static const _padVertical = 12.0;
+  static const _titleToValue = 12.0;
+
+  /// 일부 끝낸 막대 민트 투명도
+  static const _partialAlpha = 0.55;
+
+  Color _barColorOf(AppColors colors, double ratio) =>
+      ratio >= 1 ? colors.routineRingProgress : colors.routineRingProgress.withValues(alpha: _partialAlpha);
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final l10n = context.l10n;
-    final muted = colors.settingsGroupLabel;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.settingsGroupBg,
-        borderRadius: BorderRadius.circular(context.space.cardRadius.r),
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(_padding.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text(
-                  l10n.weeklyReportPercent(report.completionPercent),
-                  style: context.typo.creditNumber.copyWith(color: colors.textPrimary),
+    final ratio = routine.sentCount == 0 ? 0.0 : (routine.completedCount / routine.sentCount).clamp(0.0, 1.0);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(_padLeft.w, _padVertical.h, _padRight.w, _padVertical.h),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  routine.title,
+                  style: context.typo.settingsTileLabel.copyWith(color: colors.settingsCardLabel),
                 ),
-                SizedBox(width: _numberToUnit.w),
-                Flexible(
-                  child: Text(l10n.weeklyReportCompletionLabel, style: context.typo.creditUnit.copyWith(color: muted)),
-                ),
-              ],
-            ),
-            SizedBox(height: _numberToSummary.h),
-            Text(
-              l10n.weeklyReportCompletionSummary(report.sentRoutineCount, report.completedRoutineCount),
-              style: context.typo.creditBody.copyWith(color: colors.settingsCardLabel),
-            ),
-            SizedBox(height: _summaryToDays.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                for (final day in report.days)
-                  Column(
-                    children: [
-                      Text(l10n.weekdayShortOf(day.date), style: context.typo.creditCaption.copyWith(color: muted)),
-                      SizedBox(height: _weekdayToRing.h),
-                      _DayMark(day: day),
-                    ],
+              ),
+              SizedBox(width: _titleToValue.w),
+              Text(
+                context.l10n.weeklyReportRoutineRatio(routine.sentCount, routine.completedCount),
+                style: context.typo.creditBody.copyWith(color: colors.textSecondary),
+              ),
+            ],
+          ),
+          SizedBox(height: _titleToBar.h),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(_barRadius.r),
+            child: SizedBox(
+              height: _barHeight.h,
+              child: Stack(
+                children: [
+                  Positioned.fill(child: ColoredBox(color: colors.routineTileBg)),
+                  // 왼쪽에서 차오름
+                  AppAnimatedFraction(
+                    value: ratio,
+                    builder: (context, fraction) => FractionallySizedBox(
+                      widthFactor: fraction,
+                      heightFactor: 1,
+                      child: ColoredBox(color: _barColorOf(colors, ratio)),
+                    ),
                   ),
-              ],
+                ],
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// 하루 표시: 보낸 일과가 있으면 진행 링(마친 비율), 없으면 `-` (링과 같은 자리)
-class _DayMark extends StatelessWidget {
-  const _DayMark({required this.day});
+/// 남은 카드 한 줄: 카드 이름 · `3번`
+class _RemainingCardRow extends StatelessWidget {
+  const _RemainingCardRow({required this.step});
 
-  final WeeklyReportDay day;
+  final WeeklyReportRemainingStep step;
 
-  /// 진행 링 지름 (RoutineProgressRing 40)
-  static const _ringSize = 40.0;
+  static const _padLeft = AppSpacing.standardCardInset;
+  static const _padRight = 16.0;
+  static const _padVertical = 12.0;
+  static const _titleToValue = 12.0;
 
   @override
   Widget build(BuildContext context) {
-    if (day.sentCount == 0) {
-      return SizedBox(
-        width: _ringSize.w,
-        height: _ringSize.w,
-        child: Center(
-          child: Text(
-            context.l10n.weeklyReportDayNone,
-            style: context.typo.creditCaption.copyWith(color: context.colors.settingsGroupLabel),
+    final colors = context.colors;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(_padLeft.w, _padVertical.h, _padRight.w, _padVertical.h),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              step.stepTitle,
+              style: context.typo.settingsTileLabel.copyWith(color: colors.settingsCardLabel),
+            ),
           ),
-        ),
-      );
-    }
-    return RoutineProgressRing(progress: day.completionRatio);
+          SizedBox(width: _titleToValue.w),
+          Text(
+            context.l10n.weeklyReportTimes(step.remainingCount),
+            style: context.typo.creditBody.copyWith(color: colors.textSecondary),
+          ),
+        ],
+      ),
+    );
   }
 }

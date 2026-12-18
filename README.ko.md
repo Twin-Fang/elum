@@ -87,11 +87,11 @@
 
 ## 지원 언어
 
-지금은 한국어를 지원해요. 영어, 중국어, 일본어를 준비하고 있어요.
+한국어, 영어, 일본어, 중국어, 스페인어를 지원해요.
 
 ## 도움말과 약관
 
-[도움말](https://twin-fang.github.io/elum/) · [개인정보처리방침](https://twin-fang.github.io/elum/privacy.html) · [계정·데이터 삭제 안내](https://twin-fang.github.io/elum/delete.html)
+[도움말](https://elum.suhsaechan.kr/) · [개인정보처리방침](https://elum.suhsaechan.kr/privacy.html) · [계정·데이터 삭제 안내](https://elum.suhsaechan.kr/delete.html)
 
 ## 만든 사람들
 
@@ -106,3 +106,5 @@
 ## 저작권
 
 © 2026 팀 룸룸(LUMLUM). 모든 권리 보유. 자세한 내용은 [LICENSE](./LICENSE)를 참고해 주세요.
+
+이 저장소는 열람용으로 공개되어 있어 외부 기여(PR)는 받지 않아요. 제안이나 문의는 chan4760@naver.com 으로 보내 주세요.

@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../logger/app_logger.dart';
 import '../storage/local_storage.dart';
 import 'app_status_repository.dart';
 
@@ -23,7 +23,7 @@ final isServerStoreSellingOpenProvider = Provider<bool>((ref) {
 void cacheServerStoreSelling(bool? isOpenFromServer, {required LocalStorage storage}) {
   if (isOpenFromServer == null) return;
   if (storage.isCachedStoreSellingOpen == isOpenFromServer) return;
-  void warn(Object error) => debugPrint('[store selling] cache failed — this run only: $error');
+  void warn(Object error) => AppLogger.error('Pro 판매 여부 저장 (이번 실행만 적용)', error);
   // 동기 예외·실패한 Future 둘 다 잡음
   try {
     unawaited(storage.setCachedStoreSellingOpen(isOpenFromServer).catchError(warn));

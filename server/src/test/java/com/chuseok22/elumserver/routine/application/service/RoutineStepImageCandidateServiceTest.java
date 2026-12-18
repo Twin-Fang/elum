@@ -112,7 +112,7 @@ class RoutineStepImageCandidateServiceTest {
   }
 
   @Test
-  @DisplayName("후보가 없으면 받기는 404 ROUTINE_STEP_IMAGE_CANDIDATE_NOT_FOUND, 있으면 그 열쇠를 읽는다")
+  @DisplayName("후보가 없으면 받기는 404 ROUTINE_STEP_IMAGE_CANDIDATE_NOT_FOUND, 있으면 그 열쇠를 읽고 열쇠도 함께 준다")
   void read_noCandidate_notFound() {
     assertThatThrownBy(() -> service.readCandidate(GUARDIAN, "routine-1", "step-1"))
       .hasFieldOrPropertyWithValue("errorCode", ErrorCode.ROUTINE_STEP_IMAGE_CANDIDATE_NOT_FOUND);
@@ -120,7 +120,10 @@ class RoutineStepImageCandidateServiceTest {
     step().setImageCandidatePath(CANDIDATE_KEY);
     RoutineImageStorage.ImageContent content = new RoutineImageStorage.ImageContent(new byte[]{1}, "image/png");
     when(routineImageStorage.read(CANDIDATE_KEY)).thenReturn(content);
-    assertThat(service.readCandidate(GUARDIAN, "routine-1", "step-1")).isSameAs(content);
+    RoutineStepImageCandidateService.CandidateImage candidate = service.readCandidate(GUARDIAN, "routine-1", "step-1");
+    assertThat(candidate.content()).isSameAs(content);
+    // 그리기 응답을 놓친 앱이 이 열쇠로 바꾸기를 부름 (#1553)
+    assertThat(candidate.candidateImagePath()).isEqualTo(CANDIDATE_KEY);
   }
 
   private RoutineStep step() {

@@ -7,6 +7,7 @@ import '../../../core/theme/theme_context_ext.dart';
 
 import '../data/ad_banner_loader.dart' show LoadedBanner;
 import '../data/ad_strip_loader.dart';
+import '../application/ad_banner_timing.dart';
 import '../application/ad_gate.dart';
 import '../../../core/config/ad_ids.dart';
 
@@ -27,9 +28,6 @@ class AdBottomStripSlot extends ConsumerStatefulWidget {
 }
 
 class _AdBottomStripSlotState extends ConsumerState<AdBottomStripSlot> {
-  // 테마 전환 애니메이션 중간 색마다 다시 요청하지 않게 기다리는 시간
-  static const _colorSettleDelay = Duration(milliseconds: 500);
-  static const _retryDelays = [Duration(seconds: 30), Duration(seconds: 60)];
 
   LoadedBanner? _banner;
   Timer? _retry;
@@ -68,7 +66,7 @@ class _AdBottomStripSlotState extends ConsumerState<AdBottomStripSlot> {
 
     // 색 전환 (라이트·다크): 테마 전환 애니메이션이 끝나 색이 멈춘 뒤 한 번만 다시 로드
     _colorReloadTimer?.cancel();
-    _colorReloadTimer = Timer(_colorSettleDelay, _reloadWithLatestColors);
+    _colorReloadTimer = Timer(AdBannerTiming.colorSettleDelay, _reloadWithLatestColors);
   }
 
   void _reloadWithLatestColors() {
@@ -107,8 +105,8 @@ class _AdBottomStripSlotState extends ConsumerState<AdBottomStripSlot> {
       setState(() => _banner = result);
       return;
     }
-    if (_attempt < _retryDelays.length) {
-      _retry = Timer(_retryDelays[_attempt++], _load);
+    if (_attempt < AdBannerTiming.retryDelays.length) {
+      _retry = Timer(AdBannerTiming.retryDelays[_attempt++], _load);
     }
   }
 

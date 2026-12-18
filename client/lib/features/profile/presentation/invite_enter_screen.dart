@@ -4,17 +4,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/batchim.dart';
+import '../../../core/l10n/elumi_care_path.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
-import '../../../core/text/keep_words.dart';
-import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../link/domain/link_code.dart';
 import '../../link/presentation/widgets/code_entry_field.dart';
+import '../../onboarding/application/onboarding_exit_route.dart';
 import '../application/invite_inbox.dart';
 import '../application/profile_session.dart';
 import '../application/invite_enter_controller.dart';
@@ -120,7 +120,10 @@ class _InviteError {
 /// - 링크는 맞는데 코드를 못 쓰는 모양이면 빈 입력으로 열고 `E-INV-LINK` 로 안내한다.
 /// - 이 화면이 이미 열려 있을 때 새 링크가 오면 우편함을 듣고 있다가 바로 채운다. 보내는 중이면 그 요청이 끝난 뒤.
 class InviteEnterScreen extends ConsumerStatefulWidget {
-  const InviteEnterScreen({super.key});
+  const InviteEnterScreen({super.key, this.isOpenedFromSettings = false});
+
+  /// 설정(함께하는 사람)에서 연 화면인가 > 설정 계열 머리(가운데 제목, 뒤로가기 y67). 경로 쿼리가 정한다
+  final bool isOpenedFromSettings;
 
   @override
   ConsumerState<InviteEnterScreen> createState() => _InviteEnterScreenState();
@@ -141,6 +144,8 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
 
   /// 프로그램이 칸을 채우는 중. 사용자가 친 것으로 보고 자동 제출하지 않게 한다.
   bool _filling = false;
+
+  bool get _isOpenedFromSettings => widget.isOpenedFromSettings;
 
   /// 머리(뒤로가기 아래 ~ 여섯 칸 위) 영역 높이. 뒤로가기 하단 119 + 220 = 여섯 칸 상단 339 (Figma 1532:7114).
   static const _headerRegionHeight = 220.0;
@@ -269,7 +274,10 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
     final joined = context.l10n.inviteJoined(name, batchimOf(name));
     // 화면을 옮기기 전에 잡아 둔다 — 옮긴 뒤에는 이 화면의 context 가 없다.
     final messenger = ScaffoldMessenger.maybeOf(context);
-    context.go(Routes.guardian);
+    // 합류한 이룸이에 기기가 이미 붙어 있으면 연결 단계 건너뜀 > 알림 켜기 안내 > 홈
+    final nextRoute = await ref.read(onboardingExitRouteProvider).resolveAfterProfileReady();
+    if (!mounted) return;
+    context.go(nextRoute);
     showElumToastOn(messenger, joined);
   }
 
@@ -347,33 +355,24 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final space = context.space;
-    final colors = context.colors;
-
+    // 함께하는 보호자 휴대폰에서 코드를 찾는 길
+    final guidePath = elumiCarePath(context.l10n, context.l10n.guardianSettingsPeople);
     return ElumScaffold(
       onBack: context.popOrHome,
       isBackEnabled: !_sending,
+      title: _isOpenedFromSettings ? context.l10n.inviteEnterSettingsTitle : null,
       // 여섯 칸을 다 채워야 켜진다. 보내는 중에는 다시 누를 수 없다 (첫 요청이 합류시키면 두 번째는 409).
       bottomButton: ElumButton(
         label: context.l10n.inviteEnterStartButton,
         onPressed: _canSubmit ? _submit : null,
+        // 여섯 칸을 다 채우기 전에 누름: 칸으로 커서 (링크로 받은 코드는 고칠 수 없어 그대로)
+        onPressedWhileDisabled: _sending || _locked || _fromLink ? null : _openKeyboard,
       ),
       // 링크로 받은 코드를 거두고 직접 입력으로 바꾸는 길
       belowButton: _fromLink
-          ? Center(
-              child: AppPressable(
-                onTap: _sending ? null : _useManualInput,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: space.xs.h),
-                  child: Text(
-                    context.l10n.inviteEnterManualLink,
-                    style: context.typo.linkLater.copyWith(
-                      color: colors.linkLaterLabel,
-                      decoration: TextDecoration.underline,
-                    ),
-                  ),
-                ),
-              ),
+          ? ElumSecondaryButton(
+              label: context.l10n.inviteEnterManualLink,
+              onTap: _sending ? null : _useManualInput,
             )
           : null,
       child: SingleChildScrollView(
@@ -381,22 +380,19 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // 머리 영역 높이를 못 박아 여섯 칸이 시안 자리(y=339)에 온다 (연결 암호 넣기와 같다)
-            SizedBox(
-              height: _headerRegionHeight.h,
+            // 큰 글자에서 안내가 길어지면 늘어남 (기본 크기 자리는 그대로)
+            ConstrainedBox(
+              constraints: BoxConstraints(minHeight: _headerRegionHeight.h),
               child: ElumHeader(
                 title: context.l10n.inviteEnterTitle,
+                titleY: _isOpenedFromSettings ? ElumScaffold.subPageTitleY : null,
                 // 오류 문구는 에러 코드를 그대로 두려고 어절 줄바꿈을 거치지 않는다
                 description:
                     _error?.message(context.l10n) ??
-                    (_fromLink
-                        ? keepWords(
-                            context.l10n.inviteEnterDescriptionFromLink,
-                            locale: context.appLocale,
-                          )
-                        : context.l10n.inviteEnterDescriptionManual),
-                // 코드를 찾는 길(`설정 → 함께하는 사람`)에 밑줄 (Figma 1532:7114)
+                    (_fromLink ? null : context.l10n.inviteEnterDescriptionManual(guidePath)),
+                // 코드를 찾는 길에 밑줄 (Figma 1532:7114)
                 underlinedInDescription: _error == null && !_fromLink
-                    ? context.l10n.inviteEnterDescriptionPath
+                    ? guidePath
                     : null,
               ),
             ),

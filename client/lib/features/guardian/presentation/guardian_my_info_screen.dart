@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/assets/app_assets.dart';
@@ -9,35 +8,31 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_fade_slide_in.dart';
-import '../../../core/widgets/app_pressable.dart';
+import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../../member/application/member_providers.dart';
 import '../../member/application/plan_access.dart';
-import '../../notification/application/unread_summary_provider.dart';
 import 'widgets/ai_credit_card.dart';
 import 'widgets/my_info_elumi_group.dart';
 import 'widgets/my_info_nickname_card.dart';
+import 'widgets/my_plan_card.dart';
 import '../../subscription/domain/plan_benefit.dart';
+import '../../../core/widgets/elum_circle_icon_button.dart';
+import '../../../core/widgets/character_badge.dart';
 
-/// 하단 바 내정보 칸의 첫 화면 (시안 1736:8780): AI 크레딧 > 닉네임 > 이룸이 > 바로가기
+/// 하단 바 내정보 칸의 첫 화면 (시안 1736:8780): 내 요금제 > AI 크레딧 > 닉네임 > 이룸이 > 바로가기
 ///
 /// 카드 묶음이 위에서부터 차례로 올라오며 나타남 (탭을 처음 열 때 한 번).
 /// 회원 정보를 못 받으면 이룸이 카드만 빠지고 나머지는 그대로 뜸 (화면이 회원 정보에 막히지 않게)
 class GuardianMyInfoScreen extends ConsumerWidget {
   const GuardianMyInfoScreen({super.key});
 
-  /// 카드 묶음 사이 간격 (시안 gap 16)
-  static const _groupGap = 16.0;
-
   /// 시안 실측: 제목 줄 왼쪽 24 · 카드 좌우 16 · 제목 줄 > 첫 카드 20
   static const _cardsH = 16.0;
   static const _titleToCards = 20.0;
 
   /// 설정 톱니 그림 24 · 누름 영역 44
-  static const _gearIconSize = 24.0;
-  static const _gearTapSize = 44.0;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,13 +47,15 @@ class GuardianMyInfoScreen extends ConsumerWidget {
 
     // 위에서부터 차례로 나타날 묶음 (크레딧이 꺼져 있으면 자리도 간격도 없음 > 카드가 아래 간격을 가짐)
     final sections = <Widget>[
+      const MyPlanCard(),
+      SizedBox(height: context.space.cardGap.h),
       const AiCreditCard(),
       MyInfoNicknameCard(account: account),
       if (profiles != null && profiles.isNotEmpty) ...[
-        SizedBox(height: _groupGap.h),
+        SizedBox(height: context.space.cardGap.h),
         MyInfoElumiGroup(profiles: profiles),
       ],
-      SizedBox(height: _groupGap.h),
+      SizedBox(height: context.space.cardGap.h),
       _buildShortcuts(context, ref),
     ];
 
@@ -96,14 +93,14 @@ class GuardianMyInfoScreen extends ConsumerWidget {
         if (section is SizedBox)
           section
         else
-          AppFadeSlideIn(
+          AppReveal(
             delay: AppMotion.sectionStagger * order++,
             child: section,
           ),
     ];
   }
 
-  /// 제목 줄: 제목 | 설정 톱니 (톱니 누름 영역이 오른쪽 여백을 겸함)
+  /// 제목 줄: 제목 | 설정 톱니
   Widget _buildTitleRow(BuildContext context) {
     final space = context.space;
     final colors = context.colors;
@@ -111,48 +108,37 @@ class GuardianMyInfoScreen extends ConsumerWidget {
       padding: EdgeInsets.fromLTRB(
         space.screenH.w,
         space.sm.h,
-        space.screenH.w - (_gearTapSize - _gearIconSize) / 2,
+        space.screenH.w,
         0,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              context.l10n.guardianTabMe,
-              style: context.typo.libraryTitle.copyWith(
-                color: colors.textPrimary,
-              ),
-            ),
-          ),
-          AppPressable(
-            onTap: () => context.push(Routes.guardianSettings),
-            scaleDown: AppPressable.scaleIcon,
-            semanticLabel: context.l10n.guardianSettingsTitle,
-            child: SizedBox(
-              width: _gearTapSize.w,
-              height: _gearTapSize.w,
-              child: Center(
-                child: SvgPicture.asset(
-                  AppAssets.iconSettings,
-                  width: _gearIconSize.w,
-                  height: _gearIconSize.w,
-                  colorFilter: ColorFilter.mode(
-                    colors.myInfoMetaText,
-                    BlendMode.srcIn,
-                  ),
-                  excludeFromSemantics: true,
+      // 다른 탭 제목 줄(오른쪽 캐릭터 배지 높이)과 같은 높이 > 제목이 같은 자리
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: CharacterBadge.size.w),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                context.l10n.guardianTabMe,
+                style: context.typo.libraryTitle.copyWith(
+                  color: colors.textPrimary,
                 ),
               ),
             ),
-          ),
-        ],
+            ElumCircleIconButton(
+              iconAsset: AppAssets.iconSettings,
+              semanticLabel: context.l10n.guardianSettingsTitle,
+              onTap: () => context.push(Routes.guardianSettings),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  /// 바로가기 5~6줄: (주간 리포트) · 함께하는 사람 · 임시저장 · 내가 쓴 글 · 공지사항 · 숨긴 보호자
+  /// 내 기록 바로가기 3~4줄: (주간 리포트) · 임시저장 · 내가 쓴 글 · 숨긴 보호자 (모든 줄 3D 그림, #1463)
   ///
   /// 주간 리포트는 Pro 만. Free 는 판매 중이고 Pro 가 주간 리포트를 줄 때만 줄이 보이고 들어가면 Pro 미리 보기 (아니면 줄 자체가 없다)
+  /// 함께하는 사람은 이룸이 정보로 옮김, 공지사항은 종 아이콘 알림 화면의 공지 탭 하나로 (#1463)
   Widget _buildShortcuts(BuildContext context, WidgetRef ref) {
     final access = ref.watch(planAccessProvider);
     final shouldShowWeeklyReport = access.shouldShowEntryFor(PlanBenefit.weeklyReport);
@@ -160,43 +146,27 @@ class GuardianMyInfoScreen extends ConsumerWidget {
       children: [
         if (shouldShowWeeklyReport)
           SettingsTile(
-            isInCard: true,
             label: context.l10n.weeklyReportTitle,
+            leadingIllustrationAsset: AppAssets.featureIconWeeklyReport,
             shouldShowProBadge: access.shouldShowTeaserFor(PlanBenefit.weeklyReport),
             onTap: () => context.push(Routes.guardianWeeklyReport),
           ),
         SettingsTile(
-          isInCard: true,
-          label: context.l10n.guardianSettingsPeople,
-          onTap: () => context.push(Routes.guardianPeople),
-        ),
-        SettingsTile(
-          isInCard: true,
           label: context.l10n.guardianSettingsDrafts,
+          leadingIllustrationAsset: AppAssets.featureIconDraft,
           onTap: () => context.push(Routes.guardianDrafts),
         ),
         SettingsTile(
-          isInCard: true,
           label: context.l10n.talkMyPostsTitle,
+          leadingIllustrationAsset: AppAssets.featureIconFeedback,
           onTap: () => context.push(Routes.guardianTalkMine),
         ),
         SettingsTile(
-          isInCard: true,
-          label: context.l10n.notificationTabNotices,
-          onTap: () => _openNotices(context, ref),
-        ),
-        SettingsTile(
-          isInCard: true,
           label: context.l10n.talkBlockedGuardiansTitle,
+          leadingIllustrationAsset: AppAssets.featureIconHidden,
           onTap: () => context.push(Routes.guardianTalkBlocks),
         ),
       ],
     );
   }
-}
-
-/// 공지사항 탭 열기 > 돌아오면 종 아이콘 점 다시 받기 (본 공지 기록이 바뀌었을 수 있음)
-Future<void> _openNotices(BuildContext context, WidgetRef ref) async {
-  await context.push(Routes.guardianNotices);
-  await ref.read(unreadSummaryProvider.notifier).refresh();
 }

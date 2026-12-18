@@ -17,6 +17,7 @@ class ElumPullToRefresh extends StatelessWidget {
     required this.failureMessage,
     required this.failureCode,
     required this.child,
+    this.onFailure,
   });
 
   /// 내용이 짧거나 0건이어도 당겨지는 스크롤 (끝 튕김은 기기 기본값)
@@ -38,6 +39,9 @@ class ElumPullToRefresh extends StatelessWidget {
 
   final Widget child;
 
+  /// 실패 알림을 직접 띄울 때 (이룸이 화면: 붉은 팝업 대신 중립 안내). null 이면 실패 팝업
+  final void Function(Object error)? onFailure;
+
   Future<void> _refreshOrShowFailure(BuildContext context) async {
     try {
       await onRefresh();
@@ -46,6 +50,11 @@ class ElumPullToRefresh extends StatelessWidget {
       // 볼 수 없는 이룸이: 헤더 인터셉터가 선택을 풀고 다시 받음 > 팝업 없이 새 목록을 기다림
       if (AppFailure.of(error).server?.code ==
           ServerErrorCode.profileAccessDenied) {
+        return;
+      }
+      final onFailure = this.onFailure;
+      if (onFailure != null) {
+        onFailure(error);
         return;
       }
       // 스피너가 팝업을 기다리지 않게 await 하지 않음

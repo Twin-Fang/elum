@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/lock_screen/lock_screen_bridge.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/device/device_name_reader.dart';
 import '../../../core/logger/app_logger.dart';
@@ -12,7 +13,6 @@ import '../../../core/storage/local_storage.dart';
 import '../../../core/storage/token_store.dart';
 import '../../../core/storage/card_image_disk_cache.dart';
 import '../../../shared/models/image_style.dart';
-import '../../auth/data/auth_repository.dart';
 import '../domain/link_status.dart';
 import '../../../core/storage/account_wipe.dart';
 import '../../../app/dio_provider.dart';
@@ -218,12 +218,14 @@ class DeviceLinkRepository {
   /// 지우는 것 — 토큰, 이룸이 정보(이름·캐릭터·그림 방식), 일과 캐시, 체크 기록. **남기는 것 — `이룸이 휴대폰`
   /// 표식**이다. 이 휴대폰은 스스로 나간 것이 아니라 밖에서 끊겼으므로, 다시 켜도 연결 화면에서 `연결이
   /// 끊어졌어요`를 말하고 같은 이룸이에게 다시 붙을 수 있어야 한다. 연결 화면의 뒤로가기는 로그인으로
-  /// 간다. 로그인하면 표식이 내려간다([AuthRepository]).
+  /// 간다. 로그인하면 표식이 내려간다(`AuthRepository`).
   ///
   /// 스스로 로그아웃·탈퇴한 경우는 여기가 아니다 — [disconnectThisPhone] 이 표식까지 전부 지운다.
   ///
   /// [lost] 가 true 면 `연결이 끊어졌어요`를 다음 연결 화면에서 말한다. 스스로 끊은 것은 false 다.
   Future<void> releaseThisPhone({required bool lost}) async {
+    // 끊긴 이룸이의 일과가 잠금화면에 남지 않게
+    await clearLockScreenForSignOut();
     await _tokens.clear();
     await _storage.clearChildProfile();
     await _storage.setElumiLinkLost(lost);

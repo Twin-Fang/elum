@@ -51,9 +51,9 @@ class _GuardianEditSheetState extends State<_GuardianEditSheet> {
   /// 서버가 막는 길이 (넘기면 400 이라 입력에서 미리 막음)
   static const _maxNameLength = 20;
 
-  /// 시안 1532:6877 실측: 입력칸 > 구분 칩 24 · 칩 > 저장 40 (제목 · 설명 · 머리 > 본문은 [ElumSheetFrame])
+  /// 시안 1532:6877 실측: 입력칸 > 구분 칩 24 · 칩 > 저장은 시트 간격 표준 (제목 · 설명 · 머리 > 본문은 [ElumSheetFrame])
   static const _fieldToChipsGap = 24.0;
-  static const _chipsToButtonGap = 40.0;
+  static const _chipsToButtonGap = ElumSheetFrame.bodyToButton;
 
   late final _nameController = TextEditingController(text: widget.me.displayName ?? '');
   late GuardianKind _selectedKind = widget.me.kind;
@@ -129,7 +129,6 @@ class _KindChip extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onTap;
 
-  static const _minHeight = 42.0;
   static const _padH = 24.0;
   static const _borderWidth = 1.0;
 
@@ -148,7 +147,7 @@ class _KindChip extends StatelessWidget {
       child: AppPressable(
         onTap: onTap,
         child: Container(
-          constraints: BoxConstraints(minHeight: _minHeight.h),
+          constraints: BoxConstraints(minHeight: context.space.inlineButtonH.h),
           // 테두리는 칩 크기 안쪽이라 고른 칩만 두께만큼 여백을 덜어 두 칩의 크기를 맞춤
           padding: EdgeInsets.symmetric(
             horizontal: (isSelected ? _padH - _borderWidth : _padH).w,
@@ -156,7 +155,7 @@ class _KindChip extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected ? selectedBackground : colors.surface,
-            borderRadius: BorderRadius.circular(_minHeight.r),
+            borderRadius: BorderRadius.circular(context.space.pillRadius),
             border: isSelected ? Border.all(color: selectedBorder, width: _borderWidth) : null,
           ),
           child: Text(

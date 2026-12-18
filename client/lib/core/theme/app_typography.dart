@@ -59,6 +59,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     required this.talkPostTitle,
     required this.talkPostNote,
     required this.talkMeta,
+    required this.talkStatLabel,
     required this.talkCategoryLabel,
     required this.floatingPillLabel,
     required this.talkDetailTitle,
@@ -122,6 +123,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     required this.creditHistoryDate,
     required this.creditHistoryRowTitle,
     required this.creditHistoryRowDetail,
+    required this.creditHistoryRowReason,
     required this.notificationRowText,
     required this.notificationRowTime,
     required this.notificationBannerButton,
@@ -150,7 +152,6 @@ class AppTypography extends ThemeExtension<AppTypography> {
     required this.printCardDescription,
     required this.printCardNumber,
     required this.printFooter,
-    required this.printWatermark,
     required this.proPlanBadgeLabel,
     required this.proPlanHeadline,
     required this.proPlanSubline,
@@ -359,7 +360,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
   /// 일과관리 칸 이름 (Pretendard 400/12, 줄 높이 12 — 두 줄 24, 시안 1664:6876)
   final TextStyle libraryTileLabel;
 
-  /// 섹션 제목 `이번 주에 많이 가져간 일과에요` (Pretendard 600/16, 시안 1783:6663)
+  /// 섹션 제목 `이번 주에 많이 가져간 일과예요` (Pretendard 600/16, 시안 1783:6663)
   final TextStyle talkSectionTitle;
 
   /// 인기 카드 제목, 두 줄 (Pretendard 500/14 · 줄 높이 1.2, 시안 1783:6671)
@@ -373,6 +374,9 @@ class AppTypography extends ThemeExtension<AppTypography> {
 
   /// 시간·숫자·작성자 (Pretendard 400/12, 시안 1783:6725)
   final TextStyle talkMeta;
+
+  /// 피드 카드 숫자 줄 `도움돼요 2 · 댓글 1 · 2명 가져감` (Pretendard 500/13). 시안 12 숫자만으로는 뜻을 몰라 글자를 붙이고 키움 (#1301)
+  final TextStyle talkStatLabel;
 
   /// 최신 글 카드 분류 칩 (Pretendard 500/12, 시안 1783:6727)
   final TextStyle talkCategoryLabel;
@@ -539,7 +543,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
   /// promptBody(16/w500)와 굵기가 달라 별개 토큰이다.
   final TextStyle promptPlaceholder;
 
-  /// 일과 입력 하단 안내 "아이의 정보를 안전하게 보호해요" (12/w500 Pretendard, style_H3KJNZ).
+  /// 일과 입력칸 아래 개인정보 안내 (14/w500 Pretendard). 시안(style_H3KJNZ) 12는 50대 보호자에게 작아 14 (#1297).
   /// caption(12/w400 TmoneyRoundWind)과 폰트·굵기가 달라 별개 토큰이다.
   final TextStyle promptCaption;
 
@@ -588,6 +592,9 @@ class AppTypography extends ThemeExtension<AppTypography> {
 
   /// 크레딧 사용 내역 줄의 부제 `카드 그림 4장・오전 11:23` (13/w400).
   final TextStyle creditHistoryRowDetail;
+
+  /// 크레딧 사용 내역 줄의 이유 한 줄 `안 쓴 주간 크레딧은 넘어가지 않아요` (13/w500, 큰 글자에서 꺾여도 줄 간격 유지).
+  final TextStyle creditHistoryRowReason;
 
   /// 알림 줄 문장 (14/w400 Pretendard, 두 줄일 때 줄 높이 1.2 — 시안 1724:8346).
   final TextStyle notificationRowText;
@@ -688,9 +695,6 @@ class AppTypography extends ThemeExtension<AppTypography> {
 
   /// 인쇄 지면 아래 띠 (이룸 로고 옆 문구 · 그림 출처) (12/w500 Pretendard)
   final TextStyle printFooter;
-
-  /// Free 인쇄물 바탕 워터마크 글자 (20/w700 Pretendard)
-  final TextStyle printWatermark;
 
   // --- Pro 요금제 화면 · PRO 배지 · Pro 미리보기 (#1189, 디자이너 시안 전 임시 값) ---
 
@@ -1054,6 +1058,12 @@ class AppTypography extends ThemeExtension<AppTypography> {
       fontWeight: FontWeight.w400,
       height: 1.0,
     ),
+    talkStatLabel: TextStyle(
+      fontFamily: promptFontFamily,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      height: 1.2,
+    ),
     talkCategoryLabel: TextStyle(
       fontFamily: promptFontFamily,
       fontSize: 12,
@@ -1358,9 +1368,9 @@ class AppTypography extends ThemeExtension<AppTypography> {
     ),
     promptCaption: TextStyle(
       fontFamily: promptFontFamily,
-      fontSize: 12,
+      fontSize: 14,
       fontWeight: FontWeight.w500,
-      height: 1.1,
+      height: 1.3,
     ),
     contactSheetTitle: TextStyle(
       fontFamily: promptFontFamily,
@@ -1421,6 +1431,12 @@ class AppTypography extends ThemeExtension<AppTypography> {
       fontSize: 13,
       fontWeight: FontWeight.w400,
       height: 1.0,
+    ),
+    creditHistoryRowReason: TextStyle(
+      fontFamily: promptFontFamily,
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      height: 1.3,
     ),
     notificationRowText: TextStyle(
       fontFamily: promptFontFamily,
@@ -1637,13 +1653,6 @@ class AppTypography extends ThemeExtension<AppTypography> {
       height: 1.2,
       letterSpacing: 0,
     ),
-    printWatermark: TextStyle(
-      fontFamily: promptFontFamily,
-      fontSize: 20,
-      fontWeight: FontWeight.w700,
-      height: 1.0,
-      letterSpacing: 0,
-    ),
     proPlanBadgeLabel: TextStyle(
       fontFamily: fontFamily,
       fontSize: 12,
@@ -1816,6 +1825,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     TextStyle? talkPostTitle,
     TextStyle? talkPostNote,
     TextStyle? talkMeta,
+    TextStyle? talkStatLabel,
     TextStyle? talkCategoryLabel,
     TextStyle? floatingPillLabel,
     TextStyle? talkDetailTitle,
@@ -1879,6 +1889,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     TextStyle? creditHistoryDate,
     TextStyle? creditHistoryRowTitle,
     TextStyle? creditHistoryRowDetail,
+    TextStyle? creditHistoryRowReason,
     TextStyle? notificationRowText,
     TextStyle? notificationRowTime,
     TextStyle? notificationBannerButton,
@@ -1907,7 +1918,6 @@ class AppTypography extends ThemeExtension<AppTypography> {
     TextStyle? printCardDescription,
     TextStyle? printCardNumber,
     TextStyle? printFooter,
-    TextStyle? printWatermark,
     TextStyle? proPlanBadgeLabel,
     TextStyle? proPlanHeadline,
     TextStyle? proPlanSubline,
@@ -1978,6 +1988,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
       talkPostTitle: talkPostTitle ?? this.talkPostTitle,
       talkPostNote: talkPostNote ?? this.talkPostNote,
       talkMeta: talkMeta ?? this.talkMeta,
+      talkStatLabel: talkStatLabel ?? this.talkStatLabel,
       talkCategoryLabel: talkCategoryLabel ?? this.talkCategoryLabel,
       floatingPillLabel: floatingPillLabel ?? this.floatingPillLabel,
       talkDetailTitle: talkDetailTitle ?? this.talkDetailTitle,
@@ -2041,6 +2052,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
       creditHistoryDate: creditHistoryDate ?? this.creditHistoryDate,
       creditHistoryRowTitle: creditHistoryRowTitle ?? this.creditHistoryRowTitle,
       creditHistoryRowDetail: creditHistoryRowDetail ?? this.creditHistoryRowDetail,
+      creditHistoryRowReason: creditHistoryRowReason ?? this.creditHistoryRowReason,
       notificationRowText: notificationRowText ?? this.notificationRowText,
       notificationRowTime: notificationRowTime ?? this.notificationRowTime,
       notificationBannerButton: notificationBannerButton ?? this.notificationBannerButton,
@@ -2069,7 +2081,6 @@ class AppTypography extends ThemeExtension<AppTypography> {
       printCardDescription: printCardDescription ?? this.printCardDescription,
       printCardNumber: printCardNumber ?? this.printCardNumber,
       printFooter: printFooter ?? this.printFooter,
-      printWatermark: printWatermark ?? this.printWatermark,
       proPlanBadgeLabel: proPlanBadgeLabel ?? this.proPlanBadgeLabel,
       proPlanHeadline: proPlanHeadline ?? this.proPlanHeadline,
       proPlanSubline: proPlanSubline ?? this.proPlanSubline,
@@ -2159,6 +2170,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
       talkPostTitle: TextStyle.lerp(talkPostTitle, other.talkPostTitle, t)!,
       talkPostNote: TextStyle.lerp(talkPostNote, other.talkPostNote, t)!,
       talkMeta: TextStyle.lerp(talkMeta, other.talkMeta, t)!,
+      talkStatLabel: TextStyle.lerp(talkStatLabel, other.talkStatLabel, t)!,
       talkCategoryLabel: TextStyle.lerp(talkCategoryLabel, other.talkCategoryLabel, t)!,
       floatingPillLabel: TextStyle.lerp(floatingPillLabel, other.floatingPillLabel, t)!,
       talkDetailTitle: TextStyle.lerp(talkDetailTitle, other.talkDetailTitle, t)!,
@@ -2242,6 +2254,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
       creditHistoryDate: TextStyle.lerp(creditHistoryDate, other.creditHistoryDate, t)!,
       creditHistoryRowTitle: TextStyle.lerp(creditHistoryRowTitle, other.creditHistoryRowTitle, t)!,
       creditHistoryRowDetail: TextStyle.lerp(creditHistoryRowDetail, other.creditHistoryRowDetail, t)!,
+      creditHistoryRowReason: TextStyle.lerp(creditHistoryRowReason, other.creditHistoryRowReason, t)!,
       notificationRowText: TextStyle.lerp(notificationRowText, other.notificationRowText, t)!,
       notificationRowTime: TextStyle.lerp(notificationRowTime, other.notificationRowTime, t)!,
       notificationBannerButton: TextStyle.lerp(notificationBannerButton, other.notificationBannerButton, t)!,
@@ -2275,7 +2288,6 @@ class AppTypography extends ThemeExtension<AppTypography> {
       printCardDescription: TextStyle.lerp(printCardDescription, other.printCardDescription, t)!,
       printCardNumber: TextStyle.lerp(printCardNumber, other.printCardNumber, t)!,
       printFooter: TextStyle.lerp(printFooter, other.printFooter, t)!,
-      printWatermark: TextStyle.lerp(printWatermark, other.printWatermark, t)!,
       proPlanBadgeLabel: TextStyle.lerp(proPlanBadgeLabel, other.proPlanBadgeLabel, t)!,
       proPlanHeadline: TextStyle.lerp(proPlanHeadline, other.proPlanHeadline, t)!,
       proPlanSubline: TextStyle.lerp(proPlanSubline, other.proPlanSubline, t)!,

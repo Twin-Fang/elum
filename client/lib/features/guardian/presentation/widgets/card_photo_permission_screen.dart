@@ -9,6 +9,7 @@ import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../data/card_photo.dart';
 import '../../data/card_photo_picker.dart';
+import '../../../../core/router/app_transitions.dart';
 
 /// 권한 거부 화면이 돌려주는 선택.
 enum PhotoPermissionChoice {
@@ -36,9 +37,9 @@ class CardPhotoPermissionScreen extends ConsumerWidget {
   ) async {
     final choice = await Navigator.of(context, rootNavigator: true)
         .push<PhotoPermissionChoice>(
-          MaterialPageRoute(
-            fullscreenDialog: true,
-            builder: (_) => CardPhotoPermissionScreen(denied: denied),
+          // 이웃 하위 화면과 같은 전환 (뒤로가기 화살표가 있는 화면이라 옆에서 들어온다)
+          slideRoute<PhotoPermissionChoice>(
+            CardPhotoPermissionScreen(denied: denied),
           ),
         );
     return choice ?? PhotoPermissionChoice.back;

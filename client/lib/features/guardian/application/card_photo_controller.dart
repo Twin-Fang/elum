@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../credit/application/credit_summary_refresh.dart';
@@ -41,8 +40,11 @@ class CardPhotoController {
     return drawResult;
   }
 
-  Future<Uint8List?> fetchCandidateImage({required String routineId, required String stepId}) =>
-      _ref.read(cardImageCandidateApiProvider).fetchCandidateImage(routineId: routineId, stepId: stepId);
+  Future<CardCandidateFetchResult> fetchCandidate({required String routineId, required String stepId}) =>
+      _ref.read(cardImageCandidateApiProvider).fetchCandidate(routineId: routineId, stepId: stepId);
+
+  /// 놓친 그리기 결과를 다시 받은 뒤 잔액 다시 받기 (그 사이 서버가 정산했을 수 있음)
+  void refreshCreditAfterRecovery() => refreshCreditSummary(_ref);
 
   Future<CardImageApplyResult> applyCandidate({
     required String routineId,

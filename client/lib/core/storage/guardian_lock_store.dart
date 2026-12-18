@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:math';
 
 import 'package:cryptography/cryptography.dart';
@@ -20,7 +21,7 @@ class GuardianLockStore {
   Future<void> _tail = Future.value();
 
   /// 반복 횟수. 암호가 숫자 4자리(1만 가지)라 반복을 늘려도 막는 힘이 거의 늘지 않고, 순수 Dart 계산이라
-  /// 입력 뒤 화면이 수 초 멈춘다. 오답 5회 잠금이 실제 방어다.
+  /// 입력 뒤 수 초 기다리게 된다. 오답 5회 잠금이 실제 방어다.
   static const iterations = 10000;
 
   /// 반복 횟수를 기록하지 않던 옛 기록의 값. 확인에 성공하면 [iterations] 로 다시 저장한다.
@@ -68,7 +69,11 @@ class GuardianLockStore {
     }));
   });
 
-  Future<List<int>> _derive(String pin, List<int> salt, int rounds) async =>
+  /// 암호 > 검증값 (PBKDF2). 순수 Dart 계산이라 별도 isolate 에서 돌려 입력 뒤 화면이 멈추지 않게 함
+  static Future<List<int>> _derive(String pin, List<int> salt, int rounds) =>
+      Isolate.run(() => _deriveVerifier(pin, salt, rounds));
+
+  static Future<List<int>> _deriveVerifier(String pin, List<int> salt, int rounds) async =>
       (await Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: rounds, bits: 256)
               .deriveKey(secretKey: SecretKey(utf8.encode(pin)), nonce: salt))
           .extractBytes();
@@ -77,7 +82,9 @@ class GuardianLockStore {
     final record = await _read();
     if (record == null) return false;
     final now = _now().millisecondsSinceEpoch;
-    if ((record['lockedUntil'] as int) > now) throw const GuardianPinLocked();
+    if ((record['lockedUntil'] as int) > now) {
+      throw GuardianPinLocked(Duration(milliseconds: (record['lockedUntil'] as int) - now));
+    }
     if ((record['lockedUntil'] as int) != 0) record['attempts'] = 0;
     final rounds = (record['iterations'] as int?) ?? legacyIterations;
     final actual = await _derive(pin, base64Decode(record['salt'] as String), rounds);
@@ -89,7 +96,7 @@ class GuardianLockStore {
     final valid = difference == 0;
     final attempts = valid ? 0 : (record['attempts'] as int) + 1;
     record['attempts'] = attempts;
-    record['lockedUntil'] = attempts >= 5 ? now + const Duration(minutes: 5).inMilliseconds : 0;
+    record['lockedUntil'] = attempts >= 5 ? now + lockDuration.inMilliseconds : 0;
     // 옛 기록은 맞힌 김에 새 반복 횟수로 바꿔 둔다 — 다음부터 빠르다.
     if (valid && rounds != iterations) {
       final salt = base64Decode(record['salt'] as String);
@@ -98,15 +105,25 @@ class GuardianLockStore {
     }
     // 성공도 저장이 끝나기 전에는 통과시키지 않아 저장소 오류를 숨기지 않는다.
     await _secure.write(key: storageKey, value: jsonEncode(record));
-    if (attempts >= 5) throw const GuardianPinLocked();
+    if (attempts >= 5) throw const GuardianPinLocked(lockDuration);
     return valid;
   });
+
+  /// 5번 틀린 뒤 잠기는 시간
+  static const lockDuration = Duration(minutes: 5);
 
   Future<void> clear() => _serial(() => _secure.delete(key: storageKey));
 }
 
 class GuardianPinLocked implements Exception {
-  const GuardianPinLocked();
+  const GuardianPinLocked(this.remaining);
+
+  /// 잠금이 풀릴 때까지 남은 시간 (팝업 안내용)
+  final Duration remaining;
+
+  /// 남은 분 (올림, 최소 1)
+  int get remainingMinutes => (remaining.inSeconds / 60).ceil().clamp(1, 60);
+
   @override
   String toString() => 'E-PIN-LOCKED';
 }

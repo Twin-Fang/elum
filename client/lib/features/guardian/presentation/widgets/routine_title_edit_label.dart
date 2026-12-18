@@ -42,7 +42,7 @@ class RoutineTitleEditLabel extends StatelessWidget {
     // 제목까지 함께 누르는 자리 (연필 16 만으로는 누르기 어렵다)
     return AppPressable(
       onTap: onEditTap,
-      scaleDown: AppPressable.scaleNone,
+      scaleDown: AppPressable.scaleCard,
       semanticLabel: context.l10n.routineTitleEdit,
       child: Row(
         mainAxisSize: MainAxisSize.min,

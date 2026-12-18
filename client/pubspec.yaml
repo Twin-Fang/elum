@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 2.87.2+364
+version: 2.112.1+403
 
 environment:
   sdk: ^3.10.8
@@ -90,13 +90,16 @@ dependencies:
   firebase_crashlytics: ^6.0.0
   firebase_analytics: ^13.0.0
   pdf: ^3.12.0
-  printing: ^5.14.3
   in_app_purchase: ^3.3.1
   in_app_purchase_android: ^0.5.0
   # App Store 무료 체험 대상·기간 조회 (#1166). in_app_purchase 가 이미 쓰는 판과 같게
   in_app_purchase_storekit: ^0.4.13
   # 보호자 목소리 녹음 (AAC m4a, 마이크 권한 요청 포함). 재생은 audioplayers 그대로
   record: ^6.2.1
+  in_app_review: ^2.0.12
+  webview_flutter: ^4.14.1
+  # 카드 저장하기: 사진 앱에 바로 저장 (#1461)
+  gal: ^2.3.3
 
 # path_provider_foundation 2.5+가 끌고 오는 objective_c의 build hook이
 # build_runner AOT 컴파일을 깨뜨린다 (troubleshooting.md "build_runner AOT 컴파일 실패").
@@ -180,7 +183,6 @@ flutter:
   assets:
     - assets/images/
     - assets/icon/login/
-    - assets/icon/dialog/
     # 보호자 하단 바 아이콘 4개 (#835)
     - assets/icon/nav/
     # 머리 줄 알림 종 아이콘 (#931)

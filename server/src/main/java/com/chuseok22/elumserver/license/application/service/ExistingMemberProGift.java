@@ -6,6 +6,7 @@ import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigSer
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.function.Function;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -24,6 +25,11 @@ public class ExistingMemberProGift {
 
   /// 선물 대상이면 Pro 종료 시각, 아니면 빈 값 (구독 행 우선 판단은 부르는 쪽)
   public Optional<LocalDateTime> giftEndsAt(String memberId) {
+    return giftEndsAt(memberId, memberSignupTimeService::findSignupAt);
+  }
+
+  /// 같은 판정, 가입 시각을 부르는 쪽이 정함 (여러 회원을 한 번에 읽은 값으로 판정할 때)
+  public Optional<LocalDateTime> giftEndsAt(String memberId, Function<String, Optional<LocalDateTime>> signupAtFinder) {
     if (memberId == null || memberId.isBlank()
       || !systemConfigService.getBoolean(ConfigKey.EXISTING_MEMBER_PRO_GIFT_ENABLED)) {
       return Optional.empty();
@@ -40,7 +46,7 @@ public class ExistingMemberProGift {
       if (!LocalDateTime.now().isBefore(endsAt)) {
         return Optional.empty();
       }
-      return memberSignupTimeService.findSignupAt(memberId)
+      return signupAtFinder.apply(memberId)
         .filter(signupAt -> signupAt.isBefore(joinedBefore))
         .map(signupAt -> endsAt);
     } catch (Exception e) {

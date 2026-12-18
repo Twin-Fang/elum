@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/l10n/elumi_care_path.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/router/app_router.dart';
@@ -249,6 +250,8 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final error = _error;
+    // 보호자 휴대폰에서 코드를 찾는 길
+    final guidePath = elumiCarePath(l10n, l10n.guardianSettingsLinkConnect);
 
     return ElumScaffold(
       onBack: _back,
@@ -259,21 +262,25 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
         onPressed: _typed.length == LinkCode.length && !_sending && !_locked
             ? _submit
             : null,
+        // 여섯 칸을 다 채우기 전에 누름: 칸으로 커서 (빈 칸이 어디인지 보이게)
+        onPressedWhileDisabled: _sending || _locked ? null : _openKeyboard,
       ),
-      child: Column(
+      // 큰 글자에서 안내가 길어지면 스크롤 (머리 영역은 최소 높이로 두어 기본 크기 자리는 그대로)
+      child: SingleChildScrollView(
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: _headerRegionHeight.h,
+          ConstrainedBox(
+            constraints: BoxConstraints(minHeight: _headerRegionHeight.h),
             child: ElumHeader(
               title: l10n.linkEnterTitle,
               // 틀린 암호 안내가 있으면 그것이 먼저다 — 지금 일어난 일이다.
               // 안내(시안 문구)의 밑줄 친 부분이 보호자 휴대폰에서 코드를 찾는 길이다.
               description:
                   error?.message(l10n) ??
-                  (_linkLost ? l10n.linkEnterLinkLost : l10n.linkEnterGuide),
+                  (_linkLost ? l10n.linkEnterLinkLost : l10n.linkEnterGuide(guidePath)),
               underlinedInDescription: error == null && !_linkLost
-                  ? l10n.linkEnterGuidePath
+                  ? guidePath
                   : null,
             ),
           ),
@@ -294,6 +301,7 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
             },
           ),
         ],
+        ),
       ),
     );
   }

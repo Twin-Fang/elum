@@ -40,6 +40,7 @@ class InMemoryStorage implements LocalStorage {
   bool _isManageCoachSeen;
   bool _isGroupCoachSeen;
   bool _isCardReviewCoachSeen;
+  bool _isCardReviewScheduleCoachSeen = true;
   List<String> _talkImportedSeenRoutineIds = const [];
   List<String> _talkShareHintDismissedRoutineIds = const [];
 
@@ -73,6 +74,9 @@ class InMemoryStorage implements LocalStorage {
 
   @override
   Future<void> setLastLoginProvider(String v) async => _lastLoginProvider = v;
+
+  @override
+  Future<void> clearLastLoginProvider() async => _lastLoginProvider = null;
 
   @override
   List<String> get goals => _goals;
@@ -201,6 +205,9 @@ class InMemoryStorage implements LocalStorage {
   Future<bool> verifyPin(String pin) async => await hasPin() && _pin == pin;
 
   @override
+  Future<void> clearPin() async => _pin = null;
+
+  @override
   String? get accessToken => _accessToken;
 
   @override
@@ -285,6 +292,32 @@ class InMemoryStorage implements LocalStorage {
 
   bool _hasAskedPushPermission = false;
   DateTime? _pushPermissionNudgedAt;
+  bool _isPushPermissionIntroSeen = false;
+
+  @override
+  bool get isPushPermissionIntroSeen => _isPushPermissionIntroSeen;
+
+  @override
+  Future<void> setPushPermissionIntroSeen(bool isSeen) async =>
+      _isPushPermissionIntroSeen = isSeen;
+
+  bool _hasCelebratedFirstSend = false;
+
+  @override
+  bool get hasCelebratedFirstSend => _hasCelebratedFirstSend;
+
+  @override
+  Future<void> setHasCelebratedFirstSend(bool hasCelebrated) async =>
+      _hasCelebratedFirstSend = hasCelebrated;
+
+  Set<String> _celebratedStreakMilestoneKeys = const {};
+
+  @override
+  Set<String> get celebratedStreakMilestoneKeys => _celebratedStreakMilestoneKeys;
+
+  @override
+  Future<void> setCelebratedStreakMilestoneKeys(Set<String> celebratedKeys) async =>
+      _celebratedStreakMilestoneKeys = celebratedKeys;
   String? _updateSuggestionShownRecord;
 
   @override
@@ -314,6 +347,40 @@ class InMemoryStorage implements LocalStorage {
   @override
   Future<void> setHomeCoachSeen(bool v) async => _homeCoachSeen = v;
 
+  bool _isLinkDeviceSuggestionDismissed = false;
+
+  @override
+  bool get isLinkDeviceSuggestionDismissed => _isLinkDeviceSuggestionDismissed;
+
+  @override
+  Future<void> setLinkDeviceSuggestionDismissed(bool isDismissed) async =>
+      _isLinkDeviceSuggestionDismissed = isDismissed;
+
+  DateTime? _firstTryEncourageDismissedAt;
+
+  @override
+  DateTime? get firstTryEncourageDismissedAt => _firstTryEncourageDismissedAt;
+
+  @override
+  Future<void> setFirstTryEncourageDismissedAt(DateTime at) async => _firstTryEncourageDismissedAt = at;
+
+  List<String> _storeReviewCompletedDays = const [];
+  bool _hasRequestedStoreReview = false;
+
+  @override
+  List<String> get storeReviewCompletedDays => _storeReviewCompletedDays;
+
+  @override
+  Future<void> setStoreReviewCompletedDays(List<String> days) async =>
+      _storeReviewCompletedDays = List.unmodifiable(days);
+
+  @override
+  bool get hasRequestedStoreReview => _hasRequestedStoreReview;
+
+  @override
+  Future<void> setHasRequestedStoreReview(bool isRequested) async =>
+      _hasRequestedStoreReview = isRequested;
+
   @override
   bool get isManageCoachSeen => _isManageCoachSeen;
 
@@ -337,7 +404,67 @@ class InMemoryStorage implements LocalStorage {
     List<String> routineIds,
   ) async => _talkShareHintDismissedRoutineIds = routineIds;
 
-  bool _isTalkGridView = false;
+  // 기기 범위라 clearAll 이 지우지 않음
+  List<String> _dismissedGuideTipSlugs = const [];
+
+  @override
+  List<String> get dismissedGuideTipSlugs => _dismissedGuideTipSlugs;
+
+  @override
+  Future<void> setDismissedGuideTipSlugs(List<String> slugs) async => _dismissedGuideTipSlugs = slugs;
+
+  Map<String, DateTime> _homeSuggestionShownAtByKind = const {};
+
+  @override
+  Map<String, DateTime> get homeSuggestionShownAtByKind => _homeSuggestionShownAtByKind;
+
+  @override
+  Future<void> setHomeSuggestionShownAtByKind(Map<String, DateTime> shownAtByKind) async =>
+      _homeSuggestionShownAtByKind = shownAtByKind;
+
+  Set<String> _homeSuggestionDismissedKeys = const {};
+
+  @override
+  Set<String> get homeSuggestionDismissedKeys => _homeSuggestionDismissedKeys;
+
+  @override
+  Future<void> setHomeSuggestionDismissedKeys(Set<String> dismissedKeys) async =>
+      _homeSuggestionDismissedKeys = dismissedKeys;
+
+  String? _lowCreditNoticeDismissedPeriod;
+
+  @override
+  String? get lowCreditNoticeDismissedPeriod => _lowCreditNoticeDismissedPeriod;
+
+  @override
+  Future<void> setLowCreditNoticeDismissedPeriod(String period) async =>
+      _lowCreditNoticeDismissedPeriod = period;
+
+  String? _homeAutoSendUpsellFirstShownDay;
+
+  @override
+  String? get homeAutoSendUpsellFirstShownDay => _homeAutoSendUpsellFirstShownDay;
+
+  @override
+  Future<void> setHomeAutoSendUpsellFirstShownDay(String day) async => _homeAutoSendUpsellFirstShownDay = day;
+
+  bool _isHomeAutoSendUpsellClosed = false;
+
+  @override
+  bool get isHomeAutoSendUpsellClosed => _isHomeAutoSendUpsellClosed;
+
+  @override
+  Future<void> setHomeAutoSendUpsellClosed(bool isClosed) async => _isHomeAutoSendUpsellClosed = isClosed;
+
+  String? _homeUpsellShownRecord;
+
+  @override
+  String? get homeUpsellShownRecord => _homeUpsellShownRecord;
+
+  @override
+  Future<void> setHomeUpsellShownRecord(String record) async => _homeUpsellShownRecord = record;
+
+  bool _isTalkGridView = true;
 
   @override
   bool get isTalkGridView => _isTalkGridView;
@@ -361,11 +488,19 @@ class InMemoryStorage implements LocalStorage {
       _isCardReviewCoachSeen = isSeen;
 
   @override
+  bool get isCardReviewScheduleCoachSeen => _isCardReviewScheduleCoachSeen;
+
+  @override
+  Future<void> setCardReviewScheduleCoachSeen(bool isSeen) async =>
+      _isCardReviewScheduleCoachSeen = isSeen;
+
+  @override
   Future<void> resetCoachMarks() async {
     _homeCoachSeen = false;
     _isManageCoachSeen = false;
     _isGroupCoachSeen = false;
     _isCardReviewCoachSeen = false;
+    _isCardReviewScheduleCoachSeen = false;
   }
 
   @override
@@ -414,5 +549,13 @@ class InMemoryStorage implements LocalStorage {
     _cachedTodayOwner = null;
     _talkImportedSeenRoutineIds = const [];
     _talkShareHintDismissedRoutineIds = const [];
+    _homeSuggestionShownAtByKind = const {};
+    _homeSuggestionDismissedKeys = const {};
+    _lowCreditNoticeDismissedPeriod = null;
+    _homeAutoSendUpsellFirstShownDay = null;
+    _isHomeAutoSendUpsellClosed = false;
+    _homeUpsellShownRecord = null;
+    _celebratedStreakMilestoneKeys = const {};
+    _firstTryEncourageDismissedAt = null;
   }
 }

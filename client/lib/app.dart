@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'features/child/application/mode_switch_controller.dart';
 import 'features/ads/data/ad_consent.dart';
 import 'core/app_status/app_status_gate.dart';
 import 'core/app_status/app_status_repository.dart';
@@ -13,16 +14,26 @@ import 'core/dev/dev_locale_override.dart';
 import 'core/dev/dev_tools_overlay.dart';
 import 'core/l10n/app_l10n.dart';
 import 'core/l10n/current_l10n.dart';
+import 'core/logger/app_logger.dart';
 import 'core/layout/adaptive_screen_scale.dart';
 import 'core/layout/app_text_scale.dart';
 import 'core/network/session_expiry.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/elum_state_icon.dart';
 import 'core/widgets/elum_toast.dart';
 import 'features/auth/data/auth_repository.dart';
 import 'features/child/application/sync_triggers.dart';
 import 'features/link/application/link_code_intake.dart';
 import 'features/link/application/link_reset.dart';
+import 'features/child/application/child_routine_notifier.dart';
+import 'features/credit/application/credit_start_gate.dart';
+import 'features/guardian/presentation/routine_start_entry.dart';
+import 'features/lock_screen/application/lock_screen_route_opener.dart';
+import 'features/lock_screen/application/widget_check_processor.dart';
+import 'core/lock_screen/home_widget_bridge.dart';
+import 'core/lock_screen/lock_screen_bridge.dart';
+import 'features/guardian/application/routine_providers.dart';
 import 'features/notification/application/push_message_router.dart';
 import 'features/notification/application/push_token_registrar.dart';
 import 'features/profile/application/invite_inbox.dart';
@@ -52,6 +63,8 @@ class _ElumAppState extends ConsumerState<ElumApp> {
     hasToken: () => ref.read(authRepositoryProvider).hasSession,
     requiresGuardianPinSetup: () =>
         ref.read(authRepositoryProvider).guardianPinSetupPending,
+    // 이룸이 화면으로 넘겨 둔 보호자 휴대폰 > 비밀암호 전에는 보호자 화면 잠금 (#1632)
+    isHandedToElumi: () => ref.read(localStorageProvider).resumeOnElumiScreen,
     // 이룸이 휴대폰은 로그인이 아니라 연결로 붙는다
     isElumiDevice: () => ref.read(localStorageProvider).isElumiDevice,
     // 역할을 고르기 전에는 보호자·이룸이 어느 쪽 화면도 열지 않는다
@@ -75,11 +88,16 @@ class _ElumAppState extends ConsumerState<ElumApp> {
     onNotice: (notice) {
       WidgetsBinding.instance
         ..addPostFrameCallback(
-          (_) => showElumToastOn(_messengerKey.currentState, switch (notice) {
-            LinkCodeNotice.alreadyLinked => appL10n.linkRejectedAlreadyLinked,
-            LinkCodeNotice.openOnElumiPhone =>
-              appL10n.linkRejectedOnGuardianPhone,
-          }),
+          (_) => showElumToastOn(
+            _messengerKey.currentState,
+            switch (notice) {
+              LinkCodeNotice.alreadyLinked => appL10n.linkRejectedAlreadyLinked,
+              LinkCodeNotice.openOnElumiPhone =>
+                appL10n.linkRejectedOnGuardianPhone,
+            },
+            // 링크를 받지 않은 이유 안내 (성공 아님)
+            state: ElumStateKind.info,
+          ),
         )
         ..ensureVisualUpdate();
     },
@@ -102,6 +120,7 @@ class _ElumAppState extends ConsumerState<ElumApp> {
           (_) => showElumToastOn(
             _messengerKey.currentState,
             appL10n.inviteRejectedOnElumiDevice,
+            state: ElumStateKind.info,
           ),
         )
         ..ensureVisualUpdate();
@@ -122,11 +141,17 @@ class _ElumAppState extends ConsumerState<ElumApp> {
           (_) => showElumToastOn(
             _messengerKey.currentState,
             appL10n.talkPostLinkRejectedOnElumiDevice,
+            state: ElumStateKind.info,
           ),
         )
         ..ensureVisualUpdate();
     },
   );
+
+  /// 잠금화면·알림에서 연 경로 구독 (Android, 앱 수명 동안)
+  StreamSubscription<String>? _lockScreenRouteSubscription;
+  StreamSubscription<String>? _homeWidgetRouteSubscription;
+  WidgetCheckProcessor? _widgetCheckProcessor;
 
   /// 컨텍스트 없이 토스트를 띄우기 위한 키 — 초대 링크는 화면 밖에서 들어온다.
   final _messengerKey = GlobalKey<ScaffoldMessengerState>();
@@ -158,7 +183,7 @@ class _ElumAppState extends ConsumerState<ElumApp> {
     }
     storage.setResumeOnElumiScreen(onElumi).catchError((Object e) {
       // 저장에 실패해도 화면은 그대로 쓸 수 있다. 다음에 켤 때 보호자 홈이 열릴 뿐이다.
-      debugPrint('[E-SCREEN-SAVE] 마지막 화면 저장 실패: $e');
+      AppLogger.error('E-SCREEN-SAVE 마지막 화면 저장', e);
     });
   }
 
@@ -170,6 +195,14 @@ class _ElumAppState extends ConsumerState<ElumApp> {
     return isInGuardianArea
         ? _router.routerDelegate.navigatorKey.currentContext
         : null;
+  }
+
+  /// 위젯 「빠른 만들기」: 크레딧 확인 > 일과 만들기 시작 (보호자 화면 안일 때만, #1465)
+  Future<void> _startRoutineCreationFromWidget() async {
+    final blocked = await creditBlocksRoutineStart(ref);
+    final context = _contextIfInGuardianArea();
+    if (context == null || !context.mounted) return;
+    await continueRoutineStart(context, ref, blocked);
   }
 
   /// 이룸이 기기 푸시로 일과를 열어도 되는 때의 루트 네비게이터 컨텍스트 (이룸이 화면 안일 때만, 아니면 null)
@@ -195,6 +228,36 @@ class _ElumAppState extends ConsumerState<ElumApp> {
       // 끝나지 않은 스토어 결제를 서버에 다시 확인 (판매 스위치·로그인 조건은 안에서 봄)
       startStorePurchaseSync(ref);
     });
+    // 잠금화면 카드의 앱 열기·시작하기 > 홈 · 일과 카드 (켜진 앱·막 켠 앱 모두)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _lockScreenRouteSubscription = startLockScreenRouteOpener(
+        bridge: ref.read(lockScreenBridgeProvider),
+        router: _router,
+        isElumiDevice: () => ref.read(localStorageProvider).isElumiDevice,
+        loadTodayRoutines: () => ref.read(todayRoutinesProvider.future),
+      );
+      // 홈 화면 위젯을 눌러 연 경로 (iOS·Android, #1465)
+      _homeWidgetRouteSubscription = startHomeWidgetRouteOpener(
+        bridge: ref.read(homeWidgetBridgeProvider),
+        router: _router,
+        isElumiDevice: () => ref.read(localStorageProvider).isElumiDevice,
+        loadTodayRoutines: () => ref.read(todayRoutinesProvider.future),
+        markCardChecked: (routine, card) =>
+            ref.read(childRoutineProvider.notifier).markCheckedFromWidget(routine: routine, card: card),
+        startRoutineCreation: _startRoutineCreationFromWidget,
+        isHandedToElumi: () => ref.read(localStorageProvider).resumeOnElumiScreen,
+        unlockGuardian: () => ref.read(modeSwitchControllerProvider).unlockGuardian(),
+      );
+      // 위젯에서 체크해 둔 카드 > 진행 기록 (이룸이 기기, #1465 2단계)
+      _widgetCheckProcessor = WidgetCheckProcessor(
+        bridge: ref.read(homeWidgetBridgeProvider),
+        isElumiDevice: () => ref.read(localStorageProvider).isElumiDevice,
+        loadTodayRoutines: () => ref.read(todayRoutinesProvider.future),
+        markChecked: (routine, card) =>
+            ref.read(childRoutineProvider.notifier).markCheckedFromWidget(routine: routine, card: card),
+      )..start();
+    });
     // 로그인한 보호자 기기면 푸시 토큰을 서버에 맞춤 (첫 프레임을 막지 않음, 조건·실패는 안에서 처리)
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -210,6 +273,9 @@ class _ElumAppState extends ConsumerState<ElumApp> {
 
   @override
   void dispose() {
+    _lockScreenRouteSubscription?.cancel();
+    _homeWidgetRouteSubscription?.cancel();
+    _widgetCheckProcessor?.dispose();
     _router.routerDelegate.removeListener(_onRouteChanged);
     super.dispose();
   }

@@ -5,13 +5,14 @@ import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../shared/models/routine.dart';
 import '../../application/library_entries.dart';
+import '../../application/guardian_wait_timing.dart';
 import 'anchored_quick_menu.dart';
 import 'library_arrange_shell.dart';
 import 'library_grid_geometry.dart';
@@ -50,6 +51,7 @@ class LibraryEntryGrid extends StatefulWidget {
     this.onScrollTargetHandled,
     this.sharedPostIdBySourceRoutineId = const {},
     this.linkPostIdBySourceRoutineId = const {},
+    this.shouldReserveScheduleLine = false,
   });
 
   final List<LibraryEntry> entries;
@@ -100,6 +102,9 @@ class LibraryEntryGrid extends StatefulWidget {
   /// 켜진 링크(원본 일과 id > 링크 글 id): 미리보기 메뉴의 `링크 끄기` 줄 판단
   final Map<String, String> linkPostIdBySourceRoutineId;
 
+  /// 칸마다 반복 한 줄 자리를 둘지 (켜진 반복이 하나라도 있을 때, 칸 높이를 모두 같게)
+  final bool shouldReserveScheduleLine;
+
   @override
   State<LibraryEntryGrid> createState() => _LibraryEntryGridState();
 }
@@ -112,9 +117,6 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
   /// 집은 칸을 키우는 비율 · 묶음에 빨려 들어갈 때 줄이는 비율
   static const _liftScale = 0.12;
   static const _mergeLandScale = 0.4;
-
-  /// 칸 사이에 이만큼 머물러야 이웃이 비킨다 (겹쳐 묶으러 가며 지나치는 칸은 그대로)
-  static const _gapShiftDelay = Duration(milliseconds: 250);
 
   /// 손가락이 화면 위아래 끝 이 거리 안이면 격자를 굴린다 · 최고 속도(px/s)
   static const _edgeScrollZone = 56.0;
@@ -163,8 +165,8 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
   /// 놓은 뒤 안착 움직임 (null 이면 끄는 중이거나 쉬는 중)
   _LandingPlan? _landing;
 
-  double get _easedLift => Curves.easeOutCubic.transform(_lift.value);
-  double get _easedLand => Curves.easeOutCubic.transform(_land.value);
+  double get _easedLift => AppMotion.decelerate.transform(_lift.value);
+  double get _easedLand => AppMotion.decelerate.transform(_land.value);
 
   @override
   void initState() {
@@ -215,7 +217,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
     if (_dragId != null || _landing != null || geometry == null || index < 0) {
       return null;
     }
-    HapticFeedback.mediumImpact();
+    playMediumHaptic();
     setState(() {
       _dragId = entry.id;
       _dragFrom = index;
@@ -252,7 +254,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
   }
 
   /// 끄는 칸 그림 가운데로 빈자리 · 묶을 칸을 다시 잰다
-  /// 묶기 표시는 바로, 빈자리 옮기기는 칸 사이에 [_gapShiftDelay] 머문 뒤 (지나가는 칸이 비켜 버리면 겹칠 수 없다)
+  /// 묶기 표시는 바로, 빈자리 옮기기는 칸 사이에 [GuardianWaitTiming.libraryGapShiftDelay] 머문 뒤 (지나가는 칸이 비켜 버리면 겹칠 수 없다)
   void _updateHover() {
     final geometry = _geometry;
     final hover = _hover;
@@ -279,7 +281,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
     if (next.mergeOtherIndex != null || next.gap == hover.gap) {
       _cancelPendingGap();
       if (next == hover) return;
-      if (next.mergeOtherIndex != null) HapticFeedback.lightImpact();
+      if (next.mergeOtherIndex != null) playLightHaptic();
       setState(() => _hover = next);
       return;
     }
@@ -290,7 +292,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
     if (_pendingGap == next.gap) return;
     _pendingGap = next.gap;
     _gapShiftTimer?.cancel();
-    _gapShiftTimer = Timer(_gapShiftDelay, _applyPendingGap);
+    _gapShiftTimer = Timer(GuardianWaitTiming.libraryGapShiftDelay, _applyPendingGap);
   }
 
   void _applyPendingGap() {
@@ -416,7 +418,7 @@ class _LibraryEntryGridState extends State<LibraryEntryGrid>
     if (!mounted || _landing == null) return;
     final landedId = _dragId;
     final isMerge = _landing?.toOpacity == 0;
-    HapticFeedback.selectionClick();
+    playTapHaptic();
     setState(() {
       // 묶음 요청이 아직 끝나지 않았으면 빨려 들어간 칸을 숨긴 채 둔다
       if (isMerge && landedId != null && _mergeInFlightId == landedId) {

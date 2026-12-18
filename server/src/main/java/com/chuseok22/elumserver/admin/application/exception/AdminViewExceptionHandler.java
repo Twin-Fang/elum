@@ -1,12 +1,20 @@
 package com.chuseok22.elumserver.admin.application.exception;
 
+import com.chuseok22.elumserver.admin.application.controller.AdminAutoNotificationController;
+import com.chuseok22.elumserver.admin.application.controller.AdminNotificationPerformanceController;
+import com.chuseok22.elumserver.admin.application.controller.AdminPushController;
+import com.chuseok22.elumserver.admin.application.controller.AdminScheduledPushController;
+import com.chuseok22.elumserver.admin.application.controller.AdminAccountKindController;
 import com.chuseok22.elumserver.admin.application.controller.AdminAdRewardController;
+import com.chuseok22.elumserver.admin.application.controller.AdminAnalyticsController;
 import com.chuseok22.elumserver.admin.application.controller.AdminAuditController;
 import com.chuseok22.elumserver.admin.application.controller.AdminConfigController;
 import com.chuseok22.elumserver.admin.application.controller.AdminConsentController;
 import com.chuseok22.elumserver.admin.application.controller.AdminCreditController;
-import com.chuseok22.elumserver.admin.application.controller.AdminExpertRoutineController;
+import com.chuseok22.elumserver.admin.application.controller.AdminCreditPackController;
+import com.chuseok22.elumserver.admin.application.controller.AdminCreditPurchaseController;
 import com.chuseok22.elumserver.admin.application.controller.AdminFeedbackController;
+import com.chuseok22.elumserver.admin.application.controller.AdminLocaleStatusController;
 import com.chuseok22.elumserver.admin.application.controller.AdminLogController;
 import com.chuseok22.elumserver.admin.application.controller.AdminMemberController;
 import com.chuseok22.elumserver.admin.application.controller.AdminMonitoringController;
@@ -43,13 +51,17 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
  * 그쪽이 HTML을 받게 된다.
  */
 @ControllerAdvice(assignableTypes = {
+  AdminAccountKindController.class,
   AdminAdRewardController.class,
+  AdminAnalyticsController.class,
   AdminAuditController.class,
   AdminConfigController.class,
   AdminConsentController.class,
   AdminCreditController.class,
-  AdminExpertRoutineController.class,
+  AdminCreditPackController.class,
+  AdminCreditPurchaseController.class,
   AdminFeedbackController.class,
+  AdminLocaleStatusController.class,
   AdminLogController.class,
   AdminMemberController.class,
   AdminMonitoringController.class,
@@ -61,6 +73,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
   AdminTalkController.class,
   AdminTextProviderController.class,
   AdminViewController.class,
+  // 알림 운영 화면 4개 (#1279·#1293 에서 생겨 빠졌던 것, #1307)
+  AdminPushController.class,
+  AdminScheduledPushController.class,
+  AdminAutoNotificationController.class,
+  AdminNotificationPerformanceController.class,
 })
 @Slf4j
 public class AdminViewExceptionHandler {

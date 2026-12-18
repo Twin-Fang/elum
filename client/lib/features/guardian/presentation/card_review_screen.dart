@@ -1,3 +1,4 @@
+import 'memory/memory_applied_pill.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -10,19 +11,32 @@ import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/app_pop_in.dart';
 import '../../../shared/models/action_card.dart';
 import '../../child/data/speech_service.dart';
+import '../../member/application/member_providers.dart';
 import '../../member/application/plan_access.dart';
+import '../application/memory_observation_notice.dart';
+import '../../../shared/models/image_style.dart';
+import '../domain/card_add_picture_choice.dart';
 import '../application/card_review_coach_notifier.dart';
 import '../application/routine_notifier.dart';
 import '../data/card_photo.dart';
+import '../application/credit_cost_preview.dart';
 import 'card_review_added_image.dart';
 import 'card_review_rename.dart';
+import 'card_review_schedule_send.dart';
 import 'widgets/action_card_view.dart';
 import 'widgets/card_edit_sheet.dart';
 import 'widgets/card_voice_block.dart';
 import 'widgets/card_review_coach_mark.dart';
+import '../../../core/layout/layout_context_ext.dart';
+import '../../../shared/models/routine.dart';
 import 'widgets/card_review_parts.dart';
+import 'widgets/card_review_phone_ratio_card_slot.dart';
+import 'widgets/card_review_tablet_portrait_body.dart';
+import 'widgets/card_review_wide_body.dart';
+import '../../../core/widgets/coach_mark_parts.dart';
 import 'widgets/card_review_reorder_list.dart';
 import 'widgets/aurora_background.dart';
 import 'widgets/routine_flow_scaffold.dart';
@@ -30,10 +44,16 @@ import '../../../core/router/routes.dart';
 import '../../notification/application/push_permission_prompt.dart';
 import '../../../core/theme/card_layout.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/elum_toast.dart';
+import 'widgets/routine_sent_toast.dart';
+import '../application/first_send_celebration.dart';
+
+part 'card_review_screen_parts.dart';
 
 /// Figma `보호자_카드확인`(1173:5541 기본 · 1197:5798 순서 변경).
 ///
-/// 하단은 도구 버튼 3개(순서 변경 · 수정 · 추가)이고 순서 변경은 같은 화면이 모드로 바뀐다.
+/// 하단은 도구 버튼 3~4개(순서 변경 · 수정 · 추가 · 예약)이고 순서 변경은 같은 화면이 모드로 바뀐다.
 ///
 /// AI가 만든 카드를 보호자가 확인하고 저장한다. **승인 전에는 아동에게
 /// 노출되지 않는다** (docs 원칙 3번).
@@ -64,27 +84,42 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
     with
         BusyStateMixin<CardReviewScreen>,
         CardReviewAddedImage<CardReviewScreen>,
-        CardReviewRename<CardReviewScreen> {
+        CardReviewRename<CardReviewScreen>,
+        CardReviewScheduleSend<CardReviewScreen> {
   late PageController _controller = _newController(0);
 
   /// 순서 변경 모드를 나오면 페이지 뷰가 새로 만들어진다. 이전 위치를 기억하면 카드
   /// 순서가 바뀐 뒤 엉뚱한 카드에 서 있으므로, 나오는 쪽이 서 있을 카드를 정해 준다.
-  static PageController _newController(int page) => PageController(
-    initialPage: page,
-    viewportFraction: CardReviewScreen._viewportFraction,
-    keepPage: false,
-  );
+  static PageController _newController(int page, {bool isWide = false}) =>
+      PageController(
+        initialPage: page,
+        // 두 칸(가로 태블릿)은 카드가 칸 높이에 맞춰 한 장씩, 폰은 옆 카드가 걸침
+        viewportFraction: isWide ? 1 : CardReviewScreen._viewportFraction,
+        keepPage: false,
+      );
+
+  /// 지금 컨트롤러가 두 칸용인가 (회전으로 바뀌면 보던 카드에서 새로 만듦)
+  bool _isControllerWide = false;
+
+  void _syncControllerToLayout(bool isWide) {
+    if (_isControllerWide == isWide) return;
+    _isControllerWide = isWide;
+    final previous = _controller;
+    _controller = _newController(_currentIndex, isWide: isWide);
+    // 그리는 중에 붙어 있는 컨트롤러를 바로 버리지 않음 (다음 프레임에)
+    WidgetsBinding.instance.addPostFrameCallback((_) => previous.dispose());
+  }
 
   /// 순서 변경 모드 (시안 1197:5798). 같은 화면이 모드로 바뀐다.
   var _reorderMode = false;
 
-  /// 모드에 들어오는 순간의 순서. `✕` 가 이 순서로 되돌린다.
+  /// 모드에 들어오는 순간의 순서 (마칠 때 바뀌었는지 견줌)
   ({List<ActionCard> steps, bool dirty})? _orderSnapshot;
 
-  /// 모드에 들어올 때 보던 카드 자리 (`✕` 로 나오면 그 순서 그대로이니 여기로 돌아간다)
+  /// 모드에 들어올 때 보던 카드 자리 (순서 목록이 이 카드에서 시작)
   int _indexAtEnter = 0;
 
-  /// 순서 변경 모드에서 정면에 서 있는 카드 자리. `완료`로 나오면 그 카드부터 이어 본다.
+  /// 순서 바꾸기 모드에서 정면에 서 있는 카드 자리. 마치면 그 카드부터 이어 본다.
   int _reorderFocus = 0;
 
   /// 지금 읽고 있는 카드 id. null이면 아무것도 안 읽고 있다.
@@ -92,6 +127,9 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
 
   /// 지금 보고 있는 카드 인덱스. `이 카드 수정하기`가 이 카드를 대상으로 한다.
   int _currentIndex = 0;
+
+  /// 튀어나오기를 이미 한 카드 id (넘겨 갔다 돌아와도 다시 튀지 않게, 처음 한 번만)
+  final _poppedCardIds = <String>{};
 
   /// dispose에서 `ref`를 읽으면 "unmounted" 오류가 난다.
   /// 미리 잡아두고 정리할 때 쓴다.
@@ -140,7 +178,9 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
   StoredSpeechSource? _storedSpeechOf(ActionCard card) => storedSpeechOf(
     ref.read(routineFlowProvider).routine?.id,
     card,
-    shouldIncludeGuardianVoice: ref.read(planAccessProvider).canUseGuardianVoice,
+    shouldIncludeGuardianVoice: ref
+        .read(planAccessProvider)
+        .canUseGuardianVoice,
   );
 
   /// 카드를 읽어준다. 읽는 중에 다시 누르면 멈춘다.
@@ -186,38 +226,12 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
 
   Future<void> _save() => runBusy(_saveNow);
 
-  Future<void> _saveNow() async {
-    // 저장해야 이룸이 화면에 나간다. 뺀 카드를 서버에서 지우고, 만들기 흐름에서
-    // 온 일과만 승인한다 — 이미 저장한 일과에 승인을 부르면 서버가 거절한다.
-    final failure = await ref.read(routineFlowProvider.notifier).save();
-
-    if (!mounted) return;
-
-    // **실패하면 홈으로 보내지 않는다.** 홈으로 가면 저장된 것처럼 보이는데,
-    // 정작 이룸이 휴대폰에는 아무것도 뜨지 않는다. 그때 보호자가 의심할 곳은
-    // 앱이 아니라 이룸이다.
-    if (failure != null) {
-      showFailure(
-        context,
-        failure,
-        title: context.l10n.cardReviewSaveFailedTitle,
-        fallback: context.l10n.cardReviewSaveFailedFallback,
-        fallbackCode: 'E-CONFIRM',
-      );
-      return;
-    }
-    // 홈으로 가면 이 화면이 사라지므로 맨 위 네비게이터 컨텍스트와 안내 객체를 먼저 잡는다
-    final rootContext = Navigator.of(context, rootNavigator: true).context;
-    final pushPermissionPrompt = ref.read(pushPermissionPromptProvider);
-    context.go(Routes.guardian);
-    // 첫 일과를 보낸 보호자에게 알림 권한 안내 (한 번만, 기다리지 않음)
-    // 맨 위 네비게이터는 이 화면보다 오래 살고, maybeAsk 가 mounted 를 다시 확인함
-    // ignore: use_build_context_synchronously
-    unawaited(pushPermissionPrompt.maybeAsk(rootContext));
-  }
+  /// 서버 임시저장 상태: 저장하면 승인되어 이룸이 기기로 감
+  static const _draftStatus = 'PENDING_REVIEW';
 
   /// 지금 보고 있는 카드의 제목·설명을 바텀시트로 수정한다.
-  Future<void> _edit(ActionCard card) async {
+  /// [shouldStartPhotoPick]: 열자마자 사진 고르기 (카드 추가하기에서 `사진 넣기` 를 고른 뒤)
+  Future<void> _edit(ActionCard card, {bool shouldStartPhotoPick = false}) async {
     final serverCard = CardPhotoTarget.of(
       routineId: ref.read(routineFlowProvider).routine?.id ?? '',
       stepId: card.id,
@@ -232,11 +246,15 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
       description: card.description,
       // 서버 id 가 있는 카드만 사진으로 바꿀 수 있다. 아니면 칩이 없다.
       photo: serverCard,
+      shouldStartPhotoPick: shouldStartPhotoPick && serverCard != null,
       // 녹음 칸: 서버 카드이고 Pro 이거나 녹음이 남아 있을 때만 (Free 에게는 녹음 전 칸을 보이지 않음)
-      voice: CardVoiceBlock.isShownFor(
-        canUseGuardianVoice: ref.read(planAccessProvider).canUseGuardianVoice,
-        guardianVoicePath: card.guardianVoicePath,
-      )
+      voice:
+          CardVoiceBlock.isShownFor(
+            canUseGuardianVoice: ref
+                .read(planAccessProvider)
+                .canUseGuardianVoice,
+            guardianVoicePath: card.guardianVoicePath,
+          )
           ? serverCard
           : null,
     );
@@ -267,21 +285,28 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
   /// 새 카드를 직접 추가한다 (시안 1197:6044).
   ///
   /// 서버에 **시트 안에서** 넣는다 — 실패하면 시트가 열린 채 쓴 글이 남는다.
-  /// 그림은 그림 방식대로 서버가 그림 (#868). 성공하면 새 카드로 넘어간다.
+  /// 그림: AI로 그리기 > 서버가 그림 (#868) · 사진 넣기 > 새 카드 고치기 시트 + 사진 고르기 · 나중에 > 그림 없이 (#1549)
+  /// 성공하면 새 카드로 넘어간다.
   Future<void> _add() async {
     final notifier = ref.read(routineFlowProvider.notifier);
     final before = ref.read(routineFlowProvider).routine?.steps.length ?? 0;
 
+    // 사진 넣기를 골랐으면 추가 뒤 새 카드 고치기 시트를 열어 사진 고르기를 띄움
+    String? photoPickStepId;
     final added = await CardEditSheet.showAdd(
       context,
-      onSubmit: (title, description) async {
+      imageCredits: ref.read(creditCostPreviewProvider)?.imageCredits,
+      canDrawAiPicture: (ref.read(memberProvider).value?.imageStyle ?? ImageStyle.character).drawsCardImages,
+      onSubmit: (title, description, picture) async {
         final outcome = await notifier.addStep(
           title: title,
           description: description,
+          shouldGenerateImage: picture.shouldGenerateImage,
         );
         final failure = outcome.failure;
         if (failure == null) {
-          followAddedCardImage(outcome.addedStepId, outcome.imageState);
+          if (picture.shouldGenerateImage) followAddedCardImage(outcome.addedStepId, outcome.imageState);
+          if (picture == CardAddPictureChoice.photo) photoPickStepId = outcome.addedStepId;
           return true;
         }
         if (mounted) {
@@ -306,10 +331,22 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
         _controller.animateToPage(
           last,
           duration: AppMotion.normal,
-          curve: Curves.easeOut,
+          curve: AppMotion.entry,
         );
       }
     });
+    _openPhotoPickForAddedCard(photoPickStepId);
+  }
+
+  /// 새 카드 고치기 시트 + 사진 고르기 (카드 추가하기에서 `사진 넣기`)
+  void _openPhotoPickForAddedCard(String? stepId) {
+    if (stepId == null) return;
+    for (final card in ref.read(routineFlowProvider).routine?.steps ?? const <ActionCard>[]) {
+      if (card.id == stepId) {
+        unawaited(_edit(card, shouldStartPhotoPick: true));
+        return;
+      }
+    }
   }
 
   /// 순서 변경 모드에 들어간다. 읽던 소리는 끊는다 — 카드가 움직이는데 이어 읽으면 어긋난다.
@@ -325,16 +362,33 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
     });
   }
 
-  /// `완료` — 바꾼 순서를 두고 나온다. 서버에는 저장하기가 보낸다.
-  void _finishReorder() => _leaveReorder(_reorderFocus);
-
-  /// `✕`·시스템 뒤로 — 들어오기 전 순서로 되돌리고 나온다.
-  void _cancelReorder() {
-    final snapshot = _orderSnapshot;
-    if (snapshot != null) {
-      ref.read(routineFlowProvider.notifier).restoreOrder(snapshot);
+  /// `완료`·`✕`·뒤로 — 바꾼 순서를 두고 나온다 (서버에는 저장하기가 보냄). 바뀌었으면 짧게 알림
+  void _finishReorder() {
+    final steps = ref.read(routineFlowProvider).routine?.steps ?? const <ActionCard>[];
+    final isOrderChanged = _isOrderChanged(_orderSnapshot?.steps, steps);
+    _leaveReorder(_reorderFocus);
+    if (isOrderChanged) {
+      showElumToast(context, context.l10n.cardReviewReorderChangedToast);
     }
-    _leaveReorder(_indexAtEnter);
+  }
+
+  /// 모드 동안 다른 도구를 누름 > 모드를 마치고 그 도구 실행 (눌러도 아무 일 없는 버튼 없음)
+  void _runAfterLeavingReorder(VoidCallback runTool) {
+    if (!_reorderMode) return runTool();
+    _finishReorder();
+    // 페이지 뷰가 다시 만들어진 다음 프레임에 (카드 고치기 대상 = 정면 카드)
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) runTool();
+    });
+  }
+
+  /// 들어올 때 순서 <-> 지금 순서 (카드 id 차례 비교)
+  bool _isOrderChanged(List<ActionCard>? before, List<ActionCard> after) {
+    if (before == null || before.length != after.length) return before != null;
+    for (var index = 0; index < after.length; index++) {
+      if (before[index].id != after[index].id) return true;
+    }
+    return false;
   }
 
   /// 모드를 나온다. 페이지 뷰는 새로 만들어지므로 [index] 카드에 세워 이어 본다.
@@ -354,10 +408,11 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
 
   @override
   Widget build(BuildContext context) {
-    final routine = ref.watch(routineFlowProvider).routine;
+    final routine = ref.watch(routineFlowProvider.select((flow) => flow.routine));
     final cards = routine?.steps ?? const <ActionCard>[];
     final routineId = routine?.id ?? '';
     final notifier = ref.read(routineFlowProvider.notifier);
+    final hasScheduleTool = shouldShowScheduleTool;
 
     // 만들어진 카드가 없으면 확인할 것이 없다. 홈으로 돌려보낸다.
     if (cards.isEmpty) {
@@ -374,129 +429,118 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
       );
     }
 
+    // 가로 태블릿 두 칸: 왼쪽 머리 · 카드 | 오른쪽 보상 · 도구 · 저장 (#1457)
+    final isWideLayout = context.layoutMetrics.hasTwoPanes;
+    // 태블릿 세로: 폰 기둥 대신 화면 폭을 쓰는 한 열 (카드 크게 · 큰 버튼)
+    final isTabletPortrait = context.layoutMetrics.isScaleOverridden && !isWideLayout;
+    final isTabletLayout = isWideLayout || isTabletPortrait;
+    _syncControllerToLayout(isTabletLayout);
+    final saveButton = _buildSaveButton();
+    // 크기 0 — 막은 루트 오버레이에 그린다. 모드가 바뀌어도 같은 자리에 둔다
+    final coachMark = CardReviewCoachMark(
+      keys: _coachKeys,
+      cardCount: cards.length,
+      hasScheduleTool: hasScheduleTool,
+      canStart: !_reorderMode,
+    );
+    final headingBlock = _buildHeadingBlock(routine);
+    final cardsView = _buildCardsView(
+      cards: cards,
+      routine: routine,
+      routineId: routineId,
+    );
+    final rewardRow = _reorderMode
+        ? const CardReviewReorderHint()
+        : CardReviewRewardRow(
+            reward: routine?.hasReward ?? false ? routine?.rewardDisplay : null,
+            rewardLanguage: routine?.language ?? 'ko',
+            onTap: () => context.push(Routes.routineReward, extra: true),
+          );
+    // 도구 크기: 폰 한 줄 · 태블릿 세로 큰 한 줄 · 가로 두 칸 큰 2×2
+    final toolSize = isWideLayout
+        ? CardReviewToolSize.largeGrid
+        : isTabletPortrait
+        ? CardReviewToolSize.largeRow
+        : CardReviewToolSize.regular;
+    final toolRow = _buildToolRow(cards: cards, hasScheduleTool: hasScheduleTool, size: toolSize);
+
     return RoutineFlowScaffold(
-      // 순서 변경 중에는 나가도 잃을 것이 없다 — 뒤로는 모드만 닫는다(되돌림 포함).
+      // 순서 바꾸는 중에는 나가도 잃을 것이 없다 — 뒤로는 모드만 마친다(바꾼 순서 그대로).
       // 그 밖에는 카드를 만든 순간 서버에 임시저장으로 남는다 — 나가도 날아가지 않는다.
-      // 홈에서 편집하러 온 이미 저장한 일과는 뺀 카드만 저장하기를 기다린다.
+      // 홈에서 편집하러 온 이미 저장한 일과는 뺀 카드·바꾼 순서가 저장하기를 기다린다.
       leave: _reorderMode
           ? null
           : routine?.status == 'PENDING_REVIEW'
           ? RoutineLeave.draft
-          : RoutineLeave.edit,
+          // 뺀 카드나 바꾼 순서가 있을 때만 묻는다 (순서만 바꿨으면 그 말만)
+          : RoutineLeave.ofEditing(
+              hasRemovedCard: notifier.pendingRemovedStepIds.isNotEmpty,
+              hasChangedOrder: notifier.hasPendingOrderChange,
+            ),
       // 뒤로도 흐름을 떠난다 — 홈과 같이 묻고, 나가면 흐름을 연 화면(홈·임시저장)으로
       // 간다. 카드를 만든 뒤 흐름 안으로 되돌아가면 앞 화면들이 `남지 않아요` 라고
       // 사실과 다르게 말하고, 거기서 바꾼 보상·답은 다시 만들지 않아 버려진다.
       backLeavesFlow: true,
-      onBack: _reorderMode ? _cancelReorder : () => leaveRoutineFlow(context),
+      onBack: _reorderMode ? _finishReorder : () => leaveRoutineFlow(context),
       topBar: _reorderMode
-          ? CardReviewReorderTopBar(onClose: _cancelReorder)
+          ? CardReviewReorderTopBar(onClose: _finishReorder)
           : null,
       showDraftAction: !_reorderMode,
+      // 나가는 길은 뒤로 · 임시저장 둘 (홈은 임시저장과 같은 일이라 뺌)
+      isHomeVisible: false,
       onHelp: () => ref
           .read(cardReviewCoachProvider.notifier)
-          .replay(cardCount: cards.length),
+          .replay(cardCount: cards.length, hasScheduleTool: hasScheduleTool),
       // 코치마크 중 뒤로가기는 안내만 닫는다 (나가기 확인을 띄우지 않음)
       shouldIgnoreSystemBack: ref.watch(
         cardReviewCoachProvider.select((state) => state.isActive),
       ),
-      // 저장 버튼은 시안 y=730~796 — 프레임 바닥에서 56
-      bottomFigmaInset: 56,
-      bottomButton: KeyedSubtree(
-        key: _coachKeys.save,
-        child: ElumButton(
-          label: _reorderMode
-              ? context.l10n.cardReviewReorderDone
-              : context.l10n.cardReviewSave,
-          onPressed: _reorderMode ? _finishReorder : _save,
-          loading: busy,
-        ),
-      ),
+      // 태블릿은 저장 버튼이 배치 안에 (아래 고정 버튼 없음)
+      bottomButton: isTabletLayout ? null : saveButton,
       aurora: CardReviewScreen.aurora,
-      child: Column(
-        children: [
-          // 크기 0 — 막은 루트 오버레이에 그린다. 모드가 바뀌어도 같은 자리에 둔다
-          CardReviewCoachMark(
-            keys: _coachKeys,
-            cardCount: cards.length,
-            canStart: !_reorderMode,
-          ),
-          // 상단바(끝 111) → 머리 y=123 → 카드 y=161. 순서 모드는 머리가 없어도 같은 높이다.
-          SizedBox(height: 12.h),
-          CardReviewHeading(
-            routine: routine,
-            isReorderMode: _reorderMode,
-            onTitleEditTap: renameRoutineInFlow,
-          ),
-          SizedBox(height: 16.h),
-          Expanded(
-            child: _reorderMode
-                ? CardReviewReorderList(
-                    cards: cards,
-                    routineId: routineId,
-                    language: routine?.language ?? 'ko',
-                    cardWidth: CardReviewScreen._cardWidth,
-                    cardGap: CardReviewScreen._cardGap,
-                    onReorder: notifier.moveStep,
-                    initialIndex: _indexAtEnter,
-                    onFocusChanged: (index) => _reorderFocus = index,
-                  )
-                : PageView.builder(
-                    controller: _controller,
-                    itemCount: cards.length,
-                    // 카드를 넘기면 수정 버튼의 대상도 바뀐다
-                    onPageChanged: (index) =>
-                        setState(() => _currentIndex = index),
-                    itemBuilder: (context, index) => Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: (CardReviewScreen._cardGap / 2).w,
-                      ),
-                      child: ActionCardView(
-                        key: ValueKey(cards[index].id),
-                        card: cards[index],
-                        index: index,
-                        routineId: routineId,
-                        language: routine?.language ?? 'ko',
-                        onSpeak: () => _speak(cards[index]),
-                        isSpeaking: _speakingId == cards[index].id,
-                        isImageGenerating: isAddedCardImageGenerating(
-                          cards[index].id,
-                        ),
-                        // 마지막 한 장은 지울 수 없다 — 버튼 자체를 숨긴다
-                        onDelete: cards.length > 1
-                            ? () => _confirmRemove(cards[index])
-                            : null,
-                      ),
-                    ),
-                  ),
-          ),
-          // 카드 끝 571 → 보상 줄 587
-          SizedBox(height: 16.h),
-          if (_reorderMode)
-            const CardReviewReorderHint()
-          else
-            CardReviewRewardRow(
-              reward: routine?.hasReward ?? false
-                  ? routine!.rewardDisplay
-                  : null,
-              rewardLanguage: routine?.language ?? 'ko',
-              onTap: () => context.push(Routes.routineReward, extra: true),
+      child: isTabletPortrait
+          ? CardReviewTabletPortraitBody(
+              coachMark: coachMark,
+              heading: headingBlock,
+              cards: cardsView,
+              rewardRow: rewardRow,
+              toolRow: toolRow,
+              saveButton: saveButton,
+              pageDots: _reorderMode ? null : CoachDots(count: cards.length, index: _currentIndex),
+            )
+          : isWideLayout
+          ? CardReviewWideBody(
+              coachMark: coachMark,
+              heading: headingBlock,
+              cards: cardsView,
+              rewardRow: rewardRow,
+              toolRow: toolRow,
+              saveButton: saveButton,
+              pageDots: _reorderMode ? null : CoachDots(count: cards.length, index: _currentIndex),
+            )
+          : Column(
+              children: [
+                coachMark,
+                // 상단바(끝 111) → 머리 y=123 → 카드 y=161. 순서 모드는 머리가 없어도 같은 높이다.
+                SizedBox(height: 12.h),
+                headingBlock,
+                SizedBox(height: 16.h),
+                Expanded(child: cardsView),
+                // 카드 끝 571 → 보상 줄 587
+                SizedBox(height: 16.h),
+                rewardRow,
+                // 보상 줄 끝 633 → 도구 버튼 654
+                SizedBox(height: 21.h),
+                toolRow,
+                // 하단 버튼 띠 위 흐림(16)에 도구 버튼 아랫부분이 가리지 않게
+                SizedBox(height: ElumScaffold.bottomFadeHeight.h),
+              ],
             ),
-          // 보상 줄 끝 633 → 도구 버튼 654
-          SizedBox(height: 21.h),
-          CardReviewToolRow(
-            reorderKey: _coachKeys.reorder,
-            editKey: _coachKeys.edit,
-            reorderMode: _reorderMode,
-            onReorder: _enterReorder,
-            // 눌린 버튼을 다시 누르면 `완료` 처럼 나온다
-            onFinishReorder: _finishReorder,
-            // 카드 삭제로 인덱스가 목록 밖을 가리킬 수 있어 clamp로 방어한다
-            onEdit: () =>
-                _edit(cards[_currentIndex.clamp(0, cards.length - 1)]),
-            onAdd: _add,
-          ),
-        ],
-      ),
     );
   }
+
+
+  /// 카드를 넘김: 수정 버튼의 대상도 바뀜
+  void _onCardPageChanged(int index) => setState(() => _currentIndex = index);
+
 }

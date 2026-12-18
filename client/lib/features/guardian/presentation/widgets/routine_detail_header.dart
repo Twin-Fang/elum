@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../core/assets/app_assets.dart';
+import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
-import 'routine_title_edit_label.dart';
+import '../../../../core/widgets/kept_text.dart';
 
 /// 스크롤해도 남는 머리 부분.
 class RoutineDetailHeader extends StatelessWidget {
@@ -19,6 +20,7 @@ class RoutineDetailHeader extends StatelessWidget {
     this.onMoreTap,
     this.onTitleEditTap,
     this.onExportTap,
+    this.progressLabel,
   });
 
   final String title;
@@ -35,11 +37,36 @@ class RoutineDetailHeader extends StatelessWidget {
   /// 있으면 제목 옆 연필 > 이름 바꾸기 (고칠 수 있는 일과만)
   final VoidCallback? onTitleEditTap;
 
-  /// 있으면 제목 오른쪽에 내려받기 버튼 > 인쇄용으로 받기 (#1073)
+  /// 있으면 제목 오른쪽에 ↓ 버튼 > 카드 저장하기 (#1073 · #1461)
   final VoidCallback? onExportTap;
 
-  /// ⋯ 아이콘 한 변
-  static const _moreIconSize = 24.0;
+  /// 제목 아래 진행 한 줄 (`오늘 2/5 했어요`). 없으면 자리도 없다 (#1298)
+  final String? progressLabel;
+
+  /// 동그라미 버튼(누르는 자리 48)과 제목 첫 줄 가운데를 맞추는 위 여백
+  static const _titleTopInset = 10.0;
+
+  /// 제목: 일과 글 언어 + 어절 단위 줄바꿈 (끝 글자 하나만 다음 줄로 넘어가지 않게). 고칠 수 있으면 제목도 눌러 이름 바꾸기
+  Widget _buildTitle(BuildContext context) {
+    final title = Padding(
+      padding: EdgeInsets.only(top: _titleTopInset.h),
+      child: ContentLocale(
+        language: language,
+        child: KeptText(
+          this.title,
+          style: context.typo.sheetTitle.copyWith(color: context.colors.sheetTitleText),
+        ),
+      ),
+    );
+    final onTitleEditTap = this.onTitleEditTap;
+    if (onTitleEditTap == null) return title;
+    return AppPressable(
+      onTap: onTitleEditTap,
+      scaleDown: AppPressable.scaleCard,
+      semanticLabel: context.l10n.routineTitleEdit,
+      child: title,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,53 +81,40 @@ class RoutineDetailHeader extends StatelessWidget {
       //
       // 위는 **12**다. 16 으로 두어 손잡이가 시안보다 4 내려가 있었다.
       // 아래 제목까지의 간격에서 그 4 를 되돌려 주므로 목록은 제자리다.
-      padding: EdgeInsets.fromLTRB(24.w, 12.h, 24.w, 8.h),
+      padding: EdgeInsets.fromLTRB(24.w, ElumSheetSurface.defaultHandleTop.h, 24.w, 8.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Center(child: ElumSheetHandle()),
           // 위 여백에서 줄인 4 를 여기서 되돌린다 — 손잡이만 올라가고 제목·목록은 시안 자리에 그대로 있다
           SizedBox(height: 24.h),
+          // 제목(어절 단위 줄바꿈) + 오른쪽 같은 모양 동그라미 셋: 이름 바꾸기 · 카드 저장하기 ↓ · ⋯ (#1458)
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: RoutineTitleEditLabel(
-                    title: title,
-                    language: language,
-                    style: context.typo.sheetTitle.copyWith(
-                      color: colors.sheetTitleText,
-                    ),
-                    onEditTap: onTitleEditTap,
-                  ),
+              Expanded(child: _buildTitle(context)),
+              if (onTitleEditTap case final onTitleEditTap?)
+                ElumCircleIconButton(
+                  iconAsset: AppAssets.iconPencilEdit,
+                  semanticLabel: context.l10n.routineTitleEdit,
+                  onTap: onTitleEditTap,
                 ),
-              ),
-              if (onExportTap != null)
-                _HeaderIconButton(
-                  asset: AppAssets.iconDownload,
+              if (onExportTap case final onExportTap?) ...[
+                SizedBox(width: 8.w),
+                ElumCircleIconButton(
+                  iconAsset: AppAssets.iconDownload,
                   semanticLabel: context.l10n.cardExportOpen,
-                  onTap: onExportTap!,
+                  onTap: onExportTap,
                 ),
-              if (onMoreTap != null)
-                AppPressable(
-                  onTap: onMoreTap,
-                  scaleDown: AppPressable.scaleIcon,
+              ],
+              if (onMoreTap case final onMoreTap?) ...[
+                SizedBox(width: 8.w),
+                ElumCircleIconButton(
+                  iconAsset: AppAssets.iconMenuDots,
                   semanticLabel: context.l10n.routineDetailMore,
-                  child: Padding(
-                    padding: EdgeInsets.all(8.w),
-                    child: SvgPicture.asset(
-                      AppAssets.iconMenuDots,
-                      width: _moreIconSize.w,
-                      height: _moreIconSize.w,
-                      excludeFromSemantics: true,
-                      colorFilter: ColorFilter.mode(
-                        colors.sheetTitleText,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ),
+                  onTap: onMoreTap,
                 ),
+              ],
             ],
           ),
           if (caption != null) ...[
@@ -110,34 +124,15 @@ class RoutineDetailHeader extends StatelessWidget {
               style: context.typo.body.copyWith(color: colors.textSecondary),
             ),
           ],
+          if (progressLabel case final progressLabel?) ...[
+            SizedBox(height: 4.h),
+            Text(
+              progressLabel,
+              style: context.typo.body.copyWith(color: colors.textSecondary),
+            ),
+          ],
         ],
       ),
     );
   }
-}
-
-/// 머리 오른쪽 아이콘 버튼 (⋯ 와 같은 크기 · 여백)
-class _HeaderIconButton extends StatelessWidget {
-  const _HeaderIconButton({required this.asset, required this.semanticLabel, required this.onTap});
-
-  final String asset;
-  final String semanticLabel;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => AppPressable(
-    onTap: onTap,
-    scaleDown: AppPressable.scaleIcon,
-    semanticLabel: semanticLabel,
-    child: Padding(
-      padding: EdgeInsets.all(8.w),
-      child: SvgPicture.asset(
-        asset,
-        width: RoutineDetailHeader._moreIconSize.w,
-        height: RoutineDetailHeader._moreIconSize.w,
-        excludeFromSemantics: true,
-        colorFilter: ColorFilter.mode(context.colors.sheetTitleText, BlendMode.srcIn),
-      ),
-    ),
-  );
 }

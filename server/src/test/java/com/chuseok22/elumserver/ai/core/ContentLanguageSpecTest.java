@@ -26,7 +26,19 @@ class ContentLanguageSpecTest {
     assertThat(ko.stepDescriptionHint())
       .isEqualTo("소리 내어 읽어줄 아주 짧은 한 문장. 공백 포함 12자 안팎, 행동 하나만. "
         + "'~고', '~해서', '~한 뒤', 쉼표로 행동을 잇지 않는다 (나쁜 예: '이불을 덮고 누워요', 좋은 예: '침대에 누워요'). "
-        + "title을 되풀이하지 않고 쉬운 말로 (예: '학교 갈 옷을 입어요')");
+        + "title의 행동을 더 자세히 풀어 쓴다. 끝 동사는 title과 같게, title에 없는 새 행동을 더하지 않는다 "
+        + "(예: title '옷을 입어요' > '학교 갈 옷을 입어요')");
+  }
+
+  @Test
+  @DisplayName("ko 도 영어 틀용 어조·길이·예시 칸이 차 있다 (질문 예시는 ko 질문 지시문이 따로 있어 비움, #1375)")
+  void ko_templateFieldsFilled() {
+    ContentLanguageSpec ko = ContentLanguageSpec.of(AppLocale.KO);
+
+    assertThat(ko.englishName()).isEqualTo("Korean");
+    assertThat(java.util.List.of(ko.toneGuide(), ko.stepTitleLength(), ko.descriptionLength(), ko.stepTitleExamples(),
+      ko.descriptionExamples(), ko.routineTitleExamples())).allSatisfy(text -> assertThat(text).isNotBlank());
+    assertThat(ko.toneGuide()).contains("요");
   }
 
   @Test

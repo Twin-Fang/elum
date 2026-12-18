@@ -30,7 +30,7 @@ class AdminDashboardTemplateTest {
 
   static AdminDashboardSummary summary() {
     return new AdminDashboardSummary(
-      10, 4, 1, 3, 7,
+      10, 4, 1, 5, 3, 5,
       new AdminRoutineStatusCounts(5, 1, 2, 2),
       new TodayAiStats(4, 4, 1234, 0.12),
       new SettingsOverview(2, List.of(
@@ -57,12 +57,15 @@ class AdminDashboardTemplateTest {
   }
 
   @Test
-  @DisplayName("요금제 분포는 Pro/Free 인원·비율을 그리고 각각 회원 목록 필터로 연결한다")
+  @DisplayName("요금제 분포는 적용 Pro/Free 인원·비율과 구독 중 Pro 수를 따로 그리고, 구독 중 Pro 만 회원 목록 필터로 연결한다")
   void rendersPlanDistribution() {
     String html = renderDashboard();
 
-    assertThat(html).contains("data-plan-distribution", "Pro <b>3</b>명", "Free <b>7</b>명",
-      "width:30%", "/admin/members?plan=PRO", "/admin/members?plan=FREE");
+    // Pro 5 = 구독 3 + 선물·체험 2, 막대는 적용 Pro 비율
+    assertThat(html).contains("data-plan-distribution", "Pro <b>5</b>명", "Free <b>5</b>명",
+      "width:50%", "구독 중 Pro <b>3</b>명", "/admin/members?plan=PRO");
+    // 적용 Pro/Free 와 같은 목록 필터는 없으므로 Free 링크는 걸지 않는다 (구독 행 기준 필터와 숫자가 어긋남)
+    assertThat(html).doesNotContain("/admin/members?plan=FREE");
   }
 
   @Test
@@ -90,7 +93,7 @@ class AdminDashboardTemplateTest {
     AdminDashboardSummary base = summary();
     AdminDashboardSummary withItems = new AdminDashboardSummary(
       base.memberCount(), base.activeMemberCount(), base.suspendedMemberCount(), base.proMemberCount(),
-      base.freeMemberCount(), base.routineStats(), base.todayAiStats(), base.configOverview(), base.activity(),
+      base.subscribedProMemberCount(), base.freeMemberCount(), base.routineStats(), base.todayAiStats(), base.configOverview(), base.activity(),
       attention(3, 1, 2, List.of(new AiProviderStatus("OpenAI 그림", AiProviderHealth.CREDIT_EXHAUSTED, 0, 0, 0,
         null, base.aggregatedAt(), AiFailureKind.CREDIT, "no credits"))),
       base.usdToKrwRate(), base.aggregatedAt());

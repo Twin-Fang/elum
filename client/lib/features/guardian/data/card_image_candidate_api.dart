@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dio_provider.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/network/app_failure.dart';
+import '../../../core/network/server_error_code.dart';
 import '../../../shared/models/action_card.dart';
 import '../domain/image_redraw_hint.dart';
 
@@ -16,6 +17,9 @@ class CardImageCandidateApi {
   CardImageCandidateApi(this._dio);
 
   final Dio _dio;
+
+  /// 후보 받기 응답 헤더: 바꾸기에 보낼 후보 열쇠 (서버 RoutineStepImageController 와 같은 이름)
+  static const candidateImagePathHeader = 'X-Image-Candidate-Path';
 
   static String _base(String routineId, String stepId) => '/api/routines/$routineId/steps/$stepId/image';
 
@@ -44,19 +48,30 @@ class CardImageCandidateApi {
     }
   }
 
-  /// 후보 그림 바이트 (`GET .../image/candidate`). 실패하면 null
-  Future<Uint8List?> fetchCandidateImage({required String routineId, required String stepId}) async {
+  /// 후보 그림 바이트 + 열쇠 (`GET .../image/candidate`, 열쇠는 헤더 [candidateImagePathHeader])
+  /// 후보 없음(404 ROUTINE_STEP_IMAGE_CANDIDATE_NOT_FOUND) > notFound, 그 밖의 실패 > failed
+  Future<CardCandidateFetchResult> fetchCandidate({required String routineId, required String stepId}) async {
     try {
       final response = await _dio.get<List<int>>(
         '${_base(routineId, stepId)}/candidate',
         options: Options(responseType: ResponseType.bytes),
       );
       final bytes = response.data;
-      if (bytes == null || bytes.isEmpty) return null;
-      return Uint8List.fromList(bytes);
+      if (bytes == null || bytes.isEmpty) {
+        return const CardCandidateFetchResult.failed(AppFailure(fault: NetworkFault.app));
+      }
+      final candidateImagePath = response.headers.value(candidateImagePathHeader)?.trim();
+      return CardCandidateFetchResult.found(
+        Uint8List.fromList(bytes),
+        candidateImagePath: candidateImagePath == null || candidateImagePath.isEmpty ? null : candidateImagePath,
+      );
     } catch (e) {
+      final failure = AppFailure.of(e);
+      if (failure.server?.code == ServerErrorCode.routineStepImageCandidateNotFound) {
+        return const CardCandidateFetchResult.notFound();
+      }
       AppLogger.error('card', '그림 후보 받기 실패: $e');
-      return null;
+      return CardCandidateFetchResult.failed(failure);
     }
   }
 
@@ -120,6 +135,28 @@ class CardCandidateDrawResult {
   const CardCandidateDrawResult.failed(AppFailure this.failure) : candidate = null;
 
   final CardImageCandidate? candidate;
+  final AppFailure? failure;
+}
+
+/// 후보 받기 결과 3가지: 받음(열쇠는 예전 서버면 null), 후보 없음, 실패
+@immutable
+class CardCandidateFetchResult {
+  const CardCandidateFetchResult.found(Uint8List this.imageBytes, {required this.candidateImagePath})
+      : isNotFound = false,
+        failure = null;
+  const CardCandidateFetchResult.notFound()
+      : imageBytes = null,
+        candidateImagePath = null,
+        isNotFound = true,
+        failure = null;
+  const CardCandidateFetchResult.failed(AppFailure this.failure)
+      : imageBytes = null,
+        candidateImagePath = null,
+        isNotFound = false;
+
+  final Uint8List? imageBytes;
+  final String? candidateImagePath;
+  final bool isNotFound;
   final AppFailure? failure;
 }
 

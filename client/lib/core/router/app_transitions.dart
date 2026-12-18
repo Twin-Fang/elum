@@ -13,7 +13,7 @@ import '../theme/app_motion.dart';
 /// 페이지 전환 시간. 테스트가 토큰 사용을 고정한다.
 const kPageTransitionDuration = AppMotion.slow;
 
-/// 수평 슬라이드 + fade. 온보딩 단계 진행처럼 "다음으로 나아가는" 전환.
+/// 수평 슬라이드 + fade. 온보딩 단계 진행 · 하위 화면 진입처럼 "다음으로 나아가는" 전환.
 CustomTransitionPage<void> slidePage(
   GoRouterState state,
   Widget child, {
@@ -32,23 +32,51 @@ CustomTransitionPage<void> slidePage(
     ),
     transitionDuration: kPageTransitionDuration,
     reverseTransitionDuration: kPageTransitionDuration,
-    transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      // 화면 폭의 25% 지점에서 미끄러져 들어온다 — 전폭 슬라이드보다 차분하고
-      // fade와 겹치면 이동 거리가 짧아도 방향성이 충분히 읽힌다.
-      final slide = Tween<Offset>(
-        begin: const Offset(0.25, 0),
-        end: Offset.zero,
-      ).chain(CurveTween(curve: AppMotion.decelerate)).animate(animation);
-
-      return FadeTransition(
-        opacity: CurveTween(curve: AppMotion.entry).animate(animation),
-        child: SlideTransition(position: slide, child: child),
-      );
-    },
+    transitionsBuilder: _slideTransition,
   );
 }
 
-/// fade 전환. 온보딩 완료 → 보호자 홈처럼 맥락이 바뀌는 진입.
+/// [slidePage] 와 같은 전환으로 경로 없이 화면을 연다 (돌려받을 값이 있거나 넘길 것이 객체인 하위 화면: 약관 문서 · 라이선스 전문 · 사진 권한)
+///
+/// 플랫폼 기본(MaterialPageRoute)으로 열면 이웃 화면과 전환이 다르고 태블릿에서 가운데 열에 담기지 않는다.
+Route<T> slideRoute<T>(
+  Widget child, {
+  ScreenLayoutKind layoutKind = ScreenLayoutKind.phoneColumn,
+}) {
+  return PageRouteBuilder<T>(
+    transitionDuration: kPageTransitionDuration,
+    reverseTransitionDuration: kPageTransitionDuration,
+    pageBuilder: (_, _, _) => AdaptivePageFrame(kind: layoutKind, child: child),
+    transitionsBuilder: _slideTransition,
+  );
+}
+
+/// 화면 폭의 25% 지점에서 미끄러져 들어온다 — 전폭 슬라이드보다 차분하고
+/// fade와 겹치면 이동 거리가 짧아도 방향성이 충분히 읽힌다.
+///
+/// 동작 줄이기면 미끄러지지 않고 흐려지기만 한다 ([flowPage] 와 같은 방식).
+Widget _slideTransition(
+  BuildContext context,
+  Animation<double> animation,
+  Animation<double> secondaryAnimation,
+  Widget child,
+) {
+  final faded = FadeTransition(
+    opacity: CurveTween(curve: AppMotion.entry).animate(animation),
+    child: child,
+  );
+  if (AppMotion.isReducedMotionOf(context)) return faded;
+  final slide = Tween<Offset>(
+    begin: const Offset(_slideShift, 0),
+    end: Offset.zero,
+  ).chain(CurveTween(curve: AppMotion.decelerate)).animate(animation);
+  return SlideTransition(position: slide, child: faded);
+}
+
+/// 하위 화면이 들어오는 거리 — 화면 폭의 25%
+const _slideShift = 0.25;
+
+/// fade 전환. 온보딩 완료 → 보호자 홈처럼 맥락이 바뀌는 진입. 동작 줄이기에서도 그대로 (흐려짐만이라)
 CustomTransitionPage<void> fadePage(
   GoRouterState state,
   Widget child, {
@@ -101,7 +129,7 @@ CustomTransitionPage<void> flowPage(GoRouterState state, Widget child) {
     transitionDuration: kPageTransitionDuration,
     reverseTransitionDuration: kPageTransitionDuration,
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      final reduceMotion = MediaQuery.disableAnimationsOf(context);
+      final reduceMotion = AppMotion.isReducedMotionOf(context);
 
       // 들어오는 화면 — 앞 화면이 비킨 뒤(30%부터) 떠오른다.
       final enter = CurvedAnimation(

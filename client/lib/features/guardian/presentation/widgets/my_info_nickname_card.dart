@@ -9,6 +9,7 @@ import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/elum_label_chip.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/min_tap_target.dart';
 import '../../../member/domain/guardian_account.dart';
@@ -31,9 +32,8 @@ class MyInfoNicknameCard extends StatelessWidget {
   static const _titleToEmail = 8.0;
   static const _emailToJoined = 14.0;
 
-  /// 정보 줄 아이콘 자리 24 · 달력 그림 20 · 아이콘과 글 사이 8
+  /// 정보 줄 그림 자리 24 (3D 그림이 자리를 채움) · 그림과 글 사이 8
   static const _infoIconSlot = 24.0;
-  static const _calendarIconSize = 20.0;
   static const _infoIconToText = 8.0;
 
   /// 이름과 칩 사이 8 · 연필 그림 16 (누름 영역 44 가 칩 옆 여백을 겸함)
@@ -71,14 +71,11 @@ class MyInfoNicknameCard extends StatelessWidget {
               if (joinedAt != null) ...[
                 SizedBox(height: _emailToJoined.h),
                 _InfoRow(
-                  leading: SvgPicture.asset(
-                    AppAssets.iconCalendar,
-                    width: _calendarIconSize.w,
-                    height: _calendarIconSize.w,
-                    colorFilter: ColorFilter.mode(
-                      colors.myInfoMutedIcon,
-                      BlendMode.srcIn,
-                    ),
+                  // 아래 메뉴 줄과 같은 3D 그림 (평면 선 아이콘 대신)
+                  leading: Image.asset(
+                    AppAssets.featureIconCalendar,
+                    width: _infoIconSlot.w,
+                    height: _infoIconSlot.w,
                     excludeFromSemantics: true,
                   ),
                   text: context.l10n.guardianMyInfoJoinedOn(joinedAt),
@@ -157,6 +154,7 @@ class MyInfoNicknameCard extends StatelessWidget {
       showElumToast(
         context,
         l10n.guardianNicknameChangeableFrom(l10n.monthDaySince(changeableAt)),
+        state: ElumStateKind.info,
       );
       return;
     }
@@ -170,19 +168,15 @@ class MyInfoNicknameCard extends StatelessWidget {
     if (isSaved) showElumToastOn(messenger, changedMessage);
   }
 
-  /// 가입 방법 배지 (아이디·비밀번호 가입이면 편지 아이콘)
+  /// 가입 방법 배지 (가입 방법을 모르면 이름표 3D 그림)
   Widget _emailLeading(BuildContext context, GuardianAccount account) {
     final provider = account.signInProvider;
     if (provider == null) {
-      // 달력 아이콘과 같은 크기 · 색
-      return SvgPicture.asset(
-        AppAssets.iconEnvelope,
-        width: _calendarIconSize.w,
-        height: _calendarIconSize.w,
-        colorFilter: ColorFilter.mode(
-          context.colors.myInfoMutedIcon,
-          BlendMode.srcIn,
-        ),
+      // 가입 방법을 모를 때: 달력 줄과 같은 3D 그림 (계정 이름표)
+      return Image.asset(
+        AppAssets.featureIconName,
+        width: _infoIconSlot.w,
+        height: _infoIconSlot.w,
         excludeFromSemantics: true,
       );
     }

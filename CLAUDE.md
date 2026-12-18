@@ -12,6 +12,8 @@
 elum/
 ├── client/   # Flutter 앱 (보호자 모드 + 이룸이 모드)
 ├── server/   # Spring Boot 서비스 서버
+├── site/     # 소개 사이트 (elum.suhsaechan.kr · 생성기와 배포는 site/README.md)
+├── brand/    # 브랜드 자산 원본 (로고) · 앱, 서버 관리자, 사이트 사본은 sync_brand_assets.py 로만 만든다
 └── docs/     # 기획 · 설계 문서
 ```
 
@@ -20,20 +22,21 @@ elum/
 모든 작업은 아래 순서를 따른다.
 
 ```
-설계 → 이슈 작성 → 구현 → 검증 → 커밋 → 푸시 → main 최신화 → 배포 → 완료 보고서 → 라벨 완료처리
+설계 → 이슈 작성 → 구현 → 검증 → 커밋 → 푸시 → deploy 최신화 → 배포 → 완료 보고서 → 라벨 완료처리
 ```
 
 | 단계 | 내용 | 도구 |
 | --- | --- | --- |
 | 1. 설계 | 요구사항·접근법을 정리하고 승인받는다. 결과는 `docs/superpowers/specs/`에 남긴다 | `/brainstorming` |
 | 2. 이슈 작성 | 아래 제목 규칙에 맞춰 이슈를 등록한다 | `/pro-github` |
-| 3. 구현 | `develop`에서 작업한다. **`main`에 직접 커밋하지 않는다** | `/pro-init-worktree` |
+| 3. 구현 | `develop`에서 작업한다. **`main`·`deploy`에 직접 커밋하지 않는다** | `/pro-init-worktree` |
 | 4. 검증 | 빌드·분석·동작 확인. **통과를 확인하기 전에 완료라고 말하지 않는다** | `flutter analyze`·`tool/check_*` / `./gradlew test` |
 | 5. 커밋 | 이슈 번호를 연결한다 | `/pro-commit` |
 | 6. 푸시 | **사용자가 명시적으로 요청할 때만** | |
-| 7. main 최신화 | **배포 전 `develop`에 `main`을 병합한다.** 생략하면 버전 충돌로 배포가 실패한다 | `git merge origin/main` |
-| 8. 배포 | develop → main 릴리스 PR을 올린다 | `/pro-changelog-deploy` |
+| 7. deploy 최신화 | **배포 전 `main`에 `deploy`를 병합한다.** 생략하면 버전 충돌로 배포가 실패한다 | `git merge origin/deploy` |
+| 8. 배포 | develop → main 병합(배포 안 됨) 뒤 main → deploy 릴리스 PR을 올린다 | `/pro-changelog-deploy` |
 | 8-1. 테스트 빌드 | **앱이 바뀐 이슈**에 `@projectops app build <브랜치명>` 댓글 (아래 설명) | `/pro-github` |
+| 8-2. develop 되돌리기 | 배포가 끝나면 `deploy` > `main` > `develop` 순서로 버전 커밋을 되돌린다 (아래 설명) | `/pro-github` |
 | 9. 완료 보고서 | **이슈가 마무리되면 해당 이슈에 구현 내용을 보고서로 남긴다** | `/pro-report` |
 | 10. 라벨 완료처리 | 라벨을 `작업완료`로 바꾸고 **이슈를 닫는다** | `/pro-github` |
 
@@ -81,7 +84,7 @@ Android 테스트 APK와 iOS 테스트 TestFlight(개발자 도구 켜진 `test`
 
 - 브랜치명은 `#` 포함 원본 그대로 쓰고, **원격에 올라가 있어야** 한다 (`git push origin <작업 브랜치>`). develop 에만 푸시하면 빌드가 브랜치를 못 찾는다.
 - **수정 커밋을 더 푸시했으면 댓글을 다시 단다.** 댓글을 단 시점의 브랜치 끝을 빌드한다.
-- 서버만 바뀐 이슈에는 달지 않는다. 배포 PR(`main`)은 개발자 도구가 꺼진 release 빌드만 만든다.
+- 서버만 바뀐 이슈에는 달지 않는다. 배포 PR(`deploy`)은 개발자 도구가 꺼진 release 빌드만 만든다.
 - 이슈를 닫을 때 이 댓글이 있는지 확인한다 (10단계 전 점검).
 
 ### 작업이 끝나면 이슈를 닫는다 (10단계)
@@ -100,43 +103,64 @@ Android 테스트 APK와 iOS 테스트 TestFlight(개발자 도구 켜진 `test`
 
 ```
 develop  ← 개발 브랜치 (모든 구현은 여기서)
+  ↓ 병합 (배포 안 됨)
+main     ← 기본 브랜치 (default) · 워크플로 파일이 반영되는 곳
   ↓ 릴리스 PR
-main     ← 배포 브랜치 (default) · 버전·릴리스 노트 자동 관리
+deploy   ← 배포 브랜치 · 푸시되면 앱 스토어 제출·서버 배포 · 버전·릴리스 노트 자동 관리
 ```
 
 **배포는 `/pro-changelog-deploy` 하나로 처리한다.**
 
-이 스킬이 develop push → 릴리스 PR 생성 → 릴리스 노트 작성 → automerge까지 진행한다.
-직접 PR을 만들거나 main에 머지하지 않는다.
+이 스킬이 릴리스 PR(main → deploy) 생성 → 릴리스 노트 작성 → automerge까지 진행한다.
+직접 PR을 만들거나 deploy에 머지하지 않는다.
+스킬이 develop → main 으로 가정하면 head 를 `main`, base 를 `deploy` 로 지정한다.
 
-> ⚠️ **`main`에 직접 커밋·푸시하지 않는다.** main은 배포 트리거이므로 의도치 않은 배포가 발생한다.
+> ⚠️ **`deploy`에 직접 커밋·푸시하지 않는다.** deploy는 배포 트리거이므로 의도치 않은 배포가 발생한다.
+> `main`은 배포되지 않는다. 워크플로 파일 수정은 main 에 머지해도 안전하다.
 
-### 배포 전 필수 — develop을 main으로 최신화한다 ⚠️
+### 배포 전 필수 — main을 deploy로 최신화한다 ⚠️
 
 **`/pro-changelog-deploy`를 부르기 전에 반드시 아래를 먼저 한다.**
 
 ```bash
 git fetch origin
-git log origin/develop..origin/main --oneline   # 비어있어야 정상
-git merge origin/main --no-edit                 # 내용이 있으면 병합
-git push origin develop
+git log origin/main..origin/deploy --oneline   # 비어있어야 정상
+git merge origin/deploy --no-edit              # 내용이 있으면 main 에서 병합
+git push origin main
 ```
 
-**왜 필요한가.** 릴리스 워크플로우가 머지 직후 **main에만** 버전 커밋을 남긴다
-(`version.yml` · `pubspec.yaml` · `build.gradle` · `README.md`). 이 커밋이 develop으로
-돌아오지 않으므로, 배포할 때마다 develop과 main의 버전이 한 칸씩 벌어진다.
+**왜 필요한가.** 릴리스 워크플로우가 머지 직후 **deploy에만** README 버전 커밋을 남기고,
+안전망 버전 증가도 deploy 직접 푸시에서만 돈다. 이 커밋이 main으로 돌아오지 않으므로
+방치하면 다음 배포에서 **버전 파일 머지 충돌**로 워크플로우가 실패할 수 있다.
+(전환 전 main 기준에서 실제로 v1.0.32 배포가 이 문제로 PR을 닫고 다시 열어야 했다.)
 
-방치하면 다음 배포에서 **버전 파일 머지 충돌**로 워크플로우가 실패한다.
-실제로 v1.0.32 배포 때 이 문제로 PR을 닫고 다시 열어야 했다.
-
-```
-main:     version 1.0.30  ← 릴리스 워크플로우가 올림
-develop:  version 1.0.31  ← 이쪽도 따로 올라감
-          → 다음 배포 시 CONFLICT (content): version.yml
-```
-
-> 충돌이 이미 났다면 `git merge origin/main`으로 해소한 뒤, **PR을 닫고 새로 연다.**
+> 충돌이 이미 났다면 `git merge origin/deploy`로 해소한 뒤, **PR을 닫고 새로 연다.**
 > 실패한 워크플로우는 재실행해도 옛 커밋 기준으로 돌아 다시 실패한다.
+
+### 배포 뒤 — 버전을 develop 으로 되돌린다 (#1523)
+
+릴리스 워크플로는 버전 커밋을 `main`, `deploy` 에만 남긴다. `develop` 의 버전 파일이 뒤처지지 않게 배포 뒤에 되돌린다.
+
+```bash
+git fetch origin
+git log origin/main..origin/deploy --oneline     # 내용이 있으면 main 에 deploy 를 먼저 병합
+git log origin/develop..origin/main --oneline    # 내용이 있으면 main > develop PR 을 만들어 병합
+```
+
+- main > develop 은 PR 로 병합한다 (`/pro-github` `create-pr --head main --base develop` > `merge-pr`). 버전 파일과 릴리스 문서만 들어온다.
+- iOS 테스트 빌드는 버전이 App Store 에 이미 출시돼 닫혀 있으면 다음 패치 버전으로 자동 전환한다 (projectops v4.119.0 반영). 되돌리기를 빠뜨려도 테스트 빌드가 멈추지는 않는다.
+- 테스트 빌드는 **빌드 대상 브랜치의** `.github/scripts` 를 쓴다. 2026-11-26 이전에 딴 브랜치는 develop 을 병합한 뒤 테스트 빌드를 요청한다.
+
+### 스토어 심사 제출과 빌드 번호 (#1523)
+
+| 무엇 | 어디서 정하나 |
+|---|---|
+| `deploy` 푸시가 심사 제출까지 가는가 | `.github/config/store-deploy.json` 의 `auto_submit_on_push` (지금 켜짐). 끄면 푸시 배포는 TestFlight, 내부 테스트까지만 |
+| 배포 모드 (`store_only` / `store_prepare` / `store_submit`) | 레포 변수 `IOS_DEPLOY_MODE`, `ANDROID_DEPLOY_MODE` (지금 `store_submit`). 급하면 변수만 `store_only` 로 바꾼다 |
+| iOS 빌드 번호 (테스트, 정식), Android 테스트 APK 번호 | 시간 기반 (`.github/scripts/build_number.py`, 약 9천만대) |
+| Play, Firebase 릴리스의 Android 빌드 번호 | `version.yml` 의 `version_code` (릴리스마다 1 증가) |
+
+워크플로를 손으로 돌리면(`workflow_dispatch`) 입력값이 우선하고 기본은 `store_only` 다 (심사 제출 없음).
 
 ### 여러 에이전트가 동시에 작업한다
 
@@ -199,7 +223,7 @@ develop:  version 1.0.31  ← 이쪽도 따로 올라감
 
 ⚠️ **루트 `README.md`의 `## 최신 버전 :` 라인은 워크플로우가 자동 관리한다. 수동으로 편집하지 않는다.**
 
-`PROJECT-COMMON-README-VERSION-UPDATE.yaml`이 main push마다 이 라인을 갱신한다.
+`PROJECT-COMMON-README-VERSION-UPDATE.yaml`이 deploy push마다 이 라인을 갱신한다.
 아래 제약을 어기면 워크플로우가 실패한다.
 
 - 마크다운 볼드(`**`) 사용 금지
@@ -210,7 +234,7 @@ develop:  version 1.0.31  ← 이쪽도 따로 올라감
 
 ## 브랜치 전략
 
-`develop`에서 작업을 모아 `main`으로 릴리스 PR을 올린다.
+`develop`에서 작업을 모아 `main`에 병합하고, `main`에서 `deploy`로 릴리스 PR을 올린다.
 버전·릴리스 노트는 워크플로우가 자동 관리한다.
 
 ## 서비스 원칙
@@ -241,7 +265,7 @@ develop:  version 1.0.31  ← 이쪽도 따로 올라감
 | --- | --- | --- |
 | 아이 · 아동 | **이룸이** | 연령을 암시한다 |
 | 휴대폰 | **기기** | 이룸이는 태블릿을 쓴다. 폰만 가리키는 말이 아니어야 한다 (2026-10-19) |
-| 코드 | **연결 암호** | 처음 보는 사람이 뜻을 모른다 |
+| 코드 · 암호 (기기 연결) | **연결 코드** (줄여 `코드`) | 2026-11-12 통일(#1276): 시안이 `코드`를 쓰고, `암호`는 보호자 화면 잠금 `비밀암호`와 헷갈린다 |
 | 모드 | **화면** | 보호자모드 → 보호자 화면 |
 | 강화 · 강화물 · 행동중재 | **보상** | 전문 용어다 |
 | 승인 · 승인 대기 | **임시저장 · 이어서** | 만들다 만 것이지 심사가 아니다 |
@@ -350,7 +374,7 @@ develop:  version 1.0.31  ← 이쪽도 따로 올라감
 
 프롬프트·스키마·그림 품질을 실제 AI 호출로 시험할 때의 절대 규칙이다. 돈이 나가는 호출이라 어기면 비용과 잘못된 결론이 남는다.
 
-- **Gemini 이미지 모델(`gemini-2.5-flash-image` 등)은 사용자가 "Gemini 이미지로 테스트해"라고 명시하지 않는 한 절대 쓰지 않는다.** 코드 기본값이 Gemini여도 쓰지 않는다. 운영 그림 제공자는 OpenAI(`gpt-image-1-mini`)다.
+- **Gemini 이미지 모델(`gemini-2.5-flash-image` 등)은 사용자가 "Gemini 이미지로 테스트해"라고 명시하지 않는 한 절대 쓰지 않는다.** 코드 기본값이 Gemini여도 쓰지 않는다. 운영 그림 제공자는 Cloudflare(`@cf/black-forest-labs/flux-2-klein-4b`, 2026-11-11~)이고 OpenAI(`gpt-image-1-mini`)는 실패 시 예비 경로다.
 - **시험 전에 운영 서버 상태를 먼저 확인한다.** 텍스트 제공자와 모델, 그림 제공자와 모델과 품질, 그림 지시문 언어(KO/EN), 운영 DB `prompt_template` 본문(관리자가 손으로 고쳐 코드 기본값과 다르다)을 확인하고 그 값으로만 시험한다. 확인하지 못한 값은 "미확인"이라고 보고에 적고, 코드 기본값으로 대신 가정해 돌리지 않는다.
 - **운영과 다른 조건으로 한 결과는 품질 근거로 쓰지 않는다.** 운영 이미지 모델은 참조 이미지를 못 받고 품질이 낮아 Gemini 그림과 결과가 다르다.
 - 평가 하네스는 `server/tool/prompt-eval/`이고 운영 조건은 `prod-config.json` 한 곳에 둔다. 그림 호출은 장수와 추정 비용을 먼저 보여 주고 `--yes`가 있어야 실행된다.

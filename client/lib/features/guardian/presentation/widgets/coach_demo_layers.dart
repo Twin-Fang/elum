@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/coach_mark_overlay.dart';
+import '../../../../core/widgets/coach_mark_parts.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import 'coach_demo_content.dart';
 import 'coach_demo_parts.dart';
 import 'library_routine_tile.dart';
@@ -14,16 +15,83 @@ import 'library_routine_tile.dart';
 /// 모두 `CoachMarkStep.demoBuilder` 에 꽂을 수 있게 [Positioned] 를 돌려준다.
 /// 한 주기는 [AppMotion.coachDemoLoop]. 동작 줄이기면 멈춘 마지막 장면만 그린다.
 
-/// 누르기: 손가락이 칸을 누르고 링이 퍼짐 (시트는 올리지 않는다: 어두운 막 위에 밝은 시트만 튀어 보인다)
-Widget tapDemo(BuildContext context, Rect target) =>
-    _pressWithRingDemo(target);
+/// 누르기: 대상 모양 그대로 눌렸다가 번짐 (시트는 올리지 않는다: 어두운 막 위에 밝은 시트만 튀어 보인다)
+Widget tapDemo(BuildContext context, CoachHole hole) => buildCoachDemoLoop(
+  endScene: _tapPeak,
+  builder: (context, t) => _tapPress(hole, t),
+);
 
-/// 길게 눌렀다 떼기: 꾹 누르면 링이 퍼지고, 손을 떼면 칸 옆에 메뉴가 뜬다 (끌지 않으면 메뉴)
+/// 누르기 한 번의 눌림 꼭대기 (동작 줄이기 멈춤 장면: 대상 테두리가 또렷한 순간)
+const _tapPeak = 0.15;
+
+/// 누르기 한 번: 0.05~0.25 눌렀다 뗌, 0.12~0.45 번짐
+Widget _tapPress(CoachHole hole, double t) => CoachDemoPressOutline(
+  rect: hole.rect,
+  radius: hole.radius,
+  press: coachDemoPulse(t, 0.05, 0.25),
+  ripple: coachDemoPhase(t, 0.12, 0.45),
+);
+
+/// 예약: 누른 뒤 도구 겉면이 고른 반복 요약(`평일 오전 8:00`)으로 바뀌어 머묾 > 끝에 되돌아감
+///
+/// [pickedFace] 는 요약이 적힌 도구 겉면 (실제 도구와 같은 부품)
+Widget scheduleTapDemo(
+  BuildContext context,
+  CoachHole hole, {
+  required Widget pickedFace,
+}) => buildCoachDemoLoop(
+  endScene: 0.6,
+  builder: (context, t) {
+    final appear = coachDemoPhase(t, 0.3, 0.4) * (1 - coachDemoPhase(t, 0.9, 1));
+    return Stack(
+      children: [
+        Positioned.fromRect(
+          rect: hole.rect,
+          child: Opacity(
+            opacity: appear,
+            child: Transform.scale(
+              scale: 0.92 + 0.08 * AppMotion.springPop.transform(appear),
+              child: pickedFace,
+            ),
+          ),
+        ),
+        _tapPress(hole, t),
+      ],
+    );
+  },
+);
+
+/// 저장: 누른 뒤 버튼 오른쪽 안에 보내기 체크(보낸 뒤 토스트와 같은 그림)가 톡 튀어나와 머묾
+Widget sendTapDemo(BuildContext context, CoachHole hole) => buildCoachDemoLoop(
+  endScene: 0.6,
+  builder: (context, t) {
+    final checkSize = ElumStateIcon.tileSize.w;
+    final isCheckShown = t >= 0.3 && t < 0.9;
+    return Stack(
+      children: [
+        _tapPress(hole, t),
+        // 이름은 가운데라 오른쪽 안쪽에 둠 (버튼 밖·화면 끝으로 나가지 않음)
+        if (isCheckShown)
+          Positioned(
+            left: hole.rect.right - context.space.md.w - checkSize,
+            top: hole.rect.center.dy - checkSize / 2,
+            // 보내기 토스트 앞 판과 같은 연한 민트 체크를 둥글게
+            child: const ClipOval(
+              child: ElumStateIcon.tile(kind: ElumStateKind.success, isPoppingIn: true),
+            ),
+          ),
+      ],
+    );
+  },
+);
+
+/// 길게 눌렀다 떼기: 꾹 누르면 대상 모양이 번지고, 손을 떼면 칸 옆에 메뉴가 뜬다 (끌지 않으면 메뉴)
 ///
 /// 메뉴는 칸 카드 오른쪽 끝에서 띄운다. 화면 오른쪽 끝을 넘으면 칸 왼쪽으로 돌린다.
-Widget longPressDemo(BuildContext context, Rect target) => buildCoachDemoLoop(
+Widget longPressDemo(BuildContext context, CoachHole hole) => buildCoachDemoLoop(
   endScene: 0.85,
   builder: (context, t) {
+    final target = hole.rect;
     final screenWidth = MediaQuery.sizeOf(context).width;
     final menuWidth = CoachDemoAnchoredMenu.width.w;
     final gap = context.space.sm.w;
@@ -43,19 +111,17 @@ Widget longPressDemo(BuildContext context, Rect target) => buildCoachDemoLoop(
       media.padding.top,
       (menuBottomLimit - menuHeight).clamp(media.padding.top, double.infinity),
     );
-    final appear = coachDemoPhase(t, 0.5, 0.6);
+    // 메뉴를 일찍 띄워 오래 둔다: 말풍선 화살표가 메뉴 아래 끝에 붙어 있다
+    final appear = coachDemoPhase(t, 0.3, 0.38);
     return Stack(
       children: [
-        CoachDemoFinger(
-          center: target.center,
+        // 꾹 누름: 눌린 채 머물다 0.25~0.3 에 뗌
+        CoachDemoPressOutline(
+          rect: target,
+          radius: hole.radius,
           press:
-              coachDemoPhase(t, 0.1, 0.2) * (1 - coachDemoPhase(t, 0.45, 0.5)),
-          appear:
-              coachDemoPhase(t, 0, 0.1) * (1 - coachDemoPhase(t, 0.5, 0.58)),
-        ),
-        CoachDemoRing(
-          center: target.center,
-          spread: coachDemoPhase(t, 0.2, 0.45),
+              coachDemoPhase(t, 0.05, 0.15) * (1 - coachDemoPhase(t, 0.25, 0.3)),
+          ripple: coachDemoPhase(t, 0.1, 0.28),
         ),
         Positioned(
           left: menuLeft,
@@ -66,54 +132,6 @@ Widget longPressDemo(BuildContext context, Rect target) => buildCoachDemoLoop(
               scale: 0.92 + 0.08 * appear,
               alignment: isRoomOnRight ? Alignment.topLeft : Alignment.topRight,
               child: const CoachDemoAnchoredMenu(),
-            ),
-          ),
-        ),
-      ],
-    );
-  },
-);
-
-/// 보낸 뒤: ✓ 배지가 칸에 톡 붙고 실제 토스트 문구가 뜸
-Widget sentBadgeDemo(
-  BuildContext context,
-  Rect target, {
-  required String routineTitle,
-}) => buildCoachDemoLoop(
-  endScene: 0.85,
-  builder: (context, t) {
-    // 실제 칸: 그림 칸이 가운데 위에 있고, ✓ 는 그 오른쪽 아래 모서리에서 xs/2 만큼 삐져나온다
-    final iconSize = LibraryRoutineTile.iconSize.w;
-    final badgeSize = LibraryRoutineTile.badgeSize.w;
-    final overhang = context.space.xs.w / 2;
-    final iconRight = target.center.dx + iconSize / 2;
-    final iconBottom = target.top + iconSize;
-    return Stack(
-      children: [
-        Positioned(
-          left: iconRight + overhang - badgeSize,
-          top: iconBottom + overhang - badgeSize,
-          child: Transform.scale(
-            scale: Curves.elasticOut.transform(coachDemoPhase(t, 0.15, 0.4)),
-            child: LibrarySentBadge(size: badgeSize),
-          ),
-        ),
-        // 실제 알림처럼 화면 아래쪽에 뜬다 (위쪽은 말풍선 자리)
-        Positioned(
-          left: 0,
-          right: 0,
-          // 아래 점·안내 문구 바로 위 (말풍선은 칸 아래에 온다)
-          bottom:
-              MediaQuery.paddingOf(context).bottom +
-              CoachMarkOverlay.bottomReserve.h +
-              context.space.sm.h,
-          child: Opacity(
-            opacity:
-                coachDemoPhase(t, 0.35, 0.5) * (1 - coachDemoPhase(t, 0.9, 1)),
-            child: Center(
-              child: CoachDemoToast(
-                text: context.l10n.routineLibrarySent(routineTitle),
-              ),
             ),
           ),
         ),
@@ -134,7 +152,7 @@ Widget dragToGroupDemo(
 }) => buildCoachDemoLoop(
   endScene: 0.8,
   builder: (context, t) {
-    final move = Curves.easeInOut.transform(coachDemoPhase(t, 0.25, 0.6));
+    final move = AppMotion.standard.transform(coachDemoPhase(t, 0.25, 0.6));
     final lift = coachDemoPhase(t, 0.15, 0.25);
     final drop = coachDemoPhase(t, 0.6, 0.7);
     // 칸 전체가 아니라 실제 칸의 그림 자리(가운데 위)만 움직인다
@@ -189,42 +207,24 @@ Widget dragToGroupDemo(
         Positioned.fromRect(
           rect: to,
           child: Transform.scale(
-            scale: Curves.easeOutBack.transform(drop),
+            scale: AppMotion.overshootOut.transform(drop),
             child: Opacity(
               opacity: drop,
               child: CoachDemoGroupPreview(items: groupItems),
             ),
           ),
         ),
-        CoachDemoFinger(
-          center: moving.center,
+        // 잡은 그림 칸 테두리 (칸과 같은 모서리, 놓으면 사라짐)
+        CoachDemoPressOutline(
+          rect: Rect.fromCenter(
+            center: moving.center,
+            width: moving.width * (1 + 0.12 * lift),
+            height: moving.height * (1 + 0.12 * lift),
+          ),
+          radius: LibraryRoutineTile.iconRadius.w,
           press: lift * (1 - drop),
-          appear:
-              coachDemoPhase(t, 0, 0.1) * (1 - coachDemoPhase(t, 0.65, 0.75)),
         ),
       ],
     );
   },
-);
-
-/// 버튼으로 묶기: + 일과 만들기 탭 (시트는 올리지 않는다: 말풍선과 안내 문구를 가린다)
-Widget createGroupDemo(BuildContext context, Rect target) =>
-    _pressWithRingDemo(target);
-
-/// 탭 한 번: 손가락이 누르고 링이 퍼짐 (누르기 · 버튼으로 묶기 공통)
-Widget _pressWithRingDemo(Rect target) => buildCoachDemoLoop(
-  endScene: 0.5,
-  builder: (context, t) => Stack(
-    children: [
-      CoachDemoFinger(
-        center: target.center,
-        press: coachDemoPulse(t, 0.1, 0.25),
-        appear: coachDemoPhase(t, 0, 0.1) * (1 - coachDemoPhase(t, 0.6, 0.7)),
-      ),
-      CoachDemoRing(
-        center: target.center,
-        spread: coachDemoPhase(t, 0.17, 0.5),
-      ),
-    ],
-  ),
 );

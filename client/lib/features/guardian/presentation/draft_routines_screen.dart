@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../ads/presentation/ad_bottom_strip_slot.dart';
 import '../../../core/config/ad_ids.dart';
 import '../../../core/l10n/content_locale.dart';
 import '../../../core/l10n/l10n_context.dart';
+import '../../../core/theme/app_motion.dart';
+import '../../../core/theme/routine_row_layout.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
-import '../../../core/widgets/elum_empty_illustration.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/routine.dart';
 import '../application/routine_notifier.dart';
-import 'widgets/grey_tile_shell.dart';
 import 'widgets/routine_swipe_actions.dart';
+import 'widgets/library_routine_tile.dart' show RoutineThumbnailBox;
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/widgets/elum_spinner.dart';
@@ -25,6 +27,8 @@ import '../application/draft_routines_controller.dart';
 import '../application/routine_providers.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_empty_state.dart';
+import '../../../core/assets/app_assets.dart';
 
 /// 임시저장 — 만들다 만 일과를 이어서 만든다 (Figma `설정_임시저장` 1045:4910 ·
 /// 밀어서 삭제 `설정_임시저장_삭제` 1274:9262).
@@ -71,11 +75,10 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
     final drafts = ref.watch(draftRoutinesProvider);
     final space = context.space;
 
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: context.popOrHome,
       // 시안(`1045:4910`)도 같은 네비게이션 제목이다.
       title: context.l10n.draftRoutinesTitle,
-      backTop: ElumScaffold.settingsBackTop,
       horizontalPadding: 16,
       // 하단 배너. 로드 전·실패 시 높이 0이라 자리를 남기지 않는다.
       bottomBanner: const AdBottomStripSlot(placement: AdPlacement.bannerDrafts),
@@ -83,7 +86,7 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // 시안 — 첫 줄 윗변이 y=131 (머리 영역 끝 107 에서 24, 1045:4910)
-          SizedBox(height: 24.h),
+          SizedBox(height: ElumScaffold.topBarToContent.h),
           Expanded(
             child: drafts.when(
               // 로딩과 0건을 **구분한다.** 같은 화면으로 두면 느린 연결에서
@@ -102,7 +105,6 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                 ),
               ),
               data: (list) => list.isEmpty
-                  // 빈 상태는 목록 첫 줄 자리에 (보호자 빈 상태 결 217:2655)
                   // Align 은 폭을 풀어 칸이 글자 폭으로 줄어든다 — 폭을 채운다
                   ? const Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -130,10 +132,13 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                             routine: routine,
                             highlighted: _openId == routine.id,
                             deleting: isBusy(routine.id),
+                            onDeletePressed: () => _delete(routine),
                             // 열려 있을 때 누르면 이어서가 아니라 닫는다
                             onTap: () => _openId == routine.id
                                 ? setState(() => _openId = null)
                                 : _resume(context, ref, routine),
+                            // 길게 누르면 지우기 확인 (밀기를 모르는 보호자 길)
+                            onLongPress: () => _delete(routine),
                           ),
                         );
                       },
@@ -208,12 +213,18 @@ class _DraftTile extends StatelessWidget {
   const _DraftTile({
     required this.routine,
     required this.onTap,
+    required this.onDeletePressed,
+    required this.onLongPress,
     this.highlighted = false,
     this.deleting = false,
   });
 
   final Routine routine;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
+
+  /// 보이는 지우기 (밀어서 지우기와 같은 확인 창)
+  final VoidCallback onDeletePressed;
 
   /// 서버에서 지우는 중이다. 누를 수 없고 `이어서` 자리에 스피너가 선다.
   final bool deleting;
@@ -221,11 +232,9 @@ class _DraftTile extends StatelessWidget {
   /// 밀려 열려 있다. 줄이 한 단계 어두워진다 (`#D7D3D1`).
   final bool highlighted;
 
-  /// Figma 실측 — 줄 높이 68 · 글 왼쪽 18 · 제목과 보상 줄 8.
-  /// 글 두 줄(16+8+13)이 68 한가운데 서면 제목 윗변이 시안 y=16 이다.
-  static const _height = 68.0;
-  static const _padLeft = 18.0;
-  static const _titleToMeta = 8.0;
+  /// 지우기 그림 20 · 누를 자리 44
+  static const _deleteIconSize = 20.0;
+  static const _deleteTouchSize = 44.0;
 
   /// `완료 시`(18~55)와 보상(61~) 사이
   static const _labelGap = 6.0;
@@ -240,7 +249,7 @@ class _DraftTile extends StatelessWidget {
     final space = context.space;
     // 보상을 안 정했으면 줄을 감추지 않고 `보상 아직 안 정했어요` 라 적는다 (시안 1274:9276, 말머리 없이 #1169).
     final reward = routine.hasReward
-        ? routine.rewardDisplay
+        ? routine.rewardText.trim()
         : context.l10n.draftRoutinesRewardUnset;
 
     final rewardText = Text(
@@ -252,17 +261,29 @@ class _DraftTile extends StatelessWidget {
 
     return AppPressable(
       onTap: deleting ? null : onTap,
+      onLongPress: deleting ? null : onLongPress,
       scaleDown: AppPressable.scaleCard,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        height: _height.h,
+        duration: AppMotion.instant,
+        // 최소 68 (큰 글자면 늘어남)
+        constraints: BoxConstraints(minHeight: RoutineRowLayout.minHeight.h),
+        padding: EdgeInsets.symmetric(vertical: space.xs.h),
         decoration: BoxDecoration(
           color: highlighted ? colors.routineTileSwiped : colors.routineTileBg,
           borderRadius: BorderRadius.circular(space.cardRadius),
         ),
         child: Row(
           children: [
-            SizedBox(width: _padLeft.w),
+            // 첫 카드 그림 (홈 일과 줄과 같은 칸)
+            Padding(
+              padding: EdgeInsets.all(RoutineRowLayout.thumbnailInset.w),
+              child: RoutineThumbnailBox(
+                routine: routine,
+                size: RoutineRowLayout.thumbnailSize,
+                radius: RoutineRowLayout.thumbnailRadius,
+              ),
+            ),
+            SizedBox(width: (RoutineRowLayout.thumbnailToText - RoutineRowLayout.thumbnailInset).w),
             Expanded(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -279,7 +300,7 @@ class _DraftTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: _titleToMeta.h),
+                  SizedBox(height: RoutineRowLayout.titleToMeta.h),
                   Row(
                     children: [
                       // `완료 시` 말머리는 보상이 있을 때만 (없을 때 `완료 시 보상 아직…` 으로 읽히지 않게)
@@ -318,7 +339,7 @@ class _DraftTile extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
                 decoration: BoxDecoration(
                   color: colors.surface,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(context.space.pillRadius),
                 ),
                 child: Text(
                   context.l10n.draftRoutinesResume,
@@ -327,7 +348,25 @@ class _DraftTile extends StatelessWidget {
                   ),
                 ),
               ),
-            SizedBox(width: _padRight.w),
+            // 보이는 지우기 (밀지 않아도 찾을 수 있게)
+            AppPressable(
+              onTap: deleting ? null : onDeletePressed,
+              scaleDown: AppPressable.scaleIcon,
+              semanticLabel: context.l10n.draftRoutinesDeleteLabel,
+              child: SizedBox.square(
+                dimension: _deleteTouchSize.w,
+                child: Center(
+                  child: SvgPicture.asset(
+                    AppAssets.iconTrash,
+                    width: _deleteIconSize.w,
+                    height: _deleteIconSize.w,
+                    excludeFromSemantics: true,
+                    colorFilter: ColorFilter.mode(colors.routineTileLabel, BlendMode.srcIn),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: (_padRight - RoutineRowLayout.thumbnailInset).w),
           ],
         ),
       ),
@@ -335,47 +374,18 @@ class _DraftTile extends StatelessWidget {
   }
 }
 
-/// 0건. **로딩과 다른 화면이어야 한다.**
-/// 루미 그림 아래 홈 빈 상태(217:2655)와 같은 웜그레이 줄 — 제목 + 회색 안내 한 줄
+/// 0건. **로딩과 다른 화면이어야 한다.** 화면 한 장 빈 상태 공통 모양 (그림 > 제목 > 한 줄)
 class _Empty extends StatelessWidget {
   const _Empty();
 
-  /// 두 줄 사이 (홈 빈 상태와 같음) · 그림 > 줄
-  static const _lineGap = 8.0;
-  static const _illustrationToTile = 16.0;
-
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final typo = context.typo;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Center(child: ElumEmptyIllustration()),
-        SizedBox(height: _illustrationToTile.h),
-        GreyTileShell(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l10n.draftRoutinesEmptyTitle,
-                style: typo.routineEmptyTitle.copyWith(
-                  color: colors.routineTileLabel,
-                ),
-              ),
-              SizedBox(height: _lineGap.h),
-              Text(
-                context.l10n.draftRoutinesEmptyBody,
-                style: typo.routineTileMeta.copyWith(
-                  color: colors.routineEmptyHint,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
+    return Padding(
+      padding: EdgeInsets.only(top: context.space.lg.h),
+      child: ElumEmptyState(
+        illustrationAsset: AppAssets.emptyStateNoRoutines,
+        title: context.l10n.draftRoutinesEmptyTitle,
+      ),
     );
   }
 }

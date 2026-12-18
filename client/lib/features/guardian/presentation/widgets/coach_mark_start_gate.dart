@@ -3,15 +3,13 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 import '../../../ads/application/tracking_prompt_gate.dart';
+import '../../application/guardian_wait_timing.dart';
 
 /// 코치마크를 띄워도 되는 때 판단: 화면 맨 앞, 전환 끝, 추적 허용 팝업 끝 > [onCoachMarkStartReady]
 ///
 /// 가려져 있으면(공지 팝업·시트) 0.5초마다 최대 30초 다시 본다. 팝업이 닫혀도 화면이 다시
 /// 그려지지 않아서, 기다렸다 묻지 않으면 그 실행에서 영영 시작하지 못한다.
 mixin CoachMarkStartGate<T extends StatefulWidget> on State<T> {
-  static const _retryEvery = Duration(milliseconds: 500);
-  static const _maxRetries = 60;
-
   Timer? _coachRetry;
   int _coachRetryCount = 0;
   Timer? _coachSettle;
@@ -86,8 +84,8 @@ mixin CoachMarkStartGate<T extends StatefulWidget> on State<T> {
 
   void _retryCoachMarkStartLater() {
     if (_coachRetry?.isActive ?? false) return;
-    if (_coachRetryCount++ >= _maxRetries) return;
-    _coachRetry = Timer(_retryEvery, checkCoachMarkStart);
+    if (_coachRetryCount++ >= GuardianWaitTiming.coachMarkMaxRetryCount) return;
+    _coachRetry = Timer(GuardianWaitTiming.coachMarkRetryInterval, checkCoachMarkStart);
   }
 
   @override

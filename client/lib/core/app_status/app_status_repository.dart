@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../dev/dev_simulation.dart';
+import '../logger/app_logger.dart';
 import '../server_address/server_address_switch.dart';
 import 'app_status.dart';
 import 'app_status_recheck.dart';
@@ -48,8 +48,10 @@ class AppStatusRepository {
       if (data == null) return (status: AppStatus.unknown, isServerUnreachable: false);
       return (status: AppStatus.fromJson(data), isServerUnreachable: false);
     } catch (e) {
-      debugPrint('[app-status] 확인하지 못했다 — 그대로 진행한다: $e');
-      return (status: AppStatus.unknown, isServerUnreachable: isServerUnreachableError(e));
+      final isServerUnreachable = isServerUnreachableError(e);
+      // 요청 실패 자체는 네트워크 기록이 남김 > 여기는 "그대로 진행"한 결정만 (오류 원문 없음)
+      AppLogger.info('앱 상태를 확인하지 못해 그대로 진행 (서버 도달 불가: $isServerUnreachable)');
+      return (status: AppStatus.unknown, isServerUnreachable: isServerUnreachable);
     }
   }
 
@@ -59,7 +61,7 @@ class AppStatusRepository {
       final info = await PackageInfo.fromPlatform();
       return info.version;
     } catch (e) {
-      debugPrint('[app-status] 버전을 읽지 못했다: $e');
+      AppLogger.error('앱 버전 읽기', e);
       return '';
     }
   }

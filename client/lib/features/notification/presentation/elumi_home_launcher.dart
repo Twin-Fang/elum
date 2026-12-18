@@ -1,12 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/app_status/update_suggestion.dart';
 import '../../../core/storage/local_storage.dart';
 import '../application/push_permission_prompt.dart';
 
-/// 이룸이 홈을 감싸 첫 프레임 뒤 차례로 띄움: 업데이트 권유(하루 한 번) > 알림 켜기 권하기(이룸이 기기만, 7일마다)
-/// 연결 직후 처음 들어오면 기록이 없어 바로 권함. 보호자 기기가 이룸이 화면을 보여 줄 때는 권하지 않음
+/// 이룸이 홈을 감싸 첫 프레임 뒤 알림 켜기를 한 번 권함 (이룸이 기기만, 연결 직후 처음 들어올 때)
+/// 업데이트 권유·반복 알림 권유·거부 기기 설정 안내는 띄우지 않음 — 보호자가 다루는 일이라 이룸이 화면에 두지 않음 (#1531)
 class ElumiHomeLauncher extends ConsumerStatefulWidget {
   const ElumiHomeLauncher({super.key, required this.child});
 
@@ -24,10 +23,10 @@ class _ElumiHomeLauncherState extends ConsumerState<ElumiHomeLauncher> {
   }
 
   Future<void> _launch() async {
-    if (!mounted) return;
-    await showUpdateSuggestionIfNeeded(context, ref);
     if (!mounted || !ref.read(localStorageProvider).isElumiDevice) return;
-    await ref.read(pushPermissionPromptProvider).maybeNudge(context);
+    await ref
+        .read(pushPermissionPromptProvider)
+        .maybeNudge(context, isFirstAskOnly: true);
   }
 
   @override

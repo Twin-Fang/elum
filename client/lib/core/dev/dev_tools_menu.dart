@@ -31,6 +31,7 @@ class _DevMenuState extends ConsumerState<_DevMenu> {
           children: [
             const _PlanOverrideRow(),
             const _StoreForcedRow(),
+            const _CreditPackSaleForcedRow(),
             const _ProTeaserForcedRow(),
             _Tile(
               icon: Icons.navigation_outlined,
@@ -45,6 +46,21 @@ class _DevMenuState extends ConsumerState<_DevMenu> {
               currentValueLabel: forcedLocale == null ? '기기 언어' : forcedLocale.toLanguageTag(),
               isValueChanged: forcedLocale != null,
               onTap: () => widget.onSelect(_DevView.locale),
+            ),
+            // Android 위젯 실측용: 런처 끌어다 놓기 없이 바로 고정 (#1465)
+            if (defaultTargetPlatform == TargetPlatform.android)
+              for (final (kind, label) in const [('today', '오늘 루미'), ('now_card', '지금 할 카드'), ('streak', '별과 연속')])
+                _Tile(
+                  icon: Icons.widgets_outlined,
+                  label: '홈 화면에 위젯 추가: $label',
+                  subtitle: 'Android 위젯 고정 요청 (런처가 추가 창을 띄움)',
+                  onTap: () => ref.read(homeWidgetBridgeProvider).requestPinWidget(kind),
+                ),
+            _Tile(
+              icon: Icons.palette_outlined,
+              label: '디자인 기반 미리 보기',
+              subtitle: '공통 모션·작은 카드·하이라이트·보상 축하·3D 그림 세트 (#1407)',
+              onTap: () => widget.onSelect(_DevView.designShowcase),
             ),
           ],
         ),

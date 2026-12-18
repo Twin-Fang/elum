@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/widgets/kept_text.dart';
+
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_scaffold.dart';
@@ -12,28 +15,26 @@ import '../domain/open_source_license.dart';
 import 'license_failure_code.dart';
 import 'license_text_screen.dart';
 import 'software_licenses_screen.dart';
+import '../../../core/router/app_transitions.dart';
 
 /// 오픈소스 라이선스: 그림 > 글꼴 > 프로그램 (#1046)
 /// 앱에 전문을 담아 네트워크 없이도 읽음. 그림·글꼴은 프로그램 목록 실패와 상관없이 보임
 class OpenSourceLicensesScreen extends StatelessWidget {
   const OpenSourceLicensesScreen({super.key});
 
-  // 설정 계열 머리: 뒤로가기 y=67, 줄 x=16 (약관 목록과 같음)
-  static const _backTop = ElumScaffold.settingsBackTop;
+  // 줄 x=16 (약관 목록과 같음)
   static const _horizontalPadding = 16.0;
   // 뒤로가기 하단(107) > 안내 글 (약관 목록 첫 묶음과 같음)
   static const _headToBody = 24.0;
-  static const _groupGap = 24.0;
-  static const _guideInset = 16.0;
+  static const _guideInset = AppSpacing.standardCardInset;
   static const _guideLineHeight = 1.4;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ElumScaffold(
+    return ElumScaffold.subPage(
       onBack: () => Navigator.of(context).pop(),
       title: l10n.licenseScreenTitle,
-      backTop: _backTop,
       horizontalPadding: _horizontalPadding,
       child: SingleChildScrollView(
         child: Column(
@@ -43,7 +44,8 @@ class OpenSourceLicensesScreen extends StatelessWidget {
             // 묶음 제목과 같은 시작선
             Padding(
               padding: EdgeInsets.symmetric(horizontal: _guideInset.w),
-              child: Text(
+              // 낱말 중간에서 줄이 바뀌지 않게 어절 단위로
+              child: KeptText(
                 l10n.licenseScreenGuide,
                 style: context.typo.body.copyWith(
                   color: context.colors.textSecondary,
@@ -51,7 +53,7 @@ class OpenSourceLicensesScreen extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             SettingsGroup(
               header: l10n.licenseGroupArtwork,
               children: const [
@@ -59,7 +61,7 @@ class OpenSourceLicensesScreen extends StatelessWidget {
                 _BundledLicenseTile(kind: BundledLicenseKind.twemoji),
               ],
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             SettingsGroup(
               header: l10n.licenseGroupFonts,
               children: const [
@@ -67,16 +69,14 @@ class OpenSourceLicensesScreen extends StatelessWidget {
                 _BundledLicenseTile(kind: BundledLicenseKind.tmoneyRoundWind),
               ],
             ),
-            SizedBox(height: _groupGap.h),
+            SizedBox(height: context.space.sectionGap.h),
             SettingsGroup(
               header: l10n.licenseGroupSoftware,
               children: [
                 SettingsTile(
                   label: l10n.licenseSoftwareListRow,
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const SoftwareLicensesScreen(),
-                    ),
+                    slideRoute<void>(const SoftwareLicensesScreen()),
                   ),
                 ),
               ],
@@ -103,9 +103,7 @@ class _BundledLicenseTile extends ConsumerWidget {
       valueText: _licenseTypeLabel,
       showChevronWithValue: true,
       onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => _BundledLicenseTextScreen(kind: kind, name: name),
-        ),
+        slideRoute<void>(_BundledLicenseTextScreen(kind: kind, name: name)),
       ),
     );
   }

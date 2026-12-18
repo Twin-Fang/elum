@@ -1,46 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
+import '../../application/home_next_step.dart';
+import 'empty_tile_label.dart';
 import 'grey_tile_shell.dart';
 
-/// Figma 빈 상태 (217:2655 — 361×68, #EEE9E6) — `아직 만든 일과가 없어요`
-///
-/// 개편 시안에서 **캐릭터 배지가 빠졌다.** 일과 카드와 같은 상자에 같은 자리에서
-/// 글이 시작해야 "여기가 일과가 들어올 자리"로 읽힌다 — 그림이 붙으면 다른
-/// 종류의 알림처럼 보인다.
-class EmptyRoutines extends StatelessWidget {
+/// 보호자 홈 오늘 일과 0건: 2가지
+/// - 「다음에 할 일」 카드가 보이면 지난 일과 빈 칸과 같은 회색 칸 한 줄만 (같은 권유를 두 번 보이지 않음)
+/// - 아니면 3D 그림 + `오늘 보낸 일과가 없어요` + 일과관리로 가기 (만들어 둔 일과를 바로 보냄)
+class EmptyRoutines extends ConsumerWidget {
   const EmptyRoutines({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final typo = context.typo;
-
-    return GreyTileShell(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.l10n.todayRoutineEmptyTitle,
-            style: typo.routineEmptyTitle.copyWith(
-              color: colors.routineTileLabel,
-            ),
-          ),
-          SizedBox(height: _emptyLineGap.h),
-          Text(
-            context.l10n.todayRoutineEmptyHint,
-            style: typo.routineTileMeta.copyWith(
-              color: colors.routineEmptyHint,
-            ),
-          ),
-        ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final isNextStepShown = ref.watch(homeNextStepProvider) != HomeNextStep.none;
+    if (isNextStepShown) {
+      return GreyTileShell(child: EmptyTileLabel(message: l10n.todayRoutineEmptyNotSent));
+    }
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: context.space.sm.h),
+      child: Center(
+        child: ElumEmptyState(
+          size: ElumEmptyStateSize.inline,
+          illustrationAsset: AppAssets.emptyStateNoRoutines,
+          title: l10n.todayRoutineEmptyTodayTitle,
+          actionLabel: l10n.weeklyReportGoToManage,
+          onAction: () => context.go(Routes.guardianManage),
+        ),
       ),
     );
   }
 }
-
-/// 빈 상태 두 줄 사이 (일과 카드의 제목↔보상 간격과 같다)
-const _emptyLineGap = 8.0;

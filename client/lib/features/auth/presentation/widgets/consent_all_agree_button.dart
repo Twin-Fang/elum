@@ -22,8 +22,11 @@ class ConsentAllAgreeButton extends StatelessWidget {
     required this.onTap,
   });
 
-  /// Figma 실측 — 344×68 r20
-  static const height = 68.0;
+  /// 주 버튼과 같은 66 알약. 최소 높이: 큰 글자에서 문구가 두 줄이 되면 늘어남 (#1535)
+  static const height = 66.0;
+
+  /// 큰 글자에서 늘어날 때 문구 위아래 여백
+  static const _verticalPadding = 12.0;
 
   /// 체크(16)와 문구 사이 (75 - 51 - 16)
   static const _checkToLabel = 8.0;
@@ -45,19 +48,25 @@ class ConsentAllAgreeButton extends StatelessWidget {
     final colors = context.colors;
     final space = context.space;
 
-    // 켜지면 채우고, 꺼지면 테두리만. 둘 다 같은 포인트색이라 상태가 이어져 보인다.
+    // 켜짐 = 민트 채움 + 흰 체크, 꺼짐 = 회색 테두리 + 회색 체크 (항목 체크 [ElumCheckCircle] 과 같은 규칙)
+    // 꺼짐을 민트로 두면 고르기 전부터 동의된 것처럼 보인다
     final point = colors.checkDone;
+    final idle = colors.consentCheckIdle;
 
     return AppPressable(
       onTap: onTap,
       child: AnimatedContainer(
         duration: AppMotion.fast,
         curve: AppMotion.standard,
-        height: height.h,
+        constraints: BoxConstraints(minHeight: height.h),
+        padding: EdgeInsets.symmetric(vertical: _verticalPadding.h),
         decoration: BoxDecoration(
           color: checked ? point : Colors.transparent,
-          borderRadius: BorderRadius.circular(space.cardRadius.r),
-          border: Border.all(color: point, width: space.selectedBorderWidth),
+          borderRadius: BorderRadius.circular(space.buttonRadius),
+          border: Border.all(
+            color: checked ? point : idle,
+            width: space.selectedBorderWidth,
+          ),
         ),
         child: Row(
           children: [
@@ -73,17 +82,23 @@ class ConsentAllAgreeButton extends StatelessWidget {
                   width: _checkMarkW.w,
                   height: _checkMarkH.w,
                   colorFilter: ColorFilter.mode(
-                    checked ? colors.surface : point,
+                    checked ? colors.surface : idle,
                     BlendMode.srcIn,
                   ),
                 ),
               ),
             ),
             SizedBox(width: _checkToLabel.w),
-            Text(
-              context.l10n.consentAllAgree,
-              style: context.typo.consentAllAgree.copyWith(
-                color: checked ? colors.surface : point,
+            // 남은 폭 안에서 줄바꿈 (폭 제한 없이 두면 큰 글자에서 문구가 잘림)
+            Flexible(
+              child: Padding(
+                padding: EdgeInsets.only(right: _checkToLabel.w),
+                child: Text(
+                  context.l10n.consentAllAgree,
+                  style: context.typo.consentAllAgree.copyWith(
+                    color: checked ? colors.surface : colors.textPrimary,
+                  ),
+                ),
               ),
             ),
           ],

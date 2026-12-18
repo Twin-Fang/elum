@@ -37,7 +37,7 @@ class GuardianTabIcon extends StatefulWidget {
 
   /// 아이콘 · 칸 이름 · 옆 메뉴 바탕 색 전환 시간 (동작 줄이기면 즉시)
   static Duration colorChangeDurationOf(BuildContext context) =>
-      MediaQuery.disableAnimationsOf(context) ? Duration.zero : AppMotion.fast;
+      AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast;
 
   @override
   State<GuardianTabIcon> createState() => _GuardianTabIconState();
@@ -61,7 +61,7 @@ class _GuardianTabIconState extends State<GuardianTabIcon>
     _selectionController,
   ]);
 
-  bool get _isReduceMotion => MediaQuery.disableAnimationsOf(context);
+  bool get _isReduceMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   void didUpdateWidget(GuardianTabIcon oldWidget) {

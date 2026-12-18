@@ -23,6 +23,9 @@ abstract interface class LocalStorage {
   String? get lastLoginProvider;
   Future<void> setLastLoginProvider(String v);
 
+  /// 지난 로그인 수단 지우기 (회원탈퇴 뒤 `최근 로그인` 배지가 지운 계정을 가리키지 않게, #1303)
+  Future<void> clearLastLoginProvider();
+
   List<String> get goals;
   Future<void> setGoals(List<String> v);
 
@@ -107,6 +110,9 @@ abstract interface class LocalStorage {
   Future<void> setPin(String v);
   Future<bool> hasPin();
   Future<bool> verifyPin(String pin);
+
+  /// 이 휴대폰의 비밀암호를 지움 (잊었을 때 다시 로그인이 성공한 뒤)
+  Future<void> clearPin();
 
   // --- 인증 ---
   // Figma에 로그인 화면이 없어 아이 이름을 아이디로 쓴다.
@@ -196,6 +202,44 @@ abstract interface class LocalStorage {
   DateTime? get pushPermissionNudgedAt;
   Future<void> setPushPermissionNudgedAt(DateTime at);
 
+  /// 알림 켜기 안내 화면(온보딩 끝, 이미 가입한 보호자는 업데이트 뒤 한 번)을 이 기기에서 봤는가
+  ///
+  /// 시스템 권한이 기기 단위라 [clearAll] 이 지우지 않는다
+  bool get isPushPermissionIntroSeen;
+  Future<void> setPushPermissionIntroSeen(bool isSeen);
+
+  /// 첫 일과 보내기 축하 화면을 이 계정에서 띄웠는가 (두 번째부터는 가벼운 알림만)
+  ///
+  /// 계정에 속해 [clearAll] 이 지운다
+  bool get hasCelebratedFirstSend;
+  Future<void> setHasCelebratedFirstSend(bool hasCelebrated);
+
+  /// 연속 기록 축하를 띄운 기록 `{이룸이 id}:{일수}` (같은 이룸이·같은 일수는 한 번만). 계정에 속해 [clearAll] 이 지운다
+  Set<String> get celebratedStreakMilestoneKeys;
+  Future<void> setCelebratedStreakMilestoneKeys(Set<String> celebratedKeys);
+
+  /// 홈 `크레딧이 조금 남았어요` 카드를 닫은 크레딧 주기 (그 주기의 다음 초기화 시각 ISO-8601). 없으면 null
+  ///
+  /// 계정에 속하고 [clearAll] 이 지움
+  String? get lowCreditNoticeDismissedPeriod;
+  Future<void> setLowCreditNoticeDismissedPeriod(String period);
+
+  /// 홈 `자동으로 보내 볼까요?` 카드(#1284)를 처음 보인 날 `yyyy-MM-dd`. 그날만 보이고 다음 날부터 안 보임. 없으면 null
+  ///
+  /// 계정에 속하고 [clearAll] 이 지움
+  String? get homeAutoSendUpsellFirstShownDay;
+  Future<void> setHomeAutoSendUpsellFirstShownDay(String day);
+
+  /// 홈 `자동으로 보내 볼까요?` 카드를 닫았거나 눌렀는가 (다시 안 보임). 계정에 속하고 [clearAll] 이 지움
+  bool get isHomeAutoSendUpsellClosed;
+  Future<void> setHomeAutoSendUpsellClosed(bool isClosed);
+
+  /// 홈에 저절로 보인 권유 카드 기록 `{yyyy-MM-dd}|{종류 이름}` (하루 1개 제한, #1284). 없으면 null
+  ///
+  /// 계정에 속하고 [clearAll] 이 지움
+  String? get homeUpsellShownRecord;
+  Future<void> setHomeUpsellShownRecord(String record);
+
   /// 업데이트 권유를 마지막으로 띄운 기록 `{최신 버전}|{yyyy-MM-dd}`. 없으면 null
   ///
   /// 하루 한 번만 띄우려고 둔다. 기기에 속하고 [clearAll] 이 지우지 않는다
@@ -209,6 +253,22 @@ abstract interface class LocalStorage {
   bool get isHomeCoachSeen;
   Future<void> setHomeCoachSeen(bool v);
 
+  /// 보호자 홈 「다음에 할 일」 기기 연결 권유를 닫았는가 (기기 범위, [clearAll] 이 지우지 않음, #1435)
+  bool get isLinkDeviceSuggestionDismissed;
+  Future<void> setLinkDeviceSuggestionDismissed(bool isDismissed);
+
+  /// 보호자 홈 첫 체험 권유(보내고 하루 지나도 체크 없음)를 닫은 시각. 7일 숨김 (계정 범위, 없으면 null)
+  DateTime? get firstTryEncourageDismissedAt;
+  Future<void> setFirstTryEncourageDismissedAt(DateTime at);
+
+  /// 스토어 별점 요청: 보호자 홈에서 끝난 일과를 본 날짜들 (yyyy-MM-dd, 기기 범위, #1352)
+  List<String> get storeReviewCompletedDays;
+  Future<void> setStoreReviewCompletedDays(List<String> days);
+
+  /// 스토어 별점 창을 이 기기에서 이미 띄웠는가 (한 번만 요청)
+  bool get hasRequestedStoreReview;
+  Future<void> setHasRequestedStoreReview(bool isRequested);
+
   /// 일과관리 코치마크(누르기·길게 누르기·보낸 뒤 ✓)를 봤는가. 계정이 아니라 기기에 속한다
   bool get isManageCoachSeen;
   Future<void> setManageCoachSeen(bool isSeen);
@@ -221,7 +281,11 @@ abstract interface class LocalStorage {
   bool get isCardReviewCoachSeen;
   Future<void> setCardReviewCoachSeen(bool isSeen);
 
-  /// 코치마크 4종(홈·일과관리·묶음·카드 검토)의 본 표시를 지운다. 온보딩을 새로 마친 보호자에게 안내를 다시 보이기
+  /// 카드 검토 코치마크 예약 단계를 봤는가 (앞 단계를 이미 본 사람에게 이 단계만 한 번)
+  bool get isCardReviewScheduleCoachSeen;
+  Future<void> setCardReviewScheduleCoachSeen(bool isSeen);
+
+  /// 코치마크(홈·일과관리·묶음·카드 검토·카드 검토 예약 단계)의 본 표시를 지운다. 온보딩을 새로 마친 보호자에게 안내를 다시 보이기
   Future<void> resetCoachMarks();
 
 
@@ -252,7 +316,23 @@ abstract interface class LocalStorage {
   List<String> get talkShareHintDismissedRoutineIds;
   Future<void> setTalkShareHintDismissedRoutineIds(List<String> routineIds);
 
-  /// 이야기 상세를 한 눈에 보기로 여는지. 마지막 선택을 기억하고 기본은 크게 보기 (#959)
+  /// 보호자 화면 가이드 팁을 닫은 안내 글 주소 조각(slug) 목록. 닫은 팁은 다시 안 보임
+  ///
+  /// 이 기기에서 본 안내라 [clearAll] 이 지우지 않는다
+  List<String> get dismissedGuideTipSlugs;
+  Future<void> setDismissedGuideTipSlugs(List<String> slugs);
+
+  /// 보호자 홈 권유 카드: 종류 이름 > 마지막으로 보인 시각 (같은 종류는 한 달에 한 번까지)
+  ///
+  /// 일과·계정에 묶인 값이라 [clearAll] 이 지운다
+  Map<String, DateTime> get homeSuggestionShownAtByKind;
+  Future<void> setHomeSuggestionShownAtByKind(Map<String, DateTime> shownAtByKind);
+
+  /// 보호자 홈 권유 카드를 닫은 기록 `{종류 이름}:{일과 id}` (다시 나오지 않음). [clearAll] 이 지운다
+  Set<String> get homeSuggestionDismissedKeys;
+  Future<void> setHomeSuggestionDismissedKeys(Set<String> dismissedKeys);
+
+  /// 이야기 상세를 한 눈에 보기로 여는지. 마지막 선택을 기억하고 기본은 한 눈에 보기 (#959, 전체 단계를 먼저 보이게 #1301)
   ///
   /// 보기 취향이라 휴대폰에 속하고 [clearAll] 이 지우지 않는다
   bool get isTalkGridView;
@@ -267,7 +347,7 @@ abstract interface class LocalStorage {
 
   /// 계정 범위 값 전부 지우기: 로그아웃·탈퇴·다른 계정 로그인
   ///
-  /// 지우는 키는 `SharedPrefsStorage.accountScopedKeys` 분류표 한 곳이 정한다.
+  /// 지우는 키는 `StorageKeys.accountScopedKeys` 분류표 한 곳이 정한다.
   /// 기기 범위(언어·소리·안내 본 기록·서버 설정 캐시)는 남긴다.
   Future<void> clearAll();
 

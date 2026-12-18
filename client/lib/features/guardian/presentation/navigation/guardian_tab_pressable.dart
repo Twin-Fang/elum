@@ -1,8 +1,6 @@
-import 'dart:async';
-
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/widgets/app_pressable.dart';
 
 /// 보호자 칸 누름 영역: 누름 상태 · 고른 횟수를 칸 내용에 넘기고, 고를 때 가벼운 진동
@@ -45,7 +43,7 @@ class _GuardianTabPressableState extends State<GuardianTabPressable> {
   /// 고름: 동작 재생 > 진동 > 칸 이동 (이미 고른 칸도 동작은 한 번 더)
   void _onTap() {
     setState(() => _selectionPlayCount++);
-    unawaited(HapticFeedback.selectionClick());
+    playTapHaptic();
     widget.onTap();
   }
 

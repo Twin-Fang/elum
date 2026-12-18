@@ -1,6 +1,6 @@
 """스토어 홍보 이미지 생성: 문구(copy.*.json) + 실측 화면(screens/) + 그림(art/) > 규격별 PNG
 
-사용: python3 -I render_store_images.py [--language ko|en] [--screens-fallback 폴더]
+사용: python3 -I render_store_images.py [--language ko|en|ja|zh|es] [--screens-fallback 폴더] [--to-play-metadata] [--to-ios-metadata]
 출력: out/{언어}/{규격}/{슬라이드 id}.png, out/{언어}/feature_graphic.png
 필요: playwright(chromium), Pillow
 """
@@ -8,6 +8,7 @@ import argparse
 import json
 import pathlib
 import re
+import shutil
 import sys
 
 from PIL import Image
@@ -16,7 +17,7 @@ from playwright.sync_api import sync_playwright
 PROMO_DIR = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = PROMO_DIR.parents[2]
 FONT_DIR = REPO_ROOT / 'client/assets/fonts'
-LOGO_PATH = REPO_ROOT / 'client/assets/images/logo_elum.svg'
+LOGO_PATH = REPO_ROOT / 'brand/logo_elum.svg'
 
 # 스토어 규격 (가로, 세로 픽셀): App Store 6.9형·6.5형, Google Play 휴대폰 9:16
 STORE_SIZES = {
@@ -32,6 +33,12 @@ LAYOUT_WIDTH_CSS = 440
 # 스토어 문구 금지어: 의료·효과 암시, 연령 암시 (docs/store/store-listing.md)
 FORBIDDEN_WORDS_KO = ['치료', '진단', '교정', '훈련', '증상', '완화', '재활', '연습', '효과', '예방',
                       '극복', '향상', '호전', '의료', '처방', '아이', '아동']
+# ja·zh·es 화면 문구 금지어 (효과·의료 암시, #1419)
+FORBIDDEN_WORDS_BY_LANGUAGE_EXTRA = {
+    'ja': ['治療', '診断', '訓練', '症状', '効果', '医療'],
+    'zh': ['治疗', '诊断', '训练', '症状', '疗效', '医疗'],
+    'es': ['terapia', 'tratamiento', 'diagnóstico', 'cura', 'síntoma', 'médic'],
+}
 FORBIDDEN_WORDS_EN = ['therapy', 'treat', 'diagnos', 'cure', 'symptom', 'medical', 'clinical',
                       'improve', 'training', 'child', 'kid']
 
@@ -64,7 +71,7 @@ def collect_visible_text(node) -> list[str]:
 def find_forbidden_words(copy: dict) -> list[str]:
     """화면에 보이는 문구에서 금지어 찾기 > 발견 목록"""
     text = '\n'.join(collect_visible_text(copy))
-    words = FORBIDDEN_WORDS_KO if copy['language'] == 'ko' else FORBIDDEN_WORDS_EN
+    words = FORBIDDEN_WORDS_KO if copy['language'] == 'ko' else FORBIDDEN_WORDS_BY_LANGUAGE_EXTRA.get(copy['language'], FORBIDDEN_WORDS_EN)
     return [word for word in words if re.search(word, text, re.IGNORECASE)]
 
 
@@ -253,16 +260,63 @@ def render_language(language: str, screens_fallback: pathlib.Path | None) -> lis
     return outputs
 
 
+# Play 배포가 올리는 이미지 폴더 (supply: 종류별로 기존 것을 지우고 교체, #1369)
+PLAY_IMAGES_DIR_FORMAT = 'client/android/fastlane/metadata/android/{locale}/images'
+PLAY_LOCALE_BY_LANGUAGE = {'ko': 'ko-KR', 'en': 'en-US', 'ja': 'ja-JP', 'zh': 'zh-CN', 'es': 'es-419'}
+
+
+def copy_to_play_metadata(language: str) -> list[pathlib.Path]:
+    """생성본 > Play 업로드 폴더 (휴대폰 스크린샷 + 대표 그래픽), 이전 스크린샷은 지움"""
+    images_dir = REPO_ROOT / PLAY_IMAGES_DIR_FORMAT.format(locale=PLAY_LOCALE_BY_LANGUAGE[language])
+    screenshots_dir = images_dir / 'phoneScreenshots'
+    screenshots_dir.mkdir(parents=True, exist_ok=True)
+    for old_file in screenshots_dir.glob('*.png'):
+        old_file.unlink()
+    copied_files = []
+    for source in sorted((PROMO_DIR / 'out' / language / 'android_phone').glob('*.png')):
+        copied_files.append(pathlib.Path(shutil.copy2(source, screenshots_dir / source.name)))
+    copied_files.append(pathlib.Path(shutil.copy2(
+        PROMO_DIR / 'out' / language / 'feature_graphic.png', images_dir / 'featureGraphic.png')))
+    return copied_files
+
+
+# App Store 배포가 올리는 iPhone 스크린샷 폴더 (Fastfile 이 iPhone 세트만 지우고 교체, iPad 는 유지, #1369)
+# 6.9형만 둔다: Apple 이 작은 iPhone 크기는 6.9형을 줄여 씀
+IOS_SCREENSHOTS_DIR_FORMAT = 'client/ios/fastlane/screenshots/{locale}'
+IOS_LOCALE_BY_LANGUAGE = {'ko': 'ko', 'en': 'en-US', 'ja': 'ja', 'zh': 'zh-Hans', 'es': 'es-MX'}
+IOS_UPLOAD_SIZE = 'ios_6.9'
+
+
+def copy_to_ios_metadata(language: str) -> list[pathlib.Path]:
+    """생성본(6.9형) > App Store 업로드 폴더, 이전 파일은 지움"""
+    screenshots_dir = REPO_ROOT / IOS_SCREENSHOTS_DIR_FORMAT.format(locale=IOS_LOCALE_BY_LANGUAGE[language])
+    screenshots_dir.mkdir(parents=True, exist_ok=True)
+    for old_file in screenshots_dir.glob('*.png'):
+        old_file.unlink()
+    return [pathlib.Path(shutil.copy2(source, screenshots_dir / source.name))
+            for source in sorted((PROMO_DIR / 'out' / language / IOS_UPLOAD_SIZE).glob('*.png'))]
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--language', choices=['ko', 'en'], action='append')
+    parser.add_argument('--language', choices=['ko', 'en', 'ja', 'zh', 'es'], action='append')
     parser.add_argument('--screens-fallback', type=pathlib.Path,
                         help='실측 화면이 없을 때 쓸 임시 화면 폴더 (배치 확인용)')
+    parser.add_argument('--to-play-metadata', action='store_true',
+                        help='생성 뒤 Play 배포 업로드 폴더에 복사 (다음 deploy 때 올라감)')
+    parser.add_argument('--to-ios-metadata', action='store_true',
+                        help='생성 뒤 App Store 배포 업로드 폴더에 6.9형 복사 (다음 deploy 때 iPhone 스크린샷만 교체)')
     arguments = parser.parse_args()
     for language in arguments.language or ['ko', 'en']:
         for out_file in render_language(language, arguments.screens_fallback):
             with Image.open(out_file) as image:
                 print(f'{out_file.relative_to(PROMO_DIR)} {image.size[0]}x{image.size[1]}')
+        if arguments.to_play_metadata:
+            for copied_file in copy_to_play_metadata(language):
+                print(f'copied {copied_file.relative_to(REPO_ROOT)}')
+        if arguments.to_ios_metadata:
+            for copied_file in copy_to_ios_metadata(language):
+                print(f'copied {copied_file.relative_to(REPO_ROOT)}')
 
 
 if __name__ == '__main__':

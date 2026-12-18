@@ -14,9 +14,9 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/layout/layout_context_ext.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/action_card.dart';
 import '../../../shared/models/routine.dart';
+import 'widgets/elumi_failure_notice.dart';
 import 'widgets/reward_banner.dart';
 import 'widgets/child_card_page_controller.dart';
 import 'widgets/child_card_pager.dart';
@@ -47,11 +47,11 @@ class ChildRoutineDetailScreen extends ConsumerStatefulWidget {
   /// 아동 모드 접근성 하한. 좁은 기기에서 `.w`로 줄어들어도 이 아래로 가지 않는다.
   static const minTouchTarget = 64.0;
 
-  /// 안전영역(59) 아래 → 뒤로가기 윗변 (시안 `1197:6775` — 뒤로가기 y=67).
-  static const _backTop = 8.0;
+  /// 안전영역(59) 아래 → 뒤로가기 누를 자리 윗변. 누를 자리(48)가 시안 상자(40, y=67)보다 4 씩 커 4 올린다
+  static const _backTop = 4.0;
 
-  /// 뒤로가기 상자(40) 아래(107) → 보상 칩 윗변(159).
-  static const _topBarToReward = 52.0;
+  /// 뒤로가기 누를 자리 아래(111) → 보상 칩 윗변(159). 칩·카드는 시안 자리 그대로
+  static const _topBarToReward = 48.0;
 
   /// 보상 칩 아래(207) → 카드 윗변(231).
   static const _rewardToCard = 24.0;
@@ -99,6 +99,17 @@ class _ChildRoutineDetailScreenState
   /// 현재 보고 있는 카드. 체크 버튼이 이 카드를 대상으로 한다.
   int get _currentIndex => currentCardIndex;
 
+  /// 들어올 때 보여 줄 카드: 아직 안 한 카드 중 가장 앞 (다 했으면 첫 카드)
+  @override
+  int get initialCardIndex {
+    final routine = _routine;
+    final progress = ref.read(childRoutineProvider);
+    final firstUnchecked = routine.steps.indexWhere(
+      (card) => !progress.isChecked(routine.id, card),
+    );
+    return firstUnchecked < 0 ? 0 : firstUnchecked;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -111,7 +122,30 @@ class _ChildRoutineDetailScreenState
       // 카드 음성 미리 받기 (누를 때 기다리지 않게)
       final routine = _routine;
       prefetchStoredSpeech(ref, routine.id, routine.steps);
+      _showPendingCelebration();
     });
+  }
+
+  /// 위젯·잠금화면에서 체크해 끝낸 일과: 들어오면 일과완료 화면 한 번 (앱 밖에서 끝내 축하를 못 봄)
+  Future<void> _showPendingCelebration() async {
+    final notifier = ref.read(childRoutineProvider.notifier);
+    if (!notifier.takePendingCelebration(widget.routine.id) ||
+        !_isRoutineDone) {
+      return;
+    }
+    final routine = widget.routine;
+    _rewardFlowActive = true;
+    try {
+      ref.read(childHapticsProvider).play(ChildHapticKind.complete);
+      await context.push(
+        Routes.childRoutineDone,
+        extra: routine.hasReward
+            ? (emoji: routine.rewardEmoji, text: routine.rewardText)
+            : null,
+      );
+    } finally {
+      _rewardFlowActive = false;
+    }
   }
 
   @override
@@ -159,13 +193,12 @@ class _ChildRoutineDetailScreenState
     if (!ok && shouldShowSpeechFailure(_routine.language)) _showFailure();
   }
 
-  /// 소리를 낼 수 없을 때. 식별자는 보호자가 제보할 때 필요하다.
+  /// 소리를 낼 수 없을 때: 붉지 않은 안내 한 줄 + 코드 (식별자는 보호자가 제보할 때 필요)
   void _showFailure() {
-    showFailure(
+    showElumiFailureNotice(
       context,
       null,
-      title: context.l10n.childDetailSoundFailedTitle,
-      fallback: context.l10n.childDetailSoundFailedFallback,
+      fallback: context.l10n.childDetailSoundFailedTitle,
       fallbackCode: 'E-TTS',
     );
   }
@@ -213,7 +246,21 @@ class _ChildRoutineDetailScreenState
   /// 별 화면을 또 쌓지 않는다 — 쌓이면 `좋아요!`를 눌러도 같은 화면이 한 번 더 떠서 안 닫힌 것처럼 보인다.
   bool _rewardFlowActive = false;
 
+  /// 마지막으로 체크를 바꾼 때. 연타가 방금 한 체크를 되돌리지 않게 잠깐 다음 누름을 받지 않는다
+  DateTime? _lastToggledAt;
+
+  /// 연타로 보는 간격: 체크 색 전환이 끝나기 전 (아동 화면 전환 slow)
+  bool get _isRepeatedTap {
+    final lastToggledAt = _lastToggledAt;
+    return lastToggledAt != null &&
+        DateTime.now().difference(lastToggledAt) < AppMotion.slow;
+  }
+
   Future<void> _toggle(ActionCard card) async {
+    // 별 화면이 도는 중·방금 바꾼 직후의 누름은 받지 않음 (연타로 한 체크가 풀리면 별만 받고 카드는 빈 원)
+    if (_rewardFlowActive || _isRepeatedTap) return;
+    _lastToggledAt = DateTime.now();
+
     // toggle 전에 현재 상태를 읽어둔다 — 미체크→체크로 "바뀌는" 순간에만
     // 컨페티를 터뜨리기 위해서다. 체크 해제 때는 터지지 않는다.
     final wasChecked = _isCardChecked(card);
@@ -228,7 +275,7 @@ class _ChildRoutineDetailScreenState
     // 미체크→체크로 바뀐 순간마다 컨페티를 터뜨린다(재체크 포함).
     // 동작 줄이기(Reduce Motion)가 켜져 있으면 색 전환만 남기고 생략한다.
     final becameChecked = !wasChecked;
-    if (becameChecked && !MediaQuery.disableAnimationsOf(context)) {
+    if (becameChecked && !AppMotion.isReducedMotionOf(context)) {
       _confetti.play();
     }
 
@@ -259,7 +306,7 @@ class _ChildRoutineDetailScreenState
       await context.push(
         Routes.childReward,
         extra: routine.hasReward
-            ? (emoji: routine.rewardEmoji, text: routine.rewardText)
+            ? (emoji: routine.rewardEmoji, text: routine.rewardText, language: routine.language)
             : null,
       );
       if (!mounted) return;
@@ -271,7 +318,7 @@ class _ChildRoutineDetailScreenState
         await context.push(
           Routes.childRoutineDone,
           extra: routine.hasReward
-              ? (emoji: routine.rewardEmoji, text: routine.rewardText)
+              ? (emoji: routine.rewardEmoji, text: routine.rewardText, language: routine.language)
               : null,
         );
         return;
@@ -333,7 +380,7 @@ class _ChildRoutineDetailScreenState
     if (!_controller.hasClients) return;
     // 갑자기 바뀌면 무엇이 일어났는지 모른다. 아동 화면은 300ms 이상으로 둔다.
     // 동작 줄이기가 켜져 있으면 애니메이션만 생략하고 이동은 그대로 한다.
-    if (MediaQuery.disableAnimationsOf(context)) {
+    if (AppMotion.isReducedMotionOf(context)) {
       _controller.jumpToPage(index);
       return;
     }
@@ -464,7 +511,11 @@ class _ChildRoutineDetailScreenState
             SizedBox(height: ChildRoutineDetailScreen._topBarToReward.h),
             // **보상이 없어도 칩 자리는 비워 둔다.** 시안은 칩·카드·버튼이 모두 고정
             // 자리라, 자리를 걷으면 일과마다 카드가 오르내려 보인다.
-            SizedBox(height: RewardBanner.height.h, child: rewardBanner),
+            // 최소 높이라 큰 글씨에서는 칩이 늘어나고 아래 카드 자리(Flexible)가 줄어든다
+            ConstrainedBox(
+              constraints: BoxConstraints(minHeight: RewardBanner.height.h),
+              child: Center(child: rewardBanner),
+            ),
             SizedBox(height: ChildRoutineDetailScreen._rewardToCard.h),
             // **카드 자리를 시안 높이로 못 박는다.**
             //

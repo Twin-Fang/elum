@@ -24,7 +24,6 @@ import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.common.infrastructure.jwt.JwtProvider;
 import com.chuseok22.elumserver.common.infrastructure.properties.JwtProperties;
 import com.chuseok22.elumserver.credit.application.service.CreditAccountService;
-import com.chuseok22.elumserver.credit.infrastructure.repository.AiCreditAccountRepository;
 import com.chuseok22.elumserver.license.application.service.SubscriptionService;
 import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionRepository;
 import com.chuseok22.elumserver.link.infrastructure.repository.DeviceLinkRepository;
@@ -119,9 +118,6 @@ class OAuthLoginServiceTest {
   private SystemConfigService systemConfigService;
 
   @Mock
-  private AiCreditAccountRepository aiCreditAccountRepository;
-
-  @Mock
   private CreditAccountService creditAccountService;
 
   private OAuthLoginService oAuthLoginService;
@@ -146,10 +142,12 @@ class OAuthLoginServiceTest {
     GuardianshipService guardianshipService = new GuardianshipService(
       profileRepository, profileGuardianRepository, routineRepository, deviceLinkRepository, refreshTokenRepository,
       profileInviteRepository, notificationCleanupService,
-      mock(com.chuseok22.elumserver.routine.application.service.RoutineMemoryService.class));
+      mock(com.chuseok22.elumserver.routine.application.service.RoutineMemoryService.class),
+      mock(com.chuseok22.elumserver.routine.application.service.WeeklyReportSummaryService.class));
     WithdrawnMemberService withdrawnMemberService = new WithdrawnMemberService(
       memberRepository, authIdentityRepository, refreshTokenRepository, aiCallLogRepository, deviceLinkRepository, subscriptionRepository,
-      subscriptionService, systemConfigService, guardianshipService, aiCreditAccountRepository,
+      subscriptionService, systemConfigService, guardianshipService, creditAccountService,
+      mock(com.chuseok22.elumserver.credit.application.service.purchase.CreditPurchaseCleanupService.class),
       adRewardSessionRepository, feedbackService, notificationCleanupService,
       mock(com.chuseok22.elumserver.talk.application.service.TalkCleanupService.class),
       mock(com.chuseok22.elumserver.routine.application.service.GuardianVoiceFiles.class), routineGroupService,

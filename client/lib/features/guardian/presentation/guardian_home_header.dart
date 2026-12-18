@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -10,13 +11,16 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/character_badge.dart';
+import '../../../core/widgets/pro_badge.dart';
 import '../../../shared/models/character.dart';
+import '../../subscription/application/plan_status_providers.dart';
 import 'widgets/notification_bell_button.dart';
 
 /// 로고 + 캐릭터 배지 + 인사말 (Figma y=70~223).
 ///
 /// 태블릿은 로고·이룸이 화면 입구가 옆 메뉴에 있어 인사말만 그림 (설정 입구는 내정보 칸, #798)
-class GuardianHomeHeader extends StatelessWidget {
+/// 로고 옆(태블릿은 인사말 위)에 내 요금제 칩: Free · PRO (선물·체험도 PRO 하나, 선물 구분은 내 정보·설정에서만, #1300)
+class GuardianHomeHeader extends ConsumerWidget {
   const GuardianHomeHeader({
     super.key,
     required this.childName,
@@ -46,6 +50,9 @@ class GuardianHomeHeader extends StatelessWidget {
   static const _rowToGreeting = 11.0;
   static const _greetingToSubtitle = 12.0;
 
+  /// 로고 ↔ 요금제 칩
+  static const _logoToPlanChip = 8.0;
+
   /// 2배를 넘을 때만 막는다. 그 아래는 null 이라 시스템 값을 그대로 쓴다.
   static TextScaler? _greetingScaler(BuildContext context) {
     final scaler = MediaQuery.textScalerOf(context);
@@ -56,14 +63,18 @@ class GuardianHomeHeader extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final space = context.space;
     final colors = context.colors;
+    final isPro = ref.watch(
+      planStatusProvider.select((status) => status.isPro),
+    );
+    final planChip = PlanTierChip(tier: isPro ? PlanTier.pro : PlanTier.free);
 
     final topRowChildren = <Widget>[
       SizedBox(height: _top.h),
+      // 로고 > 요금제 칩 … 종 > 배지
       Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SvgPicture.asset(
@@ -71,28 +82,25 @@ class GuardianHomeHeader extends StatelessWidget {
             width: _logoW.w,
             height: _logoH.h,
           ),
-          // 종 아이콘은 배지 왼쪽. 코치마크 키는 배지에만 건다.
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const NotificationBellButton(),
-              // 종 그림 끝 ↔ 배지 24 (누르는 영역 여백만큼 뺌)
-              SizedBox(
-                width: (_bellToBadgeGap - NotificationBellButton.iconInset).w,
-              ),
-              // 이룸이 화면으로 넘어가는 입구. 보호자→이룸이 방향은 암호 없이 바로 간다.
-              // (이룸이→보호자 방향만 PIN으로 막는다)
-              AppPressable(
-                onTap: () => context.go(Routes.child),
-                scaleDown: AppPressable.scaleIcon,
-                // 그림뿐이라 이름을 주지 않으면 화면 낭독기로는 이 길을 찾을 수 없다.
-                semanticLabel: context.l10n.guardianHomeGoChildScreen,
-                child: KeyedSubtree(
-                  key: modeKey,
-                  child: CharacterBadge(character: character),
-                ),
-              ),
-            ],
+          SizedBox(width: _logoToPlanChip.w),
+          planChip,
+          const Spacer(),
+          const NotificationBellButton(),
+          // 종 그림 끝 ↔ 배지 24 (누르는 영역 여백만큼 뺌)
+          SizedBox(
+            width: (_bellToBadgeGap - NotificationBellButton.iconInset).w,
+          ),
+          // 이룸이 화면으로 넘어가는 입구. 보호자→이룸이 방향은 암호 없이 바로 간다.
+          // (이룸이→보호자 방향만 PIN으로 막는다). 코치마크 키는 배지에만 건다
+          AppPressable(
+            onTap: () => context.go(Routes.child),
+            scaleDown: AppPressable.scaleIcon,
+            // 그림뿐이라 이름을 주지 않으면 화면 낭독기로는 이 길을 찾을 수 없다.
+            semanticLabel: context.l10n.guardianHomeGoChildScreen,
+            child: KeyedSubtree(
+              key: modeKey,
+              child: CharacterBadge(character: character),
+            ),
           ),
         ],
       ),
@@ -114,8 +122,12 @@ class GuardianHomeHeader extends StatelessWidget {
     ];
     final children = switch (part) {
       GuardianHomeHeaderPart.all => [...topRowChildren, ...greetingChildren],
-      // 머리 줄 없이 쓰면 인사말 위 간격(11)도 뺀다
-      GuardianHomeHeaderPart.greeting => greetingChildren.skip(1).toList(),
+      // 머리 줄 없이 쓰면 인사말 위 간격(11)도 뺀다. 요금제 칩은 인사말 위
+      GuardianHomeHeaderPart.greeting => [
+        planChip,
+        SizedBox(height: _rowToGreeting.h),
+        ...greetingChildren.skip(1),
+      ],
     };
 
     return Padding(

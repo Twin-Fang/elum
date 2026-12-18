@@ -12,7 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
- * 대시보드 집계: 회원·요금제 분포·일과·오늘 AI 호출·지금 적용 중 설정 요약·지금 숫자·확인할 일
+ * 대시보드 집계: 회원·요금제 분포(적용 Pro·구독 중 Pro)·일과·오늘 AI 호출·지금 적용 중 설정 요약·지금 숫자·확인할 일
  * 60초 메모리 캐시 (SystemConfigService 와 같은 방식, 인스턴스별). 새로 집계하다 실패하면 이전 집계 유지
  */
 @Slf4j
@@ -101,7 +101,7 @@ public class AdminDashboardService {
 
   private AdminDashboardSummary aggregate() {
     long memberCount = adminMemberService.count();
-    long proMemberCount = adminMemberService.countEffectivePro();
+    long proMemberCount = adminMemberService.countAppliedPro();
     LocalDateTime now = LocalDateTime.now();
     List<SettingRow> settingRows = systemConfigOverviewService.buildRows();
     AdminRoutineStatusCounts routineStats = adminRoutineService.getStatusCounts();
@@ -111,6 +111,7 @@ public class AdminDashboardService {
       adminMemberService.countActiveWithinDays(ACTIVE_MEMBER_WITHIN_DAYS),
       adminMemberService.countSuspended(),
       proMemberCount,
+      adminMemberService.countSubscribedPro(),
       Math.max(memberCount - proMemberCount, 0),
       routineStats,
       todayAiStats,

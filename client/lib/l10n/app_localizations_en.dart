@@ -9,6 +9,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get notificationOffValue => 'Off';
+
+  @override
   String get appTitle => 'elum';
 
   @override
@@ -16,6 +19,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonCancel => 'Cancel';
+
+  @override
+  String get commonSave => 'Save';
 
   @override
   String get commonClose => 'Close';
@@ -29,6 +35,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String dateYearMonthDay(int year, int month, int day) {
     return '$month/$day/$year';
+  }
+
+  @override
+  String dateMonthDay(int month, int day) {
+    return '$month/$day';
   }
 
   @override
@@ -71,41 +82,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditResetFallback => 'next Monday at 0:00';
 
   @override
-  String get creditBlockedBusy =>
-      'A routine is already being made.\nYou can make a new one once it\'s done';
+  String get creditResetFallbackMonth => '12:00 AM on the 1st of next month';
 
   @override
-  String creditBlockedExhausted(String reset) {
-    return 'You\'ve used all your credits this week.\nCredits refill on $reset';
-  }
-
-  @override
-  String creditAdOffer(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Watch an ad to the end to get $count credits',
-      one: 'Watch an ad to the end to get $count credit',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String creditReceivedTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'You got $count credits',
-      one: 'You got $count credit',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get creditReceivedTitleNoCount => 'You got credits';
-
-  @override
-  String get creditAdWatchMore => 'Watch an ad to make more';
+  String get creditBlockedBusy => 'Wait for the current routine to finish';
 
   @override
   String get adRewardPreparing => 'Getting the ad ready';
@@ -123,7 +103,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adRewardSlow =>
-      'Checking your credits is taking a while.\nCheck My info in a moment';
+      'Checking your credits is taking a while.\nNo need to watch the ad again. Check My info → My credits';
 
   @override
   String get adRewardDailyLimit =>
@@ -377,19 +357,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Shows the action as a line drawing';
 
   @override
-  String get imageStyleCharacterLabel => 'Character';
+  String get imageStyleCharacterLabel => 'Cartoon';
 
   @override
-  String get imageStyleCharacterDescription => 'A character acts it out';
+  String get imageStyleCharacterDescription =>
+      'A cartoon character acts it out';
 
   @override
   String get imageStyleRealisticLabel => 'Realistic';
 
   @override
   String get imageStyleRealisticDescription => 'Looks like real things';
-
-  @override
-  String get imageStyleCreditLabel => 'Credits';
 
   @override
   String imageStyleCreditRoutine(int count) {
@@ -402,7 +380,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get imageStyleCreditRoutineFree => '일과 글은 크레딧 없이';
+  String get imageStyleCreditRoutineFree => 'Routine text is free';
 
   @override
   String imageStyleCreditImage(int count) {
@@ -410,6 +388,53 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Each picture $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get imageStyleCurrentMark => 'In use';
+
+  @override
+  String get imageStyleChangeConfirm => 'Use this style';
+
+  @override
+  String get imageStyleSummaryKeepCurrent => 'This is the style in use';
+
+  @override
+  String imageStyleSummaryImageCost(int perImage, int maxTotal) {
+    return '$perImage per picture, up to $maxTotal per routine';
+  }
+
+  @override
+  String get imageStyleSummaryImageFree => 'Pictures use no credits';
+
+  @override
+  String imageStyleSummaryAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count now',
+      one: 'You have $count now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String imageStyleSummaryChangeSemantics(String from, String to) {
+    return 'Now $from, new style $to';
+  }
+
+  @override
+  String get imageStyleCostNoteFree => 'Routine text uses no credits';
+
+  @override
+  String imageStyleCostNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Each routine uses $count credits',
+      one: 'Each routine uses 1 credit',
     );
     return '$_temp0';
   }
@@ -428,39 +453,63 @@ class AppLocalizationsEn extends AppLocalizations {
       'Build the experience of finishing on their own';
 
   @override
-  String onboardingCharacterTitle(String name) {
+  String onboardingCharacterTitle(String name, String batchim) {
     return 'Choose a friend to\nspend $name\'s day with';
   }
 
   @override
   String get onboardingCharacterDescription =>
-      'The friend you pick is the star of the cards and helps along the way';
+      'Appears on home and reward screens';
 
   @override
   String get onboardingImageStyleTitle =>
       'How should the card\npictures be made?';
 
   @override
-  String get onboardingImageStyleDescription =>
-      'You can change this later in settings';
+  String get onboardingImageStyleDescription => 'You can change this later';
+
+  @override
+  String onboardingImageStyleCreditIntroWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You get $count credits every week. Use them to make routines and pictures',
+      one:
+          'You get $count credit every week. Use it to make routines and pictures',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String onboardingImageStyleCreditIntroMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You get $count credits every month. Use them to make routines and pictures',
+      one:
+          'You get $count credit every month. Use it to make routines and pictures',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingImageStyleCreditIntro =>
+      'Credits are used to make routines and pictures';
 
   @override
   String get onboardingNameTitle => 'What should we\ncall Elumi?';
 
   @override
-  String get onboardingNameDescription => 'It doesn\'t have to be a real name';
+  String get onboardingNameDescription =>
+      'We call the person using elum Elumi\nA nickname is fine';
 
   @override
   String get onboardingNameHint => 'Enter a name';
 
   @override
   String get onboardingNameInviteLink => 'I have an invite code';
-
-  @override
-  String get onboardingCompletionTitle => 'Everything is\nready';
-
-  @override
-  String get onboardingCompletionProgress => '100% done!';
 
   @override
   String get onboardingSplashLogoLabel => 'elum';
@@ -482,9 +531,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinInputSemanticLabel => 'Enter passcode';
 
   @override
-  String get pinStartButton => 'Start';
-
-  @override
   String get pinProfileCreateFailedTitle => 'Couldn\'t create the profile';
 
   @override
@@ -494,7 +540,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinSaveFailedTitle => 'Couldn\'t save your settings';
 
   @override
-  String get pinSaveFailedFallback => 'Tap Start again in a moment';
+  String get pinSaveFailedFallback => 'Tap Next again in a moment';
 
   @override
   String get elumiSettingsTitle => 'Settings';
@@ -513,37 +559,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get elumiSettingsTermsLabel => 'Terms and Privacy Policy';
 
   @override
-  String get elumiSettingsLogoutLabel => 'Log out';
-
-  @override
-  String get elumiSettingsWithdrawLabel => 'Delete account';
-
-  @override
-  String get elumiSettingsLogoutTitle => 'Log out?';
-
-  @override
-  String get elumiSettingsLogoutMessage =>
-      'This device will be disconnected\nTo use it again, get a\nlink code from a guardian';
-
-  @override
-  String get elumiSettingsLogoutFailTitle => 'Couldn\'t log out';
-
-  @override
-  String get elumiSettingsWithdrawTitle => 'Delete your account?';
-
-  @override
-  String get elumiSettingsWithdrawMessage =>
-      'Only this device is disconnected\nRoutines and stars stay on the guardian\'s device\nTo use it again, get a\nlink code from a guardian';
-
-  @override
-  String get elumiSettingsWithdrawAction => '탈퇴하기';
-
-  @override
   String get inviteRejectedOnElumiDevice =>
       'This device can\'t accept invites\nOpen it on a guardian\'s device';
 
   @override
-  String get elumiSettingsWithdrawFailTitle => 'Couldn\'t delete the account';
+  String get elumiSettingsDisconnectLabel => 'Disconnect this device';
+
+  @override
+  String get elumiSettingsDisconnectTitle => 'Disconnect this device?';
+
+  @override
+  String get elumiSettingsDisconnectMessage =>
+      'Routines and stars stay on the guardian\'s device\nTo use it again, get a\nlink code from a guardian';
+
+  @override
+  String get elumiSettingsDisconnectAction => 'Disconnect';
+
+  @override
+  String get elumiSettingsDisconnectFailTitle => 'Couldn\'t disconnect';
 
   @override
   String get elumiSettingsExitFailedFallback => 'Try again in a moment';
@@ -556,7 +589,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkStatusRevokeConfirmMessage =>
-      'Elumi won\'t be able to see routines on that device\nTo connect again, make a new link code';
+      'Routines won\'t show on Elumi\'s device';
 
   @override
   String get linkStatusRevokeConfirmAction => 'Disconnect';
@@ -589,10 +622,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkStatusRevokeButton => 'Disconnect';
 
   @override
-  String get linkStatusRevokeHint =>
-      'If you disconnect, Elumi can\'t see\nroutines on that device';
-
-  @override
   String get linkStatusEmpty => 'No device is connected';
 
   @override
@@ -618,12 +647,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkCodeSettingsTitle => 'Connect Elumi\'s device';
 
   @override
-  String linkCodeAskTitle(String name) {
+  String linkCodeAskTitle(String name, String batchim) {
     return 'Connect $name\'s\ndevice?';
   }
 
   @override
-  String linkCodeEnterHint(String name) {
+  String linkCodeEnterHint(String name, String batchim) {
     return 'Enter the code below on $name\'s device';
   }
 
@@ -650,11 +679,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkEnterTitle => 'Enter the code you got\nfrom the guardian';
 
   @override
-  String get linkEnterGuide =>
-      'You can find the code on the guardian\'s device in\nSettings → Connect Elumi\'s device';
-
-  @override
-  String get linkEnterGuidePath => 'Settings → Connect Elumi\'s device';
+  String linkEnterGuide(String path) {
+    return 'Check on the guardian\'s device\n$path';
+  }
 
   @override
   String get linkEnterLinkLost =>
@@ -702,8 +729,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardiansEditTitle => 'Edit my name';
 
   @override
-  String get guardiansEditDescription =>
-      'This is the name co-guardians of this Elumi see. It doesn\'t have to be your real name.';
+  String get guardiansEditDescription => 'Shown to people caring with you';
 
   @override
   String get guardiansEditNameHint => 'Mom, Dad, Teacher';
@@ -726,18 +752,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardiansLeaveConfirmAction => 'Stop';
 
   @override
-  String get guardiansLeaveTypeTitle => '한 번 더 확인할게요';
+  String get guardiansLeaveTypeTitle => 'One more check';
 
   @override
   String guardiansLeaveTypeMessage(String phrase) {
-    return '이룸이와 일과, 별이 모두 사라져요\n아래 칸에 \'$phrase\'라고\n똑같이 입력해 주세요';
+    return 'Elumi, routines, and stars will all be gone.\nPlease type \'$phrase\'\nexactly as shown below';
   }
 
   @override
-  String get guardiansLeaveTypePhrase => '그만두기';
+  String get guardiansLeaveTypePhrase => 'Leave';
 
   @override
-  String get guardiansLeaveTypeAction => '그만두기';
+  String get guardiansLeaveTypeAction => 'Leave';
 
   @override
   String get guardiansLeaveFailTitle => 'Couldn\'t leave';
@@ -776,8 +802,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardiansEmptyMessage => 'Couldn\'t find any co-guardians';
 
   @override
-  String get guardiansAloneHint =>
-      'You\'re looking after Elumi alone for now. Try inviting family or a teacher.';
+  String get guardiansNameScopeHint => 'Stories show your nickname';
 
   @override
   String get guardiansInviteAction => 'Invite another guardian';
@@ -787,14 +812,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardiansLeaveAction => 'Stop looking after together';
-
-  @override
-  String get guardiansLeaveHintAlone =>
-      'You\'re the only guardian, so stopping removes Elumi, routines and stars';
-
-  @override
-  String get guardiansLeaveHintWithOthers =>
-      'Only routines you made are removed';
 
   @override
   String inviteCodeGuestJoinedTitle(String name) {
@@ -831,16 +848,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteCodeTitle => 'Invite code';
 
   @override
-  String get inviteCodeShareButton => 'Send as a link';
+  String get inviteCodeShareButton => 'Share link';
 
   @override
   String get inviteCodeHeaderTitle =>
       'Share the code with\nthe guardian joining you';
-
-  @override
-  String inviteCodeAsk(String name, String batchim) {
-    return 'Whoever gets this will help look after $name';
-  }
 
   @override
   String get inviteCodeNoProfileMessage =>
@@ -908,15 +920,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteEnterTitle => 'Enter the\ninvite code';
 
   @override
-  String get inviteEnterDescriptionFromLink =>
-      'This is the invite code from the link. If it\'s right, tap Start.';
-
-  @override
-  String get inviteEnterDescriptionManual =>
-      'The code is on a co-guardian\'s device,\nin My info → Co-guardians';
-
-  @override
-  String get inviteEnterDescriptionPath => 'My info → Co-guardians';
+  String inviteEnterDescriptionManual(String path) {
+    return 'The code is on a co-guardian\'s device,\nin $path';
+  }
 
   @override
   String get inviteEnterSemanticsFromLink => 'Invite code from the link';
@@ -1003,42 +1009,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineStageOrderSteps => 'Putting the steps in order';
 
   @override
-  String get suggestionRainyText => 'Going to school on a rainy day';
-
-  @override
-  String get suggestionRainyPrompt =>
-      'I want to get ready to go to school with an umbrella on a rainy day';
-
-  @override
-  String get suggestionHospitalText => 'Getting ready for a hospital visit';
-
-  @override
-  String get suggestionHospitalPrompt =>
-      'We have to go to the hospital and I want to prepare so Elumi isn\'t scared';
-
-  @override
-  String get suggestionTripText => 'Getting ready for a field trip';
-
-  @override
-  String get suggestionTripPrompt =>
-      'I want to list what to pack in order on the morning of a field trip';
-
-  @override
-  String get suggestionNewPlaceText => 'Visiting a new place';
-
-  @override
-  String get suggestionNewPlacePrompt =>
-      'I want to help Elumi feel ready before going somewhere new';
-
-  @override
-  String get suggestionAfterSchoolText =>
-      'Getting ready for summer after-school class';
-
-  @override
-  String get suggestionAfterSchoolPrompt =>
-      'I want to list the steps to get ready for after-school class during vacation, in order';
-
-  @override
   String get guardianHomeTodayRoutine => 'Today\'s routine';
 
   @override
@@ -1096,6 +1066,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationSettingCoGuardianJoined => 'When a new guardian joins';
+
+  @override
+  String get notificationSettingCreditRefilledMonth =>
+      'When this month\'s credits are refilled';
 
   @override
   String get notificationSettingCreditRefilled =>
@@ -1158,10 +1132,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationCoGuardianJoined => 'A new guardian joined';
 
   @override
+  String get notificationCreditRefilledMonth =>
+      'This month\'s credits are refilled';
+
+  @override
   String get notificationCreditRefilled => 'This week\'s credits are refilled';
 
   @override
   String get notificationFeedbackResolved => 'We reviewed your feedback';
+
+  @override
+  String notificationFeedbackQuote(String message) {
+    return '“$message”';
+  }
+
+  @override
+  String get notificationFeedbackSheetBody => 'Thanks for letting us know';
+
+  @override
+  String notificationFeedbackSentOn(String date) {
+    return 'Feedback sent on $date';
+  }
 
   @override
   String notificationTalkPostCommented(int count) {
@@ -1179,11 +1170,22 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count guardians imported your post',
-      one: '$count guardian imported your post',
+      other: '$count guardians imported the routine in your post',
+      one: '$count guardian imported the routine in your post',
     );
     return '$_temp0';
   }
+
+  @override
+  String get notificationWeeklyReportReady => 'Last week\'s report is ready';
+
+  @override
+  String notificationWeeklyReportPeriod(String range) {
+    return 'Records from $range';
+  }
+
+  @override
+  String get notificationAdminMessageFallback => 'A message from ELUM';
 
   @override
   String guardianHomeGreeting(String name) {
@@ -1207,9 +1209,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinChangeFailedTitle => 'Couldn\'t change the passcode';
 
   @override
-  String get pinChangeFailedFallback => 'Try again in a moment';
-
-  @override
   String get pinChangeCreatedSnack => 'Passcode created';
 
   @override
@@ -1219,7 +1218,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinChangeVerifyTitle => 'Enter your\ncurrent passcode';
 
   @override
-  String get pinChangeCreateTitle => 'Create a passcode\nonly you know';
+  String get pinChangeCreateTitle => 'Set a passcode\nfor this device';
+
+  @override
+  String get pinChangeCreateDescription => 'Each device has its own passcode';
 
   @override
   String get pinModeHint =>
@@ -1233,10 +1235,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pinChangeConfirmTitle => 'Enter the passcode\none more time';
-
-  @override
-  String get pinChangeConfirmHint =>
-      'You\'re almost done changing the passcode';
 
   @override
   String get pinChangeHeaderTitle => 'Change passcode';
@@ -1254,18 +1252,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardSaveFailedFallback => 'Try again in a moment';
 
   @override
+  String get rewardRemoveLabel => 'Remove reward';
+
+  @override
+  String get rewardRemoveConfirmTitle => 'Remove the reward?';
+
+  @override
+  String get rewardRemoveConfirmAction => 'Remove';
+
+  @override
+  String get rewardRemovedToast => 'Reward removed';
+
+  @override
+  String get rewardRemoveFailedTitle => 'Couldn\'t remove the reward';
+
+  @override
   String get rewardWhyTitle => 'Why a reward?';
 
   @override
-  String get rewardWhyMessage =>
-      'When something good waits at the end of a routine, Elumi finds the strength to finish.\nA small thing you can give today works better than a gift a month away.\nYou can make a routine without setting one.';
+  String get rewardWhyDescription =>
+      'Something good at the end makes you want to try again';
+
+  @override
+  String get rewardWhyJourneyTitle =>
+      'The goal is doing it on their own, without rewards';
+
+  @override
+  String get rewardWhyJourneyReward => 'Reward';
+
+  @override
+  String get rewardWhyJourneyRewardWhen => 'At first';
+
+  @override
+  String get rewardWhyJourneyPraise => 'Praise';
+
+  @override
+  String get rewardWhyJourneyPraiseWhen => 'Once used to it';
+
+  @override
+  String get rewardWhyJourneySelf => 'On their own';
+
+  @override
+  String get rewardWhyJourneySelfWhen => 'For the joy of it';
+
+  @override
+  String get rewardWhyStepsTitle => 'What works best';
+
+  @override
+  String get rewardWhyStepRightAwayTitle => 'Right after';
+
+  @override
+  String get rewardWhyStepRightAwayBody =>
+      'Wait too long and the reason is forgotten';
+
+  @override
+  String get rewardWhyStepSmallTitle => 'Small and often';
+
+  @override
+  String get rewardWhyStepSmallBody => 'Something you can give today is best';
+
+  @override
+  String get rewardWhyStepPraiseTitle => 'Then, praise';
+
+  @override
+  String get rewardWhyStepPraiseBody => 'Give fewer rewards once it\'s a habit';
+
+  @override
+  String get rewardWhyOptionalNote => 'It\'s fine to skip';
+
+  @override
+  String get rewardWhyConfirm => 'Got it';
 
   @override
   String get rewardHeadlineTitle => 'What reward comes\nafter the routine?';
-
-  @override
-  String get rewardHeadlineBody =>
-      'It will be a big motivation to finish the routine';
 
   @override
   String get rewardLater => 'Maybe later';
@@ -1292,10 +1351,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineLoadingGenerateFailed => 'Couldn\'t make the cards';
 
   @override
-  String get routineLoadingInputNeededTitle => '어떤 일과인지 알려 주세요';
+  String get routineLoadingInputNeededTitle => 'Tell us what the routine is';
 
   @override
-  String get routineLoadingEditInput => '다시 적기';
+  String get routineLoadingEditInput => 'Write again';
 
   @override
   String routineLoadingPercent(int percent) {
@@ -1342,10 +1401,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get draftRoutinesEmptyTitle => 'No unfinished routines';
 
   @override
-  String get draftRoutinesEmptyBody =>
-      'If you stop while making a routine, it stays here';
-
-  @override
   String get cardReviewDeleteConfirmTitle => 'Delete this card?';
 
   @override
@@ -1389,25 +1444,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardImageMissingAfterCreateToast =>
-      '그림을 만들지 못한 카드는 기본 그림으로 넣었어요. 이 카드 수정에서 AI 그림을 그릴 수 있어요';
+      'Cards without a picture got a default one';
 
   @override
   String get cardReviewReorderDone => 'Done';
 
   @override
-  String get cardReviewSave => 'Save cards';
+  String get cardReviewSave => 'Save';
+
+  @override
+  String get cardReviewSendToElumi => 'Send to Elumi';
 
   @override
   String get routineInputTitle => 'What does today\nneed?';
 
   @override
-  String get routineInputSubtitle => 'AI Lumi breaks it into small steps';
-
-  @override
   String get routineInputHint => 'Write it the way you\'d say it';
 
   @override
-  String get routineInputSend => 'Send';
+  String get routineInputGuideTitle => 'Tips for writing it';
+
+  @override
+  String get routineInputPrivacyNotice =>
+      'Please don\'t write personal details like names, schools, hospitals or diagnoses';
 
   @override
   String get guardianSettingsLogoutConfirmTitle => 'Log out?';
@@ -1420,7 +1479,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'All routines and stars will be gone\nLogging in again won\'t bring them back';
 
   @override
-  String get guardianSettingsWithdrawConfirmAction => '탈퇴하기';
+  String get guardianSettingsWithdrawConfirmAction => 'Delete account';
 
   @override
   String get guardianSettingsWithdrawFailedTitle =>
@@ -1431,25 +1490,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianSettingsWithdrawAppStoreSubscriptionNotice =>
-      'Pro 구독은 탈퇴해도 이어져요\n앱스토어에서\n직접 해지해 주세요';
+      'Your Pro subscription continues after you delete your account.\nPlease cancel it yourself\nin the App Store';
 
   @override
   String get guardianSettingsWithdrawGooglePlaySubscriptionNotice =>
-      '탈퇴하면 플레이스토어 Pro 구독의\n다음 결제를 멈춰요';
+      'Deleting your account stops the next\npayment for your Google Play Pro subscription';
 
   @override
-  String get guardianSettingsWithdrawTypeTitle => '한 번 더 확인할게요';
+  String get guardianSettingsWithdrawProNotice =>
+      'Your Pro plan will also be removed';
 
   @override
-  String guardianSettingsWithdrawTypeMessage(String phrase) {
-    return '아래 칸에 \'$phrase\'라고\n똑같이 입력해 주세요';
+  String guardianSettingsWithdrawProGiftNotice(String date) {
+    return 'Your Pro gift, usable until $date,\nwill also be removed';
   }
 
   @override
-  String get guardianSettingsWithdrawTypePhrase => '회원탈퇴';
+  String get guardianSettingsWithdrawProTrialNotice =>
+      'Your Pro trial will also be removed';
 
   @override
-  String get guardianSettingsWithdrawTypeAction => '탈퇴하기';
+  String guardianSettingsWithdrawCreditsNotice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count remaining credits',
+      one: '1 remaining credit',
+    );
+    return 'Your $_temp0 will also be removed';
+  }
+
+  @override
+  String guardianSettingsWithdrawCreditsWithPurchasedNotice(
+    int count,
+    int purchased,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count remaining credits',
+      one: '1 remaining credit',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      purchased,
+      locale: localeName,
+      other: '$purchased purchased credits',
+      one: '1 purchased credit',
+    );
+    return 'Your $_temp0 will also be removed\nThis includes $_temp1';
+  }
+
+  @override
+  String get guardianSettingsWithdrawCreditsUnknownNotice =>
+      'Your remaining credits will also be removed';
+
+  @override
+  String get guardianSettingsWithdrawAppStoreStepTitle =>
+      'Please cancel your App Store subscription first';
+
+  @override
+  String get guardianSettingsWithdrawAppStoreStepMessage =>
+      'Deleting your account alone keeps the payments going\nYou can still delete your account without cancelling';
+
+  @override
+  String get guardianSettingsWithdrawAppStoreStepContinue => 'Continue';
+
+  @override
+  String get guardianSettingsWithdrawDone =>
+      'Your account has been deleted. Thank you for using Elum';
+
+  @override
+  String get guardianSettingsWithdrawTypeTitle => 'One more check';
+
+  @override
+  String guardianSettingsWithdrawTypeMessage(String phrase) {
+    return 'Please type \'$phrase\'\nexactly as shown below';
+  }
+
+  @override
+  String get guardianSettingsWithdrawTypePhrase => 'Delete account';
+
+  @override
+  String get guardianSettingsWithdrawTypeAction => 'Delete account';
 
   @override
   String get guardianSettingsTitle => 'Settings';
@@ -1489,7 +1611,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedbackFailedFallback =>
-      'Your message is still here. Please try again in a moment';
+      'Your message is still here. Send it again';
 
   @override
   String get guardianSettingsLogout => 'Log out';
@@ -1508,9 +1630,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardianSettingsProfileSwitch => 'Switch Elumi';
-
-  @override
-  String get guardianSettingsImageStyle => 'Picture style';
 
   @override
   String get guardianSettingsHaptic => 'Vibrate on card check';
@@ -1540,12 +1659,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String cardReviewMade(int count) {
+  String cardReviewMadeOneAction(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Made $count cards',
-      one: 'Made $count card',
+      other: 'Made $count cards, one action per card',
+      one: 'Made $count card, one action per card',
     );
     return '$_temp0';
   }
@@ -1561,25 +1680,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Press and hold a card to change the order';
 
   @override
-  String get cardReviewToolReorder => 'Reorder cards';
+  String get cardReviewToolReorder => 'Reorder';
 
   @override
-  String get cardReviewToolEdit => 'Edit this card';
+  String get cardReviewToolEdit => 'Edit card';
 
   @override
-  String get cardReviewToolAdd => 'Add a card';
+  String get cardReviewToolAdd => 'Add card';
 
   @override
   String get cardReviewReorderTitle => 'Reorder cards';
 
   @override
-  String get cardReviewReorderCancel => 'Cancel reordering';
+  String get cardReviewReorderCancel => 'Finish reordering';
 
   @override
   String get cardReviewEmptyTitle => 'No cards yet';
-
-  @override
-  String get cardReviewEmptyBody => 'Make the routine again from the start';
 
   @override
   String get cardReviewEmptyAction => 'Make it again';
@@ -1616,10 +1732,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardViewerClose => 'Close card';
 
   @override
-  String get cardEditAddTitle => 'Add a new card';
+  String get cardEditAddTitle => 'Add a card';
 
   @override
   String get cardEditTitle => 'Edit card';
+
+  @override
+  String get cardEditLeaveTitle => 'Save your changes?';
+
+  @override
+  String get cardEditLeaveDiscard => 'Don\'t save';
+
+  @override
+  String get cardEditLeaveSave => 'Save';
 
   @override
   String get cardEditFieldTitle => 'Title';
@@ -1656,11 +1781,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardPhotoPermissionCameraBody =>
-      'Turn on the camera in your device\'s settings to take photos';
+      'Turn on the camera in device settings';
 
   @override
   String get cardPhotoPermissionGalleryBody =>
-      'Turn on photo access in your device\'s settings to choose photos';
+      'Allow photos in device settings';
 
   @override
   String get cardPhotoSettingsFailedTitle => 'Couldn\'t open settings';
@@ -1696,13 +1821,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditCardTitle => 'AI this week';
 
   @override
+  String get creditCardTitleMonth => 'AI creations this month';
+
+  @override
   String get creditCardLoading => 'Loading this week\'s AI usage';
 
   @override
-  String get creditCardLoadFailed => 'Couldn\'t load usage';
+  String get creditCardLoadingMonth => 'Loading this month\'s AI usage';
 
   @override
-  String get creditCardRetry => 'Try again';
+  String get creditCardLoadFailed => 'Couldn\'t load usage';
 
   @override
   String get creditGenerating => 'Making the routine';
@@ -1711,8 +1839,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditExhausted => 'You\'ve used all your credits this week';
 
   @override
-  String get creditExhaustedStillOk =>
-      'You can still view routines you made and edit them yourself';
+  String get creditExhaustedMonth => 'You\'ve used all your credits this month';
+
+  @override
+  String get creditExhaustedStillOk => 'You can still use your routines';
 
   @override
   String get creditInfoLabel => 'About AI credits';
@@ -1731,43 +1861,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String aiCreditResetLine(String reset) {
     return 'Refills $reset';
   }
-
-  @override
-  String get creditCostTitle => 'How AI credits are used';
-
-  @override
-  String creditCostLineTextFree(int imageCost) {
-    String _temp0 = intl.Intl.pluralLogic(
-      imageCost,
-      locale: localeName,
-      other: '$imageCost개',
-    );
-    return '일과 글은 크레딧 없이 만들고, 그림이 완성된 카드 1장마다 $_temp0씩 써요.';
-  }
-
-  @override
-  String creditCostLine(int textCost, int imageCost) {
-    String _temp0 = intl.Intl.pluralLogic(
-      textCost,
-      locale: localeName,
-      other: '$textCost credits',
-      one: '$textCost credit',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      imageCost,
-      locale: localeName,
-      other: '$imageCost credits',
-      one: '$imageCost credit',
-    );
-    return 'Making the routine text uses $_temp0, and each card with a finished picture uses $_temp1.';
-  }
-
-  @override
-  String get creditCostKeepGoing =>
-      'A routine you start while you have credits is finished, even with many pictures.';
-
-  @override
-  String get creditWeeklyRefill => 'Credits refill every Monday at 0:00.';
 
   @override
   String get routineCreateButton => 'Make a new routine';
@@ -1812,11 +1905,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can continue from\nDrafts in My info';
 
   @override
+  String get routineLeaveDraftSavedToast => 'Kept as a draft';
+
+  @override
   String get routineLeaveEditTitle => 'Leave without saving?';
 
   @override
   String get routineLeaveEditMessage =>
       'Removed cards only go away when you tap Save';
+
+  @override
+  String get routineLeaveEditOrderMessage =>
+      'The new order only applies when you tap Save';
+
+  @override
+  String get routineLeaveEditCardAndOrderMessage =>
+      'Removed cards and the new order only apply when you tap Save';
 
   @override
   String get routineTileRewardLabel => 'When done';
@@ -1837,13 +1941,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineDetailEdit => 'Edit';
 
   @override
+  String get routineDetailRewardEditLabel => 'Edit reward';
+
+  @override
+  String get routineDetailRewardAdd => 'Set a reward';
+
+  @override
+  String get routineDetailRewardLabel => 'Reward';
+
+  @override
+  String get routineDetailRepeatLabel => 'Repeat';
+
+  @override
+  String routineDetailTodayProgress(int done, int total) {
+    return '$done/$total done today';
+  }
+
+  @override
+  String routineDetailPastProgress(int done, int total) {
+    return '$done/$total done';
+  }
+
+  @override
   String get routineDetailFinishedToday => 'This routine is done';
 
   @override
   String get routineDetailOpenHint => 'Tap to see the card bigger';
-
-  @override
-  String get routineDetailNoReward => 'No reward after this routine';
 
   @override
   String get rewardInputHint => 'e.g. 10 minutes of videos';
@@ -1883,7 +2006,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayRoutineRerunFailedFallback => 'Try again in a moment';
 
   @override
-  String todayRoutineCopied(String title) {
+  String todayRoutineCopied(String title, String batchim) {
     return 'Added $title to today\'s routines';
   }
 
@@ -1892,19 +2015,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t load past routines';
 
   @override
-  String get todayRoutineEmptyTitle => 'No routines yet';
-
-  @override
-  String get todayRoutineEmptyHint => 'Make your first action cards for today';
-
-  @override
   String get todayRoutinePastEmpty => 'No past routines';
 
   @override
   String get homeCoachCreate => 'You can make a *new routine\nfor Elumi to do*';
 
   @override
-  String get homeCoachSwipe => '*Swipe a routine left*\nto *edit or delete it*';
+  String get homeCoachSwipe => '*Slide a routine left*\nto *edit or delete it*';
 
   @override
   String get homeCoachSwitch =>
@@ -1916,7 +2033,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String childHomeEmptyTitle(String name) {
+  String childHomeEmptyTitle(String name, String batchim) {
     return 'No routines\nfor $name yet';
   }
 
@@ -1967,10 +2084,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childDetailSoundFailedTitle => 'Couldn\'t play the sound';
 
   @override
-  String get childDetailSoundFailedFallback =>
-      'Turn on your device\'s sound and tap again';
-
-  @override
   String get childDetailCheckLabel => 'I did it';
 
   @override
@@ -2013,12 +2126,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get routineDoneTitle => 'Routine done!';
 
   @override
-  String routineDoneMessage(String name) {
+  String routineDoneMessage(String name, String batchim) {
     return 'Made for $name,\nwho finished everything';
   }
 
   @override
+  String routineDoneMessageNoReward(String name, String batchim) {
+    return '$name finished everything.\nAmazing!';
+  }
+
+  @override
   String get routineDoneButton => 'I did it!';
+
+  @override
+  String get routineDoneRewardCaption => 'Today\'s reward';
 
   @override
   String get modeSwitchToChild => 'Enter the passcode to switch to Elumi mode';
@@ -2037,6 +2158,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeSwitchPinLabel => 'Enter passcode';
 
   @override
+  String get pinForgotLink => 'I forgot the passcode';
+
+  @override
+  String get pinForgotTitle => 'Forgot the passcode?';
+
+  @override
+  String get pinForgotMessage =>
+      'Log in again with the guardian account\nto set a new passcode';
+
+  @override
+  String get pinForgotRelogin => 'Log in again';
+
+  @override
   String get modeSwitchReadFailedTitle => 'Couldn\'t check the passcode';
 
   @override
@@ -2044,10 +2178,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeSwitchBlockedTitle => 'Open this on\na guardian\'s device';
-
-  @override
-  String get modeSwitchBlockedDescription =>
-      'Guardian mode can\'t be opened on this device';
 
   @override
   String get modeSwitchBlockedBack => 'Go back';
@@ -2093,10 +2223,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkRejectedOnGuardianPhone => 'Open this on Elumi\'s device';
 
   @override
+  String get myCreditTitle => 'My credits';
+
+  @override
+  String get myCreditRecentLabel => 'Recent use';
+
+  @override
+  String get myCreditKindPeriodicWeek => 'Weekly';
+
+  @override
+  String get myCreditKindPeriodicMonth => 'Monthly';
+
+  @override
+  String get myCreditKindBonus => 'Bonus';
+
+  @override
+  String get myCreditKindPurchased => 'Purchased';
+
+  @override
+  String get myCreditSubscribeLabel => 'When you subscribe';
+
+  @override
+  String get myCreditSubscribeBody =>
+      'Draw AI pictures and send routines automatically';
+
+  @override
+  String get myCreditPackLabel => 'Credit packs';
+
+  @override
+  String get creditGetMore => 'Get more credits';
+
+  @override
+  String myCreditPackDiscount(int percent) {
+    return '-$percent%';
+  }
+
+  @override
+  String myCreditPackBuy(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Buy $count credits',
+      one: 'Buy $count credit',
+    );
+    return '$_temp0 ($price)';
+  }
+
+  @override
+  String get myCreditPackNoExpiryNote => 'Purchased credits never expire';
+
+  @override
+  String get myCreditPackPriceFailed => 'Couldn\'t load credit prices';
+
+  @override
+  String myCreditPackTileLabel(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credits',
+      one: '$count credit',
+    );
+    return '$_temp0, $price';
+  }
+
+  @override
+  String get myCreditPurchaseRecheckTitle =>
+      'Your credits haven\'t arrived yet';
+
+  @override
+  String get myCreditPurchaseRecheckBody =>
+      'Your payment went through. You only need to check again, not pay again';
+
+  @override
   String get creditHistoryTitle => 'Credit history';
 
   @override
-  String get creditHistoryLink => 'View credit history';
+  String get creditMineLink => 'View my credits';
 
   @override
   String creditHistoryDay(int month, int day) {
@@ -2105,7 +2307,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String creditHistoryDetail(String kind, String time) {
-    return '$kind・$time';
+    return '$kind · $time';
   }
 
   @override
@@ -2129,7 +2331,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditHistoryKindImageRegenerate => 'Remaking a card picture';
 
   @override
-  String get creditHistoryFree => '크레딧 없이';
+  String get creditHistoryFree => 'No credits used';
+
+  @override
+  String get creditHistoryKindMonthlyGrant =>
+      'Your credits were refilled this month';
 
   @override
   String get creditHistoryKindWeeklyGrant =>
@@ -2145,20 +2351,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get creditHistoryKindOtherGrant => 'You received credits';
 
   @override
-  String get creditHistoryKindExpired => 'Last week\'s credits expired';
+  String get creditHistoryExpiredWeekTitle => 'Last week\'s credits cleared';
 
   @override
-  String get creditHistoryKindAdjusted => 'Credits were adjusted';
+  String get creditHistoryExpiredMonthTitle => 'Last month\'s credits cleared';
+
+  @override
+  String get creditHistoryExpiredWeekReason =>
+      'Unused weekly credits don\'t carry over';
+
+  @override
+  String get creditHistoryExpiredMonthReason =>
+      'Unused monthly credits don\'t carry over';
+
+  @override
+  String get creditHistoryAdjustedTitle => 'Credit adjustment';
+
+  @override
+  String get creditHistoryAdjustedReason => 'From a refund or an adjustment';
 
   @override
   String get creditHistoryKindUnknownSpend => 'You used credits';
 
   @override
   String get creditHistoryEmptyTitle => 'No credits used yet';
-
-  @override
-  String get creditHistoryEmptyBody =>
-      'Make a routine and it will show up here';
 
   @override
   String get creditHistoryLoadFailed => 'Couldn\'t load credit history';
@@ -2186,10 +2402,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderSheetTitle => 'When should we remind you?';
 
   @override
-  String get reminderSheetBody =>
-      'This device will get a notification at the time you pick';
-
-  @override
   String get reminderRepeatDaily => 'Remind at the same time every day';
 
   @override
@@ -2212,7 +2424,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderPermissionDeniedBody =>
-      'Allow ELUM notifications in your device settings to get routine reminders';
+      'Turn on notifications in device settings';
 
   @override
   String get reminderFailedTitle => 'Couldn\'t set the reminder';
@@ -2232,59 +2444,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateOpen => 'Browse example routines';
+  String get routineTemplateOpen => 'See examples';
+
+  @override
+  String get routineImageStylePillLabel => 'Card pictures';
+
+  @override
+  String routineImageStylePillSemantics(String style) {
+    return 'Card picture style $style, tap to change';
+  }
 
   @override
   String get routineTemplateSheetTitle => 'Example routines';
 
   @override
-  String get routineTemplateSheetBody =>
-      'Pick one and we\'ll fill in the text. Adjust it for your Elumi before sending';
-
-  @override
-  String get routineTemplateBeginnerBadge => 'Good for first-timers';
-
-  @override
   String get routineTemplateCategorySelfCare => 'Self-care';
-
-  @override
-  String get routineTemplateCategorySelfCareHint =>
-      'Everyday tasks like washing, dressing and eating';
 
   @override
   String get routineTemplateCategoryDailyFlow => 'Daily flow';
 
   @override
-  String get routineTemplateCategoryDailyFlowHint =>
-      'The big steps from morning to bedtime';
-
-  @override
   String get routineTemplateCategoryHousehold => 'Chores';
-
-  @override
-  String get routineTemplateCategoryHouseholdHint =>
-      'Tidying up your own things and space';
 
   @override
   String get routineTemplateCategoryCommunity => 'Out and about';
 
   @override
-  String get routineTemplateCategoryCommunityHint =>
-      'Practice doing things alone, like riding the bus or shopping';
-
-  @override
   String get routineTemplateCategoryLearning => 'Study';
 
   @override
-  String get routineTemplateCategoryLearningHint =>
-      'Starting and finishing study time in order';
-
-  @override
   String get routineTemplateCategoryFeelings => 'Feelings and friends';
-
-  @override
-  String get routineTemplateCategoryFeelingsHint =>
-      'Showing feelings, greeting and waiting your turn';
 
   @override
   String get routineTemplateBrushTeethText => 'Brushing teeth';
@@ -2505,11 +2694,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianNicknameEditLabel => 'Change nickname';
 
   @override
-  String get guardianNicknameSheetTitle => 'Change my name';
+  String get guardianNicknameSheetTitle => 'Change nickname';
 
   @override
   String get guardianNicknameSheetDescription =>
-      'This name shows when you write in Community.\nYou can change it once every 7 days';
+      'Shown in Stories. Change once every 7 days';
 
   @override
   String get guardianNicknameSheetHint => 'Enter a name';
@@ -2540,10 +2729,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineLibraryEmptyTitle => 'No routines yet';
-
-  @override
-  String get routineLibraryEmptyBody =>
-      'Tap + New routine below to make your first one';
 
   @override
   String get routineLibraryLoadFailedFallback => 'Couldn\'t load your routines';
@@ -2578,41 +2763,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get routineLibraryMenuCopy => 'Copy';
-
-  @override
-  String get routineTranslateMenu => '다른 언어로 만들기';
-
-  @override
-  String get routineTranslateSheetTitle => '다른 언어로 만들기';
-
-  @override
-  String get routineTranslateSheetDescription =>
-      '글만 바꾼 새 일과를 일과 관리에 만들어요. 그림은 그대로 써요.';
-
-  @override
-  String get routineTranslateLanguageKo => '한국어';
-
-  @override
-  String get routineTranslateLanguageEn => '영어 (English)';
-
-  @override
-  String routineTranslateCreditNote(int count) {
-    return '크레딧 $count개를 써요';
-  }
-
-  @override
-  String get routineTranslateInProgress => '글을 바꾸고 있어요. 잠시만 기다려 주세요';
-
-  @override
-  String routineTranslateDone(String language) {
-    return '$language 일과를 만들었어요';
-  }
-
-  @override
-  String get routineTranslateFailedTitle => '다른 언어로 만들지 못했어요';
-
-  @override
-  String get routineTranslateFailedFallback => '잠시 뒤 다시 해 주세요. 원래 일과는 그대로예요.';
 
   @override
   String get routineLibraryMenuRemove => 'Delete';
@@ -2668,18 +2818,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Imported from Community, view original post';
 
   @override
-  String routineLibrarySent(String title) {
+  String routineLibrarySent(String title, String batchim) {
     return 'Sent $title for today';
   }
 
   @override
-  String onboardingExampleTitle(String name) {
+  String onboardingExampleTitle(String name, String batchim) {
     return 'What would you like\nto help $name with?';
   }
 
   @override
-  String get onboardingExampleDescription =>
-      'We\'ll add example routines for the ones you pick.\nYou can pick more than one.';
+  String get onboardingExampleDescription => 'We\'ll add example routines';
 
   @override
   String get onboardingExampleSkip => 'Skip';
@@ -2688,26 +2837,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exampleCategoryMorningEvening => 'Morning & evening';
 
   @override
-  String get exampleCategoryMorningEveningHint => 'Washing, dressing, bedtime';
-
-  @override
   String get exampleCategorySchoolStudy => 'School & study';
-
-  @override
-  String get exampleCategorySchoolStudyHint =>
-      'Getting ready for school, homework';
 
   @override
   String get exampleCategoryHouseSelf => 'Chores & doing it myself';
 
   @override
-  String get exampleCategoryHouseSelfHint => 'Tidying up, setting the table';
-
-  @override
   String get exampleCategoryOutside => 'Out and about';
-
-  @override
-  String get exampleCategoryOutsideHint => 'Taking the bus, shopping';
 
   @override
   String get exampleRoutinesFailed => 'Couldn\'t add the example routines';
@@ -2779,6 +2915,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String routineGroupSheetCount(int count) {
     return '$count routines';
   }
+
+  @override
+  String get routineGroupSheetMissingTitle => 'We couldn\'t find this group';
+
+  @override
+  String get routineGroupSheetMissingBody =>
+      'It may have been ungrouped on another device';
 
   @override
   String get routineGroupSheetAdd => 'Add routines';
@@ -2877,16 +3020,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Press and hold, then *let go* to open the menu';
 
   @override
-  String get routineManageCoachSentMessage =>
-      'Routines sent today get a *✓*\nThey go into today\'s routines on Home\nand stay here too';
-
-  @override
   String get routineManageCoachDragMessage =>
       'Press and hold, then *move* to start arranging\nDrop on another routine to make a *bundle*\nDrop between them to move it';
-
-  @override
-  String get routineManageCoachCreateGroupMessage =>
-      'If dragging is hard, use *+ New routine*\nand pick *New bundle* to group them';
 
   @override
   String get cardReviewCoachEditMessage =>
@@ -2898,7 +3033,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardReviewCoachSaveMessage =>
-      'When you\'re done, be sure to tap *Save cards*\nThe routine is finished only after saving';
+      'When you\'re done, tap *Send to Elumi*\nIt shows on *Elumi\'s screen right away*';
 
   @override
   String get coachHelpLabel => 'How to use';
@@ -2943,6 +3078,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pushPermissionTurnOn => 'Turn on notifications';
 
   @override
+  String get notificationSettingsGuideTitle =>
+      'Turn on notifications in Settings';
+
+  @override
+  String get notificationSettingsGuideStepOpen => 'Tap Open Settings below';
+
+  @override
+  String get notificationSettingsGuideStepNotifications => 'Tap Notifications';
+
+  @override
+  String get notificationSettingsGuideStepAllow =>
+      'Turn on Allow Notifications';
+
+  @override
+  String get notificationSettingsGuideOpen => 'Open Settings';
+
+  @override
   String get pushChannelElumiRoutines => 'New routines';
 
   @override
@@ -2970,10 +3122,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateSuggestionTitle => 'A new version is here';
 
   @override
-  String get updateSuggestionBody =>
-      'Update to get the latest fixes and features';
-
-  @override
   String get updateSuggestionLater => 'Later';
 
   @override
@@ -2997,9 +3145,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get elumiInfoImageStyleSheetTitle => 'Change picture style';
-
-  @override
-  String get elumiInfoSave => 'Save';
 
   @override
   String get elumiInfoSaved => 'Saved';
@@ -3163,8 +3308,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkImportSheetTitle => 'Import as a routine';
 
   @override
-  String get talkImportSheetHint =>
-      'After adding it, you can change it to fit your Elumi';
+  String get talkImportSheetHint => 'You can edit it after adding';
 
   @override
   String get talkImportElumiLabel => 'Elumi';
@@ -3179,8 +3323,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkImportNoElumiAction => 'Connect Elumi';
 
   @override
-  String talkImportDone(String elumiName) {
-    return 'Added to $elumiName\'s routines';
+  String talkImportDone(String routineTitle, String batchim) {
+    return 'Imported $routineTitle';
   }
 
   @override
@@ -3378,8 +3522,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkSharePickEmpty => 'No routines to post';
 
   @override
-  String get talkSharePickEmptyHint =>
-      'You can post only your own routines in Routines. Routines you already posted or imported from Community are left out. You can post an example routine after you change its title or cards.';
+  String get talkSharePickEmptyHint => 'You can post only routines you made';
 
   @override
   String get talkSharePickFailed => 'Couldn\'t load routines';
@@ -3451,7 +3594,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkLinkResendGuide =>
-      'You already sent a link. The same link is sent again, as it was first sent.\nTo send your changes, turn off the link and send it again';
+      'The same link is sent, as first sent\nTo change it, turn it off and make a new one';
 
   @override
   String get talkLinkPhotoTitle => 'How should photos be sent?';
@@ -3492,6 +3635,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => 'Shared routine';
+
+  @override
+  String get talkReportDescription =>
+      'Our team will review it and hide it if it breaks the rules';
+
+  @override
+  String get talkCommentDeleteDone => 'Comment deleted';
+
+  @override
+  String get talkImportAgainHint => 'You have it already. This adds another';
+
+  @override
+  String get talkShareDiscardTitle => 'Discard what you wrote?';
+
+  @override
+  String get talkShareDiscardMessage =>
+      'If you go back now, the title and text you wrote will be lost';
+
+  @override
+  String get talkShareDiscardAction => 'Discard';
+
+  @override
+  String get talkShareTitleRenameGuide => 'The routine name changes too';
+
+  @override
+  String get talkSharePickEmptyAction => 'Go to Routines';
 
   @override
   String get timeAgoJustNow => 'Just now';
@@ -3566,231 +3735,265 @@ class AppLocalizationsEn extends AppLocalizations {
   String get licenseLoadFailedMessage => 'We couldn\'t load the list';
 
   @override
-  String get cardExportOpen => '인쇄용으로 받기';
+  String get cardExportOpen => 'Save cards';
 
   @override
-  String get cardExportFormatSection => '어떻게 받을까요?';
+  String get cardExportFormatSection => 'Layout';
 
   @override
-  String get cardExportFormatRoutineSheet => '일과 한 장';
+  String get cardExportFormatRoutineSheet => 'One-page routine';
 
   @override
-  String get cardExportFormatRoutineSheetCaption => 'A4 한 장에 순서대로';
+  String get cardExportFormatCutCards => 'Cut-out cards';
 
   @override
-  String get cardExportFormatCutCards => '오려 쓰는 카드';
+  String get cardExportFormatCardImages => 'One card at a time';
 
   @override
-  String get cardExportFormatCutCardsCaption => 'A4에 자를 선과 함께';
+  String get cardExportIncludeText => 'Include card text';
 
   @override
-  String get cardExportFormatCardImages => '카드 한 장씩';
+  String get cardExportThemeSection => 'Card design';
 
   @override
-  String get cardExportFormatCardImagesCaption => '카드마다 이미지 한 장';
+  String get cardExportThemeBasic => 'Basic';
 
   @override
-  String get cardExportPerPageSection => '한 쪽에 몇 장 넣을까요?';
+  String get cardExportThemeMonochrome => 'Black & white';
 
   @override
-  String get cardExportIncludeText => '카드 문장 넣기';
-
-  @override
-  String get cardExportThemeSection => '카드 디자인';
-
-  @override
-  String get cardExportThemeBasic => '기본';
-
-  @override
-  String get cardExportThemeSimple => '단순';
-
-  @override
-  String get cardExportThemeInkSaver => '잉크 절약';
-
-  @override
-  String get cardExportThemeMonochrome => '흑백';
-
-  @override
-  String get cardExportThemeLargeText => '큰 글자';
+  String get cardExportThemeLargeText => 'Large text';
 
   @override
   String get planProBadge => 'Pro';
 
   @override
-  String get cardExportProThemeLocked => 'Pro에서 쓸 수 있는 디자인이에요';
+  String get cardExportProThemeLocked => 'This design is available with Pro';
 
   @override
-  String get cardExportWatermarkNotice => 'Free는 이룸 로고와 워터마크가 들어가요';
-
-  @override
-  String get cardExportPreviewSection => '미리 보기';
-
-  @override
-  String get cardExportMissingPicture => '그림이 아직 없는 카드는 제목만 들어가요';
+  String get cardExportMissingPicture =>
+      'Cards without a picture show only the title';
 
   @override
   String cardExportSomePicturesFailed(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '그림을 불러오지 못한 카드 $count장은 다른 그림이나 제목으로 들어가요',
+      other:
+          '$count cards whose pictures couldn\'t load will use other pictures or their titles',
+      one:
+          '$count card whose picture couldn\'t load will use another picture or its title',
     );
     return '$_temp0';
   }
 
   @override
-  String get cardExportActualSizeHint => '다른 앱에서 인쇄할 때는 실제 크기를 골라 주세요';
+  String get cardExportPreparing => 'Getting your cards ready';
 
   @override
-  String get cardExportPrint => '인쇄하기';
+  String get cardExportImageFailed => 'Couldn\'t load the card picture';
 
   @override
-  String get cardExportShare => '보내기';
+  String get cardExportRenderFailed => 'Couldn\'t make the images to save';
 
   @override
-  String get cardExportPreparing => '카드를 준비하고 있어요';
+  String get cardExportNoCards => 'This routine has no cards';
 
   @override
-  String get cardExportImageFailed => '카드 그림을 불러오지 못했어요';
+  String get cardExportNoneSelected => 'Choose at least one card to save';
 
   @override
-  String get cardExportRenderFailed => '인쇄용 파일을 만들지 못했어요';
+  String cardExportSaved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saved $count images to Photos',
+      one: 'Saved 1 image to Photos',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get cardExportPrintFailed => '이 기기에서 인쇄할 수 없어요. 보내기로 받아 주세요';
+  String cardExportDownloadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Download ($count)',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get cardExportNoCards => '카드가 없는 일과예요';
+  String get cardExportShare => 'Share';
 
   @override
-  String get cardExportNoneSelected => '보낼 카드를 하나 이상 골라 주세요';
+  String get cardExportShareFailed => 'Couldn\'t share';
 
   @override
-  String get cardExportFooterMadeWith => '이룸 앱으로 만들었어요';
+  String get cardExportRevertPreview => 'Undo';
 
   @override
-  String get cardExportPictogramCredit => '그림: Mulberry Symbols (CC BY-SA 4.0)';
+  String get cardExportSaveDenied =>
+      'To save to Photos, allow adding photos in Settings';
 
   @override
-  String get cardExportEmojiCredit => '그림: Twemoji (CC BY 4.0)';
+  String get cardExportSaveFailed => 'Couldn\'t save to Photos';
 
   @override
-  String get cardExportWatermarkText => '이룸';
+  String get cardExportOpenSettings => 'Open Settings';
+
+  @override
+  String get printBrandTagline => 'Every day, together | Elumi Behavior Cards';
 
   @override
   String cardExportPerPage(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count장',
+      other: '$count cards',
+      one: '$count card',
     );
     return '$_temp0';
   }
 
   @override
-  String get modeSwitchToPurchase => '결제는 보호자만 할 수 있어요';
+  String get cardExportOrientationRow => 'Paper orientation';
 
   @override
-  String get planBenefitAiImageStyles => '캐릭터·사진 같은 AI 그림';
+  String get cardExportOrientationPortrait => 'Portrait';
 
   @override
-  String get planBenefitAdsRemoved => '광고 없음';
+  String get cardExportOrientationLandscape => 'Landscape';
 
   @override
-  String get planBenefitWeeklyReport => '주간 리포트';
+  String get cardExportPerPageRow => 'Per page';
 
   @override
-  String get planBenefitRoutineSchedule => '요일·시각 정해 반복';
+  String get cardExportProLayoutLocked => 'This layout is available with Pro';
 
   @override
-  String get planBenefitRoutineMemory => '내가 고친 방식 기억하기';
+  String get cardExportUpsellTitle => 'Save in any layout with Pro';
 
   @override
-  String get planBenefitExpertRoutines => '전문가가 만든 일과 가져오기';
+  String get cardExportUpsellBody => 'Pick multi-card, landscape and designs';
 
   @override
-  String get planBenefitGuardianVoice => '카드마다 보호자 목소리';
+  String get modeSwitchToPurchase => 'Only a guardian can make purchases';
 
   @override
-  String get planBenefitRoutineTranslate => '다른 언어로 바꾸기';
+  String get planBenefitAiImageStyles => 'AI draws a picture for every card';
 
   @override
-  String get planBenefitFreeRoutineText => '일과 글은 크레딧 없이';
+  String get planBenefitAdsRemoved => 'Use it without ads';
 
   @override
-  String get planBenefitFreeImageRegenerate => '다시 그리기 하루 여러 번 크레딧 없이';
+  String get planBenefitWeeklyReport => 'Get a weekly report';
 
   @override
-  String get planBenefitMoreWeeklyCredits => '매주 크레딧 더 많이';
+  String get planBenefitRoutineSchedule =>
+      'Pick days and times and send every day';
 
   @override
-  String get planBenefitCardExportWithoutWatermark => '워터마크 없이 인쇄';
+  String get planBenefitRoutineMemory => 'Remember how I edit things';
 
   @override
-  String get planBenefitCardExportAllThemes => '인쇄 디자인 전부';
+  String get planBenefitGuardianVoice => 'Read cards aloud in your own voice';
 
   @override
-  String get planKeepContentNotice => 'Pro가 끝나도 만든 일과와 그림은 그대로 남아요';
+  String get planBenefitFreeRoutineText => 'Routine text is free of credits';
 
   @override
-  String get planPeriodMonthly => '1개월';
+  String get planBenefitFreeImageRegenerate =>
+      'Redraw pictures without credits, a set number of times a day';
 
   @override
-  String get planPeriodYearly => '1년';
+  String planBenefitFreeImageRegenerateDaily(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Redraw without credits up to $count times a day',
+      one: 'Redraw without credits up to $count time a day',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get planSubscribe => '구독 시작하기';
+  String get planBenefitMoreWeeklyCredits => 'Get more credits every week';
 
   @override
-  String get planPriceLoading => '가격을 불러오고 있어요';
+  String get planBenefitMoreMonthlyCredits => 'Get more credits every month';
 
   @override
-  String get planPriceFailed => '가격을 불러오지 못했어요';
+  String get planBenefitCardExportWithoutWatermark =>
+      'Saved cards without the bottom band';
 
   @override
-  String get planRestore => '구매 복원';
+  String get planBenefitCardExportAllThemes => 'Choose any card design';
 
   @override
-  String get planTermsOfUse => '이용약관';
+  String get planBenefitCardExportAllLayouts =>
+      'Save as a one-page routine or cut-out cards';
 
   @override
-  String get planPrivacyPolicy => '개인정보처리방침';
+  String get planKeepContentNotice =>
+      'Routines and pictures you made stay even after Pro ends';
 
   @override
-  String get planManageSubscription => '구독 관리';
+  String get planPeriodMonthly => '1 month';
+
+  @override
+  String get planPeriodYearly => '1 year';
+
+  @override
+  String get planSubscribe => 'Start subscription';
+
+  @override
+  String get planPriceLoading => 'Loading prices';
+
+  @override
+  String get planPriceFailed => 'Couldn\'t load prices';
+
+  @override
+  String get planRedeemCode => 'Redeem code';
+
+  @override
+  String get planRedeemCodeFailed => 'Couldn\'t open code redemption';
+
+  @override
+  String get planRestore => 'Restore purchases';
+
+  @override
+  String get planTermsOfUse => 'Terms of Use';
+
+  @override
+  String get planPrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get planManageSubscription => 'Manage subscription';
 
   @override
   String get planLegalBillingAppStore =>
-      '결제는 구매를 확인할 때 Apple ID 계정으로 청구돼요. 기간이 끝나기 최소 24시간 전에 해지하지 않으면 같은 기간과 가격으로 자동 갱신되고, 기간이 끝나기 전 24시간 안에 다음 요금이 청구돼요.';
+      'Payment is charged to your Apple ID account when you confirm the purchase. The subscription renews automatically at the same length and price unless you cancel at least 24 hours before the period ends, and your account is charged for the next period within 24 hours before it ends.';
 
   @override
   String get planLegalCancelAppStore =>
-      '구독 관리와 해지는 기기 설정의 Apple ID > 구독에서 할 수 있어요. 해지해도 남은 기간까지는 Pro를 쓸 수 있어요.';
+      'You can manage and cancel your subscription in Settings > Apple ID > Subscriptions on your device. After you cancel, you can use Pro until the end of the paid period.';
 
   @override
   String get planLegalBillingPlayStore =>
-      '결제는 구매를 확인할 때 Google Play 계정으로 청구돼요. 해지하기 전까지 같은 기간과 가격으로 자동 갱신돼요.';
+      'Payment is charged to your Google Play account when you confirm the purchase. The subscription renews automatically at the same length and price until you cancel.';
 
   @override
   String get planLegalCancelPlayStore =>
-      '구독 관리와 해지는 Google Play 스토어의 결제 및 정기 결제 > 정기 결제에서 할 수 있어요. 해지해도 남은 기간까지는 Pro를 쓸 수 있어요.';
+      'You can manage and cancel your subscription in the Google Play Store under Payments & subscriptions > Subscriptions. After you cancel, you can use Pro until the end of the paid period.';
 
   @override
   String planTrialDays(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count일',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String planTrialWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count주',
+      other: '$count days',
+      one: '$count day',
     );
     return '$_temp0';
   }
@@ -3800,7 +4003,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count개월',
+      other: '$count months',
+      one: '$count month',
     );
     return '$_temp0';
   }
@@ -3810,91 +4014,119 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count년',
+      other: '$count years',
+      one: '$count year',
     );
     return '$_temp0';
   }
 
   @override
   String planStartFreeTrial(String trial) {
-    return '$trial 무료로 시작하기';
-  }
-
-  @override
-  String planTrialEndsNotice(String date, String price) {
-    return '무료 체험은 $date에 끝나요. 해지하지 않으면 그날부터 $price씩 청구돼요.';
+    return 'Start $trial free';
   }
 
   @override
   String get planLegalTrialAppStore =>
-      '무료 체험이 끝나기 최소 24시간 전에 해지하면 요금이 청구되지 않아요.';
+      'If you cancel at least 24 hours before the free trial ends, you won\'t be charged.';
 
   @override
-  String get planLegalTrialPlayStore => '무료 체험 중에 해지하면 요금이 청구되지 않아요.';
+  String get planLegalTrialPlayStore =>
+      'If you cancel during the free trial, you won\'t be charged.';
 
   @override
-  String get planVerifying => '결제를 확인하고 있어요';
+  String get planVerifying => 'Confirming your payment';
 
   @override
-  String get planStorePendingTitle => '결제 허락을 요청했어요';
+  String get planStorePendingTitle => 'Payment approval requested';
 
   @override
-  String get planStorePendingBody => '허락을 받으면 Pro가 켜져요. 이 화면은 닫아도 돼요';
+  String get planStorePendingBody =>
+      'Pro turns on once it\'s approved. You can close this screen.';
 
   @override
-  String get planVerificationPendingTitle => '결제를 확인하고 있어요';
+  String get planVerificationPendingTitle => 'Confirming your payment';
 
   @override
   String get planVerificationPendingBody =>
-      '다시 결제하지 않아도 돼요. 앱을 다시 열면 한 번 더 확인해요';
+      'You don\'t need to pay again. We\'ll check once more when you reopen the app';
 
   @override
-  String get planVerificationRetry => '다시 확인하기';
+  String get planVerificationRetry => 'Check again';
 
   @override
-  String get planActivatedTitle => 'Pro를 시작했어요';
+  String get planActivatedStart => 'Get started';
 
   @override
-  String get planNotActivatedTitle => 'Pro가 켜지지 않았어요';
+  String get planActivatedTitle => 'Pro has started';
 
   @override
-  String get planNotActivatedBody => '스토어의 구독 상태를 확인해 주세요';
+  String get planNotActivatedTitle => 'Pro isn\'t on yet';
 
   @override
-  String get planAlreadyProTitle => 'Pro를 쓰고 있어요';
+  String get planNotActivatedBodyApple =>
+      'Check your elum subscription in the App Store app → your photo at the top right → Subscriptions';
 
   @override
-  String get planPurchaseFailedTitle => '결제하지 못했어요';
+  String get planNotActivatedBodyGoogle =>
+      'Check your elum subscription in the Play Store app → profile at the top right → Payments & subscriptions → Subscriptions';
 
   @override
-  String get planVerifyFailedTitle => '결제를 이 계정에 연결하지 못했어요';
+  String get planOpenAppStore => 'Check in the App Store';
 
   @override
-  String get planAccountFailedTitle => '계정 정보를 확인하지 못했어요';
+  String get planOpenPlayStore => 'Check in the Play Store';
 
   @override
-  String get planFailedFallback => '잠시 후 다시 시도해주세요';
+  String get planAlreadyProTitle => 'You\'re using Pro';
 
   @override
-  String get planRestoreDone => 'Pro를 되찾았어요';
+  String get planPurchaseFailedTitle => 'Couldn\'t complete the payment';
 
   @override
-  String get planRestoreNothing => '되찾을 구독이 없어요';
+  String get planVerifyFailedTitle =>
+      'Couldn\'t link the payment to this account';
 
   @override
-  String get planRestoreFailedTitle => '구매를 복원하지 못했어요';
+  String get planAccountFailedTitle => 'Couldn\'t check your account';
 
   @override
-  String get planRestoring => '구매 내역을 확인하고 있어요';
+  String get planFailedFallback => 'Please try again in a moment';
 
   @override
-  String get planManageFailed => '구독 관리 화면을 열지 못했어요';
+  String get planRestoreDone => 'Pro is back';
 
   @override
-  String get planLinkFailed => '링크를 열지 못했어요';
+  String get planRestoreNothing => 'There\'s no subscription to restore';
 
   @override
-  String get planSettingsLabel => '내 요금제';
+  String get planRestoreNothingCheckTitle => 'Please check these';
+
+  @override
+  String get planRestoreNothingStepApple =>
+      'Sign in to this device with the Apple ID you subscribed with';
+
+  @override
+  String get planRestoreNothingStepGoogle =>
+      'Sign in to the Play Store with the Google account you subscribed with';
+
+  @override
+  String get planRestoreNothingStepSameLogin =>
+      'Sign in to elum the same way you did when you subscribed';
+
+  @override
+  String get planRestoreFailedTitle => 'Couldn\'t restore your purchase';
+
+  @override
+  String get planRestoring => 'Checking your purchases';
+
+  @override
+  String get planManageFailed => 'Couldn\'t open subscription management';
+
+  @override
+  String get planLinkFailed => 'Couldn\'t open the link';
+
+  @override
+  String get planSettingsLabel => 'My plan';
 
   @override
   String get planStatusFree => 'Free';
@@ -3904,53 +4136,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String planStatusRenewing(String date) {
-    return 'Pro · $date 갱신';
+    return 'Pro, renews on $date';
   }
 
   @override
   String planStatusUntil(String date) {
-    return 'Pro · $date까지';
+    return 'Pro, until $date';
   }
 
   @override
   String planStatusCancelScheduled(String date) {
-    return 'Pro · $date에 끝나요';
+    return 'Pro, ends on $date';
   }
 
   @override
-  String get planStatusGracePeriod => 'Pro · 결제 확인 필요';
+  String get planStatusGracePeriod => 'Pro, payment needs checking';
 
   @override
-  String get planStatusGift => 'Pro 선물';
+  String planStatusTrial(int days) {
+    return 'Pro trial, $days days left';
+  }
+
+  @override
+  String get planStatusTrialLastDay => 'Pro trial, ends today';
+
+  @override
+  String get planStatusGift => 'Pro gift';
 
   @override
   String planStatusGiftUntil(String date) {
-    return 'Pro 선물 · $date까지';
+    return 'Pro gift, until $date';
   }
 
   @override
   String planStatusRenewingFooter(String date) {
-    return '$date에 갱신돼요';
+    return 'Renews on $date';
   }
 
   @override
   String planStatusUntilFooter(String date) {
-    return '$date까지 쓸 수 있어요';
+    return 'You can use it until $date';
   }
 
   @override
   String planStatusCancelScheduledFooter(String date) {
-    return '$date에 끝나요';
+    return 'Ends on $date';
   }
 
   @override
-  String get planStatusGracePeriodFooter => '결제 수단을 확인해 주세요';
+  String get planStatusGracePeriodFooter => 'Please check your payment method';
 
   @override
-  String get planLearnPro => 'Pro 알아보기';
+  String get planSheetNextPaymentLabel => 'Next payment';
 
   @override
-  String get weeklyReportTitle => '주간 리포트';
+  String get planSheetEndDateLabel => 'Ends on';
+
+  @override
+  String get planSheetStoreLabel => 'Paid with';
+
+  @override
+  String get planSheetStoreAppStore => 'App Store';
+
+  @override
+  String get planSheetStoreGooglePlay => 'Google Play';
+
+  @override
+  String planSheetRenewingNote(String date) {
+    return 'Unless you cancel, you\'ll be charged automatically on $date. You can cancel in Manage subscription';
+  }
+
+  @override
+  String get planSheetEndsToFreeNote =>
+      'When it ends, you\'ll switch to Free. You won\'t be charged automatically';
+
+  @override
+  String get planSheetUnlimitedNote => 'You can use Pro with no end date';
+
+  @override
+  String planSheetDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: '$days day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planSheetLastDay => 'You can use it until today';
+
+  @override
+  String get planLearnPro => 'Learn about Pro';
+
+  @override
+  String get weeklyReportTitle => 'Weekly report';
 
   @override
   String weeklyReportWeekRange(
@@ -3959,22 +4240,22 @@ class AppLocalizationsEn extends AppLocalizations {
     int endMonth,
     int endDay,
   ) {
-    return '$startMonth월 $startDay일 ~ $endMonth월 $endDay일';
+    return '$startMonth/$startDay - $endMonth/$endDay';
   }
 
   @override
   String weeklyReportThisWeekRange(String range) {
-    return '이번 주 · $range';
+    return 'This week · $range';
   }
 
   @override
-  String get weeklyReportPreviousWeek => '지난주 보기';
+  String get weeklyReportPreviousWeek => 'View last week';
 
   @override
-  String get weeklyReportNextWeek => '다음 주 보기';
+  String get weeklyReportNextWeek => 'View next week';
 
   @override
-  String get weeklyReportCompletionLabel => '일과 완료율';
+  String get weeklyReportCompletionLabel => 'Routines completed';
 
   @override
   String weeklyReportPercent(int percent) {
@@ -3986,7 +4267,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
       locale: localeName,
-      other: '보낸 일과 $sent개 중 $completed개를 마쳤어요',
+      other: 'Finished $completed of $sent routines sent',
+      one: 'Finished $completed of $sent routine sent',
     );
     return '$_temp0';
   }
@@ -4000,23 +4282,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportFactsSection => '한 주 기록';
+  String get weeklyReportStars => 'Stars earned';
 
   @override
-  String get weeklyReportStars => '받은 별';
+  String get weeklyReportRewards => 'Routines with a reward';
 
   @override
-  String get weeklyReportRewards => '보상까지 간 일과';
-
-  @override
-  String get weeklyReportStreak => '연속으로 마친 날';
+  String get weeklyReportStreak => 'Days finished in a row';
 
   @override
   String weeklyReportCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count개',
+      other: '$count',
+      one: '$count',
     );
     return '$_temp0';
   }
@@ -4026,30 +4306,28 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count일',
+      other: '$count days',
+      one: '$count day',
     );
     return '$_temp0';
   }
 
   @override
-  String get weeklyReportRoutinesSection => '일과별 기록';
+  String get weeklyReportRoutinesSection => 'By routine';
 
   @override
   String weeklyReportRoutineValue(int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
       locale: localeName,
-      other: '$sent번 중 $completed번 마침',
+      other: 'Finished $completed of $sent times',
+      one: 'Finished $completed of $sent time',
     );
     return '$_temp0';
   }
 
   @override
-  String get weeklyReportRemainingSection => '남아 있던 카드';
-
-  @override
-  String get weeklyReportRemainingFooter =>
-      '지난 날 일과에서 마치지 않고 남은 카드예요. 오늘 일과는 세지 않아요';
+  String get weeklyReportRemainingSection => 'Cards often left undone';
 
   @override
   String weeklyReportRemainingLabel(String routine, String step) {
@@ -4061,51 +4339,285 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count번',
+      other: '$count times',
+      one: '$count time',
     );
     return '$_temp0';
   }
 
   @override
-  String get weeklyReportEmptyTitle => '이 주에는 보낸 일과가 없어요';
+  String get weeklyReportEmptyTitle => 'No routines were sent this week';
 
   @override
-  String get weeklyReportEmptyBody => '일과를 보내면 이룸이가 마친 기록이 여기에 모여요';
+  String get weeklyReportNoCompletionThisWeekTitle =>
+      'No records yet this week';
 
   @override
-  String get weeklyReportLoadFailed => '주간 리포트를 불러오지 못했어요';
+  String get weeklyReportNoCompletionPastWeekTitle =>
+      'No routines finished this week';
 
   @override
-  String get weeklyReportNotIncluded => '주간 리포트는 Pro에서 볼 수 있어요';
+  String get weeklyReportNoCompletionBody => 'Send a routine for today?';
 
   @override
-  String get weeklyReportSharePreview => '보낼 한 장';
+  String get weeklyReportGoToManage => 'Go to routines';
 
   @override
-  String get weeklyReportSharePreviewCaption => '미리 보기 그대로 이미지나 PDF로 보내요';
+  String get weeklyReportLoadFailed => 'Couldn\'t load the weekly report';
 
   @override
-  String get weeklyReportShareImage => '이미지';
+  String get weeklyReportNotIncluded =>
+      'The weekly report is available with Pro';
 
   @override
-  String get weeklyReportSharePdf => 'PDF로 보내기';
+  String get weeklyReportShareImage => 'Image';
 
   @override
-  String get weeklyReportShareFailed => '보낼 한 장을 만들지 못했어요';
+  String get weeklyReportSharePdf => 'PDF';
 
   @override
-  String weeklyReportShareTitle(String name) {
-    return '$name의 한 주';
+  String get weeklyReportShareFailed => 'Couldn\'t create the page to send';
+
+  @override
+  String weeklyReportShareTitle(String name, String batchim) {
+    return '$name\'s week';
   }
 
   @override
-  String get weeklyReportShareNote => '이룸 앱에 남은 완료 기록을 센 내용이에요';
+  String get weeklyReportShareNote =>
+      'Counted from the completion records in the Elumi app';
 
   @override
-  String get routineScheduleRowOff => '요일·시각 정하기';
+  String get weeklyReportRecordSection => 'This week\'s record';
 
   @override
-  String get routineScheduleRowLabel => '반복 요일과 시각';
+  String get weeklyReportDonutLabel => 'Completion rate';
+
+  @override
+  String weeklyReportDonutSummary(int sent, int completed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sent,
+      locale: localeName,
+      other: '$completed of $sent done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyReportDonutSemantics(int percent, int sent, int completed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sent,
+      locale: localeName,
+      other:
+          'Completion rate $percent percent, $completed of $sent routines done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weeklyReportDaysSection => 'Daily record';
+
+  @override
+  String weeklyReportDayBarSemantics(String weekday, int sent, int completed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sent,
+      locale: localeName,
+      other: '$weekday: $completed of $sent routines done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weeklyReportDayBarEmptySemantics(String weekday) {
+    return '$weekday: no routines sent';
+  }
+
+  @override
+  String get weeklyReportTrendSection => 'Compared with past weeks';
+
+  @override
+  String weeklyReportTrendWeekLabel(int month, int day) {
+    return '$month/$day';
+  }
+
+  @override
+  String weeklyReportTrendPointSemantics(int month, int day, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Week of $month/$day: $count routines done',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weeklyReportInsightHighlightTitle => 'What went well';
+
+  @override
+  String weeklyReportInsightHighlightFirst(String routine, String batchim) {
+    return 'Finished $routine all the way for the first time this week';
+  }
+
+  @override
+  String weeklyReportInsightHighlightEvery(
+    String routine,
+    String batchim,
+    int count,
+  ) {
+    return 'Finished $routine all the way every one of $count times';
+  }
+
+  @override
+  String weeklyReportInsightHighlightStreak(int days) {
+    return 'Finished routines $days days in a row';
+  }
+
+  @override
+  String weeklyReportInsightHighlightHint(String name) {
+    return 'Tell $name today';
+  }
+
+  @override
+  String get weeklyReportInsightStuckTitle => 'Where they often stop';
+
+  @override
+  String weeklyReportInsightStuckLine(
+    String routine,
+    String step,
+    int sent,
+    int remained,
+  ) {
+    return 'Stopped at $step in $routine $remained of $sent times';
+  }
+
+  @override
+  String get weeklyReportInsightStuckShorten =>
+      'You could shorten the card text or split it into two';
+
+  @override
+  String get weeklyReportInsightStuckAddMedia =>
+      'You could add a voice or a photo';
+
+  @override
+  String weeklyReportInsightStuckFix(String step) {
+    return 'Edit the $step card';
+  }
+
+  @override
+  String get weeklyReportInsightStuckFixFailed =>
+      'Couldn\'t open the routine to edit';
+
+  @override
+  String get weeklyReportInsightTrendTitle => 'Changes from last week';
+
+  @override
+  String weeklyReportInsightTrendUp(int before, int after) {
+    return 'Finished routines went up from $before to $after';
+  }
+
+  @override
+  String weeklyReportInsightTrendDown(int before, int after) {
+    return 'Finished routines went from $before to $after';
+  }
+
+  @override
+  String weeklyReportInsightTrendSame(int after) {
+    return 'Finished $after again, same as last week';
+  }
+
+  @override
+  String weeklyReportInsightTrendBarPrevious(int count) {
+    return 'Last week $count';
+  }
+
+  @override
+  String weeklyReportInsightTrendBarCurrent(int count) {
+    return 'This week $count';
+  }
+
+  @override
+  String get weeklyReportInsightDurationTitle => 'Time taken';
+
+  @override
+  String weeklyReportInsightDurationLine(
+    String routine,
+    int before,
+    int after,
+  ) {
+    return 'Time for $routine went from $before min to $after min';
+  }
+
+  @override
+  String get weeklyReportInsightSlowestTitle => 'Card they stayed on longest';
+
+  @override
+  String weeklyReportInsightSlowestLine(
+    String routine,
+    String step,
+    int minutes,
+  ) {
+    return 'Stayed $minutes min on average at $step in $routine';
+  }
+
+  @override
+  String get weeklyReportStatCompleted => 'Routines finished';
+
+  @override
+  String get weeklyReportStatRemaining => 'Cards not done yet';
+
+  @override
+  String weeklyReportRoutineRatio(int sent, int completed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      sent,
+      locale: localeName,
+      other: '$completed of $sent times',
+      one: '$completed of $sent time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weeklyReportSave => 'Save report';
+
+  @override
+  String get weeklyReportSaveSheetTitle =>
+      'How would you like to save the report?';
+
+  @override
+  String get weeklyReportPastReports => 'View past reports';
+
+  @override
+  String get weeklyReportPastSheetTitle => 'Past reports';
+
+  @override
+  String weeklyReportPastWeekValue(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Finished $count routines',
+      one: 'Finished $count routine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weeklyReportPastEmpty => 'No past reports yet';
+
+  @override
+  String get weeklyReportPastLoadFailed => 'Couldn\'t load past reports';
+
+  @override
+  String get weeklyReportFreePreviewNote =>
+      'You can preview your first report without Pro';
+
+  @override
+  String get weeklyReportNextWeekUpsell => 'Get next week\'s report too';
+
+  @override
+  String get routineScheduleRowOff => 'Set repeat';
+
+  @override
+  String get routineScheduleRowLabel => 'Repeat days and time';
 
   @override
   String routineScheduleSummary(String days, String time) {
@@ -4113,569 +4625,1721 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get routineScheduleEveryDay => '매일';
+  String get routineScheduleEveryDay => 'Every day';
 
   @override
-  String get routineScheduleWeekdaysOnly => '평일';
+  String get routineScheduleWeekdaysOnly => 'Weekdays';
 
   @override
-  String get routineScheduleWeekendOnly => '주말';
+  String get routineScheduleWeekendOnly => 'Weekends';
 
   @override
-  String get routineScheduleDaySeparator => '·';
+  String get routineScheduleDaySeparator => ', ';
 
   @override
-  String get routineSchedulePaused => 'Pro가 끝나 멈췄어요';
+  String get routineSchedulePaused => 'Repeat paused';
 
   @override
-  String get routineSchedulePausedNote =>
-      'Pro가 끝나 반복을 멈췄어요. 정해 둔 요일과 시각은 그대로 남아 있어요';
+  String get routineSchedulePausedNote => 'Repeats turn back on with Pro';
 
   @override
-  String get routineScheduleSheetTitle => '언제 할까요?';
+  String get routineScheduleSheetTitle => 'Set repeat';
 
   @override
-  String get routineScheduleSheetBody => '고른 요일마다 이 일과가 오늘 일과로 가요';
+  String get routineScheduleSheetBody => 'Sends on the days you pick';
 
   @override
-  String get routineScheduleDaysLabel => '요일';
+  String get routineScheduleDaysLabel => 'Days';
 
   @override
-  String get routineScheduleTimeLabel => '시각';
+  String get routineScheduleTimeLabel => 'Time';
 
   @override
-  String get routineScheduleNotifyElumi => '그 시각에 이룸이 기기에 알리기';
+  String get routineScheduleNotifyElumi =>
+      'Notify Elumi\'s device at that time';
 
   @override
-  String get routineScheduleElumiNotificationOff => '이룸이 기기 알림이 꺼져 있어요';
+  String get routineScheduleElumiNotificationOff =>
+      'Notifications are off on Elumi\'s device';
 
   @override
   String get routineScheduleElumiNotificationOffHint =>
-      '이룸이 기기의 설정에서 이룸 알림을 켜 주세요';
+      'Turn on Elumi notifications in the settings of Elumi\'s device';
 
   @override
-  String get routineScheduleElumiNoDevice => '이룸이 기기를 연결하면 그 시각에 알림이 가요';
+  String get routineScheduleElumiNoDevice => 'Connect a device to get notified';
 
   @override
-  String get routineScheduleSave => '저장하기';
+  String get routineScheduleSave => 'Save';
 
   @override
-  String get routineScheduleTurnOff => '반복 끄기';
+  String get routineScheduleTurnOff => 'Turn off repeat';
 
   @override
-  String get routineScheduleSavedToast => '요일과 시각을 저장했어요';
+  String get routineScheduleSavedToast => 'Saved the days and time';
 
   @override
-  String get routineScheduleTurnedOffToast => '반복을 껐어요';
+  String get routineScheduleTurnedOffToast => 'Turned off repeat';
 
   @override
-  String get routineScheduleSaveFailedTitle => '저장하지 못했어요';
+  String get routineScheduleSaveFailedTitle => 'Couldn\'t save';
 
   @override
-  String get routineScheduleSaveFailedFallback => '잠시 뒤 다시 해 주세요';
+  String get routineScheduleSaveFailedFallback =>
+      'Please try again in a moment';
 
   @override
-  String get routineSchedulePickDayHint => '요일을 하나 이상 골라 주세요';
+  String get routineSchedulePickDayHint => 'Please choose at least one day';
 
   @override
-  String get routineScheduleProNote => '반복 일과는 Pro에서 저장할 수 있어요';
+  String get routineScheduleProNote =>
+      'Repeating routines can be saved with Pro';
 
   @override
-  String get weeklyPlanEntry => '주간 계획';
+  String get weeklyPlanEntry => 'Weekly plan';
 
   @override
-  String get weeklyPlanTitle => '주간 계획';
+  String get weeklyPlanTitle => 'Weekly plan';
 
   @override
   String weeklyPlanDayTitle(String weekday) {
-    return '$weekday요일';
+    return '$weekday';
   }
 
   @override
-  String get weeklyPlanToday => '오늘';
+  String get weeklyPlanToday => 'Today';
 
   @override
-  String get weeklyPlanEmptyDay => '정한 일과가 없어요';
+  String get weeklyPlanEmptyDay => 'No routines planned';
 
   @override
-  String get weeklyPlanEmptyTitle => '아직 요일을 정한 일과가 없어요';
+  String get weeklyPlanEmptyTitle => 'No routines have days set yet';
 
   @override
-  String get weeklyPlanEmptyBody => '일과 관리에서 일과를 누르고 요일·시각을 정해 보세요';
+  String get weeklyPlanEmptyBody => 'Set repeats on a routine';
 
   @override
-  String get weeklyPlanLoadFailed => '주간 계획을 불러오지 못했어요';
+  String get weeklyPlanLoadFailed => 'Couldn\'t load the weekly plan';
 
   @override
-  String get weeklyPlanNotifyOff => '알림 없음';
+  String get weeklyPlanNotifyOff => 'No notification';
 
   @override
   String get weeklyPlanMetaSeparator => ' · ';
 
   @override
-  String get guardianVoiceRecordAction => '내 목소리로 녹음하기';
+  String get guardianVoiceRecordAction => 'Record in my voice';
 
   @override
-  String get guardianVoiceRecordHint => '카드를 누르면 이 목소리가 들려요';
+  String get guardianVoiceRecordHint =>
+      'When a card is tapped, this voice plays';
 
   @override
   String guardianVoiceRecording(int seconds) {
-    return '녹음하고 있어요 $seconds초';
+    return 'Recording ${seconds}s';
   }
 
   @override
   String guardianVoiceRecordingLimit(int seconds) {
-    return '$seconds초까지 녹음돼요';
+    return 'Records up to ${seconds}s';
   }
 
   @override
-  String get guardianVoiceStop => '멈추기';
+  String get guardianVoiceStop => 'Stop';
 
   @override
-  String get guardianVoiceSaving => '녹음을 저장하고 있어요';
+  String get guardianVoiceSaving => 'Saving your recording';
 
   @override
-  String get guardianVoiceSaved => '녹음했어요';
+  String get guardianVoicePlay => 'Listen';
 
   @override
-  String get guardianVoicePlay => '듣기';
+  String get guardianVoiceRerecord => 'Record again';
 
   @override
-  String get guardianVoiceRerecord => '다시 녹음';
+  String get guardianVoiceDelete => 'Delete';
 
   @override
-  String get guardianVoiceDelete => '지우기';
+  String get guardianVoiceDeleteConfirmTitle => 'Delete the recording?';
 
   @override
-  String get guardianVoiceDeleteConfirmTitle => '녹음을 지울까요?';
+  String get guardianVoiceDeleteConfirmMessage =>
+      'If you delete it, the default voice reads the card';
 
   @override
-  String get guardianVoiceDeleteConfirmMessage => '지우면 기본 목소리로 읽어 줘요';
+  String get guardianVoicePlanEnded => 'Reading in the default voice';
 
   @override
-  String get guardianVoicePlanEnded => '기본 목소리로 읽어요';
+  String get guardianVoiceMicDeniedTitle => 'The microphone is off';
 
   @override
-  String get guardianVoiceMicDeniedTitle => '마이크가 꺼져 있어요';
+  String get guardianVoiceMicDeniedBody =>
+      'Until you turn it on, the default voice reads the card';
 
   @override
-  String get guardianVoiceMicDeniedBody => '켜기 전까지 기본 목소리로 읽어요';
+  String get guardianVoiceOpenSettings => 'Open settings';
 
   @override
-  String get guardianVoiceOpenSettings => '설정 열기';
+  String get guardianVoiceFailedTitle => 'Couldn\'t save the recording';
 
   @override
-  String get guardianVoiceFailedTitle => '녹음을 저장하지 못했어요';
+  String get guardianVoiceRetry => 'Try again';
 
   @override
-  String get guardianVoiceRetry => '다시 하기';
+  String get guardianVoiceTooShort => 'That\'s too short. Speak, then tap Stop';
 
   @override
-  String get guardianVoiceTooShort => '너무 짧아요. 말한 뒤에 멈추기를 눌러 주세요';
+  String get guardianVoiceRecordFailed => 'Couldn\'t record. Please try again';
 
   @override
-  String get guardianVoiceRecordFailed => '녹음하지 못했어요. 다시 해 주세요';
+  String get guardianVoiceTooLarge =>
+      'The recording is too large. Please record a shorter one';
 
   @override
-  String get guardianVoiceTooLarge => '녹음 파일이 너무 커요. 조금 짧게 다시 녹음해 주세요';
+  String get guardianVoicePlayFailed => 'Couldn\'t play the recording';
 
   @override
-  String get guardianVoicePlayFailed => '녹음을 틀지 못했어요';
+  String get guardianVoiceDeleteFailed => 'Couldn\'t delete the recording';
 
   @override
-  String get guardianVoiceDeleteFailed => '녹음을 지우지 못했어요';
+  String get guardianSettingsRoutineMemory => 'AI memory';
 
   @override
-  String get guardianVoiceRecordChip => '녹음';
+  String memoryHeroTitle(String name) {
+    return '$name AI memory';
+  }
 
   @override
-  String get guardianVoicePlanEndedHint => 'Pro가 끝나도 녹음은 남겨 뒀어요';
+  String get memoryHeroBody => 'Your edits carry over. Only you see this';
 
   @override
-  String get expertRoutineEntry => '전문가 일과';
+  String get memoryStatApplied => 'In use';
 
   @override
-  String get expertRoutineListTitle => '전문가 일과';
+  String get memoryStatWatching => 'Watching';
 
   @override
-  String get expertRoutineListHint => '전문가가 살펴본 일과를 크레딧 없이 가져와요';
+  String get memoryStatEdits => 'Edit history';
 
   @override
-  String get expertRoutineCategoryAll => '전체';
+  String get memoryListAppliedHeader => 'Rules in use';
 
   @override
-  String get expertRoutineEmpty => '아직 준비된 전문가 일과가 없어요';
+  String get memoryListAppliedHint => 'Used for new routines';
 
   @override
-  String get expertRoutineEmptyHint => '검수를 마친 일과부터 차례로 올라와요';
+  String get memoryListWatchingHeader => 'Rules being watched';
 
   @override
-  String get expertRoutineLoadFailed => '전문가 일과를 불러오지 못했어요';
+  String get memoryListWatchingHint => 'Applied once the dots fill up';
 
   @override
-  String expertRoutineStepCount(int count) {
+  String get memoryListEditsHeader => 'Edited and sent';
+
+  @override
+  String memoryRuleByAi(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '카드 $count장',
+      other: '$count routines',
+      one: '$count routine',
+    );
+    return 'Found by AI, $_temp0';
+  }
+
+  @override
+  String get memoryRuleByMe => 'Written by me';
+
+  @override
+  String memoryEditCards(int before, int after) {
+    return '$before → $after cards';
+  }
+
+  @override
+  String memoryEditTexts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count texts',
+      one: '$count text',
     );
     return '$_temp0';
   }
 
   @override
-  String expertRoutineReward(String reward) {
-    return '보상 · $reward';
+  String get memoryAddRule => '+ Write a rule';
+
+  @override
+  String get memoryAutoFind => 'Find from my edits automatically';
+
+  @override
+  String memoryAutoFindNote(int count) {
+    return 'Applied when the same edit repeats in $count routines';
   }
 
   @override
-  String get expertRoutineCardsSection => '카드';
+  String get memoryEmptyTitle =>
+      'When you edit and send routines, they gather here';
 
   @override
-  String get expertRoutineImport => '일과 관리에 넣기';
+  String get memoryEmptyEdits => 'No edited routines have been sent yet';
 
   @override
-  String expertRoutineImportDone(String elumiName) {
-    return '$elumiName 일과 관리에 넣었어요';
+  String get memoryTypeWord => 'Replace a word';
+
+  @override
+  String get memoryTypeSplit => 'Split a card';
+
+  @override
+  String get memoryTypeMerge => 'Merge cards';
+
+  @override
+  String get memoryTypeAdd => 'Add a card';
+
+  @override
+  String get memoryTypeRemove => 'Remove a card';
+
+  @override
+  String get memoryTypeManual => 'Rule I wrote';
+
+  @override
+  String get memoryApplyNow => 'Apply now';
+
+  @override
+  String get memoryRuleDelete => 'Delete';
+
+  @override
+  String get routineMemoryDeleteRuleConfirmTitle => 'Delete this rule?';
+
+  @override
+  String get memoryRuleEdit => 'Edit';
+
+  @override
+  String memoryEvidenceLine(String routine, int month, int day) {
+    return '$routine, $month/$day';
   }
 
   @override
-  String get expertRoutineImportFailedTitle => '일과 관리에 넣지 못했어요';
+  String get memoryMenuLabel => 'Menu';
 
   @override
-  String get expertRoutineNoElumi => '이룸이를 먼저 연결해 주세요';
+  String get memoryMenuExport => 'Export as a file';
 
   @override
-  String get guardianSettingsRoutineMemory => 'AI 메모';
+  String get memoryMenuClear => 'Clear all memory';
 
   @override
-  String get routineMemoryTitle => 'AI 메모';
+  String get memoryExportFailed => 'Couldn\'t export your memory';
 
   @override
-  String get routineMemoryEnabledLabel => '내가 고친 일과처럼 만들기';
+  String get memoryObsTitle => 'AI memory';
 
   @override
-  String get routineMemoryEnabledFooter =>
-      '카드를 고쳐서 보내면 AI가 이룸이에게 맞는 카드 만들기 방법을 짧게 적어 둬요. 다음 일과를 만들 때 이 메모와 고친 일과를 참고해요.';
+  String get memoryObsWord => 'You changed a word like this';
 
   @override
-  String routineMemoryLinesHeader(int count, int max) {
-    return '메모 $count/$max';
+  String get memoryObsSplit => 'You split a card';
+
+  @override
+  String get memoryObsMerge => 'You merged cards';
+
+  @override
+  String get memoryObsAdd => 'You added a card';
+
+  @override
+  String get memoryObsRemove => 'You removed a card';
+
+  @override
+  String get memoryObsManual => 'You edited it like this';
+
+  @override
+  String memoryObsAsk(String phrase) {
+    return '$phrase. Should we do this in the next routine too?';
   }
 
   @override
-  String get routineMemoryLinesFooter =>
-      '줄을 누르면 고치거나 지울 수 있어요. 진단이나 장애, 정도에 관한 말은 적지 않아요.';
+  String get memoryObsAlways => 'Always do this';
 
   @override
-  String get routineMemoryDisabledFooter =>
-      '꺼져 있어요. 켜기 전까지 일과를 만들 때 메모를 쓰지 않고, 고친 카드에서 새로 배우지도 않아요.';
+  String get memoryObsOnce => 'Just this time';
 
   @override
-  String routineMemoryFullFooter(int max) {
-    return '메모는 $max개까지예요. 줄을 지우면 새로 더할 수 있어요.';
+  String get memoryObsDone => 'From the next routine, we\'ll make it this way';
+
+  @override
+  String memoryAppliedPill(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count AI memory rules applied',
+      one: '$count AI memory rule applied',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get routineMemoryEmpty => '아직 메모가 없어요';
+  String get routineMemoryAddSheetTitle => 'Add a note';
 
   @override
-  String get routineMemoryEmptyFooter => '카드를 고쳐서 보내면 하루에 한 번 정리해요. 직접 적어도 돼요.';
+  String get routineMemoryEditSheetTitle => 'Edit note';
 
   @override
-  String get routineMemoryWrittenByMe => '내가 씀';
+  String get routineMemoryLineHint =>
+      'e.g. Write \'wipe hands\' instead of \'wash up\'';
 
   @override
-  String get routineMemoryAddLine => '메모 더하기';
+  String get routineMemorySave => 'Save';
 
   @override
-  String get routineMemoryAddSheetTitle => '메모 더하기';
+  String get routineMemoryDeleteLine => 'Delete this line';
 
   @override
-  String get routineMemoryEditSheetTitle => '메모 고치기';
+  String get routineMemoryClearConfirmTitle => 'Delete all notes?';
 
   @override
-  String get routineMemoryLineHint => '예: \'씻기\' 대신 \'손 닦기\'라고 써요';
+  String get routineMemoryClearConfirmMessage =>
+      'Deleted notes can\'t be brought back.';
 
   @override
-  String get routineMemorySave => '저장하기';
+  String get routineMemoryClearConfirmAction => 'Delete all';
 
   @override
-  String get routineMemoryDeleteLine => '이 줄 지우기';
+  String get routineMemoryLoadFailed => 'Couldn\'t load notes';
 
   @override
-  String get routineMemoryClearAll => '메모 모두 지우기';
+  String get routineMemorySaveFailedTitle => 'Couldn\'t save the note';
 
   @override
-  String get routineMemoryClearFooter =>
-      '지난 일과에서 배운 것도 함께 지워요. 그다음 보낸 일과부터 다시 배워요.';
+  String get routineMemorySaveFailedFallback => 'Please try again in a moment.';
 
   @override
-  String get routineMemoryClearConfirmTitle => '메모를 모두 지울까요?';
+  String get proOnlyNoticeTitle => 'This feature is available with Pro';
 
   @override
-  String get routineMemoryClearConfirmMessage => '지운 메모는 되돌릴 수 없어요.';
+  String get proOnlyFreeAlternative => 'Everything you use now keeps working';
 
   @override
-  String get routineMemoryClearConfirmAction => '모두 지우기';
+  String get proOnlyFreeAlternativeAiImage =>
+      'For now, use basic pictures or photos';
 
   @override
-  String get routineMemoryLoadFailed => '메모를 불러오지 못했어요';
+  String get proOnlyFreeAlternativeSchedule =>
+      'For now, you can send routines yourself';
 
   @override
-  String get routineMemorySaveFailedTitle => '메모를 저장하지 못했어요';
+  String get proOnlyFreeAlternativeVoice =>
+      'For now, cards are read in the default voice';
 
   @override
-  String get routineMemorySaveFailedFallback => '잠시 뒤 다시 해 주세요.';
+  String get proOnlyFreeAlternativeCardSplit =>
+      'For now, you can split it by adding cards yourself';
 
   @override
-  String get proTeaserSampleLabel => '예시 화면';
+  String get proOnlyFreeAlternativeCardExport =>
+      'For now, you can save with the basic design';
 
   @override
-  String get proOnlyNoticeTitle => 'Pro에서 쓸 수 있는 기능이에요';
+  String get proTeaserWeeklyReportBenefit =>
+      'Gather finished routines and send them';
 
   @override
-  String get proTeaserWeeklyReportBenefit => '한 주 동안 해낸 일과를 한 장으로 정리해 보낼 수 있어요';
+  String get proTeaserRoutineMemoryBenefit => 'New routines follow your edits';
 
   @override
-  String get proTeaserRoutineMemoryBenefit => '내가 고친 방식을 기억해 다음 일과를 더 알맞게 만들어요';
+  String get proTeaserCardThemeBenefit => 'Save cards in several designs';
 
   @override
-  String get proTeaserCardThemeBenefit => '인쇄용 카드를 여러 디자인으로 받을 수 있어요';
+  String get proTeaserWeeklyPlanBenefit => 'No need to send it every morning';
 
   @override
-  String get proTeaserExpertRoutineBenefit => '전문가가 만든 일과를 그대로 가져와요';
+  String get proTeaserSampleRoutineMorning => 'Getting ready in the morning';
 
   @override
-  String get proTeaserWeeklyPlanBenefit => '매일 아침 일과를 새로 보내지 않아도 돼요';
+  String get proTeaserSampleRoutineBrush => 'Brush teeth';
 
   @override
-  String get proTeaserSampleRoutineMorning => '아침 준비하기';
+  String get proTeaserSampleRoutineBag => 'Pack your bag';
 
   @override
-  String get proTeaserSampleRoutineBrush => '이 닦기';
+  String get proTeaserSampleStepSocks => 'Put on socks';
 
   @override
-  String get proTeaserSampleRoutineBag => '가방 챙기기';
+  String get proTeaserSampleMemoryShort => 'Write card text short, in one line';
 
   @override
-  String get proTeaserSampleStepSocks => '양말 신기';
+  String get proTeaserSampleMemoryOrder => 'Start getting dressed with socks';
 
   @override
-  String get proTeaserSampleMemoryShort => '카드 문장은 짧게 한 줄로 써요';
+  String get proTeaserSampleMemoryReward => 'Choose stickers as the reward';
 
   @override
-  String get proTeaserSampleMemoryOrder => '옷 입기는 양말부터 시작해요';
+  String get cardRegenerateChip => 'Redraw';
 
   @override
-  String get proTeaserSampleMemoryReward => '보상은 스티커로 정해요';
-
-  @override
-  String get proTeaserSampleExpertSummary => '전문가가 순서를 다듬은 일과예요';
-
-  @override
-  String get cardRegenerateChip => '다시 그리기';
-
-  @override
-  String get cardRegenerateSheetTitle => '그림을 다시 그릴까요?';
+  String get cardRegenerateSheetTitle => 'Redraw the picture?';
 
   @override
   String cardRegenerateCostProFree(int count) {
-    return '크레딧 없이 · 오늘 $count번 남았어요';
+    return 'No credits, $count left today';
   }
 
   @override
-  String get cardRegenerateCostFree => '크레딧을 쓰지 않아요';
+  String get cardRegenerateCostFree => 'Doesn\'t use credits';
 
   @override
   String cardRegenerateCostCredits(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '크레딧 $count개',
+      other: '$count credits',
+      one: '$count credit',
     );
     return '$_temp0';
   }
 
   @override
-  String get cardRegenerateCostUnknown => '크레딧을 써요';
+  String cardRegenerateCostProUsedUp(int credits, int freeCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      credits,
+      locale: localeName,
+      other:
+          'Used all $freeCount no-credit redraws today, uses $credits credits',
+      one: 'Used all $freeCount no-credit redraws today, uses $credits credit',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get cardRegenerateConfirm => '다시 그리기';
+  String cardRegenerateProFact(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pro redraws without credits up to $count times a day',
+      one: 'Pro redraws without credits $count time a day',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get cardRegenerateInProgress => '그림을 다시 그리고 있어요';
+  String cardAddImageCost(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Drawing an AI picture uses $count credits',
+      one: 'Drawing an AI picture uses $count credit',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get cardRegenerateFailedTitle => '그림을 다시 그리지 못했어요';
+  String questionCreditCostLine(String costs, int available) {
+    String _temp0 = intl.Intl.pluralLogic(
+      available,
+      locale: localeName,
+      other: '$costs, you have $available',
+      one: '$costs, you have $available',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get cardFirstDrawChip => 'AI 그림 그리기';
+  String creditCostCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count',
+      one: '$count',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get cardRedrawProChip => 'Pro로 다시 그리기';
+  String get cardRegenerateCostUnknown => 'Uses credits';
 
   @override
-  String get cardFirstDrawProChip => 'Pro로 AI 그림 그리기';
+  String get cardRegenerateConfirm => 'Redraw';
 
   @override
-  String get cardFirstDrawSheetTitle => 'AI 그림을 그릴까요?';
+  String get cardRegenerateInProgress => 'Redrawing the picture';
 
   @override
-  String get cardRedrawSheetBody => '고치고 싶은 점을 적거나 골라 주세요. 비워 두면 그대로 다시 그려요';
+  String get cardRegenerateFailedTitle => 'Couldn\'t redraw the picture';
 
   @override
-  String get cardFirstDrawSheetBody => '원하는 점을 적거나 골라 주세요. 새 그림을 보고 고를 수 있어요';
+  String get cardFirstDrawChip => 'Draw AI picture';
 
   @override
-  String get cardRedrawRequestLabel => '고치고 싶은 점';
+  String get cardRedrawProChip => 'Redraw with Pro';
 
   @override
-  String get cardRedrawRequestHint => '예: 우산을 파란색으로';
+  String get cardFirstDrawProChip => 'Draw AI picture with Pro';
 
   @override
-  String get cardRedrawHintSimpler => '더 단순하게';
+  String get cardFirstDrawSheetTitle => 'Draw an AI picture?';
 
   @override
-  String get cardRedrawHintNoBackground => '배경 빼기';
+  String get cardRedrawSheetBody => 'Leave it blank to redraw as is';
 
   @override
-  String get cardRedrawHintNoPeople => '사람 빼기';
+  String get cardRedrawRequestLabel => 'What to change';
 
   @override
-  String get cardRedrawHintBrighter => '더 밝게';
+  String get cardRedrawRequestHint => 'e.g. Make the umbrella blue';
 
   @override
-  String get cardFirstDrawConfirm => '그리기';
+  String get cardRedrawHintSimpler => 'Simpler';
 
   @override
-  String get cardFirstDrawInProgress => '그림을 그리고 있어요';
+  String get cardRedrawHintNoBackground => 'No background';
 
   @override
-  String get cardFirstDrawFailedTitle => 'AI 그림을 그리지 못했어요';
+  String get cardRedrawHintNoPeople => 'No people';
 
   @override
-  String get cardRedrawFailedFallback => '다시 해 볼까요? 크레딧은 쓰지 않았어요';
+  String get cardRedrawHintBrighter => 'Brighter';
 
   @override
-  String get cardCandidateSheetTitle => '어떤 그림으로 할까요?';
+  String get cardFirstDrawConfirm => 'Draw';
 
   @override
-  String get cardCandidateSheetBody => '고른 그림만 이룸이에게 보여요';
+  String get cardFirstDrawInProgress => 'Drawing the picture';
 
   @override
-  String get cardCandidateCurrentLabel => '지금 그림';
+  String get cardFirstDrawFailedTitle => 'Couldn\'t draw the AI picture';
 
   @override
-  String get cardCandidateNewLabel => '새 그림';
+  String get cardRedrawFailedFallback =>
+      'Want to try again? No credits were used';
 
   @override
-  String get cardCandidateKeepButton => '지금 그림 그대로';
+  String get cardRedrawResultLostTitle => 'Couldn\'t get the new picture';
 
   @override
-  String get cardCandidateApplyButton => '새 그림으로 바꾸기';
+  String get cardRedrawResultLostFallback =>
+      'The picture wasn\'t made, so no credits were used. Want to try again?';
 
   @override
-  String get cardCandidateAppliedToast => '새 그림으로 바꿨어요';
+  String get cardRedrawReadyAwayToast =>
+      'The new picture is ready. Open the card to choose it';
 
   @override
-  String get cardCandidateLoadFailedTitle => '새 그림을 불러오지 못했어요';
+  String get cardCandidateFailedFallback =>
+      'The new picture was already drawn, so used credits aren\'t returned. Please try again in a moment';
 
   @override
-  String get cardCandidateApplyFailedTitle => '새 그림으로 바꾸지 못했어요';
+  String get cardCandidateSheetTitle => 'Which picture would you like?';
 
   @override
-  String get planHeroHeadline => '이룸이만을 위한 카드로 바뀌어요';
+  String get cardCandidateSheetBody => 'Credits already used aren\'t returned';
 
   @override
-  String get planHeroSubline => '같은 일과도 Pro로 만들면 이렇게 달라져요';
+  String get cardCandidateCurrentLabel => 'Current';
 
   @override
-  String get planHeroFreeTag => 'Free · 이모지';
+  String get cardCandidateNewLabel => 'New';
 
   @override
-  String get planHeroProTag => 'Pro · 캐릭터 그림';
+  String get cardCandidateSelectButton => 'Use this picture';
 
   @override
-  String get planHeroCompareSemantics => 'Free는 이모지 카드, Pro는 캐릭터 그림 카드예요';
+  String get cardCandidateAppliedToast => 'Changed to the new picture';
 
   @override
-  String get planBenefitGroupCards => '더 예쁜 카드';
+  String get cardCandidateLoadFailedTitle => 'Couldn\'t load the new picture';
 
   @override
-  String get planBenefitGroupRoutines => '일과가 알아서 준비돼요';
+  String get cardCandidateApplyFailedTitle =>
+      'Couldn\'t change to the new picture';
 
   @override
-  String get planBenefitGroupWeek => '한 주를 한눈에';
+  String get planHeroHeadline => 'Cards made just for Elumi';
 
   @override
-  String get planBenefitGroupExtra => '넉넉하게, 광고 없이';
+  String get planHeroFreeTag => 'Free emoji';
 
   @override
-  String get planBenefitSeparator => ' · ';
+  String get planHeroProTag => 'Pro cartoon picture';
+
+  @override
+  String get planHeroCompareSemantics =>
+      'Free gives emoji cards, Pro gives cartoon picture cards';
+
+  @override
+  String planBenefitGroupCards(String elumiName) {
+    return 'Card pictures made just for $elumiName';
+  }
+
+  @override
+  String get planBenefitGroupRoutines => 'Routines send themselves';
+
+  @override
+  String get planBenefitGroupWeek => 'We sum up the week for you';
+
+  @override
+  String get planBenefitGroupExtra => 'A little more room';
 
   @override
   String planYearlySaving(int percent) {
-    return '$percent% 아껴요';
+    return 'Save $percent%';
   }
 
   @override
-  String planMonthlyEquivalent(String price) {
-    return '한 달에 $price 꼴';
+  String get planRenewsYearly => 'Renews every year';
+
+  @override
+  String get planRenewsMonthly => 'Renews every month';
+
+  @override
+  String planMonthlyEquivalentRenewsYearly(String price) {
+    return 'About $price a month · Renews every year';
   }
-
-  @override
-  String get planRenewsYearly => '1년마다 자동 갱신';
-
-  @override
-  String get planRenewsMonthly => '1개월마다 자동 갱신';
 
   @override
   String planPriceUnit(String period) {
     String _temp0 = intl.Intl.selectLogic(period, {
-      'yearly': '/년',
-      'other': '/월',
+      'yearly': '/year',
+      'other': '/month',
     });
     return '$_temp0';
   }
 
   @override
   String planCtaTrialNoticeAppStore(String trial, String price, String unit) {
-    return '$trial 뒤 $price$unit 자동 결제 · 끝나기 하루 전까지 해지하면 청구되지 않아요';
+    return 'After $trial, $price$unit is charged automatically. Cancel at least 24 hours before it ends to avoid being charged';
   }
 
   @override
   String planCtaTrialNoticePlayStore(String trial, String price, String unit) {
-    return '$trial 뒤 $price$unit 자동 결제 · 체험 중 해지하면 청구되지 않아요';
+    return 'After $trial, $price$unit is charged automatically. Cancel during the trial to avoid being charged';
   }
 
   @override
   String planCtaRenewNotice(String price, String unit) {
-    return '$price$unit 자동 갱신 · 언제든 해지할 수 있어요';
+    return 'Renews automatically at $price$unit. Cancel anytime';
   }
 
   @override
   String planTryFreeTrial(String trial) {
-    return '$trial 무료로 써 보기';
+    return 'Try $trial free';
   }
 
   @override
-  String get planSeeAllBenefits => 'Pro 혜택 모두 보기';
+  String get planTierGift => 'Gift';
 
   @override
-  String get planTierGift => '선물';
+  String get myPlanProTitle => 'You\'re on Pro';
 
   @override
-  String get proTeaserWeeklyPlanTitle => '요일과 시각만 정해 두면 그날 일과가 준비돼요';
+  String get myPlanGiftTitle => 'You got Pro as a gift';
 
   @override
-  String get proTeaserWeeklyReportTitle => '한 주를 한 장으로 받아 봐요';
+  String get myPlanFreeTitle => 'You\'re on Free';
 
   @override
-  String get proTeaserRoutineMemoryTitle => '이룸이에게 맞춘 방식을 기억해요';
+  String get myPlanFreeBodyWeek =>
+      'Make routines with the credits you get every week';
 
   @override
-  String get proTeaserExpertRoutineTitle => '전문가가 다듬은 일과를 바로 써요';
+  String get myPlanFreeBodyMonth =>
+      'Make routines with the credits you get every month';
 
   @override
-  String get proTeaserCardThemeTitle => '인쇄용 카드를 더 예쁘게 받아요';
+  String get proTeaserWeeklyPlanTitle =>
+      'Routines are ready on the days you set';
+
+  @override
+  String get proTeaserWeeklyReportTitle => 'Get the whole week on one page';
+
+  @override
+  String get proTeaserRoutineMemoryTitle => 'Remember what works for Elumi';
+
+  @override
+  String get proTeaserCardLayoutBenefit => 'Multi-card and landscape pages too';
+
+  @override
+  String get homeSuggestionDismissLabel => 'No thanks';
+
+  @override
+  String get homeSuggestionAutoSendTitle => 'Send it automatically every day?';
+
+  @override
+  String homeSuggestionAutoSendBody(String routine, String batchim, int days) {
+    return 'You\'ve sent $routine $days days in a row';
+  }
+
+  @override
+  String get homeSuggestionAutoSendAction => 'Set up';
+
+  @override
+  String get homeSuggestionTalkShareTitle => 'Share it in Stories?';
+
+  @override
+  String get homeSuggestionTalkShareBody => 'Other guardians can use it too';
+
+  @override
+  String get homeSuggestionTalkShareAction => 'Share';
+
+  @override
+  String get homeSuggestionCreateMoreTitle => 'Make another routine?';
+
+  @override
+  String get homeSuggestionCreateMoreBody =>
+      'How about one for the evening or bedtime?';
+
+  @override
+  String get homeSuggestionCreateMoreAction => 'Create';
+
+  @override
+  String get cardSplitChip => 'Make this card easier';
+
+  @override
+  String get cardSplitLoading => 'Splitting it into easier steps';
+
+  @override
+  String get cardSplitSheetTitle => 'Split it like this?';
+
+  @override
+  String cardSplitSheetDescription(int count) {
+    return 'Split into $count smaller steps';
+  }
+
+  @override
+  String get cardSplitDefaultPictureNote => 'You can change the pictures later';
+
+  @override
+  String get cardSplitKeepButton => 'Keep as is';
+
+  @override
+  String get cardSplitApplyButton => 'Split like this';
+
+  @override
+  String get cardSplitAlreadyShort => 'It\'s already short enough';
+
+  @override
+  String get cardSplitFailedFallback =>
+      'We couldn\'t split the card. Please try again in a moment';
+
+  @override
+  String get cardSplitRetry => 'Try again';
+
+  @override
+  String cardSplitDoneToast(int count) {
+    return 'Split the card into $count';
+  }
+
+  @override
+  String get planBenefitCardSplit => 'Splits one card into smaller ones';
+
+  @override
+  String get creditTopUpTitleExhausted => 'You\'ve used this week\'s credits';
+
+  @override
+  String get creditTopUpTitleExhaustedMonth =>
+      'You\'ve used this month\'s credits';
+
+  @override
+  String get creditTopUpTitleShort => 'You\'re a little short on credits';
+
+  @override
+  String creditTopUpRefillAt(String reset) {
+    return 'They refill on $reset';
+  }
+
+  @override
+  String get creditTopUpAdTitleNoCount => 'Watch an ad for credits';
+
+  @override
+  String get creditTopUpAdWatch => 'Watch ad';
+
+  @override
+  String get creditTopUpAdOff => 'Ads for credits aren\'t available right now';
+
+  @override
+  String get creditTopUpAdDailyLimit => 'You can get more tomorrow';
+
+  @override
+  String creditTopUpAdDuration(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '15 to 30 seconds, watch to the end for $count credits',
+      one: '15 to 30 seconds, watch to the end for $count credit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creditTopUpAdRemaining(int remaining) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remaining,
+      locale: localeName,
+      other: '$remaining more today',
+      one: '$remaining more today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creditTopUpAdNoFill => 'No ads are available right now';
+
+  @override
+  String get proFeatureMarkLabel => 'Learn more';
+
+  @override
+  String get proExplainAiImageStylesReason =>
+      'Matching pictures are easier to recognize';
+
+  @override
+  String get proExplainCardSplitReason => 'Take hard tasks one step at a time';
+
+  @override
+  String get proExplainFreeImageRegenerateReason =>
+      'Fix a picture until you like it without worrying about credits';
+
+  @override
+  String get creditTopUpAdCheckFailed =>
+      'Couldn\'t load ad info. Try again in a moment';
+
+  @override
+  String get creditTopUpPackLink => 'See credit packs';
+
+  @override
+  String get creditTopUpRoutineContinue => 'Keep making it';
+
+  @override
+  String get creditTopUpRedrawContinue => 'Keep drawing';
+
+  @override
+  String creditRewardTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You got $count credits',
+      one: 'You got $count credit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creditRewardTitleNoCount => 'You got credits';
+
+  @override
+  String get creditRewardReason => 'For watching the whole ad';
+
+  @override
+  String get lowCreditNoticeTitle => 'Credits are running low';
+
+  @override
+  String get lowCreditNoticeTitleEmpty => 'You\'re out of credits';
+
+  @override
+  String get lowCreditNoticeAction => 'Watch ad';
+
+  @override
+  String get creditGuideTitle => 'How credits work';
+
+  @override
+  String get creditGuideBasis => 'Based on your plan';
+
+  @override
+  String get creditGuideRoutineText => 'Routine text';
+
+  @override
+  String get creditGuideCardImage => '1 card picture';
+
+  @override
+  String get creditGuideRegenerate => 'Redraw a picture';
+
+  @override
+  String get creditGuideWeeklyGrant => 'Credits each week';
+
+  @override
+  String get creditGuideMonthlyGrant => 'Credits each month';
+
+  @override
+  String creditGuideCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count credits',
+      one: '$count credit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creditGuideUnlimited => 'Unlimited';
+
+  @override
+  String creditGuideRegenerateFreeToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count left today without credits',
+      one: '$count left today without credits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creditGuideKeepGoing => 'A started routine always finishes';
+
+  @override
+  String get creditGuideRefillWeek => 'Refills every Monday at 0:00';
+
+  @override
+  String get creditGuideRefillMonth =>
+      'Refills on the 1st of each month at 0:00';
+
+  @override
+  String creditGuideProFactBoth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'With Pro, routine text is unlimited and $count redraws a day need no credits',
+      one:
+          'With Pro, routine text is unlimited and $count redraw a day needs no credits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creditGuideProFactText => 'With Pro, routine text is unlimited';
+
+  @override
+  String creditGuideProFactRegenerate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'With Pro, $count redraws a day need no credits',
+      one: 'With Pro, $count redraw a day needs no credits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String creditGuideRegenerateFreeDaily(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count a day without credits',
+      one: '$count a day without credits',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get creditGuideConfirm => 'Got it';
+
+  @override
+  String myCreditFreeRegenerateToday(int left, int cap) {
+    return 'Redraws today: $left/$cap without credits';
+  }
+
+  @override
+  String get myCreditGuideLink => 'How credits work';
+
+  @override
+  String get abaIntroTitle => 'Easy to prepare,\ndone on their own';
+
+  @override
+  String get abaIntroSubtitle =>
+      'Built on Applied Behavior Analysis (ABA) principles';
+
+  @override
+  String get abaIntroStepsTitle => 'Break it down';
+
+  @override
+  String get abaIntroStepsBody => 'Step-by-step cards';
+
+  @override
+  String get abaIntroShowTitle => 'Show it first';
+
+  @override
+  String get abaIntroShowBody => 'Pictures and voice';
+
+  @override
+  String get abaIntroHelpTitle => 'Help, then less';
+
+  @override
+  String get abaIntroHelpBody => 'So Elumi keeps going';
+
+  @override
+  String get abaIntroRewardTitle => 'Praise quickly';
+
+  @override
+  String get abaIntroRewardBody => 'Stars, then rewards';
+
+  @override
+  String get abaIntroGuardianTitle => 'You matter most';
+
+  @override
+  String get abaIntroGuardianBody =>
+      'You set the routines and rewards, and elum stays close to help Elumi';
+
+  @override
+  String get guardianSettingsAboutElum => 'How ELUM is designed';
+
+  @override
+  String get notificationIntroTitle => 'Turn on notifications';
+
+  @override
+  String get notificationIntroRoutineDone =>
+      'When your ELUM user finishes a routine';
+
+  @override
+  String get notificationIntroCaregiverRoutine =>
+      'When another caregiver sends a routine';
+
+  @override
+  String get notificationIntroWeeklyReport => 'When the weekly report is ready';
+
+  @override
+  String get notificationIntroCreditRefilledWeek =>
+      'When this week\'s credits are refilled';
+
+  @override
+  String get notificationIntroCreditRefilledMonth =>
+      'When this month\'s credits are refilled';
+
+  @override
+  String get homeAutoSendUpsellTitle => '⏰ Send automatically every day?';
+
+  @override
+  String get homeAutoSendUpsellBody => 'Just pick days and a time';
+
+  @override
+  String get homeAutoSendUpsellAction => 'Learn more';
+
+  @override
+  String get notificationSettingRoutineNudge =>
+      'When today\'s routine hasn\'t been sent yet';
+
+  @override
+  String get notificationSettingSuggestion => 'New routine ideas';
+
+  @override
+  String get notificationSettingPlanReminder => 'Before your Pro gift ends';
+
+  @override
+  String get myCreditRemainingSuffix => ' left';
+
+  @override
+  String get commonGoHome => 'Go home';
+
+  @override
+  String onboardingDeviceUsageTitle(String name, String batchim) {
+    return 'Which device will\n$name use?';
+  }
+
+  @override
+  String get onboardingDeviceUsageOtherWord => 'Another device';
+
+  @override
+  String get onboardingDeviceUsageOtherSuffix => ' for Elumi';
+
+  @override
+  String get onboardingDeviceUsageOtherDescription =>
+      'Enter a link code on Elumi\'s device';
+
+  @override
+  String get onboardingDeviceUsageThisWord => 'This device';
+
+  @override
+  String get onboardingDeviceUsageThisSuffix => ', shared';
+
+  @override
+  String get onboardingDeviceUsageThisDescription =>
+      'Switch back and forth with Guardian mode';
+
+  @override
+  String get onboardingDeviceUsageLater => 'Maybe later';
+
+  @override
+  String get onboardingDeviceUsageReturnTitle =>
+      'To come back to the guardian screen';
+
+  @override
+  String get onboardingDeviceUsageReturnStepCharacter =>
+      'Tap the character at the top right';
+
+  @override
+  String get onboardingDeviceUsageReturnStepPin => 'Enter your PIN';
+
+  @override
+  String get homeNextStepMakeTitle => 'Make your first routine';
+
+  @override
+  String get homeNextStepMakeBody => 'Your notes become action cards';
+
+  @override
+  String get homeNextStepMakeAction => 'Make a routine';
+
+  @override
+  String get homeNextStepSendTitle => 'You have a routine in progress';
+
+  @override
+  String get homeNextStepSendBody => 'Check and save to send it';
+
+  @override
+  String get homeNextStepSendAction => 'Continue';
+
+  @override
+  String get homeNextStepLinkTitle => 'Want to link Elumi\'s device too?';
+
+  @override
+  String get homeNextStepLinkDecline => 'I\'ll use this device';
+
+  @override
+  String get homeNextStepWaitTitle => 'Now it\'s Elumi\'s turn';
+
+  @override
+  String get elumiFinishNotifyLine => 'We\'ll let you know when Elumi finishes';
+
+  @override
+  String get routineSentTitle => 'Sent to Elumi\'s device';
+
+  @override
+  String get routineSentReasonNotLinked =>
+      'Link a device and it shows up on Elumi\'s device right away';
+
+  @override
+  String get routineSentLinkDevice => 'Link a device';
+
+  @override
+  String get routineSentPreviewElumi => 'Preview Elumi mode';
+
+  @override
+  String guardianRoutineDoneTitle(String name, String batchim) {
+    return '$name finished a routine';
+  }
+
+  @override
+  String get routineDonePraiseHint => 'Give praise for it right away';
+
+  @override
+  String routineDoneStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '$count star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String routineDoneMoreRoutines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routineDoneNotFound => 'Couldn\'t find this routine';
+
+  @override
+  String get routineDoneNotFoundHint =>
+      'It was deleted or belongs to another Elumi';
+
+  @override
+  String get routineDoneLoadFailed => 'Couldn\'t load the finished routine';
+
+  @override
+  String get todayRoutineEmptyNotSent => 'No routines sent yet';
+
+  @override
+  String get todayRoutineEmptyTodayTitle => 'No routines sent today';
+
+  @override
+  String get notificationEmptyBody => 'We\'ll tell you when a routine ends';
+
+  @override
+  String get notificationEmptyOpenSettings => 'Notification settings';
+
+  @override
+  String streakChipDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-day streak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakAtRiskLine(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Keep it going today for $count days',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakMilestoneTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String streakMilestoneReason(String name, String batchim) {
+    return '$name keeps finishing routines day after day';
+  }
+
+  @override
+  String childStreakDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weeklyReportNotificationTitle => 'Your weekly summary is here';
+
+  @override
+  String weeklyReportNotificationCompleted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count routines finished this week',
+      one: '1 routine finished this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weeklyReportNotificationNoCount =>
+      'Keep going with Elumi this week';
+
+  @override
+  String get weeklyReportNotificationProDetail => 'See details with Pro';
+
+  @override
+  String get lockScreenSettingsTitle => 'Lock screen card';
+
+  @override
+  String get lockScreenGuardianTitle => 'Elumi\'s routines today';
+
+  @override
+  String lockScreenGuardianCount(int doneCount, int totalCount) {
+    return '$doneCount/$totalCount';
+  }
+
+  @override
+  String lockScreenGuardianNext(String routineTitle) {
+    return 'Next: $routineTitle';
+  }
+
+  @override
+  String get lockScreenGuardianAllDone => 'All of today\'s routines are done';
+
+  @override
+  String get lockScreenGuardianNoRoutine => 'No routines sent today';
+
+  @override
+  String get lockScreenStaleMessage =>
+      'Open the app to check today\'s routines';
+
+  @override
+  String get lockScreenOpenApp => 'Open app';
+
+  @override
+  String get lockScreenPauseOneHour => 'Pause 1 hour';
+
+  @override
+  String get lockScreenElumiStart => 'Start';
+
+  @override
+  String get lockScreenElumiNowLabel => 'This is what to do now';
+
+  @override
+  String get lockScreenGuardianIntroTitle =>
+      'See Elumi\'s routines for today as soon as you turn on the screen';
+
+  @override
+  String get lockScreenElumiIntroTitle =>
+      'At routine time, turning on the screen shows one big card to do now';
+
+  @override
+  String get lockScreenIntroNoAdsNote => 'No ads. Turn it off anytime';
+
+  @override
+  String get lockScreenIntervalTitle => 'How often should it appear?';
+
+  @override
+  String get lockScreenIntervalEveryTime => 'Every time';
+
+  @override
+  String lockScreenIntervalMinutes(int minutes) {
+    return 'Every $minutes min';
+  }
+
+  @override
+  String lockScreenIntervalHours(int hours) {
+    return 'Every $hours hr';
+  }
+
+  @override
+  String lockScreenSetupProgress(int doneCount, int totalCount) {
+    return 'Permissions $doneCount/$totalCount';
+  }
+
+  @override
+  String get lockScreenPermissionRequired => 'Required';
+
+  @override
+  String get lockScreenPermissionRecommended => 'Recommended';
+
+  @override
+  String get lockScreenPermissionOverlayTitle => 'Display over other apps';
+
+  @override
+  String get lockScreenPermissionOverlayReason =>
+      'Tap elum in the list and allow it';
+
+  @override
+  String get lockScreenPermissionNotificationTitle => 'Allow notifications';
+
+  @override
+  String get lockScreenPermissionNotificationReason =>
+      'Shows a quiet notification while the card is on';
+
+  @override
+  String get lockScreenPermissionBatteryTitle =>
+      'Exclude from battery optimization';
+
+  @override
+  String get lockScreenPermissionBatteryReason =>
+      'Keeps the device from stopping the feature';
+
+  @override
+  String get lockScreenPermissionSamsungTitle => 'Add to never sleeping apps';
+
+  @override
+  String get lockScreenPermissionSamsungReason =>
+      'Samsung devices need one more step';
+
+  @override
+  String get lockScreenPermissionSamsungHint =>
+      'In Battery > Background usage limits > Never sleeping apps, tap + and add elum';
+
+  @override
+  String get lockScreenPermissionOpenSettings => 'Open settings';
+
+  @override
+  String get lockScreenPermissionConfirmDone => 'I added it';
+
+  @override
+  String get lockScreenPermissionSkip => 'Skip';
+
+  @override
+  String get lockScreenTurnOn => 'Turn on lock screen card';
+
+  @override
+  String get lockScreenTurnOff => 'Turn off lock screen card';
+
+  @override
+  String get lockScreenEnableFailed =>
+      'Couldn\'t turn on the lock screen card. Please check the permissions again';
+
+  @override
+  String get lockScreenSetupDoneTitle => 'All set!';
+
+  @override
+  String get lockScreenSetupDoneBody => 'Try turning the screen off and on now';
+
+  @override
+  String get lockScreenSetupComplete => 'Done';
+
+  @override
+  String get lockScreenEnabledStatus => 'The lock screen card is on';
+
+  @override
+  String lockScreenPausedUntil(String time) {
+    return 'Paused until $time';
+  }
+
+  @override
+  String get lockScreenPreviewAction => 'Preview';
+
+  @override
+  String get lockScreenPreviewSampleRoutine => 'Brush teeth';
+
+  @override
+  String get lockScreenPreviewSampleCard => 'Put toothpaste on the toothbrush';
+
+  @override
+  String get lockScreenPreviewNotice => 'Buttons don\'t work in the preview';
+
+  @override
+  String get lockScreenOnValue => 'On';
+
+  @override
+  String get lockScreenPermissionMissingValue => 'Permission needed';
+
+  @override
+  String get modeSwitchToLockScreen =>
+      'Only a guardian can change the lock screen card';
+
+  @override
+  String get modeSwitchToDisconnect =>
+      'Only a guardian can disconnect this device';
+
+  @override
+  String get guideTipActionCardsTitle => 'What are action cards?';
+
+  @override
+  String get guideTipActionCardsBody => 'One action per card. A 3-minute read';
+
+  @override
+  String get guideTipMakeActionCardsTitle =>
+      'How to make action cards the easy way';
+
+  @override
+  String get guideTipMakeActionCardsBody => 'Five tips for making good cards';
+
+  @override
+  String get guideTipCaregiverRoleTitle => '5 things caregivers do';
+
+  @override
+  String get guideTipCaregiverRoleBody =>
+      'How to help cards become part of the day';
+
+  @override
+  String get guideTipTaskAnalysisTitle => 'Breaking routines into small steps';
+
+  @override
+  String get guideTipTaskAnalysisBody => 'With brushing and dressing examples';
+
+  @override
+  String get guideTipRewardsTitle => 'How to choose rewards';
+
+  @override
+  String get guideTipRewardsBody => 'Small, right away, decided ahead';
+
+  @override
+  String get guideTipDismissLabel => 'Hide this guide';
+
+  @override
+  String get guideTipOpenFailed => 'Couldn\'t open the guide';
+
+  @override
+  String get guideTipReadAction => 'Read';
+
+  @override
+  String get routineSentViewOnElumiScreen => 'View on Elumi screen';
+
+  @override
+  String get homeNextStepFirstTryTitle => 'Try the first card together?';
+
+  @override
+  String get homeNextStepFirstTryOpenElumi => 'Open Elumi screen';
+
+  @override
+  String get homeNextStepFirstTryLinkDevice => 'Link Elumi\'s device';
+
+  @override
+  String get cardReviewToolSchedule => 'Schedule';
+
+  @override
+  String get cardReviewCoachScheduleMessage =>
+      'Pick *days and a time*\nand it\'s *sent to Elumi automatically* each time';
+
+  @override
+  String get routineSchedulePickDone => 'Set schedule';
+
+  @override
+  String get routineSchedulePickClear => 'Don\'t schedule';
+
+  @override
+  String get guardianSettingsGuides => 'Caregiver guides';
+
+  @override
+  String guardianHomeElumiTodayProgress(int done, int total) {
+    return 'Elumi today $done/$total';
+  }
+
+  @override
+  String guardianHomeElumiTodayProgressSemantics(int done, int total) {
+    return 'Elumi finished $done of $total routines today. Tap to go to Elumi mode';
+  }
+
+  @override
+  String get guardianHomeDetailNoRoutine =>
+      'Send a routine to see its cards here';
+
+  @override
+  String get guardianHomeDetailEmptyTitle =>
+      'Tap a routine to see its cards here';
+
+  @override
+  String cardReviewSaveWithSchedule(String summary) {
+    return 'Sends every $summary once saved';
+  }
+
+  @override
+  String get guardianSettingsDeviceElumiScreenHeader =>
+      'Elumi screen on this device';
+
+  @override
+  String get elumiInfoCareHeader => 'Care together';
+
+  @override
+  String get elumiInfoSwitchToThis => 'Switch to this Elumi';
+
+  @override
+  String get elumiInfoCareOnlyActiveFooter =>
+      'You can only change the Elumi you\'re viewing';
+
+  @override
+  String get creditPurchaseReason => 'From the credit pack you bought';
+
+  @override
+  String get feedbackLeaveTitle => 'Discard your feedback?';
+
+  @override
+  String get feedbackLeaveMessage => 'What you wrote will be lost';
+
+  @override
+  String get feedbackLeaveConfirm => 'Leave';
+
+  @override
+  String get feedbackLeaveStay => 'Keep writing';
+
+  @override
+  String get inviteEnterSettingsTitle => 'Enter invite code';
+
+  @override
+  String get myCreditDisabledTitle => 'No credits needed right now';
+
+  @override
+  String get consentLeaveTitle => 'Log in with another account?';
+
+  @override
+  String get consentLeaveMessage =>
+      'You\'ll go back to the login screen without finishing the terms';
+
+  @override
+  String get consentLeaveAction => 'Go to login';
+
+  @override
+  String onboardingStepLabel(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboardingDeviceUsageThisConfirmTitle =>
+      'Opening the Elumi screen';
+
+  @override
+  String get onboardingDeviceUsageThisConfirmAction => 'Open Elumi screen';
+
+  @override
+  String get routineInputReplaceWithExampleTitle =>
+      'Replace your text with the example?';
+
+  @override
+  String get routineInputReplaceWithExampleAction => 'Replace';
+
+  @override
+  String get cardReviewReorderChangedToast => 'Order changed';
+
+  @override
+  String get onboardingChooseOneToast => 'Choose one';
+
+  @override
+  String get onboardingExampleChooseOrSkipToast =>
+      'Choose at least one, or tap Skip';
+
+  @override
+  String get consentRequiredToast => 'Please agree to all required items';
+
+  @override
+  String get talkShareMissingPhotoChoice =>
+      'Choose Blur or Keep for each photo card';
+
+  @override
+  String get talkShareMissingTitle => 'Enter a routine title';
+
+  @override
+  String get talkShareMissingCategory => 'Choose a category';
+
+  @override
+  String get feedbackEmptyToast => 'Write your feedback first';
+
+  @override
+  String get guardianNicknameEmptyHint => 'Enter a new nickname';
+
+  @override
+  String get guardianNicknameUnchangedHint => 'That\'s your current nickname';
+
+  @override
+  String cardSheetFieldCounter(int count, int max) {
+    return '$count / $max';
+  }
+
+  @override
+  String get guardianVoiceMine => 'My voice';
+
+  @override
+  String guardianVoiceMineSeconds(int seconds) {
+    return 'My voice ${seconds}s';
+  }
+
+  @override
+  String get cardAddPictureLabel => 'Picture';
+
+  @override
+  String get cardAddPictureAi => 'Draw with AI';
+
+  @override
+  String get cardAddPicturePhoto => 'Add a photo';
+
+  @override
+  String get cardAddPictureLater => 'Later';
+
+  @override
+  String get cardAddPicturePhotoNote => 'Pick a photo after adding';
+
+  @override
+  String get cardAddPictureLaterNote => 'You can add it later';
+
+  @override
+  String pinLockedSentence(int minutes) {
+    return 'Locked after 5 wrong passcodes\nTry again in $minutes min';
+  }
+
+  @override
+  String get pinForgotConfirmTitle => 'Are you the guardian?';
+
+  @override
+  String get pinForgotConfirmMessage =>
+      'After you sign in again,\nthe current passcode is removed and you set a new one';
+
+  @override
+  String get modeSwitchToElumiSettings => 'Only a guardian can change settings';
+
+  @override
+  String get modeSwitchNoPinTitle => 'No passcode yet';
+
+  @override
+  String get modeSwitchNoPinMessage =>
+      'Sign in again with the guardian account\nto create one';
+
+  @override
+  String get pinChangeJoinDescription =>
+      'This number locks the guardian screen';
 }

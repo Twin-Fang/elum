@@ -7,7 +7,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
-import '../../../../core/widgets/elum_text_link.dart';
+import '../../../../core/widgets/elum_secondary_button.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../../../core/widgets/settings_switch_tile.dart';
@@ -104,10 +104,9 @@ class _RoutineReminderSheetState extends ConsumerState<RoutineReminderSheet> {
     final space = context.space;
     final l10n = context.l10n;
 
-    // 틀: 제목 > 설명 > 시각 바퀴 > 매일 반복 묶음 > 알림 켜기 > (켜져 있으면) 알림 끄기
+    // 틀: 제목 > 시각 바퀴 > 매일 반복 묶음 > 알림 켜기 > (켜져 있으면) 알림 끄기
     return ElumSheetFrame(
       title: l10n.reminderSheetTitle,
-      description: l10n.reminderSheetBody,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -133,7 +132,8 @@ class _RoutineReminderSheetState extends ConsumerState<RoutineReminderSheet> {
               ),
             ],
           ),
-          SizedBox(height: space.lg.h),
+          // 본문 > 아래 버튼: 시트 표준 40
+          SizedBox(height: ElumSheetFrame.bodyToButton.h),
           ElumButton(
             key: RoutineReminderSheet.saveButtonKey,
             label: _existing == null
@@ -144,7 +144,7 @@ class _RoutineReminderSheetState extends ConsumerState<RoutineReminderSheet> {
           ),
           if (_existing != null) ...[
             SizedBox(height: space.xs.h),
-            ElumTextLink(
+            ElumSecondaryButton(
               key: RoutineReminderSheet.clearButtonKey,
               label: l10n.reminderTurnOff,
               onTap: _isSaving ? null : _clear,

@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/elum_inline_button.dart';
 
 /// 암호 여섯 글자. 3-3으로 묶고 가운데를 더 벌린다 (Figma 732:5710).
 ///
@@ -58,27 +58,10 @@ class LinkActionChip extends StatelessWidget {
   /// 칩 글자. 비우면 `코드 다시 만들기`(시안 그대로)다.
   final String? label;
 
-  static const _padV = 10.0;
-  static const _padH = 20.0;
-  static const _radius = 20.0;
-
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-
-    return AppPressable(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(vertical: _padV.h, horizontal: _padH.w),
-        decoration: BoxDecoration(
-          color: colors.linkRetryChipBg,
-          borderRadius: BorderRadius.circular(_radius.r),
-        ),
-        child: Text(
-          label ?? context.l10n.linkRetryChipLabel,
-          style: context.typo.linkRetryChip.copyWith(color: colors.textPrimary),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ElumInlineButton(
+    label: label ?? context.l10n.linkRetryChipLabel,
+    onTap: onTap,
+    backgroundColor: context.colors.linkRetryChipBg,
+  );
 }

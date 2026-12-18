@@ -3,17 +3,21 @@ package com.chuseok22.elumserver.license.application.service;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.license.application.service.store.StoreLogValues;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.license.core.Entitlement;
 import com.chuseok22.elumserver.license.core.PlanType;
 import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
 import com.chuseok22.elumserver.license.infrastructure.repository.SubscriptionRepository;
-import com.chuseok22.elumserver.member.application.service.MemberSignupTimeService;
-import com.chuseok22.elumserver.systemconfig.application.service.ConfigDateTime;
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
 import com.chuseok22.elumserver.systemconfig.core.ConfigKey;
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Supplier;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -36,60 +40,91 @@ import org.springframework.transaction.annotation.Transactional;
 public class SystemConfigEntitlementService implements EntitlementService {
 
   private final SubscriptionRepository subscriptionRepository;
+  private final SubscriptionService subscriptionService;
   private final SystemConfigService systemConfigService;
-  private final MemberSignupTimeService memberSignupTimeService;
-  private final ExistingMemberProGift existingMemberProGift;
+  private final MemberProPromotion memberProPromotion;
+  private final PurchasedCreditChecker purchasedCreditChecker;
+
+  // 권한 묶음 호환 필드: 출시된 앱이 읽는 이름이라 남기고 값은 지금 운영 기본값으로 고정 (설정·판정 코드는 없음)
+  /// 이룸이 명수 (-1 무제한)
+  static final int LEGACY_PROFILE_MAX_COUNT = Entitlement.UNLIMITED;
+  /// 기록 보관 일수 (-1 무제한)
+  static final int LEGACY_HISTORY_RETENTION_DAYS = Entitlement.UNLIMITED;
+  /// 고품질 그림 (꺼짐)
+  static final boolean LEGACY_IMAGE_HIGH_QUALITY = false;
+  /// 일괄 판정에서 IN 쿼리 한 번에 넘기는 회원 수 (바인딩 파라미터 상한을 넘지 않게)
+  static final int BATCH_QUERY_CHUNK_SIZE = 1000;
 
   @Override
   @Transactional(readOnly = true)
   public PlanType planOf(String memberId) {
+    return appliedPlanOf(memberId).plan();
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public AppliedPlan appliedPlanOf(String memberId) {
     if (memberId == null || memberId.isBlank()) {
-      return PlanType.FREE;
+      return AppliedPlan.FREE;
     }
     try {
       Optional<Subscription> subscription = subscriptionRepository.findByMemberId(memberId);
-      // 실제로 Pro 인 구독 행이 먼저 (선물·이벤트보다 우선)
-      if (subscription.isPresent() && subscription.get().effectivePlan(LocalDateTime.now()) == PlanType.PRO) {
-        return PlanType.PRO;
-      }
-      // 행 없음·가입 기본 Free 행 > 기존 가입자 선물
-      if (subscription.map(Subscription::isUntouchedSignupFree).orElse(true)
-        && existingMemberProGift.giftEndsAt(memberId).isPresent()) {
-        return PlanType.PRO;
-      }
-      // 행이 없으면 Free (신규가입 PRO 이벤트 대상이면 Pro). 기존 회원을 옮기는 작업이 필요 없는 이유다.
-      return subscription.isPresent() ? PlanType.FREE : planOfMemberWithoutSubscription(memberId);
+      LocalDateTime now = LocalDateTime.now();
+      return decideAppliedPlan(subscription.orElse(null), now,
+        () -> memberProPromotion.findPromotion(memberId, subscription.orElse(null), now));
     } catch (Exception e) {
       log.warn("구독 조회 실패 — Free로 계속 진행한다: memberId={}", memberId, e);
-      return PlanType.FREE;
+      return AppliedPlan.FREE;
     }
   }
 
-  // 구독 행 없는 회원: 신규가입 PRO 이벤트 대상이면 Pro, 아니면 Free (조회 시점 계산, DB 쓰기 없음)
-  private PlanType planOfMemberWithoutSubscription(String memberId) {
-    if (!systemConfigService.getBoolean(ConfigKey.SIGNUP_PRO_EVENT_ENABLED)) {
-      return PlanType.FREE;
+  /// 회원 1000명씩: 구독 행 IN 1회 > 지금 Pro 구독이 아닌 회원만 선물·체험 판정(가입 시각 IN 1회) > 단건과 같은 판정 함수
+  @Override
+  @Transactional(readOnly = true)
+  public Map<String, AppliedPlan> appliedPlansOf(Collection<String> memberIds) {
+    List<String> distinctMemberIds = memberIds.stream()
+      .filter(memberId -> memberId != null && !memberId.isBlank())
+      .distinct()
+      .toList();
+    Map<String, AppliedPlan> appliedPlans = new HashMap<>();
+    for (int from = 0; from < distinctMemberIds.size(); from += BATCH_QUERY_CHUNK_SIZE) {
+      List<String> chunkMemberIds = distinctMemberIds.subList(from, Math.min(from + BATCH_QUERY_CHUNK_SIZE, distinctMemberIds.size()));
+      appliedPlans.putAll(appliedPlansOfChunk(chunkMemberIds));
     }
-    try {
-      String startAtText = systemConfigService.getString(ConfigKey.SIGNUP_PRO_EVENT_START_AT);
-      String endAtText = systemConfigService.getString(ConfigKey.SIGNUP_PRO_EVENT_END_AT);
-      // 가입 기간이 비어 있으면 이벤트 꺼짐
-      if (startAtText.isBlank() || endAtText.isBlank()) {
-        return PlanType.FREE;
-      }
-      LocalDateTime signupWindowStart = ConfigDateTime.parse(startAtText);
-      LocalDateTime signupWindowEnd = ConfigDateTime.parse(endAtText);
-      int grantDays = systemConfigService.getInt(ConfigKey.SIGNUP_PRO_EVENT_GRANT_DAYS);
-      return memberSignupTimeService.findSignupAt(memberId)
-        .filter(signupAt -> !signupAt.isBefore(signupWindowStart) && !signupAt.isAfter(signupWindowEnd))
-        // 가입 시점 + 유지 일수 이전까지만
-        .filter(signupAt -> LocalDateTime.now().isBefore(signupAt.plusDays(grantDays)))
-        .map(signupAt -> PlanType.PRO)
-        .orElse(PlanType.FREE);
-    } catch (Exception e) {
-      log.warn("[signup pro event] evaluation failed, treating as FREE: memberId={}", memberId, e);
-      return PlanType.FREE;
+    return appliedPlans;
+  }
+
+  private Map<String, AppliedPlan> appliedPlansOfChunk(List<String> chunkMemberIds) {
+    Map<String, Subscription> subscriptions = subscriptionService.findAllByMemberIds(chunkMemberIds);
+    LocalDateTime now = LocalDateTime.now();
+    List<String> promotionCandidateIds = chunkMemberIds.stream()
+      .filter(memberId -> !hasProSubscription(subscriptions.get(memberId), now))
+      .toList();
+    Map<String, MemberProPromotion.Promotion> promotions = memberProPromotion.findPromotions(promotionCandidateIds, subscriptions, now);
+    Map<String, AppliedPlan> appliedPlans = new HashMap<>();
+    for (String memberId : chunkMemberIds) {
+      appliedPlans.put(memberId, decideAppliedPlan(subscriptions.get(memberId), now,
+        () -> Optional.ofNullable(promotions.get(memberId))));
     }
+    return appliedPlans;
+  }
+
+  // 판정 규칙 한 벌 (단건·일괄 공통): 지금 Pro 인 구독 행 > 선물·체험(받는 범위는 MemberProPromotion) > Free
+  private AppliedPlan decideAppliedPlan(
+    Subscription subscription, LocalDateTime now, Supplier<Optional<MemberProPromotion.Promotion>> promotionFinder
+  ) {
+    // 실제로 Pro 인 구독 행이 먼저 (선물·이벤트보다 우선)
+    if (hasProSubscription(subscription, now)) {
+      return AppliedPlan.pro(subscription.getSource(), subscription.getExpiresAt());
+    }
+    return promotionFinder.get()
+      .map(promotion -> AppliedPlan.pro(promotion.source(), promotion.endsAt()))
+      .orElse(AppliedPlan.FREE);
+  }
+
+  // 구독 행이 지금 Pro 인가 (행 없음 = false)
+  private boolean hasProSubscription(Subscription subscription, LocalDateTime now) {
+    return subscription != null && subscription.effectivePlan(now) == PlanType.PRO;
   }
 
   @Override
@@ -98,7 +133,15 @@ public class SystemConfigEntitlementService implements EntitlementService {
     if (flag == Entitlement.ADS_REMOVED && isAdsAlwaysShownMember(memberId)) {
       return false;
     }
+    if (flag == Entitlement.AI_IMAGE_GENERATION) {
+      return isAiImageAllowed(planOf(memberId), memberId);
+    }
     return isAllowed(planOf(memberId), flag);
+  }
+
+  // AI 그림: 요금제 권한이 있거나 구매 크레딧이 남아 있으면 (요금제가 꺼져 있을 때만 구매분을 조회)
+  private boolean isAiImageAllowed(PlanType plan, String memberId) {
+    return isAllowed(plan, Entitlement.AI_IMAGE_GENERATION) || purchasedCreditChecker.hasUsablePurchasedCredit(memberId);
   }
 
   @Override
@@ -150,37 +193,38 @@ public class SystemConfigEntitlementService implements EntitlementService {
   @Override
   public EntitlementSnapshot snapshot(String memberId) {
     PlanType plan = planOf(memberId);
-    return buildSnapshot(plan, !isAdsAlwaysShownMember(memberId) && isAllowed(plan, Entitlement.ADS_REMOVED));
+    return buildSnapshot(plan, !isAdsAlwaysShownMember(memberId) && isAllowed(plan, Entitlement.ADS_REMOVED),
+      isAiImageAllowed(plan, memberId));
   }
 
   /// 요금제 설정값 그대로 (광고 항상 노출 같은 회원별 예외 없음)
   @Override
   public EntitlementSnapshot planSnapshot(PlanType plan) {
-    return buildSnapshot(plan, isAllowed(plan, Entitlement.ADS_REMOVED));
+    return buildSnapshot(plan, isAllowed(plan, Entitlement.ADS_REMOVED), isAllowed(plan, Entitlement.AI_IMAGE_GENERATION));
   }
 
-  // 플랜 기준 권한 한 벌 (광고 제거만 부르는 쪽이 정함)
-  private EntitlementSnapshot buildSnapshot(PlanType plan, boolean isAdsRemoved) {
+  // 플랜 기준 권한 한 벌 (광고 제거·AI 그림은 회원별 값이라 부르는 쪽이 정함)
+  private EntitlementSnapshot buildSnapshot(PlanType plan, boolean isAdsRemoved, boolean isAiImageGenerationAllowed) {
     return new EntitlementSnapshot(
       plan,
-      isAllowed(plan, Entitlement.AI_IMAGE_GENERATION),
+      isAiImageGenerationAllowed,
       isAdsRemoved,
       limitOf(plan, Entitlement.ROUTINE_CREATE_PER_DAY),
       limitOf(plan, Entitlement.ROUTINE_CREATE_PER_WEEK),
       limitOf(plan, Entitlement.ROUTINE_MAX_COUNT),
-      limitOf(plan, Entitlement.PROFILE_MAX_COUNT),
-      limitOf(plan, Entitlement.HISTORY_RETENTION_DAYS),
+      LEGACY_PROFILE_MAX_COUNT,
+      LEGACY_HISTORY_RETENTION_DAYS,
       isAllowed(plan, Entitlement.CARD_EXPORT_WITHOUT_WATERMARK),
       isAllowed(plan, Entitlement.CARD_EXPORT_ALL_THEMES),
+      isAllowed(plan, Entitlement.CARD_EXPORT_ALL_LAYOUTS),
       isAllowed(plan, Entitlement.WEEKLY_REPORT),
-      isAllowed(plan, Entitlement.ROUTINE_TRANSLATE),
       isAllowed(plan, Entitlement.ROUTINE_SCHEDULE),
       isAllowed(plan, Entitlement.GUARDIAN_VOICE),
-      isAllowed(plan, Entitlement.ROUTINE_TEMPLATES),
       isAllowed(plan, Entitlement.ROUTINE_MEMORY),
+      isAllowed(plan, Entitlement.CARD_SPLIT),
       isAllowed(plan, Entitlement.IMAGE_REGENERATE_FREE),
       isAllowed(plan, Entitlement.ROUTINE_CREATE_FREE),
-      isAllowed(plan, Entitlement.IMAGE_HIGH_QUALITY)
+      LEGACY_IMAGE_HIGH_QUALITY
     );
   }
 

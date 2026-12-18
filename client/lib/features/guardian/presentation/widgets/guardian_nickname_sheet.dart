@@ -42,12 +42,12 @@ class _GuardianNicknameSheetState
     extends ConsumerState<_GuardianNicknameSheet> {
   late final _controller = TextEditingController(text: widget.currentNickname);
 
-  /// 시안 1759:9649 실측: 입력칸 > 버튼 40 · 입력칸 > 거절 사유 8 (제목 · 설명 · 머리 > 본문은 [ElumSheetFrame])
-  static const _fieldToButton = 40.0;
+  /// 입력칸 > 버튼은 시트 간격 표준 · 입력칸 > 거절 사유 8 (제목 · 설명 · 머리 > 본문은 [ElumSheetFrame])
+  static const _fieldToButton = ElumSheetFrame.bodyToButton;
   static const _fieldToRejection = 8.0;
 
   /// 거절 사유는 제목 · 설명과 같은 x=24 (본문 16 + 8)
-  static const _textInset = 8.0;
+  static const _textInset = ElumSheetFrame.textInset;
 
   bool _isSaving = false;
 
@@ -173,6 +173,14 @@ class _GuardianNicknameSheetState
             label: context.l10n.guardianNicknameSheetSave,
             loading: _isSaving,
             onPressed: _canSave ? _save : null,
+            // 꺼짐 이유를 칸 아래 한 줄로 (비었음 / 지금과 같음)
+            onPressedWhileDisabled: _isSaving
+                ? null
+                : () => _reject(
+                    _newNickname.isEmpty
+                        ? context.l10n.guardianNicknameEmptyHint
+                        : context.l10n.guardianNicknameUnchangedHint,
+                  ),
           ),
         ],
       ),

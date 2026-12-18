@@ -82,7 +82,7 @@ class TalkDetailActions {
     if (action == null || !context.mounted) return;
     switch (action) {
       case TalkPostMenuAction.report:
-        await _reportPost();
+        await _reportPost(post);
       case TalkPostMenuAction.block:
         await _blockPostAuthor(post);
       case TalkPostMenuAction.edit:
@@ -137,24 +137,42 @@ class TalkDetailActions {
     }
   }
 
-  Future<void> _reportPost() async {
+  /// 글 신고 > 토스트 `신고했어요` + `이 보호자 글 숨기기` (신고해도 글은 남아 보여서 다음 걸음을 바로 준다)
+  Future<void> _reportPost(TalkPostDetail post) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final doneText = context.l10n.talkReportDone;
+    final l10n = context.l10n;
     final isReported = await showTalkReportSheet(
       context,
       onSubmit: _detail.report,
     );
-    if (isReported) showElumToastOn(messenger, doneText);
+    if (!isReported) return;
+    showElumToastOn(
+      messenger,
+      l10n.talkReportDone,
+      actionLabel: l10n.talkMenuBlock,
+      onAction: () {
+        if (context.mounted) _blockPostAuthor(post);
+      },
+    );
   }
 
+  /// 댓글 신고 > 토스트 `신고했어요` + `이 보호자 글 숨기기`
   Future<void> _reportComment(TalkComment comment) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
-    final doneText = context.l10n.talkReportDone;
+    final l10n = context.l10n;
     final isReported = await showTalkReportSheet(
       context,
       onSubmit: (reason) => _comments.report(comment.id, reason),
     );
-    if (isReported) showElumToastOn(messenger, doneText);
+    if (!isReported) return;
+    showElumToastOn(
+      messenger,
+      l10n.talkReportDone,
+      actionLabel: l10n.talkMenuBlock,
+      onAction: () {
+        if (context.mounted) _blockCommentAuthor(comment);
+      },
+    );
   }
 
   /// 글쓴이 숨기기: 확인 > 요청 > 토스트 > 상세 닫기 (피드는 요청 안에서 다시 받게 함)
@@ -238,10 +256,12 @@ class TalkDetailActions {
     if (context.mounted) context.popOrHome();
   }
 
+  /// 내 댓글 지우기: 확인 > 요청 > 토스트 `댓글을 지웠어요` (글 내리기와 같은 순서)
   Future<void> _deleteComment(TalkComment comment) async {
     final isConfirmed = await confirmTalkCommentDelete(context);
     if (!isConfirmed || !context.mounted) return;
     final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.maybeOf(context);
     try {
       await _comments.remove(comment.id);
     } catch (e) {
@@ -253,6 +273,8 @@ class TalkDetailActions {
         fallback: l10n.talkFailedFallback,
         fallbackCode: TalkScreenCodes.comment,
       );
+      return;
     }
+    showElumToastOn(messenger, l10n.talkCommentDeleteDone);
   }
 }

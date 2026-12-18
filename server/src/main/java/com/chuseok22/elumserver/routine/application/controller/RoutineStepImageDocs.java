@@ -178,7 +178,7 @@ public interface RoutineStepImageDocs {
   )
   @SecurityRequirement(name = "bearerAuth")
   @ApiResponses({
-    @ApiResponse(responseCode = "200", description = "이미지 바이트 (image/png 등)"),
+    @ApiResponse(responseCode = "200", description = "이미지 바이트 (image/png 등). 헤더 X-Image-Candidate-Path = 바꾸기에 보낼 후보 열쇠"),
     @ApiResponse(
       responseCode = "404",
       description = "후보 없음",

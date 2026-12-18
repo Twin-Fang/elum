@@ -53,10 +53,14 @@ class WeeklyReportWeekPicker extends StatelessWidget {
               onTap: onPreviousWeek,
             ),
             Expanded(
-              child: Text(
-                isCurrentWeek ? l10n.weeklyReportThisWeekRange(range) : range,
-                textAlign: TextAlign.center,
-                style: context.typo.settingsTileLabel.copyWith(color: colors.settingsCardLabel),
+              // 큰 글자로 두 줄이 되면 판 가장자리에 붙지 않게
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: context.space.sm.h),
+                child: Text(
+                  isCurrentWeek ? l10n.weeklyReportThisWeekRange(range) : range,
+                  textAlign: TextAlign.center,
+                  style: context.typo.settingsTileLabel.copyWith(color: colors.settingsCardLabel),
+                ),
               ),
             ),
             Visibility(

@@ -42,6 +42,17 @@
 | 화면 전환(암호) | 틀림 / 맞음 | `error` / `unlock` |
 | 이룸이 설정 | 스위치를 켤 때 | `check` (느낌 미리보기) |
 
+## 보호자 화면 진동
+
+보호자 화면은 스위치 없이 시스템 진동 3단계만 쓰고, 호출은 `lib/core/haptics/tap_haptics.dart` 한 곳을 지난다
+(화면에서 `HapticFeedback` 을 직접 부르면 `check_design_rules` 의 `haptic-direct-call` 이 막는다).
+
+| 함수 | 세기 | 쓰는 곳 |
+|---|---|---|
+| `playTapHaptic` | 선택 클릭 | 누름 · 칸 고름 · 자리 안착 |
+| `playLightHaptic` | 가벼운 한 번 | 밀어서 열림 · 묶을 대상에 걸림 · 틀림 흔들림 · 동작 끝 |
+| `playMediumHaptic` | 중간 한 번 | 길게 눌러 들어 올림 · 보상 축하 |
+
 ## 기기별
 
 - 패턴·세기를 쓰는 휴대폰(iOS 13+, Android 8+): 위 표대로.

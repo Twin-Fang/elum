@@ -8,6 +8,9 @@ import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../member/application/plan_access.dart';
+import '../../credit/application/credit_costs.dart';
+import '../../member/domain/plan_entitlements.dart';
+import '../application/plan_benefits.dart';
 import '../application/plan_purchase_notifier.dart';
 import '../application/plan_status_providers.dart';
 import '../application/plan_store_catalog.dart';
@@ -59,17 +62,19 @@ class _PlanPaywallBodyState extends ConsumerState<PlanPaywallBody> {
     });
     final flow = ref.watch(planPurchaseStateProvider);
     final isPro = ref.watch(planAccessProvider.select((access) => access.isPro));
+    // 가입 체험 중이어도 구독을 시작할 수 있으면(살 수 있음) 고르는 화면을 보임
+    final canStartSubscription = ref.watch(isProTrialProvider) && ref.watch(planAccessProvider.select((access) => access.canPurchasePro));
     final l10n = context.l10n;
     final coordinator = ref.read(storePurchaseCoordinatorProvider);
     final close = Navigator.of(context).pop;
 
     switch (flow.phase) {
       case PlanPurchasePhase.activated:
-        return _message(PlanStateMessage(
+        return _message(PlanActivatedCelebration(
           title: l10n.planActivatedTitle,
-          body: planStatusLabel(l10n, ref.watch(planStatusProvider)),
-          primaryLabel: l10n.commonConfirm,
-          onPrimary: close,
+          openedBenefitsText: _openedBenefitsText(l10n),
+          buttonLabel: l10n.planActivatedStart,
+          onPressed: close,
         ));
       case PlanPurchasePhase.waitingForStoreApproval:
         return _message(PlanStateMessage(
@@ -93,18 +98,33 @@ class _PlanPaywallBodyState extends ConsumerState<PlanPaywallBody> {
       case PlanPurchasePhase.notActivated:
         return _message(PlanStateMessage(
           title: l10n.planNotActivatedTitle,
-          body: l10n.planNotActivatedBody,
+          // 스토어마다 구독을 보는 길이 달라 그 기기 스토어의 경로와 버튼
+          body: isAppStoreDevice ? l10n.planNotActivatedBodyApple : l10n.planNotActivatedBodyGoogle,
           errorCode: _badgeOf(flow),
           secondaryLabel: l10n.commonClose,
           onSecondary: close,
-          primaryLabel: l10n.planManageSubscription,
+          primaryLabel: isAppStoreDevice ? l10n.planOpenAppStore : l10n.planOpenPlayStore,
           onPrimary: () => openSubscriptionManagement(context, ref),
         ));
       case PlanPurchasePhase.idle:
       case PlanPurchasePhase.purchasing:
       case PlanPurchasePhase.failed:
-        return isPro ? _alreadyPro(context) : _offers(context, flow);
+        return isPro && !canStartSubscription ? _alreadyPro(context) : _offers(context, flow);
     }
+  }
+
+  /// 구독 직후 `새로 열린 혜택`: Free 때 못 쓰던 혜택 중 Pro 요금제가 주는 것 (혜택 묶음 데이터 그대로, 한 줄씩)
+  String _openedBenefitsText(AppLocalizations l10n) {
+    final access = ref.read(planAccessProvider);
+    final periodUnit = ref.read(creditPeriodUnitProvider);
+    final freeRegenerateDailyCap = ref.read(freeImageRegenerateDailyCapProvider);
+    final sections = proPlanBenefitSections(proPlan: access.proPlanEntitlements, current: PlanEntitlements.free);
+    final lines = [
+      for (final section in sections)
+        for (final benefit in section.benefits)
+          planBenefitLabel(l10n, benefit, periodUnit, freeRegenerateDailyCap: freeRegenerateDailyCap),
+    ];
+    return lines.isEmpty ? planStatusLabel(l10n, ref.watch(planStatusProvider)) : lines.join('\n');
   }
 
   /// 결제 단계 안내 한 덩이 (바닥 버튼 없음, 안내가 버튼을 가짐)
@@ -121,15 +141,18 @@ class _PlanPaywallBodyState extends ConsumerState<PlanPaywallBody> {
   );
 
   /// 이미 Pro: 지금 상태 + 구독 관리(스토어 결제일 때) + 구매 복원 링크
+  ///
+  /// 본문은 설정 묶음 아래 줄과 같은 말 (`11월 18일까지 쓸 수 있어요`). 알릴 날짜가 없으면 상태 이름 (#1265: 제목과 `Pro` 가 겹쳤음)
   Widget _alreadyPro(BuildContext context) {
     final l10n = context.l10n;
     final isStorePurchase = ref.watch(memberSubscriptionProvider)?.isStorePurchase ?? false;
+    final status = ref.watch(planStatusProvider);
     return _message(Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PlanStateMessage(
           title: l10n.planAlreadyProTitle,
-          body: planStatusLabel(l10n, ref.watch(planStatusProvider)),
+          body: planStatusFooter(l10n, status) ?? planStatusLabel(l10n, status),
           secondaryLabel: isStorePurchase ? l10n.commonClose : null,
           onSecondary: Navigator.of(context).pop,
           primaryLabel: isStorePurchase ? l10n.planManageSubscription : l10n.commonConfirm,
@@ -162,6 +185,14 @@ class _PlanPaywallBodyState extends ConsumerState<PlanPaywallBody> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (ref.watch(isProTrialProvider)) ...[
+                  Text(
+                    planStatusLabel(context.l10n, ref.watch(planStatusProvider)),
+                    textAlign: TextAlign.center,
+                    style: context.typo.settingsGroupLabel.copyWith(color: context.colors.textSecondary),
+                  ),
+                  SizedBox(height: space.sm.h),
+                ],
                 PlanBenefitCards(highlight: widget.highlight),
                 SizedBox(height: _sectionGap.h),
                 _offerSection(context, flow, catalogAsync, selected),

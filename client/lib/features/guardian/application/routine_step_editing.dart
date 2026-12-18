@@ -32,6 +32,9 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
   /// 없는 카드를 또 지우러 가면 안 된다.
   final _removedStepIds = <String>{};
 
+  /// 화면에서 뺐지만 서버에는 남은 카드 id (서버 응답에서 새 카드를 가릴 때 제외용)
+  Set<String> get pendingRemovedStepIds => Set.unmodifiable(_removedStepIds);
+
   /// 일과 하나의 최대 카드 수 — 서버 `RoutineService.STEP_MAX_COUNT` 와 같은 값이다.
   ///
   /// 서버는 **자기가 가진 카드**를 센다. 보호자가 화면에서 뺀 카드는 저장하기 전까지 서버에
@@ -47,6 +50,9 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
   /// 순서를 바꿨다 되돌려도 true 로 남을 수 있다 — 한 번 더 보내는 것뿐이라 해가 없다.
   var _orderDirty = false;
 
+  /// 바꾼 순서가 아직 서버에 안 갔는가 (나갈 때 잃는다고 알릴지 정함)
+  bool get hasPendingOrderChange => _orderDirty;
+
   /// 다른 일과를 열거나 흐름을 초기화할 때 이전 일과의 미반영 편집을 버린다.
   void clearPendingStepChanges() {
     _removedStepIds.clear();
@@ -60,10 +66,12 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
   /// 보호자가 이미 뺀(저장 전이라 서버에 남은) 카드가 있어 되살아난다.
   ///
   /// failure 가 null 이면 성공. 실패하면 이유가 담겨 오고 목록은 그대로다.
-  /// 그림은 서버가 그림 방식대로 커밋 뒤 채움 > [CardAddOutcome.imageState] 로 화면이 기다릴지 정함 (#868)
+  /// 그림은 [shouldGenerateImage] 일 때만 서버가 그림 방식대로 커밋 뒤 채움 > [CardAddOutcome.imageState] 로 화면이 기다릴지 정함 (#868)
+  /// false: 그림 없이 카드만 (보호자가 사진 넣기 · 나중에를 고름, #1549)
   Future<CardAddOutcome> addStep({
     required String title,
     required String description,
+    bool shouldGenerateImage = true,
   }) async {
     // 제목·설명은 보호자가 쓴 글이라 로그에 남기지 않는다 (docs 원칙 5번)
     AppLogger.notifierCall('RoutineFlowNotifier', 'addStep');
@@ -89,6 +97,7 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
       routine,
       title: title,
       description: description,
+      shouldGenerateImage: shouldGenerateImage,
     );
     final failure = result.failure;
     if (failure != null) return _addFailed(failure);
@@ -179,19 +188,11 @@ mixin RoutineStepEditing on Notifier<RoutineFlowState> {
     ref.refreshRoutines();
   }
 
-  /// 순서 변경 모드에 들어가는 순간의 순서. `✕` 로 나올 때 되돌린다.
+  /// 순서 바꾸기 모드에 들어가는 순간의 순서 (마칠 때 바뀌었는지 견줌)
   ({List<ActionCard> steps, bool dirty}) snapshotOrder() => (
     steps: List.of(state.routine?.steps ?? const <ActionCard>[]),
     dirty: _orderDirty,
   );
-
-  /// [snapshotOrder] 로 되돌린다.
-  void restoreOrder(({List<ActionCard> steps, bool dirty}) snapshot) {
-    final routine = state.routine;
-    if (routine == null) return;
-    _orderDirty = snapshot.dirty;
-    state = state.copyWith(routine: routine.copyWith(steps: snapshot.steps));
-  }
 
   /// 카드 한 장을 옮긴다 (시안 1197:5798 길게 눌러 순서 변경).
   ///

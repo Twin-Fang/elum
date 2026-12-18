@@ -4,6 +4,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../guardian/domain/card_palette.dart';
 import '../../domain/talk_post.dart';
 import 'talk_step_image.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// 이야기 카드 한 장 (시안 1813:7501): 순서별 색 판 > 그림 313×230 > 번호 · 제목 > 설명
 /// 일과 카드와 같은 모양. 시안 단위(333×410)로 그리고 [width] 에 맞춰 통째로 줄인다
@@ -88,7 +89,7 @@ class _DesignCanvas extends StatelessWidget {
   /// 테두리 포함 안쪽 여백 · 테두리 · 판 반지름 · 그림 반지름 (시안 10 · 2 · 20 · 10)
   static const _inset = 10.0;
   static const _borderWidth = 2.0;
-  static const _cardRadius = 20.0;
+  static const _cardRadius = AppSpacing.standardCardRadius;
   static const _imageRadius = 10.0;
 
   /// 그림칸 비율 (313×230)

@@ -72,7 +72,7 @@ class RewardBanner extends StatelessWidget {
         color: onDark
             ? colors.routineTileBg.withValues(alpha: 0.3)
             : colors.routineTileBg,
-        borderRadius: BorderRadius.circular(8.r),
+        borderRadius: BorderRadius.circular(context.space.cardRadius.r),
       ),
       child: Text.rich(
         // 시안 PNG 실측: `다하면`과 보상 글자의 색이 다르다. 밝은 화면은 회색(#74757D)

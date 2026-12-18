@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/elum_spinner.dart';
+import '../../../../core/widgets/gem_loading_centerpiece.dart';
 import 'action_card_delete_button.dart';
 import 'card_image.dart';
 
@@ -78,7 +78,7 @@ class ActionCardIllustration extends StatelessWidget {
   }
 }
 
-/// 그림 만드는 중 표시: 그림칸을 덮고 진행 원 + 안내 한 줄
+/// 그림 만드는 중 표시: 그림칸을 덮고 보석 + 안내 한 줄
 class _ImageGeneratingOverlay extends StatelessWidget {
   const _ImageGeneratingOverlay({required this.radius});
 
@@ -97,7 +97,7 @@ class _ImageGeneratingOverlay extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ElumSpinner(size: 32.w, color: colors.textSecondary),
+            GemLoadingCenterpiece.compact(),
             SizedBox(height: space.sm),
             Text(
               context.l10n.cardImageGeneratingLabel,

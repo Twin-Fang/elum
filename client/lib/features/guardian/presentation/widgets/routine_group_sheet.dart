@@ -7,6 +7,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_button_row.dart';
 import '../../../../core/widgets/reorder_finger_follow.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../../shared/models/routine.dart';
@@ -15,6 +16,10 @@ import '../../application/routine_group_controller.dart';
 import 'routine_detail_step_badge.dart';
 import 'routine_group_sheet_header.dart';
 import 'routine_group_sheet_row.dart';
+import '../../../../core/widgets/elum_empty_state.dart';
+import '../../../../core/widgets/elum_state_body.dart';
+import '../../../../core/assets/app_assets.dart';
+import '../../../../core/widgets/elum_sheet_frame.dart';
 
 /// 묶음 시트가 닫히며 화면에 맡기는 동작 (토스트·다음 시트는 화면이 띄운다)
 enum GroupSheetAction { send, addRoutines, openRoutine, ungroupedEmpty }
@@ -31,6 +36,8 @@ Future<GroupSheetResult?> showRoutineGroupSheet(
 }) {
   return showElumSheet<GroupSheetResult>(
     context: context,
+    // 가로 태블릿은 일과 상세와 같은 옆 패널 (바닥 시트가 가운데 따로 뜨지 않게)
+    isSidePanelOnWideTablet: true,
     builder: (_) =>
         _RoutineGroupSheet(groupId: groupId, startsEditing: startsEditing),
   );
@@ -109,15 +116,12 @@ class _RoutineGroupSheetState extends ConsumerState<_RoutineGroupSheet> {
   /// 시트 높이 (화면 대비)
   static const _heightRatio = 0.85;
 
-  /// 시트 윗변 > 제목 (`ElumSheetFrame` 과 같은 40)
-  static const _titleTop = 40.0;
+  /// 시트 윗변 > 제목 (시트 간격 표준)
+  static const _titleTop = ElumSheetFrame.titleTop;
 
   /// 왼쪽 번호 칸 폭 · 번호 칸 ↔ 카드
   static const _badgeWidth = 40.0;
   static const _badgeToCard = 4.0;
-
-  /// 아래 두 버튼 사이 (시트 버튼 둘 결)
-  static const _buttonGap = 4.0;
 
   void _close(GroupSheetAction action, [Routine? routine]) =>
       Navigator.of(context).pop((action: action, routine: routine));
@@ -218,13 +222,29 @@ class _RoutineGroupSheetState extends ConsumerState<_RoutineGroupSheet> {
             context.space.md.w,
             context.space.md.h + media.padding.bottom,
           ),
-          // 다른 기기에서 풀었거나 목록을 다시 받는 중 — 빈 시트 대신 닫기만 남긴다
           child: entry == null
-              ? const SizedBox.shrink()
+              ? _buildMissing(context)
               : _buildBody(context, entry),
         ),
       ),
     );
+  }
+
+  /// 묶음이 목록에 없음: 다시 받는 중이면 로딩, 아니면(다른 기기에서 풀었음) 안내 + 닫기
+  Widget _buildMissing(BuildContext context) {
+    final isLoading = ref.watch(libraryEntriesProvider).isLoading;
+    return isLoading
+        ? const ElumStateBody.loading()
+        : ElumStateBody(
+            child: ElumEmptyState(
+              illustrationAsset: AppAssets.emptyStateNoRoutines,
+              title: context.l10n.routineGroupSheetMissingTitle,
+              body: context.l10n.routineGroupSheetMissingBody,
+              actionLabel: context.l10n.commonClose,
+              onAction: () => Navigator.of(context).pop(),
+              size: ElumEmptyStateSize.inline,
+            ),
+          );
   }
 
   Widget _buildBody(BuildContext context, LibraryGroupEntry entry) {
@@ -327,23 +347,29 @@ class _RoutineGroupSheetState extends ConsumerState<_RoutineGroupSheet> {
           ),
         ),
         SizedBox(height: space.sm.h),
-        // 일과 넣기(보조, 웜그레이 + 남색 글) · 사이 4 · 오늘 보내기
-        Row(
-          children: [
-            Expanded(
+        // 일과 넣기(보조, 웜그레이 + 남색 글) · 사이 8 · 오늘 보내기
+        // 문구가 칸을 넘으면 위아래로 (#1673)
+        ElumButtonRow(
+          gap: space.xs.w,
+          slots: [
+            ElumButtonSlot(
               flex: 2,
+              label: l10n.routineGroupSheetAdd,
+              style: context.typo.button,
+              padding: space.md.w,
               child: ElumButton(
                 label: l10n.routineGroupSheetAdd,
                 backgroundColor: context.colors.buttonNeutral,
                 labelColor: context.colors.buttonNeutralText,
-                onPressed: _isSaving
-                    ? null
-                    : () => _close(GroupSheetAction.addRoutines),
+                onPressed: _isSaving ? null : () => _close(GroupSheetAction.addRoutines),
               ),
             ),
-            SizedBox(width: _buttonGap.w),
-            Expanded(
+            ElumButtonSlot(
               flex: 3,
+              isPrimary: true,
+              label: l10n.routineLibrarySendToday,
+              style: context.typo.button,
+              padding: space.md.w,
               child: ElumButton(
                 label: l10n.routineLibrarySendToday,
                 loading: _isSaving,

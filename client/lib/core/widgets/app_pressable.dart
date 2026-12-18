@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 
+import '../haptics/tap_haptics.dart';
+import '../theme/app_motion.dart';
+
 /// 눌림 반응 공통 위젯.
 ///
 /// 버튼·카드·아이콘의 터치 피드백을 한 곳에서 통일한다. 위젯마다 제각각이면
@@ -10,8 +13,7 @@ import 'package:flutter/physics.dart';
 /// 누르는 순간에도 애니메이션을 걸면 반응이 굼떠 보인다 — 토스가 "즉각 반응"을
 /// 강조하는 이유다.
 ///
-/// 접근성 설정에서 동작 줄이기를 켠 사용자에게는 크기 변화를 주지 않는다.
-/// 기능은 그대로 동작한다.
+/// 동작 줄이기를 켠 사용자에게는 크기 변화 없이 누른 동안 옅어지기만 한다.
 class AppPressable extends StatefulWidget {
   const AppPressable({
     super.key,
@@ -21,6 +23,7 @@ class AppPressable extends StatefulWidget {
     this.scaleDown = scaleButton,
     this.behavior = HitTestBehavior.opaque,
     this.semanticLabel,
+    this.hasTapHaptic = false,
   });
 
   final Widget child;
@@ -44,26 +47,31 @@ class AppPressable extends StatefulWidget {
   /// 안의 글자가 이름이 된다.
   final String? semanticLabel;
 
+  /// 누를 때 가벼운 선택 진동 한 번 ([playTapHaptic]). 버튼 부품(ElumButton · ElumDialogButton · ElumSecondaryButton)이 켬
+  ///
+  /// 이룸이 화면처럼 진동 스위치를 따르는 곳은 끄고 [onTap] 안에서 따로 울린다.
+  final bool hasTapHaptic;
+
   /// 버튼 (CTA·FAB 등 전형적인 버튼)
-  static const scaleButton = 0.97;
+  static const scaleButton = AppMotion.pressScale;
 
   /// 카드·리스트 아이템 (면적이 넓어 조금만 줄여도 충분하다)
-  static const scaleCard = 0.985;
+  static const scaleCard = AppMotion.pressScaleCard;
 
   /// 아이콘 버튼 (뒤로가기 등 작은 터치 영역)
-  static const scaleIcon = 0.93;
+  static const scaleIcon = AppMotion.pressScaleIcon;
 
   /// 줄이지 않음 — 안쪽 그림이 눌림을 따로 보여 줄 때 (보호자 칸 아이콘 등)
   static const scaleNone = 1.0;
 
   /// 뗄 때 복귀 스프링. 안쪽 그림이 따로 눌림을 보여 줄 때도 같은 느낌으로 맞춘다.
   ///
-  /// damping ratio = damping / (2 × √(mass × stiffness)) ≈ 0.65
-  /// 1.0 미만이라 복귀할 때 살짝 튕긴다.
+  /// damping ratio = damping / (2 × √(mass × stiffness)) = 0.45
+  /// 넘침 약 20%: 폭 가득 버튼 기준 3px 안팎으로 눈에 보이게 튕긴다.
   static const releaseSpring = SpringDescription(
     mass: 1,
-    stiffness: 300,
-    damping: 20,
+    stiffness: 400,
+    damping: 18,
   );
 
   @override
@@ -77,6 +85,9 @@ class _AppPressableState extends State<AppPressable>
     value: 1,
   );
 
+  /// 동작 줄이기일 때 누른 상태 (크기 대신 옅게)
+  bool _isDimmed = false;
+
   bool get _isEnabled => widget.onTap != null || widget.onLongPress != null;
 
   @override
@@ -86,7 +97,11 @@ class _AppPressableState extends State<AppPressable>
   }
 
   void _onTapDown(TapDownDetails _) {
-    if (!_isEnabled || _reduceMotion) return;
+    if (!_isEnabled) return;
+    if (_isReducedMotion) {
+      setState(() => _isDimmed = true);
+      return;
+    }
     // 애니메이션 없이 즉시 반영한다 — 이게 "즉각 반응"의 핵심이다
     _controller
       ..stop()
@@ -94,14 +109,16 @@ class _AppPressableState extends State<AppPressable>
   }
 
   void _releaseWithSpring() {
-    if (!_isEnabled || _reduceMotion) return;
+    // 누른 사이 꺼진 버튼(보내는 중)도 원래 모습으로
+    if (_isDimmed) setState(() => _isDimmed = false);
+    if (_isReducedMotion) return;
     _controller.animateWith(
       SpringSimulation(AppPressable.releaseSpring, _controller.value, 1, 0),
     );
   }
 
   /// 접근성 — 동작 줄이기. 움직임이 어지럼증을 유발하는 사용자가 있다.
-  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+  bool get _isReducedMotion => AppMotion.isReducedMotionOf(context);
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +129,7 @@ class _AppPressableState extends State<AppPressable>
       onTapUp: (_) => _releaseWithSpring(),
       // 밖으로 끌어내 취소해도 원래 크기로 돌아와야 한다
       onTapCancel: _releaseWithSpring,
-      onTap: widget.onTap,
+      onTap: widget.hasTapHaptic ? withTapHaptic(widget.onTap) : widget.onTap,
       onLongPress: widget.onLongPress,
       child: AnimatedBuilder(
         animation: _controller,
@@ -120,7 +137,9 @@ class _AppPressableState extends State<AppPressable>
         child: label == null ? widget.child : ExcludeSemantics(child: widget.child),
         builder: (context, child) => Transform.scale(
           scale: _controller.value,
-          child: child,
+          child: _isReducedMotion
+              ? Opacity(opacity: _isDimmed ? AppMotion.pressedOpacityWhenReducedMotion : 1, child: child)
+              : child,
         ),
       ),
     );

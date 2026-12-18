@@ -69,7 +69,7 @@ class ReorderFingerFollowState extends State<ReorderFingerFollow>
 
   void _onSettleTick() {
     if (_isDragging) return;
-    final eased = Curves.easeOutCubic.transform(_settle.value);
+    final eased = AppMotion.decelerate.transform(_settle.value);
     _offsetX.value = _settleFrom * (1 - eased);
   }
 

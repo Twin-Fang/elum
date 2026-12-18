@@ -3,19 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../onboarding/application/onboarding_exit_route.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/state/busy_state_mixin.dart';
+import '../../../core/storage/guardian_lock_store.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
-import '../../../core/widgets/app_shake.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/elum_secondary_button.dart';
+import '../../../core/widgets/pin_forgot_dialog.dart';
+import '../../../core/widgets/pin_entry_parts.dart';
+import '../../../core/widgets/pin_locked_dialog.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../application/pin_change_controller.dart';
 import '../../onboarding/domain/onboarding_profile.dart';
-import '../../onboarding/presentation/widgets/pin_keypad.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/router/routes.dart';
@@ -28,13 +33,16 @@ import '../../../core/router/routes.dart';
 /// 지금 암호를 **먼저 묻는다.** 보호자 화면이 열린 휴대폰을 이룸이가 들고 있을 때
 /// 바로 바꿀 수 있으면 보호자 화면을 지키는 암호가 의미를 잃는다.
 class PinChangeScreen extends ConsumerStatefulWidget {
-  const PinChangeScreen({super.key, this.createOnly = false});
+  const PinChangeScreen({super.key, this.createOnly = false, this.isAfterJoin = false});
 
   /// 암호가 없는 휴대폰이 보호자 화면에 들어오려고 처음 만드는 경우.
   ///
   /// 문구가 "바꾸기"가 아니라 "만들기"가 되고, 저장하면 설정으로 돌아가는 대신
   /// 보호자 홈으로 들어간다. 입력 단계는 설정과 같다.
   final bool createOnly;
+
+  /// 초대 합류 직후: 왜 만드는지 안내하고, 만든 뒤 온보딩 다음 자리로 감
+  final bool isAfterJoin;
 
   @override
   ConsumerState<PinChangeScreen> createState() => _PinChangeScreenState();
@@ -98,20 +106,27 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
     }
   }
 
-  Future<void> _showPinFailure(Object error) => showFailure(
-    context, null,
-    title: widget.createOnly ? context.l10n.pinChangeCreateFailedTitle : context.l10n.pinChangeFailedTitle,
-    fallback: context.l10n.pinChangeFailedFallback,
-    fallbackCode: error.toString().contains('E-PIN-LOCKED') ? 'E-PIN-LOCKED' : 'E-PIN',
-  );
+  /// 실패 팝업: 잠김은 이유·남은 시간, 그 밖에는 받은 오류를 넘겨 서버·저장소 문구와 코드를 살림
+  Future<void> _showPinFailure(Object error) {
+    if (error is GuardianPinLocked) return showPinLocked(context, error);
+    return showFailure(
+      context,
+      error,
+      title: widget.createOnly ? context.l10n.pinChangeCreateFailedTitle : context.l10n.pinChangeFailedTitle,
+      fallback: context.l10n.commonRetryLater,
+      fallbackCode: 'E-PIN',
+    );
+  }
 
   Future<void> _verifyCurrent() async {
     final pin = _current;
     try {
       // null 이면 이미 확인 중이라 실행하지 않은 것.
-      final valid = await runBusy(
-        () => ref.read(pinChangeControllerProvider).verifyPin(pin),
-      );
+      // 확인 중 점 깜박임을 한 프레임 먼저 그린 뒤 확인한다 (확인 계산이 화면을 잠시 붙잡는다)
+      final valid = await runBusy(() async {
+        await WidgetsBinding.instance.endOfFrame;
+        return ref.read(pinChangeControllerProvider).verifyPin(pin);
+      });
       if (valid == null || !mounted) return;
       valid ? _next(_Step.enter) : _mismatch();
     } catch (e) {
@@ -177,6 +192,27 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
     });
   }
 
+  /// 한번 더 단계 뒤로가기 > 새 암호 넣기 단계 (흐름 전체를 나가지 않음)
+  void _backToEnter() {
+    setState(() {
+      _step = _Step.enter;
+      _newPin = null;
+      _mismatched = false;
+    });
+    _clearInput();
+  }
+
+  /// 뒤로가기 (화면 버튼 · 기기 뒤로가기 공통): 한번 더 > 넣기, 만들기 > 로그아웃, 바꾸기 > 이전 화면
+  void _onBack() {
+    if (_step == _Step.confirm) {
+      _backToEnter();
+    } else if (widget.createOnly) {
+      _logoutToLogin();
+    } else {
+      context.popOrHome();
+    }
+  }
+
   void _revealSave() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _focusNode.unfocus();
@@ -188,9 +224,10 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
     _focusNode.requestFocus();
   }
 
-  /// 만들기를 그만두면 로그인도 함께 끝낸다. 화면만 로그인으로 가고 세션이 남으면
-  /// 앱을 다시 켤 때 잠금 없이 보호자 홈이 열린다.
-  Future<void> _leaveCreate() async {
+  /// 로그아웃 > 로그인 화면 (만들기 그만두기 · 암호 잊음 공통)
+  ///
+  /// 화면만 로그인으로 가고 세션이 남으면 앱을 다시 켤 때 잠금 없이 보호자 홈이 열린다.
+  Future<void> _logoutToLogin() async {
     final auth = ref.read(authSessionControllerProvider);
     try {
       await auth.logout();
@@ -199,6 +236,13 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
       AppLogger.error('암호 만들기 이탈 로그아웃', e);
     }
     if (mounted) context.go(Routes.login);
+  }
+
+  /// 지금 암호를 잊었을 때: 팝업 두 번 > 로그인 화면 (로그아웃하지 않음)
+  Future<void> _onForgotPin() async {
+    final isReloginChosen = await confirmPinForgotRelogin(context);
+    if (!isReloginChosen || !mounted) return;
+    await context.push(Routes.loginPinRecovery);
   }
 
   Future<void> _save() async {
@@ -223,7 +267,11 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
       // 방금 만든 암호가 곧 통과의 증거다. 암호 만들기 대기를 끄지 않으면
       // 경로 가드가 보호자 홈 진입을 다시 이 화면으로 돌려보낸다.
       ref.read(authSessionControllerProvider).finishGuardianPinSetup();
-      context.go(Routes.guardian);
+      final next = widget.isAfterJoin
+          ? await ref.read(onboardingExitRouteProvider).resolveAfterProfileReady()
+          : Routes.guardian;
+      if (!mounted) return;
+      context.go(next);
     } else {
       context.popOrHome();
     }
@@ -238,10 +286,10 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
   (String, String?) get _copy => switch (_step) {
     // 시안(`1027:4683`)은 설명이 없다
     _Step.verify => (context.l10n.pinChangeVerifyTitle, null),
+    // 만들기 이유: 초대 합류 직후는 잠금의 쓰임, 다시 로그인한 기기는 기기마다 따로
     _Step.enter when widget.createOnly => (
-      // 온보딩 비밀번호 화면(238:1909)과 같은 문구
       context.l10n.pinChangeCreateTitle,
-      context.l10n.pinModeHint,
+      widget.isAfterJoin ? context.l10n.pinChangeJoinDescription : context.l10n.pinChangeCreateDescription,
     ),
     _Step.enter => (context.l10n.pinChangeEnterTitle, context.l10n.pinModeHint),
     // 만들기는 온보딩 재입력(238:2767)과 같은 문구다
@@ -249,21 +297,13 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
       context.l10n.pinChangeCreateConfirmTitle,
       context.l10n.pinModeHint,
     ),
-    // 바꾸기는 시안 `1274:9661` — 제목이 `비밀암호를`, 설명은 끝이 가까웠다는 말이다
-    _Step.confirm => (
-      context.l10n.pinChangeConfirmTitle,
-      context.l10n.pinChangeConfirmHint,
-    ),
+    // 바꾸기는 시안 `1274:9661` — 제목이 `비밀암호를`, 설명 없음
+    _Step.confirm => (context.l10n.pinChangeConfirmTitle, null),
   };
 
   /// 설명 하단 → 점. 온보딩 비밀번호 화면(`238:1996`)과 같은 값이다.
   static const _descriptionToDots = 72.0;
 
-  /// 바꾸기(설정에서 들어옴)는 시안(`1027:4683` 외)이 설정 계열 머리를 쓴다 — 뒤로가기 줄(y=67)에
-  /// `비밀암호 변경하기` 제목이 서고 큰 제목은 y=148 에서 시작한다. 점 자리(y≈299)는 그대로라
-  /// 설명과 점 사이가 그만큼(17) 줄어든다.
-  static const _changeBackTop = ElumScaffold.settingsBackTop;
-  static const _changeTitleY = 148.0;
   static const _changeDescriptionToDots = 55.0;
 
   @override
@@ -277,55 +317,80 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
         : context.l10n.pinChangeMismatch;
     // 만들기(createOnly)는 온보딩 머리 그대로다. 바꾸기만 설정 계열 머리다.
     final change = !widget.createOnly;
-    return ElumScaffold(
-      // 저장 전 나가기는 잠금 없이 보호자 홈을 여는 통로가 될 수 없다.
-      onBack: widget.createOnly ? _leaveCreate : context.popOrHome,
-      title: change ? context.l10n.pinChangeHeaderTitle : null,
-      backTop: change ? _changeBackTop : null,
-      // 온보딩처럼 **다 맞았을 때만** 버튼이 나타난다. 나타나는 것이 신호다.
-      bottomButton: _canSave
-          ? ElumButton(
-              label: context.l10n.pinChangeSave,
-              loading: busy,
-              onPressed: busy ? null : _save,
-            )
-          : null,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          ElumHeader(
-            title: title,
-            titleY: change ? _changeTitleY : null,
-            description: errorMessage ?? description,
-            // 틀림 안내만 붉다 (시안 `1274:9466` — #DA5050). 만들기는 온보딩처럼 보조색이다.
-            descriptionColor: errorMessage != null && !widget.createOnly
-                ? context.colors.settingsDestructive
-                : null,
-          ),
-          SizedBox(
-            height: (change ? _changeDescriptionToDots : _descriptionToDots).h,
-          ),
-          // 실제 입력칸은 투명이라 낭독기에서 빠진다. 키패드를 여는 길은 이 점
-          // 자리뿐이라 이름을 준다. 넣은 숫자는 암호라 읽지 않는다.
-          Semantics(
-            container: true,
-            button: true,
-            label: context.l10n.pinChangeInputLabel,
-            child: GestureDetector(
-              onTap: _focusNode.requestFocus,
-              behavior: HitTestBehavior.opaque,
-              child: AppShake(
-                trigger: _mismatchCount,
-                child: PinDots(length: _len, filled: _current.length),
+    // 단계 제목 바뀜: 짧게 겹쳐 바뀜 (동작 줄이기면 바로)
+    final stepSwitchDuration = AppMotion.isReducedMotionOf(context) ? Duration.zero : AppMotion.fast;
+    return PopScope(
+      // 한번 더 단계의 기기 뒤로가기도 앞 단계로
+      canPop: _step != _Step.confirm,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _backToEnter();
+      },
+      child: ElumScaffold(
+        // 저장 전 나가기는 잠금 없이 보호자 홈을 여는 통로가 될 수 없다.
+        onBack: _onBack,
+        title: change ? context.l10n.pinChangeHeaderTitle : null,
+        // 온보딩처럼 **다 맞았을 때만** 버튼이 나타난다. 나타나는 것이 신호다.
+        bottomButton: _canSave
+            ? ElumButton(
+                label: context.l10n.pinChangeSave,
+                loading: busy,
+                onPressed: busy ? null : _save,
+              )
+            : null,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            AnimatedSwitcher(
+              duration: stepSwitchDuration,
+              switchInCurve: AppMotion.entry,
+              switchOutCurve: AppMotion.entry,
+              layoutBuilder: (current, previous) => Stack(
+                alignment: Alignment.topLeft,
+                children: [...previous, ?current],
+              ),
+              child: ElumHeader(
+                key: ValueKey(_step),
+                title: title,
+                titleY: change ? ElumScaffold.subPageTitleY : null,
+                // 바꾸기의 틀림 안내는 설명 자리에 붉게 (시안 `1274:9466` — #DA5050).
+                // 만들기는 온보딩처럼 점 아래 줄(PinErrorMessage)
+                // 설명이 없는 단계도 한 줄 자리를 잡아 둠 (틀림 안내가 끼어들 때 점이 밀리지 않게)
+                description: change ? (errorMessage ?? description ?? ' ') : description,
+                descriptionColor: errorMessage != null && change
+                    ? context.colors.settingsDestructive
+                    : null,
               ),
             ),
-          ),
-          PinInputField(
-            controller: _controller,
-            focusNode: _focusNode,
-            maxLength: _len,
-          ),
-        ],
+            SizedBox(
+              height: (change ? _changeDescriptionToDots : _descriptionToDots).h,
+            ),
+            PinDotsEntry(
+              semanticLabel: context.l10n.pinChangeInputLabel,
+              focusNode: _focusNode,
+              length: _len,
+              filledCount: _current.length,
+              mismatchCount: _mismatchCount,
+              isVerifying: busy && _step == _Step.verify,
+            ),
+            if (!change) PinErrorMessage(message: errorMessage),
+            // 지금 암호를 묻는 단계에만 (잊었으면 다시 로그인해 새로 정한다)
+            if (_step == _Step.verify && _loaded) ...[
+              SizedBox(height: context.space.md.h),
+              Center(
+                child: ElumSecondaryButton(
+                  label: context.l10n.pinForgotLink,
+                  onTap: busy ? null : _onForgotPin,
+                  isCompact: true,
+                ),
+              ),
+            ],
+            PinInputField(
+              controller: _controller,
+              focusNode: _focusNode,
+              maxLength: _len,
+            ),
+          ],
+        ),
       ),
     );
   }

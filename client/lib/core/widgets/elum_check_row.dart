@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
+import 'app_pressable.dart';
 import 'elum_check_circle.dart';
 
 /// 체크 한 줄 (민트 원형 체크 [ElumCheckCircle] + 글). 줄 전체가 눌린다 (의견 보내기).
@@ -38,9 +39,10 @@ class ElumCheckRow extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       onTap: onTap == null ? null : () => onTap(!checked),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      child: AppPressable(
         onTap: onTap == null ? null : () => onTap(!checked),
+        scaleDown: AppPressable.scaleCard,
+        hasTapHaptic: true,
         child: ConstrainedBox(
           // 누르기 쉽게 줄 높이를 48 이상으로 둔다
           constraints: BoxConstraints(minHeight: 48.h),

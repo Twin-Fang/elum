@@ -1,13 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/consent_document_list_screen.dart';
 import '../../features/child/presentation/mode_switch_screen.dart';
 import '../../features/credit/presentation/credit_history_screen.dart';
+import '../../features/credit/presentation/my_credit_screen.dart';
 import '../../features/feedback/presentation/feedback_screen.dart';
 import '../../features/guardian/presentation/draft_routines_screen.dart';
 import '../../features/guardian/presentation/guardian_settings_screen.dart';
-import '../../features/guardian/presentation/image_style_settings_screen.dart';
-import '../../features/guardian/presentation/routine_memory_screen.dart';
+import '../../features/guardian/presentation/memory/routine_memory_screen.dart';
 import '../../features/guardian/presentation/pin_change_screen.dart';
 import '../../features/guardian/presentation/weekly_report/weekly_report_screen.dart';
 import '../../features/guardian/presentation/weekly_plan_screen.dart';
@@ -17,38 +18,43 @@ import '../../features/link/presentation/link_enter_screen.dart';
 import '../../features/link/presentation/link_status_screen.dart';
 import '../../features/notification/presentation/notification_settings_screen.dart';
 import '../../features/notification/presentation/notifications_screen.dart';
+import '../../features/onboarding/presentation/aba_intro_screen.dart';
 import '../../features/profile/presentation/elumi_info_screen.dart';
 import '../../features/profile/presentation/guardians_screen.dart';
 import '../../features/profile/presentation/invite_code_screen.dart';
 import '../../features/profile/presentation/profile_switch_screen.dart';
 import '../../features/talk/presentation/talk_blocked_guardians_screen.dart';
 import '../../features/talk/presentation/talk_my_posts_screen.dart';
-import '../layout/adaptive_page_frame.dart';
 import '../layout/screen_layout_kind.dart';
 import 'app_transitions.dart';
 import 'routes.dart';
+import '../../features/guardian/domain/guide_tip.dart';
+import '../../features/guardian/presentation/guide/guide_article_screen.dart';
+import '../../features/guardian/presentation/guide/guide_list_screen.dart';
 
-/// 보호자 설정·내정보 하위 화면 (하단 바를 덮음): 결제 확인 암호, 약관, 주간 리포트·계획, 라이선스, 이야기 차단·내 글,
-/// 설정, 연결 암호, 임시저장, 그림 방식, AI 메모, 의견, 알림·알림 설정, 크레딧 내역, 보호자·초대·이룸이 전환·정보, 연결 상태, 암호 바꾸기
+/// 보호자 설정·내정보 하위 화면 (하단 바를 덮음). 목록·폼 화면은 태블릿 가운데 560 열 하나 (#1463): 결제 확인 암호, 약관, 주간 리포트·계획, 설계 원리 소개, 라이선스, 이야기 차단·내 글,
+/// 설정, 연결 암호, 임시저장, 그림 방식, AI 메모리, 의견, 알림·알림 설정, 크레딧 내역, 보호자·초대·이룸이 전환·정보, 연결 상태, 암호 바꾸기
 List<RouteBase> guardianSettingsRoutes() => [
   // 결제 직전 보호자 확인: 화면 전환 암호 화면을 그대로 쓰고 맞으면 true 로 닫힌다
   GoRoute(
     path: Routes.guardianPlanPin,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      child: ModeSwitchScreen(target: ModeSwitchTarget.purchase),
-    ),
+    pageBuilder: (context, state) =>
+        slidePage(state, const ModeSwitchScreen(target: ModeSwitchTarget.purchase)),
   ),
   GoRoute(
     path: Routes.guardianTerms,
     pageBuilder: (context, state) =>
-        slidePage(state, const ConsentDocumentListScreen()),
+        slidePage(state, const ConsentDocumentListScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianWeeklyReport,
     pageBuilder: (context, state) => slidePage(
       state,
-      const WeeklyReportScreen(),
+      WeeklyReportScreen(
+        initialWeekStart: DateTime.tryParse(state.uri.queryParameters['weekStart'] ?? ''),
+        isFromNotification:
+            state.uri.queryParameters[Routes.weeklyReportFromQuery] == Routes.weeklyReportFromNotificationValue,
+      ),
       layoutKind: ScreenLayoutKind.contentColumn,
     ),
   ),
@@ -62,25 +68,43 @@ List<RouteBase> guardianSettingsRoutes() => [
     ),
   ),
   GoRoute(
+    path: Routes.guardianAboutElum,
+    pageBuilder: (context, state) => slidePage(state, const AbaIntroScreen(isFromSettings: true)),
+  ),
+  // 보호자 가이드 목록 > 글 앱 안 읽기 (모르는 slug 는 첫 가이드, #1455)
+  GoRoute(
+    path: Routes.guardianGuides,
+    pageBuilder: (context, state) =>
+        slidePage(state, const GuideListScreen(), layoutKind: ScreenLayoutKind.contentColumn),
+  ),
+  GoRoute(
+    path: Routes.guardianGuideArticle,
+    pageBuilder: (context, state) {
+      final slug = state.uri.queryParameters[Routes.guideSlugQuery];
+      final tip = GuideTip.values.where((candidate) => candidate.slug == slug).firstOrNull ?? GuideTip.values.first;
+      return slidePage(state, GuideArticleScreen(tip: tip), layoutKind: ScreenLayoutKind.contentColumn);
+    },
+  ),
+  GoRoute(
     path: Routes.guardianLicenses,
     pageBuilder: (context, state) =>
-        slidePage(state, const OpenSourceLicensesScreen()),
+        slidePage(state, const OpenSourceLicensesScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianTalkBlocks,
     pageBuilder: (context, state) =>
-        slidePage(state, const TalkBlockedGuardiansScreen()),
+        slidePage(state, const TalkBlockedGuardiansScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianTalkMine,
     pageBuilder: (context, state) =>
-        slidePage(state, const TalkMyPostsScreen()),
+        slidePage(state, const TalkMyPostsScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   // 설정은 내정보 칸 위에 열린다 (하단 바를 덮고 뒤로가기가 있다)
   GoRoute(
     path: Routes.guardianSettings,
     pageBuilder: (context, state) =>
-        slidePage(state, const GuardianSettingsScreen()),
+        slidePage(state, const GuardianSettingsScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.linkCode,
@@ -88,7 +112,7 @@ List<RouteBase> guardianSettingsRoutes() => [
       state,
       LinkCodeScreen(
         // 온보딩에서 들어왔을 때만 `나중에 할게요`를 보여준다.
-        fromOnboarding: state.uri.queryParameters['from'] == 'onboarding',
+        fromOnboarding: state.uri.queryParameters[Routes.linkCodeFromQuery] == Routes.linkCodeFromOnboardingValue,
       ),
     ),
   ),
@@ -98,15 +122,7 @@ List<RouteBase> guardianSettingsRoutes() => [
   ),
   GoRoute(
     path: Routes.guardianDrafts,
-    builder: (context, state) => const AdaptivePageFrame(
-      kind: ScreenLayoutKind.phoneColumn,
-      child: DraftRoutinesScreen(),
-    ),
-  ),
-  GoRoute(
-    path: Routes.guardianImageStyle,
-    pageBuilder: (context, state) =>
-        slidePage(state, const ImageStyleSettingsScreen()),
+    pageBuilder: (context, state) => slidePage(state, const DraftRoutinesScreen()),
   ),
   GoRoute(
     path: Routes.guardianRoutineMemory,
@@ -115,7 +131,7 @@ List<RouteBase> guardianSettingsRoutes() => [
   ),
   GoRoute(
     path: Routes.guardianFeedback,
-    pageBuilder: (context, state) => slidePage(state, const FeedbackScreen()),
+    pageBuilder: (context, state) => slidePage(state, const FeedbackScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianNotifications,
@@ -126,22 +142,27 @@ List<RouteBase> guardianSettingsRoutes() => [
             state.uri.queryParameters[Routes.notificationsTabQuery] ==
             Routes.notificationsNoticeTabValue,
       ),
+      layoutKind: ScreenLayoutKind.contentColumn,
     ),
   ),
   GoRoute(
     path: Routes.guardianNotificationSettings,
     pageBuilder: (context, state) =>
-        slidePage(state, const NotificationSettingsScreen()),
+        slidePage(state, const NotificationSettingsScreen(), layoutKind: ScreenLayoutKind.contentColumn),
+  ),
+  GoRoute(
+    path: Routes.guardianMyCredit,
+    pageBuilder: (context, state) => slidePage(state, const MyCreditScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianCreditHistory,
     pageBuilder: (context, state) =>
-        slidePage(state, const CreditHistoryScreen()),
+        slidePage(state, const CreditHistoryScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   // 다중 보호자 — 시안이 없는 임시 화면들이다.
   GoRoute(
     path: Routes.guardianPeople,
-    pageBuilder: (context, state) => slidePage(state, const GuardiansScreen()),
+    pageBuilder: (context, state) => slidePage(state, const GuardiansScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianInvite,
@@ -150,7 +171,7 @@ List<RouteBase> guardianSettingsRoutes() => [
   GoRoute(
     path: Routes.guardianProfileSwitch,
     pageBuilder: (context, state) =>
-        slidePage(state, const ProfileSwitchScreen()),
+        slidePage(state, const ProfileSwitchScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianElumiInfo,
@@ -165,14 +186,19 @@ List<RouteBase> guardianSettingsRoutes() => [
   ),
   GoRoute(
     path: Routes.guardianLinkStatus,
-    pageBuilder: (context, state) => slidePage(state, const LinkStatusScreen()),
+    pageBuilder: (context, state) => slidePage(state, const LinkStatusScreen(), layoutKind: ScreenLayoutKind.contentColumn),
   ),
   GoRoute(
     path: Routes.guardianPinChange,
     pageBuilder: (context, state) => slidePage(
       state,
       // 암호가 없는 휴대폰이 보호자 화면에 들어올 때 거치는 길이다
-      PinChangeScreen(createOnly: state.uri.queryParameters['from'] == 'login'),
+      // key: 바꾸기 <-> 만들기 사이에만 이전 단계 상태를 버림 (합류 뒤 만들기는 다른 길로 다시 와도 유지)
+      PinChangeScreen(
+        key: ValueKey(state.uri.queryParameters['from'] != null),
+        createOnly: const {'login', Routes.guardianPinFromJoinValue}.contains(state.uri.queryParameters['from']),
+        isAfterJoin: state.uri.queryParameters['from'] == Routes.guardianPinFromJoinValue,
+      ),
     ),
   ),
 ];

@@ -6,6 +6,7 @@ import com.chuseok22.elumserver.routine.application.dto.request.RoutineStepImage
 import com.chuseok22.elumserver.routine.application.dto.response.RoutineStepImageCandidateResponse;
 import com.chuseok22.elumserver.routine.application.dto.response.RoutineStepResponse;
 import com.chuseok22.elumserver.routine.application.service.RoutineStepImageCandidateService;
+import com.chuseok22.elumserver.routine.application.service.RoutineStepImageCandidateService.CandidateImage;
 import com.chuseok22.elumserver.routine.application.service.RoutineStepImageRegenerateService;
 import com.chuseok22.elumserver.routine.application.service.RoutineStepPhotoService;
 import com.chuseok22.elumserver.routine.infrastructure.storage.RoutineImageStorage;
@@ -33,6 +34,9 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequiredArgsConstructor
 public class RoutineStepImageController implements RoutineStepImageDocs {
+
+  /// 후보 받기 응답 헤더: 바꾸기(apply)에 보낼 후보 열쇠 (앱 card_image_candidate_api.dart 와 같은 이름)
+  static final String CANDIDATE_IMAGE_PATH_HEADER = "X-Image-Candidate-Path";
 
   private final RoutineStepPhotoService routineStepPhotoService;
   private final RoutineStepImageRegenerateService routineStepImageRegenerateService;
@@ -72,9 +76,11 @@ public class RoutineStepImageController implements RoutineStepImageDocs {
   public ResponseEntity<byte[]> getStepImageCandidate(
     Authentication authentication, @PathVariable String routineId, @PathVariable String stepId
   ) {
-    RoutineImageStorage.ImageContent content =
+    CandidateImage candidate =
       routineStepImageCandidateService.readCandidate(Caller.from(authentication), routineId, stepId);
+    RoutineImageStorage.ImageContent content = candidate.content();
     return ResponseEntity.ok()
+      .header(CANDIDATE_IMAGE_PATH_HEADER, candidate.candidateImagePath())
       .contentType(MediaType.parseMediaType(content.contentType()))
       .body(content.bytes());
   }

@@ -18,11 +18,13 @@ import com.chuseok22.elumserver.auth.infrastructure.entity.RevokeReason;
 import com.chuseok22.elumserver.auth.infrastructure.oauth.OAuthProvider;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
+import com.chuseok22.elumserver.license.application.service.EntitlementService;
 import com.chuseok22.elumserver.license.application.service.SubscriptionHistoryService;
 import com.chuseok22.elumserver.license.application.service.SubscriptionService;
-import com.chuseok22.elumserver.license.infrastructure.entity.Subscription;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.license.infrastructure.entity.SubscriptionHistory;
 import com.chuseok22.elumserver.member.application.service.WithdrawnMemberService;
+import com.chuseok22.elumserver.member.core.MemberAccountKind;
 import com.chuseok22.elumserver.member.infrastructure.entity.Member;
 import com.chuseok22.elumserver.member.infrastructure.entity.MemberStatus;
 import com.chuseok22.elumserver.member.infrastructure.entity.Profile;
@@ -69,12 +71,13 @@ public class AdminMemberService {
   private final RefreshTokenService refreshTokenService;
   private final AuthIdentityQueryService authIdentityQueryService;
   private final SubscriptionService subscriptionService;
+  private final EntitlementService entitlementService;
   private final SubscriptionHistoryService subscriptionHistoryService;
   private final WithdrawnMemberService withdrawnMemberService;
   private final AdminMemberConnectionService adminMemberConnectionService;
 
   /**
-   * 회원 목록: 조건 쿼리 1회 > 페이지 회원의 집계 보강(루틴수, AI 사용량, 이룸이, 구독, 마지막 변경, 이룸이·보호자 수, 로그인 제공자 각 1회)
+   * 회원 목록: 조건 쿼리 1회 > 페이지 회원의 집계 보강(루틴수, AI 사용량, 이룸이, 적용 요금제, 마지막 변경, 이룸이·보호자 수, 로그인 제공자 각 1회)
    * 회원 수만큼 쿼리하지 않음. 범위 밖 페이지는 마지막 페이지로 맞춰 다시 조회
    */
   public Page<AdminMemberResponse> search(AdminListQuery query) {
@@ -111,7 +114,7 @@ public class AdminMemberService {
     Map<String, Profile> profiles = memberIds.isEmpty() ? Map.of()
       : profileGuardianRepository.findAllWithProfileByMemberIdIn(memberIds).stream()
         .collect(Collectors.toMap(g -> g.getMember().getId(), ProfileGuardian::getProfile, (first, later) -> first));
-    Map<String, Subscription> subscriptions = subscriptionService.findAllByMemberIds(memberIds);
+    Map<String, AppliedPlan> appliedPlans = entitlementService.appliedPlansOf(memberIds);
     Map<String, SubscriptionHistory> lastPlanChanges = subscriptionHistoryService.latestByMemberIds(memberIds);
     Map<String, MemberGuardianshipCount> guardianshipCounts = memberIds.isEmpty() ? Map.of()
       : profileGuardianRepository.countGuardianshipByMemberIds(memberIds).stream()
@@ -126,7 +129,7 @@ public class AdminMemberService {
         routineCounts.getOrDefault(member.getId(), 0L),
         aiUsages.get(member.getId()),
         withdrawnMemberService.retentionExpiresAt(member),
-        subscriptions.get(member.getId()),
+        appliedPlans.get(member.getId()),
         lastPlanChanges.get(member.getId())
       ).withGuardianshipAndProviders(
         guardianship == null ? 0 : countOrZero(guardianship.getProfileCount()),
@@ -140,7 +143,7 @@ public class AdminMemberService {
   }
 
   /**
-   * 회원 상세: 계정·일과·AI 사용량·요금제 > 연결 정보(이룸이 전부의 보호자·초대 코드·기기, 푸시 기기)
+   * 회원 상세: 계정·일과·AI 사용량·요금제(구독 행 + 적용 요금제) > 연결 정보(이룸이 전부의 보호자·초대 코드·기기, 푸시 기기)
    * 머리글 이름은 기본 이룸이(가장 먼저 합류) 기준. 이룸이 전부는 연결 정보의 카드로 보여줌
    */
   public AdminMemberDetailResponse getDetail(String memberId) {
@@ -156,6 +159,7 @@ public class AdminMemberService {
       subscriptionService.find(memberId)
         .map(AdminSubscriptionSummary::from)
         .orElseGet(AdminSubscriptionSummary::none),
+      entitlementService.appliedPlanOf(memberId),
       subscriptionHistoryService.recent(memberId, PLAN_HISTORY_LIMIT).stream()
         .map(AdminSubscriptionHistoryLine::from)
         .toList(),
@@ -206,19 +210,24 @@ public class AdminMemberService {
     return memberRepository.countByStatusNot(MemberStatus.WITHDRAWN);
   }
 
-  // 지금 유효한 Pro 회원수 (Subscription.effectivePlan 과 같은 기준, 탈퇴 회원 제외) — 대시보드 요금제 분포
-  public long countEffectivePro() {
+  // 구독 행이 지금 Pro 인 회원수 (Subscription.effectivePlan 과 같은 기준, 탈퇴 회원 제외) — 대시보드 "구독 중 Pro"
+  public long countSubscribedPro() {
     return subscriptionService.countEffectivePro(LocalDateTime.now());
+  }
+
+  // 앱에 실제로 Pro 가 적용되는 회원수 (구독 + 선물·체험, EntitlementService 판정, 탈퇴 회원 제외) — 대시보드 요금제 분포
+  public long countAppliedPro() {
+    List<String> memberIds = memberRepository.findIdsByStatusNot(MemberStatus.WITHDRAWN);
+    return entitlementService.appliedPlansOf(memberIds).values().stream().filter(AppliedPlan::isPro).count();
   }
 
   public long countSuspended() {
     return memberRepository.countByStatus(MemberStatus.SUSPENDED);
   }
 
-  // 최근 7일 내 활동(lastActivityAt) 기록이 있는 회원수 — 대시보드 활성 회원 지표.
+  // 최근 7일 내 활동(lastActivityAt) 기록이 있는 회원수 (탈퇴 제외, 일반 계정만) — 대시보드 활성 회원 지표.
   public long countActiveWithinDays(int days) {
-    return memberRepository.countByLastActivityAtAfterAndStatusNot(
-      LocalDateTime.now().minusDays(days), MemberStatus.WITHDRAWN);
+    return memberRepository.countCountedActiveAfter(LocalDateTime.now().minusDays(days));
   }
 
   // 계정 정지 — 로그인과 API 사용(MemberAccessGuard)이 모두 차단된다.
@@ -269,7 +278,7 @@ public class AdminMemberService {
     return findMembers(query, PageRequest.of(query.pageIndex(), AdminListDefaults.PAGE_SIZE, sortOf(query)));
   }
 
-  // 조건 > 회원 페이지 (목록·CSV 공통). 제공자 필터가 없으면 in 이 비지 않게 전체 제공자를 넘김
+  // 조건 > 회원 페이지 (목록·CSV 공통). 제공자·계정 종류 필터가 없으면 in 이 비지 않게 전체 값을 넘김
   private Page<Member> findMembers(AdminListQuery query, Pageable pageable) {
     String statusFilter = query.filters().get(AdminMemberList.FILTER_STATUS);
     List<MemberStatus> statuses = statusFilter == null
@@ -278,11 +287,15 @@ public class AdminMemberService {
     String planFilter = query.filters().getOrDefault(AdminMemberList.FILTER_PLAN, PLAN_FILTER_ALL);
     OAuthProvider provider = AdminMemberList.providerOf(query);
     List<OAuthProvider> providers = provider == null ? List.of(OAuthProvider.values()) : List.of(provider);
+    MemberAccountKind accountKind = AdminMemberList.accountKindOf(query);
+    List<MemberAccountKind> accountKinds = accountKind == null
+      ? List.of(MemberAccountKind.values())
+      : List.of(accountKind);
     return memberRepository.searchForAdmin(
       query.q() != null, query.likePattern(), statuses, planFilter, LocalDateTime.now(),
       AdminMemberList.joinedFromOf(query), AdminMemberList.joinedToExclusiveOf(query),
       AdminMemberList.hasLastActivePeriod(query), AdminMemberList.lastActiveFromOf(query),
-      AdminMemberList.lastActiveToExclusiveOf(query), provider != null, providers, pageable);
+      AdminMemberList.lastActiveToExclusiveOf(query), provider != null, providers, accountKinds, pageable);
   }
 
   // 정렬 열 키 > 엔티티 속성 (허용 열만 들어오므로 그 밖은 기본 정렬). 동률은 id 로 고정해 페이지가 겹치지 않게 한다

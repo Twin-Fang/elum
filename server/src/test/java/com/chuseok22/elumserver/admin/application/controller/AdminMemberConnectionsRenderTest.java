@@ -15,6 +15,7 @@ import com.chuseok22.elumserver.admin.application.dto.response.AdminProfileInvit
 import com.chuseok22.elumserver.admin.application.dto.response.AdminPushDeviceLine;
 import com.chuseok22.elumserver.admin.application.dto.response.AdminSubscriptionSummary;
 import com.chuseok22.elumserver.admin.application.format.AdminDateFormatter;
+import com.chuseok22.elumserver.license.core.AppliedPlan;
 import com.chuseok22.elumserver.member.infrastructure.entity.GuardianKind;
 import com.chuseok22.elumserver.member.infrastructure.entity.Member;
 import com.chuseok22.elumserver.member.infrastructure.entity.MemberStatus;
@@ -74,7 +75,7 @@ class AdminMemberConnectionsRenderTest {
 
   private String renderDetail(AdminMemberConnections connections, Member member, Map<String, Object> extraVariables) {
     AdminMemberDetailResponse detail = AdminMemberDetailResponse.of(member, null, List.of(), null, List.of(),
-      AdminSubscriptionSummary.none(), List.of(), null).withConnections(connections);
+      AdminSubscriptionSummary.none(), AppliedPlan.FREE, List.of(), null).withConnections(connections);
     Context context = new Context();
     context.setVariables(Map.of("member", detail));
     context.setVariables(extraVariables);

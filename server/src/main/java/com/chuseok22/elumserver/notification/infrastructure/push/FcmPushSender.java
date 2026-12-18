@@ -39,8 +39,12 @@ public class FcmPushSender implements PushSender {
       return PushResult.SENT;
     } catch (FirebaseMessagingException exception) {
       MessagingErrorCode errorCode = exception.getMessagingErrorCode();
-      // 토큰이 무효: UNREGISTERED(앱 삭제·만료), INVALID_ARGUMENT(형식 오류)
-      if (errorCode == MessagingErrorCode.UNREGISTERED || errorCode == MessagingErrorCode.INVALID_ARGUMENT) {
+      if (isSenderMismatch(errorCode)) {
+        // 앱 빌드의 Firebase 설정 오류 신호라 warn 유지 (그 토큰은 이 서버로 영영 못 보냄)
+        log.warn("[notification push] invalid token reported : {} (app built with another Firebase project)", errorCode);
+        return PushResult.INVALID_TOKEN;
+      }
+      if (isInvalidTokenError(errorCode)) {
         log.info("[notification push] invalid token reported : {}", errorCode);
         return PushResult.INVALID_TOKEN;
       }
@@ -55,6 +59,19 @@ public class FcmPushSender implements PushSender {
       log.debug("[notification push] failure detail", exception);
       return PushResult.FAILED;
     }
+  }
+
+  /**
+   * 다시 보내도 안 되는 토큰인가: 오류 코드 3개 (UNREGISTERED 앱 삭제·만료, INVALID_ARGUMENT 형식 오류, SENDER_ID_MISMATCH 다른 Firebase 프로젝트 토큰)
+   */
+  static boolean isInvalidTokenError(MessagingErrorCode errorCode) {
+    return errorCode == MessagingErrorCode.UNREGISTERED
+      || errorCode == MessagingErrorCode.INVALID_ARGUMENT
+      || isSenderMismatch(errorCode);
+  }
+
+  private static boolean isSenderMismatch(MessagingErrorCode errorCode) {
+    return errorCode == MessagingErrorCode.SENDER_ID_MISMATCH;
   }
 
   // 채널이 없으면 앱 매니페스트의 기본 채널로 감

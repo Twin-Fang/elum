@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../theme/theme_context_ext.dart';
+import 'elum_scaffold.dart';
 import 'elum_spinner.dart';
 
 /// 화면 본문 전체가 로딩·빈 상태·실패일 때 놓는 자리.
@@ -22,6 +25,13 @@ class ElumStateBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 좌우 여백: 뼈대 안이면 이미 있음, 밖(하단 탭 화면)이면 화면 여백
+    final screenMargin = context.space.screenH;
+    final consumed = ElumScaffoldTopScope.horizontalOf(context) ?? 0;
+    final child = Padding(
+      padding: EdgeInsets.symmetric(horizontal: (screenMargin - consumed).clamp(0.0, screenMargin).w),
+      child: this.child,
+    );
     return LayoutBuilder(
       builder: (context, constraints) {
         // 바깥이 스크롤이면 높이를 몰라 가운데를 잡을 기준이 없다 — 위에 그대로 둔다.

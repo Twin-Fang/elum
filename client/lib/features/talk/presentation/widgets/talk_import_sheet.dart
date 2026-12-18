@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/l10n/batchim.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/logger/app_logger.dart';
 import '../../../../core/router/routes.dart';
@@ -29,13 +30,15 @@ import 'talk_import_group_grid.dart';
 /// 시트가 닫히며 돌려주는 값: 일과가 들어간 이룸이와 새 일과 id
 typedef _ImportOutcome = ({ProfileSummary profile, String routineId});
 
-/// "내 일과로": 글을 일과관리로 가져오는 시트 > 성공하면 완료 토스트 "{호칭} 일과관리에 넣었어요 · 보러 가기"
+/// "내 일과로": 글을 일과관리로 가져오는 시트 > 성공하면 완료 토스트 "{일과 이름}을(를) 가져왔어요 · 보러 가기"
 /// 피드·상세가 이 함수만 부른다. 실패는 시트 안에서 안내하고 시트를 유지한다
+/// [isAlreadyImported] 면 설명이 "하나 더 생겨요" 로 바뀐다 (모르고 같은 일과를 또 넣지 않게)
 Future<void> showTalkImportSheet(
   BuildContext context,
   WidgetRef ref,
-  TalkPostSummary post,
-) async {
+  TalkPostSummary post, {
+  bool isAlreadyImported = false,
+}) async {
   // 시트가 닫힌 뒤에도 쓸 것들을 먼저 잡는다 (화면이 사라져도 토스트·이동은 이어진다)
   final container = ProviderScope.containerOf(context);
   final router = GoRouter.of(context);
@@ -44,15 +47,17 @@ Future<void> showTalkImportSheet(
 
   final outcome = await showElumSheet<_ImportOutcome>(
     context: context,
-    builder: (_) => TalkImportSheet(post: post),
+    builder: (_) => TalkImportSheet(post: post, isAlreadyImported: isAlreadyImported),
   );
   if (outcome == null) return;
 
   showTalkImportDoneToast(
     messenger,
-    message: l10n.talkImportDone(outcome.profile.displayName),
+    message: l10n.talkImportDone(post.title, batchimOf(post.title)),
     actionLabel: l10n.talkImportGoToLibrary,
     onAction: () => _showImportedRoutine(container, router, outcome),
+    postId: post.id,
+    firstStep: post.previewSteps.firstOrNull,
   );
 }
 
@@ -81,9 +86,12 @@ Future<void> _showImportedRoutine(
 /// 가져오기 시트 본문 (시안 1860:8578): 이룸이(2명 이상일 때) > 묶음 격자 > 취소 | 완료, 연결된 이룸이가 없으면 연결 안내
 /// 묶음을 안 고르고 완료하면 묶음 없이 넣는다
 class TalkImportSheet extends ConsumerStatefulWidget {
-  const TalkImportSheet({super.key, required this.post});
+  const TalkImportSheet({super.key, required this.post, this.isAlreadyImported = false});
 
   final TalkPostSummary post;
+
+  /// 이미 일과관리에 넣은 글 (다시 넣으면 하나 더 생긴다고 알림)
+  final bool isAlreadyImported;
 
   @override
   ConsumerState<TalkImportSheet> createState() => _TalkImportSheetState();
@@ -150,10 +158,10 @@ class _TalkImportSheetState extends ConsumerState<TalkImportSheet> {
     router.push(Routes.linkCode);
   }
 
-  /// 고르기 줄 사이 · 구역 사이 · 마지막 구역 > 버튼 (시안 격자 > 버튼 16, 구역 사이 40: design-language 구역 간격)
+  /// 고르기 줄 사이 · 구역 사이 · 마지막 구역 > 버튼 (구역 사이 40: design-language 구역 간격, 버튼 위는 시트 간격 표준)
   static const _choiceGap = 8.0;
   static const _sectionGap = 40.0;
-  static const _sectionsToButton = 16.0;
+  static const _sectionsToButton = ElumSheetFrame.bodyToButton;
 
   @override
   Widget build(BuildContext context) {
@@ -189,7 +197,7 @@ class _TalkImportSheetState extends ConsumerState<TalkImportSheet> {
 
     return ElumSheetFrame(
       title: l10n.talkImportSheetTitle,
-      description: l10n.talkImportSheetHint,
+      description: widget.isAlreadyImported ? l10n.talkImportAgainHint : l10n.talkImportSheetHint,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

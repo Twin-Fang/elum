@@ -6,7 +6,6 @@ admin AdminCreditQueryService -> credit.AiCreditAccountRepository
 admin AdminCreditQueryService -> credit.AiCreditGrantRepository
 admin AdminCreditQueryService -> credit.AiCreditJobRepository
 admin AdminCreditQueryService -> credit.AiCreditLedgerRepository
-admin AdminCreditQueryService -> license.SubscriptionRepository
 admin AdminCreditQueryService -> member.MemberRepository
 admin AdminCreditQueryService -> member.ProfileGuardianRepository
 admin AdminCreditService -> credit.AiCreditAccountRepository
@@ -45,7 +44,6 @@ member WithdrawnMemberService -> adreward.AdRewardSessionRepository
 member WithdrawnMemberService -> ai.AiCallLogRepository
 member WithdrawnMemberService -> auth.AuthIdentityRepository
 member WithdrawnMemberService -> auth.RefreshTokenRepository
-member WithdrawnMemberService -> credit.AiCreditAccountRepository
 member WithdrawnMemberService -> license.SubscriptionRepository
 member WithdrawnMemberService -> link.DeviceLinkRepository
 routine AiDailyBudgetGuard -> ai.AiCallLogRepository
@@ -62,5 +60,4 @@ admin AdminCreditPolicyService -> credit.AiCreditAccountRepository
 admin AdminCreditPolicyService -> credit.AiCreditGrantRepository
 admin AdminCreditPolicyService -> credit.AiCreditJobRepository
 admin AdminCreditPolicyService -> credit.AiCreditLedgerRepository
-admin AdminCreditPolicyService -> license.SubscriptionRepository
 routine RoutineStepEditService -> member.ProfileRepository

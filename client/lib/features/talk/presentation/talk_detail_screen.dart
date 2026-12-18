@@ -8,10 +8,12 @@ import '../../../core/network/app_failure.dart';
 import '../../../core/network/server_error_code.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_error_code_text.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_state_body.dart';
-import '../../../core/widgets/elum_text_link.dart';
+import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
 import '../../../core/widgets/scroll_near_end.dart';
 import '../application/talk_comment_controller.dart';
@@ -22,11 +24,13 @@ import 'talk_detail_actions.dart';
 import 'widgets/talk_comment_input.dart';
 import 'widgets/talk_comment_list.dart';
 import 'widgets/talk_detail_body.dart';
+import 'widgets/talk_detail_parts.dart';
 import 'widgets/talk_empty_line.dart';
 import 'widgets/talk_import_sheet.dart';
 import 'widgets/talk_top_bar.dart';
 
-/// 이야기 글 상세: 머리(뒤로 · 제목 · 신고 또는 ⋯ · 공유) > 본문(카드 · 가져오기) + 댓글 스크롤 > 하단 고정 댓글 입력
+/// 이야기 글 상세: 머리(뒤로 · 제목 · 신고 또는 ⋯ · 공유) > 본문(카드) + 댓글(입력줄 포함) 스크롤 > 하단 고정 `일과로 가져오기`
+/// 가져오기는 이 화면의 핵심 동작이라 스크롤 없이 보이게 고정 (#1301). 키보드가 올라오면 댓글 쓰는 중이라 숨긴다
 /// 상태: 받는 중 / 내려간 글(404) / 실패(다시 하기 + 에러 코드) / 본문
 class TalkDetailScreen extends ConsumerStatefulWidget {
   const TalkDetailScreen({super.key, required this.postId});
@@ -39,7 +43,6 @@ class TalkDetailScreen extends ConsumerStatefulWidget {
 
 class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
   final _scrollController = ScrollController();
-
 
   /// 도움돼요 칩 > 구분 띠 16 · 띠 높이 7 · 띠 > 댓글 머리 16 (시안 1813:7718 · 1783:7172 실측, 칩·머리 줄 높이 1.0)
   static const _bodyToDivider = 16.0;
@@ -95,12 +98,34 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
         .refresh();
   }
 
-  /// 머리 ⋯·신고: 남의 글은 늘, 내 글은 공개 글만 (내 링크 글은 일과관리에서 끈다)
+  /// 댓글 보내기 > 보냈으면 새 댓글(목록 맨 끝)이 보이게 끝까지 내려간다 (입력줄이 목록 위라 그냥 두면 화면 밖에 붙음)
+  Future<bool> _sendCommentAndReveal(String body) async {
+    final isSent = await _actions.sendComment(body);
+    if (isSent) WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToEnd());
+    return isSent;
+  }
+
+  /// 스크롤 끝으로 (동작 줄이기면 바로 이동, 스크롤이 없으면 무시)
+  void _scrollToEnd() {
+    if (!mounted || !_scrollController.hasClients) return;
+    final end = _scrollController.position.maxScrollExtent;
+    if (AppMotion.isReducedMotionOf(context)) {
+      _scrollController.jumpTo(end);
+      return;
+    }
+    _scrollController.animateTo(end, duration: AppMotion.normal, curve: AppMotion.decelerate);
+  }
+
+  /// 머리 ⋯: 남의 글은 늘, 내 글은 공개 글만 (내 링크 글은 일과관리에서 끈다)
   bool _isMoreVisible(TalkPostDetail? post) =>
       post != null && (!post.isMine || !post.isLinkOnly);
 
   /// 공유 아이콘: 공개 글은 늘, 링크 글은 보낸 사람만 (받은 사람이 다시 퍼뜨리지 않게)
   bool _isShareVisible(TalkPostDetail post) => !post.isLinkOnly || post.isMine;
+
+  /// 키보드가 올라와 있는가 (댓글 쓰는 중이면 하단 가져오기 버튼을 내려 입력칸 자리를 비운다)
+  bool _isKeyboardVisible(BuildContext context) =>
+      MediaQuery.viewInsetsOf(context).bottom > 0;
 
   /// 글이 내려갔는가 (없는 글·내가 내린 글·꺼진 링크)
   bool _isPostGone(Object error) =>
@@ -125,8 +150,7 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
                   : context.l10n.talkTitle,
               onBackPressed: context.popOrHome,
               isMoreVisible: _isMoreVisible(post),
-              // 남의 글은 신고 깃발(신고 · 숨기기), 내 글은 ⋯(고치기 · 내리기)
-              shouldShowReportIcon: post != null && !post.isMine,
+              // 남의 글은 신고 · 숨기기, 내 글은 고치기 · 내리기
               onMorePressed: post == null
                   ? null
                   : () => _actions.openPostMenu(post),
@@ -157,9 +181,16 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
                 _ => const ElumStateBody.loading(),
               },
             ),
-            // 링크 글은 댓글이 없다
-            if (post != null && !post.isLinkOnly)
-              TalkCommentInput(onSubmit: _actions.sendComment),
+            if (post != null && !_isKeyboardVisible(context))
+              _ImportBar(
+                isImported: post.isImportedByMe,
+                onPressed: () => showTalkImportSheet(
+                  context,
+                  ref,
+                  post.toSummary(),
+                  isAlreadyImported: post.isImportedByMe,
+                ),
+              ),
           ],
         ),
       ),
@@ -183,8 +214,6 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
             TalkDetailBody(
               post: post,
               onHelpfulPressed: _actions.toggleHelpful,
-              onImportPressed: () =>
-                  showTalkImportSheet(context, ref, post.toSummary()),
             ),
             // 링크 글은 도움돼요·댓글이 없어 본문에서 끝난다
             if (!post.isLinkOnly) ..._commentSection(post),
@@ -207,6 +236,7 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
       TalkCommentList(
         commentCount: post.commentCount,
         comments: comments,
+        inputField: TalkCommentInput(onSubmit: _sendCommentAndReveal),
         onCommentMenuRequested: _actions.openCommentMenu,
         onRetryPressed: () =>
             ref.invalidate(talkCommentControllerProvider(widget.postId)),
@@ -215,6 +245,43 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
             .retryLoadMore,
       ),
     ];
+  }
+}
+
+/// 하단 고정 `일과로 가져오기`: 바탕색 띠 + 위 경계선 + 버튼 (좌우 16 · 위아래 12)
+class _ImportBar extends StatelessWidget {
+  const _ImportBar({required this.isImported, required this.onPressed});
+
+  final bool isImported;
+  final VoidCallback onPressed;
+
+  static const _sideInset = 16.0;
+  static const _verticalInset = 12.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.background,
+        border: Border(
+          top: BorderSide(
+            color: colors.talkCardBorder,
+            width: context.space.borderWidth,
+          ),
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: _sideInset.w,
+          vertical: _verticalInset.h,
+        ),
+        child: TalkDetailImportButton(
+          isImported: isImported,
+          onPressed: onPressed,
+        ),
+      ),
+    );
   }
 }
 
@@ -249,21 +316,14 @@ class _GoneBody extends StatelessWidget {
           TalkEmptyLine(title: l10n.talkPostGoneTitle),
           SizedBox(height: _lineToLink.h),
           Center(
-            child: ElumTextLink(
+            child: ElumSecondaryButton(
               label: l10n.talkPostGoneBack,
               onTap: onBackPressed,
+              isCompact: true,
             ),
           ),
           SizedBox(height: _lineToLink.h),
-          Center(
-            child: Text(
-              errorCode,
-              // 에러 화면 코드 줄과 같은 결
-              style: context.typo.promptBody.copyWith(
-                color: context.colors.promptMuted,
-              ),
-            ),
-          ),
+          ElumErrorCodeText(errorCode),
         ],
       ),
     );
