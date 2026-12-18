@@ -77,6 +77,15 @@ public final class SecurityPaths {
    * 인증은 컨트롤러가 X-Control-Token 을 환경 변수 토큰과 상수 시간 비교로 확인한다. 점검 중에도 연다.
    */
   public static final String CONTROL_ATTENTION = "/control/attention";
+  /**
+   * 서버 성능 지표 (#1222). 같은 NAS 의 Prometheus 만 수집기 전용 토큰으로 부름
+   *
+   * <p>공개 도메인과 같은 포트라 체인 밖에 두면 누구나 읽음. 지표 경로 하나만 열고 나머지 actuator 는 전부 막음
+   */
+  public static final String ACTUATOR_MATCHER = "/actuator/**";
+  public static final String ACTUATOR_PROMETHEUS = "/actuator/prometheus";
+  // 서블릿 필터의 경로 앞부분 비교용 (요청 로그 숨김·5xx 급증 집계 제외)
+  public static final String ACTUATOR_PATH_PREFIX = "/actuator/";
 
   private SecurityPaths() {
   }
