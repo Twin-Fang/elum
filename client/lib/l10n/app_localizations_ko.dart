@@ -5495,9 +5495,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homeNextStepMakeBody => '적으면 행동 카드가 돼요';
 
   @override
-  String get homeNextStepMakeAction => '일과 만들기';
-
-  @override
   String get homeNextStepSendTitle => '만들던 일과가 있어요';
 
   @override
@@ -5885,9 +5882,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guardianHomeDetailNoRoutine => '일과를 보내면 여기에서 카드를 볼 수 있어요';
-
-  @override
-  String get guardianHomeDetailEmptyTitle => '일과를 누르면 여기에서 카드를 볼 수 있어요';
 
   @override
   String cardReviewSaveWithSchedule(String summary) {
