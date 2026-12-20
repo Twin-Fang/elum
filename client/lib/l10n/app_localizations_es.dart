@@ -5880,9 +5880,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeNextStepMakeBody => 'Lo que escribas se vuelve tarjetas';
 
   @override
-  String get homeNextStepMakeAction => 'Crear rutina';
-
-  @override
   String get homeNextStepSendTitle => 'Tienes una rutina a medias';
 
   @override
@@ -6297,10 +6294,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get guardianHomeDetailNoRoutine =>
       'Envía una rutina para ver aquí sus tarjetas';
-
-  @override
-  String get guardianHomeDetailEmptyTitle =>
-      'Toca una rutina para ver aquí sus tarjetas';
 
   @override
   String cardReviewSaveWithSchedule(String summary) {

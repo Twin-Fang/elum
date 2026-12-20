@@ -5476,9 +5476,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homeNextStepMakeBody => '書くと行動カードになります';
 
   @override
-  String get homeNextStepMakeAction => '日課を作る';
-
-  @override
   String get homeNextStepSendTitle => '作りかけの日課があります';
 
   @override
@@ -5864,9 +5861,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guardianHomeDetailNoRoutine => '日課を送るとここでカードを見られます';
-
-  @override
-  String get guardianHomeDetailEmptyTitle => '日課をタップするとここにカードが表示されます';
 
   @override
   String cardReviewSaveWithSchedule(String summary) {

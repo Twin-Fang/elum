@@ -5454,9 +5454,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeNextStepMakeBody => '写下来就变成行动卡片';
 
   @override
-  String get homeNextStepMakeAction => '制作日常';
-
-  @override
   String get homeNextStepSendTitle => '有还没做完的日常';
 
   @override
@@ -5840,9 +5837,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guardianHomeDetailNoRoutine => '发送日程后，即可在这里查看卡片';
-
-  @override
-  String get guardianHomeDetailEmptyTitle => '点击日程即可在这里查看卡片';
 
   @override
   String cardReviewSaveWithSchedule(String summary) {
