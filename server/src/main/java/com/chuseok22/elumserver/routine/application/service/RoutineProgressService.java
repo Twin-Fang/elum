@@ -16,7 +16,6 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -46,11 +45,8 @@ public class RoutineProgressService {
     }
 
     List<RoutineStep> steps = routine.getSteps();
+    // 모르는 카드 id 는 무시: 보호자가 지운 카드의 체크가 섞여 404 를 주면 앱이 그 일과의 미전송 체크를 모두 버림 (#1692)
     Set<String> target = new HashSet<>(completedStepIds);
-    Set<String> known = steps.stream().map(RoutineStep::getId).collect(Collectors.toSet());
-    if (!known.containsAll(target)) {
-      throw new CustomException(ErrorCode.ROUTINE_STEP_NOT_FOUND);
-    }
 
     LocalDateTime now = LocalDateTime.now();
     int before = RoutineRules.countCompleted(steps);

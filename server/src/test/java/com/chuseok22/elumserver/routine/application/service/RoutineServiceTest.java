@@ -179,6 +179,7 @@ class RoutineServiceTest {
   void contentLocaleDefaultsToKo() {
     // 헤더가 없는 옛 앱: 요청 언어 KO -> 일과 언어 KO (다국어 #526)
     lenient().when(enabledLocales.resolveContentLocale(any())).thenReturn(AppLocale.KO);
+    lenient().when(routineRequestCooldownGuard.tryRecordQuestion(anyString())).thenReturn(true);
   }
 
   @Test
@@ -836,14 +837,14 @@ class RoutineServiceTest {
   }
 
   @Test
-  @DisplayName("syncProgress: 이 일과에 없는 단계 id가 섞이면 ROUTINE_STEP_NOT_FOUND를 던진다")
-  void syncProgress_unknownStepId_throws() {
-    Routine routine = confirmedRoutine(profileWithStars(0), 1);
+  @DisplayName("syncProgress: 이 일과에 없는(지운) 카드 id 는 무시하고 남은 카드의 체크를 저장한다 (#1692)")
+  void syncProgress_unknownStepId_isIgnored() {
+    Routine routine = confirmedRoutine(profileWithStars(0), 2);
     when(routineRepository.findById("routine-1")).thenReturn(Optional.of(routine));
 
-    assertThatThrownBy(() -> routineProgressService.syncProgress(GUARDIAN, "routine-1", List.of("step-1", "ghost")))
-      .isInstanceOf(CustomException.class)
-      .satisfies(e -> assertThat(((CustomException) e).getErrorCode()).isEqualTo(ErrorCode.ROUTINE_STEP_NOT_FOUND));
+    routineProgressService.syncProgress(GUARDIAN, "routine-1", List.of("deleted-step", "step-1"));
+
+    assertThat(routine.getSteps()).extracting(RoutineStep::getCompleted).containsExactly(true, false);
   }
 
   // --- 순서 바꾸기 (이슈 #258) ---

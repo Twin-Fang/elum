@@ -86,6 +86,11 @@ public class RoutineCreateService {
     if (!needsQuestion) {
       return new RoutineQuestionResponse(false, List.of());
     }
+    // AI 를 부르기 전 거절: 하루 횟수 상한은 질문만 생략, 서비스 하루 예산은 일과 생성과 같은 오류
+    if (!routineRequestCooldownGuard.tryRecordQuestion(caller.memberId())) {
+      return new RoutineQuestionResponse(false, List.of());
+    }
+    aiDailyBudgetGuard.guard();
 
     // AI 호출 로그에 요청 회원을 연결한다. finally에서 반드시 비워 스레드 재사용 시
     // 다른 회원에게 새어 들어가지 않게 한다.

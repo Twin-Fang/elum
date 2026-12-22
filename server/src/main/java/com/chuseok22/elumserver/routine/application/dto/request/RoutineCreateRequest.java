@@ -26,7 +26,8 @@ public record RoutineCreateRequest(
   LocalDateTime scheduledAt,
 
   @Schema(description = "POST /api/routines/questions 질문에 대한 답변(선택지+직접입력 통합). 질문 단계를 거치지 않았으면 생략 가능", example = "[\"우산\", \"우비\", \"여벌 양말\"]")
-  List<String> answers,
+  @Size(max = 50, message = "답변은 50개를 넘을 수 없어요.")
+  List<@Size(max = 100, message = "답변 하나는 100자를 넘을 수 없어요.") String> answers,
 
   @Schema(description = "보호자가 정한 보상(강화물). 선택 항목이라 생략 가능하다", example = "젤리 먹기")
   @Size(max = 100, message = "보상은 100자를 넘을 수 없어요.")

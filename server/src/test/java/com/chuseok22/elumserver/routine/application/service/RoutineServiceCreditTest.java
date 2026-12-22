@@ -106,6 +106,7 @@ class RoutineServiceCreditTest {
   @BeforeEach
   void contentLocaleDefaultsToKo() {
     lenient().when(enabledLocales.resolveContentLocale(any())).thenReturn(AppLocale.KO);
+    lenient().when(routineRequestCooldownGuard.tryRecordQuestion(any())).thenReturn(true);
   }
 
   @AfterEach
