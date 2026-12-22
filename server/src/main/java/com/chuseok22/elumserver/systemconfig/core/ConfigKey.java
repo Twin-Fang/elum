@@ -907,6 +907,14 @@ public enum ConfigKey {
     ConfigValueType.BOOLEAN, List.of(), "true"
   ),
 
+  // 예약 AI 작업(월요일 정리 글, 놓친 일과 학습)의 대상 기준 (#1707)
+  AI_ACTIVE_GUARDIAN_DAYS(
+    ConfigGroup.WEEKLY_REPORT, "예약 AI 작업 대상 (최근 접속 일수)",
+    "이 일수 안에 보호자 휴대폰으로 들어온 보호자가 있는 이룸이만 예약 작업에서 AI 를 부른다. "
+      + "그 밖은 리포트를 열 때 만든다",
+    ConfigValueType.INTEGER, List.of(), "14", 1, 365
+  ),
+
   // --- 관제소 연동 (#1229) ---
   //
   // 끄면 GET /control/attention 이 404 (관제소는 "연동 꺼짐"으로 표시). 기본 꺼짐이라 배포만으로는 내보내지 않는다.

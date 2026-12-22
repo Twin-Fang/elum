@@ -54,6 +54,9 @@ public class Member extends BaseEntity {
   // 인증 요청마다 60초 스로틀로 갱신된다(MemberAccessGuard) — 활성 회원 판단 기준.
   private LocalDateTime lastActivityAt;
 
+  // 보호자 토큰 요청만 갱신 (이룸이 휴대폰 제외). 예약 AI 작업의 대상 판단용
+  private LocalDateTime lastGuardianActivityAt;
+
   @Column(nullable = false, columnDefinition = "integer not null default 0")
   private Integer loginCount = 0;
 

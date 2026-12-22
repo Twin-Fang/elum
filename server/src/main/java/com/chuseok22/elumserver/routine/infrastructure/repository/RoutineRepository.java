@@ -245,11 +245,14 @@ public interface RoutineRepository extends JpaRepository<Routine, String> {
     select r.id from Routine r
     where r.aiDraftCards is not null and r.memoryReflectedAt is null and r.status in :statuses
       and r.updatedAt < :settledBefore and r.updatedAt > :recentAfter
+      and exists (select 1 from ProfileGuardian g
+        where g.profile = r.profile and g.member.lastGuardianActivityAt >= :activeAfter)
     order by r.updatedAt asc
     """)
   List<String> findIdsMissedByMemoryExtraction(
     @Param("statuses") Collection<RoutineStatus> statuses, @Param("settledBefore") LocalDateTime settledBefore,
-    @Param("recentAfter") LocalDateTime recentAfter, Pageable pageable);
+    @Param("recentAfter") LocalDateTime recentAfter,
+    @Param("activeAfter") LocalDateTime activeAfter, Pageable pageable);
 
   /// 수정 찾기 선점: 아직 반영 표시가 없을 때만 표시 (한 일과를 한 번만 처리). 바뀐 행 수 1 이면 선점 성공
   @Modifying

@@ -14,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -224,6 +225,18 @@ public interface MemberRepository extends JpaRepository<Member, String> {
 
     LocalDateTime getLastActivityAt();
   }
+
+  /// 보호자 활동 기록 (staleBefore 이후 이미 기록됐으면 건너뜀)
+  @Modifying
+  @Query("update Member m set m.lastGuardianActivityAt = :now where m.id = :memberId "
+    + "and (m.lastGuardianActivityAt is null or m.lastGuardianActivityAt < :staleBefore)")
+  void touchGuardianActivity(@Param("memberId") String memberId, @Param("now") LocalDateTime now,
+    @Param("staleBefore") LocalDateTime staleBefore);
+
+  /// 이 회원들 중 activeAfter 이후 보호자로 활동한 회원 id
+  @Query("select m.id from Member m where m.id in :memberIds and m.lastGuardianActivityAt >= :activeAfter")
+  List<String> findIdsWithGuardianActivityAfter(@Param("memberIds") Collection<String> memberIds,
+    @Param("activeAfter") LocalDateTime activeAfter);
 
   /// 알림 효과 (#1409): 이 회원들의 마지막 활동 시각
   @Query("select m.id as id, m.lastActivityAt as lastActivityAt from Member m where m.id in :memberIds")
