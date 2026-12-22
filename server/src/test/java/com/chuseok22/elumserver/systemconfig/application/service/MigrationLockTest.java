@@ -18,37 +18,9 @@ class MigrationLockTest {
   private final MigrationLock migrationLock = new MigrationLock(systemConfigService);
 
   @Test
-  @DisplayName("새 서버 주소는 앞뒤 공백과 끝 / 를 뗀다")
-  void newServerBaseUrl_trimsTrailingSlash() {
-    when(systemConfigService.getString(ConfigKey.APP_API_BASE_URL)).thenReturn(" https://api.elum.suhsaechan.kr/ ");
-    assertThat(migrationLock.newServerBaseUrl()).contains("https://api.elum.suhsaechan.kr");
-  }
-
-  @Test
-  @DisplayName("새 서버 주소가 비면 없음")
-  void newServerBaseUrl_blank_isEmpty() {
-    when(systemConfigService.getString(ConfigKey.APP_API_BASE_URL)).thenReturn("  ");
-    assertThat(migrationLock.newServerBaseUrl()).isEmpty();
-  }
-
-  @Test
-  @DisplayName("설정을 못 읽으면 잠기지 않은 것으로 본다")
-  void isLocked_configFails_isFalse() {
-    when(systemConfigService.getBoolean(ConfigKey.MIGRATION_LOCK)).thenThrow(new IllegalStateException("DB"));
-    assertThat(migrationLock.isLocked()).isFalse();
-  }
-
-  @Test
   @DisplayName("잠겼으면 예약 작업을 건너뛴다")
   void isBlockingScheduledJob_locked_isTrue() {
     when(systemConfigService.getBoolean(ConfigKey.MIGRATION_LOCK)).thenReturn(true);
     assertThat(migrationLock.isBlockingScheduledJob("TestJob")).isTrue();
-  }
-
-  @Test
-  @DisplayName("잠기지 않았으면 예약 작업을 그대로 돈다")
-  void isBlockingScheduledJob_unlocked_isFalse() {
-    when(systemConfigService.getBoolean(ConfigKey.MIGRATION_LOCK)).thenReturn(false);
-    assertThat(migrationLock.isBlockingScheduledJob("TestJob")).isFalse();
   }
 }

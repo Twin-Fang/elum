@@ -1,15 +1,85 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-22T06:27:22Z",
-    "currentVersion": "2.113.3",
+    "lastUpdated": "2026-12-22T10:55:55Z",
+    "currentVersion": "2.114.1",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 370
+    "totalReleases": 373
   },
   "releases": [
+    {
+      "version": "2.114.1",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-22",
+      "pr_number": 1714,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **개선**\n  * 서버에 문제가 생기면(오류 급증, AI 하루 비용 상한, AI 연속 실패, 배포 실패) 관리자 알림이 관제소를 거쳐 도착하도록 고쳤어요\n  * AI 비용과 확인할 일을 관제소에서 바로 볼 수 있어요",
+      "parsed_changes": {
+        "개선": {
+          "title": "개선",
+          "items": [
+            "서버에 문제가 생기면(오류 급증, AI 하루 비용 상한, AI 연속 실패, 배포 실패) 관리자 알림이 관제소를 거쳐 도착하도록 고쳤어요",
+            "AI 비용과 확인할 일을 관제소에서 바로 볼 수 있어요"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
+    {
+      "version": "2.114.0",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-22",
+      "pr_number": 1712,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **새 기능**\n  * 주간 리포트 첫 화면에서 이번 주 이야기, 끝낸 일과 수, 요일별 고리를 한눈에 볼 수 있어요\n  * 내보낸 한 장에서 이번 주 이야기가 숫자보다 먼저 보여요\n\n* **버그 수정**\n  * 여러 언어와 큰 글자에서 화면 제목이 잘리거나 그림 방식 버튼이 넘치던 문제를 고쳤어요\n  * 주간 리포트를 볼 수 없을 때도 다음에 할 일을 누를 수 있어요",
+      "parsed_changes": {
+        "새_기능": {
+          "title": "새 기능",
+          "items": [
+            "주간 리포트 첫 화면에서 이번 주 이야기, 끝낸 일과 수, 요일별 고리를 한눈에 볼 수 있어요",
+            "내보낸 한 장에서 이번 주 이야기가 숫자보다 먼저 보여요"
+          ]
+        },
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "여러 언어와 큰 글자에서 화면 제목이 잘리거나 그림 방식 버튼이 넘치던 문제를 고쳤어요",
+            "주간 리포트를 볼 수 없을 때도 다음에 할 일을 누를 수 있어요"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
+    {
+      "version": "2.113.4",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-22",
+      "pr_number": 1702,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **버그 수정**\n  * 비밀암호를 잊었을 때 보호자 본인인지 확인한 뒤에만 새 암호를 만들 수 있게 했어요\n  * 암호 찾기에서 다른 계정으로 로그인하면 암호를 지우지 않아요",
+      "parsed_changes": {
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "비밀암호를 잊었을 때 보호자 본인인지 확인한 뒤에만 새 암호를 만들 수 있게 했어요",
+            "암호 찾기에서 다른 계정으로 로그인하면 암호를 지우지 않아요"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "2.113.3",
       "project_type": "flutter",

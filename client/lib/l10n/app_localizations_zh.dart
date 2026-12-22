@@ -269,6 +269,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get loginOfflineFallback => '连上网络后请再试一次';
 
   @override
+  String get pinRecoveryDeviceCheckReason => '要设置新密码，请先验证本机锁屏';
+
+  @override
+  String get pinRecoveryOtherAccountTitle => '这是另一个账号';
+
+  @override
+  String get pinRecoveryOtherAccountMessage => '请用之前使用的账号登录';
+
+  @override
   String get loginFailedTitle => '没能登录';
 
   @override
@@ -4159,19 +4168,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReportRecordSection => '一周记录';
 
   @override
-  String get weeklyReportDonutLabel => '完成率';
-
-  @override
-  String weeklyReportDonutSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$sent个日程中完成了$completed个',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4180,9 +4176,6 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get weeklyReportDaysSection => '按星期记录';
 
   @override
   String weeklyReportDayBarSemantics(String weekday, int sent, int completed) {

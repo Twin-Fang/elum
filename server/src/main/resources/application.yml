@@ -71,10 +71,9 @@ talk:
     android-cert-sha256: ${ELUM_TALK_SHARE_ANDROID_CERT_SHA256:CC:2D:6F:FB:B0:8B:34:8C:2E:A7:51:28:D7:E1:32:A9:CD:D3:B4:11:D9:45:C9:B4:58:88:C7:B1:41:72:FF:49,F7:A8:97:83:78:9C:AC:83:58:A3:65:7A:89:88:7C:7E:8B:71:E9:09:9C:CF:7D:1A:BA:3A:0D:26:D6:BF:BE:44}
 
 elum:
-  # 장애 알림 Discord 웹훅 (#648). 주소가 비면 알림만 꺼지고 서버는 그대로 뜬다 (경고 로그 1회)
+  # 장애 알림 (#648): 관제소 이벤트 입구로 보냄 (#1630). 토큰이 비면 알림만 꺼지고 서버는 그대로 뜸
   incident-alert:
-    # 배포 워크플로가 Secret DISCORD_INCIDENT_WEBHOOK_URL 을 이 환경변수로 넘긴다
-    discord-webhook-url: ${ELUM_INCIDENT_ALERT_DISCORD_WEBHOOK_URL:}
+    event-url: ${elum.control-tower.push.base-url}/events
     # 알림 속 관리자 화면 링크 기준 주소 (뒤에 /admin/dashboard)
     admin-base-url: ${ELUM_INCIDENT_ALERT_ADMIN_BASE_URL:${talk.admin-base-url}}
     # 5xx 급증: 창(초) 안에 기준 건수 이상이면 1회 (503 의도한 멈춤은 제외)
@@ -86,6 +85,10 @@ elum:
     ai-consecutive-failure-threshold: ${ELUM_INCIDENT_ALERT_AI_CONSECUTIVE_FAILURE_THRESHOLD:5}
   # 관제소 확인할 일 수집 GET /control/attention (#1229). 켜기/끄기는 관리자 시스템 설정 CONTROL_TOWER_ATTENTION_ENABLED
   control-tower:
+    push:
+      base-url: ${ELUM_CONTROL_TOWER_BASE_URL:https://ai.suhsaechan.kr/api/flask/control}
+      # 관제소 elum 이벤트 토큰 (배포 Secret CONTROL_TOWER_EVENT_TOKEN)
+      token: ${ELUM_CONTROL_TOWER_EVENT_TOKEN:}
     attention:
       # 관제소 CONTROL_PULL_TOKEN_ELUM__<SOURCE> 와 같은 값. 비면 모든 수집 요청 401
       token: ${CONTROL_TOWER_ATTENTION_TOKEN:}

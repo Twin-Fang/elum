@@ -37,7 +37,7 @@ class WeeklyReportInsightCards extends ConsumerWidget {
           accent: colors.weeklyReportInsightGoodAccent,
           iconAsset: AppAssets.iconThumbsUp,
           title: l10n.weeklyReportInsightHighlightTitle,
-          line: _highlightLine(context, highlight),
+          line: weeklyReportHighlightLine(context, highlight),
           hint: l10n.weeklyReportInsightHighlightHint(elumiName),
         ),
       if (stuck != null)
@@ -115,23 +115,6 @@ class WeeklyReportInsightCards extends ConsumerWidget {
     );
   }
 
-  /// 잘한 것 종류 > 문장 (조사는 일과 이름 끝 글자로)
-  String _highlightLine(BuildContext context, WeeklyReportHighlight highlight) {
-    final l10n = context.l10n;
-    return switch (highlight.kind) {
-      WeeklyReportHighlightKind.firstTimeCompleted => l10n.weeklyReportInsightHighlightFirst(
-        highlight.routineTitle,
-        batchimOf(highlight.routineTitle),
-      ),
-      WeeklyReportHighlightKind.everyTimeCompleted => l10n.weeklyReportInsightHighlightEvery(
-        highlight.routineTitle,
-        batchimOf(highlight.routineTitle),
-        highlight.completedCount,
-      ),
-      WeeklyReportHighlightKind.longestStreak => l10n.weeklyReportInsightHighlightStreak(highlight.streakDays),
-    };
-  }
-
   /// 늘면 `늘었어요` · 줄면 `됐어요` · 같으면 `같이`
   String _trendLine(BuildContext context, WeeklyReportTrend trend) {
     final l10n = context.l10n;
@@ -141,4 +124,21 @@ class WeeklyReportInsightCards extends ConsumerWidget {
     if (after < before) return l10n.weeklyReportInsightTrendDown(before, after);
     return l10n.weeklyReportInsightTrendSame(after);
   }
+}
+
+/// 잘한 것 종류 > 문장 (조사는 일과 이름 끝 글자로). 첫 화면 이야기와 돌아보기 카드 공용
+String weeklyReportHighlightLine(BuildContext context, WeeklyReportHighlight highlight) {
+  final l10n = context.l10n;
+  return switch (highlight.kind) {
+    WeeklyReportHighlightKind.firstTimeCompleted => l10n.weeklyReportInsightHighlightFirst(
+      highlight.routineTitle,
+      batchimOf(highlight.routineTitle),
+    ),
+    WeeklyReportHighlightKind.everyTimeCompleted => l10n.weeklyReportInsightHighlightEvery(
+      highlight.routineTitle,
+      batchimOf(highlight.routineTitle),
+      highlight.completedCount,
+    ),
+    WeeklyReportHighlightKind.longestStreak => l10n.weeklyReportInsightHighlightStreak(highlight.streakDays),
+  };
 }

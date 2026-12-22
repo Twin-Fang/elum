@@ -272,6 +272,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get loginOfflineFallback => '연결한 뒤 다시 해 주세요';
 
   @override
+  String get pinRecoveryDeviceCheckReason => '비밀암호를 새로 만들려면 이 휴대폰 잠금을 확인해요';
+
+  @override
+  String get pinRecoveryOtherAccountTitle => '다른 계정이에요';
+
+  @override
+  String get pinRecoveryOtherAccountMessage => '쓰던 계정으로 로그인해 주세요';
+
+  @override
   String get loginFailedTitle => '로그인하지 못했어요';
 
   @override
@@ -4193,19 +4202,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyReportRecordSection => '한 주 기록';
 
   @override
-  String get weeklyReportDonutLabel => '완료율';
-
-  @override
-  String weeklyReportDonutSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$sent개 중 $completed개 끝냈어요',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4214,9 +4210,6 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get weeklyReportDaysSection => '요일별 기록';
 
   @override
   String weeklyReportDayBarSemantics(String weekday, int sent, int completed) {

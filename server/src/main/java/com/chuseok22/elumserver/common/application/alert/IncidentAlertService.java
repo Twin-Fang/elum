@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
 
 /**
  * 장애 알림 발송 진입점: 켜짐 확인 > 쿨다운 확인 > 문구 조립 > 전용 스레드에서 발송 (#648)
- * 어떤 실패도 호출자(본 요청)로 넘기지 않음, 웹훅 주소가 없으면 기동 시 경고 1회 후 아무것도 안 함
+ * 어떤 실패도 호출자(본 요청)로 넘기지 않음, 관제소 토큰이 없으면 기동 시 경고 1회 후 아무것도 안 함
  */
 @Slf4j
 @Service
@@ -57,7 +57,7 @@ public class IncidentAlertService {
     IncidentAlertProperties properties, IncidentAlertSender sender, Executor sendExecutor,
     InstanceInfo instanceInfo, Clock clock
   ) {
-    this.isEnabled = isWebhookUsable(properties);
+    this.isEnabled = isDeliveryUsable(properties, sender);
     this.sender = sender;
     this.sendExecutor = sendExecutor;
     this.configuredCooldown = properties.cooldown();
@@ -105,14 +105,14 @@ public class IncidentAlertService {
     }
   }
 
-  // 켜짐 조건 2개: 주소 있음, https (꺼짐 사유는 기동 시 1회만 경고, 주소 값은 남기지 않음)
-  private static boolean isWebhookUsable(IncidentAlertProperties properties) {
-    if (!properties.hasDiscordWebhookUrl()) {
-      log.warn("[incident alert] disabled : discord webhook url is empty (elum.incident-alert.discord-webhook-url)");
+  // 켜짐 조건 3개: 이벤트 주소 있음, https, 발송 설정(토큰) 있음 (꺼짐 사유는 기동 시 1회만 경고, 값은 남기지 않음)
+  private static boolean isDeliveryUsable(IncidentAlertProperties properties, IncidentAlertSender sender) {
+    if (!properties.hasEventUrl() || !properties.isEventUrlHttps()) {
+      log.warn("[incident alert] disabled : control tower event url must be https (elum.incident-alert.event-url)");
       return false;
     }
-    if (!properties.isDiscordWebhookUrlHttps()) {
-      log.warn("[incident alert] disabled : discord webhook url must start with https://");
+    if (!sender.isConfigured()) {
+      log.warn("[incident alert] disabled : control tower token is empty (elum.control-tower.push.token)");
       return false;
     }
     return true;

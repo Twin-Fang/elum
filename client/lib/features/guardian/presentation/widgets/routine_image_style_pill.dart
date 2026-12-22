@@ -98,7 +98,10 @@ class _RoutineImageStylePillState extends ConsumerState<RoutineImageStylePill> {
               color: colors.glassChip,
               borderRadius: BorderRadius.circular(context.space.pillRadius.r),
             ),
-            child: Row(
+            // 긴 번역·큰 글자: 알약 전체를 폭에 맞춰 줄임 (넘침 방지)
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
@@ -142,6 +145,7 @@ class _RoutineImageStylePillState extends ConsumerState<RoutineImageStylePill> {
                   ),
                 ).rotatedRight(),
               ],
+              ),
             ),
           ),
         ),

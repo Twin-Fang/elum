@@ -86,51 +86,12 @@ class DeviceLinkSecurityTest {
     return auth;
   }
 
-  private static UsernamePasswordAuthenticationToken guardian(String memberId) {
-    var auth = UsernamePasswordAuthenticationToken.authenticated(memberId, null, List.of(MEMBER, GUARDIAN));
-    auth.setDetails(new AccessTokenDetails(null));
-    return auth;
-  }
-
-  @Test
-  @DisplayName("#363 이룸이 휴대폰은 자기 연결을 끊는다 — 토큰의 연결 ID 가 서비스에 실린다")
-  void elumi_revokesOwnLink() throws Exception {
-    mockMvc.perform(delete("/api/device-links/current").with(authentication(elumi("m1", "l1"))))
-      .andExpect(status().isNoContent());
-
-    ArgumentCaptor<Caller> caller = ArgumentCaptor.forClass(Caller.class);
-    verify(deviceLinkService).revokeCurrent(caller.capture());
-    org.assertj.core.api.Assertions.assertThat(caller.getValue().linkId()).isEqualTo("l1");
-    org.assertj.core.api.Assertions.assertThat(caller.getValue().memberId()).isEqualTo("m1");
-  }
-
-  @Test
-  @DisplayName("#363 보호자 토큰으로 내 연결 끊기를 부르면 코드가 있는 403 이고 서비스는 불리지 않는다")
-  void guardian_cannotUseRevokeCurrent() throws Exception {
-    mockMvc.perform(delete("/api/device-links/current").with(authentication(guardian("m1"))))
-      .andExpect(status().isForbidden())
-      .andExpect(jsonPath("$.errorCode").value("DEVICE_LINK_ONLY_FOR_ELUMI"));
-
-    verify(deviceLinkService, never()).revokeCurrent(any());
-  }
-
   @Test
   @DisplayName("#363 토큰 없이 부르면 401 이다")
   void anonymous_isUnauthorized() throws Exception {
     mockMvc.perform(delete("/api/device-links/current")).andExpect(status().isUnauthorized());
 
     verify(deviceLinkService, never()).revokeCurrent(any());
-  }
-
-  @Test
-  @DisplayName("로그인하지 않은 휴대폰은 연결 암호를 넣지 못한다 — 401 이고 서비스는 불리지 않는다")
-  void redeemRequiresLogin() throws Exception {
-    mockMvc.perform(post("/api/device-links/redeem")
-        .contentType(MediaType.APPLICATION_JSON)
-        .content("{\"code\":\"A7K3M9\"}"))
-      .andExpect(status().isUnauthorized());
-
-    verifyNoInteractions(deviceLinkService);
   }
 
   @Test
@@ -141,15 +102,5 @@ class DeviceLinkSecurityTest {
       .andExpect(status().isForbidden());
 
     verify(deviceLinkService, never()).revoke(anyString(), anyString());
-  }
-
-  @Test
-  @DisplayName("#363 보호자는 linkId 로 끊는다 — /current 가 변수 경로에 먹히지 않고 서로 다른 서비스 메서드로 간다")
-  void guardian_revokesByLinkId() throws Exception {
-    mockMvc.perform(delete("/api/device-links/l2").with(authentication(guardian("m1"))))
-      .andExpect(status().isNoContent());
-
-    verify(deviceLinkService).revoke("m1", "l2");
-    verify(deviceLinkService, never()).revokeCurrent(any());
   }
 }

@@ -281,6 +281,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginOfflineFallback => 'Connect, then try again';
 
   @override
+  String get pinRecoveryDeviceCheckReason =>
+      'Unlock this phone to set a new passcode';
+
+  @override
+  String get pinRecoveryOtherAccountTitle => 'That\'s a different account';
+
+  @override
+  String get pinRecoveryOtherAccountMessage =>
+      'Sign in with the account you were using';
+
+  @override
   String get loginFailedTitle => 'Couldn\'t log in';
 
   @override
@@ -4391,19 +4402,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklyReportRecordSection => 'This week\'s record';
 
   @override
-  String get weeklyReportDonutLabel => 'Completion rate';
-
-  @override
-  String weeklyReportDonutSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$completed of $sent done',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4413,9 +4411,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get weeklyReportDaysSection => 'Daily record';
 
   @override
   String weeklyReportDayBarSemantics(String weekday, int sent, int completed) {

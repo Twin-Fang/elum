@@ -36,6 +36,9 @@ enum AuthOutcome {
   /// 같은 이메일이 이미 다른 방법으로 가입돼 있다
   emailConflict,
 
+  /// 암호 찾기에서 쓰던 계정과 다른 계정으로 로그인 (암호·로그인 상태 유지)
+  otherAccount,
+
   /// 인증 실패 — 화면에 에러 코드와 함께 재시도를 안내한다.
   ///
   /// **갈래를 나눠 둔 이유는 제보를 받았을 때 어디서 터졌는지 가리기 위해서다.**
@@ -83,6 +86,11 @@ bool _isOffline(AppFailure f) =>
     f.fault == NetworkFault.offline ||
     f.fault == NetworkFault.timeout ||
     f.fault == NetworkFault.badCertificate;
+
+/// 암호 찾기 로그인의 계정 불일치 신호 (밖으로 나가지 않음)
+class _OtherAccountException implements Exception {
+  const _OtherAccountException();
+}
 
 /// 소셜 로그인 기반 인증.
 ///
@@ -168,7 +176,7 @@ class AuthRepository {
   /// 그 전에 실패·취소하면 로그인 상태와 암호가 그대로 남는다 (#1632)
   Future<AuthResult> signInWith(OAuthProvider provider, {bool isPinRecovery = false}) async {
     _guardianPinSetupAllowed = false;
-    final sdkResult = await _sdk.signIn(provider);
+    final sdkResult = await _sdk.signIn(provider, isReauthRequired: isPinRecovery);
 
     switch (sdkResult) {
       case OAuthSdkCancelled():
@@ -259,6 +267,10 @@ class AuthRepository {
       }
       await _tokens.save(accessToken: access, refreshToken: refresh);
       return AuthResult(outcome);
+    } on _OtherAccountException {
+      await _discardIncompleteSession();
+      await _restorePreviousSession(previousOwner, previousAccess, previousRefresh);
+      return const AuthResult(AuthOutcome.otherAccount);
     } on DioException catch (e) {
       if (exchanged) {
         await _discardIncompleteSession();
@@ -339,6 +351,10 @@ class AuthRepository {
       throw const FormatException('invalid member snapshot');
     }
     final sameAccount = previousOwner == memberId;
+    // 암호 찾기: 쓰던 계정이 아니면 본인 확인 실패 (다른 계정으로 잠금만 지우는 것 차단, #1664)
+    if (isPinRecovery && previousOwner != null && !sameAccount) {
+      throw const _OtherAccountException();
+    }
     final profiles = body['profiles'];
     if (profiles != null && profiles is! List) {
       throw const FormatException('invalid profile list');

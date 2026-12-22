@@ -566,6 +566,24 @@ abstract class AppLocalizations {
   /// **'연결한 뒤 다시 해 주세요'**
   String get loginOfflineFallback;
 
+  /// 암호 찾기: 휴대폰 잠금 확인 창의 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀암호를 새로 만들려면 이 휴대폰 잠금을 확인해요'**
+  String get pinRecoveryDeviceCheckReason;
+
+  /// 암호 찾기: 다른 계정 로그인 알림 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 계정이에요'**
+  String get pinRecoveryOtherAccountTitle;
+
+  /// 같은 알림의 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'쓰던 계정으로 로그인해 주세요'**
+  String get pinRecoveryOtherAccountMessage;
+
   /// 로그인 실패의 제목
   ///
   /// In ko, this message translates to:
@@ -7330,29 +7348,11 @@ abstract class AppLocalizations {
   /// **'한 주 기록'**
   String get weeklyReportRecordSection;
 
-  /// 주간 리포트 맨 위 도넛 옆 작은 제목: 완료율
-  ///
-  /// In ko, this message translates to:
-  /// **'완료율'**
-  String get weeklyReportDonutLabel;
-
-  /// 도넛 옆 한 줄: 보낸 일과 중 끝낸 일과 수
-  ///
-  /// In ko, this message translates to:
-  /// **'{sent, plural, other{{sent}개 중 {completed}개 끝냈어요}}'**
-  String weeklyReportDonutSummary(int sent, int completed);
-
   /// 도넛 낭독 라벨: 완료율 퍼센트와 보낸 일과 중 끝낸 수
   ///
   /// In ko, this message translates to:
   /// **'{sent, plural, other{완료율 {percent}퍼센트, 일과 {sent}개 중 {completed}개를 끝냈어요}}'**
   String weeklyReportDonutSemantics(int percent, int sent, int completed);
-
-  /// 요일별 막대 카드 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'요일별 기록'**
-  String get weeklyReportDaysSection;
 
   /// 요일 막대 낭독 라벨. weekday 는 짧은 요일 이름
   ///

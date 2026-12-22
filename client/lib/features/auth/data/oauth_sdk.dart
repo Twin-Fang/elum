@@ -56,10 +56,11 @@ class OAuthSdk {
     await KakaoSdk.init(nativeAppKey: kakaoKey);
   }
 
-  Future<OAuthSdkOutcome> signIn(OAuthProvider provider) async {
+  /// [isReauthRequired]: 저장된 로그인 대신 계정 비밀번호를 다시 받음. 카카오만 SDK 가 지원 (#1664)
+  Future<OAuthSdkOutcome> signIn(OAuthProvider provider, {bool isReauthRequired = false}) async {
     try {
       return switch (provider) {
-        OAuthProvider.kakao => await _kakao(),
+        OAuthProvider.kakao => await _kakao(isReauthRequired: isReauthRequired),
         OAuthProvider.naver => await _naver(),
         OAuthProvider.google => await _google(),
         OAuthProvider.apple => await _apple(),
@@ -74,9 +75,17 @@ class OAuthSdk {
   ///
   /// 카카오톡이 설치돼 있어도 실패할 수 있다(로그아웃 상태, 구버전 등).
   /// 그때 그냥 실패시키면 사용자는 로그인할 방법이 없으므로 계정 로그인으로 넘긴다.
-  Future<OAuthSdkOutcome> _kakao() async {
+  Future<OAuthSdkOutcome> _kakao({required bool isReauthRequired}) async {
     OAuthToken token;
-    if (await isKakaoTalkInstalled()) {
+    // 재인증: 카카오톡 간편 로그인은 비밀번호를 묻지 않으므로 계정 로그인 + prompt=login
+    if (isReauthRequired) {
+      try {
+        token = await UserApi.instance.loginWithKakaoAccount(prompts: [Prompt.login]);
+      } on PlatformException catch (e) {
+        if (_isKakaoCancel(e)) return const OAuthSdkCancelled();
+        rethrow;
+      }
+    } else if (await isKakaoTalkInstalled()) {
       try {
         token = await UserApi.instance.loginWithKakaoTalk();
       } on PlatformException catch (e) {

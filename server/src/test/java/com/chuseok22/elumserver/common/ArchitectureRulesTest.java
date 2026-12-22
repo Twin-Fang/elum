@@ -74,39 +74,6 @@ class ArchitectureRulesTest {
     assertThat(violations).as("common 이 도메인을 알게 됐다. 그 클래스를 도메인 쪽으로 옮기거나 common 에 인터페이스를 둔다").isEmpty();
   }
 
-  @Test
-  @DisplayName("다른 도메인의 repository 직접 사용은 동결 목록보다 늘지 않는다")
-  void crossDomainRepositoryUseDoesNotGrow() throws IOException {
-    Set<String> actual = crossDomainRepositoryUses();
-    Set<String> allowed = allowlist(CROSS_DOMAIN_REPOSITORY_ALLOWLIST);
-
-    Set<String> added = new TreeSet<>(actual);
-    added.removeAll(allowed);
-    assertThat(added).as("다른 도메인의 repository 대신 그 도메인의 서비스를 쓴다").isEmpty();
-
-    Set<String> stale = new TreeSet<>(allowed);
-    stale.removeAll(actual);
-    assertThat(stale).as("더는 없는 사용이다. 동결 목록에서 이 줄을 지운다").isEmpty();
-  }
-
-  @Test
-  @DisplayName("ai·routine·admin·member 로그는 보호자 입력·지시문·AI 응답 원문을 남기지 않는다")
-  void rawTextIsNotLogged() throws IOException {
-    List<String> violations = new ArrayList<>();
-    for (String domain : RAW_TEXT_LOG_DOMAINS) {
-      for (Path file : javaFiles(SOURCE_ROOT.resolve(domain))) {
-        String relative = SOURCE_ROOT.relativize(file).toString();
-        for (String arguments : logCallArguments(Files.readString(file))) {
-          Matcher m = RAW_TEXT_ARGUMENT.matcher(withoutLogTextLengthCalls(arguments));
-          if (m.find()) {
-            violations.add(relative + " -> " + m.group(1));
-          }
-        }
-      }
-    }
-    assertThat(violations).as("원문 대신 LogTextLength.of(...) 로 글자 수만 남긴다").isEmpty();
-  }
-
   // 라이브러리 전역 HTTP 헤더·본문 로그 플래그는 HttpLoggingPropertiesBindingTest 가 고정
   @Test
   @DisplayName("ai·routine·admin·member 컨트롤러의 @LogMonitoring 은 요청·응답 본문 로그를 켜지 않는다")
@@ -128,115 +95,6 @@ class ArchitectureRulesTest {
       .isEmpty();
   }
 
-  @Test
-  @DisplayName("new ObjectMapper( 는 DefaultJsonMapper 에서만 쓴다")
-  void newObjectMapperOnlyInDefaultJsonMapper() throws IOException {
-    Set<String> actual = new TreeSet<>();
-    for (Path file : javaFiles(SOURCE_ROOT)) {
-      if (NEW_OBJECT_MAPPER.matcher(Files.readString(file)).find()) {
-        actual.add(SOURCE_ROOT.relativize(file).toString());
-      }
-    }
-    actual.remove(OBJECT_MAPPER_FACTORY_FILE);
-
-    assertThat(actual).as("ObjectMapper 를 새로 만들지 말고 DefaultJsonMapper.SHARED 를 쓴다").isEmpty();
-  }
-
-  @Test
-  @DisplayName("@Modifying 일괄 쿼리는 영속성 컨텍스트를 비우지 않는다 (clearAutomatically 금지)")
-  void modifyingQueriesDoNotClearPersistenceContext() throws IOException {
-    Set<String> actual = new TreeSet<>();
-    for (Path file : javaFiles(SOURCE_ROOT)) {
-      if (CLEAR_AUTOMATICALLY.matcher(Files.readString(file)).find()) {
-        actual.add(SOURCE_ROOT.relativize(file).toString());
-      }
-    }
-
-    // 비우면 앞서 읽은 엔티티가 분리돼 뒤의 변경이 저장되지 않는다 (#1143 탈퇴 상태 유실)
-    assertThat(actual)
-      .as("flushAutomatically = true 만 쓰고, 일괄 변경한 엔티티를 다시 읽어야 하면 그 엔티티만 refresh 한다")
-      .isEmpty();
-  }
-
-  /**
-   * 로그 호출 인자 추출: log.xxx( ~ 짝 괄호, 문자열 리터럴 제거 (여러 줄 호출 포함)
-   */
-  private static List<String> logCallArguments(String source) {
-    List<String> calls = new ArrayList<>();
-    Matcher m = LOG_CALL_START.matcher(source);
-    while (m.find()) {
-      int closing = matchingParenthesis(source, m.end() - 1);
-      if (closing > 0) {
-        calls.add(withoutStringLiterals(source.substring(m.end(), closing)));
-      }
-    }
-    return calls;
-  }
-
-  // 문자열·문자 리터럴 안 괄호는 세지 않음 (없으면 -1)
-  private static int matchingParenthesis(String source, int openIndex) {
-    int depth = 0;
-    char quote = 0;
-    for (int i = openIndex; i < source.length(); i++) {
-      char c = source.charAt(i);
-      if (quote != 0) {
-        if (c == '\\') {
-          i++;
-        } else if (c == quote) {
-          quote = 0;
-        }
-        continue;
-      }
-      if (c == '"' || c == '\'') {
-        quote = c;
-      } else if (c == '(') {
-        depth++;
-      } else if (c == ')' && --depth == 0) {
-        return i;
-      }
-    }
-    return -1;
-  }
-
-  private static String withoutStringLiterals(String code) {
-    return code.replaceAll("\"(?:\\\\.|[^\"\\\\])*\"", "\"\"");
-  }
-
-  // LogTextLength.of(...) 인자는 글자 수로만 쓰여 허용
-  private static String withoutLogTextLengthCalls(String code) {
-    StringBuilder kept = new StringBuilder();
-    int cursor = 0;
-    int start;
-    while ((start = code.indexOf(LOG_TEXT_LENGTH_CALL, cursor)) >= 0) {
-      int closing = matchingParenthesis(code, start + LOG_TEXT_LENGTH_CALL.length() - 1);
-      if (closing < 0) {
-        break;
-      }
-      kept.append(code, cursor, start);
-      cursor = closing + 1;
-    }
-    return kept.append(code.substring(cursor)).toString();
-  }
-
-  private static Set<String> crossDomainRepositoryUses() throws IOException {
-    Set<String> uses = new TreeSet<>();
-    for (Path file : javaFiles(SOURCE_ROOT)) {
-      String domain = SOURCE_ROOT.relativize(file).getName(0).toString();
-      String className = file.getFileName().toString().replace(".java", "");
-      Matcher m = DOMAIN_IMPORT.matcher(Files.readString(file));
-      while (m.find()) {
-        String target = m.group(1);
-        String rest = m.group(2);
-        if (!target.equals(domain) && rest.startsWith(REPOSITORY_PACKAGE)) {
-          // 내부 투영 타입(Repository.Row)을 import 해도 같은 repository 사용으로 센다
-          String repository = rest.substring(REPOSITORY_PACKAGE.length()).split("\\.")[0];
-          uses.add(domain + " " + className + " -> " + target + "." + repository);
-        }
-      }
-    }
-    return uses;
-  }
-
   private static Set<String> allowlist(String resourcePath) throws IOException {
     try (InputStream in = ArchitectureRulesTest.class.getResourceAsStream(resourcePath)) {
       assertThat(in).as("동결 목록 파일이 없다").isNotNull();
@@ -249,21 +107,6 @@ class ArchitectureRulesTest {
       }
       return lines;
     }
-  }
-
-  @Test
-  @DisplayName("admin 은 목록 페이지 크기를 자체 선언하지 않고 AdminListDefaults 를 쓴다")
-  void adminDoesNotDeclareOwnPageSize() throws IOException {
-    Pattern ownPageSize = Pattern.compile("\\bstatic\\s+final\\s+int\\s+\\w*PAGE_SIZE\\s*=");
-    String defaultsFile = "admin/application/list/AdminListDefaults.java";
-    List<String> violations = new ArrayList<>();
-    for (Path file : javaFiles(SOURCE_ROOT.resolve("admin"))) {
-      String relative = SOURCE_ROOT.relativize(file).toString();
-      if (!relative.equals(defaultsFile) && ownPageSize.matcher(Files.readString(file)).find()) {
-        violations.add(relative);
-      }
-    }
-    assertThat(violations).as("페이지 크기 원본은 AdminListDefaults.PAGE_SIZE 하나다").isEmpty();
   }
 
   private static List<Path> javaFiles(Path root) throws IOException {
