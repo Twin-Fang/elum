@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.routine.infrastructure.guard.RoutineRequestCooldownGuard;
 import com.chuseok22.elumserver.ai.core.PictogramSet;
 import com.chuseok22.elumserver.ai.application.service.PictogramCatalogs;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -38,13 +39,19 @@ class PictogramPickerTest {
   private AiDailyBudgetGuard budgetGuard;
   private PictogramPicker picker;
 
+  private static RoutineRequestCooldownGuard allowingGuard() {
+    RoutineRequestCooldownGuard guard = mock(RoutineRequestCooldownGuard.class);
+    when(guard.tryRecordPictogram(any())).thenReturn(true);
+    return guard;
+  }
+
   @BeforeEach
   void setUp() {
     router = mock(TextClientRouter.class);
     client = mock(TextGenerationClient.class);
     budgetGuard = mock(AiDailyBudgetGuard.class);
     when(router.current()).thenReturn(client);
-    picker = new PictogramPicker(PictogramCatalogs.mulberryOnly(catalog), router, budgetGuard, Duration.ofMillis(300));
+    picker = new PictogramPicker(PictogramCatalogs.mulberryOnly(catalog), router, budgetGuard, allowingGuard(), Duration.ofMillis(300));
   }
 
   @Test
@@ -133,7 +140,7 @@ class PictogramPickerTest {
   @Test
   @DisplayName("카탈로그를 못 읽은 서버는 AI 를 부르지 않고 null 이다")
   void emptyCatalog_returnsNull() {
-    PictogramPicker emptyPicker = new PictogramPicker(PictogramCatalogs.mulberryOnly(PictogramCatalog.empty()), router, budgetGuard, Duration.ofMillis(300));
+    PictogramPicker emptyPicker = new PictogramPicker(PictogramCatalogs.mulberryOnly(PictogramCatalog.empty()), router, budgetGuard, allowingGuard(), Duration.ofMillis(300));
 
     assertThat(emptyPicker.pick("member-1", "제목", "", PictogramSet.MULBERRY)).isNull();
     verifyNoInteractions(router);
@@ -159,7 +166,7 @@ class PictogramPickerTest {
   void pickUsesGivenSet() {
     PictogramCatalog emojiCatalog = new PictogramCatalog(List.of("emoji_toothbrush", "emoji_star"), "emoji_star");
     PictogramPicker emojiPicker = new PictogramPicker(
-      new PictogramCatalogs(catalog, emojiCatalog), router, budgetGuard, Duration.ofMillis(300));
+      new PictogramCatalogs(catalog, emojiCatalog), router, budgetGuard, allowingGuard(), Duration.ofMillis(300));
     java.util.concurrent.atomic.AtomicReference<PictogramSet> seenSet = new java.util.concurrent.atomic.AtomicReference<>();
     when(client.pickPictogramJson(any(), any())).thenAnswer(invocation -> {
       seenSet.set(AiCallContext.currentPictogramSet());

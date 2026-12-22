@@ -116,5 +116,5 @@ public interface DeviceLinkControllerDocs {
     @ApiResponse(responseCode = "429", description = "시도가 너무 잦음",
       content = @Content(schema = @Schema(implementation = ErrorResponse.class)))
   })
-  ResponseEntity<TokenResponse> redeem(RedeemLinkRequest request, HttpServletRequest http);
+  ResponseEntity<TokenResponse> redeem(Authentication authentication, RedeemLinkRequest request, HttpServletRequest http);
 }

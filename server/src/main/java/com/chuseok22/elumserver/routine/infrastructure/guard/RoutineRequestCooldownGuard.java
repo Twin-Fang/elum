@@ -25,6 +25,9 @@ public class RoutineRequestCooldownGuard {
   private static final String QUESTION_KEY_PREFIX = "routine-question:";
   private static final Duration QUESTION_WINDOW = Duration.ofDays(1);
   static final int MAX_QUESTIONS_PER_DAY = 60;
+  // 그림 기호 고르기: 카드 추가·분할의 차감 없는 AI 호출 (#1693)
+  private static final String PICTOGRAM_KEY_PREFIX = "routine-pictogram:";
+  static final int MAX_PICTOGRAMS_PER_DAY = 200;
 
   private final SharedStateStore sharedStateStore;
   // 간격: 요청마다 설정(ROUTINE_REQUEST_COOLDOWN_SECONDS)에서 읽음
@@ -58,5 +61,11 @@ public class RoutineRequestCooldownGuard {
   public boolean tryRecordQuestion(String memberId) {
     return sharedStateStore.tryRecordInWindow(
       QUESTION_KEY_PREFIX + memberId, QUESTION_WINDOW, MAX_QUESTIONS_PER_DAY, System.currentTimeMillis());
+  }
+
+  /// 그림 기호 AI 1회 기록. 하루 상한 안이면 true (넘으면 기본 그림)
+  public boolean tryRecordPictogram(String memberId) {
+    return sharedStateStore.tryRecordInWindow(
+      PICTOGRAM_KEY_PREFIX + memberId, QUESTION_WINDOW, MAX_PICTOGRAMS_PER_DAY, System.currentTimeMillis());
   }
 }

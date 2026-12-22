@@ -93,9 +93,11 @@ public class DeviceLinkController implements DeviceLinkControllerDocs {
   @LogMonitoring(logParameters = false, logResult = false, logExecutionTime = true)
   @PostMapping("/redeem")
   public ResponseEntity<TokenResponse> redeem(
+    Authentication authentication,
     @RequestBody @Valid RedeemLinkRequest request, HttpServletRequest http
   ) {
-    if (!rateLimiter.tryAcquire(callerKey(http))) {
+    // 주소 헤더는 위조될 수 있어 계정 단위 횟수도 함께 제한 (#1693)
+    if (!rateLimiter.tryAcquire(callerKey(http)) || !rateLimiter.tryAcquire("member:" + authentication.getName())) {
       throw new CustomException(ErrorCode.DEVICE_LINK_TOO_MANY_ATTEMPTS);
     }
     return ResponseEntity.ok(deviceLinkService.redeem(request.code(), request.deviceName()));

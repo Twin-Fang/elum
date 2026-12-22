@@ -38,6 +38,8 @@ public class RefreshTokenService {
   private static final int TOKEN_BYTES = 48;
   /// 로그아웃이 회전 체인을 따라가는 최대 길이. 꼬인 체인에서 무한히 돌지 않게 한다.
   private static final int MAX_CHAIN_HOPS = 500;
+  /// 회전 직후 옛 토큰 재전송을 응답 유실로 보는 유예 시간 (#1693)
+  private static final long ROTATION_GRACE_SECONDS = 30;
 
   private final RefreshTokenRepository refreshTokenRepository;
   private final RefreshTokenRevoker refreshTokenRevoker;
@@ -93,6 +95,11 @@ public class RefreshTokenService {
     // 보호자 토큰이면 보호자 휴대폰들을, 이룸이 휴대폰 토큰이면 그 휴대폰만 끊는다 (다중 보호자 E34).
     // 둘은 따로 믿는 대상이라 한쪽이 새었다고 다른 쪽을 끊지 않는다.
     if (current.getRevokedAt() != null && current.getRevokeReason() == RevokeReason.ROTATED) {
+      // 응답 유실 재시도: 유예 시간 안이고 뒤 토큰을 아직 쓰지 않았으면 그 토큰을 버리고 새로 발급
+      RefreshToken unused = findUnusedSuccessor(current, now);
+      if (unused != null) {
+        return replace(unused, deviceId, linkId, now);
+      }
       int revoked = linkId != null
         ? refreshTokenRevoker.revokeDeviceInNewTransaction(
             current.getMemberId(), current.getDeviceId(), now, RevokeReason.REUSE_DETECTED)
@@ -115,6 +122,20 @@ public class RefreshTokenService {
       throw new CustomException(ErrorCode.REFRESH_TOKEN_INVALID);
     }
 
+    return replace(current, deviceId, linkId, now);
+  }
+
+  private RefreshToken findUnusedSuccessor(RefreshToken rotated, LocalDateTime now) {
+    if (rotated.getReplacedById() == null || rotated.getRevokedAt().isBefore(now.minusSeconds(ROTATION_GRACE_SECONDS))) {
+      return null;
+    }
+    return refreshTokenRepository.findById(rotated.getReplacedById())
+      .filter(next -> next.getRevokedAt() == null)
+      .orElse(null);
+  }
+
+  /// 옛 토큰을 ROTATED 로 끊고 새 토큰으로 잇는다
+  private RotationResult replace(RefreshToken current, String deviceId, String linkId, LocalDateTime now) {
     // 기기 정보는 이번 갱신 값으로 이어 준다. 앱 재설치로 기기 ID가 바뀌어도 세션은 유지된다.
     // 단 이룸이 휴대폰 값은 헤더로 바꾸지 못한다 — elumi- 가 떨어지면 다음 갱신부터 보호자
     // 토큰이 나오고, 보호자가 연결을 끊어도 이 세션이 짚히지 않는다.

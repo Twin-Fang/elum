@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.routine.infrastructure.guard.RoutineRequestCooldownGuard;
 import com.chuseok22.elumserver.ai.core.PictogramSet;
 import com.chuseok22.elumserver.ai.application.service.PictogramCatalogs;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -28,6 +29,12 @@ class PictogramPickerLocaleTest {
   private TextGenerationClient client;
   private PictogramPicker picker;
 
+  private static RoutineRequestCooldownGuard allowingGuard() {
+    RoutineRequestCooldownGuard guard = mock(RoutineRequestCooldownGuard.class);
+    when(guard.tryRecordPictogram(any())).thenReturn(true);
+    return guard;
+  }
+
   @BeforeEach
   void setUp() {
     TextClientRouter router = mock(TextClientRouter.class);
@@ -35,7 +42,7 @@ class PictogramPickerLocaleTest {
     when(router.current()).thenReturn(client);
     picker = new PictogramPicker(
       PictogramCatalogs.mulberryOnly(new PictogramCatalog(List.of("brush_teeth", FALLBACK), FALLBACK)), router,
-      mock(AiDailyBudgetGuard.class), Duration.ofMillis(300));
+      mock(AiDailyBudgetGuard.class), allowingGuard(), Duration.ofMillis(300));
   }
 
   @AfterEach

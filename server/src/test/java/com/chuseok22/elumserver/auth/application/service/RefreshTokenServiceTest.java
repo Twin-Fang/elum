@@ -117,6 +117,25 @@ class RefreshTokenServiceTest {
   }
 
   @Test
+  @DisplayName("응답을 잃은 앱이 방금 회전한 토큰을 다시 보내면 안 쓴 뒤 토큰을 버리고 새로 발급한다 (#1693)")
+  void rotate_retryWithinGrace_issuesNewWithoutRevokingSessions() {
+    RefreshToken used = livingToken();
+    used.setRevokedAt(LocalDateTime.now().minusSeconds(5));
+    used.setRevokeReason(RevokeReason.ROTATED);
+    used.setReplacedById("rt-lost");
+    RefreshToken lost = livingToken();
+    when(refreshTokenRepository.findByTokenHash(anyString())).thenReturn(Optional.of(used));
+    when(refreshTokenRepository.findById("rt-lost")).thenReturn(Optional.of(lost));
+    when(jwtProperties.refreshExpMillis()).thenReturn(15552000000L);
+    stubSave();
+
+    assertThat(refreshTokenService.rotate("raw-used", "device-1").refreshToken()).isNotBlank();
+
+    assertThat(lost.getRevokeReason()).isEqualTo(RevokeReason.ROTATED);
+    verify(refreshTokenRevoker, never()).revokeGuardianSessionsInNewTransaction(anyString(), any());
+  }
+
+  @Test
   @DisplayName("E34 보호자 토큰이 재사용되면 그 보호자의 보호자 휴대폰 세션을 끊는다 — 그가 붙인 이룸이 휴대폰은 남긴다")
   void e34_rotate_reusedGuardianToken_revokesGuardianSessionsOnly() {
     RefreshToken used = livingToken();

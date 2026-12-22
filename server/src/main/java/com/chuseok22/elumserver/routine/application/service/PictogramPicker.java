@@ -16,6 +16,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import lombok.extern.slf4j.Slf4j;
+import com.chuseok22.elumserver.routine.infrastructure.guard.RoutineRequestCooldownGuard;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -43,23 +44,26 @@ public class PictogramPicker {
   private final PictogramCatalogs catalogs;
   private final TextClientRouter textClientRouter;
   private final AiDailyBudgetGuard aiDailyBudgetGuard;
+  private final RoutineRequestCooldownGuard requestGuard;
   private final Duration timeout;
   private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();
 
   @Autowired
   public PictogramPicker(
-    PictogramCatalogs catalogs, TextClientRouter textClientRouter, AiDailyBudgetGuard aiDailyBudgetGuard
+    PictogramCatalogs catalogs, TextClientRouter textClientRouter, AiDailyBudgetGuard aiDailyBudgetGuard,
+    RoutineRequestCooldownGuard requestGuard
   ) {
-    this(catalogs, textClientRouter, aiDailyBudgetGuard, DEFAULT_TIMEOUT);
+    this(catalogs, textClientRouter, aiDailyBudgetGuard, requestGuard, DEFAULT_TIMEOUT);
   }
 
   PictogramPicker(
     PictogramCatalogs catalogs, TextClientRouter textClientRouter, AiDailyBudgetGuard aiDailyBudgetGuard,
-    Duration timeout
+    RoutineRequestCooldownGuard requestGuard, Duration timeout
   ) {
     this.catalogs = catalogs;
     this.textClientRouter = textClientRouter;
     this.aiDailyBudgetGuard = aiDailyBudgetGuard;
+    this.requestGuard = requestGuard;
     this.timeout = timeout;
   }
 
@@ -76,6 +80,10 @@ public class PictogramPicker {
     try {
       if (aiDailyBudgetGuard.isReached()) {
         log.warn("AI 하루 비용 상한 — 픽토그램 고르기를 건너뛰고 폴백을 쓴다");
+        return catalog.fallbackId();
+      }
+      if (!requestGuard.tryRecordPictogram(memberId)) {
+        log.warn("[pictogram] member daily limit reached : fallback");
         return catalog.fallbackId();
       }
       // 호출 스레드의 일과 언어를 가상 스레드로 직접 넘긴다
