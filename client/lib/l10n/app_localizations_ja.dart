@@ -188,7 +188,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appStatusRecheck => 'もう一度確認する';
 
   @override
-  String get appStatusUpdateTitle => '今すぐアップデートして\n新しくなったelumを使ってみましょう！';
+  String get appStatusUpdateTitle => 'アップデートすると\nelumを使えます';
 
   @override
   String get appStatusUpdated => 'アップデートしました';
@@ -1249,7 +1249,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rewardHeadlineTitle => '日課が終わったら\nどんなごほうびをあげますか？';
 
   @override
-  String get rewardLater => 'あとで決めます';
+  String get rewardLater => 'あとで';
 
   @override
   String get imageStyleChangedSnack => '絵のスタイルを変更しました';
@@ -1512,7 +1512,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedbackIncludeLog => 'アプリの状態記録と端末情報を送る';
 
   @override
-  String get feedbackSend => '送る';
+  String get feedbackSend => '意見を送る';
 
   @override
   String get feedbackSent => 'ご意見を送りました';
@@ -3126,7 +3126,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkImportButton => '日課に持ってくる';
 
   @override
-  String get talkImportedButton => '✓ 日課管理に入れました';
+  String get talkImportedButton => '日課管理に入れました';
 
   @override
   String get talkShareLinkButton => 'シェアする';
@@ -3152,7 +3152,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkImportElumiLabel => 'Elumi';
 
   @override
-  String get talkImportConfirm => '完了';
+  String get talkImportConfirm => '取り込む';
 
   @override
   String get talkImportNoElumiTitle => '先にElumiをつなげてください';
@@ -3197,7 +3197,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkCommentHint => 'コメントを書いてみましょう';
 
   @override
-  String get talkCommentSend => '送る';
+  String get talkCommentSend => 'コメントする';
 
   @override
   String get talkCommentSendFailedTitle => 'コメントを送れませんでした';

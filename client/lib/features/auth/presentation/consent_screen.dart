@@ -5,11 +5,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/state/busy_state_mixin.dart';
+import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/elum_header.dart';
+import '../../../core/widgets/elum_spinner.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../application/consent_controller.dart';
@@ -174,9 +176,11 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen>
           children: [
             ElumHeader(
               title: context.l10n.consentTitle,
-              description: context.l10n.consentLoading,
               shouldRevealOnEnter: true,
             ),
+            SizedBox(height: context.space.headerToContent.h),
+            // 불러오는 동안은 글 대신 동그라미 (낭독은 안내 문구)
+            Semantics(label: context.l10n.consentLoading, child: const Center(child: ElumSpinner())),
           ],
         ),
       ),

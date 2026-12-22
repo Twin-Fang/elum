@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
+import 'app_reveal.dart';
 import 'elum_scaffold.dart';
 import 'elum_spinner.dart';
 
@@ -28,9 +29,13 @@ class ElumStateBody extends StatelessWidget {
     // 좌우 여백: 뼈대 안이면 이미 있음, 밖(하단 탭 화면)이면 화면 여백
     final screenMargin = context.space.screenH;
     final consumed = ElumScaffoldTopScope.horizontalOf(context) ?? 0;
-    final child = Padding(
+    // 로딩 > 빈 화면 > 실패가 바뀔 때 새로 떠오름 (키: 안쪽 종류)
+    final child = AppReveal(
+      key: ValueKey(this.child.runtimeType),
+      child: Padding(
       padding: EdgeInsets.symmetric(horizontal: (screenMargin - consumed).clamp(0.0, screenMargin).w),
       child: this.child,
+      ),
     );
     return LayoutBuilder(
       builder: (context, constraints) {

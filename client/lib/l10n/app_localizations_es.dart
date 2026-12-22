@@ -198,8 +198,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appStatusRecheck => 'Comprobar de nuevo';
 
   @override
-  String get appStatusUpdateTitle =>
-      '¡Actualiza ahora y disfruta\ndel nuevo elum!';
+  String get appStatusUpdateTitle => 'Actualiza elum\npara seguir usándolo';
 
   @override
   String get appStatusUpdated => 'Ya actualicé';
@@ -1362,7 +1361,7 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Qué recompensa llega\ndespués de la rutina?';
 
   @override
-  String get rewardLater => 'Quizás más tarde';
+  String get rewardLater => 'Más tarde';
 
   @override
   String get imageStyleChangedSnack => 'Cambiaste el estilo de dibujo';
@@ -1644,7 +1643,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Enviar el registro de la app y los datos del dispositivo';
 
   @override
-  String get feedbackSend => 'Enviar';
+  String get feedbackSend => 'Enviar opinión';
 
   @override
   String get feedbackSent => 'Enviamos tu opinión';
@@ -3349,7 +3348,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get talkImportButton => 'Llevar a mis rutinas';
 
   @override
-  String get talkImportedButton => '✓ Añadida a Rutinas';
+  String get talkImportedButton => 'Añadida a Rutinas';
 
   @override
   String get talkShareLinkButton => 'Compartir';
@@ -3377,7 +3376,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get talkImportElumiLabel => 'Elumi';
 
   @override
-  String get talkImportConfirm => 'Listo';
+  String get talkImportConfirm => 'Importar';
 
   @override
   String get talkImportNoElumiTitle => 'Conecta primero a tu Elumi';
@@ -3422,7 +3421,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get talkCommentHint => 'Deja un comentario';
 
   @override
-  String get talkCommentSend => 'Enviar';
+  String get talkCommentSend => 'Publicar';
 
   @override
   String get talkCommentSendFailedTitle => 'No se pudo enviar el comentario';

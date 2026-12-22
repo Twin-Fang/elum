@@ -259,6 +259,7 @@ class _LinkEnterScreenState extends ConsumerState<LinkEnterScreen> {
       // 여섯 칸을 다 채워야 켜진다. 보내는 중에는 다시 누를 수 없다 — 1회용 암호다.
       bottomButton: ElumButton(
         label: l10n.linkEnterStartButton,
+        loading: _sending,
         onPressed: _typed.length == LinkCode.length && !_sending && !_locked
             ? _submit
             : null,

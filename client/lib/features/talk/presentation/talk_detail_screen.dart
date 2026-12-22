@@ -10,8 +10,10 @@ import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/elum_bottom_fade.dart';
 import '../../../core/widgets/elum_error_code_text.dart';
 import '../../../core/widgets/elum_error_view.dart';
+import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
 import '../../../core/widgets/elum_secondary_button.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
@@ -159,27 +161,35 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
                   : null,
             ),
             Expanded(
-              child: switch (detail) {
-                AsyncData(value: final post) => _content(post),
-                AsyncError(:final error) when _isPostGone(error) => _GoneBody(
-                  errorCode: AppFailure.of(
-                    error,
-                  ).badgeOr(TalkScreenCodes.detail),
-                  // 진입 경로와 무관하게 이야기 탭으로 이동
-                  onBackPressed: () => context.go(Routes.guardianTalk),
-                ),
-                AsyncError(:final error) => ElumStateBody(
-                  child: ElumErrorView.failure(
-                    error,
-                    fallback: context.l10n.talkDetailLoadFailed,
-                    fallbackCode: TalkScreenCodes.detail,
-                    onRetry: () => ref.invalidate(
-                      talkDetailControllerProvider(widget.postId),
-                    ),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: switch (detail) {
+                      AsyncData(value: final post) => _content(post),
+                      AsyncError(:final error) when _isPostGone(error) => _GoneBody(
+                        errorCode: AppFailure.of(
+                          error,
+                        ).badgeOr(TalkScreenCodes.detail),
+                        // 진입 경로와 무관하게 이야기 탭으로 이동
+                        onBackPressed: () => context.go(Routes.guardianTalk),
+                      ),
+                      AsyncError(:final error) => ElumStateBody(
+                        child: ElumErrorView.failure(
+                          error,
+                          fallback: context.l10n.talkDetailLoadFailed,
+                          fallbackCode: TalkScreenCodes.detail,
+                          onRetry: () => ref.invalidate(
+                            talkDetailControllerProvider(widget.postId),
+                          ),
+                        ),
+                      ),
+                      _ => const ElumStateBody.loading(),
+                    },
                   ),
-                ),
-                _ => const ElumStateBody.loading(),
-              },
+                  // 본문이 아래 버튼 뒤로 흐려지며 지나감
+                  if (post != null && !_isKeyboardVisible(context)) const ElumBottomFade(),
+                ],
+              ),
             ),
             if (post != null && !_isKeyboardVisible(context))
               _ImportBar(
@@ -248,7 +258,7 @@ class _TalkDetailScreenState extends ConsumerState<TalkDetailScreen> {
   }
 }
 
-/// 하단 고정 `일과로 가져오기`: 바탕색 띠 + 위 경계선 + 버튼 (좌우 16 · 위아래 12)
+/// 하단 고정 `일과로 가져오기`: 띠 없이 떠 있는 버튼 (좌우 16 · 위 12)
 class _ImportBar extends StatelessWidget {
   const _ImportBar({required this.isImported, required this.onPressed});
 
@@ -260,26 +270,17 @@ class _ImportBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.background,
-        border: Border(
-          top: BorderSide(
-            color: colors.talkCardBorder,
-            width: context.space.borderWidth,
-          ),
-        ),
+    return Padding(
+      // 아래 여백은 다른 화면의 하단 버튼 띠와 같음
+      padding: EdgeInsets.fromLTRB(
+        _sideInset.w,
+        _verticalInset.h,
+        _sideInset.w,
+        ElumScaffold.bottomButtonToSafeArea.h,
       ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: _sideInset.w,
-          vertical: _verticalInset.h,
-        ),
-        child: TalkDetailImportButton(
-          isImported: isImported,
-          onPressed: onPressed,
-        ),
+      child: TalkDetailImportButton(
+        isImported: isImported,
+        onPressed: onPressed,
       ),
     );
   }
