@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/l10n/batchim.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
@@ -166,7 +167,7 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
     final space = context.space;
     return ElumSheetFrame(
       title: l10n.cardSplitSheetTitle,
-      description: l10n.cardSplitSheetDescription(_drafts.length),
+      description: l10n.cardSplitSheetDescription(widget.originalTitle, batchimOf(widget.originalTitle), _drafts.length),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -213,7 +214,7 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
   static const _listRadius = AppSpacing.standardCardRadius;
 
   /// `그대로 두기` 가 한 줄에 들어가게 넓힘
-  static const _cancelButtonWidth = 120.0;
+  static const _cancelButtonWidth = 140.0;
 
   Widget _alreadyShortFrame(BuildContext context) => ElumSheetFrame(
     title: context.l10n.cardSplitAlreadyShort,

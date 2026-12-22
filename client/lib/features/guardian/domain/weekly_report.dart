@@ -87,7 +87,7 @@ class WeeklyReportSummary {
   final List<String> lines;
 
   /// 줄을 이어 붙인 한 문단
-  String get paragraph => lines.join(' ');
+  String get paragraph => lines.reduce((joined, line) => joined.endsWith('。') ? '$joined$line' : '$joined $line');
 
   /// 비었거나 모양이 다르면 null (정리 글 자리 없이 숫자부터)
   static WeeklyReportSummary? tryParse(Object? raw) {

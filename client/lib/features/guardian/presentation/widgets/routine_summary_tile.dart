@@ -106,7 +106,7 @@ class RoutineSummaryTile extends StatelessWidget {
       // 시안 높이는 최소값이다. 글자 크기를 키우면 내용만큼 늘어난다.
       constraints: BoxConstraints(minHeight: minHeight),
       decoration: BoxDecoration(
-        color: highlighted ? colors.routineTileSwiped : colors.routineTileBg,
+        color: highlighted ? colors.routineTileSwiped : colors.surface,
         borderRadius: BorderRadius.circular(space.cardRadius),
       ),
       child: Row(
@@ -230,7 +230,7 @@ class RoutineSummaryTile extends StatelessWidget {
         // 시안 931:3896: 체크를 타일 바탕색으로 뚫은 모양
         RoutineProgressRing(
           progress: progress,
-          doneCheckColor: context.colors.routineTileBg,
+          doneCheckColor: context.colors.surface,
         ),
         if (hasRerun) ...[
           SizedBox(height: _ringToRerun.h),

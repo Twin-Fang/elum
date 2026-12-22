@@ -45,12 +45,15 @@ class GuardianMyInfoScreen extends ConsumerWidget {
       memberProvider.select((member) => member.value?.account),
     );
 
+    // 받는 중에는 카드 자리를 두고, 못 받았으면 제목만 남는 카드를 두지 않음
+    final isAccountLoading = ref.watch(memberProvider.select((member) => member.isLoading));
+
     // 위에서부터 차례로 나타날 묶음 (크레딧이 꺼져 있으면 자리도 간격도 없음 > 카드가 아래 간격을 가짐)
     final sections = <Widget>[
       const MyPlanCard(),
       SizedBox(height: context.space.cardGap.h),
       const AiCreditCard(),
-      MyInfoNicknameCard(account: account),
+      if (account != null || isAccountLoading) MyInfoNicknameCard(account: account),
       if (profiles != null && profiles.isNotEmpty) ...[
         SizedBox(height: context.space.cardGap.h),
         MyInfoElumiGroup(profiles: profiles),

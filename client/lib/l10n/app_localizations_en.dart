@@ -317,7 +317,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You need to agree to the terms to use the service';
 
   @override
-  String get consentAllAgree => 'Agree to all terms';
+  String get consentAllAgree => 'Agree to all, including optional';
 
   @override
   String get consentRequiredTag => 'Required';
@@ -478,36 +478,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingImageStyleDescription => 'You can change this later';
-
-  @override
-  String onboardingImageStyleCreditIntroWeek(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'You get $count credits every week. Use them to make routines and pictures',
-      one:
-          'You get $count credit every week. Use it to make routines and pictures',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onboardingImageStyleCreditIntroMonth(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'You get $count credits every month. Use them to make routines and pictures',
-      one:
-          'You get $count credit every month. Use it to make routines and pictures',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get onboardingImageStyleCreditIntro =>
-      'Credits are used to make routines and pictures';
 
   @override
   String get onboardingNameTitle => 'What should we\ncall Elumi?';
@@ -4269,22 +4239,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklyReportNextWeek => 'View next week';
 
   @override
-  String get weeklyReportCompletionLabel => 'Routines completed';
-
-  @override
   String weeklyReportPercent(int percent) {
     return '$percent%';
-  }
-
-  @override
-  String weeklyReportCompletionSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: 'Finished $completed of $sent routines sent',
-      one: 'Finished $completed of $sent routine sent',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -4328,17 +4284,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklyReportRoutinesSection => 'By routine';
-
-  @override
-  String weeklyReportRoutineValue(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: 'Finished $completed of $sent times',
-      one: 'Finished $completed of $sent time',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get weeklyReportRemainingSection => 'Cards often left undone';
@@ -4399,10 +4344,123 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklyReportShareNote =>
-      'Counted from the completion records in the Elumi app';
+      'Counted from the completion records in the Elum app';
 
   @override
   String get weeklyReportRecordSection => 'This week\'s record';
+
+  @override
+  String weeklyReportStarsValue(int count) {
+    return '$count';
+  }
+
+  @override
+  String weeklyReportNextSimplify(String step) {
+    return 'Make the “$step” card shorter and easier';
+  }
+
+  @override
+  String weeklyReportBestDaysMost(String days, int count) {
+    return 'Finished the most on $days: $count each';
+  }
+
+  @override
+  String get weeklyReportStoryNone => 'No routine finished yet this week';
+
+  @override
+  String weeklyReportStoryLowOne(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return 'Finished “$title” all the way $_temp0';
+  }
+
+  @override
+  String weeklyReportStoryCompleted(String name, String batchim, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count routines',
+      one: '1 routine',
+    );
+    return '$name finished $_temp0';
+  }
+
+  @override
+  String get weeklyReportCompareTitle => 'Compared with last week';
+
+  @override
+  String weeklyReportCompareUp(int before, int after) {
+    return 'Finished routines went up from $before to $after';
+  }
+
+  @override
+  String weeklyReportCompareSame(int after) {
+    return 'Finished $after, the same as last week';
+  }
+
+  @override
+  String weeklyReportCompareIncreased(String title, int count) {
+    return '“$title”: $count more than last week';
+  }
+
+  @override
+  String get weeklyReportBestDaysTitle => 'Days that went well';
+
+  @override
+  String weeklyReportBestDaysCount(int total, int count) {
+    return 'Finished every routine sent on $count of $total days';
+  }
+
+  @override
+  String weeklyReportBestDaysList(String days) {
+    return 'Finished every routine sent on $days';
+  }
+
+  @override
+  String get weeklyReportDaySeparator => ', ';
+
+  @override
+  String weeklyReportBestDayMost(String day, int count) {
+    return 'Finished the most on $day: $count';
+  }
+
+  @override
+  String get weeklyReportNextTitle => 'Try next week';
+
+  @override
+  String weeklyReportNextSplit(String step) {
+    return 'Split the “$step” card into easier steps';
+  }
+
+  @override
+  String weeklyReportNextMedia(String step) {
+    return 'Add a photo or voice to the “$step” card';
+  }
+
+  @override
+  String weeklyReportNextSplitButton(String step) {
+    return 'Split the “$step” card';
+  }
+
+  @override
+  String weeklyReportNextReason(String routine, int sent, int remained) {
+    return 'In “$routine”, this card was left $remained of $sent times';
+  }
+
+  @override
+  String weeklyReportNextAlsoRemaining(String step, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return '“$step” was also left $_temp0';
+  }
 
   @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
@@ -4449,11 +4507,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportInsightHighlightTitle => 'What went well';
-
-  @override
   String weeklyReportInsightHighlightFirst(String routine, String batchim) {
-    return 'Finished $routine all the way for the first time this week';
+    return 'Finished “$routine” all the way for the first time this week';
   }
 
   @override
@@ -4462,7 +4517,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String batchim,
     int count,
   ) {
-    return 'Finished $routine all the way every one of $count times';
+    return 'Finished “$routine” all the way every one of $count times';
   }
 
   @override
@@ -4471,67 +4526,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String weeklyReportInsightHighlightHint(String name) {
-    return 'Tell $name today';
-  }
-
-  @override
-  String get weeklyReportInsightStuckTitle => 'Where they often stop';
-
-  @override
-  String weeklyReportInsightStuckLine(
-    String routine,
-    String step,
-    int sent,
-    int remained,
-  ) {
-    return 'Stopped at $step in $routine $remained of $sent times';
-  }
-
-  @override
-  String get weeklyReportInsightStuckShorten =>
-      'You could shorten the card text or split it into two';
-
-  @override
-  String get weeklyReportInsightStuckAddMedia =>
-      'You could add a voice or a photo';
-
-  @override
   String weeklyReportInsightStuckFix(String step) {
-    return 'Edit the $step card';
+    return 'Edit the “$step” card';
   }
 
   @override
   String get weeklyReportInsightStuckFixFailed =>
       'Couldn\'t open the routine to edit';
-
-  @override
-  String get weeklyReportInsightTrendTitle => 'Changes from last week';
-
-  @override
-  String weeklyReportInsightTrendUp(int before, int after) {
-    return 'Finished routines went up from $before to $after';
-  }
-
-  @override
-  String weeklyReportInsightTrendDown(int before, int after) {
-    return 'Finished routines went from $before to $after';
-  }
-
-  @override
-  String weeklyReportInsightTrendSame(int after) {
-    return 'Finished $after again, same as last week';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarPrevious(int count) {
-    return 'Last week $count';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarCurrent(int count) {
-    return 'This week $count';
-  }
 
   @override
   String get weeklyReportInsightDurationTitle => 'Time taken';
@@ -4542,7 +4543,7 @@ class AppLocalizationsEn extends AppLocalizations {
     int before,
     int after,
   ) {
-    return 'Time for $routine went from $before min to $after min';
+    return 'Time for “$routine” went from $before min to $after min';
   }
 
   @override
@@ -4554,7 +4555,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String step,
     int minutes,
   ) {
-    return 'Stayed $minutes min on average at $step in $routine';
+    return 'Stayed $minutes min on average at “$step” in “$routine”';
   }
 
   @override
@@ -5397,8 +5398,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardSplitSheetTitle => 'Split it like this?';
 
   @override
-  String cardSplitSheetDescription(int count) {
-    return 'Split into $count smaller steps';
+  String cardSplitSheetDescription(String title, String batchim, int count) {
+    return 'Split “$title” into $count steps';
   }
 
   @override
@@ -6163,8 +6164,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianSettingsGuides => 'Caregiver guides';
 
   @override
-  String guardianHomeElumiTodayProgress(int done, int total) {
-    return 'Elumi today $done/$total';
+  String guardianHomeElumiTodayProgress(String name, int done, int total) {
+    return '$name 오늘 $done/$total';
   }
 
   @override
@@ -6333,4 +6334,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pinChangeJoinDescription =>
       'This number locks the guardian screen';
+
+  @override
+  String get feedbackViewLog => 'See what is sent';
+
+  @override
+  String get feedbackLogTitle => 'Log sent with your feedback';
 }

@@ -2,22 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_animated_fraction.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../domain/weekly_report.dart';
 import '../../domain/weekly_report_trend.dart';
+import '../../domain/weekly_report_story.dart';
 import 'weekly_report_hero_card.dart';
+import 'weekly_report_highlights_card.dart';
+import 'weekly_report_next_card.dart';
+import 'weekly_report_routine_bar.dart';
 import 'weekly_report_insight_cards.dart';
 import 'weekly_report_stat_row.dart';
 import 'weekly_report_trend_card.dart';
 import 'weekly_report_trend_section.dart';
 
-/// 주간 리포트 본문: 이야기 · 끝낸 수 · 요일 고리 > 돌아보기 카드(있을 때) > `한 주 기록`: 숫자 > 주별 추이 > 일과별 기록 > 자주 남은 카드
+/// 주간 리포트 본문: 첫 카드 > 지난주 비교·잘 된 요일 > 다음 주에 해볼 것 > `한 주 기록`: 숫자 > 주별 추이 > 일과별 기록
 ///
 /// 사실(횟수)만 보여 준다 — 평가 문구·색으로 잘하고 못함을 가르지 않는다.
 /// 끝낸 일과가 0개인 주는 돌아보기 · 숫자 대신 [noCompletionCard] (있을 때, #1302)
@@ -38,6 +40,8 @@ class WeeklyReportSections extends StatelessWidget {
     final cardGap = context.space.cardGap.h;
     final sectionGap = context.space.sectionGap.h;
     final insights = report.insights;
+    final stuck = insights?.stuck;
+    final story = WeeklyReportStory(report);
     final sampleTrendPoints = this.sampleTrendPoints;
     final noCompletionCard = report.completedRoutineCount == 0 ? this.noCompletionCard : null;
     // 묶음이 위에서부터 차례로 떠오름 (빈 간격은 순번에서 빠짐)
@@ -48,8 +52,16 @@ class WeeklyReportSections extends StatelessWidget {
         if (noCompletionCard != null) ...[
           SizedBox(height: cardGap),
           noCompletionCard,
-        ] else ...[
-          if (insights != null) ...[
+        ] else if (WeeklyReportHighlightsCard.hasContent(context, story)) ...[
+          SizedBox(height: cardGap),
+          WeeklyReportHighlightsCard(story: story),
+        ],
+        if (stuck != null) ...[
+          SizedBox(height: cardGap),
+          WeeklyReportNextCard(story: story, stuck: stuck),
+        ],
+        if (noCompletionCard == null) ...[
+          if (insights != null && WeeklyReportInsightCards.hasContent(insights)) ...[
             SizedBox(height: cardGap),
             WeeklyReportInsightCards(insights: insights),
           ],
@@ -57,11 +69,13 @@ class WeeklyReportSections extends StatelessWidget {
           ElumSectionLabel(text: l10n.weeklyReportRecordSection),
           WeeklyReportStatRow(report: report),
         ],
-        if (sampleTrendPoints != null) ...[
-          SizedBox(height: cardGap),
-          WeeklyReportTrendCard(points: sampleTrendPoints, highlightedWeekStart: report.weekStart),
-        ] else
-          WeeklyReportTrendSection(report: report),
+        // 지난주보다 줄었으면 추이 그래프를 두지 않음 (감소를 숫자로 내밀지 않음)
+        if (!story.isDecreased)
+          if (sampleTrendPoints != null) ...[
+            SizedBox(height: cardGap),
+            WeeklyReportTrendCard(points: sampleTrendPoints, highlightedWeekStart: report.weekStart),
+          ] else
+            WeeklyReportTrendSection(report: report),
         if (report.routines.isNotEmpty) ...[
           SizedBox(height: sectionGap),
           SettingsGroup(
@@ -69,7 +83,8 @@ class WeeklyReportSections extends StatelessWidget {
             children: [for (final routine in report.routines) _RoutineRecordRow(routine: routine)],
           ),
         ],
-        if (report.remainingSteps.isNotEmpty) ...[
+        // 남은 카드는 `다음 주에 해볼 것` 이 있으면 거기 합침
+        if (stuck == null && report.remainingSteps.isNotEmpty) ...[
           SizedBox(height: sectionGap),
           SettingsGroup(
             header: l10n.weeklyReportRemainingSection,
@@ -88,18 +103,11 @@ class _RoutineRecordRow extends StatelessWidget {
   final WeeklyReportRoutine routine;
 
   static const _barHeight = 8.0;
-  static const _barRadius = 4.0;
   static const _titleToBar = 8.0;
   static const _padLeft = AppSpacing.standardCardInset;
   static const _padRight = 16.0;
   static const _padVertical = 12.0;
   static const _titleToValue = 12.0;
-
-  /// 일부 끝낸 막대 민트 투명도
-  static const _partialAlpha = 0.55;
-
-  Color _barColorOf(AppColors colors, double ratio) =>
-      ratio >= 1 ? colors.routineRingProgress : colors.routineRingProgress.withValues(alpha: _partialAlpha);
 
   @override
   Widget build(BuildContext context) {
@@ -126,26 +134,7 @@ class _RoutineRecordRow extends StatelessWidget {
             ],
           ),
           SizedBox(height: _titleToBar.h),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(_barRadius.r),
-            child: SizedBox(
-              height: _barHeight.h,
-              child: Stack(
-                children: [
-                  Positioned.fill(child: ColoredBox(color: colors.routineTileBg)),
-                  // 왼쪽에서 차오름
-                  AppAnimatedFraction(
-                    value: ratio,
-                    builder: (context, fraction) => FractionallySizedBox(
-                      widthFactor: fraction,
-                      heightFactor: 1,
-                      child: ColoredBox(color: _barColorOf(colors, ratio)),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          WeeklyReportRoutineBar(ratio: ratio, height: _barHeight.h),
         ],
       ),
     );

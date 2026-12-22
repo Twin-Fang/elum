@@ -5,8 +5,10 @@ import 'package:flutter/rendering.dart';
 
 import '../../data/card_export_files.dart';
 import '../../domain/weekly_report.dart';
+import '../../domain/weekly_report_story.dart';
 import '../card_export/print_page.dart';
 import 'weekly_report_share_page.dart';
+import 'weekly_report_story_texts.dart';
 
 /// 한 주 한 장(A4)을 화면 밖 오버레이에 그려 PNG 로 굽기 (화면에는 미리 보기를 두지 않음)
 ///
@@ -16,9 +18,14 @@ Future<Uint8List> captureWeeklyReportPng({
   required WeeklyReport report,
   required String elumiName,
   required bool hasWatermark,
+  bool canSplitCards = false,
   CardExportFiles files = const CardExportFiles(),
 }) async {
   final overlay = Overlay.of(context, rootOverlay: true);
+  // 그림이 그려지기 전에 굽지 않게 미리 읽음
+  final illustration = WeeklyReportStory(report).illustrationAsset;
+  if (illustration != null) await precacheImage(AssetImage(illustration), context);
+  if (!context.mounted) throw StateError('weekly report capture cancelled');
   final boundaryKey = GlobalKey();
   final entry = OverlayEntry(
     builder: (_) => Positioned(
@@ -33,6 +40,7 @@ Future<Uint8List> captureWeeklyReportPng({
               report: report,
               elumiName: elumiName,
               hasWatermark: hasWatermark,
+              canSplitCards: canSplitCards,
             ),
           ),
         ),

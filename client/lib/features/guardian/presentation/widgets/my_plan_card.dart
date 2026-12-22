@@ -118,7 +118,6 @@ class _FreePlanFace extends ConsumerWidget {
               label: _semanticSummary(l10n, [title, body]),
               excludeSemantics: true,
               child: MyPlanHeader(
-                chip: const PlanTierChip(tier: PlanTier.free),
                 title: MyPlanTitle(title: title),
                 subline: Text(
                   body,
