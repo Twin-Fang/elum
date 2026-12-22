@@ -103,6 +103,8 @@
 	<false/>
 	<!-- 카드 그림을 카메라·갤러리 사진으로 바꾼다 (이슈 #456). 없으면 iOS 가 앱을 강제 종료한다.
 	     문구는 사용자에게 그대로 보이므로 해요체로 쓴다. -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Elum uses Face ID to confirm that you are the guardian.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Elum uses the camera to take a photo to use as a card picture.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

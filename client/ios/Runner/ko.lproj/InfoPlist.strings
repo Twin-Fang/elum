@@ -6,3 +6,4 @@
 "NSUserTrackingUsageDescription" = "보호자 화면에 알맞은 광고를 보여드리는 데 사용해요. 이룸이의 정보는 사용하지 않아요.";
 /* 홈 화면 앱 이름: 한국어 이룸, 그 밖의 언어 ELUM (#1419) */
 "CFBundleDisplayName" = "이룸";
+"NSFaceIDUsageDescription" = "Elum에서 보호자 본인을 확인하는 데 Face ID를 써요.";
