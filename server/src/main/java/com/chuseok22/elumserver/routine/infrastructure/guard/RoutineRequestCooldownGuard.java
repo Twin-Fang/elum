@@ -21,6 +21,10 @@ import org.springframework.stereotype.Component;
 public class RoutineRequestCooldownGuard {
 
   private static final String KEY_PREFIX = "routine-cooldown:";
+  // 추가 질문: 차감이 없는 AI 호출이라 회원당 하루 횟수 상한 (#1691)
+  private static final String QUESTION_KEY_PREFIX = "routine-question:";
+  private static final Duration QUESTION_WINDOW = Duration.ofDays(1);
+  static final int MAX_QUESTIONS_PER_DAY = 60;
 
   private final SharedStateStore sharedStateStore;
   // 간격: 요청마다 설정(ROUTINE_REQUEST_COOLDOWN_SECONDS)에서 읽음
@@ -48,5 +52,11 @@ public class RoutineRequestCooldownGuard {
     if (!allowed) {
       throw new CustomException(ErrorCode.ROUTINE_REQUEST_TOO_FREQUENT);
     }
+  }
+
+  /// 추가 질문 1회 기록. 하루 상한 안이면 true (넘으면 질문 없이 다음 단계로)
+  public boolean tryRecordQuestion(String memberId) {
+    return sharedStateStore.tryRecordInWindow(
+      QUESTION_KEY_PREFIX + memberId, QUESTION_WINDOW, MAX_QUESTIONS_PER_DAY, System.currentTimeMillis());
   }
 }

@@ -86,6 +86,11 @@ class RoutineCreateServiceContentLocaleTest {
     when(profileAccessGuard.profileFor(eq(GUARDIAN), any(ProfileAction.class))).thenReturn(profile);
   }
 
+  @org.junit.jupiter.api.BeforeEach
+  void allowQuestion() {
+    org.mockito.Mockito.lenient().when(routineRequestCooldownGuard.tryRecordQuestion(org.mockito.ArgumentMatchers.any())).thenReturn(true);
+  }
+
   @Test
   @DisplayName("일과 만들기: AI 가 불리는 순간 일과 언어가 실려 있고, 저장되는 routine.language 가 같은 값이며, 끝나면 비워진다")
   void create_carriesTheSameLocaleToAiAndToTheSavedRoutine() {
