@@ -2,6 +2,7 @@ package com.chuseok22.elumserver.routine.application.service;
 
 import com.chuseok22.elumserver.license.application.service.EntitlementService;
 import com.chuseok22.elumserver.license.core.Entitlement;
+import com.chuseok22.elumserver.member.application.service.GuardianActivityGate;
 import com.chuseok22.elumserver.member.application.service.ProfileGuardianService;
 import com.chuseok22.elumserver.notification.application.service.NotificationRecorder;
 import com.chuseok22.elumserver.notification.application.service.PushDispatcher;
@@ -39,6 +40,7 @@ public class WeeklyReportPushService {
   private final WeeklyReportSummaryService weeklyReportSummaryService;
   private final ProfileGuardianService profileGuardianService;
   private final EntitlementService entitlementService;
+  private final GuardianActivityGate guardianActivityGate;
   private final NotificationRecorder notificationRecorder;
   private final PushDispatcher pushDispatcher;
   private final Clock clock;
@@ -47,16 +49,19 @@ public class WeeklyReportPushService {
   public WeeklyReportPushService(
     SystemConfigService systemConfigService, WeeklyReportReader weeklyReportReader,
     WeeklyReportSummaryService weeklyReportSummaryService, ProfileGuardianService profileGuardianService,
-    EntitlementService entitlementService, NotificationRecorder notificationRecorder, PushDispatcher pushDispatcher
+    EntitlementService entitlementService, GuardianActivityGate guardianActivityGate,
+    NotificationRecorder notificationRecorder, PushDispatcher pushDispatcher
   ) {
     this(systemConfigService, weeklyReportReader, weeklyReportSummaryService, profileGuardianService,
-      entitlementService, notificationRecorder, pushDispatcher, Clock.system(NotificationTime.ZONE_ID));
+      entitlementService, guardianActivityGate,
+      notificationRecorder, pushDispatcher, Clock.system(NotificationTime.ZONE_ID));
   }
 
   WeeklyReportPushService(
     SystemConfigService systemConfigService, WeeklyReportReader weeklyReportReader,
     WeeklyReportSummaryService weeklyReportSummaryService, ProfileGuardianService profileGuardianService,
-    EntitlementService entitlementService, NotificationRecorder notificationRecorder, PushDispatcher pushDispatcher,
+    EntitlementService entitlementService, GuardianActivityGate guardianActivityGate,
+    NotificationRecorder notificationRecorder, PushDispatcher pushDispatcher,
     Clock clock
   ) {
     this.systemConfigService = systemConfigService;
@@ -64,6 +69,7 @@ public class WeeklyReportPushService {
     this.weeklyReportSummaryService = weeklyReportSummaryService;
     this.profileGuardianService = profileGuardianService;
     this.entitlementService = entitlementService;
+    this.guardianActivityGate = guardianActivityGate;
     this.notificationRecorder = notificationRecorder;
     this.pushDispatcher = pushDispatcher;
     this.clock = clock;
@@ -114,8 +120,10 @@ public class WeeklyReportPushService {
       return false;
     }
     // 정리 글 만들기: 리포트 화면을 열 수 있는 보호자가 있을 때만 (이미 있으면 그대로, AI 비용은 첫 권한 보호자 계정으로)
-    if (!entitledMemberIds.isEmpty()) {
-      weeklyReportSummaryService.summaryFor(profileId, reportWithNickname.get().nickname(), entitledMemberIds.get(0),
+    // 최근 들어온 보호자가 없으면 AI 없이 두고, 리포트를 열 때 만듦 (#1707)
+    List<String> activeMemberIds = guardianActivityGate.recentlyActiveAmong(entitledMemberIds);
+    if (!activeMemberIds.isEmpty()) {
+      weeklyReportSummaryService.summaryFor(profileId, reportWithNickname.get().nickname(), activeMemberIds.get(0),
         lastWeek, reportWithNickname.get().report(), reportWithNickname.get().language(), today);
     }
 

@@ -56,6 +56,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
           return;
         }
 
+        if (role != LinkRole.ELUMI) {
+          tokenAccessValidator.recordGuardianActivity(memberId);
+        }
+
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
           memberId,
           null,

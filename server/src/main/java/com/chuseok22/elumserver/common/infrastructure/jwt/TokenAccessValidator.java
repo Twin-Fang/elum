@@ -8,4 +8,8 @@ import java.util.Date;
 public interface TokenAccessValidator {
 
   boolean isAllowed(String memberId, Date tokenIssuedAt);
+
+  /// 보호자 토큰 요청 기록 (이룸이 휴대폰 요청에는 부르지 않음)
+  default void recordGuardianActivity(String memberId) {
+  }
 }

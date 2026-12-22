@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.application.service.GuardianActivityGate;
 import com.chuseok22.elumserver.ai.core.NicknamePlaceholder;
 import com.chuseok22.elumserver.common.locale.AppLocale;
 import com.chuseok22.elumserver.license.application.service.EntitlementService;
@@ -58,6 +59,7 @@ public class RoutineMemoryExtractionStore {
 
   private final RoutineRepository routineRepository;
   private final EntitlementService entitlementService;
+  private final GuardianActivityGate guardianActivityGate;
   private final RoutineMemorySettings routineMemorySettings;
   private final RoutineMemoryRuleRepository routineMemoryRuleRepository;
   private final RoutineMemoryEvidenceRepository routineMemoryEvidenceRepository;
@@ -83,12 +85,12 @@ public class RoutineMemoryExtractionStore {
 
   }
 
-  /// 놓친 일과 id (안정된 확정 일과 중 아직 아무도 선점하지 않은 것)
+  /// 놓친 일과 id (안정된 확정 일과 중 미선점, 최근 들어온 보호자가 있는 이룸이만 #1707)
   @Transactional(readOnly = true)
   public List<String> findMissedRoutineIds() {
     LocalDateTime now = LocalDateTime.now();
     return routineRepository.findIdsMissedByMemoryExtraction(CONFIRMED_STATUSES, now.minus(MISSED_SETTLE_DELAY),
-      now.minus(MISSED_LOOKBACK), PageRequest.of(0, MAX_MISSED_PER_RUN));
+      now.minus(MISSED_LOOKBACK), guardianActivityGate.activeAfter(), PageRequest.of(0, MAX_MISSED_PER_RUN));
   }
 
   /**
