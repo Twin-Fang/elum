@@ -440,7 +440,7 @@
   "feedbackTitle": "Enviar opinión",
   "feedbackHint": "Cuéntanos qué te costó usar",
   "feedbackIncludeLog": "Enviar el registro de la app y los datos del dispositivo",
-  "feedbackSend": "Enviar opinión",
+  "feedbackSend": "Enviar",
   "feedbackSent": "Enviamos tu opinión",
   "feedbackFailedTitle": "No se pudo enviar tu opinión",
   "feedbackFailedFallback": "Tu mensaje sigue aquí. Envíalo otra vez",

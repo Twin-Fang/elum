@@ -1643,7 +1643,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Enviar el registro de la app y los datos del dispositivo';
 
   @override
-  String get feedbackSend => 'Enviar opinión';
+  String get feedbackSend => 'Enviar';
 
   @override
   String get feedbackSent => 'Enviamos tu opinión';

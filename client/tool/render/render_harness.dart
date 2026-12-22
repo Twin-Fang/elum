@@ -39,14 +39,10 @@ Future<void> loadRenderFonts() async {
     }
     await loader.load();
   }
-  const fallbacks = {
-    'RenderCJK': '/System/Library/Fonts/Hiragino Sans GB.ttc',
-    'RenderKana': '/System/Library/Fonts/ヒラギノ角ゴシック W4.ttc',
-  };
-  for (final entry in fallbacks.entries) {
-    final file = File(entry.value);
-    if (!file.existsSync()) continue;
-    final loader = FontLoader(entry.key)..addFont(Future.value(ByteData.sublistView(file.readAsBytesSync())));
+  // 한자·가나까지 든 시스템 글꼴 하나
+  final cjk = File('/System/Library/Fonts/Supplemental/Arial Unicode.ttf');
+  if (cjk.existsSync()) {
+    final loader = FontLoader('RenderCJK')..addFont(Future.value(ByteData.sublistView(cjk.readAsBytesSync())));
     await loader.load();
   }
 }
@@ -118,7 +114,7 @@ Future<void> pumpElumApp(
     RepaintBoundary(
       key: const ValueKey('render-root'),
       child: DefaultTextStyle.merge(
-        style: const TextStyle(fontFamilyFallback: ['RenderCJK', 'RenderKana']),
+        style: const TextStyle(fontFamilyFallback: ['RenderCJK']),
         child: ProviderScope(
           retry: elumProviderRetry,
           overrides: [
@@ -183,11 +179,14 @@ List<LayoutIssue> collectTextIssues(WidgetTester tester, String screen) {
       return true;
     });
     if (paragraph.didExceedMaxLines) issues.add((screen: screen, kind: '말줄임', text: text));
-    final lineTops = paragraph
-        .getBoxesForSelection(TextSelection(baseOffset: 0, extentOffset: text.length))
-        .map((box) => (box.top / 4).round())
-        .toSet();
-    if (owner.isNotEmpty && lineTops.length > 1) issues.add((screen: screen, kind: '$owner ${lineTops.length}줄', text: text));
+    // 줄 수: 글꼴이 섞여 상자 높이가 달라도 세로 가운데가 반 줄 이상 벌어져야 다른 줄
+    final boxes = paragraph.getBoxesForSelection(TextSelection(baseOffset: 0, extentOffset: text.length));
+    final centers = boxes.map((box) => (box.top + box.bottom) / 2).toList()..sort();
+    var lines = centers.isEmpty ? 0 : 1;
+    for (var i = 1; i < centers.length; i++) {
+      if (centers[i] - centers[i - 1] > (boxes.first.bottom - boxes.first.top) / 2) lines++;
+    }
+    if (owner.isNotEmpty && lines > 1) issues.add((screen: screen, kind: '$owner $lines줄', text: text));
   }
   return issues;
 }
