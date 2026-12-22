@@ -4202,19 +4202,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyReportRecordSection => '한 주 기록';
 
   @override
-  String get weeklyReportDonutLabel => '완료율';
-
-  @override
-  String weeklyReportDonutSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$sent개 중 $completed개 끝냈어요',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4223,9 +4210,6 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get weeklyReportDaysSection => '요일별 기록';
 
   @override
   String weeklyReportDayBarSemantics(String weekday, int sent, int completed) {

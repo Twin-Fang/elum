@@ -11,14 +11,13 @@ import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../domain/weekly_report.dart';
 import '../../domain/weekly_report_trend.dart';
-import 'weekly_report_day_bars.dart';
+import 'weekly_report_hero_card.dart';
 import 'weekly_report_insight_cards.dart';
 import 'weekly_report_stat_row.dart';
-import 'weekly_report_summary_donut.dart';
 import 'weekly_report_trend_card.dart';
 import 'weekly_report_trend_section.dart';
 
-/// 주간 리포트 본문: 완료율 도넛 > 요일별 막대 > 돌아보기 카드(있을 때) > `한 주 기록`: 숫자 > 주별 추이 > 일과별 기록 > 자주 남은 카드
+/// 주간 리포트 본문: 이야기 · 끝낸 수 · 요일 고리 > 돌아보기 카드(있을 때) > `한 주 기록`: 숫자 > 주별 추이 > 일과별 기록 > 자주 남은 카드
 ///
 /// 사실(횟수)만 보여 준다 — 평가 문구·색으로 잘하고 못함을 가르지 않는다.
 /// 끝낸 일과가 0개인 주는 돌아보기 · 숫자 대신 [noCompletionCard] (있을 때, #1302)
@@ -45,15 +44,11 @@ class WeeklyReportSections extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: revealInOrder([
-        WeeklyReportSummaryDonut(report: report),
-        SizedBox(height: cardGap),
+        WeeklyReportHeroCard(report: report),
         if (noCompletionCard != null) ...[
-          noCompletionCard,
           SizedBox(height: cardGap),
-          WeeklyReportDayBars(days: report.days),
+          noCompletionCard,
         ] else ...[
-          // 가장 보고 싶은 요일별 막대를 첫 화면 안에 (#1302)
-          WeeklyReportDayBars(days: report.days),
           if (insights != null) ...[
             SizedBox(height: cardGap),
             WeeklyReportInsightCards(insights: insights),

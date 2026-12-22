@@ -229,14 +229,15 @@ class ElumScaffold extends StatelessWidget {
                           // 그대로 제목이 되는 화면은 길이를 앱이 정하지 못한다.
                           padding: EdgeInsets.symmetric(horizontal: _titlePaddingH.w),
                           child: Center(
-                            child: Text(
-                              title!,
-                              maxLines: 1,
-                              // 넘치면 48 높이를 뚫고 두 줄이 된다. 자르고 만다 —
-                              // 제목 때문에 화면이 깨지지는 않게 한다.
-                              overflow: TextOverflow.ellipsis,
-                              style: context.typo.navTitle.copyWith(
-                                color: context.colors.textPrimary,
+                            // 긴 번역·큰 글자: 자르지 않고 한 줄 안에서 글자만 줄임 (48 높이 유지)
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                title!,
+                                maxLines: 1,
+                                style: context.typo.navTitle.copyWith(
+                                  color: context.colors.textPrimary,
+                                ),
                               ),
                             ),
                           ),

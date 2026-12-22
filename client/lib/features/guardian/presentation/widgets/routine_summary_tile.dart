@@ -162,7 +162,8 @@ class RoutineSummaryTile extends StatelessWidget {
       language: routine.language,
       child: Text(
         routine.displayTitle,
-        maxLines: 1,
+        // 긴 번역·큰 글자에서도 일과 이름이 잘리지 않게 두 줄까지
+        maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: typo.routineTileTitle.copyWith(color: colors.chipLabel),
       ),
