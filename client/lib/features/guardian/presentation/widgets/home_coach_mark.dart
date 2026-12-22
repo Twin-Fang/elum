@@ -66,7 +66,9 @@ class _HomeCoachMarkState extends ConsumerState<HomeCoachMark> {
       case HomeCoachStep.swipeRoutine:
         // 열린 줄에서 삭제·수정 두 버튼의 가운데를 가리킨다 (시안 화살표 x=305).
         // 줄의 실제 폭 (태블릿 2열 · 가로 목록 칸에서도 맞게). 아직 안 그려졌으면 폰 줄 폭으로 가늠
-        final rowWidth = widget.swipeKey.currentContext?.size?.width ?? MediaQuery.sizeOf(context).width - 32.w;
+        // build 중에는 context.size 사용 불가(debug 예외) > 렌더 상자에서 직전 배치 폭 읽기 (#1683)
+        final row = widget.swipeKey.currentContext?.findRenderObject();
+        final rowWidth = row is RenderBox && row.hasSize ? row.size.width : MediaQuery.sizeOf(context).width - 32.w;
         final actions =
             (RoutineSwipeActions.deleteWidth +
                     RoutineSwipeActions.actionGap +
