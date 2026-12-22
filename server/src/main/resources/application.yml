@@ -15,8 +15,8 @@ spring:
   servlet:
     multipart:
       enabled: true # 파일 업로드 허용
-      max-file-size: 200MB # 업로드 파일 최대 크기
-      max-request-size: 1000MB # 요청 전체 최대 크기
+      max-file-size: 10MB # 업로드 파일 최대 크기
+      max-request-size: 20MB # 요청 전체 최대 크기
       file-size-threshold: 10MB
   mvc:
     format:
