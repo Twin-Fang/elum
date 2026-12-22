@@ -25,7 +25,7 @@ public interface RoutineProgressDocs {
 
       **처리 로직**
       1. 본인 소유 일과인지, CONFIRMED/COMPLETED 상태인지 확인합니다.
-      2. 집합에 이 일과의 단계가 아닌 id가 있으면 404를 반환합니다.
+      2. 이 일과의 단계가 아닌 id(지운 카드 등)는 무시합니다.
       3. 집합에 있는 단계는 완료, 없는 단계는 미완료로 맞춥니다. 처음 완료되는 단계에만 완료 시각을 찍습니다.
       4. 별(totalStars)은 완료 수의 **차이만큼만** 움직입니다. 같은 요청을 여러 번 보내도 결과가 같습니다(멱등).
       5. 전부 완료면 COMPLETED, 아니면 CONFIRMED로 상태를 맞춥니다.
@@ -48,11 +48,11 @@ public interface RoutineProgressDocs {
     ),
     @ApiResponse(
       responseCode = "404",
-      description = "존재하지 않는 일과이거나, 집합에 이 일과의 단계가 아닌 id가 섞인 경우",
+      description = "존재하지 않는 일과인 경우",
       content = @Content(
         schema = @Schema(implementation = ErrorResponse.class),
         examples = @ExampleObject(
-          value = "{\"errorCode\":\"ROUTINE_STEP_NOT_FOUND\",\"errorMessage\":\"존재하지 않는 단계예요.\"}"
+          value = "{\"errorCode\":\"ROUTINE_NOT_FOUND\",\"errorMessage\":\"존재하지 않는 일과예요.\"}"
         )
       )
     ),
