@@ -282,6 +282,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loginOfflineFallback => 'Conéctate e inténtalo de nuevo';
 
   @override
+  String get pinRecoveryDeviceCheckReason =>
+      'Desbloquea este teléfono para crear una nueva contraseña';
+
+  @override
+  String get pinRecoveryOtherAccountTitle => 'Es otra cuenta';
+
+  @override
+  String get pinRecoveryOtherAccountMessage =>
+      'Inicia sesión con la cuenta que usabas';
+
+  @override
   String get loginFailedTitle => 'No se pudo iniciar sesión';
 
   @override

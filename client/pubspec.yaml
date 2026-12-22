@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 2.113.3+408
+version: 2.113.4+409
 
 environment:
   sdk: ^3.10.8
@@ -100,6 +100,7 @@ dependencies:
   webview_flutter: ^4.14.1
   # 카드 저장하기: 사진 앱에 바로 저장 (#1461)
   gal: ^2.3.3
+  local_auth: ^3.0.2
 
 # path_provider_foundation 2.5+가 끌고 오는 objective_c의 build hook이
 # build_runner AOT 컴파일을 깨뜨린다 (troubleshooting.md "build_runner AOT 컴파일 실패").

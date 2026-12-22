@@ -272,6 +272,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get loginOfflineFallback => '연결한 뒤 다시 해 주세요';
 
   @override
+  String get pinRecoveryDeviceCheckReason => '비밀암호를 새로 만들려면 이 휴대폰 잠금을 확인해요';
+
+  @override
+  String get pinRecoveryOtherAccountTitle => '다른 계정이에요';
+
+  @override
+  String get pinRecoveryOtherAccountMessage => '쓰던 계정으로 로그인해 주세요';
+
+  @override
   String get loginFailedTitle => '로그인하지 못했어요';
 
   @override

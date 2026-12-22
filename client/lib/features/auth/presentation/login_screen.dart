@@ -17,6 +17,7 @@ import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../core/widgets/login_scene.dart';
 import '../application/login_controller.dart';
+import '../data/device_owner_check.dart';
 import '../data/auth_repository.dart';
 import '../data/oauth_sdk.dart';
 import '../../../core/router/routes.dart';
@@ -95,6 +96,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final l10n = context.l10n;
     setState(() => _pending = provider);
 
+    // 암호 찾기: 구글·네이버는 저장된 로그인으로 바로 통과해 휴대폰 주인 확인을 먼저 받음 (#1664)
+    // 카카오는 비밀번호 재입력, 애플은 시스템 시트가 기기 인증을 요구
+    if (widget.isPinRecovery &&
+        (provider == OAuthProvider.google || provider == OAuthProvider.naver)) {
+      final isOwner = await ref.read(deviceOwnerCheckProvider).confirm(l10n.pinRecoveryDeviceCheckReason);
+      if (!mounted) return;
+      if (!isOwner) {
+        setState(() => _pending = null);
+        return;
+      }
+    }
+
     final result = await ref
         .read(loginControllerProvider)
         .signIn(provider, isPinRecovery: widget.isPinRecovery);
@@ -144,6 +157,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           title: l10n.loginDuplicateTitle,
           fallback: l10n.loginDuplicateFallback,
           fallbackCode: 'E-DUP',
+        );
+      case AuthOutcome.otherAccount:
+        await _alert(
+          result,
+          title: l10n.pinRecoveryOtherAccountTitle,
+          fallback: l10n.pinRecoveryOtherAccountMessage,
+          fallbackCode: 'E-ACCOUNT',
         );
       case AuthOutcome.offline:
         await _alert(

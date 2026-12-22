@@ -281,6 +281,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginOfflineFallback => 'Connect, then try again';
 
   @override
+  String get pinRecoveryDeviceCheckReason =>
+      'Unlock this phone to set a new passcode';
+
+  @override
+  String get pinRecoveryOtherAccountTitle => 'That\'s a different account';
+
+  @override
+  String get pinRecoveryOtherAccountMessage =>
+      'Sign in with the account you were using';
+
+  @override
   String get loginFailedTitle => 'Couldn\'t log in';
 
   @override

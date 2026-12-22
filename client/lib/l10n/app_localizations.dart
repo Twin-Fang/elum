@@ -566,6 +566,24 @@ abstract class AppLocalizations {
   /// **'연결한 뒤 다시 해 주세요'**
   String get loginOfflineFallback;
 
+  /// 암호 찾기: 휴대폰 잠금 확인 창의 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'비밀암호를 새로 만들려면 이 휴대폰 잠금을 확인해요'**
+  String get pinRecoveryDeviceCheckReason;
+
+  /// 암호 찾기: 다른 계정 로그인 알림 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 계정이에요'**
+  String get pinRecoveryOtherAccountTitle;
+
+  /// 같은 알림의 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'쓰던 계정으로 로그인해 주세요'**
+  String get pinRecoveryOtherAccountMessage;
+
   /// 로그인 실패의 제목
   ///
   /// In ko, this message translates to:
