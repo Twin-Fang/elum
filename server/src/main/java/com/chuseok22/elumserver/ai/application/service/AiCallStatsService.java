@@ -65,6 +65,15 @@ public class AiCallStatsService {
     return buckets;
   }
 
+  /** from 이후 합계: 호출 수, 성공 수, 추정 비용 */
+  public AiUsageSummary summarizeSince(LocalDateTime from) {
+    AiCallLogRepository.AiCallStats stats = aiCallLogRepository.statsSince(from);
+    return new AiUsageSummary(stats.getTotalCount(), stats.getSuccessCount(), stats.getTotalCostUsd());
+  }
+
+  public record AiUsageSummary(long totalCount, long successCount, double costUsd) {
+  }
+
   /** 기간[from, to) 유형별 합계 */
   public List<AiCallTypeUsage> sumUsageByCallType(LocalDateTime from, LocalDateTime to) {
     return aiCallLogRepository.sumUsageByCallTypeBetween(from, to).stream()

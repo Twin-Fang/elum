@@ -11,7 +11,7 @@
 # 무엇을 하나
 # - 운영 서버의 /healthz 를 묻는다. 실패하면 60초 뒤 한 번 더, 그래도 실패면 장애 알림 Discord 로 보낸다
 # - 실행 사이에 상태를 저장하지 않는다. 장애가 이어지는 동안 30분마다 알림, 회복 알림은 없다
-# - Secret DISCORD_INCIDENT_WEBHOOK_URL 이 없으면 알림만 건너뛰고 job 은 실패로 남긴다
+# - Secret CONTROL_TOWER_EVENT_TOKEN 이 없으면 알림만 건너뛰고 job 은 실패로 남긴다
 # ===================================================================
 
 name: PROJECT-ELUM-UPTIME-CHECK
@@ -57,26 +57,26 @@ jobs:
           echo "code=${code}" >> "$GITHUB_OUTPUT"
           echo "[uptime] ${TARGET_URL} -> HTTP ${code}"
 
-      - name: 장애 Discord 알림
+      - name: 장애 알림 (관제소)
         if: ${{ steps.health.outputs.code != '200' }}
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_INCIDENT_WEBHOOK_URL }}
+          CONTROL_TOWER_EVENT_TOKEN: ${{ secrets.CONTROL_TOWER_EVENT_TOKEN }}
           TARGET_NAME: ${{ matrix.target.name }}
           TARGET_URL: ${{ matrix.target.url }}
           HTTP_CODE: ${{ steps.health.outputs.code }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if [ -z "${DISCORD_WEBHOOK_URL}" ]; then
-            echo "::warning::DISCORD_INCIDENT_WEBHOOK_URL 미등록 -> 장애 알림 건너뜀"
+          if [ -z "${CONTROL_TOWER_EVENT_TOKEN}" ]; then
+            echo "::warning::CONTROL_TOWER_EVENT_TOKEN 미등록 -> 장애 알림 건너뜀"
           else
-            NOW_KST="$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M:%S')"
-            MESSAGE="$(printf '**[ELUM 장애] %s 응답 없음**\n시각: %s (KST)\n주소: %s\nHTTP: %s\n실행 기록: %s' \
-              "${TARGET_NAME}" "${NOW_KST}" "${TARGET_URL}" "${HTTP_CODE}" "${RUN_URL}")"
-            # allowed_mentions 비움 > 멘션 없음. 웹훅 주소는 출력하지 않는다
-            jq -n --arg content "${MESSAGE}" '{content: $content, allowed_mentions: {parse: []}}' \
+            BODY="$(printf '주소: %s\nHTTP: %s\n실행 기록: %s' "${TARGET_URL}" "${HTTP_CODE}" "${RUN_URL}")"
+            # 토큰은 출력하지 않는다
+            jq -n --arg title "[ELUM 장애] ${TARGET_NAME} 응답 없음" --arg body "${BODY}" \
+              '{project: "elum", kind: "error", severity: "critical", title: $title, body: $body}' \
               | curl -fsS --max-time 15 -o /dev/null -w '%{http_code}\n' \
-                  -H 'Content-Type: application/json' --data @- "${DISCORD_WEBHOOK_URL}" \
-              || echo "::warning::장애 Discord 알림 발송 실패"
+                  -H 'Content-Type: application/json' -H "X-Control-Token: ${CONTROL_TOWER_EVENT_TOKEN}" --data @- \
+                  https://ai.suhsaechan.kr/api/flask/control/events \
+              || echo "::warning::장애 알림 발송 실패"
           fi
           # 장애를 Actions 화면에도 남긴다
           echo "::error::${TARGET_NAME} 응답 없음 (HTTP ${HTTP_CODE})"

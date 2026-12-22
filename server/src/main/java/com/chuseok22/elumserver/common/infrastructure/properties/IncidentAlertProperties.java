@@ -4,12 +4,12 @@ import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * 장애 알림 설정: Discord 웹훅 주소, 관리자 화면 기준 주소, 5xx 급증 기준, 쿨다운, AI 연속 실패 기준 (#648)
- * 웹훅 주소가 비거나 https 가 아니면 알림만 꺼짐 (서버 기동은 막지 않음)
+ * 장애 알림 설정: 관제소 이벤트 주소, 관리자 화면 기준 주소, 5xx 급증 기준, 쿨다운, AI 연속 실패 기준 (#648)
+ * 이벤트 주소가 비거나 https 가 아니면 알림만 꺼짐 (서버 기동은 막지 않음)
  */
 @ConfigurationProperties(prefix = "elum.incident-alert")
 public record IncidentAlertProperties(
-  String discordWebhookUrl,
+  String eventUrl,
   String adminBaseUrl,
   Integer serverErrorThreshold,
   Integer serverErrorWindowSeconds,
@@ -28,7 +28,7 @@ public record IncidentAlertProperties(
   private static final int DEFAULT_AI_CONSECUTIVE_FAILURE_THRESHOLD = 5;
 
   public IncidentAlertProperties {
-    discordWebhookUrl = discordWebhookUrl == null ? "" : discordWebhookUrl.trim();
+    eventUrl = eventUrl == null ? "" : eventUrl.trim();
     adminBaseUrl = adminBaseUrl == null ? "" : BaseUrls.withoutTrailingSlash(adminBaseUrl.trim());
     serverErrorThreshold = positiveOrDefault(serverErrorThreshold, DEFAULT_SERVER_ERROR_THRESHOLD);
     serverErrorWindowSeconds = positiveOrDefault(serverErrorWindowSeconds, DEFAULT_SERVER_ERROR_WINDOW_SECONDS);
@@ -37,12 +37,12 @@ public record IncidentAlertProperties(
       positiveOrDefault(aiConsecutiveFailureThreshold, DEFAULT_AI_CONSECUTIVE_FAILURE_THRESHOLD);
   }
 
-  public boolean hasDiscordWebhookUrl() {
-    return !discordWebhookUrl.isEmpty();
+  public boolean hasEventUrl() {
+    return !eventUrl.isEmpty();
   }
 
-  public boolean isDiscordWebhookUrlHttps() {
-    return discordWebhookUrl.startsWith(HTTPS_SCHEME_PREFIX);
+  public boolean isEventUrlHttps() {
+    return eventUrl.startsWith(HTTPS_SCHEME_PREFIX);
   }
 
   public Duration serverErrorWindow() {
