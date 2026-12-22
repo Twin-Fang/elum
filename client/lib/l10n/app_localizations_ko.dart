@@ -1490,6 +1490,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianSettingsTerms => '약관 및 개인정보처리방침';
 
   @override
+  String get guardianSettingsAdPrivacy => '광고 개인정보 설정';
+
+  @override
   String get guardianSettingsFeedback => '의견 보내기';
 
   @override

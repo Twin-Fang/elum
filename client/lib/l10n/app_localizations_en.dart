@@ -1570,6 +1570,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianSettingsTerms => 'Terms and Privacy Policy';
 
   @override
+  String get guardianSettingsAdPrivacy => 'Ad privacy settings';
+
+  @override
   String get guardianSettingsFeedback => 'Send feedback';
 
   @override

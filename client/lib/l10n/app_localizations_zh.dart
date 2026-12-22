@@ -1480,6 +1480,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianSettingsTerms => '条款及隐私政策';
 
   @override
+  String get guardianSettingsAdPrivacy => '广告隐私设置';
+
+  @override
   String get guardianSettingsFeedback => '发送意见';
 
   @override
