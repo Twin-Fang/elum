@@ -80,21 +80,21 @@
   "adRewardConfirming": "크레딧을 확인하고 있어요",
   "@adRewardConfirming": { "description": "광고를 본 뒤 서버 지급을 기다리는 동안의 대기 팝업" },
 
-  "adRewardLoadFailed": "지금은 광고를 불러올 수 없어요.\n잠시 후 다시 해주세요",
+  "adRewardLoadFailed": "지금은 광고를 불러올 수 없어요.\n잠시 후 다시 해 주세요",
   "@adRewardLoadFailed": { "description": "광고 로드 실패 안내" },
-  "adRewardNotWatched": "광고를 끝까지 봐야 크레딧을 받을 수 있어요.\n처음부터 다시 해주세요",
+  "adRewardNotWatched": "광고를 끝까지 봐야 크레딧을 받을 수 있어요.\n처음부터 다시 해 주세요",
   "@adRewardNotWatched": { "description": "광고를 중간에 닫았을 때의 안내" },
   "adRewardSlow": "크레딧 확인이 늦어지고 있어요.\n광고는 다시 안 봐도 돼요. 내 정보 → 내 크레딧 보기에서 확인해 주세요",
   "@adRewardSlow": { "description": "시청은 끝났는데 지급 확인이 오지 않을 때의 안내" },
-  "adRewardDailyLimit": "오늘은 광고로 받을 수 있는 크레딧을 모두 받았어요.\n내일 다시 해주세요",
+  "adRewardDailyLimit": "오늘은 광고로 받을 수 있는 크레딧을 모두 받았어요.\n내일 다시 해 주세요",
   "@adRewardDailyLimit": { "description": "하루 한도를 다 받았을 때의 안내" },
-  "adRewardCheckAccount": "지금은 광고로 크레딧을 받을 수 없어요.\n계정 상태를 확인해주세요",
+  "adRewardCheckAccount": "지금은 광고로 크레딧을 받을 수 없어요.\n계정 상태를 확인해 주세요",
   "@adRewardCheckAccount": { "description": "계정이 동결돼 받을 수 없을 때의 안내" },
   "adRewardUnavailable": "지금은 광고로 크레딧을 받을 수 없어요.",
   "@adRewardUnavailable": { "description": "광고 보상 기능이 꺼져 있을 때의 안내" },
-  "adRewardUnavailableRetry": "지금은 광고로 크레딧을 받을 수 없어요.\n잠시 후 다시 해주세요",
+  "adRewardUnavailableRetry": "지금은 광고로 크레딧을 받을 수 없어요.\n잠시 후 다시 해 주세요",
   "@adRewardUnavailableRetry": { "description": "세션을 못 만든 알 수 없는 이유의 안내" },
-  "adRewardFailed": "크레딧을 받지 못했어요.\n잠시 후 다시 해주세요",
+  "adRewardFailed": "크레딧을 받지 못했어요.\n잠시 후 다시 해 주세요",
   "@adRewardFailed": { "description": "서버가 지급하지 않은 그 밖의 이유의 안내" },
 
   "commonPopupClose": "팝업 닫기",
@@ -112,13 +112,13 @@
   "sentenceStop": ".",
   "@sentenceStop": { "description": "제목 문장이 문장부호 없이 끝날 때 붙이는 마침표. 일본어·중국어는 。" },
 
-  "failureHintOffline": "인터넷 연결을 확인해주세요",
+  "failureHintOffline": "인터넷 연결을 확인해 주세요",
   "@failureHintOffline": { "description": "서버에 닿지 못했을 때(오프라인) 무엇을 하면 되는지" },
 
-  "failureHintTimeout": "연결이 느려요. 잠시 후 다시 해주세요",
+  "failureHintTimeout": "연결이 느려요. 잠시 후 다시 해 주세요",
   "@failureHintTimeout": { "description": "서버가 제때 답하지 않았을 때의 안내" },
 
-  "failureHintBadCertificate": "안전하지 않은 연결이에요. 다른 망에서 해주세요",
+  "failureHintBadCertificate": "안전하지 않은 연결이에요. 다른 망에서 해 주세요",
   "@failureHintBadCertificate": { "description": "공용 와이파이 가로채기 등 인증서 문제의 안내" },
 
   "coachStepLabel": "안내 {index}/{total}. {message}",
@@ -158,19 +158,19 @@
   "appStatusStoreOpenFailedTitle": "스토어를 열지 못했어요",
   "@appStatusStoreOpenFailedTitle": { "description": "스토어 열기 실패 팝업의 제목" },
 
-  "appStatusStoreOpenFailedFallback": "스토어에서 이룸을 찾아 업데이트해주세요",
+  "appStatusStoreOpenFailedFallback": "스토어에서 이룸을 찾아 업데이트해 주세요",
   "@appStatusStoreOpenFailedFallback": { "description": "스토어 열기 실패 시 직접 하는 방법 안내" },
 
   "appStatusMaintenanceTitle": "지금 점검 중이에요",
   "@appStatusMaintenanceTitle": { "description": "점검 중 화면 제목" },
 
-  "appStatusMaintenanceBody": "점검이 끝나면 다시 쓸 수 있어요.\n조금 뒤에 확인해주세요",
+  "appStatusMaintenanceBody": "점검이 끝나면 다시 쓸 수 있어요.\n조금 뒤에 확인해 주세요",
   "@appStatusMaintenanceBody": { "description": "점검 중 화면의 기본 설명(서버가 문구를 주면 그것이 이긴다)" },
 
   "appStatusRecheck": "다시 확인하기",
   "@appStatusRecheck": { "description": "점검 화면의 버튼" },
 
-  "appStatusUpdateTitle": "지금 업데이트하고\n새로워진 이룸을 이용해보세요!",
+  "appStatusUpdateTitle": "업데이트해야\n이룸을 쓸 수 있어요",
   "@appStatusUpdateTitle": { "description": "강제 업데이트 카드의 문구 (두 줄)" },
 
   "appStatusUpdated": "업데이트했어요",
@@ -257,7 +257,7 @@
   "loginFailedTitle": "로그인하지 못했어요",
   "@loginFailedTitle": { "description": "로그인 실패의 제목" },
 
-  "loginFailedFallback": "잠시 후 다시 시도해 주세요",
+  "loginFailedFallback": "잠시 후 다시 해 주세요",
   "@loginFailedFallback": { "description": "로그인 실패의 안내(서버 문구가 이긴다)" },
 
   "consentTitle": "약관에 동의해 주세요",
@@ -446,7 +446,7 @@
   "pinProfileCreateFailedTitle": "이룸이를 만들지 못했어요",
   "@pinProfileCreateFailedTitle": { "description": "이룸이 만들기 실패 팝업 제목" },
 
-  "pinProfileCreateFailedFallback": "잠시 후 다시 시도해 주세요",
+  "pinProfileCreateFailedFallback": "잠시 후 다시 해 주세요",
   "@pinProfileCreateFailedFallback": { "description": "이룸이 만들기 실패 시 서버가 문구를 못 줄 때의 기본 안내" },
 
   "pinSaveFailedTitle": "설정을 저장하지 못했어요",
@@ -481,7 +481,7 @@
   "@elumiSettingsDisconnectAction": { "description": "연결 끊기 확인 팝업의 위험 버튼 (행동 이름, #1171)" },
   "elumiSettingsDisconnectFailTitle": "연결을 끊지 못했어요",
   "@elumiSettingsDisconnectFailTitle": { "description": "연결 끊기 실패 안내 제목" },
-  "elumiSettingsExitFailedFallback": "잠시 후 다시 시도해 주세요",
+  "elumiSettingsExitFailedFallback": "잠시 후 다시 해 주세요",
   "@elumiSettingsExitFailedFallback": { "description": "연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내" },
 
   "linkStatusTitle": "이룸이 기기",
@@ -499,7 +499,7 @@
   "linkStatusRevokeFailTitle": "연결을 끊지 못했어요",
   "@linkStatusRevokeFailTitle": { "description": "연결 끊기 실패 팝업 제목" },
 
-  "linkStatusRevokeFailedFallback": "잠시 후 다시 시도해 주세요",
+  "linkStatusRevokeFailedFallback": "잠시 후 다시 해 주세요",
   "@linkStatusRevokeFailedFallback": { "description": "연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내" },
 
   "linkStatusRevoked": "연결을 끊었어요",
@@ -572,7 +572,7 @@
   "linkCodeStartButton": "시작하기",
   "@linkCodeStartButton": { "description": "온보딩에서 연 연결 암호 화면의 시작 버튼" },
 
-  "linkCodeLater": "나중에 할게요",
+  "linkCodeLater": "나중에",
   "@linkCodeLater": { "description": "온보딩에서 연 연결 암호 화면의 건너뛰기 글자" },
 
   "linkCodeChangesAfter": "뒤에 코드가 바뀌어요",
@@ -663,7 +663,7 @@
   "guardiansLeaveFailTitle": "나가지 못했어요",
   "@guardiansLeaveFailTitle": {"description": "함께 돌보기 그만두기 실패 팝업 제목"},
 
-  "guardiansLeaveFailedFallback": "잠시 후 다시 시도해 주세요",
+  "guardiansLeaveFailedFallback": "잠시 후 다시 해 주세요",
   "@guardiansLeaveFailedFallback": {"description": "나가기 실패 시 서버가 문구를 못 줄 때의 기본 안내"},
 
   "guardiansLeft": "{name}에서 나왔어요",
@@ -672,7 +672,7 @@
   "guardiansNameEditFailTitle": "이름을 고치지 못했어요",
   "@guardiansNameEditFailTitle": {"description": "내 이름 고치기 실패 팝업 제목"},
 
-  "guardiansNameEditFailedFallback": "잠시 후 다시 시도해 주세요",
+  "guardiansNameEditFailedFallback": "잠시 후 다시 해 주세요",
   "@guardiansNameEditFailedFallback": {"description": "이름 고치기 실패 시 서버가 문구를 못 줄 때의 기본 안내"},
 
   "guardiansTitle": "함께하는 사람",
@@ -762,7 +762,7 @@
   "inviteEnterExpired": "초대 코드가 만료됐어요. 새 코드를 받아 주세요",
   "@inviteEnterExpired": {"description": "만료된 코드일 때 서버가 문구를 못 줄 때의 기본 안내"},
 
-  "inviteEnterTooManyAttempts": "잠시 뒤에 다시 해 주세요",
+  "inviteEnterTooManyAttempts": "잠시 후 다시 해 주세요",
   "@inviteEnterTooManyAttempts": {"description": "시도 한도에 걸렸을 때 서버가 문구를 못 줄 때의 기본 안내"},
 
   "inviteEnterAlreadyGuardian": "이미 함께하고 있는 이룸이예요",
@@ -841,7 +841,7 @@
   "cardPhotoUnreadable": "사진을 읽지 못했어요. 다른 사진을 골라 주세요",
   "@cardPhotoUnreadable": { "description": "카드 사진 업로드 실패 — 읽기" },
 
-  "cardPhotoPickFailed": "사진을 가져오지 못했어요. 다시 해주세요",
+  "cardPhotoPickFailed": "사진을 가져오지 못했어요. 다시 해 주세요",
   "@cardPhotoPickFailed": { "description": "카드 사진 고르기 실패" },
 
   "routineLoadingPrepareTitle": "루미가 내용을\n정리하고 있어요",
@@ -1010,7 +1010,7 @@
   "pinChangeMismatchCreate": "암호가 달라요. 다시 넣어 주세요",
   "@pinChangeMismatchCreate": { "description": "비밀암호 만들기에서 확인 입력이 다를 때의 안내(온보딩 문구와 같다)" },
 
-  "pinChangeMismatch": "암호가 달라요. 다시 입력해 주세요",
+  "pinChangeMismatch": "암호가 달라요. 다시 넣어 주세요",
   "@pinChangeMismatch": { "description": "비밀암호 바꾸기에서 입력이 다를 때의 안내(시안 문구)" },
 
   "pinChangeCreateFailedTitle": "비밀암호를 만들지 못했어요",
@@ -1060,7 +1060,7 @@
   "rewardSaveFailedTitle": "보상을 저장하지 못했어요",
   "@rewardSaveFailedTitle": { "description": "보상 고치기 저장 실패 팝업 제목" },
 
-  "rewardSaveFailedFallback": "잠시 후 다시 시도해주세요",
+  "rewardSaveFailedFallback": "잠시 후 다시 해 주세요",
   "@rewardSaveFailedFallback": { "description": "보상 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "rewardRemoveLabel": "보상 없애기",
@@ -1120,7 +1120,7 @@
   "@rewardHeadlineTitle": { "description": "보상 정하기 화면 큰 제목(줄바꿈은 시안 그대로)" },
 
 
-  "rewardLater": "나중에 할게요",
+  "rewardLater": "나중에",
   "@rewardLater": { "description": "보상 정하기를 건너뛰는 밑줄 링크" },
 
   "imageStyleChangedSnack": "그림 방식을 바꿨어요",
@@ -1129,7 +1129,7 @@
   "imageStyleSaveFailedTitle": "그림 방식을 저장하지 못했어요",
   "@imageStyleSaveFailedTitle": { "description": "그림 방식 저장 실패 팝업 제목" },
 
-  "imageStyleSaveFailedFallback": "잠시 후 다시 시도해주세요",
+  "imageStyleSaveFailedFallback": "잠시 후 다시 해 주세요",
   "@imageStyleSaveFailedFallback": { "description": "그림 방식 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "imageStyleTitle": "그림 방식",
@@ -1177,7 +1177,7 @@
   "draftRoutinesDeleteFailedTitle": "임시저장을 지우지 못했어요",
   "@draftRoutinesDeleteFailedTitle": { "description": "임시저장 삭제 실패 팝업 제목" },
 
-  "draftRoutinesDeleteFailedFallback": "잠시 후 다시 시도해 주세요",
+  "draftRoutinesDeleteFailedFallback": "잠시 후 다시 해 주세요",
   "@draftRoutinesDeleteFailedFallback": { "description": "임시저장 삭제 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "draftRoutinesRewardUnset": "보상 아직 안 정했어요",
@@ -1208,19 +1208,19 @@
   "cardReviewSaveFailedTitle": "일과를 저장하지 못했어요",
   "@cardReviewSaveFailedTitle": { "description": "일과 저장 실패 팝업 제목" },
 
-  "cardReviewSaveFailedFallback": "잠시 후 다시 시도해주세요",
+  "cardReviewSaveFailedFallback": "잠시 후 다시 해 주세요",
   "@cardReviewSaveFailedFallback": { "description": "일과 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "cardReviewEditFailedTitle": "고친 내용을 저장하지 못했어요",
   "@cardReviewEditFailedTitle": { "description": "카드 고친 내용 저장 실패 팝업 제목" },
 
-  "cardReviewEditFailedFallback": "잠시 후 다시 시도해주세요",
+  "cardReviewEditFailedFallback": "잠시 후 다시 해 주세요",
   "@cardReviewEditFailedFallback": { "description": "카드 고친 내용 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "cardReviewAddFailedTitle": "카드를 추가하지 못했어요",
   "@cardReviewAddFailedTitle": { "description": "카드 추가 실패 팝업 제목" },
 
-  "cardReviewAddFailedFallback": "잠시 후 다시 시도해주세요",
+  "cardReviewAddFailedFallback": "잠시 후 다시 해 주세요",
   "@cardReviewAddFailedFallback": { "description": "카드 추가 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "cardImageGeneratingLabel": "그림을 만들고 있어요",
@@ -1246,7 +1246,7 @@
   "routineInputTitle": "오늘은 어떤 준비가\n필요한가요?",
   "@routineInputTitle": { "description": "일과 입력 화면 큰 제목(줄바꿈은 디자인이 정한 대로)" },
 
-  "routineInputHint": "평소 이야기하듯 입력해주세요",
+  "routineInputHint": "평소 이야기하듯 입력해 주세요",
   "@routineInputHint": { "description": "일과 입력창 안내 글(포커스가 없을 때)" },
 
   "routineInputGuideTitle": "이렇게 적으면 좋아요",
@@ -1271,7 +1271,7 @@
   "guardianSettingsWithdrawFailedTitle": "탈퇴하지 못했어요",
   "@guardianSettingsWithdrawFailedTitle": { "description": "회원탈퇴 실패 팝업 제목" },
 
-  "guardianSettingsWithdrawFailedFallback": "잠시 후 다시 시도해주세요",
+  "guardianSettingsWithdrawFailedFallback": "잠시 후 다시 해 주세요",
   "@guardianSettingsWithdrawFailedFallback": { "description": "회원탈퇴 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
 
   "guardianSettingsWithdrawAppStoreSubscriptionNotice": "Pro 구독은 탈퇴해도 이어져요\n앱스토어에서\n직접 해지해 주세요",
@@ -1359,7 +1359,7 @@
   "feedbackIncludeLog": "앱 상태 기록과 기기 정보 보내기",
   "@feedbackIncludeLog": { "description": "의견과 함께 최근 앱 상태 기록을 보낼지 고르는 체크 문구" },
 
-  "feedbackSend": "보내기",
+  "feedbackSend": "의견 보내기",
   "@feedbackSend": { "description": "의견 보내기 버튼" },
 
   "feedbackSent": "의견을 보냈어요",
@@ -1651,7 +1651,7 @@
   "routineDetailReorderFailedTitle": "순서를 저장하지 못했어요",
   "@routineDetailReorderFailedTitle": {"description": "일과 상세 시트에서 카드 순서 저장이 실패했을 때 제목"},
 
-  "routineDetailReorderFailedFallback": "잠시 후 다시 시도해주세요",
+  "routineDetailReorderFailedFallback": "잠시 후 다시 해 주세요",
   "@routineDetailReorderFailedFallback": {"description": "일과 상세 시트에서 카드 순서 저장이 실패했을 때 서버 문구가 없을 때의 안내"},
 
   "routineDetailRerun": "일과 다시하기",
@@ -1684,7 +1684,7 @@
   "todayRoutineReorderFailedTitle": "순서를 저장하지 못했어요",
   "@todayRoutineReorderFailedTitle": {"description": "보호자 홈에서 일과 순서 저장이 실패했을 때 제목"},
 
-  "todayRoutineReorderFailedFallback": "잠시 후 다시 시도해 주세요",
+  "todayRoutineReorderFailedFallback": "잠시 후 다시 해 주세요",
   "@todayRoutineReorderFailedFallback": {"description": "보호자 홈에서 일과 순서 저장이 실패했을 때 서버 문구가 없을 때의 안내"},
 
   "todayRoutineDeleteConfirmTitle": "일과를 지울까요?",
@@ -1700,7 +1700,7 @@
   "todayRoutineDeleteFailedTitle": "일과를 지우지 못했어요",
   "@todayRoutineDeleteFailedTitle": {"description": "보호자 홈에서 일과 삭제가 실패했을 때 제목"},
 
-  "todayRoutineDeleteFailedFallback": "잠시 후 다시 시도해 주세요",
+  "todayRoutineDeleteFailedFallback": "잠시 후 다시 해 주세요",
   "@todayRoutineDeleteFailedFallback": {"description": "보호자 홈에서 일과 삭제가 실패했을 때 서버 문구가 없을 때의 안내"},
 
   "todayRoutineLoadFailedFallback": "일과를 불러오지 못했어요",
@@ -1709,7 +1709,7 @@
   "todayRoutineRerunFailedTitle": "일과를 다시 만들지 못했어요",
   "@todayRoutineRerunFailedTitle": {"description": "지난 일과를 오늘로 복제하다 실패했을 때 제목"},
 
-  "todayRoutineRerunFailedFallback": "잠시 후 다시 시도해 주세요",
+  "todayRoutineRerunFailedFallback": "잠시 후 다시 해 주세요",
   "@todayRoutineRerunFailedFallback": {"description": "지난 일과를 오늘로 복제하다 실패했을 때 서버 문구가 없을 때의 안내"},
 
   "todayRoutineCopied": "{title}{batchim, select, yes{을} other{를}} 오늘 일과에 담았어요",
@@ -1866,7 +1866,7 @@
   "@issuedCodeCopyFailedTitle": {"description": "코드·연결 암호 클립보드 복사 실패 팝업 제목(에러 코드 E-CODE-COPY 는 팝업이 붙인다)"},
   "issuedCodeCopyFailedFallback": "화면에 보이는 코드를 직접 알려 주세요",
   "@issuedCodeCopyFailedFallback": {"description": "코드·연결 암호 복사 실패 팝업의 할 일 안내"},
-  "linkShareMessage": "이룸이가 쓸 기기를 연결해요. 그 기기에서 아래 링크를 누르면 이룸 앱에 연결 코드가 채워져요.\n연결 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어주세요.\n연결 코드 {code}",
+  "linkShareMessage": "이룸이가 쓸 기기를 연결해요. 그 기기에서 아래 링크를 누르면 이룸 앱에 연결 코드가 채워져요.\n연결 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어 주세요.\n연결 코드 {code}",
   "@linkShareMessage": {"description": "연결 코드 링크를 메신저로 보낼 때의 글. 보내는 사람의 앱 언어로 만들어진다. url 은 링크(번역하지 않는다), code 는 3-3 으로 끊은 연결 코드", "placeholders": {"minutes": {"type": "int"}, "url": {"type": "String"}, "code": {"type": "String"}}},
   "linkRejectedAlreadyLinked": "이미 연결된 기기예요",
   "@linkRejectedAlreadyLinked": {"description": "이미 연결된 이룸이 기기에서 연결 링크를 열었을 때 토스트"},
@@ -2212,7 +2212,7 @@
   "@routineLibraryAlreadySent": { "description": "같은 날 두 번 보내려 할 때 알림" },
   "routineLibrarySendFailedTitle": "보내지 못했어요",
   "@routineLibrarySendFailedTitle": { "description": "보내기 실패 팝업 제목" },
-  "routineLibraryActionFailedFallback": "잠시 뒤 다시 해 주세요",
+  "routineLibraryActionFailedFallback": "잠시 후 다시 해 주세요",
   "@routineLibraryActionFailedFallback": { "description": "일과관리 동작 실패 팝업 기본 설명" },
   "routineLibraryCopied": "복사본을 만들었어요",
   "@routineLibraryCopied": { "description": "복사하기 성공 알림" },
@@ -2447,7 +2447,7 @@
   "@elumiInfoSaved": {"description": "이룸이 정보를 저장한 뒤 알림"},
   "elumiInfoSaveFailedTitle": "저장하지 못했어요",
   "@elumiInfoSaveFailedTitle": {"description": "이룸이 정보 저장 실패 팝업 제목"},
-  "elumiInfoSaveFailedFallback": "잠시 후 다시 시도해 주세요",
+  "elumiInfoSaveFailedFallback": "잠시 후 다시 해 주세요",
   "@elumiInfoSaveFailedFallback": {"description": "이룸이 정보 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)"},
   "elumiInfoNotFound": "이룸이 정보를 불러오지 못했어요",
   "@elumiInfoNotFound": {"description": "이룸이 정보 화면: 회원 정보를 못 받았거나 그 이룸이가 목록에 없을 때"},
@@ -2522,17 +2522,17 @@
   "@talkViewGrid": { "description": "상세 보기 전환 칩: 카드를 2열 격자로 모아 보기" },
   "talkViewLarge": "크게 보기",
   "@talkViewLarge": { "description": "상세 보기 전환 칩: 카드를 한 장씩 크게 넘겨 보기" },
-  "talkHelpfulFailed": "도움돼요를 바꾸지 못했어요. 잠시 뒤에 다시 해 주세요",
+  "talkHelpfulFailed": "도움돼요를 바꾸지 못했어요. 잠시 후 다시 해 주세요",
   "@talkHelpfulFailed": { "description": "상세 화면: 도움돼요 누르기 실패 안내(팝업)" },
   "talkImportButton": "일과로 가져오기",
   "@talkImportButton": { "description": "상세 카드 아래 버튼: 이 일과를 내 일과관리로 가져오기 (앞의 내려받기는 아이콘)" },
-  "talkImportedButton": "✓ 일과 관리에 넣었어요",
+  "talkImportedButton": "일과 관리에 넣었어요",
   "@talkImportedButton": { "description": "상세 카드 아래 버튼: 이미 가져온 글(다시 누르면 한 번 더 넣는다)" },
   "talkShareLinkButton": "공유하기",
   "@talkShareLinkButton": { "description": "상세 머리 줄 오른쪽 공유 아이콘의 읽기 이름: 이 글 링크를 메신저 등 앱 밖으로 보내기 (올리기와 다르다)" },
   "talkShareLinkMessage": "{title}\n이룸 이야기에서 같이 봐요\n\n{url}",
   "@talkShareLinkMessage": { "description": "이야기 글 링크를 메신저로 보낼 때의 글. title 은 글 제목, url 은 링크(번역하지 않는다)", "placeholders": { "title": { "type": "String" }, "url": { "type": "String" } } },
-  "talkShareLinkFailed": "공유하지 못했어요. 잠시 뒤에 다시 해 주세요",
+  "talkShareLinkFailed": "공유하지 못했어요. 잠시 후 다시 해 주세요",
   "@talkShareLinkFailed": { "description": "상세 화면: 공유 시트를 띄우지 못했을 때 안내(팝업)" },
   "talkPostLinkRejectedOnElumiDevice": "이야기 글은 보호자 기기에서 볼 수 있어요",
   "@talkPostLinkRejectedOnElumiDevice": { "description": "이룸이 전용 기기에서 이야기 글 링크를 열었을 때의 토스트" },
@@ -2542,7 +2542,7 @@
   "@talkImportSheetHint": { "description": "가져오기 시트 안내: 일과관리에만 들어가고 이룸이에게는 보호자가 보내야 간다" },
   "talkImportElumiLabel": "이룸이",
   "@talkImportElumiLabel": { "description": "가져오기 시트: 어느 이룸이의 일과관리에 넣을지 고르는 줄 이름 (연결된 이룸이가 2명 이상일 때만)" },
-  "talkImportConfirm": "완료",
+  "talkImportConfirm": "가져오기",
   "@talkImportConfirm": { "description": "가져오기 시트 확인 버튼 (묶음을 안 고르면 묶음 없이 넣는다)" },
   "talkImportNoElumiTitle": "이룸이를 먼저 연결해 주세요",
   "@talkImportNoElumiTitle": { "description": "가져오기 시트: 연결된 이룸이가 한 명도 없을 때 안내" },
@@ -2555,7 +2555,7 @@
   },
   "talkImportGoToLibrary": "보러 가기",
   "@talkImportGoToLibrary": { "description": "가져온 직후 토스트의 버튼: 일과관리 칸으로 이동" },
-  "talkImportFailedTitle": "일과 관리에 넣지 못했어요",
+  "talkImportFailedTitle": "일과를 가져오지 못했어요",
   "@talkImportFailedTitle": { "description": "가져오기 실패 팝업 제목" },
   "talkCommentsTitle": "댓글",
   "@talkCommentsTitle": { "description": "상세 화면: 댓글 목록 제목" },
@@ -2577,11 +2577,11 @@
   "@talkCommentsFailed": { "description": "상세 화면: 댓글 첫 쪽 불러오기 실패 안내(다시 하기 버튼과 에러 코드가 아래에 붙는다)" },
   "talkCommentHint": "댓글을 남겨 보세요",
   "@talkCommentHint": { "description": "상세 화면 댓글 입력창 안내 문구" },
-  "talkCommentSend": "보내기",
+  "talkCommentSend": "댓글 달기",
   "@talkCommentSend": { "description": "상세 화면 댓글 보내기 버튼" },
   "talkCommentSendFailedTitle": "댓글을 보내지 못했어요",
   "@talkCommentSendFailedTitle": { "description": "댓글 보내기 실패 팝업 제목" },
-  "talkFailedFallback": "잠시 뒤에 다시 해 주세요",
+  "talkFailedFallback": "잠시 후 다시 해 주세요",
   "@talkFailedFallback": { "description": "이야기 실패 팝업의 기본 안내(서버 문구가 없을 때)" },
   "talkCommentDeleteTitle": "댓글을 지울까요?",
   "@talkCommentDeleteTitle": { "description": "내 댓글 지우기 확인 대화상자 제목" },
@@ -2996,7 +2996,7 @@
   "@planVerifyFailedTitle": {"description": "서버가 결제를 거부(400)했을 때 팝업 제목"},
   "planAccountFailedTitle": "계정 정보를 확인하지 못했어요",
   "@planAccountFailedTitle": {"description": "회원 id 를 몰라 결제를 시작하지 못함"},
-  "planFailedFallback": "잠시 후 다시 시도해 주세요",
+  "planFailedFallback": "잠시 후 다시 해 주세요",
   "@planFailedFallback": {"description": "결제 실패 팝업 기본 안내"},
   "planRestoreDone": "Pro를 되찾았어요",
   "@planRestoreDone": {"description": "구매 복원 성공"},
@@ -3277,7 +3277,7 @@
   "@routineScheduleTurnedOffToast": {"description": "반복 끄기 성공 토스트"},
   "routineScheduleSaveFailedTitle": "저장하지 못했어요",
   "@routineScheduleSaveFailedTitle": {"description": "반복 저장·끄기 실패 팝업 제목"},
-  "routineScheduleSaveFailedFallback": "잠시 뒤 다시 해 주세요",
+  "routineScheduleSaveFailedFallback": "잠시 후 다시 해 주세요",
   "@routineScheduleSaveFailedFallback": {"description": "반복 저장·끄기 실패 팝업 기본 문장"},
   "routineSchedulePickDayHint": "요일을 하나 이상 골라 주세요",
   "@routineSchedulePickDayHint": {"description": "반복 시트 — 요일을 하나도 안 골랐을 때 저장 버튼 위 안내"},
@@ -3487,7 +3487,7 @@
   "@routineMemoryLoadFailed": { "description": "AI 메모 불러오기 실패" },
   "routineMemorySaveFailedTitle": "규칙을 저장하지 못했어요",
   "@routineMemorySaveFailedTitle": { "description": "AI 메모 저장 실패 팝업 제목" },
-  "routineMemorySaveFailedFallback": "잠시 뒤 다시 해 주세요.",
+  "routineMemorySaveFailedFallback": "잠시 후 다시 해 주세요.",
   "@routineMemorySaveFailedFallback": { "description": "AI 메모 저장 실패 기본 설명" },
   "proOnlyNoticeTitle": "Pro에서 쓸 수 있는 기능이에요",
   "@proOnlyNoticeTitle": { "description": "Pro 전용 기능을 Free 가 눌렀는데 앱에서 Pro 를 살 수 없을 때 안내 팝업 (실패 아님)" },
@@ -3600,7 +3600,7 @@
   "cardRedrawReadyAwayToast": "새 그림을 다 그렸어요. 카드를 열면 고를 수 있어요",
   "@cardRedrawReadyAwayToast": {"description": "카드 수정 창을 닫은 사이 다시 그리기가 끝났을 때 토스트 (#1553)"},
 
-  "cardCandidateFailedFallback": "새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 뒤 다시 해 주세요",
+  "cardCandidateFailedFallback": "새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 후 다시 해 주세요",
   "@cardCandidateFailedFallback": {"description": "새 그림을 그린 뒤 받기·바꾸기 실패 팝업 기본 안내 (그리기는 끝나 크레딧을 이미 씀)"},
   "cardCandidateSheetTitle": "어떤 그림으로 할까요?",
   "@cardCandidateSheetTitle": {"description": "새 그림 고르기 시트 제목"},
@@ -3708,7 +3708,7 @@
   "@cardSplitApplyButton": {"description": "카드 나누기 시트 버튼(주): 나눈 안 적용"},
   "cardSplitAlreadyShort": "이미 충분히 짧아요",
   "@cardSplitAlreadyShort": {"description": "카드 나누기 시트: 더 나눌 필요가 없는 카드"},
-  "cardSplitFailedFallback": "카드를 나누지 못했어요. 잠시 뒤 다시 해 주세요",
+  "cardSplitFailedFallback": "카드를 나누지 못했어요. 잠시 후 다시 해 주세요",
   "@cardSplitFailedFallback": {"description": "카드 나누기 실패 문구 (서버가 문구를 주지 않을 때)"},
   "cardSplitRetry": "다시 하기",
   "@cardSplitRetry": {"description": "카드 나누기 실패 화면 버튼: 같은 일 다시 하기"},

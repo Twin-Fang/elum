@@ -364,6 +364,7 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
       // 여섯 칸을 다 채워야 켜진다. 보내는 중에는 다시 누를 수 없다 (첫 요청이 합류시키면 두 번째는 409).
       bottomButton: ElumButton(
         label: context.l10n.inviteEnterStartButton,
+        loading: _sending,
         onPressed: _canSubmit ? _submit : null,
         // 여섯 칸을 다 채우기 전에 누름: 칸으로 커서 (링크로 받은 코드는 고칠 수 없어 그대로)
         onPressedWhileDisabled: _sending || _locked || _fromLink ? null : _openKeyboard,

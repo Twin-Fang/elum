@@ -94,29 +94,30 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adRewardConfirming => '크레딧을 확인하고 있어요';
 
   @override
-  String get adRewardLoadFailed => '지금은 광고를 불러올 수 없어요.\n잠시 후 다시 해주세요';
+  String get adRewardLoadFailed => '지금은 광고를 불러올 수 없어요.\n잠시 후 다시 해 주세요';
 
   @override
-  String get adRewardNotWatched => '광고를 끝까지 봐야 크레딧을 받을 수 있어요.\n처음부터 다시 해주세요';
+  String get adRewardNotWatched => '광고를 끝까지 봐야 크레딧을 받을 수 있어요.\n처음부터 다시 해 주세요';
 
   @override
   String get adRewardSlow =>
       '크레딧 확인이 늦어지고 있어요.\n광고는 다시 안 봐도 돼요. 내 정보 → 내 크레딧 보기에서 확인해 주세요';
 
   @override
-  String get adRewardDailyLimit => '오늘은 광고로 받을 수 있는 크레딧을 모두 받았어요.\n내일 다시 해주세요';
+  String get adRewardDailyLimit => '오늘은 광고로 받을 수 있는 크레딧을 모두 받았어요.\n내일 다시 해 주세요';
 
   @override
-  String get adRewardCheckAccount => '지금은 광고로 크레딧을 받을 수 없어요.\n계정 상태를 확인해주세요';
+  String get adRewardCheckAccount => '지금은 광고로 크레딧을 받을 수 없어요.\n계정 상태를 확인해 주세요';
 
   @override
   String get adRewardUnavailable => '지금은 광고로 크레딧을 받을 수 없어요.';
 
   @override
-  String get adRewardUnavailableRetry => '지금은 광고로 크레딧을 받을 수 없어요.\n잠시 후 다시 해주세요';
+  String get adRewardUnavailableRetry =>
+      '지금은 광고로 크레딧을 받을 수 없어요.\n잠시 후 다시 해 주세요';
 
   @override
-  String get adRewardFailed => '크레딧을 받지 못했어요.\n잠시 후 다시 해주세요';
+  String get adRewardFailed => '크레딧을 받지 못했어요.\n잠시 후 다시 해 주세요';
 
   @override
   String get commonPopupClose => '팝업 닫기';
@@ -134,13 +135,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sentenceStop => '.';
 
   @override
-  String get failureHintOffline => '인터넷 연결을 확인해주세요';
+  String get failureHintOffline => '인터넷 연결을 확인해 주세요';
 
   @override
-  String get failureHintTimeout => '연결이 느려요. 잠시 후 다시 해주세요';
+  String get failureHintTimeout => '연결이 느려요. 잠시 후 다시 해 주세요';
 
   @override
-  String get failureHintBadCertificate => '안전하지 않은 연결이에요. 다른 망에서 해주세요';
+  String get failureHintBadCertificate => '안전하지 않은 연결이에요. 다른 망에서 해 주세요';
 
   @override
   String coachStepLabel(int index, int total, String message) {
@@ -175,19 +176,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appStatusStoreOpenFailedTitle => '스토어를 열지 못했어요';
 
   @override
-  String get appStatusStoreOpenFailedFallback => '스토어에서 이룸을 찾아 업데이트해주세요';
+  String get appStatusStoreOpenFailedFallback => '스토어에서 이룸을 찾아 업데이트해 주세요';
 
   @override
   String get appStatusMaintenanceTitle => '지금 점검 중이에요';
 
   @override
-  String get appStatusMaintenanceBody => '점검이 끝나면 다시 쓸 수 있어요.\n조금 뒤에 확인해주세요';
+  String get appStatusMaintenanceBody => '점검이 끝나면 다시 쓸 수 있어요.\n조금 뒤에 확인해 주세요';
 
   @override
   String get appStatusRecheck => '다시 확인하기';
 
   @override
-  String get appStatusUpdateTitle => '지금 업데이트하고\n새로워진 이룸을 이용해보세요!';
+  String get appStatusUpdateTitle => '업데이트해야\n이룸을 쓸 수 있어요';
 
   @override
   String get appStatusUpdated => '업데이트했어요';
@@ -274,7 +275,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get loginFailedTitle => '로그인하지 못했어요';
 
   @override
-  String get loginFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get loginFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get consentTitle => '약관에 동의해 주세요';
@@ -508,7 +509,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinProfileCreateFailedTitle => '이룸이를 만들지 못했어요';
 
   @override
-  String get pinProfileCreateFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get pinProfileCreateFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get pinSaveFailedTitle => '설정을 저장하지 못했어요';
@@ -552,7 +553,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiSettingsDisconnectFailTitle => '연결을 끊지 못했어요';
 
   @override
-  String get elumiSettingsExitFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get elumiSettingsExitFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get linkStatusTitle => '이룸이 기기';
@@ -570,7 +571,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkStatusRevokeFailTitle => '연결을 끊지 못했어요';
 
   @override
-  String get linkStatusRevokeFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get linkStatusRevokeFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get linkStatusRevoked => '연결을 끊었어요';
@@ -640,7 +641,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get linkCodeStartButton => '시작하기';
 
   @override
-  String get linkCodeLater => '나중에 할게요';
+  String get linkCodeLater => '나중에';
 
   @override
   String get linkCodeChangesAfter => '뒤에 코드가 바뀌어요';
@@ -740,7 +741,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardiansLeaveFailTitle => '나가지 못했어요';
 
   @override
-  String get guardiansLeaveFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get guardiansLeaveFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String guardiansLeft(String name) {
@@ -751,7 +752,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardiansNameEditFailTitle => '이름을 고치지 못했어요';
 
   @override
-  String get guardiansNameEditFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get guardiansNameEditFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get guardiansTitle => '함께하는 사람';
@@ -846,7 +847,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get inviteEnterExpired => '초대 코드가 만료됐어요. 새 코드를 받아 주세요';
 
   @override
-  String get inviteEnterTooManyAttempts => '잠시 뒤에 다시 해 주세요';
+  String get inviteEnterTooManyAttempts => '잠시 후 다시 해 주세요';
 
   @override
   String get inviteEnterAlreadyGuardian => '이미 함께하고 있는 이룸이예요';
@@ -937,7 +938,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardPhotoUnreadable => '사진을 읽지 못했어요. 다른 사진을 골라 주세요';
 
   @override
-  String get cardPhotoPickFailed => '사진을 가져오지 못했어요. 다시 해주세요';
+  String get cardPhotoPickFailed => '사진을 가져오지 못했어요. 다시 해 주세요';
 
   @override
   String get routineLoadingPrepareTitle => '루미가 내용을\n정리하고 있어요';
@@ -1132,7 +1133,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinChangeMismatchCreate => '암호가 달라요. 다시 넣어 주세요';
 
   @override
-  String get pinChangeMismatch => '암호가 달라요. 다시 입력해 주세요';
+  String get pinChangeMismatch => '암호가 달라요. 다시 넣어 주세요';
 
   @override
   String get pinChangeCreateFailedTitle => '비밀암호를 만들지 못했어요';
@@ -1180,7 +1181,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rewardSaveFailedTitle => '보상을 저장하지 못했어요';
 
   @override
-  String get rewardSaveFailedFallback => '잠시 후 다시 시도해주세요';
+  String get rewardSaveFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get rewardRemoveLabel => '보상 없애기';
@@ -1255,7 +1256,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rewardHeadlineTitle => '일과가 끝나면\n어떤 보상을 줄까요?';
 
   @override
-  String get rewardLater => '나중에 할게요';
+  String get rewardLater => '나중에';
 
   @override
   String get imageStyleChangedSnack => '그림 방식을 바꿨어요';
@@ -1264,7 +1265,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get imageStyleSaveFailedTitle => '그림 방식을 저장하지 못했어요';
 
   @override
-  String get imageStyleSaveFailedFallback => '잠시 후 다시 시도해주세요';
+  String get imageStyleSaveFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get imageStyleTitle => '그림 방식';
@@ -1314,7 +1315,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get draftRoutinesDeleteFailedTitle => '임시저장을 지우지 못했어요';
 
   @override
-  String get draftRoutinesDeleteFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get draftRoutinesDeleteFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get draftRoutinesRewardUnset => '보상 아직 안 정했어요';
@@ -1344,19 +1345,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardReviewSaveFailedTitle => '일과를 저장하지 못했어요';
 
   @override
-  String get cardReviewSaveFailedFallback => '잠시 후 다시 시도해주세요';
+  String get cardReviewSaveFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get cardReviewEditFailedTitle => '고친 내용을 저장하지 못했어요';
 
   @override
-  String get cardReviewEditFailedFallback => '잠시 후 다시 시도해주세요';
+  String get cardReviewEditFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get cardReviewAddFailedTitle => '카드를 추가하지 못했어요';
 
   @override
-  String get cardReviewAddFailedFallback => '잠시 후 다시 시도해주세요';
+  String get cardReviewAddFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get cardImageGeneratingLabel => '그림을 만들고 있어요';
@@ -1383,7 +1384,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineInputTitle => '오늘은 어떤 준비가\n필요한가요?';
 
   @override
-  String get routineInputHint => '평소 이야기하듯 입력해주세요';
+  String get routineInputHint => '평소 이야기하듯 입력해 주세요';
 
   @override
   String get routineInputGuideTitle => '이렇게 적으면 좋아요';
@@ -1408,7 +1409,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianSettingsWithdrawFailedTitle => '탈퇴하지 못했어요';
 
   @override
-  String get guardianSettingsWithdrawFailedFallback => '잠시 후 다시 시도해주세요';
+  String get guardianSettingsWithdrawFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get guardianSettingsWithdrawAppStoreSubscriptionNotice =>
@@ -1515,7 +1516,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get feedbackIncludeLog => '앱 상태 기록과 기기 정보 보내기';
 
   @override
-  String get feedbackSend => '보내기';
+  String get feedbackSend => '의견 보내기';
 
   @override
   String get feedbackSent => '의견을 보냈어요';
@@ -1834,7 +1835,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineDetailReorderFailedTitle => '순서를 저장하지 못했어요';
 
   @override
-  String get routineDetailReorderFailedFallback => '잠시 후 다시 시도해주세요';
+  String get routineDetailReorderFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get routineDetailRerun => '일과 다시하기';
@@ -1877,7 +1878,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todayRoutineReorderFailedTitle => '순서를 저장하지 못했어요';
 
   @override
-  String get todayRoutineReorderFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get todayRoutineReorderFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get todayRoutineDeleteConfirmTitle => '일과를 지울까요?';
@@ -1895,7 +1896,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todayRoutineDeleteFailedTitle => '일과를 지우지 못했어요';
 
   @override
-  String get todayRoutineDeleteFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get todayRoutineDeleteFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get todayRoutineLoadFailedFallback => '일과를 불러오지 못했어요';
@@ -1904,7 +1905,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get todayRoutineRerunFailedTitle => '일과를 다시 만들지 못했어요';
 
   @override
-  String get todayRoutineRerunFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get todayRoutineRerunFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String todayRoutineCopied(String title, String batchim) {
@@ -2110,7 +2111,7 @@ class AppLocalizationsKo extends AppLocalizations {
       locale: localeName,
       other: '$minutes분',
     );
-    return '이룸이가 쓸 기기를 연결해요. 그 기기에서 아래 링크를 누르면 이룸 앱에 연결 코드가 채워져요.\n연결 코드는 $_temp0 동안만 쓸 수 있어요.\n\n$url\n\n링크가 열리지 않으면 앱에서 직접 넣어주세요.\n연결 코드 $code';
+    return '이룸이가 쓸 기기를 연결해요. 그 기기에서 아래 링크를 누르면 이룸 앱에 연결 코드가 채워져요.\n연결 코드는 $_temp0 동안만 쓸 수 있어요.\n\n$url\n\n링크가 열리지 않으면 앱에서 직접 넣어 주세요.\n연결 코드 $code';
   }
 
   @override
@@ -2625,7 +2626,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineLibrarySendFailedTitle => '보내지 못했어요';
 
   @override
-  String get routineLibraryActionFailedFallback => '잠시 뒤 다시 해 주세요';
+  String get routineLibraryActionFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get routineLibraryCopied => '복사본을 만들었어요';
@@ -3008,7 +3009,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiInfoSaveFailedTitle => '저장하지 못했어요';
 
   @override
-  String get elumiInfoSaveFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get elumiInfoSaveFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get elumiInfoNotFound => '이룸이 정보를 불러오지 못했어요';
@@ -3131,13 +3132,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkViewLarge => '크게 보기';
 
   @override
-  String get talkHelpfulFailed => '도움돼요를 바꾸지 못했어요. 잠시 뒤에 다시 해 주세요';
+  String get talkHelpfulFailed => '도움돼요를 바꾸지 못했어요. 잠시 후 다시 해 주세요';
 
   @override
   String get talkImportButton => '일과로 가져오기';
 
   @override
-  String get talkImportedButton => '✓ 일과 관리에 넣었어요';
+  String get talkImportedButton => '일과 관리에 넣었어요';
 
   @override
   String get talkShareLinkButton => '공유하기';
@@ -3148,7 +3149,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get talkShareLinkFailed => '공유하지 못했어요. 잠시 뒤에 다시 해 주세요';
+  String get talkShareLinkFailed => '공유하지 못했어요. 잠시 후 다시 해 주세요';
 
   @override
   String get talkPostLinkRejectedOnElumiDevice => '이야기 글은 보호자 기기에서 볼 수 있어요';
@@ -3163,7 +3164,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkImportElumiLabel => '이룸이';
 
   @override
-  String get talkImportConfirm => '완료';
+  String get talkImportConfirm => '가져오기';
 
   @override
   String get talkImportNoElumiTitle => '이룸이를 먼저 연결해 주세요';
@@ -3181,7 +3182,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkImportGoToLibrary => '보러 가기';
 
   @override
-  String get talkImportFailedTitle => '일과 관리에 넣지 못했어요';
+  String get talkImportFailedTitle => '일과를 가져오지 못했어요';
 
   @override
   String get talkCommentsTitle => '댓글';
@@ -3209,13 +3210,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkCommentHint => '댓글을 남겨 보세요';
 
   @override
-  String get talkCommentSend => '보내기';
+  String get talkCommentSend => '댓글 달기';
 
   @override
   String get talkCommentSendFailedTitle => '댓글을 보내지 못했어요';
 
   @override
-  String get talkFailedFallback => '잠시 뒤에 다시 해 주세요';
+  String get talkFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get talkCommentDeleteTitle => '댓글을 지울까요?';
@@ -3908,7 +3909,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get planAccountFailedTitle => '계정 정보를 확인하지 못했어요';
 
   @override
-  String get planFailedFallback => '잠시 후 다시 시도해 주세요';
+  String get planFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get planRestoreDone => 'Pro를 되찾았어요';
@@ -4478,7 +4479,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineScheduleSaveFailedTitle => '저장하지 못했어요';
 
   @override
-  String get routineScheduleSaveFailedFallback => '잠시 뒤 다시 해 주세요';
+  String get routineScheduleSaveFailedFallback => '잠시 후 다시 해 주세요';
 
   @override
   String get routineSchedulePickDayHint => '요일을 하나 이상 골라 주세요';
@@ -4776,7 +4777,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get routineMemorySaveFailedTitle => '규칙을 저장하지 못했어요';
 
   @override
-  String get routineMemorySaveFailedFallback => '잠시 뒤 다시 해 주세요.';
+  String get routineMemorySaveFailedFallback => '잠시 후 다시 해 주세요.';
 
   @override
   String get proOnlyNoticeTitle => 'Pro에서 쓸 수 있는 기능이에요';
@@ -4975,7 +4976,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cardCandidateFailedFallback =>
-      '새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 뒤 다시 해 주세요';
+      '새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 후 다시 해 주세요';
 
   @override
   String get cardCandidateSheetTitle => '어떤 그림으로 할까요?';
@@ -5162,7 +5163,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardSplitAlreadyShort => '이미 충분히 짧아요';
 
   @override
-  String get cardSplitFailedFallback => '카드를 나누지 못했어요. 잠시 뒤 다시 해 주세요';
+  String get cardSplitFailedFallback => '카드를 나누지 못했어요. 잠시 후 다시 해 주세요';
 
   @override
   String get cardSplitRetry => '다시 하기';

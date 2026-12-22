@@ -24,8 +24,6 @@ radius  lib/features/guardian/presentation/widgets/coach_demo_content.dart  6
 radius  lib/features/guardian/presentation/widgets/create_routine_button.dart  2.7
 radius  lib/features/guardian/presentation/widgets/home_coach_mark.dart  34
 radius  lib/features/guardian/presentation/widgets/library_grid_geometry.dart  0.5
-spacing  lib/core/app_status/app_notice_card.dart  28
-spacing  lib/core/app_status/app_notice_card.dart  28
 spacing  lib/core/widgets/coach_mark_overlay.dart  11
 spacing  lib/core/widgets/coach_mark_parts.dart  3
 spacing  lib/features/child/presentation/child_home_screen.dart  28

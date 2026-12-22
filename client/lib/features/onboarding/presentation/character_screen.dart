@@ -7,6 +7,8 @@ import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_button.dart';
+import '../../../core/widgets/elum_state_icon.dart';
+import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/elum_header.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/selectable_group.dart';
@@ -61,6 +63,7 @@ class CharacterScreen extends ConsumerWidget {
         onPressed: profile.canProceedFromCharacter
             ? () => context.push(Routes.onboardingImageStyle)
             : null,
+        onPressedWhileDisabled: () => showElumToast(context, context.l10n.onboardingChooseOneToast, state: ElumStateKind.info),
       ),
       // 작은 기기에서 카드(202px)가 잘리지 않게 스크롤을 허용한다
       child: SingleChildScrollView(
