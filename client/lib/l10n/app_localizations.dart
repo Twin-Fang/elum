@@ -9443,12 +9443,6 @@ abstract class AppLocalizations {
   /// **'적으면 행동 카드가 돼요'**
   String get homeNextStepMakeBody;
 
-  /// 홈 다음에 할 일: 첫 일과 만들기 행동 알약
-  ///
-  /// In ko, this message translates to:
-  /// **'일과 만들기'**
-  String get homeNextStepMakeAction;
-
   /// 홈 다음에 할 일: 임시저장 이어서 만들기 제목
   ///
   /// In ko, this message translates to:
@@ -10078,12 +10072,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'일과를 보내면 여기에서 카드를 볼 수 있어요'**
   String get guardianHomeDetailNoRoutine;
-
-  /// 가로 태블릿 홈 오른쪽 상세 칸: 고른 일과가 없을 때 (#1455)
-  ///
-  /// In ko, this message translates to:
-  /// **'일과를 누르면 여기에서 카드를 볼 수 있어요'**
-  String get guardianHomeDetailEmptyTitle;
 
   /// 카드 확인 저장 버튼 둘째 줄: 예약 도구로 고른 반복 (summary 예: 평일 오전 8:00) #1457
   ///

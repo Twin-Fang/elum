@@ -3901,9 +3901,6 @@
   "homeNextStepMakeBody": "적으면 행동 카드가 돼요",
   "@homeNextStepMakeBody": {"description": "홈 다음에 할 일: 첫 일과 만들기 한 줄"},
 
-  "homeNextStepMakeAction": "일과 만들기",
-  "@homeNextStepMakeAction": {"description": "홈 다음에 할 일: 첫 일과 만들기 행동 알약"},
-
   "homeNextStepSendTitle": "만들던 일과가 있어요",
   "@homeNextStepSendTitle": {"description": "홈 다음에 할 일: 임시저장 이어서 만들기 제목"},
 
@@ -4136,8 +4133,6 @@
   "@guardianHomeElumiTodayProgressSemantics": {"description": "홈 상단 진행 알약 낭독 글", "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "guardianHomeDetailNoRoutine": "일과를 보내면 여기에서 카드를 볼 수 있어요",
   "@guardianHomeDetailNoRoutine": {"description": "가로 태블릿 홈 오른쪽 상세 칸: 오늘 일과가 없을 때 안내 한 줄 (#1636)"},
-  "guardianHomeDetailEmptyTitle": "일과를 누르면 여기에서 카드를 볼 수 있어요",
-  "@guardianHomeDetailEmptyTitle": {"description": "가로 태블릿 홈 오른쪽 상세 칸: 고른 일과가 없을 때 (#1455)"},
   "cardReviewSaveWithSchedule": "저장하면 {summary}마다 보내요",
   "@cardReviewSaveWithSchedule": {"description": "카드 확인 저장 버튼 둘째 줄: 예약 도구로 고른 반복 (summary 예: 평일 오전 8:00) #1457", "placeholders": {"summary": {"type": "String"}}},
   "guardianSettingsDeviceElumiScreenHeader": "이 기기의 이룸이 화면",

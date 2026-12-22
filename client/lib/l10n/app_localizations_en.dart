@@ -5774,9 +5774,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNextStepMakeBody => 'Your notes become action cards';
 
   @override
-  String get homeNextStepMakeAction => 'Make a routine';
-
-  @override
   String get homeNextStepSendTitle => 'You have a routine in progress';
 
   @override
@@ -6180,10 +6177,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guardianHomeDetailNoRoutine =>
       'Send a routine to see its cards here';
-
-  @override
-  String get guardianHomeDetailEmptyTitle =>
-      'Tap a routine to see its cards here';
 
   @override
   String cardReviewSaveWithSchedule(String summary) {
