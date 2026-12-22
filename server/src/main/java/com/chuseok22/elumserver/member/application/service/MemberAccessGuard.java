@@ -60,6 +60,18 @@ public class MemberAccessGuard implements TokenAccessValidator {
     }
   }
 
+  /// 보호자 활동 시각 갱신 (실패해도 요청은 통과)
+  @Override
+  @Transactional
+  public void recordGuardianActivity(String memberId) {
+    try {
+      LocalDateTime now = LocalDateTime.now();
+      memberRepository.touchGuardianActivity(memberId, now, now.minusSeconds(ACTIVITY_THROTTLE_SECONDS));
+    } catch (RuntimeException e) {
+      log.warn("[guardian activity] record failed : memberId={}", memberId, e);
+    }
+  }
+
   // tokenIssuedAt 은 필터가 밀리초로 넘긴다(JwtProvider#issuedAt). 초 단위 iat 로 견주면
   // 탈퇴·강제 로그아웃한 같은 초에 다시 받은 토큰까지 막힌다.
   private boolean isIssuedBeforeInvalidation(Date tokenIssuedAt, LocalDateTime tokenInvalidBefore) {
