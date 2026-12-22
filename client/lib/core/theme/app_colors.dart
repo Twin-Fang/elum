@@ -1362,8 +1362,8 @@ class AppColors extends ThemeExtension<AppColors> {
     buttonEnabledText: Color(0xFFFFFFFF),
     // 꺼진 주 버튼: 바탕색 판 + 테두리 + 읽히는 회색 글 (글/판 대비 3.4:1, 예전 남회색 판 + 반투명 흰 글은 탁하고 1.9:1)
     // 테두리만 있는 모양으로 꺼진 주 버튼과 채운 보조 버튼(buttonNeutral, 진한 글)을 구분
-    buttonDisabled: Color(0xFFF7F2EF),
-    buttonDisabledText: Color(0xFF818393),
+    buttonDisabled: Color(0xFFD9D3CF),
+    buttonDisabledText: Color(0xFF66686F),
     buttonDisabledBorder: Color(0xFFD9D3CF),
     buttonNeutral: Color(0xFFEEE9E6),
     buttonNeutralText: Color(0xFF242634),

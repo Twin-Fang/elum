@@ -56,10 +56,14 @@ class WeeklyReportWeekPicker extends StatelessWidget {
               // 큰 글자로 두 줄이 되면 판 가장자리에 붙지 않게
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: context.space.sm.h),
-                child: Text(
-                  isCurrentWeek ? l10n.weeklyReportThisWeekRange(range) : range,
-                  textAlign: TextAlign.center,
-                  style: context.typo.settingsTileLabel.copyWith(color: colors.settingsCardLabel),
+                // 큰 글자: 날짜 중간에서 끊기지 않게 한 줄로 두고 넘칠 때만 줄임
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    isCurrentWeek ? l10n.weeklyReportThisWeekRange(range) : range,
+                    maxLines: 1,
+                    style: context.typo.settingsTileLabel.copyWith(color: colors.settingsCardLabel),
+                  ),
                 ),
               ),
             ),

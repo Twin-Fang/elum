@@ -21,15 +21,18 @@ class FeedbackSender {
   /// 글 길이 상한. 서버와 같다.
   static const maxMessageLength = 2000;
 
+  /// 함께 보낼 기록 (머리말: 앱 버전·기기 + 최근 기록). `보내는 내용 보기` 와 보내기가 같은 글
+  Future<String> readLog() async => AppLogBuffer.isEmpty
+      ? ''
+      : AppLogBuffer.asText(header: await buildAppLogHeader(storage: _storage));
+
   /// [includeLog] 가 꺼져 있거나 쌓인 로그가 없으면 기록 없이 글만 보낸다.
   Future<Attempt<String>> send({
     required String message,
     required bool includeLog,
   }) async {
     // 쌓인 기록이 없으면 머리말만 보내지 않고 글만 보낸다. 상한(256KB)은 asText 가 지킨다.
-    final log = includeLog && !AppLogBuffer.isEmpty
-        ? AppLogBuffer.asText(header: await buildAppLogHeader(storage: _storage))
-        : '';
+    final log = includeLog ? await readLog() : '';
     final attempt = await _repo.send(
       message: message.trim(),
       appLog: log.isEmpty ? null : log,

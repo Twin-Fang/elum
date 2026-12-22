@@ -85,7 +85,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditResetFallbackMonth => '下个月1日0点';
 
   @override
-  String get creditBlockedBusy => '当前日常做完后即可';
+  String get creditBlockedBusy => '当前日程做完后即可';
 
   @override
   String get adRewardPreparing => '正在准备广告';
@@ -196,14 +196,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String routineForeignCreator(String name, String batchim) {
-    return '$name制作的日常';
+    return '$name制作的日程';
   }
 
   @override
-  String get routineForeignCreatorUnknown => '其他监护人制作的日常';
+  String get routineForeignCreatorUnknown => '其他监护人制作的日程';
 
   @override
-  String get routineDefaultTitle => '今天的日常';
+  String get routineDefaultTitle => '今天的日程';
 
   @override
   String get rewardPresetSnack => '喜欢的零食';
@@ -230,10 +230,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get roleLabelSuffix => '使用';
 
   @override
-  String get roleGuardianDescription => '制作并管理日常';
+  String get roleGuardianDescription => '制作并管理日程';
 
   @override
-  String get roleElumiDescription => '完成日常';
+  String get roleElumiDescription => '完成日程';
 
   @override
   String get roleSelectTitle => '这台设备\n由谁使用？';
@@ -302,7 +302,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get consentDescriptionNeeded => '使用服务需要同意条款';
 
   @override
-  String get consentAllAgree => '同意全部服务条款';
+  String get consentAllAgree => '全部同意（含可选项）';
 
   @override
   String get consentRequiredTag => '必选';
@@ -368,13 +368,13 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '每个日常$count个',
+      other: '每个日程$count个',
     );
     return '$_temp0';
   }
 
   @override
-  String get imageStyleCreditRoutineFree => '日常文字不用积分';
+  String get imageStyleCreditRoutineFree => '日程文字不用积分';
 
   @override
   String imageStyleCreditImage(int count) {
@@ -419,14 +419,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get imageStyleCostNoteFree => '日常文字不用积分';
+  String get imageStyleCostNoteFree => '日程文字不用积分';
 
   @override
   String imageStyleCostNote(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '每个日常使用$count个积分',
+      other: '每个日程使用$count个积分',
     );
     return '$_temp0';
   }
@@ -456,29 +456,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingImageStyleDescription => '以后可以修改';
-
-  @override
-  String onboardingImageStyleCreditIntroWeek(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每周获得$count个积分。制作日常和图片时使用',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onboardingImageStyleCreditIntroMonth(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每月获得$count个积分。制作日常和图片时使用',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get onboardingImageStyleCreditIntro => '积分在制作日常和图片时使用';
 
   @override
   String get onboardingNameTitle => '要怎么称呼\nElumi呢？';
@@ -548,7 +525,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get elumiSettingsDisconnectMessage =>
-      '日常和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
+      '日程和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
 
   @override
   String get elumiSettingsDisconnectAction => '断开连接';
@@ -566,7 +543,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get linkStatusRevokeConfirmTitle => '要断开连接吗？';
 
   @override
-  String get linkStatusRevokeConfirmMessage => 'Elumi的设备将看不到日常';
+  String get linkStatusRevokeConfirmMessage => 'Elumi的设备将看不到日程';
 
   @override
   String get linkStatusRevokeConfirmAction => '断开连接';
@@ -715,11 +692,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guardiansLeaveConfirmMessageLast =>
-      '没有一起照顾的监护人\n离开后，和Elumi一起做的日常、攒的星星都会消失\n无法恢复';
+      '没有一起照顾的监护人\n离开后，和Elumi一起做的日程、攒的星星都会消失\n无法恢复';
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      '如果有我连接的Elumi设备，连接会断开\n需要其他监护人制作新的连接码才能再次使用\n我做的日常会消失\nElumi和其他监护人的日常、星星都会保留';
+      '如果有我连接的Elumi设备，连接会断开\n需要其他监护人制作新的连接码才能再次使用\n我做的日程会消失\nElumi和其他监护人的日程、星星都会保留';
 
   @override
   String get guardiansLeaveConfirmAction => '停止';
@@ -729,7 +706,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String guardiansLeaveTypeMessage(String phrase) {
-    return 'Elumi、日常和星星都会消失\n请在下面的框里\n准确输入“$phrase”';
+    return 'Elumi、日程和星星都会消失\n请在下面的框里\n准确输入“$phrase”';
   }
 
   @override
@@ -765,7 +742,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardiansNoProfileDescription => '请先添加Elumi';
 
   @override
-  String get guardiansIntro => '一起制作日常的家人或老师';
+  String get guardiansIntro => '一起制作日程的家人或老师';
 
   @override
   String get guardiansLoadFailedFallback => '没能加载一起照顾的人';
@@ -955,7 +932,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineStageThinkQuestions => '正在想补充问题';
 
   @override
-  String get routineStageReadRoutine => '正在阅读今天的日常';
+  String get routineStageReadRoutine => '正在阅读今天的日程';
 
   @override
   String get routineStageFindItems => '正在找重要的准备物品';
@@ -964,10 +941,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineStageOrderSteps => '正在整理顺序';
 
   @override
-  String get guardianHomeTodayRoutine => '今天的日常';
+  String get guardianHomeTodayRoutine => '今天的日程';
 
   @override
-  String get guardianHomePastRoutine => '过去的日常';
+  String get guardianHomePastRoutine => '过去的日程';
 
   @override
   String get guardianHomeGoChildScreen => '去Elumi模式';
@@ -1012,10 +989,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationSettingAll => '接收所有通知';
 
   @override
-  String get notificationSettingRoutineCompleted => 'Elumi完成日常时';
+  String get notificationSettingRoutineCompleted => 'Elumi完成日程时';
 
   @override
-  String get notificationSettingRoutineSent => '其他监护人发来日常时';
+  String get notificationSettingRoutineSent => '其他监护人发来日程时';
 
   @override
   String get notificationSettingCoGuardianJoined => '有新监护人加入时';
@@ -1055,24 +1032,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String notificationRoutineCompletedOne(String title) {
-    return '完成了“$title”日常';
+    return '完成了“$title”日程';
   }
 
   @override
   String notificationRoutineCompletedMany(int count) {
-    return '完成了$count个日常';
+    return '完成了$count个日程';
   }
 
   @override
-  String get notificationRoutineCompletedNoTitle => '完成了日常';
+  String get notificationRoutineCompletedNoTitle => '完成了日程';
 
   @override
   String notificationRoutineSent(String title) {
-    return '一起照顾的监护人发来了“$title”日常';
+    return '一起照顾的监护人发来了“$title”日程';
   }
 
   @override
-  String get notificationRoutineSentNoTitle => '一起照顾的监护人发来了新日常';
+  String get notificationRoutineSentNoTitle => '一起照顾的监护人发来了新日程';
 
   @override
   String get notificationCoGuardianJoined => '有新监护人开始一起照顾了';
@@ -1126,7 +1103,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get guardianHomeSubtitle => '今天要准备什么日常呢？';
+  String get guardianHomeSubtitle => '今天要准备什么日程呢？';
 
   @override
   String get pinChangeMismatchCreate => '密码不一致。请重新输入';
@@ -1252,7 +1229,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rewardWhyConfirm => '知道了';
 
   @override
-  String get rewardHeadlineTitle => '日常完成后\n要给什么奖励？';
+  String get rewardHeadlineTitle => '日程完成后\n要给什么奖励？';
 
   @override
   String get rewardLater => '以后再说';
@@ -1279,7 +1256,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineLoadingGenerateFailed => '没能制作卡片';
 
   @override
-  String get routineLoadingInputNeededTitle => '请告诉我们是什么日常';
+  String get routineLoadingInputNeededTitle => '请告诉我们是什么日程';
 
   @override
   String get routineLoadingEditInput => '重新填写';
@@ -1326,7 +1303,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get draftRoutinesResume => '继续';
 
   @override
-  String get draftRoutinesEmptyTitle => '没有做到一半的日常';
+  String get draftRoutinesEmptyTitle => '没有做到一半的日程';
 
   @override
   String get cardReviewDeleteConfirmTitle => '要删除卡片吗？';
@@ -1341,7 +1318,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardReviewSoundFailedFallback => '请打开设备声音后再点一次';
 
   @override
-  String get cardReviewSaveFailedTitle => '没能保存日常';
+  String get cardReviewSaveFailedTitle => '没能保存日程';
 
   @override
   String get cardReviewSaveFailedFallback => '请稍后再试';
@@ -1399,7 +1376,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guardianSettingsWithdrawConfirmMessage =>
-      '做好的日常和攒的星星都会消失\n重新登录也无法恢复';
+      '做好的日程和攒的星星都会消失\n重新登录也无法恢复';
 
   @override
   String get guardianSettingsWithdrawConfirmAction => '注销';
@@ -1739,7 +1716,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditCardLoadFailed => '没能加载用量';
 
   @override
-  String get creditGenerating => '正在制作日常';
+  String get creditGenerating => '正在制作日程';
 
   @override
   String get creditExhausted => '本周积分已全部用完';
@@ -1748,7 +1725,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditExhaustedMonth => '本月积分已全部用完';
 
   @override
-  String get creditExhaustedStillOk => '做好的日常仍可使用';
+  String get creditExhaustedStillOk => '做好的日程仍可使用';
 
   @override
   String get creditInfoLabel => 'AI积分说明';
@@ -1769,13 +1746,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineCreateButton => '制作新日常';
+  String get routineCreateButton => '制作新日程';
 
   @override
-  String get routineSwipeDelete => '删除日常';
+  String get routineSwipeDelete => '删除日程';
 
   @override
-  String get routineSwipeEdit => '修改日常';
+  String get routineSwipeEdit => '修改日程';
 
   @override
   String get routineFlowHomeLabel => '回到首页';
@@ -1790,7 +1767,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineFlowLeaveConfirm => '离开';
 
   @override
-  String get routineLeaveDiscardTitle => '要停止制作日常吗？';
+  String get routineLeaveDiscardTitle => '要停止制作日程吗？';
 
   @override
   String get routineLeaveDiscardMessage => '现在离开的话，写的内容不会保留';
@@ -1826,7 +1803,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineTileRewardLabel => '完成时';
 
   @override
-  String get routineTileRerun => '再做一次日常';
+  String get routineTileRerun => '再做一次日程';
 
   @override
   String get routineDetailReorderFailedTitle => '没能保存顺序';
@@ -1835,7 +1812,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineDetailReorderFailedFallback => '请稍后再试';
 
   @override
-  String get routineDetailRerun => '再做一次日常';
+  String get routineDetailRerun => '再做一次日程';
 
   @override
   String get routineDetailEdit => '编辑';
@@ -1863,7 +1840,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineDetailFinishedToday => '已经全部完成的日常';
+  String get routineDetailFinishedToday => '已经全部完成的日程';
 
   @override
   String get routineDetailOpenHint => '点一下放大看卡片';
@@ -1878,10 +1855,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todayRoutineReorderFailedFallback => '请稍后再试';
 
   @override
-  String get todayRoutineDeleteConfirmTitle => '要删除日常吗？';
+  String get todayRoutineDeleteConfirmTitle => '要删除日程吗？';
 
   @override
-  String get todayRoutineStartedTitle => '这是Elumi已经开始的日常';
+  String get todayRoutineStartedTitle => '这是Elumi已经开始的日程';
 
   @override
   String get todayRoutineStartedMessage => '为了保留做过的记录，无法删除';
@@ -1890,36 +1867,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todayRoutineDeleteAction => '删除';
 
   @override
-  String get todayRoutineDeleteFailedTitle => '没能删除日常';
+  String get todayRoutineDeleteFailedTitle => '没能删除日程';
 
   @override
   String get todayRoutineDeleteFailedFallback => '请稍后再试';
 
   @override
-  String get todayRoutineLoadFailedFallback => '没能加载日常';
+  String get todayRoutineLoadFailedFallback => '没能加载日程';
 
   @override
-  String get todayRoutineRerunFailedTitle => '没能重新制作日常';
+  String get todayRoutineRerunFailedTitle => '没能重新制作日程';
 
   @override
   String get todayRoutineRerunFailedFallback => '请稍后再试';
 
   @override
   String todayRoutineCopied(String title, String batchim) {
-    return '已把$title放入今天的日常';
+    return '已把$title放入今天的日程';
   }
 
   @override
-  String get todayRoutinePastLoadFailedFallback => '没能加载过去的日常';
+  String get todayRoutinePastLoadFailedFallback => '没能加载过去的日程';
 
   @override
-  String get todayRoutinePastEmpty => '没有过去的日常';
+  String get todayRoutinePastEmpty => '没有过去的日程';
 
   @override
-  String get homeCoachCreate => '可以*制作Elumi要做的\n新日常*';
+  String get homeCoachCreate => '可以*制作Elumi要做的\n新日程*';
 
   @override
-  String get homeCoachSwipe => '把日常*往左滑*\n就能*修改或删除*';
+  String get homeCoachSwipe => '把日程*往左滑*\n就能*修改或删除*';
 
   @override
   String get homeCoachSwitch => '点角色图标\n就能*切换到Elumi模式*';
@@ -1931,14 +1908,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String childHomeEmptyTitle(String name, String batchim) {
-    return '$name还\n没有日常';
+    return '$name还\n没有日程';
   }
 
   @override
-  String get childHomeEmptyHint => '可以在监护人模式中制作日常';
+  String get childHomeEmptyHint => '可以在监护人模式中制作日程';
 
   @override
-  String get childHomeEmptyHintDevice => '可以在监护人的设备上制作日常';
+  String get childHomeEmptyHintDevice => '可以在监护人的设备上制作日程';
 
   @override
   String get childHomeToGuardianLabel => '去监护人模式';
@@ -2017,7 +1994,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rewardRuruButton => '好开心！';
 
   @override
-  String get routineDoneTitle => '完成日常了！';
+  String get routineDoneTitle => '完成日程了！';
 
   @override
   String routineDoneMessage(String name, String batchim) {
@@ -2133,7 +2110,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myCreditSubscribeLabel => '订阅后';
 
   @override
-  String get myCreditSubscribeBody => '可以画AI图片，日常也会自动发送';
+  String get myCreditSubscribeBody => '可以画AI图片，日程也会自动发送';
 
   @override
   String get myCreditPackLabel => '积分礼包';
@@ -2195,7 +2172,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get creditHistoryKindRoutineText => '制作日常文字';
+  String get creditHistoryKindRoutineText => '制作日程文字';
 
   @override
   String creditHistoryKindCardImages(int count) {
@@ -2257,7 +2234,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditHistoryMoreFailed => '没能加载更多';
 
   @override
-  String get reminderRowLabel => '日常提醒';
+  String get reminderRowLabel => '日程提醒';
 
   @override
   String get reminderRowOff => '无提醒';
@@ -2306,7 +2283,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reminderFailedBody => '请稍后再试';
 
   @override
-  String get reminderChannelName => '日常提醒';
+  String get reminderChannelName => '日程提醒';
 
   @override
   String get reminderNotificationTitle => 'elum';
@@ -2328,7 +2305,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineTemplateSheetTitle => '示例日常';
+  String get routineTemplateSheetTitle => '示例日程';
 
   @override
   String get routineTemplateCategorySelfCare => '生活习惯';
@@ -2534,7 +2511,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianTabHome => '首页';
 
   @override
-  String get guardianTabManage => '日常管理';
+  String get guardianTabManage => '日程管理';
 
   @override
   String get guardianTabTalk => '故事区';
@@ -2595,10 +2572,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianSideNavChildScreen => 'Elumi模式';
 
   @override
-  String get routineLibraryEmptyTitle => '还没有做好的日常';
+  String get routineLibraryEmptyTitle => '还没有做好的日程';
 
   @override
-  String get routineLibraryLoadFailedFallback => '没能加载日常';
+  String get routineLibraryLoadFailedFallback => '没能加载日程';
 
   @override
   String get routineLibraryCreate => '新建';
@@ -2610,7 +2587,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineLibraryEditCards => '修改卡片';
 
   @override
-  String get routineLibraryAlreadySent => '今天已经发送过的日常';
+  String get routineLibraryAlreadySent => '今天已经发送过的日程';
 
   @override
   String get routineLibrarySendFailedTitle => '没能发送';
@@ -2634,7 +2611,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineLibraryMenuRemove => '删除';
 
   @override
-  String get routineLibraryRenameHint => '日常名称';
+  String get routineLibraryRenameHint => '日程名称';
 
   @override
   String get routineLibraryRenameSave => '保存';
@@ -2646,13 +2623,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineLibraryRenameFailedTitle => '没能修改名称';
 
   @override
-  String get routineLibraryRemoveConfirmTitle => '要删除这个日常吗？';
+  String get routineLibraryRemoveConfirmTitle => '要删除这个日程吗？';
 
   @override
-  String get routineLibraryRemoveConfirmMessage => '会从日常管理中移除。Elumi做过的记录会保留';
+  String get routineLibraryRemoveConfirmMessage => '会从日程管理中移除。Elumi做过的记录会保留';
 
   @override
-  String get routineLibraryRemoved => '已删除日常';
+  String get routineLibraryRemoved => '已删除日程';
 
   @override
   String get routineLibraryRemoveFailedTitle => '没能删除';
@@ -2667,7 +2644,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineLibraryFromTalk => '来自故事区';
 
   @override
-  String get routineLibraryNewBadge => '新日常';
+  String get routineLibraryNewBadge => '新日程';
 
   @override
   String get routineDetailTalkOriginBand => '来自故事区';
@@ -2683,7 +2660,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String routineLibrarySent(String title, String batchim) {
-    return '已把$title作为今天的日常发送';
+    return '已把$title作为今天的日程发送';
   }
 
   @override
@@ -2692,7 +2669,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get onboardingExampleDescription => '我们会加入示例日常';
+  String get onboardingExampleDescription => '我们会加入示例日程';
 
   @override
   String get onboardingExampleSkip => '跳过';
@@ -2710,7 +2687,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get exampleCategoryOutside => '外出试试';
 
   @override
-  String get exampleRoutinesFailed => '未能加入示例日常';
+  String get exampleRoutinesFailed => '未能加入示例日程';
 
   @override
   String get routineGroupMenuAddToGroup => '放入分组';
@@ -2723,7 +2700,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String routineGroupTileLabel(String name, int count) {
-    return '$name分组，$count个日常';
+    return '$name分组，$count个日程';
   }
 
   @override
@@ -2744,13 +2721,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineGroupPickHintNew => '请按要显示的顺序点选要放入的日常';
+  String get routineGroupPickHintNew => '请按要显示的顺序点选要放入的日程';
 
   @override
-  String get routineGroupPickHint => '请按顺序点选要放入的日常';
+  String get routineGroupPickHint => '请按顺序点选要放入的日程';
 
   @override
-  String get routineGroupPickEmpty => '没有可以放入的日常';
+  String get routineGroupPickEmpty => '没有可以放入的日程';
 
   @override
   String routineGroupPickConfirmNew(int count) {
@@ -2766,7 +2743,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineGroupCreateMenuTitle => '要制作什么？';
 
   @override
-  String get routineGroupCreateRoutine => '制作新日常';
+  String get routineGroupCreateRoutine => '制作新日程';
 
   @override
   String get routineGroupCreateGroup => '新建分组';
@@ -2776,7 +2753,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String routineGroupSheetCount(int count) {
-    return '$count个日常';
+    return '$count个日程';
   }
 
   @override
@@ -2786,7 +2763,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineGroupSheetMissingBody => '可能已在其他设备上取消分组';
 
   @override
-  String get routineGroupSheetAdd => '放入日常';
+  String get routineGroupSheetAdd => '放入日程';
 
   @override
   String routineGroupSheetRemove(String title) {
@@ -2803,15 +2780,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineGroupUngrouped => '已解散分组';
 
   @override
-  String get routineGroupUngroupedEmpty => '日常都已移出，分组已解散';
+  String get routineGroupUngroupedEmpty => '日程都已移出，分组已解散';
 
   @override
   String routineGroupSent(String name) {
-    return '已把$name分组作为今天的日常发送';
+    return '已把$name分组作为今天的日程发送';
   }
 
   @override
-  String get routineGroupAllSentAlready => '分组里的日常今天都已发送';
+  String get routineGroupAllSentAlready => '分组里的日程今天都已发送';
 
   @override
   String get routineGroupActionFailedTitle => '没能修改分组';
@@ -2820,7 +2797,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineGroupUngroupConfirmTitle => '要解散分组吗？';
 
   @override
-  String get routineGroupUngroupConfirmMessage => '里面的日常会保留在日常管理里';
+  String get routineGroupUngroupConfirmMessage => '里面的日程会保留在日程管理里';
 
   @override
   String routineGroupRemoveConfirmTitle(String title) {
@@ -2828,7 +2805,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineGroupRemoveConfirmMessage => '日常会保留在日常管理里';
+  String get routineGroupRemoveConfirmMessage => '日程会保留在日程管理里';
 
   @override
   String get routineGroupRemoveConfirmAction => '移出';
@@ -2842,7 +2819,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get childHomeGroupAllDone => '都做完了！';
 
   @override
-  String get routineTitleEdit => '修改日常名称';
+  String get routineTitleEdit => '修改日程名称';
 
   @override
   String get routineDetailMore => '更多';
@@ -2857,7 +2834,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineGroupEditOrder => '编辑';
 
   @override
-  String get routineLibrarySendOnlyThis => '今天只发送这个日常';
+  String get routineLibrarySendOnlyThis => '今天只发送这个日程';
 
   @override
   String routineGroupRowCardCount(int count) {
@@ -2865,14 +2842,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineManageCoachTapMessage => '*点一下*日常就能看卡片';
+  String get routineManageCoachTapMessage => '*点一下*日程就能看卡片';
 
   @override
   String get routineManageCoachLongPressMessage => '长按后*松开*，就会打开菜单';
 
   @override
   String get routineManageCoachDragMessage =>
-      '长按并*移动*，就会进入整理状态\n放到其他日常上会变成*分组*\n放到中间会换位置';
+      '长按并*移动*，就会进入整理状态\n放到其他日程上会变成*分组*\n放到中间会换位置';
 
   @override
   String get cardReviewCoachEditMessage => '修改正在看的卡片的*文字和图片*\n图片也可以换成*自己的照片*';
@@ -2888,7 +2865,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get coachHelpLabel => '查看使用方法';
 
   @override
-  String get pushPermissionSheetTitle => 'Elumi完成日常时要通知你吗？';
+  String get pushPermissionSheetTitle => 'Elumi完成日程时要通知你吗？';
 
   @override
   String get pushPermissionSheetBody => '也会通知其他监护人的消息和积分提醒';
@@ -2909,13 +2886,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pushPermissionNudgeTitle => '通知已关闭';
 
   @override
-  String get pushPermissionNudgeBody => '开启后，Elumi完成日常时会马上通知你';
+  String get pushPermissionNudgeBody => '开启后，Elumi完成日程时会马上通知你';
 
   @override
-  String get pushPermissionElumiTitle => '有新日常时要通知你吗？';
+  String get pushPermissionElumiTitle => '有新日程时要通知你吗？';
 
   @override
-  String get pushPermissionElumiBody => '监护人发来日常时，这台设备会收到通知';
+  String get pushPermissionElumiBody => '监护人发来日程时，这台设备会收到通知';
 
   @override
   String get pushPermissionTurnOn => '开启通知';
@@ -2936,7 +2913,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationSettingsGuideOpen => '打开设置';
 
   @override
-  String get pushChannelElumiRoutines => '新日常通知';
+  String get pushChannelElumiRoutines => '新日程通知';
 
   @override
   String get signInProviderKakao => 'Kakao';
@@ -3009,7 +2986,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkCategoryAll => '全部';
 
   @override
-  String get talkPopularTitle => '本周被拿走最多的日常';
+  String get talkPopularTitle => '本周被拿走最多的日程';
 
   @override
   String talkPopularImportCount(int count) {
@@ -3025,10 +3002,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkLatestTitle => '最新发布';
 
   @override
-  String get talkEmptyTitle => '还没有人分享日常';
+  String get talkEmptyTitle => '还没有人分享日程';
 
   @override
-  String get talkEmptyCategoryTitle => '这个分类还没有人分享日常';
+  String get talkEmptyCategoryTitle => '这个分类还没有人分享日程';
 
   @override
   String get talkEmptyCategoryAction => '查看全部';
@@ -3040,10 +3017,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkAuthorFallback => '监护人';
 
   @override
-  String get talkShareTitleLabel => '日常标题';
+  String get talkShareTitleLabel => '日程标题';
 
   @override
-  String get talkShareTitleHint => '请填写日常标题';
+  String get talkShareTitleHint => '请填写日程标题';
 
   @override
   String get talkNoteLabel => '内容';
@@ -3120,10 +3097,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkHelpfulFailed => '没能修改“有帮助”。请稍后再试';
 
   @override
-  String get talkImportButton => '拿来当日常';
+  String get talkImportButton => '拿来当日程';
 
   @override
-  String get talkImportedButton => '已放入日常管理';
+  String get talkImportedButton => '已放入日程管理';
 
   @override
   String get talkShareLinkButton => '分享';
@@ -3140,7 +3117,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkPostLinkRejectedOnElumiDevice => '故事区的帖子可以在监护人的设备上查看';
 
   @override
-  String get talkImportSheetTitle => '拿来当日常';
+  String get talkImportSheetTitle => '拿来当日程';
 
   @override
   String get talkImportSheetHint => '添加后可以修改';
@@ -3166,7 +3143,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkImportGoToLibrary => '去看看';
 
   @override
-  String get talkImportFailedTitle => '没能放入日常管理';
+  String get talkImportFailedTitle => '没能放入日程管理';
 
   @override
   String get talkCommentsTitle => '评论';
@@ -3344,16 +3321,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkShareTitle => '发到故事区';
 
   @override
-  String get talkSharePickTitle => '要分享哪个日常？';
+  String get talkSharePickTitle => '要分享哪个日程？';
 
   @override
-  String get talkSharePickEmpty => '没有可以发布的日常';
+  String get talkSharePickEmpty => '没有可以发布的日程';
 
   @override
-  String get talkSharePickEmptyHint => '只能发布自己制作的日常';
+  String get talkSharePickEmptyHint => '只能发布自己制作的日程';
 
   @override
-  String get talkSharePickFailed => '没能加载日常';
+  String get talkSharePickFailed => '没能加载日程';
 
   @override
   String get talkSharePreviewFailed => '没能加载要发布的内容';
@@ -3398,7 +3375,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkMyPostsEmpty => '还没有帖子';
 
   @override
-  String get talkMyPostsEmptyAction => '在故事区分享日常';
+  String get talkMyPostsEmptyAction => '在故事区分享日程';
 
   @override
   String get talkMyPostsFailed => '没能加载我的帖子';
@@ -3478,10 +3455,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkShareDiscardAction => '丢弃';
 
   @override
-  String get talkShareTitleRenameGuide => '日常名称也会一起更改';
+  String get talkShareTitleRenameGuide => '日程名称也会一起更改';
 
   @override
-  String get talkSharePickEmptyAction => '前往日常管理';
+  String get talkSharePickEmptyAction => '前往日程管理';
 
   @override
   String get timeAgoJustNow => '刚刚';
@@ -3558,7 +3535,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardExportFormatSection => '样式';
 
   @override
-  String get cardExportFormatRoutineSheet => '一页日常';
+  String get cardExportFormatRoutineSheet => '一页日程';
 
   @override
   String get cardExportFormatCutCards => '剪下来用的卡片';
@@ -3610,7 +3587,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardExportRenderFailed => '无法生成要保存的图片';
 
   @override
-  String get cardExportNoCards => '这个日常没有卡片';
+  String get cardExportNoCards => '这个日程没有卡片';
 
   @override
   String get cardExportNoneSelected => '请至少选择一张要保存的卡片';
@@ -3709,7 +3686,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planBenefitGuardianVoice => '用监护人的声音朗读卡片';
 
   @override
-  String get planBenefitFreeRoutineText => '日常文字不用积分';
+  String get planBenefitFreeRoutineText => '日程文字不用积分';
 
   @override
   String get planBenefitFreeImageRegenerate => '每天在规定次数内不用积分重新画图';
@@ -3740,7 +3717,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get planBenefitCardExportAllLayouts => '可保存为一页日程或剪切卡片';
 
   @override
-  String get planKeepContentNotice => 'Pro结束后，做好的日常和图片也会保留';
+  String get planKeepContentNotice => 'Pro结束后，做好的日程和图片也会保留';
 
   @override
   String get planPeriodMonthly => '1个月';
@@ -4041,21 +4018,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReportNextWeek => '查看下周';
 
   @override
-  String get weeklyReportCompletionLabel => '日常完成率';
-
-  @override
   String weeklyReportPercent(int percent) {
     return '$percent%';
-  }
-
-  @override
-  String weeklyReportCompletionSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '发送的$sent个日常中完成了$completed个',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -4070,7 +4034,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReportStars => '获得的星星';
 
   @override
-  String get weeklyReportRewards => '获得奖励的日常';
+  String get weeklyReportRewards => '获得奖励的日程';
 
   @override
   String get weeklyReportStreak => '连续完成的天数';
@@ -4096,17 +4060,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportRoutinesSection => '各日常记录';
-
-  @override
-  String weeklyReportRoutineValue(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$sent次中完成$completed次',
-    );
-    return '$_temp0';
-  }
+  String get weeklyReportRoutinesSection => '各日程记录';
 
   @override
   String get weeklyReportRemainingSection => '常常没做完的卡片';
@@ -4127,19 +4081,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportEmptyTitle => '这一周没有发送日常';
+  String get weeklyReportEmptyTitle => '这一周没有发送日程';
 
   @override
   String get weeklyReportNoCompletionThisWeekTitle => '本周还没有记录';
 
   @override
-  String get weeklyReportNoCompletionPastWeekTitle => '这一周没有完成的日常';
+  String get weeklyReportNoCompletionPastWeekTitle => '这一周没有完成的日程';
 
   @override
-  String get weeklyReportNoCompletionBody => '要发送今天的日常吗？';
+  String get weeklyReportNoCompletionBody => '要发送今天的日程吗？';
 
   @override
-  String get weeklyReportGoToManage => '去日常管理';
+  String get weeklyReportGoToManage => '去日程管理';
 
   @override
   String get weeklyReportLoadFailed => '没能加载每周报告';
@@ -4166,6 +4120,101 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get weeklyReportRecordSection => '一周记录';
+
+  @override
+  String weeklyReportStarsValue(int count) {
+    return '$count个';
+  }
+
+  @override
+  String weeklyReportNextSimplify(String step) {
+    return '把“$step”卡片改得更短更简单';
+  }
+
+  @override
+  String weeklyReportBestDaysMost(String days, int count) {
+    return '$days各做完了$count个';
+  }
+
+  @override
+  String get weeklyReportStoryNone => '本周还没有做完的日程';
+
+  @override
+  String weeklyReportStoryLowOne(String title, int count) {
+    return '“$title”有$count次做到了最后';
+  }
+
+  @override
+  String weeklyReportStoryCompleted(String name, String batchim, int count) {
+    return '$name做完了$count个日程';
+  }
+
+  @override
+  String get weeklyReportCompareTitle => '和上周相比';
+
+  @override
+  String weeklyReportCompareUp(int before, int after) {
+    return '做完的日程从$before个增加到$after个';
+  }
+
+  @override
+  String weeklyReportCompareSame(int after) {
+    return '和上周一样做完了$after个';
+  }
+
+  @override
+  String weeklyReportCompareIncreased(String title, int count) {
+    return '“$title”多做完了$count次';
+  }
+
+  @override
+  String get weeklyReportBestDaysTitle => '顺利的日子';
+
+  @override
+  String weeklyReportBestDaysCount(int total, int count) {
+    return '$total天里有$count天把发出的日程全做完了';
+  }
+
+  @override
+  String weeklyReportBestDaysList(String days) {
+    return '$days发出的日程全做完了';
+  }
+
+  @override
+  String get weeklyReportDaySeparator => '、';
+
+  @override
+  String weeklyReportBestDayMost(String day, int count) {
+    return '$day做完了$count个';
+  }
+
+  @override
+  String get weeklyReportNextTitle => '下周可以试试';
+
+  @override
+  String weeklyReportNextSplit(String step) {
+    return '把“$step”卡片分得更简单';
+  }
+
+  @override
+  String weeklyReportNextMedia(String step) {
+    return '给“$step”卡片加照片或声音';
+  }
+
+  @override
+  String weeklyReportNextSplitButton(String step) {
+    return '拆分“$step”卡片';
+  }
+
+  @override
+  String weeklyReportNextReason(String routine, int sent, int remained) {
+    return '$routine中，$sent次里有$remained次停在这张卡片';
+  }
+
+  @override
+  String weeklyReportNextAlsoRemaining(String step, int count) {
+    return '“$step”卡片也有$count次没做完';
+  }
 
   @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
@@ -4211,9 +4260,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportInsightHighlightTitle => '做得好的地方';
-
-  @override
   String weeklyReportInsightHighlightFirst(String routine, String batchim) {
     return '本周第一次把$routine做完了';
   }
@@ -4229,32 +4275,8 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String weeklyReportInsightHighlightStreak(int days) {
-    return '连续$days天完成了日常';
+    return '连续$days天完成了日程';
   }
-
-  @override
-  String weeklyReportInsightHighlightHint(String name) {
-    return '今天告诉$name吧';
-  }
-
-  @override
-  String get weeklyReportInsightStuckTitle => '常常停下的地方';
-
-  @override
-  String weeklyReportInsightStuckLine(
-    String routine,
-    String step,
-    int sent,
-    int remained,
-  ) {
-    return '$routine的$step,$sent次中停下了$remained次';
-  }
-
-  @override
-  String get weeklyReportInsightStuckShorten => '可以把卡片文字改短一些，或者分成两张';
-
-  @override
-  String get weeklyReportInsightStuckAddMedia => '可以加上声音或照片试试';
 
   @override
   String weeklyReportInsightStuckFix(String step) {
@@ -4262,35 +4284,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportInsightStuckFixFailed => '没能打开要修改的日常';
-
-  @override
-  String get weeklyReportInsightTrendTitle => '和上周比的变化';
-
-  @override
-  String weeklyReportInsightTrendUp(int before, int after) {
-    return '完成的日常从$before个增加到$after个';
-  }
-
-  @override
-  String weeklyReportInsightTrendDown(int before, int after) {
-    return '完成的日常从$before个变为$after个';
-  }
-
-  @override
-  String weeklyReportInsightTrendSame(int after) {
-    return '和上周一样完成了$after个';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarPrevious(int count) {
-    return '上周 $count';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarCurrent(int count) {
-    return '本周 $count';
-  }
+  String get weeklyReportInsightStuckFixFailed => '没能打开要修改的日程';
 
   @override
   String get weeklyReportInsightDurationTitle => '花费的时间';
@@ -4317,7 +4311,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportStatCompleted => '完成的日常';
+  String get weeklyReportStatCompleted => '完成的日程';
 
   @override
   String get weeklyReportStatRemaining => '还没做的卡片';
@@ -4349,7 +4343,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '完成了$count个日常',
+      other: '完成了$count个日程',
     );
     return '$_temp0';
   }
@@ -4441,7 +4435,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get routineSchedulePickDayHint => '请至少选择一天';
 
   @override
-  String get routineScheduleProNote => '重复日常可以在Pro中保存';
+  String get routineScheduleProNote => '重复日程可以在Pro中保存';
 
   @override
   String get weeklyPlanEntry => '每周计划';
@@ -4458,13 +4452,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyPlanToday => '今天';
 
   @override
-  String get weeklyPlanEmptyDay => '没有安排的日常';
+  String get weeklyPlanEmptyDay => '没有安排的日程';
 
   @override
-  String get weeklyPlanEmptyTitle => '还没有设置星期的日常';
+  String get weeklyPlanEmptyTitle => '还没有设置星期的日程';
 
   @override
-  String get weeklyPlanEmptyBody => '在日常中设置重复';
+  String get weeklyPlanEmptyBody => '在日程中设置重复';
 
   @override
   String get weeklyPlanLoadFailed => '没能加载每周计划';
@@ -4569,7 +4563,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memoryListAppliedHeader => '使用中的规则';
 
   @override
-  String get memoryListAppliedHint => '会用于新日常';
+  String get memoryListAppliedHint => '会用于新日程';
 
   @override
   String get memoryListWatchingHeader => '观察中的规则';
@@ -4582,7 +4576,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String memoryRuleByAi(int count) {
-    return 'AI发现，$count个日常';
+    return 'AI发现，$count个日程';
   }
 
   @override
@@ -4606,14 +4600,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String memoryAutoFindNote(int count) {
-    return '同样的修改在$count个日常中重复后就会使用';
+    return '同样的修改在$count个日程中重复后就会使用';
   }
 
   @override
-  String get memoryEmptyTitle => '修改日常后发送，就会积累在这里';
+  String get memoryEmptyTitle => '修改日程后发送，就会积累在这里';
 
   @override
-  String get memoryEmptyEdits => '还没有修改后发送的日常';
+  String get memoryEmptyEdits => '还没有修改后发送的日程';
 
   @override
   String get memoryTypeWord => '替换词语';
@@ -4685,7 +4679,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String memoryObsAsk(String phrase) {
-    return '$phrase。下一个日常也这样做吗？';
+    return '$phrase。下一个日程也这样做吗？';
   }
 
   @override
@@ -4695,7 +4689,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memoryObsOnce => '只这一次';
 
   @override
-  String get memoryObsDone => '从下一个日常开始就这样制作';
+  String get memoryObsDone => '从下一个日程开始就这样制作';
 
   @override
   String memoryAppliedPill(int count) {
@@ -4745,7 +4739,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proOnlyFreeAlternativeAiImage => '现在可以用默认图片或照片';
 
   @override
-  String get proOnlyFreeAlternativeSchedule => '现在可以自己发送日常';
+  String get proOnlyFreeAlternativeSchedule => '现在可以自己发送日程';
 
   @override
   String get proOnlyFreeAlternativeVoice => '现在会用默认声音朗读卡片';
@@ -4757,10 +4751,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proOnlyFreeAlternativeCardExport => '现在可以用基本设计保存';
 
   @override
-  String get proTeaserWeeklyReportBenefit => '汇总完成的日常并发送';
+  String get proTeaserWeeklyReportBenefit => '汇总完成的日程并发送';
 
   @override
-  String get proTeaserRoutineMemoryBenefit => '按你的修改制作下一个日常';
+  String get proTeaserRoutineMemoryBenefit => '按你的修改制作下一个日程';
 
   @override
   String get proTeaserCardThemeBenefit => '可以下载多种设计的打印卡片';
@@ -4974,7 +4968,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get planBenefitGroupRoutines => '日常自动发送';
+  String get planBenefitGroupRoutines => '日程自动发送';
 
   @override
   String get planBenefitGroupWeek => '帮你整理一周';
@@ -5040,13 +5034,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myPlanFreeTitle => '正在使用Free';
 
   @override
-  String get myPlanFreeBodyWeek => '用每周获得的积分制作日常';
+  String get myPlanFreeBodyWeek => '用每周获得的积分制作日程';
 
   @override
-  String get myPlanFreeBodyMonth => '用每月获得的积分制作日常';
+  String get myPlanFreeBodyMonth => '用每月获得的积分制作日程';
 
   @override
-  String get proTeaserWeeklyPlanTitle => '在设好的星期准备好日常';
+  String get proTeaserWeeklyPlanTitle => '在设好的星期准备好日程';
 
   @override
   String get proTeaserWeeklyReportTitle => '把一周整理成一页来看';
@@ -5081,10 +5075,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeSuggestionTalkShareAction => '发布';
 
   @override
-  String get homeSuggestionCreateMoreTitle => '再做一个日常吗？';
+  String get homeSuggestionCreateMoreTitle => '再做一个日程吗？';
 
   @override
-  String get homeSuggestionCreateMoreBody => '晚上或睡前的日常怎么样？';
+  String get homeSuggestionCreateMoreBody => '晚上或睡前的日程怎么样？';
 
   @override
   String get homeSuggestionCreateMoreAction => '创建';
@@ -5099,8 +5093,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardSplitSheetTitle => '要这样拆分吗？';
 
   @override
-  String cardSplitSheetDescription(int count) {
-    return '分成了$count个小步骤';
+  String cardSplitSheetDescription(String title, String batchim, int count) {
+    return '把“$title”分成了$count步';
   }
 
   @override
@@ -5234,7 +5228,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get creditGuideBasis => '按我的套餐计算';
 
   @override
-  String get creditGuideRoutineText => '制作日常文字';
+  String get creditGuideRoutineText => '制作日程文字';
 
   @override
   String get creditGuideCardImage => '卡片图片1张';
@@ -5272,7 +5266,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get creditGuideKeepGoing => '开始的日常会做完';
+  String get creditGuideKeepGoing => '开始的日程会做完';
 
   @override
   String get creditGuideRefillWeek => '每周一0点重新补满';
@@ -5285,13 +5279,13 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Pro的日常文字不限，重新画每天$count次不用积分',
+      other: 'Pro的日程文字不限，重新画每天$count次不用积分',
     );
     return '$_temp0';
   }
 
   @override
-  String get creditGuideProFactText => 'Pro的日常文字不限';
+  String get creditGuideProFactText => 'Pro的日程文字不限';
 
   @override
   String creditGuideProFactRegenerate(int count) {
@@ -5325,7 +5319,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get myCreditGuideLink => '积分这样用';
 
   @override
-  String get abaIntroTitle => '准备很轻松，\n日常自己来';
+  String get abaIntroTitle => '准备很轻松，\n日程自己来';
 
   @override
   String get abaIntroSubtitle => '根据应用行为分析（ABA）原理制作';
@@ -5334,7 +5328,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get abaIntroStepsTitle => '拆小';
 
   @override
-  String get abaIntroStepsBody => '把日常拆成步骤卡片';
+  String get abaIntroStepsBody => '把日程拆成步骤卡片';
 
   @override
   String get abaIntroShowTitle => '提前展示';
@@ -5358,7 +5352,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get abaIntroGuardianTitle => '最重要的是监护人';
 
   @override
-  String get abaIntroGuardianBody => '日常和奖励由监护人来定，elum在身边帮忙';
+  String get abaIntroGuardianBody => '日程和奖励由监护人来定，elum在身边帮忙';
 
   @override
   String get guardianSettingsAboutElum => 'elum是这样设计的';
@@ -5367,10 +5361,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notificationIntroTitle => '请开启通知';
 
   @override
-  String get notificationIntroRoutineDone => 'Elumi完成日常时';
+  String get notificationIntroRoutineDone => 'Elumi完成日程时';
 
   @override
-  String get notificationIntroCaregiverRoutine => '一起照顾的人发来日常时';
+  String get notificationIntroCaregiverRoutine => '一起照顾的人发来日程时';
 
   @override
   String get notificationIntroWeeklyReport => '每周报告出来时';
@@ -5391,10 +5385,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeAutoSendUpsellAction => '查看详情';
 
   @override
-  String get notificationSettingRoutineNudge => '今天的日常还没发送时';
+  String get notificationSettingRoutineNudge => '今天的日程还没发送时';
 
   @override
-  String get notificationSettingSuggestion => '新日常推荐';
+  String get notificationSettingSuggestion => '新日程推荐';
 
   @override
   String get notificationSettingPlanReminder => 'Pro礼物结束前';
@@ -5441,13 +5435,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingDeviceUsageReturnStepPin => '输入密码';
 
   @override
-  String get homeNextStepMakeTitle => '来做第一个日常吧';
+  String get homeNextStepMakeTitle => '来做第一个日程吧';
 
   @override
   String get homeNextStepMakeBody => '写下来就变成行动卡片';
 
   @override
-  String get homeNextStepSendTitle => '有还没做完的日常';
+  String get homeNextStepSendTitle => '有还没做完的日程';
 
   @override
   String get homeNextStepSendBody => '确认并保存后就会发送';
@@ -5481,7 +5475,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String guardianRoutineDoneTitle(String name, String batchim) {
-    return '$name完成了日常';
+    return '$name完成了日程';
   }
 
   @override
@@ -5508,22 +5502,22 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get routineDoneNotFound => '找不到这个日常';
+  String get routineDoneNotFound => '找不到这个日程';
 
   @override
   String get routineDoneNotFoundHint => '可能已删除，或属于其他Elumi';
 
   @override
-  String get routineDoneLoadFailed => '无法加载完成的日常';
+  String get routineDoneLoadFailed => '无法加载完成的日程';
 
   @override
-  String get todayRoutineEmptyNotSent => '还没有发送过日常';
+  String get todayRoutineEmptyNotSent => '还没有发送过日程';
 
   @override
-  String get todayRoutineEmptyTodayTitle => '今天还没有发送日常';
+  String get todayRoutineEmptyTodayTitle => '今天还没有发送日程';
 
   @override
-  String get notificationEmptyBody => '日常完成后会通知你';
+  String get notificationEmptyBody => '日程完成后会通知你';
 
   @override
   String get notificationEmptyOpenSettings => '通知设置';
@@ -5560,7 +5554,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String streakMilestoneReason(String name, String batchim) {
-    return '$name每天都在坚持完成日常';
+    return '$name每天都在坚持完成日程';
   }
 
   @override
@@ -5581,7 +5575,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '这一周完成了$count个日常',
+      other: '这一周完成了$count个日程',
     );
     return '$_temp0';
   }
@@ -5596,7 +5590,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockScreenSettingsTitle => '锁屏卡片';
 
   @override
-  String get lockScreenGuardianTitle => 'Elumi今天的日常';
+  String get lockScreenGuardianTitle => 'Elumi今天的日程';
 
   @override
   String lockScreenGuardianCount(int doneCount, int totalCount) {
@@ -5609,13 +5603,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get lockScreenGuardianAllDone => '今天的日常都完成了';
+  String get lockScreenGuardianAllDone => '今天的日程都完成了';
 
   @override
-  String get lockScreenGuardianNoRoutine => '今天没有发送日常';
+  String get lockScreenGuardianNoRoutine => '今天没有发送日程';
 
   @override
-  String get lockScreenStaleMessage => '打开应用查看今天的日常';
+  String get lockScreenStaleMessage => '打开应用查看今天的日程';
 
   @override
   String get lockScreenOpenApp => '打开应用';
@@ -5630,10 +5624,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockScreenElumiNowLabel => '这是现在要做的事';
 
   @override
-  String get lockScreenGuardianIntroTitle => '打开屏幕就能马上看到Elumi今天的日常';
+  String get lockScreenGuardianIntroTitle => '打开屏幕就能马上看到Elumi今天的日程';
 
   @override
-  String get lockScreenElumiIntroTitle => '到了日常时间，打开屏幕就会大大地显示现在要做的一张卡片';
+  String get lockScreenElumiIntroTitle => '到了日程时间，打开屏幕就会大大地显示现在要做的一张卡片';
 
   @override
   String get lockScreenIntroNoAdsNote => '没有广告，随时可关';
@@ -5768,10 +5762,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guideTipCaregiverRoleTitle => '家长要做的 5 件事';
 
   @override
-  String get guideTipCaregiverRoleBody => '让行为卡片在日常中用得下去';
+  String get guideTipCaregiverRoleBody => '让行为卡片在日程中用得下去';
 
   @override
-  String get guideTipTaskAnalysisTitle => '把日常流程拆成小步骤';
+  String get guideTipTaskAnalysisTitle => '把日程流程拆成小步骤';
 
   @override
   String get guideTipTaskAnalysisBody => '附刷牙、穿衣服的示例';
@@ -5819,8 +5813,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianSettingsGuides => '看护者指南';
 
   @override
-  String guardianHomeElumiTodayProgress(int done, int total) {
-    return 'Elumi 今天 $done/$total';
+  String guardianHomeElumiTodayProgress(String name, int done, int total) {
+    return '$name 오늘 $done/$total';
   }
 
   @override
@@ -5978,4 +5972,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pinChangeJoinDescription => '这是锁定监护人画面的数字';
+
+  @override
+  String get feedbackViewLog => '查看发送内容';
+
+  @override
+  String get feedbackLogTitle => '一起发送的记录';
 }

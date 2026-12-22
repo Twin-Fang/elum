@@ -16,6 +16,7 @@ import '../../../shared/models/action_card.dart';
 import '../../child/data/speech_service.dart';
 import '../../member/application/member_providers.dart';
 import '../../member/application/plan_access.dart';
+import '../application/card_review_focus.dart';
 import '../application/memory_observation_notice.dart';
 import '../../../shared/models/image_style.dart';
 import '../domain/card_add_picture_choice.dart';
@@ -145,7 +146,19 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
       if (!mounted) return;
       _speech = ref.read(speechServiceProvider);
       showMissingAiImageNoticeIfPending();
+      _openRequestedCard();
     });
+  }
+
+  /// 특정 카드를 고치러 들어왔으면 그 카드로 넘기고 수정 시트를 엶
+  void _openRequestedCard() {
+    final stepId = ref.read(cardReviewFocusStepIdProvider.notifier).take();
+    final steps = ref.read(routineFlowProvider).routine?.steps ?? const <ActionCard>[];
+    final index = steps.indexWhere((card) => card.id == stepId);
+    if (index < 0) return;
+    setState(() => _currentIndex = index);
+    if (_controller.hasClients) _controller.jumpToPage(index);
+    _edit(steps[index]);
   }
 
   @override

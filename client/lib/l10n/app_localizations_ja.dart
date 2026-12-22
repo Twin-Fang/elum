@@ -305,7 +305,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get consentDescriptionNeeded => 'サービスを使うには規約への同意が必要です';
 
   @override
-  String get consentAllAgree => 'サービス利用規約にすべて同意';
+  String get consentAllAgree => '任意項目を含めてすべて同意';
 
   @override
   String get consentRequiredTag => '必須';
@@ -459,29 +459,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingImageStyleDescription => 'あとで変えられます';
-
-  @override
-  String onboardingImageStyleCreditIntroWeek(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'クレジットは毎週$count個もらえます。日課と絵を作るときに使います',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onboardingImageStyleCreditIntroMonth(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'クレジットは毎月$count個もらえます。日課と絵を作るときに使います',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get onboardingImageStyleCreditIntro => 'クレジットは日課と絵を作るときに使います';
 
   @override
   String get onboardingNameTitle => 'Elumiを何と\nお呼びしますか？';
@@ -3427,11 +3404,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkLinkTurnOff => 'リンクをオフにする';
 
   @override
-  String get talkLinkConfirmTitle => 'このルーティンをリンクで送りますか?';
+  String get talkLinkConfirmTitle => 'この日課をリンクで送りますか?';
 
   @override
   String get talkLinkConfirmGuide =>
-      'リンクを受け取った人だけが見られます。トークには投稿されません。\n送ったあともルーティン管理でリンクをオフにできます';
+      'リンクを受け取った人だけが見られます。トークには投稿されません。\n送ったあとも日課管理でリンクをオフにできます';
 
   @override
   String get talkLinkResendGuide => '最初に送った内容のまま送ります\n変えるにはリンクをオフにして作り直します';
@@ -3457,7 +3434,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String talkLinkShareMessage(String title, String url) {
-    return '$title\nelumでこのルーティンを取り込んでみてください\n\n$url';
+    return '$title\nelumでこの日課を取り込んでみてください\n\n$url';
   }
 
   @override
@@ -3465,7 +3442,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get talkLinkTurnOffMessage =>
-      'リンクを受け取った人はもう見られません。すでに取り込んだルーティンはそのまま残ります';
+      'リンクを受け取った人はもう見られません。すでに取り込んだ日課はそのまま残ります';
 
   @override
   String get talkLinkTurnOffDone => 'リンクをオフにしました';
@@ -3474,7 +3451,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkLinkTurnOffFailedTitle => 'リンクをオフにできませんでした';
 
   @override
-  String get talkLinkReceivedTitle => '受け取ったルーティン';
+  String get talkLinkReceivedTitle => '受け取った日課';
 
   @override
   String get talkReportDescription => '運営チームが確認し、ルールに合わない場合は非表示にします';
@@ -4061,21 +4038,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyReportNextWeek => '次の週を見る';
 
   @override
-  String get weeklyReportCompletionLabel => '日課の達成率';
-
-  @override
   String weeklyReportPercent(int percent) {
     return '$percent%';
-  }
-
-  @override
-  String weeklyReportCompletionSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '送った日課$sent件のうち$completed件を終えました',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -4117,16 +4081,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get weeklyReportRoutinesSection => '日課ごとの記録';
-
-  @override
-  String weeklyReportRoutineValue(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$sent回中$completed回終えました',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get weeklyReportRemainingSection => 'よく残ったカード';
@@ -4188,11 +4142,106 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyReportRecordSection => '1週間の記録';
 
   @override
+  String weeklyReportStarsValue(int count) {
+    return '$count個';
+  }
+
+  @override
+  String weeklyReportNextSimplify(String step) {
+    return '「$step」のカードをもっと短くやさしく直す';
+  }
+
+  @override
+  String weeklyReportBestDaysMost(String days, int count) {
+    return '$days曜日にそれぞれ$count件終えました';
+  }
+
+  @override
+  String get weeklyReportStoryNone => '今週はまだ終えた日課がありません';
+
+  @override
+  String weeklyReportStoryLowOne(String title, int count) {
+    return '「$title」は$count回、最後までできました';
+  }
+
+  @override
+  String weeklyReportStoryCompleted(String name, String batchim, int count) {
+    return '$nameは日課を$count件終えました';
+  }
+
+  @override
+  String get weeklyReportCompareTitle => '先週と比べて';
+
+  @override
+  String weeklyReportCompareUp(int before, int after) {
+    return '終えた日課が$before件から$after件に増えました';
+  }
+
+  @override
+  String weeklyReportCompareSame(int after) {
+    return '先週と同じく$after件終えました';
+  }
+
+  @override
+  String weeklyReportCompareIncreased(String title, int count) {
+    return '「$title」は$count回多く終えました';
+  }
+
+  @override
+  String get weeklyReportBestDaysTitle => 'うまくいった曜日';
+
+  @override
+  String weeklyReportBestDaysCount(int total, int count) {
+    return '$total日のうち$count日は送った日課をすべて終えました';
+  }
+
+  @override
+  String weeklyReportBestDaysList(String days) {
+    return '$days曜日は送った日課をすべて終えました';
+  }
+
+  @override
+  String get weeklyReportDaySeparator => '・';
+
+  @override
+  String weeklyReportBestDayMost(String day, int count) {
+    return '$day曜日に$count件終えました';
+  }
+
+  @override
+  String get weeklyReportNextTitle => '来週やってみること';
+
+  @override
+  String weeklyReportNextSplit(String step) {
+    return '「$step」のカードをもっとやさしく分ける';
+  }
+
+  @override
+  String weeklyReportNextMedia(String step) {
+    return '「$step」のカードに写真や声を足す';
+  }
+
+  @override
+  String weeklyReportNextSplitButton(String step) {
+    return '「$step」のカードを分ける';
+  }
+
+  @override
+  String weeklyReportNextReason(String routine, int sent, int remained) {
+    return '$routineでは$sent回中$remained回、このカードが残りました';
+  }
+
+  @override
+  String weeklyReportNextAlsoRemaining(String step, int count) {
+    return '「$step」のカードも$count回残りました';
+  }
+
+  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
       locale: localeName,
-      other: '達成率$percentパーセント、ルーティン$sent件中$completed件を終えました',
+      other: '達成率$percentパーセント、日課$sent件中$completed件を終えました',
     );
     return '$_temp0';
   }
@@ -4202,14 +4251,14 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
       locale: localeName,
-      other: '$weekday曜日 ルーティン$sent件中$completed件を終えました',
+      other: '$weekday曜日 日課$sent件中$completed件を終えました',
     );
     return '$_temp0';
   }
 
   @override
   String weeklyReportDayBarEmptySemantics(String weekday) {
-    return '$weekday曜日 送ったルーティンなし';
+    return '$weekday曜日 送った日課なし';
   }
 
   @override
@@ -4225,13 +4274,10 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$month月$day日の週 ルーティン$count件を終えました',
+      other: '$month月$day日の週 日課$count件を終えました',
     );
     return '$_temp0';
   }
-
-  @override
-  String get weeklyReportInsightHighlightTitle => 'よくできたこと';
 
   @override
   String weeklyReportInsightHighlightFirst(String routine, String batchim) {
@@ -4253,64 +4299,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String weeklyReportInsightHighlightHint(String name) {
-    return '今日、$nameに伝えてあげてください';
-  }
-
-  @override
-  String get weeklyReportInsightStuckTitle => 'よく止まったところ';
-
-  @override
-  String weeklyReportInsightStuckLine(
-    String routine,
-    String step,
-    int sent,
-    int remained,
-  ) {
-    return '$routineの$stepで$sent回中$remained回止まりました';
-  }
-
-  @override
-  String get weeklyReportInsightStuckShorten => 'カードの文をもっと短くするか、2つに分けてみましょう';
-
-  @override
-  String get weeklyReportInsightStuckAddMedia => '声や写真をつけてみましょう';
-
-  @override
   String weeklyReportInsightStuckFix(String step) {
     return '$stepのカードを直す';
   }
 
   @override
   String get weeklyReportInsightStuckFixFailed => '直す日課を開けませんでした';
-
-  @override
-  String get weeklyReportInsightTrendTitle => '先週と変わったこと';
-
-  @override
-  String weeklyReportInsightTrendUp(int before, int after) {
-    return '終えた日課が$before個から$after個に増えました';
-  }
-
-  @override
-  String weeklyReportInsightTrendDown(int before, int after) {
-    return '終えた日課が$before個から$after個になりました';
-  }
-
-  @override
-  String weeklyReportInsightTrendSame(int after) {
-    return '先週と同じく$after個終えました';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarPrevious(int count) {
-    return '先週 $count';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarCurrent(int count) {
-    return '今週 $count';
-  }
 
   @override
   String get weeklyReportInsightDurationTitle => 'かかった時間';
@@ -5122,8 +5116,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardSplitSheetTitle => 'こう分けてみますか？';
 
   @override
-  String cardSplitSheetDescription(int count) {
-    return '小さなステップ$countつに分けました';
+  String cardSplitSheetDescription(String title, String batchim, int count) {
+    return '「$title」を$countステップに分けました';
   }
 
   @override
@@ -5844,8 +5838,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianSettingsGuides => '保護者ガイド';
 
   @override
-  String guardianHomeElumiTodayProgress(int done, int total) {
-    return 'Elumi 今日 $done/$total';
+  String guardianHomeElumiTodayProgress(String name, int done, int total) {
+    return '$name 오늘 $done/$total';
   }
 
   @override
@@ -6003,4 +5997,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pinChangeJoinDescription => '保護者の画面をロックする番号です';
+
+  @override
+  String get feedbackViewLog => '送る内容を見る';
+
+  @override
+  String get feedbackLogTitle => '一緒に送る記録';
 }

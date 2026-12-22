@@ -56,13 +56,6 @@ final availableCreditsProvider = Provider.autoDispose<int?>((ref) {
   return summary.available;
 });
 
-/// 주기마다 받는 크레딧 (온보딩 첫 설명 `매주 N개 받아요`). 크레딧이 꺼졌거나 모르면 null > 숫자 없는 문구
-final creditGrantPerPeriodProvider = Provider.autoDispose<int?>((ref) {
-  final summary = ref.watch(creditSummaryProvider).value;
-  if (summary == null || !summary.enabled || summary.weeklyGrant <= 0) return null;
-  return summary.weeklyGrant;
-});
-
 /// 일과 하나의 최대 카드 수 (그림 방식 요약 `일과 하나에 최대 N개`). 모르면(조회 전, 실패) 서버 기본값
 final maxCardsPerRoutineProvider = Provider.autoDispose<int>(
   (ref) => ref.watch(creditSummaryProvider).value?.maxCardsPerRoutine ?? CreditSummary.defaultMaxCardsPerRoutine,
