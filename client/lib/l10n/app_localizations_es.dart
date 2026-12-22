@@ -1654,7 +1654,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Enviar el registro de la app y los datos del dispositivo';
 
   @override
-  String get feedbackSend => 'Enviar opinión';
+  String get feedbackSend => 'Enviar';
 
   @override
   String get feedbackSent => 'Enviamos tu opinión';
@@ -4481,19 +4481,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weeklyReportRecordSection => 'Registro de esta semana';
 
   @override
-  String get weeklyReportDonutLabel => 'Tasa de finalización';
-
-  @override
-  String weeklyReportDonutSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$completed de $sent rutinas completadas',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4503,9 +4490,6 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get weeklyReportDaysSection => 'Registro por día';
 
   @override
   String weeklyReportDayBarSemantics(String weekday, int sent, int completed) {

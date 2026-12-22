@@ -30,6 +30,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     required this.docSection,
     required this.docBody,
     required this.linkCode,
+    required this.weeklyReportHeroNumber,
     required this.imageStyleOptionTitle,
     required this.imageStyleOptionBody,
     required this.imageStyleCreditBar,
@@ -268,6 +269,9 @@ class AppTypography extends ThemeExtension<AppTypography> {
 
   /// 연결 암호 여섯 글자 (40/w800). 이 화면에서 가장 큰 글자다.
   final TextStyle linkCode;
+
+  /// 주간 리포트 첫 카드의 끝낸 일과 수 (40/w800 티머니)
+  final TextStyle weeklyReportHeroNumber;
 
   /// 그림 방식 선택 카드의 제목 (18/w800 Tmoney, Figma `1274:9973`).
   final TextStyle imageStyleOptionTitle;
@@ -879,6 +883,12 @@ class AppTypography extends ThemeExtension<AppTypography> {
       height: 1.2,
     ),
     linkCode: TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 40,
+      fontWeight: FontWeight.w800,
+      height: 1.0,
+    ),
+    weeklyReportHeroNumber: TextStyle(
       fontFamily: fontFamily,
       fontSize: 40,
       fontWeight: FontWeight.w800,
@@ -1796,6 +1806,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     TextStyle? docSection,
     TextStyle? docBody,
     TextStyle? linkCode,
+    TextStyle? weeklyReportHeroNumber,
     TextStyle? imageStyleOptionTitle,
     TextStyle? imageStyleOptionBody,
     TextStyle? imageStyleCreditBar,
@@ -1958,6 +1969,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
       docSection: docSection ?? this.docSection,
       docBody: docBody ?? this.docBody,
       linkCode: linkCode ?? this.linkCode,
+      weeklyReportHeroNumber: weeklyReportHeroNumber ?? this.weeklyReportHeroNumber,
       imageStyleOptionTitle:
           imageStyleOptionTitle ?? this.imageStyleOptionTitle,
       imageStyleOptionBody: imageStyleOptionBody ?? this.imageStyleOptionBody,
@@ -2126,6 +2138,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
       docSection: TextStyle.lerp(docSection, other.docSection, t)!,
       docBody: TextStyle.lerp(docBody, other.docBody, t)!,
       linkCode: TextStyle.lerp(linkCode, other.linkCode, t)!,
+      weeklyReportHeroNumber: TextStyle.lerp(weeklyReportHeroNumber, other.weeklyReportHeroNumber, t)!,
       imageStyleOptionTitle: TextStyle.lerp(
         imageStyleOptionTitle,
         other.imageStyleOptionTitle,

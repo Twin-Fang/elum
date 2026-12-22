@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/batchim.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/share_origin.dart';
 import '../../../../core/router/pop_or_home.dart';
+import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_error_view.dart';
@@ -186,8 +188,14 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
           ),
         );
       }
+      // 살 수 없어도 막다른 화면은 두지 않음: 기록이 쌓이게 하는 다음 행동
       return ElumStateBody(
-        child: ElumEmptyState(illustrationAsset: AppAssets.emptyStateReportWeek, title: l10n.weeklyReportNotIncluded),
+        child: ElumEmptyState(
+          illustrationAsset: AppAssets.emptyStateReportWeek,
+          title: l10n.weeklyReportNotIncluded,
+          actionLabel: l10n.weeklyReportGoToManage,
+          onAction: () => context.go(Routes.guardianManage),
+        ),
       );
     }
     return switch (reportAsync) {

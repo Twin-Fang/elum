@@ -7,7 +7,7 @@ import '../../../../core/theme/theme_context_ext.dart';
 import '../../domain/weekly_report.dart';
 import '../card_export/print_page.dart';
 
-/// 선생님·치료사에게 보내는 한 장 (A4 595×842 포인트): 제목 > 숫자 4칸 > 정리 글 > 월~일 > 일과별 > 남은 카드 > 출처
+/// 선생님·치료사에게 보내는 한 장 (A4 595×842 포인트): 제목 > 정리 글 > 숫자 4칸 > 월~일 > 일과별 > 남은 카드 > 출처
 /// 묶음 사이는 최소 [_blockGap] + 남는 높이를 고르게 나눔 (줄이 적어도 아래 절반이 비지 않게)
 ///
 /// 화면 미리 보기 = 굽는 파일 그대로. Pro 는 아래 띠 없음 · 원문·보상 문구 없음.
@@ -65,6 +65,11 @@ class WeeklyReportSharePage extends StatelessWidget {
             l10n.weekRangeOf(report.weekStart, report.weekEnd),
             style: typo.printCardDescription.copyWith(color: muted),
           ),
+          // 루미 정리 글 (있을 때만): 이번 주 이야기를 숫자보다 먼저
+          if (summary != null) ...[
+            const SizedBox(height: _blockGap),
+            _SummaryPanel(text: summary.paragraph),
+          ],
           // 제목·날짜와 숫자 칸은 한 덩어리 (남는 높이는 그 아래 묶음 사이로)
           const SizedBox(height: _blockGap),
           // 숫자 4칸: 완료율 · 받은 별 · 보상까지 간 일과 · 연속으로 마친 날
@@ -84,11 +89,6 @@ class WeeklyReportSharePage extends StatelessWidget {
             l10n.weeklyReportCompletionSummary(report.sentRoutineCount, report.completedRoutineCount),
             style: typo.printCardDescription.copyWith(color: primary),
           ),
-          // 루미 정리 글 (있을 때만)
-          if (summary != null) ...[
-            const SizedBox(height: _blockGap),
-            _SummaryPanel(text: summary.paragraph),
-          ],
           ..._blockGapWithShare,
           // 월 ~ 일: 요일 + 마친/보낸 (테두리 판)
           DecoratedBox(
