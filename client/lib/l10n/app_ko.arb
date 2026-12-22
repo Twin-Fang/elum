@@ -1356,6 +1356,7 @@
   "guardianSettingsTerms": "약관 및 개인정보처리방침",
   "@guardianSettingsTerms": { "description": "설정 줄 — 약관 목록" },
 
+  "guardianSettingsAdPrivacy": "광고 개인정보 설정",
   "guardianSettingsFeedback": "의견 보내기",
   "@guardianSettingsFeedback": { "description": "설정 줄 — 의견 보내기 화면으로 간다" },
 

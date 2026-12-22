@@ -1,4 +1,6 @@
 import '../../notification/application/device_notification_permission_controller.dart';
+import 'dart:io' show Platform;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,12 +23,20 @@ import '../../../core/sound/child_praise_sound.dart';
 import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_switch_tile.dart';
 import '../../../core/widgets/settings_tile.dart';
+import '../../ads/data/ump_consent.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../credit/application/withdraw_credit_loss.dart';
 import 'withdraw_confirm_flow.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+
+/// 광고 개인정보 옵션이 필요한 지역(EEA 등)인지. 휴대폰이 아니면 false
+final _isAdPrivacyOptionsRequiredProvider = FutureProvider<bool>(
+  (ref) async =>
+      (Platform.isAndroid || Platform.isIOS) &&
+      await UmpConsent.isPrivacyOptionsRequired(),
+);
 
 /// 보호자 설정 화면.
 ///
@@ -73,9 +83,16 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
 
   /// 회원탈퇴: 크레딧 조회(줄에 진행 표시) > 확인 단계(withdraw_confirm_flow) > 탈퇴 > 로그인 화면에 끝 알림
   Future<void> _deleteAccount() async {
-    final creditLookup = await runBusy(() => readWithdrawCreditLoss(ref), key: _withdrawKey);
+    final creditLookup = await runBusy(
+      () => readWithdrawCreditLoss(ref),
+      key: _withdrawKey,
+    );
     if (creditLookup == null || !mounted) return;
-    final isConfirmed = await confirmWithdraw(context, ref, creditLookup: creditLookup);
+    final isConfirmed = await confirmWithdraw(
+      context,
+      ref,
+      creditLookup: creditLookup,
+    );
     if (!isConfirmed || !mounted) return;
     await _run(
       _withdrawKey,
@@ -105,7 +122,11 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
   /// 동작이 **실제로 됐는지**를 받아 분기한다. 됐으면 로컬이 비었으니 이 화면에
   /// 남을 수 없어 로그인으로 보내고, 안 됐으면 바뀐 것이 없으니 이 자리에 머문
   /// 채로 알린다.
-  Future<void> _run(String key, Future<AppFailure?> Function() action, {String? doneMessage}) async {
+  Future<void> _run(
+    String key,
+    Future<AppFailure?> Function() action, {
+    String? doneMessage,
+  }) async {
     // 화면을 옮긴 뒤에도 알림을 띄울 수 있게 앱 공통 알림 자리를 미리 잡음
     final messenger = ScaffoldMessenger.maybeOf(context);
     // 결과가 null(성공)과 구분되도록 레코드로 감싼다. 바깥이 null 이면 진행 중이라 실행하지 않은 것.
@@ -208,6 +229,13 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
                   // 요금제 화면과 같은 경로로 연다 (같은 화면을 같은 전환으로)
                   : () => context.push(Routes.guardianTerms),
             ),
+            // UMP 동의를 다시 고르는 진입점 (대상 지역만)
+            if (ref.watch(_isAdPrivacyOptionsRequiredProvider).value ?? false)
+              SettingsTile(
+                label: context.l10n.guardianSettingsAdPrivacy,
+                leadingIllustrationAsset: AppAssets.featureIconDocument,
+                onTap: busy ? null : UmpConsent.showPrivacyOptions,
+              ),
             SettingsTile(
               label: context.l10n.guardianSettingsFeedback,
               leadingIllustrationAsset: AppAssets.featureIconFeedback,
@@ -219,7 +247,9 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
               onTap: busy ? null : () => context.push(Routes.guardianLicenses),
             ),
             // 앱 버전은 목록의 한 줄로 둔다: 제보를 받았을 때 어느 빌드인지 알아야 재현할 수 있다.
-            const AppInfoTile(leadingIllustrationAsset: AppAssets.featureIconAppInfo),
+            const AppInfoTile(
+              leadingIllustrationAsset: AppAssets.featureIconAppInfo,
+            ),
           ],
         ),
         _groupGap,
@@ -263,7 +293,8 @@ class _NotificationTile extends ConsumerStatefulWidget {
   ConsumerState<_NotificationTile> createState() => _NotificationTileState();
 }
 
-class _NotificationTileState extends ConsumerState<_NotificationTile> with WidgetsBindingObserver {
+class _NotificationTileState extends ConsumerState<_NotificationTile>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -279,14 +310,18 @@ class _NotificationTileState extends ConsumerState<_NotificationTile> with Widge
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      ref.read(deviceNotificationPermissionControllerProvider.notifier).recheck();
+      ref
+          .read(deviceNotificationPermissionControllerProvider.notifier)
+          .recheck();
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final isPermissionOff = ref.watch(deviceNotificationPermissionControllerProvider);
+    final isPermissionOff = ref.watch(
+      deviceNotificationPermissionControllerProvider,
+    );
     void openSettings() => context.push(Routes.guardianNotificationSettings);
     return SettingsTile(
       isInCard: true,
@@ -315,12 +350,17 @@ class _NotificationOffValue extends StatelessWidget {
         Container(
           width: _dotSize.w,
           height: _dotSize.w,
-          decoration: BoxDecoration(color: colors.highlightBorder, shape: BoxShape.circle),
+          decoration: BoxDecoration(
+            color: colors.highlightBorder,
+            shape: BoxShape.circle,
+          ),
         ),
         SizedBox(width: context.space.xs.w / 2),
         Text(
           context.l10n.notificationOffValue,
-          style: context.typo.settingsTileLabel.copyWith(color: colors.highlightBorder),
+          style: context.typo.settingsTileLabel.copyWith(
+            color: colors.highlightBorder,
+          ),
         ),
       ],
     );

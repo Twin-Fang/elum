@@ -2747,6 +2747,12 @@ abstract class AppLocalizations {
   /// **'약관 및 개인정보처리방침'**
   String get guardianSettingsTerms;
 
+  /// No description provided for @guardianSettingsAdPrivacy.
+  ///
+  /// In ko, this message translates to:
+  /// **'광고 개인정보 설정'**
+  String get guardianSettingsAdPrivacy;
+
   /// 설정 줄 — 의견 보내기 화면으로 간다
   ///
   /// In ko, this message translates to:
