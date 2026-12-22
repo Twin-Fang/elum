@@ -7162,23 +7162,11 @@ abstract class AppLocalizations {
   /// **'다음 주 보기'**
   String get weeklyReportNextWeek;
 
-  /// 요약 카드 큰 숫자 옆 이름
-  ///
-  /// In ko, this message translates to:
-  /// **'일과 완료율'**
-  String get weeklyReportCompletionLabel;
-
   /// 완료율 숫자
   ///
   /// In ko, this message translates to:
   /// **'{percent}%'**
   String weeklyReportPercent(int percent);
-
-  /// 요약 카드 한 줄 (사실만, 평가 없음)
-  ///
-  /// In ko, this message translates to:
-  /// **'{sent, plural, other{보낸 일과 {sent}개 중 {completed}개를 마쳤어요}}'**
-  String weeklyReportCompletionSummary(int sent, int completed);
 
   /// 하루 칸 · 그 날 보낸 일과가 없을 때
   ///
@@ -7227,12 +7215,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'일과별 기록'**
   String get weeklyReportRoutinesSection;
-
-  /// 일과 줄 값 · 보낸 횟수 중 마친 횟수
-  ///
-  /// In ko, this message translates to:
-  /// **'{sent, plural, other{{sent}번 중 {completed}번 마침}}'**
-  String weeklyReportRoutineValue(int sent, int completed);
 
   /// 지난 날 마치지 않고 남은 카드 묶음 제목
   ///
@@ -7330,6 +7312,24 @@ abstract class AppLocalizations {
   /// **'한 주 기록'**
   String get weeklyReportRecordSection;
 
+  /// 저장 한 장: 받은 별 수
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}개'**
+  String weeklyReportStarsValue(int count);
+
+  /// 자주 남은 카드: 나누기를 못 쓸 때 고쳐 보기 제안
+  ///
+  /// In ko, this message translates to:
+  /// **'‘{step}’ 카드를 더 짧고 쉽게 고쳐 보기'**
+  String weeklyReportNextSimplify(String step);
+
+  /// 다 끝낸 날은 없고 가장 많이 끝낸 날이 여럿
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}요일에 {count}개씩 끝냈어요'**
+  String weeklyReportBestDaysMost(String days, int count);
+
   /// 거의 못 한 주·끝낸 것이 없는 주의 첫 문장
   ///
   /// In ko, this message translates to:
@@ -7381,8 +7381,8 @@ abstract class AppLocalizations {
   /// 보낸 일과를 다 끝낸 날이 5일 이상
   ///
   /// In ko, this message translates to:
-  /// **'{count}일은 보낸 일과를 다 끝냈어요'**
-  String weeklyReportBestDaysCount(int count);
+  /// **'{total}일 중 {count}일은 보낸 일과를 모두 끝냈어요'**
+  String weeklyReportBestDaysCount(int total, int count);
 
   /// 보낸 일과를 다 끝낸 날이 1~4일. days 는 짧은 요일 목록
   ///
@@ -8892,11 +8892,11 @@ abstract class AppLocalizations {
   /// **'이렇게 나눠 볼까요?'**
   String get cardSplitSheetTitle;
 
-  /// 카드 나누기 시트 제목 아래 한 줄. count 는 나눈 카드 수
+  /// 카드 나누기 시트 제목 아래 한 줄. batchim 은 한국어 조사 선택용(yes/no)
   ///
   /// In ko, this message translates to:
-  /// **'작은 단계 {count}개로 나눴어요'**
-  String cardSplitSheetDescription(int count);
+  /// **'‘{title}’{batchim, select, yes{을} other{를}} {count}단계로 나눴어요'**
+  String cardSplitSheetDescription(String title, String batchim, int count);
 
   /// 카드 나누기 시트 안내: 새 카드 그림은 기본 그림
   ///

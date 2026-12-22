@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_context_ext.dart';
-import '../../../../core/widgets/app_animated_fraction.dart';
 import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/elum_section_label.dart';
 import '../../../../core/widgets/settings_group.dart';
@@ -15,6 +13,7 @@ import '../../domain/weekly_report_story.dart';
 import 'weekly_report_hero_card.dart';
 import 'weekly_report_highlights_card.dart';
 import 'weekly_report_next_card.dart';
+import 'weekly_report_routine_bar.dart';
 import 'weekly_report_insight_cards.dart';
 import 'weekly_report_stat_row.dart';
 import 'weekly_report_trend_card.dart';
@@ -104,18 +103,11 @@ class _RoutineRecordRow extends StatelessWidget {
   final WeeklyReportRoutine routine;
 
   static const _barHeight = 8.0;
-  static const _barRadius = 4.0;
   static const _titleToBar = 8.0;
   static const _padLeft = AppSpacing.standardCardInset;
   static const _padRight = 16.0;
   static const _padVertical = 12.0;
   static const _titleToValue = 12.0;
-
-  /// 일부 끝낸 막대 민트 투명도
-  static const _partialAlpha = 0.55;
-
-  Color _barColorOf(AppColors colors, double ratio) =>
-      ratio >= 1 ? colors.routineRingProgress : colors.routineRingProgress.withValues(alpha: _partialAlpha);
 
   @override
   Widget build(BuildContext context) {
@@ -142,26 +134,7 @@ class _RoutineRecordRow extends StatelessWidget {
             ],
           ),
           SizedBox(height: _titleToBar.h),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(_barRadius.r),
-            child: SizedBox(
-              height: _barHeight.h,
-              child: Stack(
-                children: [
-                  Positioned.fill(child: ColoredBox(color: colors.routineTileBg)),
-                  // 왼쪽에서 차오름
-                  AppAnimatedFraction(
-                    value: ratio,
-                    builder: (context, fraction) => FractionallySizedBox(
-                      widthFactor: fraction,
-                      heightFactor: 1,
-                      child: ColoredBox(color: _barColorOf(colors, ratio)),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          WeeklyReportRoutineBar(ratio: ratio, height: _barHeight.h),
         ],
       ),
     );

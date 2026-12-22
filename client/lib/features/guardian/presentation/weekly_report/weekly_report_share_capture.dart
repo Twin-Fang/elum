@@ -18,6 +18,7 @@ Future<Uint8List> captureWeeklyReportPng({
   required WeeklyReport report,
   required String elumiName,
   required bool hasWatermark,
+  bool canSplitCards = false,
   CardExportFiles files = const CardExportFiles(),
 }) async {
   final overlay = Overlay.of(context, rootOverlay: true);
@@ -39,6 +40,7 @@ Future<Uint8List> captureWeeklyReportPng({
               report: report,
               elumiName: elumiName,
               hasWatermark: hasWatermark,
+              canSplitCards: canSplitCards,
             ),
           ),
         ),

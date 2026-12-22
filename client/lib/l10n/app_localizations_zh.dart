@@ -4018,21 +4018,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReportNextWeek => '查看下周';
 
   @override
-  String get weeklyReportCompletionLabel => '日程完成率';
-
-  @override
   String weeklyReportPercent(int percent) {
     return '$percent%';
-  }
-
-  @override
-  String weeklyReportCompletionSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '发送的$sent个日程中完成了$completed个',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -4074,16 +4061,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get weeklyReportRoutinesSection => '各日程记录';
-
-  @override
-  String weeklyReportRoutineValue(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$sent次中完成$completed次',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get weeklyReportRemainingSection => '常常没做完的卡片';
@@ -4145,6 +4122,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReportRecordSection => '一周记录';
 
   @override
+  String weeklyReportStarsValue(int count) {
+    return '$count个';
+  }
+
+  @override
+  String weeklyReportNextSimplify(String step) {
+    return '把“$step”卡片改得更短更简单';
+  }
+
+  @override
+  String weeklyReportBestDaysMost(String days, int count) {
+    return '$days各做完了$count个';
+  }
+
+  @override
   String get weeklyReportStoryNone => '本周还没有做完的日程';
 
   @override
@@ -4179,8 +4171,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReportBestDaysTitle => '顺利的日子';
 
   @override
-  String weeklyReportBestDaysCount(int count) {
-    return '有$count天把发出的日程全做完了';
+  String weeklyReportBestDaysCount(int total, int count) {
+    return '$total天里有$count天把发出的日程全做完了';
   }
 
   @override
@@ -4216,7 +4208,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String weeklyReportNextReason(String routine, int sent, int remained) {
-    return '$routine中,$sent次里有$remained次停在这张卡片';
+    return '$routine中，$sent次里有$remained次停在这张卡片';
   }
 
   @override
@@ -5101,8 +5093,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardSplitSheetTitle => '要这样拆分吗？';
 
   @override
-  String cardSplitSheetDescription(int count) {
-    return '分成了$count个小步骤';
+  String cardSplitSheetDescription(String title, String batchim, int count) {
+    return '把“$title”分成了$count步';
   }
 
   @override

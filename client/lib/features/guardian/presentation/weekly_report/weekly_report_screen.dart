@@ -284,6 +284,7 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
         elumiName: elumiName,
         // Free 는 아래 이룸 띠가 들어감 (인쇄물과 같은 판정)
         hasWatermark: !ref.read(planAccessProvider).canExportCardsWithoutWatermark,
+        canSplitCards: ref.read(planAccessProvider).canSplitCards,
       );
       final stem = '${exportFileStem(l10n.weeklyReportShareTitle(elumiName, batchimOf(elumiName)))}_${_dateStamp(report.weekStart)}';
       switch (format) {

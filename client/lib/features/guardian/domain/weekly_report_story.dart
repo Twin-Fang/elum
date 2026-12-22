@@ -48,13 +48,16 @@ class WeeklyReportStory {
   List<WeeklyReportDay> get allDoneDays =>
       [for (final day in report.days) if (day.sentCount > 0 && day.completedCount >= day.sentCount) day];
 
-  /// 가장 많이 끝낸 날 (다 끝낸 날이 없을 때 씀, 끝낸 것이 없으면 null)
-  WeeklyReportDay? get mostCompletedDay {
-    WeeklyReportDay? best;
+  /// 보낸 일과가 있는 날 수 (`7일 중 5일` 의 분모)
+  int get sentDayCount => report.days.where((day) => day.sentCount > 0).length;
+
+  /// 가장 많이 끝낸 날 (다 끝낸 날이 없을 때 씀). 같은 수면 함께, 끝낸 것이 없으면 빈 목록
+  List<WeeklyReportDay> get mostCompletedDays {
+    var best = 0;
     for (final day in report.days) {
-      if (day.completedCount > (best?.completedCount ?? 0)) best = day;
+      if (day.completedCount > best) best = day.completedCount;
     }
-    return best;
+    return best == 0 ? const [] : [for (final day in report.days) if (day.completedCount == best) day];
   }
 
   /// `다음 주에 해볼 것` 아래에 함께 적을 그 밖의 남은 카드

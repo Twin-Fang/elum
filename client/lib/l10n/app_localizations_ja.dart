@@ -4038,21 +4038,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyReportNextWeek => '次の週を見る';
 
   @override
-  String get weeklyReportCompletionLabel => '日課の達成率';
-
-  @override
   String weeklyReportPercent(int percent) {
     return '$percent%';
-  }
-
-  @override
-  String weeklyReportCompletionSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '送った日課$sent件のうち$completed件を終えました',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -4094,16 +4081,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get weeklyReportRoutinesSection => '日課ごとの記録';
-
-  @override
-  String weeklyReportRoutineValue(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$sent回中$completed回終えました',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get weeklyReportRemainingSection => 'よく残ったカード';
@@ -4165,6 +4142,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyReportRecordSection => '1週間の記録';
 
   @override
+  String weeklyReportStarsValue(int count) {
+    return '$count個';
+  }
+
+  @override
+  String weeklyReportNextSimplify(String step) {
+    return '「$step」のカードをもっと短くやさしく直す';
+  }
+
+  @override
+  String weeklyReportBestDaysMost(String days, int count) {
+    return '$days曜日にそれぞれ$count件終えました';
+  }
+
+  @override
   String get weeklyReportStoryNone => '今週はまだ終えた日課がありません';
 
   @override
@@ -4199,8 +4191,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyReportBestDaysTitle => 'うまくいった曜日';
 
   @override
-  String weeklyReportBestDaysCount(int count) {
-    return '$count日は送った日課をすべて終えました';
+  String weeklyReportBestDaysCount(int total, int count) {
+    return '$total日のうち$count日は送った日課をすべて終えました';
   }
 
   @override
@@ -5124,8 +5116,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardSplitSheetTitle => 'こう分けてみますか？';
 
   @override
-  String cardSplitSheetDescription(int count) {
-    return '小さなステップ$countつに分けました';
+  String cardSplitSheetDescription(String title, String batchim, int count) {
+    return '「$title」を$countステップに分けました';
   }
 
   @override

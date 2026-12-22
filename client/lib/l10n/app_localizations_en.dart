@@ -4236,22 +4236,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklyReportNextWeek => 'View next week';
 
   @override
-  String get weeklyReportCompletionLabel => 'Routines completed';
-
-  @override
   String weeklyReportPercent(int percent) {
     return '$percent%';
-  }
-
-  @override
-  String weeklyReportCompletionSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: 'Finished $completed of $sent routines sent',
-      one: 'Finished $completed of $sent routine sent',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -4295,17 +4281,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklyReportRoutinesSection => 'By routine';
-
-  @override
-  String weeklyReportRoutineValue(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: 'Finished $completed of $sent times',
-      one: 'Finished $completed of $sent time',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get weeklyReportRemainingSection => 'Cards often left undone';
@@ -4372,6 +4347,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklyReportRecordSection => 'This week\'s record';
 
   @override
+  String weeklyReportStarsValue(int count) {
+    return '$count';
+  }
+
+  @override
+  String weeklyReportNextSimplify(String step) {
+    return 'Make the “$step” card shorter and easier';
+  }
+
+  @override
+  String weeklyReportBestDaysMost(String days, int count) {
+    return 'Finished the most on $days: $count each';
+  }
+
+  @override
   String get weeklyReportStoryNone => 'No routine finished yet this week';
 
   @override
@@ -4418,8 +4408,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklyReportBestDaysTitle => 'Days that went well';
 
   @override
-  String weeklyReportBestDaysCount(int count) {
-    return 'Finished every routine sent on $count days';
+  String weeklyReportBestDaysCount(int total, int count) {
+    return 'Finished every routine sent on $count of $total days';
   }
 
   @override
@@ -5405,8 +5395,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardSplitSheetTitle => 'Split it like this?';
 
   @override
-  String cardSplitSheetDescription(int count) {
-    return 'Split into $count smaller steps';
+  String cardSplitSheetDescription(String title, String batchim, int count) {
+    return 'Split “$title” into $count steps';
   }
 
   @override

@@ -7,10 +7,12 @@ import '../../../../core/text/keep_words.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/balanced_text.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
+import '../../../member/application/plan_access.dart';
 import '../../domain/weekly_report_insights.dart';
 import '../../domain/weekly_report_story.dart';
 import 'weekly_report_chart_card.dart';
 import 'weekly_report_open_card_edit.dart';
+import 'weekly_report_story_texts.dart';
 
 /// `다음 주에 해볼 것` 하나: 가장 자주 남은 카드 > 바로 나누기·고치기. 그 밖의 남은 카드는 아래 한 줄씩
 class WeeklyReportNextCard extends ConsumerWidget {
@@ -25,7 +27,8 @@ class WeeklyReportNextCard extends ConsumerWidget {
     final colors = context.colors;
     final space = context.space;
     final caption = context.typo.creditCaption.copyWith(color: colors.textSecondary);
-    final shouldSplit = stuck.suggestion == WeeklyReportStuckSuggestion.shortenOrSplit;
+    final canSplitCards = ref.watch(planAccessProvider).canSplitCards;
+    final shouldSplit = canSplitCards && stuck.suggestion == WeeklyReportStuckSuggestion.shortenOrSplit;
     final libraryRoutineId = stuck.libraryRoutineId;
     return WeeklyReportChartCard(
       child: Column(
@@ -34,7 +37,7 @@ class WeeklyReportNextCard extends ConsumerWidget {
           Text(l10n.weeklyReportNextTitle, style: caption),
           SizedBox(height: space.xs.h),
           BalancedText(
-            shouldSplit ? l10n.weeklyReportNextSplit(stuck.stepTitle) : l10n.weeklyReportNextMedia(stuck.stepTitle),
+            story.nextSuggestionOf(context, stuck, canSplitCards: canSplitCards),
             style: context.typo.creditHistoryRowTitle.copyWith(color: colors.textPrimary, height: 1.4),
           ),
           SizedBox(height: space.xs.h),

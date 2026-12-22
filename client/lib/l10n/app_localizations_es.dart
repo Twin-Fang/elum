@@ -4313,22 +4313,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weeklyReportNextWeek => 'Ver la semana siguiente';
 
   @override
-  String get weeklyReportCompletionLabel => 'Rutinas terminadas';
-
-  @override
   String weeklyReportPercent(int percent) {
     return '$percent %';
-  }
-
-  @override
-  String weeklyReportCompletionSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: 'Terminó $completed de $sent rutinas enviadas',
-      one: 'Terminó $completed de $sent rutina enviada',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -4372,17 +4358,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get weeklyReportRoutinesSection => 'Por rutina';
-
-  @override
-  String weeklyReportRoutineValue(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: 'Terminó $completed de $sent veces',
-      one: 'Terminó $completed de $sent vez',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get weeklyReportRemainingSection =>
@@ -4451,6 +4426,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weeklyReportRecordSection => 'Registro de esta semana';
 
   @override
+  String weeklyReportStarsValue(int count) {
+    return '$count';
+  }
+
+  @override
+  String weeklyReportNextSimplify(String step) {
+    return 'Hacer la tarjeta “$step” más corta y fácil';
+  }
+
+  @override
+  String weeklyReportBestDaysMost(String days, int count) {
+    return 'Los días con más: $days, $count cada uno';
+  }
+
+  @override
   String get weeklyReportStoryNone =>
       'Esta semana aún no terminó ninguna rutina';
 
@@ -4498,8 +4488,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weeklyReportBestDaysTitle => 'Días que fueron bien';
 
   @override
-  String weeklyReportBestDaysCount(int count) {
-    return 'Terminó todas las rutinas enviadas en $count días';
+  String weeklyReportBestDaysCount(int total, int count) {
+    return 'Terminó todas las rutinas enviadas en $count de $total días';
   }
 
   @override
@@ -5505,8 +5495,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cardSplitSheetTitle => '¿La dividimos así?';
 
   @override
-  String cardSplitSheetDescription(int count) {
-    return 'Dividida en $count pasos pequeños';
+  String cardSplitSheetDescription(String title, String batchim, int count) {
+    return 'Dividimos “$title” en $count pasos';
   }
 
   @override

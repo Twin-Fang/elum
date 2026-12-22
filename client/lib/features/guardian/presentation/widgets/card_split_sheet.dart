@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/l10n/batchim.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/network/app_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
@@ -166,7 +167,7 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
     final space = context.space;
     return ElumSheetFrame(
       title: l10n.cardSplitSheetTitle,
-      description: l10n.cardSplitSheetDescription(_drafts.length),
+      description: l10n.cardSplitSheetDescription(widget.originalTitle, batchimOf(widget.originalTitle), _drafts.length),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

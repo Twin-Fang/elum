@@ -4051,21 +4051,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyReportNextWeek => '다음 주 보기';
 
   @override
-  String get weeklyReportCompletionLabel => '일과 완료율';
-
-  @override
   String weeklyReportPercent(int percent) {
     return '$percent%';
-  }
-
-  @override
-  String weeklyReportCompletionSummary(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '보낸 일과 $sent개 중 $completed개를 마쳤어요',
-    );
-    return '$_temp0';
   }
 
   @override
@@ -4107,16 +4094,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get weeklyReportRoutinesSection => '일과별 기록';
-
-  @override
-  String weeklyReportRoutineValue(int sent, int completed) {
-    String _temp0 = intl.Intl.pluralLogic(
-      sent,
-      locale: localeName,
-      other: '$sent번 중 $completed번 마침',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get weeklyReportRemainingSection => '자주 남은 카드';
@@ -4179,6 +4156,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyReportRecordSection => '한 주 기록';
 
   @override
+  String weeklyReportStarsValue(int count) {
+    return '$count개';
+  }
+
+  @override
+  String weeklyReportNextSimplify(String step) {
+    return '‘$step’ 카드를 더 짧고 쉽게 고쳐 보기';
+  }
+
+  @override
+  String weeklyReportBestDaysMost(String days, int count) {
+    return '$days요일에 $count개씩 끝냈어요';
+  }
+
+  @override
   String get weeklyReportStoryNone => '이번 주는 아직 끝낸 일과가 없어요';
 
   @override
@@ -4214,8 +4206,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyReportBestDaysTitle => '잘 된 요일';
 
   @override
-  String weeklyReportBestDaysCount(int count) {
-    return '$count일은 보낸 일과를 다 끝냈어요';
+  String weeklyReportBestDaysCount(int total, int count) {
+    return '$total일 중 $count일은 보낸 일과를 모두 끝냈어요';
   }
 
   @override
@@ -5142,8 +5134,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardSplitSheetTitle => '이렇게 나눠 볼까요?';
 
   @override
-  String cardSplitSheetDescription(int count) {
-    return '작은 단계 $count개로 나눴어요';
+  String cardSplitSheetDescription(String title, String batchim, int count) {
+    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '을', 'other': '를'});
+    return '‘$title’$_temp0 $count단계로 나눴어요';
   }
 
   @override
