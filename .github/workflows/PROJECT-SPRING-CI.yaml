@@ -3,7 +3,7 @@
 # ===================================================================
 #
 # 배포(PROJECT-SPRING-ELUM-NAS-CICD)는 -x test 로 시험을 건너뛴다.
-# 구조·계약·위생 규칙 시험(ArchitectureRulesTest, CrossStackContractTest, RepositoryHygieneRulesTest)이
+# 구조 규칙 시험(ArchitectureRulesTest)과 돈·계정·권한 시험이
 # 자동으로 도는 곳은 이 워크플로 하나다.
 #
 # 운영·로컬 설정 파일(application-prod.yml, application-dev.yml)은 넣지 않는다.

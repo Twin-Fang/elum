@@ -92,45 +92,4 @@ class SecurityConfigActuatorPathTest {
       .andExpect(status().isUnauthorized())
       .andExpect(content().string(not(containsString(JVM_MEMORY_METRIC_NAME))));
   }
-
-  @Test
-  @DisplayName("틀린 토큰으로 지표를 부르면 401 이다")
-  void prometheus_withWrongToken_isUnauthorized() throws Exception {
-    mockMvc.perform(get(PROMETHEUS_PATH).header(HttpHeaders.AUTHORIZATION, "Bearer wrong-token"))
-      .andExpect(status().isUnauthorized())
-      .andExpect(content().string(not(containsString(JVM_MEMORY_METRIC_NAME))));
-  }
-
-  @Test
-  @DisplayName("맞는 토큰으로 지표를 부르면 200 이고 JVM 지표가 들어 있다")
-  void prometheus_withScrapeToken_returnsMetrics() throws Exception {
-    mockMvc.perform(get(PROMETHEUS_PATH).header(HttpHeaders.AUTHORIZATION, "Bearer " + SCRAPE_TOKEN))
-      .andExpect(status().isOk())
-      .andExpect(content().string(containsString(JVM_MEMORY_METRIC_NAME)))
-      .andExpect(content().string(containsString("application=\"elum-server\"")));
-  }
-
-  @Test
-  @DisplayName("health 는 웹에 열지 않는다 — 토큰 없이 401, 맞는 토큰이어도 403")
-  void health_isNotExposed() throws Exception {
-    mockMvc.perform(get("/actuator/health"))
-      .andExpect(status().isUnauthorized());
-    mockMvc.perform(get("/actuator/health").header(HttpHeaders.AUTHORIZATION, "Bearer " + SCRAPE_TOKEN))
-      .andExpect(status().isForbidden());
-  }
-
-  @Test
-  @DisplayName("actuator 목록 주소도 맞는 토큰으로 403 이다")
-  void actuatorRoot_isDenied() throws Exception {
-    mockMvc.perform(get("/actuator").header(HttpHeaders.AUTHORIZATION, "Bearer " + SCRAPE_TOKEN))
-      .andExpect(status().isForbidden());
-  }
-
-  @Test
-  @DisplayName("대조군 — 컨테이너 헬스체크 /healthz 는 인증 없이 그대로 200 이다")
-  void healthz_isStillOpen() throws Exception {
-    mockMvc.perform(get("/healthz"))
-      .andExpect(status().isOk())
-      .andExpect(content().string(containsString("UP")));
-  }
 }

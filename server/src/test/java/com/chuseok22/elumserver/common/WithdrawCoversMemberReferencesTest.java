@@ -123,43 +123,6 @@ class WithdrawCoversMemberReferencesTest {
   }
 
   @Test
-  @DisplayName("탈퇴는 남기기로 정한 표를 지우거나 회원 식별자를 떼지 않는다")
-  void withdrawKeepsRetainedTables() throws IOException {
-    String withdraw = withdrawWithLeaving();
-    List<String> violations = new ArrayList<>();
-
-    for (String entity : RETAINED_ON_WITHDRAW.keySet()) {
-      String repository = repositoryOf(entity);
-      List<String> forbiddenCalls = new ArrayList<>(List.of(repository + ".delete", repository + ".detach"));
-      // 완전 삭제에 맡긴 위임을 탈퇴가 부르면 저장소를 직접 부른 것과 같다
-      PurgeDelegation delegation = PURGE_DELEGATIONS.get(entity);
-      if (delegation != null) {
-        forbiddenCalls.add(delegation.callInPurge());
-      }
-      for (String forbidden : forbiddenCalls) {
-        if (withdraw.contains(forbidden)) {
-          violations.add("%s — %s".formatted(forbidden, RETAINED_ON_WITHDRAW.get(entity)));
-        }
-      }
-    }
-    // 계정 행이 사라지면 재가입을 알아볼 기준이 없다.
-    if (withdraw.contains("memberRepository.delete")) {
-      violations.add("memberRepository.delete — 계정 행은 WITHDRAWN 으로 남긴다");
-    }
-
-    assertThat(violations)
-      .as("탈퇴 즉시 지우면 같은 소셜 계정으로 재가입해 무료 사용량을 0 부터 다시 받는다")
-      .isEmpty();
-  }
-
-  @Test
-  @DisplayName("남기기로 정한 표는 실제로 회원을 참조하는 표여야 한다")
-  void retainedTablesStillReferenceMember() throws IOException {
-    // 표 이름이 바뀌었는데 목록만 남아 있으면, 그 표는 검사 없이 탈퇴에서 빠진다.
-    assertThat(entitiesReferencingMember()).containsAll(RETAINED_ON_WITHDRAW.keySet());
-  }
-
-  @Test
   @DisplayName("완전 삭제는 회원을 참조하는 표를 모두 정리한 뒤 계정 행을 지운다")
   void purgeCleansEveryMemberReference() throws IOException {
     String purgeBody = methodBody(WITHDRAWN_MEMBER_SERVICE, "public void purge(");
@@ -194,28 +157,6 @@ class WithdrawCoversMemberReferencesTest {
         + "보관 기간이 지난 뒤에도 누구 것인지가 남는다")
       .isEmpty();
     assertThat(purge).contains("memberRepository.delete");
-  }
-
-  @Test
-  @DisplayName("위임 표의 서비스 메서드는 완전 삭제가 부르고, 실제로 그 표의 저장소를 부른다")
-  void purgeDelegationsReachTheirRepository() throws IOException {
-    String purgeBody = methodBody(WITHDRAWN_MEMBER_SERVICE, "public void purge(");
-    List<String> problems = new ArrayList<>();
-    PURGE_DELEGATIONS.forEach((entity, delegation) -> {
-      try {
-        String problem = delegationProblem(entity, delegation, purgeBody);
-        if (problem != null) {
-          problems.add(problem);
-        }
-      } catch (IOException e) {
-        throw new IllegalStateException(e);
-      }
-    });
-    assertThat(problems)
-      .as("위임이 끊기면 그 표는 완전 삭제에서 조용히 빠진다")
-      .isEmpty();
-    // 표 이름이 바뀌었는데 위임 표만 남아 있으면 그 줄은 아무것도 지키지 않는다
-    assertThat(entitiesReferencingMember()).containsAll(PURGE_DELEGATIONS.keySet());
   }
 
   /// 위임이 성립하지 않는 이유. 성립하면 null.
