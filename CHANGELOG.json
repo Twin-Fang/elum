@@ -1,15 +1,35 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-18T05:53:51Z",
-    "currentVersion": "2.113.0",
+    "lastUpdated": "2026-12-22T03:10:08Z",
+    "currentVersion": "2.113.1",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 367
+    "totalReleases": 368
   },
   "releases": [
+    {
+      "version": "2.113.1",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-22",
+      "pr_number": 1690,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **개선**\n  * 앱 안정성을 개선했어요.",
+      "parsed_changes": {
+        "개선": {
+          "title": "개선",
+          "items": [
+            "앱 안정성을 개선했어요."
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "2.113.0",
       "project_type": "flutter",
