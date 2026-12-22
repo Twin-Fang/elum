@@ -3,7 +3,7 @@ package com.chuseok22.elumserver.routine.application.dto.response;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
- * 주간 리포트 인사이트: 칭찬 거리, 막힌 카드, 지난주 대비, 걸린 시간, 가장 오래 걸린 카드
+ * 주간 리포트 인사이트: 칭찬 거리, 막힌 카드, 지난주 대비, 걸린 시간, 가장 오래 걸린 카드, 늘어난 일과
  * 규칙으로 센 값 (AI 아님). 칸마다 조건이 안 되면 null, 기록 없는 주는 인사이트 자체가 null
  */
 @Schema(description = "주간 인사이트. 칸마다 조건이 안 되면 null")
@@ -17,7 +17,9 @@ public record WeeklyReportInsightsResponse(
   @Schema(description = "같은 일과가 걸린 시간 변화", nullable = true)
   Duration duration,
   @Schema(description = "가장 오래 걸린 카드", nullable = true)
-  SlowestStep slowestStep
+  SlowestStep slowestStep,
+  @Schema(description = "지난주보다 끝낸 횟수가 가장 많이 늘어난 일과", nullable = true)
+  Increased increased
 ) {
 
   public enum HighlightKind {
@@ -48,6 +50,10 @@ public record WeeklyReportInsightsResponse(
   }
 
   public record Trend(int previousCompletedRoutineCount, int currentCompletedRoutineCount) {
+
+  }
+
+  public record Increased(String routineTitle, int previousCompletedCount, int currentCompletedCount) {
 
   }
 
