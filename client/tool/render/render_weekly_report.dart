@@ -16,6 +16,7 @@ import 'weekly_report_samples.dart';
 void main() {
   setUpAll(loadRenderFonts);
   final language = Platform.environment['RENDER_LANG'] ?? 'ko';
+  final scale = double.parse(Platform.environment['RENDER_SCALE'] ?? '1');
   final cases = <String, (PlanAccess, WeeklyReport)>{
     'pro': (PlanAccess.pro, sampleReport(language)),
     'firstweek': (PlanAccess.pro, sampleReport(language, firstWeek: true)),
@@ -29,7 +30,8 @@ void main() {
         tester,
         route: Routes.guardianWeeklyReport,
         locale: Locale(language),
-        height: entry.key == 'pro' || entry.key == 'firstweek' ? 1700 : 852,
+        height: entry.key == 'pro' || entry.key == 'firstweek' ? 1700 * scale : 852,
+        textScale: scale,
         overrides: [
           planAccessProvider.overrideWithValue(entry.value.$1),
           weeklyReportProvider.overrideWith((ref, week) async => entry.value.$2),

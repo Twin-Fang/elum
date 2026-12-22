@@ -38,10 +38,10 @@ WeeklyReport sampleReport(String language, {bool firstWeek = false, bool empty =
       WeeklyReportRemainingStep(routineTitle: titles[2], stepTitle: titles[3], remainingCount: 2),
     ],
     summary: empty || firstWeek ? null : WeeklyReportSummary(lines: switch (language) {
-      'en' => ['Haneul finished the morning routine every time this week.', 'Bedtime had two cards left over.'],
-      'ja' => ['ハヌルは今週、朝のしたくを毎回やりとげました。', 'ねる準備はカードが2枚残りました。'],
-      'zh' => ['本周天空每次都完成了早上的准备。', '睡前准备还剩下两张卡片。'],
-      'es' => ['Haneul terminó la rutina de la mañana todas las veces.', 'Al prepararse para dormir quedaron dos tarjetas.'],
+      'en' => ['Sky finished the morning routine every time this week.', 'Bedtime had two cards left over.'],
+      'ja' => ['そらは今週、朝のしたくを毎回やりとげました。', 'ねる準備はカードが2枚残りました。'],
+      'zh' => ['本周小天每次都完成了早上的准备。', '睡前准备还剩下两张卡片。'],
+      'es' => ['Cielo terminó la rutina de la mañana todas las veces.', 'Al prepararse para dormir quedaron dos tarjetas.'],
       _ => ['이번 주 하늘이는 아침 준비를 매번 끝까지 했어요.', '잘 준비에서는 카드 2장이 남았어요.'],
     }),
     insights: empty ? null : WeeklyReportInsights(

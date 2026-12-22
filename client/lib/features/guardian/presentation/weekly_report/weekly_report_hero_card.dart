@@ -112,6 +112,7 @@ class WeeklyReportHeroCard extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  SizedBox(width: context.space.sm.w),
                   Text(l10n.weeklyReportPercent(report.completionPercent), style: typo.subtitle.copyWith(color: colors.textSecondary)),
                 ],
               ),

@@ -4450,7 +4450,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String weeklyReportInsightHighlightFirst(String routine, String batchim) {
-    return 'Finished $routine all the way for the first time this week';
+    return 'Finished “$routine” all the way for the first time this week';
   }
 
   @override
@@ -4459,7 +4459,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String batchim,
     int count,
   ) {
-    return 'Finished $routine all the way every one of $count times';
+    return 'Finished “$routine” all the way every one of $count times';
   }
 
   @override
@@ -4482,7 +4482,7 @@ class AppLocalizationsEn extends AppLocalizations {
     int sent,
     int remained,
   ) {
-    return 'Stopped at $step in $routine $remained of $sent times';
+    return 'Stopped at “$step” in “$routine” $remained of $sent times';
   }
 
   @override
@@ -4495,7 +4495,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String weeklyReportInsightStuckFix(String step) {
-    return 'Edit the $step card';
+    return 'Edit the “$step” card';
   }
 
   @override
@@ -4539,7 +4539,7 @@ class AppLocalizationsEn extends AppLocalizations {
     int before,
     int after,
   ) {
-    return 'Time for $routine went from $before min to $after min';
+    return 'Time for “$routine” went from $before min to $after min';
   }
 
   @override
@@ -4551,7 +4551,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String step,
     int minutes,
   ) {
-    return 'Stayed $minutes min on average at $step in $routine';
+    return 'Stayed $minutes min on average at “$step” in “$routine”';
   }
 
   @override
