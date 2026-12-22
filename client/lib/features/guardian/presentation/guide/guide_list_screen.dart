@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/router/routes.dart';
+import '../../../../core/widgets/app_reveal.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../../../core/widgets/settings_tile.dart';
@@ -23,7 +24,7 @@ class GuideListScreen extends StatelessWidget {
       horizontalPadding: 16,
       child: SingleChildScrollView(
         padding: EdgeInsets.only(top: ElumScaffold.topBarToContent.h),
-        child: SettingsGroup(
+        child: AppReveal(child: SettingsGroup(
           children: [
             for (final tip in GuideTip.values)
               SettingsTile(
@@ -32,7 +33,7 @@ class GuideListScreen extends StatelessWidget {
                 onTap: () => context.push(Routes.guardianGuideArticleOf(tip.slug)),
               ),
           ],
-        ),
+        )),
       ),
     );
   }
