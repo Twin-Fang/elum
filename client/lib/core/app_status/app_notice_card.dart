@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/theme_context_ext.dart';
 import '../widgets/elum_button.dart';
+import '../widgets/elum_sheet_frame.dart';
 
 /// 앱 전체를 막는 안내(강제 업데이트, 점검): 어두운 막 위의 흰색 카드 (이미지, 문구, 설명, 버튼 하나)
 /// 이룸이도 보는 화면이라 빨강·경고 아이콘 없이 누를 것은 버튼 하나만 둔다
@@ -15,6 +16,7 @@ class AppNoticeCard extends StatelessWidget {
     required this.actionLabel,
     required this.onAction,
     this.footer,
+    this.isBusy = false,
   });
 
   /// 카드 최대 너비: 태블릿에서 카드가 화면 폭만큼 늘어나지 않게 한다
@@ -33,6 +35,9 @@ class AppNoticeCard extends StatelessWidget {
   /// 버튼 아래 덧붙임 (개발자 도구 빌드의 `그냥 계속하기`). 출시 빌드는 null
   final Widget? footer;
 
+  /// 다시 확인하는 중 (버튼 스피너)
+  final bool isBusy;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -45,16 +50,16 @@ class AppNoticeCard extends StatelessWidget {
         child: SafeArea(
           child: Center(
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              padding: EdgeInsets.symmetric(horizontal: context.space.screenH.w),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: maxCardWidth),
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: colors.surface,
-                    borderRadius: BorderRadius.circular(24.r),
+                    borderRadius: BorderRadius.circular(context.space.cardRadius.r),
                   ),
                   child: Padding(
-                    padding: EdgeInsets.fromLTRB(22.w, 28.h, 22.w, 22.h),
+                    padding: EdgeInsets.all(context.space.cardInset.w),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -63,7 +68,7 @@ class AppNoticeCard extends StatelessWidget {
                           width: 240.w,
                           fit: BoxFit.contain,
                         ),
-                        SizedBox(height: 16.h),
+                        SizedBox(height: context.space.md.h),
                         Text(
                           title,
                           textAlign: TextAlign.center,
@@ -82,11 +87,12 @@ class AppNoticeCard extends StatelessWidget {
                             ),
                           ),
                         ],
-                        SizedBox(height: 28.h),
+                        SizedBox(height: ElumSheetFrame.bodyToButton.h),
                         // 이 MaterialApp 안쪽 context 가 있어야 실패 팝업을 띄울 수 있다
                         Builder(
                           builder: (innerContext) => ElumButton(
                             label: actionLabel,
+                            loading: isBusy,
                             onPressed: () => onAction(innerContext),
                           ),
                         ),

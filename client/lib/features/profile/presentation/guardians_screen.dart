@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/assets/app_assets.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/server_error_code.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/elum_type_confirm_dialog.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
@@ -278,11 +280,11 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
       else ...[
         for (final (index, g) in guardians.indexed) ...[
           if (index > 0) SizedBox(height: _rowGap.h),
-          GuardianPersonRow(
+          AppReveal(index: index, child: GuardianPersonRow(
             guardian: g,
             onRename: g.me && !busy ? () => _editMe(profileId, g) : null,
             isRenameLoading: g.me && isBusy(_editKey),
-          ),
+          )),
         ],
         // 여기 이름(이룸이 안 호칭)과 이야기 닉네임이 다른 값임을 알림 (#1304)
         SizedBox(height: _rowGap.h),
@@ -301,10 +303,12 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
         children: [
           SettingsTile(
             label: context.l10n.guardiansInviteAction,
+            leadingIllustrationAsset: AppAssets.featureIconPeople,
             onTap: busy ? null : () => context.push(Routes.guardianInvite),
           ),
           SettingsTile(
             label: context.l10n.guardiansEnterCodeAction,
+            leadingIllustrationAsset: AppAssets.featureIconLinkDevice,
             onTap: busy ? null : () => context.push(Routes.inviteEnterFromSettings),
           ),
         ],

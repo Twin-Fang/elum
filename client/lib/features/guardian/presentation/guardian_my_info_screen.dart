@@ -158,7 +158,7 @@ class GuardianMyInfoScreen extends ConsumerWidget {
         ),
         SettingsTile(
           label: context.l10n.talkMyPostsTitle,
-          leadingIllustrationAsset: AppAssets.featureIconFeedback,
+          leadingIllustrationAsset: AppAssets.featureIconDocument,
           onTap: () => context.push(Routes.guardianTalkMine),
         ),
         SettingsTile(

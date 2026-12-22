@@ -186,7 +186,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appStatusRecheck => '再次确认';
 
   @override
-  String get appStatusUpdateTitle => '现在更新，\n体验全新的elum吧！';
+  String get appStatusUpdateTitle => '更新后\n才能继续使用elum';
 
   @override
   String get appStatusUpdated => '已经更新了';
@@ -1506,7 +1506,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get feedbackIncludeLog => '发送应用状态记录和设备信息';
 
   @override
-  String get feedbackSend => '发送';
+  String get feedbackSend => '发送意见';
 
   @override
   String get feedbackSent => '已发送意见';
@@ -3114,7 +3114,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkImportButton => '拿来当日常';
 
   @override
-  String get talkImportedButton => '✓ 已放入日常管理';
+  String get talkImportedButton => '已放入日常管理';
 
   @override
   String get talkShareLinkButton => '分享';
@@ -3140,7 +3140,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkImportElumiLabel => 'Elumi';
 
   @override
-  String get talkImportConfirm => '完成';
+  String get talkImportConfirm => '导入';
 
   @override
   String get talkImportNoElumiTitle => '请先连接Elumi';
@@ -3185,7 +3185,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkCommentHint => '留个评论吧';
 
   @override
-  String get talkCommentSend => '发送';
+  String get talkCommentSend => '发表评论';
 
   @override
   String get talkCommentSendFailedTitle => '没能发送评论';

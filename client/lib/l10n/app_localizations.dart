@@ -227,13 +227,13 @@ abstract class AppLocalizations {
   /// 광고 로드 실패 안내
   ///
   /// In ko, this message translates to:
-  /// **'지금은 광고를 불러올 수 없어요.\n잠시 후 다시 해주세요'**
+  /// **'지금은 광고를 불러올 수 없어요.\n잠시 후 다시 해 주세요'**
   String get adRewardLoadFailed;
 
   /// 광고를 중간에 닫았을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'광고를 끝까지 봐야 크레딧을 받을 수 있어요.\n처음부터 다시 해주세요'**
+  /// **'광고를 끝까지 봐야 크레딧을 받을 수 있어요.\n처음부터 다시 해 주세요'**
   String get adRewardNotWatched;
 
   /// 시청은 끝났는데 지급 확인이 오지 않을 때의 안내
@@ -245,13 +245,13 @@ abstract class AppLocalizations {
   /// 하루 한도를 다 받았을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'오늘은 광고로 받을 수 있는 크레딧을 모두 받았어요.\n내일 다시 해주세요'**
+  /// **'오늘은 광고로 받을 수 있는 크레딧을 모두 받았어요.\n내일 다시 해 주세요'**
   String get adRewardDailyLimit;
 
   /// 계정이 동결돼 받을 수 없을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'지금은 광고로 크레딧을 받을 수 없어요.\n계정 상태를 확인해주세요'**
+  /// **'지금은 광고로 크레딧을 받을 수 없어요.\n계정 상태를 확인해 주세요'**
   String get adRewardCheckAccount;
 
   /// 광고 보상 기능이 꺼져 있을 때의 안내
@@ -263,13 +263,13 @@ abstract class AppLocalizations {
   /// 세션을 못 만든 알 수 없는 이유의 안내
   ///
   /// In ko, this message translates to:
-  /// **'지금은 광고로 크레딧을 받을 수 없어요.\n잠시 후 다시 해주세요'**
+  /// **'지금은 광고로 크레딧을 받을 수 없어요.\n잠시 후 다시 해 주세요'**
   String get adRewardUnavailableRetry;
 
   /// 서버가 지급하지 않은 그 밖의 이유의 안내
   ///
   /// In ko, this message translates to:
-  /// **'크레딧을 받지 못했어요.\n잠시 후 다시 해주세요'**
+  /// **'크레딧을 받지 못했어요.\n잠시 후 다시 해 주세요'**
   String get adRewardFailed;
 
   /// 팝업 바깥 배경 막을 낭독기가 읽는 이름
@@ -305,19 +305,19 @@ abstract class AppLocalizations {
   /// 서버에 닿지 못했을 때(오프라인) 무엇을 하면 되는지
   ///
   /// In ko, this message translates to:
-  /// **'인터넷 연결을 확인해주세요'**
+  /// **'인터넷 연결을 확인해 주세요'**
   String get failureHintOffline;
 
   /// 서버가 제때 답하지 않았을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'연결이 느려요. 잠시 후 다시 해주세요'**
+  /// **'연결이 느려요. 잠시 후 다시 해 주세요'**
   String get failureHintTimeout;
 
   /// 공용 와이파이 가로채기 등 인증서 문제의 안내
   ///
   /// In ko, this message translates to:
-  /// **'안전하지 않은 연결이에요. 다른 망에서 해주세요'**
+  /// **'안전하지 않은 연결이에요. 다른 망에서 해 주세요'**
   String get failureHintBadCertificate;
 
   /// 코치마크 한 단계를 낭독기가 읽는 문장. message 는 강조 표식을 걷어낸 안내문
@@ -383,7 +383,7 @@ abstract class AppLocalizations {
   /// 스토어 열기 실패 시 직접 하는 방법 안내
   ///
   /// In ko, this message translates to:
-  /// **'스토어에서 이룸을 찾아 업데이트해주세요'**
+  /// **'스토어에서 이룸을 찾아 업데이트해 주세요'**
   String get appStatusStoreOpenFailedFallback;
 
   /// 점검 중 화면 제목
@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// 점검 중 화면의 기본 설명(서버가 문구를 주면 그것이 이긴다)
   ///
   /// In ko, this message translates to:
-  /// **'점검이 끝나면 다시 쓸 수 있어요.\n조금 뒤에 확인해주세요'**
+  /// **'점검이 끝나면 다시 쓸 수 있어요.\n조금 뒤에 확인해 주세요'**
   String get appStatusMaintenanceBody;
 
   /// 점검 화면의 버튼
@@ -407,7 +407,7 @@ abstract class AppLocalizations {
   /// 강제 업데이트 카드의 문구 (두 줄)
   ///
   /// In ko, this message translates to:
-  /// **'지금 업데이트하고\n새로워진 이룸을 이용해보세요!'**
+  /// **'업데이트해야\n이룸을 쓸 수 있어요'**
   String get appStatusUpdateTitle;
 
   /// 스토어 주소가 없을 때의 버튼
@@ -575,7 +575,7 @@ abstract class AppLocalizations {
   /// 로그인 실패의 안내(서버 문구가 이긴다)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get loginFailedFallback;
 
   /// 약관 동의 화면 제목(불러오는 중·본문 공통)
@@ -941,7 +941,7 @@ abstract class AppLocalizations {
   /// 이룸이 만들기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get pinProfileCreateFailedFallback;
 
   /// 설정 저장 실패 팝업 제목
@@ -1025,7 +1025,7 @@ abstract class AppLocalizations {
   /// 연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get elumiSettingsExitFailedFallback;
 
   /// 보호자 설정의 이룸이 기기 연결 상태 화면 제목
@@ -1061,7 +1061,7 @@ abstract class AppLocalizations {
   /// 연결 끊기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get linkStatusRevokeFailedFallback;
 
   /// 연결 끊기 성공 스낵바
@@ -1175,7 +1175,7 @@ abstract class AppLocalizations {
   /// 온보딩에서 연 연결 암호 화면의 건너뛰기 글자
   ///
   /// In ko, this message translates to:
-  /// **'나중에 할게요'**
+  /// **'나중에'**
   String get linkCodeLater;
 
   /// 연결 암호 남은 시간(09:59) 오른쪽에 붙는 안내
@@ -1349,7 +1349,7 @@ abstract class AppLocalizations {
   /// 나가기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get guardiansLeaveFailedFallback;
 
   /// 함께 돌보기를 그만둔 뒤의 알림. name 은 이룸이 호칭
@@ -1367,7 +1367,7 @@ abstract class AppLocalizations {
   /// 이름 고치기 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get guardiansNameEditFailedFallback;
 
   /// 함께하는 사람 화면의 제목
@@ -1541,7 +1541,7 @@ abstract class AppLocalizations {
   /// 시도 한도에 걸렸을 때 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 뒤에 다시 해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get inviteEnterTooManyAttempts;
 
   /// 이미 함께하는 이룸이일 때 서버가 문구를 못 줄 때의 기본 안내
@@ -1697,7 +1697,7 @@ abstract class AppLocalizations {
   /// 카드 사진 고르기 실패
   ///
   /// In ko, this message translates to:
-  /// **'사진을 가져오지 못했어요. 다시 해주세요'**
+  /// **'사진을 가져오지 못했어요. 다시 해 주세요'**
   String get cardPhotoPickFailed;
 
   /// 추가 질문 준비 로딩의 제목(줄바꿈 위치는 시안대로)
@@ -2051,7 +2051,7 @@ abstract class AppLocalizations {
   /// 비밀암호 바꾸기에서 입력이 다를 때의 안내(시안 문구)
   ///
   /// In ko, this message translates to:
-  /// **'암호가 달라요. 다시 입력해 주세요'**
+  /// **'암호가 달라요. 다시 넣어 주세요'**
   String get pinChangeMismatch;
 
   /// 비밀암호 만들기 저장 실패 팝업 제목
@@ -2147,7 +2147,7 @@ abstract class AppLocalizations {
   /// 보상 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get rewardSaveFailedFallback;
 
   /// 보상 고치기 화면 맨 아래 위험 줄: 정해 둔 보상을 없앤다
@@ -2297,7 +2297,7 @@ abstract class AppLocalizations {
   /// 보상 정하기를 건너뛰는 밑줄 링크
   ///
   /// In ko, this message translates to:
-  /// **'나중에 할게요'**
+  /// **'나중에'**
   String get rewardLater;
 
   /// 그림 방식을 바꾼 뒤 스낵바
@@ -2315,7 +2315,7 @@ abstract class AppLocalizations {
   /// 그림 방식 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get imageStyleSaveFailedFallback;
 
   /// 그림 방식 설정 화면 제목
@@ -2411,7 +2411,7 @@ abstract class AppLocalizations {
   /// 임시저장 삭제 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get draftRoutinesDeleteFailedFallback;
 
   /// 보상을 안 정한 임시저장 줄의 보상 자리 글. `완료 시` 말머리 없이 이 글만 보인다
@@ -2471,7 +2471,7 @@ abstract class AppLocalizations {
   /// 일과 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get cardReviewSaveFailedFallback;
 
   /// 카드 고친 내용 저장 실패 팝업 제목
@@ -2483,7 +2483,7 @@ abstract class AppLocalizations {
   /// 카드 고친 내용 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get cardReviewEditFailedFallback;
 
   /// 카드 추가 실패 팝업 제목
@@ -2495,7 +2495,7 @@ abstract class AppLocalizations {
   /// 카드 추가 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get cardReviewAddFailedFallback;
 
   /// 직접 추가한 카드의 그림을 서버가 그리는 동안 그림칸에 뜨는 안내
@@ -2549,7 +2549,7 @@ abstract class AppLocalizations {
   /// 일과 입력창 안내 글(포커스가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'평소 이야기하듯 입력해주세요'**
+  /// **'평소 이야기하듯 입력해 주세요'**
   String get routineInputHint;
 
   /// 일과 입력 머리 ? 시트 제목: 쓰는 요령 안내 글 두 편 (#1456)
@@ -2597,7 +2597,7 @@ abstract class AppLocalizations {
   /// 회원탈퇴 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get guardianSettingsWithdrawFailedFallback;
 
   /// 회원탈퇴 확인 팝업에 덧붙이는 줄. App Store 결제 Pro 가 자동 갱신 중일 때만 보임 — Apple 은 서버가 구독을 해지할 수 없음 (#1155)
@@ -2756,7 +2756,7 @@ abstract class AppLocalizations {
   /// 의견 보내기 버튼
   ///
   /// In ko, this message translates to:
-  /// **'보내기'**
+  /// **'의견 보내기'**
   String get feedbackSend;
 
   /// 의견을 보낸 뒤 잠깐 뜨는 알림
@@ -3356,7 +3356,7 @@ abstract class AppLocalizations {
   /// 일과 상세 시트에서 카드 순서 저장이 실패했을 때 서버 문구가 없을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get routineDetailReorderFailedFallback;
 
   /// 지난 일과 상세 시트 아래 버튼
@@ -3434,7 +3434,7 @@ abstract class AppLocalizations {
   /// 보호자 홈에서 일과 순서 저장이 실패했을 때 서버 문구가 없을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get todayRoutineReorderFailedFallback;
 
   /// 보호자 홈에서 일과를 지우기 전 확인 팝업 제목
@@ -3470,7 +3470,7 @@ abstract class AppLocalizations {
   /// 보호자 홈에서 일과 삭제가 실패했을 때 서버 문구가 없을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get todayRoutineDeleteFailedFallback;
 
   /// 보호자 홈 오늘 일과 조회가 실패했을 때 서버 문구가 없을 때의 안내
@@ -3488,7 +3488,7 @@ abstract class AppLocalizations {
   /// 지난 일과를 오늘로 복제하다 실패했을 때 서버 문구가 없을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get todayRoutineRerunFailedFallback;
 
   /// 지난 일과를 오늘 일과로 복제한 뒤의 알림. title 은 일과 제목, batchim 은 한국어 조사 선택용(yes/no)이라 다른 언어는 쓰지 않는다
@@ -3812,7 +3812,7 @@ abstract class AppLocalizations {
   /// 연결 코드 링크를 메신저로 보낼 때의 글. 보내는 사람의 앱 언어로 만들어진다. url 은 링크(번역하지 않는다), code 는 3-3 으로 끊은 연결 코드
   ///
   /// In ko, this message translates to:
-  /// **'이룸이가 쓸 기기를 연결해요. 그 기기에서 아래 링크를 누르면 이룸 앱에 연결 코드가 채워져요.\n연결 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어주세요.\n연결 코드 {code}'**
+  /// **'이룸이가 쓸 기기를 연결해요. 그 기기에서 아래 링크를 누르면 이룸 앱에 연결 코드가 채워져요.\n연결 코드는 {minutes, plural, other{{minutes}분}} 동안만 쓸 수 있어요.\n\n{url}\n\n링크가 열리지 않으면 앱에서 직접 넣어 주세요.\n연결 코드 {code}'**
   String linkShareMessage(int minutes, String url, String code);
 
   /// 이미 연결된 이룸이 기기에서 연결 링크를 열었을 때 토스트
@@ -4712,7 +4712,7 @@ abstract class AppLocalizations {
   /// 일과관리 동작 실패 팝업 기본 설명
   ///
   /// In ko, this message translates to:
-  /// **'잠시 뒤 다시 해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get routineLibraryActionFailedFallback;
 
   /// 복사하기 성공 알림
@@ -5408,7 +5408,7 @@ abstract class AppLocalizations {
   /// 이룸이 정보 저장 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get elumiInfoSaveFailedFallback;
 
   /// 이룸이 정보 화면: 회원 정보를 못 받았거나 그 이룸이가 목록에 없을 때
@@ -5570,7 +5570,7 @@ abstract class AppLocalizations {
   /// 상세 화면: 도움돼요 누르기 실패 안내(팝업)
   ///
   /// In ko, this message translates to:
-  /// **'도움돼요를 바꾸지 못했어요. 잠시 뒤에 다시 해 주세요'**
+  /// **'도움돼요를 바꾸지 못했어요. 잠시 후 다시 해 주세요'**
   String get talkHelpfulFailed;
 
   /// 상세 카드 아래 버튼: 이 일과를 내 일과관리로 가져오기 (앞의 내려받기는 아이콘)
@@ -5582,7 +5582,7 @@ abstract class AppLocalizations {
   /// 상세 카드 아래 버튼: 이미 가져온 글(다시 누르면 한 번 더 넣는다)
   ///
   /// In ko, this message translates to:
-  /// **'✓ 일과 관리에 넣었어요'**
+  /// **'일과 관리에 넣었어요'**
   String get talkImportedButton;
 
   /// 상세 머리 줄 오른쪽 공유 아이콘의 읽기 이름: 이 글 링크를 메신저 등 앱 밖으로 보내기 (올리기와 다르다)
@@ -5600,7 +5600,7 @@ abstract class AppLocalizations {
   /// 상세 화면: 공유 시트를 띄우지 못했을 때 안내(팝업)
   ///
   /// In ko, this message translates to:
-  /// **'공유하지 못했어요. 잠시 뒤에 다시 해 주세요'**
+  /// **'공유하지 못했어요. 잠시 후 다시 해 주세요'**
   String get talkShareLinkFailed;
 
   /// 이룸이 전용 기기에서 이야기 글 링크를 열었을 때의 토스트
@@ -5630,7 +5630,7 @@ abstract class AppLocalizations {
   /// 가져오기 시트 확인 버튼 (묶음을 안 고르면 묶음 없이 넣는다)
   ///
   /// In ko, this message translates to:
-  /// **'완료'**
+  /// **'가져오기'**
   String get talkImportConfirm;
 
   /// 가져오기 시트: 연결된 이룸이가 한 명도 없을 때 안내
@@ -5660,7 +5660,7 @@ abstract class AppLocalizations {
   /// 가져오기 실패 팝업 제목
   ///
   /// In ko, this message translates to:
-  /// **'일과 관리에 넣지 못했어요'**
+  /// **'일과를 가져오지 못했어요'**
   String get talkImportFailedTitle;
 
   /// 상세 화면: 댓글 목록 제목
@@ -5708,7 +5708,7 @@ abstract class AppLocalizations {
   /// 상세 화면 댓글 보내기 버튼
   ///
   /// In ko, this message translates to:
-  /// **'보내기'**
+  /// **'댓글 달기'**
   String get talkCommentSend;
 
   /// 댓글 보내기 실패 팝업 제목
@@ -5720,7 +5720,7 @@ abstract class AppLocalizations {
   /// 이야기 실패 팝업의 기본 안내(서버 문구가 없을 때)
   ///
   /// In ko, this message translates to:
-  /// **'잠시 뒤에 다시 해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get talkFailedFallback;
 
   /// 내 댓글 지우기 확인 대화상자 제목
@@ -6908,7 +6908,7 @@ abstract class AppLocalizations {
   /// 결제 실패 팝업 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'잠시 후 다시 시도해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get planFailedFallback;
 
   /// 구매 복원 성공
@@ -7730,7 +7730,7 @@ abstract class AppLocalizations {
   /// 반복 저장·끄기 실패 팝업 기본 문장
   ///
   /// In ko, this message translates to:
-  /// **'잠시 뒤 다시 해 주세요'**
+  /// **'잠시 후 다시 해 주세요'**
   String get routineScheduleSaveFailedFallback;
 
   /// 반복 시트 — 요일을 하나도 안 골랐을 때 저장 버튼 위 안내
@@ -8282,7 +8282,7 @@ abstract class AppLocalizations {
   /// AI 메모 저장 실패 기본 설명
   ///
   /// In ko, this message translates to:
-  /// **'잠시 뒤 다시 해 주세요.'**
+  /// **'잠시 후 다시 해 주세요.'**
   String get routineMemorySaveFailedFallback;
 
   /// Pro 전용 기능을 Free 가 눌렀는데 앱에서 Pro 를 살 수 없을 때 안내 팝업 (실패 아님)
@@ -8588,7 +8588,7 @@ abstract class AppLocalizations {
   /// 새 그림을 그린 뒤 받기·바꾸기 실패 팝업 기본 안내 (그리기는 끝나 크레딧을 이미 씀)
   ///
   /// In ko, this message translates to:
-  /// **'새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 뒤 다시 해 주세요'**
+  /// **'새 그림은 이미 그려서 쓴 크레딧은 돌아오지 않아요. 잠시 후 다시 해 주세요'**
   String get cardCandidateFailedFallback;
 
   /// 새 그림 고르기 시트 제목
@@ -8912,7 +8912,7 @@ abstract class AppLocalizations {
   /// 카드 나누기 실패 문구 (서버가 문구를 주지 않을 때)
   ///
   /// In ko, this message translates to:
-  /// **'카드를 나누지 못했어요. 잠시 뒤 다시 해 주세요'**
+  /// **'카드를 나누지 못했어요. 잠시 후 다시 해 주세요'**
   String get cardSplitFailedFallback;
 
   /// 카드 나누기 실패 화면 버튼: 같은 일 다시 하기
