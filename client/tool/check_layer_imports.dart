@@ -3,6 +3,7 @@
 // 규칙
 // - core·shared 는 features·app 을 모른다. 바닥 계층이 위를 알면 순환이 생기고 따로 시험할 수 없다.
 // - 한 기능은 다른 기능의 data·presentation 을 직접 import 하지 않는다. 이미 있는 것은 동결 목록에 둔다.
+// - 같은 기능 안에서도 presentation 은 data 를 직접 import 하지 않는다. application 을 거치고, 이미 있는 것은 동결 목록에 둔다.
 // - 이룸이 화면(features/child)은 광고·결제·Pro·크레딧 코드를 모른다. 동결 없음 (요금제와 무관하게 늘 0건).
 import 'dart:io';
 
@@ -64,6 +65,11 @@ List<String> scan(String libPath, String source) {
           (parts[2] == 'data' || parts[2] == 'presentation')) {
         hits.add('$libPath -> $target');
       }
+    }
+    if (feature != null &&
+        libPath.startsWith('features/$feature/presentation/') &&
+        target.startsWith('features/$feature/data/')) {
+      hits.add('$libPath -> $target');
     }
   }
   return hits;
