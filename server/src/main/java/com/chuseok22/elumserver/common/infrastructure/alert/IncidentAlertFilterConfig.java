@@ -1,6 +1,7 @@
 package com.chuseok22.elumserver.common.infrastructure.alert;
 
 import com.chuseok22.elumserver.common.application.alert.IncidentAlertService;
+import com.chuseok22.elumserver.common.application.alert.LoginFailureSurgeDetector;
 import com.chuseok22.elumserver.common.application.alert.ServerErrorSurgeDetector;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -18,10 +19,11 @@ public class IncidentAlertFilterConfig {
 
   @Bean
   public FilterRegistrationBean<ServerErrorSurgeFilter> serverErrorSurgeFilterRegistration(
-    ServerErrorSurgeDetector serverErrorSurgeDetector, IncidentAlertService incidentAlertService
+    ServerErrorSurgeDetector serverErrorSurgeDetector, LoginFailureSurgeDetector loginFailureSurgeDetector,
+    IncidentAlertService incidentAlertService
   ) {
     FilterRegistrationBean<ServerErrorSurgeFilter> registration = new FilterRegistrationBean<>(
-      new ServerErrorSurgeFilter(serverErrorSurgeDetector, incidentAlertService));
+      new ServerErrorSurgeFilter(serverErrorSurgeDetector, loginFailureSurgeDetector, incidentAlertService));
     registration.setOrder(SERVER_ERROR_SURGE_FILTER_ORDER);
     return registration;
   }
