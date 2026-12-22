@@ -4165,6 +4165,86 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weeklyReportRecordSection => '1週間の記録';
 
   @override
+  String get weeklyReportStoryNone => '今週はまだ終えた日課がありません';
+
+  @override
+  String weeklyReportStoryLowOne(String title, int count) {
+    return '「$title」は$count回、最後までできました';
+  }
+
+  @override
+  String weeklyReportStoryCompleted(String name, String batchim, int count) {
+    return '$nameは日課を$count件終えました';
+  }
+
+  @override
+  String get weeklyReportCompareTitle => '先週と比べて';
+
+  @override
+  String weeklyReportCompareUp(int before, int after) {
+    return '終えた日課が$before件から$after件に増えました';
+  }
+
+  @override
+  String weeklyReportCompareSame(int after) {
+    return '先週と同じく$after件終えました';
+  }
+
+  @override
+  String weeklyReportCompareIncreased(String title, int count) {
+    return '「$title」は$count回多く終えました';
+  }
+
+  @override
+  String get weeklyReportBestDaysTitle => 'うまくいった曜日';
+
+  @override
+  String weeklyReportBestDaysCount(int count) {
+    return '$count日は送った日課をすべて終えました';
+  }
+
+  @override
+  String weeklyReportBestDaysList(String days) {
+    return '$days曜日は送った日課をすべて終えました';
+  }
+
+  @override
+  String get weeklyReportDaySeparator => '・';
+
+  @override
+  String weeklyReportBestDayMost(String day, int count) {
+    return '$day曜日に$count件終えました';
+  }
+
+  @override
+  String get weeklyReportNextTitle => '来週やってみること';
+
+  @override
+  String weeklyReportNextSplit(String step) {
+    return '「$step」のカードをもっとやさしく分ける';
+  }
+
+  @override
+  String weeklyReportNextMedia(String step) {
+    return '「$step」のカードに写真や声を足す';
+  }
+
+  @override
+  String weeklyReportNextSplitButton(String step) {
+    return '「$step」のカードを分ける';
+  }
+
+  @override
+  String weeklyReportNextReason(String routine, int sent, int remained) {
+    return '$routineでは$sent回中$remained回、このカードが残りました';
+  }
+
+  @override
+  String weeklyReportNextAlsoRemaining(String step, int count) {
+    return '「$step」のカードも$count回残りました';
+  }
+
+  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4208,9 +4288,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportInsightHighlightTitle => 'よくできたこと';
-
-  @override
   String weeklyReportInsightHighlightFirst(String routine, String batchim) {
     return '今週はじめて$routineを最後までできました';
   }
@@ -4230,64 +4307,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String weeklyReportInsightHighlightHint(String name) {
-    return '今日、$nameに伝えてあげてください';
-  }
-
-  @override
-  String get weeklyReportInsightStuckTitle => 'よく止まったところ';
-
-  @override
-  String weeklyReportInsightStuckLine(
-    String routine,
-    String step,
-    int sent,
-    int remained,
-  ) {
-    return '$routineの$stepで$sent回中$remained回止まりました';
-  }
-
-  @override
-  String get weeklyReportInsightStuckShorten => 'カードの文をもっと短くするか、2つに分けてみましょう';
-
-  @override
-  String get weeklyReportInsightStuckAddMedia => '声や写真をつけてみましょう';
-
-  @override
   String weeklyReportInsightStuckFix(String step) {
     return '$stepのカードを直す';
   }
 
   @override
   String get weeklyReportInsightStuckFixFailed => '直す日課を開けませんでした';
-
-  @override
-  String get weeklyReportInsightTrendTitle => '先週と変わったこと';
-
-  @override
-  String weeklyReportInsightTrendUp(int before, int after) {
-    return '終えた日課が$before個から$after個に増えました';
-  }
-
-  @override
-  String weeklyReportInsightTrendDown(int before, int after) {
-    return '終えた日課が$before個から$after個になりました';
-  }
-
-  @override
-  String weeklyReportInsightTrendSame(int after) {
-    return '先週と同じく$after個終えました';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarPrevious(int count) {
-    return '先週 $count';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarCurrent(int count) {
-    return '今週 $count';
-  }
 
   @override
   String get weeklyReportInsightDurationTitle => 'かかった時間';

@@ -213,7 +213,7 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
   static const _listRadius = AppSpacing.standardCardRadius;
 
   /// `그대로 두기` 가 한 줄에 들어가게 넓힘
-  static const _cancelButtonWidth = 120.0;
+  static const _cancelButtonWidth = 140.0;
 
   Widget _alreadyShortFrame(BuildContext context) => ElumSheetFrame(
     title: context.l10n.cardSplitAlreadyShort,

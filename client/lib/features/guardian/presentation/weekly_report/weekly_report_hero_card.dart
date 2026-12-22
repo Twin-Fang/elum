@@ -16,11 +16,12 @@ import '../../application/guardian_child_identity.dart';
 import '../../domain/weekly_report.dart';
 import 'weekly_report_chart_card.dart';
 import 'weekly_report_donut_painter.dart';
-import 'weekly_report_insight_cards.dart';
+import '../../domain/weekly_report_story.dart';
+import 'weekly_report_story_texts.dart';
 
-/// 첫 화면 한 장: 누구의 한 주 > 이번 주 이야기 > 끝낸 수(크게) · 완료율 > 월~일 고리
+/// 첫 화면 한 장: 그 주 분위기 그림 > 문장 > 끝낸 수(크게) · 완료율 > 월~일 고리
 ///
-/// 이야기 = 루미 정리 글 > 잘한 것 순으로 있는 것. 평가 색 없이 사실만
+/// 그림·문장은 [WeeklyReportStory] 가 정함. 평가 색 없이 사실만
 class WeeklyReportHeroCard extends ConsumerWidget {
   const WeeklyReportHeroCard({super.key, required this.report, this.today});
 
@@ -29,6 +30,7 @@ class WeeklyReportHeroCard extends ConsumerWidget {
   /// 굵게 보일 오늘 (null 이면 기기 날짜)
   final DateTime? today;
 
+  static const _illustrationSize = 132.0;
   static const _overlineGap = 8.0;
   static const _blockGap = 20.0;
   static const _bodyGap = 8.0;
@@ -41,15 +43,10 @@ class WeeklyReportHeroCard extends ConsumerWidget {
     final typo = context.typo;
     final savedName = ref.watch(guardianChildIdentityProvider.select((identity) => identity.name));
     final elumiName = savedName.isEmpty ? l10n.commonElumiName : savedName;
-    final summaryLines = report.summary?.lines ?? const <String>[];
-    final highlight = report.insights?.highlight;
-    // 문장 감이 없으면 생략 (아래 큰 숫자가 같은 말)
-    final headline = summaryLines.isNotEmpty
-        ? summaryLines.first
-        : highlight != null
-        ? weeklyReportHighlightLine(context, highlight)
-        : null;
-    final detail = summaryLines.skip(1).join(' ');
+    final story = WeeklyReportStory(report);
+    final headline = story.headlineOf(context, elumiName);
+    final detail = story.detail;
+    final illustration = story.illustrationAsset;
     final caption = typo.creditCaption.copyWith(color: colors.textSecondary);
     final todayDate = DateUtils.dateOnly(today ?? DateTime.now());
 
@@ -57,18 +54,23 @@ class WeeklyReportHeroCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.weeklyReportShareTitle(elumiName, batchimOf(elumiName)), style: caption),
-          if (headline != null) ...[
-            SizedBox(height: _overlineGap.h),
-            BalancedText(
-              headline,
-              style: typo.cardTitle.copyWith(color: colors.textPrimary, height: 1.4),
+          if (illustration != null) ...[
+            Center(
+              child: Image.asset(illustration, width: _illustrationSize.w, height: _illustrationSize.w, excludeFromSemantics: true),
             ),
-          ],
+          ] else
+            Text(l10n.weeklyReportShareTitle(elumiName, batchimOf(elumiName)), style: caption, textAlign: TextAlign.center),
+          SizedBox(height: _overlineGap.h),
+          BalancedText(
+            headline,
+            textAlign: TextAlign.center,
+            style: typo.cardTitle.copyWith(color: colors.textPrimary, height: 1.4),
+          ),
           if (detail.isNotEmpty) ...[
             SizedBox(height: _bodyGap.h),
             BalancedText(
               detail,
+              textAlign: TextAlign.center,
               style: typo.creditBody.copyWith(color: colors.textSecondary, height: 1.5),
             ),
           ],
@@ -82,13 +84,14 @@ class WeeklyReportHeroCard extends ConsumerWidget {
             ),
             child: ExcludeSemantics(
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   // 큰 글자·긴 번역에도 한 줄 유지
-                  Expanded(
+                  Flexible(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.bottomLeft,
+                      alignment: Alignment.bottomCenter,
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.baseline,
                         textBaseline: TextBaseline.alphabetic,

@@ -68,8 +68,24 @@ List<String> keepWordsParts(List<String> parts, {Locale? locale}) {
 }
 
 /// 언어에 맞는 줄바꿈 표시: 일본어는 문절, 한국어(한글)는 어절, 그 외 원문
-String shapeForWrap(String text, Locale locale) =>
-    locale.languageCode == 'ja' ? keepPhrases(text) : keepWords(text, locale: locale);
+String shapeForWrap(String text, Locale locale) => switch (locale.languageCode) {
+  'ja' => keepPhrases(text),
+  'zh' => keepChineseWords(text),
+  _ => keepWords(text, locale: locale),
+};
+
+/// 중국어 글에서 리포트에 쓰는 낱말이 두 줄로 갈라지지 않게 (`完 / 成` 방지)
+///
+/// 낱말 사전을 갖지 않으므로 리포트 문구에 나오는 낱말만 묶음
+String keepChineseWords(String text) => text.replaceAllMapped(
+  _chineseWords,
+  (match) => match[0]!.characters.join(_joiner),
+);
+
+final _chineseWords = RegExp(
+  r'\d+[个次天张]|'
+  '做完了|做完|完成率|完成|停下|准备|日程|卡片|奖励|星星|每次|本周|上周|下周|睡前|早上|洗手|穿袜子|最后|照片|声音|增加|一样|记录|顺利|发出|拆分|简单|可以|试试|第一次',
+);
 
 /// 일본어 글을 **문절 단위로** 줄바꿈하게 만든다 (`やりとげま / した` 방지).
 ///

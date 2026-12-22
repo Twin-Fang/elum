@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 /// 모양이 다르거나 모르는 값이면 그 칸만 null (예외 없이 그 카드만 안 보임).
 @immutable
 class WeeklyReportInsights {
-  const WeeklyReportInsights({this.highlight, this.stuck, this.trend, this.duration, this.slowestStep});
+  const WeeklyReportInsights({this.highlight, this.stuck, this.trend, this.duration, this.slowestStep, this.increased});
 
   final WeeklyReportHighlight? highlight;
   final WeeklyReportStuck? stuck;
@@ -13,9 +13,12 @@ class WeeklyReportInsights {
   final WeeklyReportDuration? duration;
   final WeeklyReportSlowestStep? slowestStep;
 
+  /// 지난주보다 가장 많이 늘어난 일과 (옛 서버·늘어난 것 없으면 null)
+  final WeeklyReportIncreased? increased;
+
   /// 보일 카드가 하나도 없는가
   bool get isEmpty =>
-      highlight == null && stuck == null && trend == null && duration == null && slowestStep == null;
+      highlight == null && stuck == null && trend == null && duration == null && slowestStep == null && increased == null;
 
   static WeeklyReportInsights? tryParse(Object? raw) {
     if (raw is! Map<String, dynamic>) return null;
@@ -25,6 +28,7 @@ class WeeklyReportInsights {
       trend: WeeklyReportTrend.tryParse(raw['trend']),
       duration: WeeklyReportDuration.tryParse(raw['duration']),
       slowestStep: WeeklyReportSlowestStep.tryParse(raw['slowestStep']),
+      increased: WeeklyReportIncreased.tryParse(raw['increased']),
     );
     return insights.isEmpty ? null : insights;
   }
@@ -144,6 +148,25 @@ class WeeklyReportTrend {
     final current = raw['currentCompletedRoutineCount'];
     if (previous is! num || current is! num) return null;
     return WeeklyReportTrend(previousCompletedCount: previous.toInt(), currentCompletedCount: current.toInt());
+  }
+}
+
+/// 지난주보다 끝낸 횟수가 늘어난 일과
+@immutable
+class WeeklyReportIncreased {
+  const WeeklyReportIncreased({required this.routineTitle, required this.previousCount, required this.currentCount});
+
+  final String routineTitle;
+  final int previousCount;
+  final int currentCount;
+
+  static WeeklyReportIncreased? tryParse(Object? raw) {
+    if (raw is! Map<String, dynamic>) return null;
+    final routineTitle = _textOrEmpty(raw['routineTitle']);
+    final previous = raw['previousCompletedCount'];
+    final current = raw['currentCompletedCount'];
+    if (routineTitle.isEmpty || previous is! num || current is! num || current <= previous) return null;
+    return WeeklyReportIncreased(routineTitle: routineTitle, previousCount: previous.toInt(), currentCount: current.toInt());
   }
 }
 

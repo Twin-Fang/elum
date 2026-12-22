@@ -8,6 +8,7 @@ import com.chuseok22.elumserver.routine.application.dto.response.WeeklyReportIns
 import com.chuseok22.elumserver.routine.application.dto.response.WeeklyReportInsightsResponse.Duration;
 import com.chuseok22.elumserver.routine.application.dto.response.WeeklyReportInsightsResponse.Highlight;
 import com.chuseok22.elumserver.routine.application.dto.response.WeeklyReportInsightsResponse.HighlightKind;
+import com.chuseok22.elumserver.routine.application.dto.response.WeeklyReportInsightsResponse.Increased;
 import com.chuseok22.elumserver.routine.application.dto.response.WeeklyReportInsightsResponse.SlowestStep;
 import com.chuseok22.elumserver.routine.application.dto.response.WeeklyReportInsightsResponse.Stuck;
 import com.chuseok22.elumserver.routine.application.dto.response.WeeklyReportInsightsResponse.StuckSuggestion;
@@ -28,7 +29,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 /**
- * 한 주 일과 목록 > 주간 인사이트 5칸 (DB 없음, 순수 계산)
+ * 한 주 일과 목록 > 주간 인사이트 6칸 (DB 없음, 순수 계산)
  * 칭찬 거리, 자주 남은 카드, 지난주 대비, 걸린 시간 변화, 가장 오래 걸린 카드
  */
 final class WeeklyReportInsightCalculator {
@@ -70,7 +71,8 @@ final class WeeklyReportInsightCalculator {
       findStuck(currentGroups, today, isLibraryRoutineExisting),
       findTrend(currentRoutines, previousRoutines),
       findDuration(currentGroups, previousGroups),
-      findSlowestStep(currentGroups)
+      findSlowestStep(currentGroups),
+      findIncreased(currentGroups, previousGroups)
     );
   }
 
@@ -159,6 +161,25 @@ final class WeeklyReportInsightCalculator {
       return null;
     }
     return new Trend(countCompleted(previousRoutines), countCompleted(currentRoutines));
+  }
+
+  /// 지난주에도 보낸 일과 중 끝낸 횟수가 가장 많이 늘어난 것 (늘어난 것이 없으면 null)
+  private static Increased findIncreased(Map<String, WeeklyReportRoutineGroup> currentGroups,
+    Map<String, WeeklyReportRoutineGroup> previousGroups) {
+    Increased best = null;
+    int bestGain = 0;
+    for (Map.Entry<String, WeeklyReportRoutineGroup> entry : currentGroups.entrySet()) {
+      WeeklyReportRoutineGroup previousGroup = previousGroups.get(entry.getKey());
+      if (previousGroup == null) {
+        continue;
+      }
+      int gain = entry.getValue().completedCount - previousGroup.completedCount;
+      if (gain > bestGain) {
+        bestGain = gain;
+        best = new Increased(entry.getValue().title, previousGroup.completedCount, entry.getValue().completedCount);
+      }
+    }
+    return best;
   }
 
   /// 두 주 모두 2번 이상 끝낸 일과 중 이번 주 가장 많이 한 것의 평균 걸린 시간 (같으면 null)

@@ -4179,6 +4179,87 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weeklyReportRecordSection => '한 주 기록';
 
   @override
+  String get weeklyReportStoryNone => '이번 주는 아직 끝낸 일과가 없어요';
+
+  @override
+  String weeklyReportStoryLowOne(String title, int count) {
+    return '‘$title’ $count번은 끝까지 했어요';
+  }
+
+  @override
+  String weeklyReportStoryCompleted(String name, String batchim, int count) {
+    String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '이가', 'other': '가'});
+    return '$name$_temp0 일과 $count개를 끝냈어요';
+  }
+
+  @override
+  String get weeklyReportCompareTitle => '지난주와 비교';
+
+  @override
+  String weeklyReportCompareUp(int before, int after) {
+    return '끝낸 일과가 $before개에서 $after개로 늘었어요';
+  }
+
+  @override
+  String weeklyReportCompareSame(int after) {
+    return '지난주와 같이 $after개를 끝냈어요';
+  }
+
+  @override
+  String weeklyReportCompareIncreased(String title, int count) {
+    return '‘$title’ $count번 더 끝냈어요';
+  }
+
+  @override
+  String get weeklyReportBestDaysTitle => '잘 된 요일';
+
+  @override
+  String weeklyReportBestDaysCount(int count) {
+    return '$count일은 보낸 일과를 다 끝냈어요';
+  }
+
+  @override
+  String weeklyReportBestDaysList(String days) {
+    return '$days요일은 보낸 일과를 다 끝냈어요';
+  }
+
+  @override
+  String get weeklyReportDaySeparator => '·';
+
+  @override
+  String weeklyReportBestDayMost(String day, int count) {
+    return '$day요일에 $count개를 끝냈어요';
+  }
+
+  @override
+  String get weeklyReportNextTitle => '다음 주에 해볼 것';
+
+  @override
+  String weeklyReportNextSplit(String step) {
+    return '‘$step’ 카드를 더 쉽게 나눠 보기';
+  }
+
+  @override
+  String weeklyReportNextMedia(String step) {
+    return '‘$step’ 카드에 사진이나 목소리 더해 보기';
+  }
+
+  @override
+  String weeklyReportNextSplitButton(String step) {
+    return '‘$step’ 카드 나누기';
+  }
+
+  @override
+  String weeklyReportNextReason(String routine, int sent, int remained) {
+    return '$routine에서 $sent번 중 $remained번 이 카드에 남았어요';
+  }
+
+  @override
+  String weeklyReportNextAlsoRemaining(String step, int count) {
+    return '‘$step’ 카드도 $count번 남았어요';
+  }
+
+  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4222,9 +4303,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportInsightHighlightTitle => '잘한 것';
-
-  @override
   String weeklyReportInsightHighlightFirst(String routine, String batchim) {
     String _temp0 = intl.Intl.selectLogic(batchim, {'yes': '을', 'other': '를'});
     return '$routine$_temp0 이번 주에 처음 끝까지 했어요';
@@ -4246,64 +4324,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String weeklyReportInsightHighlightHint(String name) {
-    return '오늘 $name에게 말해 주세요';
-  }
-
-  @override
-  String get weeklyReportInsightStuckTitle => '자주 멈춘 곳';
-
-  @override
-  String weeklyReportInsightStuckLine(
-    String routine,
-    String step,
-    int sent,
-    int remained,
-  ) {
-    return '$routine의 $step에서 $sent번 중 $remained번 멈췄어요';
-  }
-
-  @override
-  String get weeklyReportInsightStuckShorten => '카드 글을 더 짧게 바꾸거나 둘로 나눠 볼 수 있어요';
-
-  @override
-  String get weeklyReportInsightStuckAddMedia => '목소리나 사진을 붙여 볼 수 있어요';
-
-  @override
   String weeklyReportInsightStuckFix(String step) {
     return '$step 카드 고치기';
   }
 
   @override
   String get weeklyReportInsightStuckFixFailed => '고칠 일과를 열지 못했어요';
-
-  @override
-  String get weeklyReportInsightTrendTitle => '지난주와 달라진 점';
-
-  @override
-  String weeklyReportInsightTrendUp(int before, int after) {
-    return '끝낸 일과가 $before개에서 $after개로 늘었어요';
-  }
-
-  @override
-  String weeklyReportInsightTrendDown(int before, int after) {
-    return '끝낸 일과가 $before개에서 $after개가 됐어요';
-  }
-
-  @override
-  String weeklyReportInsightTrendSame(int after) {
-    return '지난주와 같이 $after개를 끝냈어요';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarPrevious(int count) {
-    return '지난주 $count';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarCurrent(int count) {
-    return '이번 주 $count';
-  }
 
   @override
   String get weeklyReportInsightDurationTitle => '걸린 시간';

@@ -7330,6 +7330,114 @@ abstract class AppLocalizations {
   /// **'한 주 기록'**
   String get weeklyReportRecordSection;
 
+  /// 거의 못 한 주·끝낸 것이 없는 주의 첫 문장
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 주는 아직 끝낸 일과가 없어요'**
+  String get weeklyReportStoryNone;
+
+  /// 거의 못 한 주의 첫 문장: 끝낸 것 하나
+  ///
+  /// In ko, this message translates to:
+  /// **'‘{title}’ {count}번은 끝까지 했어요'**
+  String weeklyReportStoryLowOne(String title, int count);
+
+  /// 정리 글이 없을 때 첫 문장. batchim 은 한국어 호칭 선택용(yes/no)
+  ///
+  /// In ko, this message translates to:
+  /// **'{name}{batchim, select, yes{이가} other{가}} 일과 {count}개를 끝냈어요'**
+  String weeklyReportStoryCompleted(String name, String batchim, int count);
+
+  /// 주간 리포트: 지난주 비교 줄 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'지난주와 비교'**
+  String get weeklyReportCompareTitle;
+
+  /// 지난주보다 늘었을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'끝낸 일과가 {before}개에서 {after}개로 늘었어요'**
+  String weeklyReportCompareUp(int before, int after);
+
+  /// 지난주와 같을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'지난주와 같이 {after}개를 끝냈어요'**
+  String weeklyReportCompareSame(int after);
+
+  /// 지난주보다 더 끝낸 일과 하나
+  ///
+  /// In ko, this message translates to:
+  /// **'‘{title}’ {count}번 더 끝냈어요'**
+  String weeklyReportCompareIncreased(String title, int count);
+
+  /// 주간 리포트: 잘 된 요일 줄 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'잘 된 요일'**
+  String get weeklyReportBestDaysTitle;
+
+  /// 보낸 일과를 다 끝낸 날이 5일 이상
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}일은 보낸 일과를 다 끝냈어요'**
+  String weeklyReportBestDaysCount(int count);
+
+  /// 보낸 일과를 다 끝낸 날이 1~4일. days 는 짧은 요일 목록
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}요일은 보낸 일과를 다 끝냈어요'**
+  String weeklyReportBestDaysList(String days);
+
+  /// 요일 이름 사이 구분
+  ///
+  /// In ko, this message translates to:
+  /// **'·'**
+  String get weeklyReportDaySeparator;
+
+  /// 다 끝낸 날은 없을 때 가장 많이 끝낸 날
+  ///
+  /// In ko, this message translates to:
+  /// **'{day}요일에 {count}개를 끝냈어요'**
+  String weeklyReportBestDayMost(String day, int count);
+
+  /// 주간 리포트: 다음 주 제안 판 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 주에 해볼 것'**
+  String get weeklyReportNextTitle;
+
+  /// 자주 남은 카드: 더 쉽게 나누기 제안
+  ///
+  /// In ko, this message translates to:
+  /// **'‘{step}’ 카드를 더 쉽게 나눠 보기'**
+  String weeklyReportNextSplit(String step);
+
+  /// 자주 남은 카드: 사진·목소리 붙이기 제안
+  ///
+  /// In ko, this message translates to:
+  /// **'‘{step}’ 카드에 사진이나 목소리 더해 보기'**
+  String weeklyReportNextMedia(String step);
+
+  /// 카드 나누기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'‘{step}’ 카드 나누기'**
+  String weeklyReportNextSplitButton(String step);
+
+  /// 제안 이유: 그 일과를 보낸 횟수 중 이 카드에 남은 횟수
+  ///
+  /// In ko, this message translates to:
+  /// **'{routine}에서 {sent}번 중 {remained}번 이 카드에 남았어요'**
+  String weeklyReportNextReason(String routine, int sent, int remained);
+
+  /// 그 밖에 남은 카드 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'‘{step}’ 카드도 {count}번 남았어요'**
+  String weeklyReportNextAlsoRemaining(String step, int count);
+
   /// 도넛 낭독 라벨: 완료율 퍼센트와 보낸 일과 중 끝낸 수
   ///
   /// In ko, this message translates to:
@@ -7366,12 +7474,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, other{{month}월 {day}일 주에 일과 {count}개 끝냄}}'**
   String weeklyReportTrendPointSemantics(int month, int day, int count);
 
-  /// 주간 리포트 돌아보기 카드 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'잘한 것'**
-  String get weeklyReportInsightHighlightTitle;
-
   /// 잘한 것: 일과를 처음 끝까지 함. routine 은 일과 이름, batchim 은 한국어 조사 선택용(yes/no)
   ///
   /// In ko, this message translates to:
@@ -7394,41 +7496,6 @@ abstract class AppLocalizations {
   /// **'{days}일 이어서 일과를 끝냈어요'**
   String weeklyReportInsightHighlightStreak(int days);
 
-  /// 잘한 것 아래 작은 글. name 은 이룸이 호칭
-  ///
-  /// In ko, this message translates to:
-  /// **'오늘 {name}에게 말해 주세요'**
-  String weeklyReportInsightHighlightHint(String name);
-
-  /// 주간 리포트 돌아보기 카드 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'자주 멈춘 곳'**
-  String get weeklyReportInsightStuckTitle;
-
-  /// 자주 멈춘 곳 문장
-  ///
-  /// In ko, this message translates to:
-  /// **'{routine}의 {step}에서 {sent}번 중 {remained}번 멈췄어요'**
-  String weeklyReportInsightStuckLine(
-    String routine,
-    String step,
-    int sent,
-    int remained,
-  );
-
-  /// 자주 멈춘 곳 아래 작은 글: 글을 줄이거나 나누기
-  ///
-  /// In ko, this message translates to:
-  /// **'카드 글을 더 짧게 바꾸거나 둘로 나눠 볼 수 있어요'**
-  String get weeklyReportInsightStuckShorten;
-
-  /// 자주 멈춘 곳 아래 작은 글: 목소리·사진 붙이기
-  ///
-  /// In ko, this message translates to:
-  /// **'목소리나 사진을 붙여 볼 수 있어요'**
-  String get weeklyReportInsightStuckAddMedia;
-
   /// 자주 멈춘 곳 버튼. 그 카드가 든 일과의 편집 화면으로 감
   ///
   /// In ko, this message translates to:
@@ -7440,42 +7507,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'고칠 일과를 열지 못했어요'**
   String get weeklyReportInsightStuckFixFailed;
-
-  /// 주간 리포트 돌아보기 카드 제목
-  ///
-  /// In ko, this message translates to:
-  /// **'지난주와 달라진 점'**
-  String get weeklyReportInsightTrendTitle;
-
-  /// 지난주보다 늘었을 때
-  ///
-  /// In ko, this message translates to:
-  /// **'끝낸 일과가 {before}개에서 {after}개로 늘었어요'**
-  String weeklyReportInsightTrendUp(int before, int after);
-
-  /// 지난주보다 줄었을 때 (단정하지 않는 말)
-  ///
-  /// In ko, this message translates to:
-  /// **'끝낸 일과가 {before}개에서 {after}개가 됐어요'**
-  String weeklyReportInsightTrendDown(int before, int after);
-
-  /// 지난주와 같을 때
-  ///
-  /// In ko, this message translates to:
-  /// **'지난주와 같이 {after}개를 끝냈어요'**
-  String weeklyReportInsightTrendSame(int after);
-
-  /// 달라진 점 막대 이름: 지난주 끝낸 일과 수
-  ///
-  /// In ko, this message translates to:
-  /// **'지난주 {count}'**
-  String weeklyReportInsightTrendBarPrevious(int count);
-
-  /// 달라진 점 막대 이름: 이번 주 끝낸 일과 수
-  ///
-  /// In ko, this message translates to:
-  /// **'이번 주 {count}'**
-  String weeklyReportInsightTrendBarCurrent(int count);
 
   /// 주간 리포트 돌아보기 카드 제목
   ///

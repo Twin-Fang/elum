@@ -4145,6 +4145,86 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyReportRecordSection => '一周记录';
 
   @override
+  String get weeklyReportStoryNone => '本周还没有做完的日程';
+
+  @override
+  String weeklyReportStoryLowOne(String title, int count) {
+    return '“$title”有$count次做到了最后';
+  }
+
+  @override
+  String weeklyReportStoryCompleted(String name, String batchim, int count) {
+    return '$name做完了$count个日程';
+  }
+
+  @override
+  String get weeklyReportCompareTitle => '和上周相比';
+
+  @override
+  String weeklyReportCompareUp(int before, int after) {
+    return '做完的日程从$before个增加到$after个';
+  }
+
+  @override
+  String weeklyReportCompareSame(int after) {
+    return '和上周一样做完了$after个';
+  }
+
+  @override
+  String weeklyReportCompareIncreased(String title, int count) {
+    return '“$title”多做完了$count次';
+  }
+
+  @override
+  String get weeklyReportBestDaysTitle => '顺利的日子';
+
+  @override
+  String weeklyReportBestDaysCount(int count) {
+    return '有$count天把发出的日程全做完了';
+  }
+
+  @override
+  String weeklyReportBestDaysList(String days) {
+    return '$days发出的日程全做完了';
+  }
+
+  @override
+  String get weeklyReportDaySeparator => '、';
+
+  @override
+  String weeklyReportBestDayMost(String day, int count) {
+    return '$day做完了$count个';
+  }
+
+  @override
+  String get weeklyReportNextTitle => '下周可以试试';
+
+  @override
+  String weeklyReportNextSplit(String step) {
+    return '把“$step”卡片分得更简单';
+  }
+
+  @override
+  String weeklyReportNextMedia(String step) {
+    return '给“$step”卡片加照片或声音';
+  }
+
+  @override
+  String weeklyReportNextSplitButton(String step) {
+    return '拆分“$step”卡片';
+  }
+
+  @override
+  String weeklyReportNextReason(String routine, int sent, int remained) {
+    return '$routine中,$sent次里有$remained次停在这张卡片';
+  }
+
+  @override
+  String weeklyReportNextAlsoRemaining(String step, int count) {
+    return '“$step”卡片也有$count次没做完';
+  }
+
+  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4188,9 +4268,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportInsightHighlightTitle => '做得好的地方';
-
-  @override
   String weeklyReportInsightHighlightFirst(String routine, String batchim) {
     return '本周第一次把$routine做完了';
   }
@@ -4210,64 +4287,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String weeklyReportInsightHighlightHint(String name) {
-    return '今天告诉$name吧';
-  }
-
-  @override
-  String get weeklyReportInsightStuckTitle => '常常停下的地方';
-
-  @override
-  String weeklyReportInsightStuckLine(
-    String routine,
-    String step,
-    int sent,
-    int remained,
-  ) {
-    return '$routine的$step,$sent次中停下了$remained次';
-  }
-
-  @override
-  String get weeklyReportInsightStuckShorten => '可以把卡片文字改短一些，或者分成两张';
-
-  @override
-  String get weeklyReportInsightStuckAddMedia => '可以加上声音或照片试试';
-
-  @override
   String weeklyReportInsightStuckFix(String step) {
     return '修改$step卡片';
   }
 
   @override
   String get weeklyReportInsightStuckFixFailed => '没能打开要修改的日程';
-
-  @override
-  String get weeklyReportInsightTrendTitle => '和上周比的变化';
-
-  @override
-  String weeklyReportInsightTrendUp(int before, int after) {
-    return '完成的日程从$before个增加到$after个';
-  }
-
-  @override
-  String weeklyReportInsightTrendDown(int before, int after) {
-    return '完成的日程从$before个变为$after个';
-  }
-
-  @override
-  String weeklyReportInsightTrendSame(int after) {
-    return '和上周一样完成了$after个';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarPrevious(int count) {
-    return '上周 $count';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarCurrent(int count) {
-    return '本周 $count';
-  }
 
   @override
   String get weeklyReportInsightDurationTitle => '花费的时间';

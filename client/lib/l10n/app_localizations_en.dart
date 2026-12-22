@@ -4372,6 +4372,104 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weeklyReportRecordSection => 'This week\'s record';
 
   @override
+  String get weeklyReportStoryNone => 'No routine finished yet this week';
+
+  @override
+  String weeklyReportStoryLowOne(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return 'Finished “$title” all the way $_temp0';
+  }
+
+  @override
+  String weeklyReportStoryCompleted(String name, String batchim, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count routines',
+      one: '1 routine',
+    );
+    return '$name finished $_temp0';
+  }
+
+  @override
+  String get weeklyReportCompareTitle => 'Compared with last week';
+
+  @override
+  String weeklyReportCompareUp(int before, int after) {
+    return 'Finished routines went up from $before to $after';
+  }
+
+  @override
+  String weeklyReportCompareSame(int after) {
+    return 'Finished $after, the same as last week';
+  }
+
+  @override
+  String weeklyReportCompareIncreased(String title, int count) {
+    return '“$title”: $count more than last week';
+  }
+
+  @override
+  String get weeklyReportBestDaysTitle => 'Days that went well';
+
+  @override
+  String weeklyReportBestDaysCount(int count) {
+    return 'Finished every routine sent on $count days';
+  }
+
+  @override
+  String weeklyReportBestDaysList(String days) {
+    return 'Finished every routine sent on $days';
+  }
+
+  @override
+  String get weeklyReportDaySeparator => ', ';
+
+  @override
+  String weeklyReportBestDayMost(String day, int count) {
+    return 'Finished the most on $day: $count';
+  }
+
+  @override
+  String get weeklyReportNextTitle => 'Try next week';
+
+  @override
+  String weeklyReportNextSplit(String step) {
+    return 'Split the “$step” card into easier steps';
+  }
+
+  @override
+  String weeklyReportNextMedia(String step) {
+    return 'Add a photo or voice to the “$step” card';
+  }
+
+  @override
+  String weeklyReportNextSplitButton(String step) {
+    return 'Split the “$step” card';
+  }
+
+  @override
+  String weeklyReportNextReason(String routine, int sent, int remained) {
+    return 'In “$routine”, this card was left $remained of $sent times';
+  }
+
+  @override
+  String weeklyReportNextAlsoRemaining(String step, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: 'once',
+    );
+    return '“$step” was also left $_temp0';
+  }
+
+  @override
   String weeklyReportDonutSemantics(int percent, int sent, int completed) {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
@@ -4416,9 +4514,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get weeklyReportInsightHighlightTitle => 'What went well';
-
-  @override
   String weeklyReportInsightHighlightFirst(String routine, String batchim) {
     return 'Finished “$routine” all the way for the first time this week';
   }
@@ -4438,32 +4533,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String weeklyReportInsightHighlightHint(String name) {
-    return 'Tell $name today';
-  }
-
-  @override
-  String get weeklyReportInsightStuckTitle => 'Where they often stop';
-
-  @override
-  String weeklyReportInsightStuckLine(
-    String routine,
-    String step,
-    int sent,
-    int remained,
-  ) {
-    return 'Stopped at “$step” in “$routine” $remained of $sent times';
-  }
-
-  @override
-  String get weeklyReportInsightStuckShorten =>
-      'You could shorten the card text or split it into two';
-
-  @override
-  String get weeklyReportInsightStuckAddMedia =>
-      'You could add a voice or a photo';
-
-  @override
   String weeklyReportInsightStuckFix(String step) {
     return 'Edit the “$step” card';
   }
@@ -4471,34 +4540,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get weeklyReportInsightStuckFixFailed =>
       'Couldn\'t open the routine to edit';
-
-  @override
-  String get weeklyReportInsightTrendTitle => 'Changes from last week';
-
-  @override
-  String weeklyReportInsightTrendUp(int before, int after) {
-    return 'Finished routines went up from $before to $after';
-  }
-
-  @override
-  String weeklyReportInsightTrendDown(int before, int after) {
-    return 'Finished routines went from $before to $after';
-  }
-
-  @override
-  String weeklyReportInsightTrendSame(int after) {
-    return 'Finished $after again, same as last week';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarPrevious(int count) {
-    return 'Last week $count';
-  }
-
-  @override
-  String weeklyReportInsightTrendBarCurrent(int count) {
-    return 'This week $count';
-  }
 
   @override
   String get weeklyReportInsightDurationTitle => 'Time taken';
