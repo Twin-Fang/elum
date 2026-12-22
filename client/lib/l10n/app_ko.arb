@@ -254,6 +254,15 @@
   "loginOfflineFallback": "연결한 뒤 다시 해 주세요",
   "@loginOfflineFallback": { "description": "같은 경우의 안내" },
 
+  "pinRecoveryDeviceCheckReason": "비밀암호를 새로 만들려면 이 휴대폰 잠금을 확인해요",
+  "@pinRecoveryDeviceCheckReason": { "description": "암호 찾기: 휴대폰 잠금 확인 창의 안내" },
+
+  "pinRecoveryOtherAccountTitle": "다른 계정이에요",
+  "@pinRecoveryOtherAccountTitle": { "description": "암호 찾기: 다른 계정 로그인 알림 제목" },
+
+  "pinRecoveryOtherAccountMessage": "쓰던 계정으로 로그인해 주세요",
+  "@pinRecoveryOtherAccountMessage": { "description": "같은 알림의 안내" },
+
   "loginFailedTitle": "로그인하지 못했어요",
   "@loginFailedTitle": { "description": "로그인 실패의 제목" },
 

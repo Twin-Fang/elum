@@ -100,6 +100,7 @@ dependencies:
   webview_flutter: ^4.14.1
   # 카드 저장하기: 사진 앱에 바로 저장 (#1461)
   gal: ^2.3.3
+  local_auth: ^3.0.2
 
 # path_provider_foundation 2.5+가 끌고 오는 objective_c의 build hook이
 # build_runner AOT 컴파일을 깨뜨린다 (troubleshooting.md "build_runner AOT 컴파일 실패").

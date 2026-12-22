@@ -271,6 +271,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get loginOfflineFallback => '接続してからもう一度お試しください';
 
   @override
+  String get pinRecoveryDeviceCheckReason =>
+      '新しいパスコードを作るには、このスマートフォンのロックを確認します';
+
+  @override
+  String get pinRecoveryOtherAccountTitle => '別のアカウントです';
+
+  @override
+  String get pinRecoveryOtherAccountMessage => '使っていたアカウントでログインしてください';
+
+  @override
   String get loginFailedTitle => 'ログインできませんでした';
 
   @override
