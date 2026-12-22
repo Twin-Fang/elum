@@ -43,7 +43,7 @@ final class WeeklyReportSummaryTexts {
     return switch (language) {
       case KO -> "%1$s는 한 주 동안 일과 %2$d개 중 %3$d개를 마쳤어요.";
       case JA -> "%1$sは今週、日課%2$d個のうち%3$d個を終えました。";
-      case ZH -> "%1$s这一周完成了%2$d个日常中的%3$d个。";
+      case ZH -> "%1$s这一周完成了%2$d个日程中的%3$d个。";
       case ES -> "%1$s completó %3$d de %2$d rutinas esta semana.";
       default -> "%1$s completed %3$d of %2$d routines during the week.";
     };
@@ -65,7 +65,7 @@ final class WeeklyReportSummaryTexts {
     return switch (language) {
       case KO -> "일과를 마친 날이 %d일 이어졌어요.";
       case JA -> "日課を終えた日が%d日続きました。";
-      case ZH -> "连续%d天完成了日常。";
+      case ZH -> "连续%d天完成了日程。";
       case ES -> "Completó rutinas %d días seguidos.";
       default -> "Routines were completed on %d days in a row.";
     };
