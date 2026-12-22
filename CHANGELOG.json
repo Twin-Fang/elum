@@ -1,15 +1,37 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-22T03:10:08Z",
-    "currentVersion": "2.113.1",
+    "lastUpdated": "2026-12-22T06:24:38Z",
+    "currentVersion": "2.113.2",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 368
+    "totalReleases": 369
   },
   "releases": [
+    {
+      "version": "2.113.2",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-22",
+      "pr_number": 1698,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **개선**\n  * 버튼 말과 안내 문구를 알아보기 쉽게 다듬었어요.\n  * 화면이 바뀔 때와 기다리는 동안 움직임과 표시를 더했어요.\n  * 화면 여백과 아이콘을 보기 좋게 맞췄어요.",
+      "parsed_changes": {
+        "개선": {
+          "title": "개선",
+          "items": [
+            "버튼 말과 안내 문구를 알아보기 쉽게 다듬었어요.",
+            "화면이 바뀔 때와 기다리는 동안 움직임과 표시를 더했어요.",
+            "화면 여백과 아이콘을 보기 좋게 맞췄어요."
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "2.113.1",
       "project_type": "flutter",
