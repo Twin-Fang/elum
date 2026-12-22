@@ -113,6 +113,7 @@ class _AppStatusGateState extends ConsumerState<AppStatusGate>
                     : status.maintenanceMessage,
                 actionLabel: context.l10n.appStatusRecheck,
                 onAction: (_) => ref.invalidate(appStatusProvider),
+                isBusy: async.isLoading,
                 footer: skipButton,
               ),
             ),
@@ -143,6 +144,7 @@ class _AppStatusGateState extends ConsumerState<AppStatusGate>
                     : (noticeContext) =>
                           startUpdateOrOpenStore(noticeContext, ref, storeUrl),
                 footer: skipButton,
+                isBusy: storeUrl == null && async.isLoading,
               ),
             ),
           );

@@ -32,13 +32,13 @@ class MyCreditMenuGroup extends ConsumerWidget {
         SettingsTile(
           isInCard: true,
           label: l10n.creditHistoryTitle,
-          leadingIllustrationAsset: AppAssets.featureIconWeeklyReport,
+          leadingIllustrationAsset: AppAssets.featureIconDocument,
           onTap: unlessBusy(() => context.push(Routes.guardianCreditHistory)),
         ),
         SettingsTile(
           isInCard: true,
           label: l10n.myCreditGuideLink,
-          leadingIllustrationAsset: AppAssets.featureIconHelp,
+          leadingIllustrationAsset: AppAssets.featureIconGuide,
           onTap: unlessBusy(() => showCreditCostGuide(context, ref, summary)),
         ),
         if (isStoreConnected) ...[

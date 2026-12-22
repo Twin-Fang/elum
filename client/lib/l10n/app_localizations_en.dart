@@ -197,7 +197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appStatusRecheck => 'Check again';
 
   @override
-  String get appStatusUpdateTitle => 'Update now and enjoy\nthe new elum!';
+  String get appStatusUpdateTitle => 'Update elum\nto keep using it';
 
   @override
   String get appStatusUpdated => 'I updated it';
@@ -667,7 +667,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkCodeStartButton => 'Start';
 
   @override
-  String get linkCodeLater => 'Maybe later';
+  String get linkCodeLater => 'Later';
 
   @override
   String get linkCodeChangesAfter => 'until the code changes';
@@ -1327,7 +1327,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardHeadlineTitle => 'What reward comes\nafter the routine?';
 
   @override
-  String get rewardLater => 'Maybe later';
+  String get rewardLater => 'Later';
 
   @override
   String get imageStyleChangedSnack => 'Picture style changed';
@@ -1601,7 +1601,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackIncludeLog => 'Send app status log and device info';
 
   @override
-  String get feedbackSend => 'Send';
+  String get feedbackSend => 'Send feedback';
 
   @override
   String get feedbackSent => 'Feedback sent';
@@ -3287,7 +3287,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkImportButton => 'Import as a routine';
 
   @override
-  String get talkImportedButton => '✓ Added to Routines';
+  String get talkImportedButton => 'Added to Routines';
 
   @override
   String get talkShareLinkButton => 'Share';
@@ -3314,7 +3314,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkImportElumiLabel => 'Elumi';
 
   @override
-  String get talkImportConfirm => 'Done';
+  String get talkImportConfirm => 'Import';
 
   @override
   String get talkImportNoElumiTitle => 'Connect your Elumi first';
@@ -3331,7 +3331,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkImportGoToLibrary => 'Go see';
 
   @override
-  String get talkImportFailedTitle => 'Couldn\'t add it to Routines';
+  String get talkImportFailedTitle => 'Couldn\'t import the routine';
 
   @override
   String get talkCommentsTitle => 'Comments';
@@ -3359,7 +3359,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkCommentHint => 'Leave a comment';
 
   @override
-  String get talkCommentSend => 'Send';
+  String get talkCommentSend => 'Post comment';
 
   @override
   String get talkCommentSendFailedTitle => 'Couldn\'t send the comment';
