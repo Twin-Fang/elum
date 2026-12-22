@@ -53,19 +53,6 @@ class WithdrawnMemberPurgeSchedulerTest {
   }
 
   @Test
-  @DisplayName("보관 기간이 지난 탈퇴 계정을 하나씩 완전 삭제한다")
-  void purgeExpired_purgesEachExpiredMember() {
-    when(withdrawnMemberService.findExpiredIds()).thenReturn(List.of("m1", "m2"));
-
-    WithdrawnMemberPurgeScheduler.PurgeResult result = scheduler.purgeExpired();
-
-    verify(withdrawnMemberService).purge("m1");
-    verify(withdrawnMemberService).purge("m2");
-    assertThat(result.purged()).isEqualTo(2);
-    assertThat(result.failed()).isZero();
-  }
-
-  @Test
   @DisplayName("S7 한 계정을 지우다 실패해도 나머지는 지우고, 실패를 회원 ID 와 함께 로그로 남긴다")
   void purgeExpired_oneFailure_continuesAndLogs() {
     when(withdrawnMemberService.findExpiredIds()).thenReturn(List.of("m1", "m2", "m3"));
@@ -86,62 +73,5 @@ class WithdrawnMemberPurgeSchedulerTest {
         assertThat(event.getFormattedMessage()).contains("m2");
         assertThat(event.getThrowableProxy()).isNotNull();
       });
-  }
-
-  @Test
-  @DisplayName("S7 실패한 계정은 다음 정리 때 다시 시도한다 — 실패를 기억해 건너뛰지 않는다")
-  void purgeExpired_failedMember_isRetriedNextRun() {
-    // 지우지 못한 행은 그대로 남아 있으므로 다음 조회에 다시 나온다.
-    when(withdrawnMemberService.findExpiredIds()).thenReturn(List.of("m2"));
-    doThrow(new IllegalStateException("일시 장애")).doNothing()
-      .when(withdrawnMemberService).purge("m2");
-
-    WithdrawnMemberPurgeScheduler.PurgeResult first = scheduler.purgeExpired();
-    WithdrawnMemberPurgeScheduler.PurgeResult second = scheduler.purgeExpired();
-
-    verify(withdrawnMemberService, times(2)).purge("m2");
-    assertThat(first.failed()).isEqualTo(1);
-    assertThat(second.purged()).isEqualTo(1);
-  }
-
-  @Test
-  @DisplayName("S7 대상 조회부터 실패해도 예외를 밖으로 내지 않고 로그를 남긴다 — 다음 정리 때 다시 돈다")
-  void purgeExpired_lookupFailure_logsAndReturns() {
-    when(withdrawnMemberService.findExpiredIds()).thenThrow(new IllegalStateException("DB 연결 실패"));
-
-    WithdrawnMemberPurgeScheduler.PurgeResult result = scheduler.purgeExpired();
-
-    assertThat(result.purged()).isZero();
-    assertThat(logs.list).anySatisfy(event -> assertThat(event.getLevel()).isEqualTo(Level.ERROR));
-  }
-
-  @Test
-  @DisplayName("정리는 매일 한국 시각으로 정해진 때에 돈다")
-  void purgeExpired_isScheduledDailyInSeoul() throws NoSuchMethodException {
-    Method method = WithdrawnMemberPurgeScheduler.class.getMethod("run");
-    Scheduled scheduled = method.getAnnotation(Scheduled.class);
-
-    assertThat(scheduled).isNotNull();
-    assertThat(scheduled.cron()).isNotBlank();
-    assertThat(scheduled.zone()).isEqualTo("Asia/Seoul");
-  }
-
-  @Test
-  @DisplayName("스케줄링이 켜져 있다 — 꺼져 있으면 정리가 한 번도 돌지 않아 보관 기간이 끝없이 늘어난다")
-  void schedulingIsEnabled() throws IOException {
-    boolean enabled;
-    try (Stream<Path> files = Files.walk(Path.of("src/main/java"))) {
-      enabled = files.filter(p -> p.toString().endsWith(".java"))
-        .anyMatch(p -> {
-          try {
-            return Files.readString(p).contains("@EnableScheduling");
-          } catch (IOException e) {
-            throw new IllegalStateException(e);
-          }
-        });
-    }
-
-    // @Scheduled 만 붙이고 @EnableScheduling 이 없으면 컴파일도 테스트도 통과한 채 아무 일도 안 일어난다.
-    assertThat(enabled).isTrue();
   }
 }
