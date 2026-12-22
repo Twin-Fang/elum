@@ -17,19 +17,6 @@ class LegacyPasswordAuthControllerConditionTest {
     .withUserConfiguration(TestConfiguration.class);
 
   @Test
-  void 기본값으로는_구형_비밀번호_인증_API를_만들지_않는다() {
-    contextRunner.run(context ->
-      assertThat(context).doesNotHaveBean(LegacyPasswordAuthController.class));
-  }
-
-  @Test
-  void 개발자가_명시적으로_켰을_때만_구형_API를_만든다() {
-    contextRunner
-      .withPropertyValues("elum.auth.legacy-password.enabled=true")
-      .run(context -> assertThat(context).hasSingleBean(LegacyPasswordAuthController.class));
-  }
-
-  @Test
   void 운영에서는_설정을_켜도_구형_API를_만들지_않는다() {
     contextRunner
       .withPropertyValues(

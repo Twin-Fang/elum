@@ -180,7 +180,7 @@ jobs:
           CONTAINER_LOG_MAX_SIZE: ${{ env.CONTAINER_LOG_MAX_SIZE }}
           CONTAINER_LOG_MAX_FILE: ${{ env.CONTAINER_LOG_MAX_FILE }}
           FIREBASE_KEY_PATH: ${{ env.FIREBASE_KEY_PATH }}
-          INCIDENT_WEBHOOK_URL: ${{ secrets.DISCORD_INCIDENT_WEBHOOK_URL }}
+          CONTROL_TOWER_EVENT_TOKEN: ${{ secrets.CONTROL_TOWER_EVENT_TOKEN }}
           APPLICATION_PROD_YML_BASE64: ${{ env.APPLICATION_PROD_YML_BASE64 }}
           FIREBASE_ADMINSDK_JSON_BASE64: ${{ env.FIREBASE_ADMINSDK_JSON_BASE64 }}
           SERVER_PASSWORD: ${{ secrets.NAS_SERVER_PASSWORD }}
@@ -191,7 +191,7 @@ jobs:
           port: ${{ secrets.NAS_SERVER_PORT }}
           command_timeout: 600s
           timeout: 60s
-          envs: IMAGE,CONTAINER_PREFIX,SERVICE_DOMAIN,CONTAINER_INTERNAL_PORT,TRAEFIK_NETWORK,TRAEFIK_ENTRYPOINT,TRAEFIK_INTERNAL_PORT,APP_NETWORK,MINIO_NETWORK,VOLUME_HOST_PATH,RUNTIME_CONFIG_HOST_PATH,HEALTHCHECK_PATH,HEALTHCHECK_MAX_RETRIES,HEALTHCHECK_RETRY_INTERVAL,IN_FLIGHT_WAIT,CONTAINER_LOG_MAX_SIZE,CONTAINER_LOG_MAX_FILE,FIREBASE_KEY_PATH,INCIDENT_WEBHOOK_URL,APPLICATION_PROD_YML_BASE64,FIREBASE_ADMINSDK_JSON_BASE64,SERVER_PASSWORD
+          envs: IMAGE,CONTAINER_PREFIX,SERVICE_DOMAIN,CONTAINER_INTERNAL_PORT,TRAEFIK_NETWORK,TRAEFIK_ENTRYPOINT,TRAEFIK_INTERNAL_PORT,APP_NETWORK,MINIO_NETWORK,VOLUME_HOST_PATH,RUNTIME_CONFIG_HOST_PATH,HEALTHCHECK_PATH,HEALTHCHECK_MAX_RETRIES,HEALTHCHECK_RETRY_INTERVAL,IN_FLIGHT_WAIT,CONTAINER_LOG_MAX_SIZE,CONTAINER_LOG_MAX_FILE,FIREBASE_KEY_PATH,CONTROL_TOWER_EVENT_TOKEN,APPLICATION_PROD_YML_BASE64,FIREBASE_ADMINSDK_JSON_BASE64,SERVER_PASSWORD
           script: |
             set -e
             export PATH=$PATH:/usr/local/bin
@@ -263,7 +263,7 @@ jobs:
               -e "ELUM_INSTANCE=${NEW}" \
               -e "ELUM_PORT=${CONTAINER_INTERNAL_PORT}" \
               -e "FIREBASE_SERVICEACCOUNTKEYPATH=${FIREBASE_KEY_PATH}" \
-              -e "ELUM_INCIDENT_ALERT_DISCORD_WEBHOOK_URL=${INCIDENT_WEBHOOK_URL}" \
+              -e "ELUM_CONTROL_TOWER_EVENT_TOKEN=${CONTROL_TOWER_EVENT_TOKEN}" \
               -e "ELUM_INCIDENT_ALERT_ADMIN_BASE_URL=https://${SERVICE_DOMAIN}" \
               -e "ELUM_TALK_ADMIN_BASE_URL=https://${SERVICE_DOMAIN}" \
               -e "ELUM_TALK_SHARE_PUBLIC_BASE_URL=https://${SERVICE_DOMAIN}" \
@@ -307,27 +307,26 @@ jobs:
 
             echo "[상태] active=${NEW_NAME} (https://${SERVICE_DOMAIN})"
 
-  # 배포 실패 알림: 웹훅(DISCORD_INCIDENT_WEBHOOK_URL)이 없으면 건너뜀
+  # 배포 실패 알림: 관제소 이벤트 입구 > 디스코드 #에러 (#1630). 토큰(CONTROL_TOWER_EVENT_TOKEN)이 없으면 건너뜀
   notify-deploy-failure:
     needs: [build, deploy]
     if: ${{ failure() }}
     runs-on: ubuntu-latest
     steps:
-      - name: 배포 실패 Discord 알림
+      - name: 배포 실패 알림
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_INCIDENT_WEBHOOK_URL }}
+          CONTROL_TOWER_EVENT_TOKEN: ${{ secrets.CONTROL_TOWER_EVENT_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           BUILD_RESULT: ${{ needs.build.result }}
           DEPLOY_RESULT: ${{ needs.deploy.result }}
         run: |
-          if [ -z "${DISCORD_WEBHOOK_URL}" ]; then
-            echo "DISCORD_INCIDENT_WEBHOOK_URL 미등록 -> 배포 실패 알림 건너뜀"
+          if [ -z "${CONTROL_TOWER_EVENT_TOKEN}" ]; then
+            echo "CONTROL_TOWER_EVENT_TOKEN 미등록 -> 배포 실패 알림 건너뜀"
             exit 0
           fi
-          NOW_KST="$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M:%S')"
-          MESSAGE="$(printf '**[ELUM 장애] 내 NAS 배포 실패**\n시각: %s (KST)\n결과: build=%s, deploy=%s\n실행 기록: %s' \
-            "${NOW_KST}" "${BUILD_RESULT}" "${DEPLOY_RESULT}" "${RUN_URL}")"
-          jq -n --arg content "${MESSAGE}" '{content: $content, allowed_mentions: {parse: []}}' \
+          BODY="$(printf '결과: build=%s, deploy=%s\n실행 기록: %s' "${BUILD_RESULT}" "${DEPLOY_RESULT}" "${RUN_URL}")"
+          jq -n --arg body "${BODY}" '{project: "elum", kind: "error", severity: "critical", title: "[ELUM 장애] 내 NAS 배포 실패", body: $body}' \
             | curl -fsS --max-time 15 -o /dev/null -w '%{http_code}\n' \
-                -H 'Content-Type: application/json' --data @- "${DISCORD_WEBHOOK_URL}" \
-            || echo "::warning::배포 실패 Discord 알림 발송 실패"
+                -H 'Content-Type: application/json' -H "X-Control-Token: ${CONTROL_TOWER_EVENT_TOKEN}" --data @- \
+                https://ai.suhsaechan.kr/api/flask/control/events \
+            || echo "::warning::배포 실패 알림 발송 실패"

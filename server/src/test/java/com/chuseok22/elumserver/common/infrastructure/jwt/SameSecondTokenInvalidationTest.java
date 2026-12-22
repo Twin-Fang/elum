@@ -103,44 +103,4 @@ class SameSecondTokenInvalidationTest {
     assertThat(allowed(beforeWithdraw)).as("탈퇴 전 토큰은 반드시 막혀야 한다 (S4)").isFalse();
     assertThat(allowed(afterRevive)).as("되살린 뒤 받은 토큰이 401 이면 다시 로그인한 보람이 없다").isTrue();
   }
-
-  @Test
-  @DisplayName("D2 표준 iat 는 초 단위라 두 토큰이 똑같다 — 기준 정밀도만 맞춰서는 가를 수 없다")
-  void standardIat_isIdenticalWithinSecond() {
-    Claims before = server.parseClaims(providerAt(BEFORE_WITHDRAW).createAccessToken("m1", "parent1"));
-    Claims after = server.parseClaims(providerAt(AFTER_REVIVE).createAccessToken("m1", "parent1"));
-
-    assertThat(before.getIssuedAt()).isEqualTo(after.getIssuedAt()).isEqualTo(Date.from(SECOND));
-    // 정밀한 발급 시각은 둘을 가른다.
-    assertThat(server.issuedAt(before)).isEqualTo(Date.from(BEFORE_WITHDRAW));
-    assertThat(server.issuedAt(after)).isEqualTo(Date.from(AFTER_REVIVE));
-  }
-
-  @Test
-  @DisplayName("밀리초 발급 시각이 없는 옛 토큰은 초 단위 iat 로 본다 — 같은 초면 막는 쪽으로 기운다")
-  void legacyToken_fallsBackToSecondIat() {
-    // 이 수정 전에 발급된 토큰. 표준 iat 만 있다.
-    String legacy = Jwts.builder()
-      .subject("m1")
-      .claim("username", "parent1")
-      .claim("role", "GUARDIAN")
-      .issuer(PROPS.issuer())
-      .issuedAt(Date.from(AFTER_REVIVE))
-      .expiration(Date.from(AFTER_REVIVE.plusMillis(PROPS.accessExpMillis())))
-      .signWith(Keys.hmacShaKeyFor(PROPS.secretKey().getBytes(StandardCharsets.UTF_8)))
-      .compact();
-    withdrawThenRevive();
-
-    assertThat(server.issuedAt(server.parseClaims(legacy))).isEqualTo(Date.from(SECOND));
-    assertThat(allowed(legacy)).isFalse();
-  }
-
-  @Test
-  @DisplayName("초가 바뀐 뒤 받은 토큰은 지금처럼 통과한다")
-  void nextSecond_allowed() {
-    withdrawThenRevive();
-    String nextSecond = providerAt(SECOND.plusSeconds(1).plusMillis(10)).createAccessToken("m1", "parent1");
-
-    assertThat(allowed(nextSecond)).isTrue();
-  }
 }

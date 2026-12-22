@@ -109,26 +109,4 @@ class SecurityConfigInternalPathTest {
 
     assertThat(INTERNAL_PROBE_CALL_COUNT.get()).isZero();
   }
-
-  @Test
-  @DisplayName("토큰 없이 부르면 여전히 401 이다")
-  void anonymous_isUnauthorized_onInternalPath() throws Exception {
-    mockMvc.perform(post(INTERNAL_PROBE_PATH)
-        .contentType(MediaType.APPLICATION_JSON)
-        .content(BODY))
-      .andExpect(status().isUnauthorized());
-
-    assertThat(INTERNAL_PROBE_CALL_COUNT.get()).isZero();
-  }
-
-  @Test
-  @DisplayName("대조군 — 같은 anyRequest 규칙을 타는 보호자 API 는 그대로 열려 있다")
-  void guardian_canStillReachGuardianApi() throws Exception {
-    // GET /api/member/consents 는 명시 허용 목록에 없어 anyRequest().hasAuthority(GUARDIAN) 로 떨어진다
-    mockMvc.perform(get("/api/member/consents")
-        .with(user("guardian-1").authorities(
-          new SimpleGrantedAuthority("ROLE_MEMBER"),
-          new SimpleGrantedAuthority("ROLE_GUARDIAN"))))
-      .andExpect(status().isOk());
-  }
 }

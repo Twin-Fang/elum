@@ -36,11 +36,16 @@ class ElumSecondaryButton extends StatelessWidget {
     final space = context.space;
     final isEnabled = onTap != null;
     final leading = this.leading;
-    final labelText = Text(
-      label,
-      textAlign: TextAlign.center,
-      style: context.typo.linkLater.copyWith(
-        color: isEnabled ? colors.buttonNeutralText : colors.linkLaterLabel,
+    // 버튼 이름은 한 줄: 넘치면 글자만 줄임
+    final labelText = FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        label,
+        maxLines: 1,
+        textAlign: TextAlign.center,
+        style: context.typo.linkLater.copyWith(
+          color: isEnabled ? colors.buttonNeutralText : colors.linkLaterLabel,
+        ),
       ),
     );
 
