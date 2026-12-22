@@ -119,6 +119,7 @@ Swagger  https://api.elum.suhsaechan.kr/v3/api-docs      ← 배포된 계약(Op
   이슈 번호·과거 경위("예전엔…")는 주석에 쓰지 않는다 — 커밋과 이슈에 있다. 지금 로직에 필요한 것만 남긴다.
 - **계층 import 방향을 지킨다.** `core/`·`shared/`는 `features/`·`app/`을 import하지 않는다(화면을 엮는 `core/router`·`core/dev`만 예외).
   기능은 다른 기능의 `data/`·`presentation/`을 직접 import하지 않고 `application/`·`domain/`을 거친다.
+  같은 기능 안에서도 `presentation/`은 `data/`를 직접 import하지 않는다(#1139, 기존 38건 동결).
   여러 기능을 엮는 provider(예: `dioProvider`)는 `lib/app/`에 둔다. `tool/check_layer_imports.dart`(Flutter CI 규칙 검사)가 막고,
   이미 있는 예외는 `tool/layer_imports_allowed.txt`에 동결돼 있다 — 줄을 지울 수는 있어도 더하지 않는다.
 - **디자인 토큰 하드코딩 금지.** 색·폰트·간격은 반드시 `core/theme/`의 `AppColors` / `AppTypography` / `AppSpacing`을 통해 쓴다.
