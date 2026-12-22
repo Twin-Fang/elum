@@ -17,7 +17,7 @@ import '../../../core/widgets/elum_dialog.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../core/widgets/login_scene.dart';
 import '../application/login_controller.dart';
-import '../data/device_owner_check.dart';
+import '../application/device_owner_check_provider.dart';
 import '../data/auth_repository.dart';
 import '../data/oauth_sdk.dart';
 import '../../../core/router/routes.dart';
