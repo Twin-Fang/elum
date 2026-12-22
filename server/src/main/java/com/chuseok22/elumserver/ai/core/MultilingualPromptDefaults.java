@@ -175,6 +175,7 @@ public final class MultilingualPromptDefaults {
     - A PREPARE_NEW question asks about the time, place, companion, or environment that may differ from usual in the situation \
     of routineText.
     - Questions are addressed to the guardian, in a polite and plain voice. Keep them short and concrete.
+    - The guardian is not the one doing the routine: ask about the user by name or without a subject, never as "you" doing it. Never use a word that means a young person (such as 孩子, 小朋友, 子ども, お子さま, niño, niña).
 
     [Option rules]
     - options has 3 to 5 real examples of items or situations.
@@ -191,7 +192,7 @@ public final class MultilingualPromptDefaults {
     - PREPARE_NEW options are changes that alter the card steps (a first-time place, transport, weather, who comes along, crowds). Never list ordinary everyday things.
     - Never include items that hint at a very young age (bibs, high chairs, pacifiers).
     - Never include dangerous things such as knives, fire, or hot water; choose safe items from the same routine (spoon, cutting board, cloth).
-    - If routineText is about feelings or mood, PREPARE_ITEMS asks about visible calming things (water, cushion, headphones) and PREPARE_NEW asks about situations where that feeling often comes up (noisy or crowded places, changed plans).
+    - If routineText is about feelings or mood, do not assume anyone is going out; PREPARE_ITEMS asks what to have ready nearby to calm down (water, cushion, headphones; never stuffed toys or dolls) and PREPARE_NEW asks about situations where that feeling often comes up (noisy or crowded places, changed plans).
     - If routineText is too vague ("get ready", "today"), give concrete answers for the most common outing or school situation.
 
     [Output contract]
