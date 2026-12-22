@@ -3404,11 +3404,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkLinkTurnOff => 'リンクをオフにする';
 
   @override
-  String get talkLinkConfirmTitle => 'このルーティンをリンクで送りますか?';
+  String get talkLinkConfirmTitle => 'この日課をリンクで送りますか?';
 
   @override
   String get talkLinkConfirmGuide =>
-      'リンクを受け取った人だけが見られます。トークには投稿されません。\n送ったあともルーティン管理でリンクをオフにできます';
+      'リンクを受け取った人だけが見られます。トークには投稿されません。\n送ったあとも日課管理でリンクをオフにできます';
 
   @override
   String get talkLinkResendGuide => '最初に送った内容のまま送ります\n変えるにはリンクをオフにして作り直します';
@@ -3434,7 +3434,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String talkLinkShareMessage(String title, String url) {
-    return '$title\nelumでこのルーティンを取り込んでみてください\n\n$url';
+    return '$title\nelumでこの日課を取り込んでみてください\n\n$url';
   }
 
   @override
@@ -3442,7 +3442,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get talkLinkTurnOffMessage =>
-      'リンクを受け取った人はもう見られません。すでに取り込んだルーティンはそのまま残ります';
+      'リンクを受け取った人はもう見られません。すでに取り込んだ日課はそのまま残ります';
 
   @override
   String get talkLinkTurnOffDone => 'リンクをオフにしました';
@@ -3451,7 +3451,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkLinkTurnOffFailedTitle => 'リンクをオフにできませんでした';
 
   @override
-  String get talkLinkReceivedTitle => '受け取ったルーティン';
+  String get talkLinkReceivedTitle => '受け取った日課';
 
   @override
   String get talkReportDescription => '運営チームが確認し、ルールに合わない場合は非表示にします';
@@ -4169,7 +4169,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
       locale: localeName,
-      other: '達成率$percentパーセント、ルーティン$sent件中$completed件を終えました',
+      other: '達成率$percentパーセント、日課$sent件中$completed件を終えました',
     );
     return '$_temp0';
   }
@@ -4179,14 +4179,14 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       sent,
       locale: localeName,
-      other: '$weekday曜日 ルーティン$sent件中$completed件を終えました',
+      other: '$weekday曜日 日課$sent件中$completed件を終えました',
     );
     return '$_temp0';
   }
 
   @override
   String weeklyReportDayBarEmptySemantics(String weekday) {
-    return '$weekday曜日 送ったルーティンなし';
+    return '$weekday曜日 送った日課なし';
   }
 
   @override
@@ -4202,7 +4202,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$month月$day日の週 ルーティン$count件を終えました',
+      other: '$month月$day日の週 日課$count件を終えました',
     );
     return '$_temp0';
   }

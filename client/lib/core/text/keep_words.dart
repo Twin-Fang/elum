@@ -66,3 +66,33 @@ List<String> keepWordsParts(List<String> parts, {Locale? locale}) {
   }
   return out;
 }
+
+/// 언어에 맞는 줄바꿈 표시: 일본어는 문절, 한국어(한글)는 어절, 그 외 원문
+String shapeForWrap(String text, Locale locale) =>
+    locale.languageCode == 'ja' ? keepPhrases(text) : keepWords(text, locale: locale);
+
+/// 일본어 글을 **문절 단위로** 줄바꿈하게 만든다 (`やりとげま / した` 방지).
+///
+/// 띄어쓰기가 없어 끊어도 되는 곳을 어림잡음: 문장 부호 뒤, 히라가나 > 한자·가타카나·숫자 앞.
+/// 접두사 `お`·`ご` 뒤는 붙임. 긴 글 전체가 아니라 [BalancedText] 를 쓰는 짧은 문장에만 사용
+String keepPhrases(String text) {
+  final buffer = StringBuffer();
+  String? previous;
+  for (final character in text.characters) {
+    if (previous != null && !_isSpace(previous) && !_isSpace(character) && !_canBreakJapanese(previous, character)) {
+      buffer.write(_joiner);
+    }
+    buffer.write(character);
+    previous = character;
+  }
+  return buffer.toString();
+}
+
+final _hiragana = RegExp(r'^[\u3041-\u309F]');
+final _phraseStart = RegExp(r'^[\u4E00-\u9FFF\u30A1-\u30FA0-9A-Za-z「『]');
+
+bool _canBreakJapanese(String previous, String next) {
+  if ('、。！？」』）'.contains(previous)) return true;
+  if (previous == 'お' || previous == 'ご') return false;
+  return _hiragana.hasMatch(previous) && _phraseStart.hasMatch(next);
+}

@@ -14,7 +14,7 @@ import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/faded_scroll_view.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/elum_state_body.dart';
-import '../../../../core/widgets/elum_secondary_button.dart';
+import '../../../../core/widgets/elum_circle_icon_button.dart';
 import '../../../../core/widgets/pro_teaser.dart';
 import '../../../../core/widgets/pro_upsell_button.dart';
 import '../../../../core/widgets/show_failure.dart';
@@ -42,7 +42,7 @@ abstract final class WeeklyReportErrorCode {
   static const share = 'E-WEEKLY-REPORT-SHARE';
 }
 
-/// 주간 리포트 (Pro): 주 고르기 > 정리 글 · 숫자 · 요일별 · 일과별 · 남은 카드 > 저장하기 · 지난 리포트 보기
+/// 주간 리포트 (Pro): 주 고르기 > 정리 글 · 숫자 · 요일별 · 일과별 · 남은 카드 > 저장하기 (지난 리포트는 머리 줄)
 ///
 /// 상태: 불러오는 중 / 보낸 일과 0건(빈 카드) / 실패(에러 코드 + 다시 하기) / 리포트 (끝낸 일과 0건이면 숫자 대신 빈 카드, 저장 없음).
 /// Pro 가 아님: 미리 보기 주(서버가 정함)는 실제 리포트, 그 밖의 주는 판매 중이면 Pro 미리 보기 판 · 아니면 안내만.
@@ -119,7 +119,14 @@ class _WeeklyReportScreenState extends ConsumerState<WeeklyReportScreen> {
               onPressed: canSave && !_isSaving ? () => _save(report) : null,
             )
           : null,
-      belowButton: isViewable ? ElumSecondaryButton(label: l10n.weeklyReportPastReports, onTap: _openPastWeeks) : null,
+      // 지난 리포트는 머리 줄 아이콘으로 (떠 있는 버튼은 저장 하나, 본문을 덜 가림)
+      trailing: isViewable
+          ? ElumCircleIconButton(
+              iconAsset: AppAssets.iconTimePast,
+              semanticLabel: l10n.weeklyReportPastReports,
+              onTap: _openPastWeeks,
+            )
+          : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

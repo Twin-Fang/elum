@@ -4366,7 +4366,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklyReportShareNote =>
-      'Counted from the completion records in the Elumi app';
+      'Counted from the completion records in the Elum app';
 
   @override
   String get weeklyReportRecordSection => 'This week\'s record';

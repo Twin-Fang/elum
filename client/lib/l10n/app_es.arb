@@ -1198,7 +1198,7 @@
   "weeklyReportSharePdf": "PDF",
   "weeklyReportShareFailed": "No se pudo crear la página para enviar",
   "weeklyReportShareTitle": "La semana de {name}",
-  "weeklyReportShareNote": "Calculado a partir de los registros de la app de Elumi",
+  "weeklyReportShareNote": "Calculado a partir de los registros de la app Elum",
   "weeklyReportRecordSection": "Registro de esta semana",
   "weeklyReportDonutSemantics": "{sent, plural, other{Tasa de finalización {percent} por ciento, {completed} de {sent} rutinas completadas}}",
   "weeklyReportDayBarSemantics": "{sent, plural, other{{weekday}: {completed} de {sent} rutinas completadas}}",

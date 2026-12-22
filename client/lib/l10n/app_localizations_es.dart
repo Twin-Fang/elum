@@ -4445,7 +4445,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get weeklyReportShareNote =>
-      'Calculado a partir de los registros de la app de Elumi';
+      'Calculado a partir de los registros de la app Elum';
 
   @override
   String get weeklyReportRecordSection => 'Registro de esta semana';

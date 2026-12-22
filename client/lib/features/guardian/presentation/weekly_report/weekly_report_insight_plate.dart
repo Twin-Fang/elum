@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/balanced_text.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -73,10 +74,10 @@ class WeeklyReportInsightPlate extends StatelessWidget {
               ],
             ),
             SizedBox(height: space.sm.h),
-            Text(line, style: context.typo.creditHistoryRowTitle.copyWith(color: colors.textPrimary, height: 1.4)),
+            BalancedText(line, style: context.typo.creditHistoryRowTitle.copyWith(color: colors.textPrimary, height: 1.4)),
             if (hint != null) ...[
               SizedBox(height: space.xs.h),
-              Text(hint, style: context.typo.creditBody.copyWith(color: colors.textSecondary)),
+              BalancedText(hint, style: context.typo.creditBody.copyWith(color: colors.textSecondary)),
             ],
             if (child != null) ...[SizedBox(height: space.sm.h), child],
           ],

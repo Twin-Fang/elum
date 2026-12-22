@@ -1237,7 +1237,7 @@
   "weeklyReportSharePdf": "PDF",
   "weeklyReportShareFailed": "Couldn't create the page to send",
   "weeklyReportShareTitle": "{name}'s week",
-  "weeklyReportShareNote": "Counted from the completion records in the Elumi app",
+  "weeklyReportShareNote": "Counted from the completion records in the Elum app",
   "weeklyReportRecordSection": "This week's record",
   "weeklyReportInsightHighlightTitle": "What went well",
   "weeklyReportInsightHighlightFirst": "Finished “{routine}” all the way for the first time this week",

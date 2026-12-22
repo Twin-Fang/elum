@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/batchim.dart';
 import '../../../../core/l10n/date_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/text/keep_words.dart';
+import '../../../../core/widgets/balanced_text.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../domain/weekly_report.dart';
 import '../card_export/print_page.dart';
@@ -62,7 +64,8 @@ class WeeklyReportSharePage extends StatelessWidget {
           Text(l10n.weeklyReportShareTitle(elumiName, batchimOf(elumiName)), style: typo.printPageTitle.copyWith(color: primary)),
           const SizedBox(height: _titleToRange),
           Text(
-            l10n.weekRangeOf(report.weekStart, report.weekEnd),
+            // 종이는 나중에 다시 보므로 연도까지
+            '${l10n.yearMonthDay(report.weekStart)} ~ ${l10n.yearMonthDay(report.weekEnd)}',
             style: typo.printCardDescription.copyWith(color: muted),
           ),
           // 루미 정리 글 (있을 때만): 이번 주 이야기를 숫자보다 먼저
@@ -73,7 +76,9 @@ class WeeklyReportSharePage extends StatelessWidget {
           // 제목·날짜와 숫자 칸은 한 덩어리 (남는 높이는 그 아래 묶음 사이로)
           const SizedBox(height: _blockGap),
           // 숫자 4칸: 완료율 · 받은 별 · 보상까지 간 일과 · 연속으로 마친 날
-          Row(
+          IntrinsicHeight(
+            child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _StatBox(label: l10n.weeklyReportCompletionLabel, valueText: l10n.weeklyReportPercent(report.completionPercent)),
               const SizedBox(width: _statGap),
@@ -83,6 +88,7 @@ class WeeklyReportSharePage extends StatelessWidget {
               const SizedBox(width: _statGap),
               _StatBox(label: l10n.weeklyReportStreak, valueText: l10n.weeklyReportDays(report.longestCompletedDayStreak)),
             ],
+          ),
           ),
           const SizedBox(height: _titleToRange),
           Text(
@@ -172,7 +178,7 @@ class _StatBox extends StatelessWidget {
             children: [
               Text(valueText, style: context.typo.printCardTitle.copyWith(color: colors.textPrimary)),
               const SizedBox(height: _valueToLabel),
-              Text(label, style: context.typo.printFooter.copyWith(color: colors.textSecondary)),
+              Text(shapeForWrap(label, context.appLocale), style: context.typo.printFooter.copyWith(color: colors.textSecondary)),
             ],
           ),
         ),
@@ -240,10 +246,9 @@ class _SummaryPanel extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(WeeklyReportSharePage._dayPanelPadding),
-        child: Text(
+        child: BalancedText(
           text,
           maxLines: _maxLines,
-          overflow: TextOverflow.ellipsis,
           style: context.typo.printCardDescription.copyWith(color: colors.textPrimary),
         ),
       ),

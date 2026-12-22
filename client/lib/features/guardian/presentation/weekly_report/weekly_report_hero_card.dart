@@ -7,7 +7,7 @@ import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/batchim.dart';
 import '../../../../core/l10n/date_labels.dart';
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/text/keep_words.dart';
+import '../../../../core/widgets/balanced_text.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_animated_fraction.dart';
@@ -60,17 +60,15 @@ class WeeklyReportHeroCard extends ConsumerWidget {
           Text(l10n.weeklyReportShareTitle(elumiName, batchimOf(elumiName)), style: caption),
           if (headline != null) ...[
             SizedBox(height: _overlineGap.h),
-            Text(
-              keepWords(headline, locale: context.appLocale),
-              semanticsLabel: headline,
+            BalancedText(
+              headline,
               style: typo.cardTitle.copyWith(color: colors.textPrimary, height: 1.4),
             ),
           ],
           if (detail.isNotEmpty) ...[
             SizedBox(height: _bodyGap.h),
-            Text(
-              keepWords(detail, locale: context.appLocale),
-              semanticsLabel: detail,
+            BalancedText(
+              detail,
               style: typo.creditBody.copyWith(color: colors.textSecondary, height: 1.5),
             ),
           ],
