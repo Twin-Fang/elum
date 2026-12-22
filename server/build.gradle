@@ -5,7 +5,7 @@ plugins {
 }
 
 group = 'com.chuseok22'
-version = '2.114.1'
+version = '2.115.0'
 description = 'elum-server'
 
 java {
