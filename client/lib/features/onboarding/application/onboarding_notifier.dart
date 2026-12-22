@@ -38,7 +38,10 @@ class OnboardingNotifier extends Notifier<OnboardingProfile> {
           .map(SupportGoal.fromApiValue)
           .whereType<SupportGoal>()
           .toSet(),
-      cardCharacter: CardCharacter.fromApiValue(storage.character),
+      // 온보딩 중이면 첫 친구를 골라 둠 (나중에 바꿀 수 있어 `다음`을 막지 않음)
+      cardCharacter:
+          CardCharacter.fromApiValue(storage.character) ??
+          (storage.isOnboardingCompleted ? null : CardCharacter.values.first),
       // 로컬 값이 없을 때 — 온보딩 중이면 새 이룸이라 기본 그림, 온보딩을 마친
       // 기존 설치 앱이면 서버 기본값과 같은 만화다.
       imageStyle: storage.imageStyle == null && !storage.isOnboardingCompleted

@@ -480,36 +480,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingImageStyleDescription => 'You can change this later';
 
   @override
-  String onboardingImageStyleCreditIntroWeek(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'You get $count credits every week. Use them to make routines and pictures',
-      one:
-          'You get $count credit every week. Use it to make routines and pictures',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onboardingImageStyleCreditIntroMonth(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'You get $count credits every month. Use them to make routines and pictures',
-      one:
-          'You get $count credit every month. Use it to make routines and pictures',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get onboardingImageStyleCreditIntro =>
-      'Credits are used to make routines and pictures';
-
-  @override
   String get onboardingNameTitle => 'What should we\ncall Elumi?';
 
   @override

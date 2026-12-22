@@ -872,24 +872,6 @@ abstract class AppLocalizations {
   /// **'나중에 바꿀 수 있어요'**
   String get onboardingImageStyleDescription;
 
-  /// 그림 방식 화면 크레딧 띠 아래 첫 설명 (주 단위). count 는 서버 지급량
-  ///
-  /// In ko, this message translates to:
-  /// **'{count, plural, other{크레딧은 매주 {count}개 받아요. 일과와 그림을 만들 때 써요}}'**
-  String onboardingImageStyleCreditIntroWeek(int count);
-
-  /// 그림 방식 화면 크레딧 띠 아래 첫 설명 (달 단위). count 는 서버 지급량
-  ///
-  /// In ko, this message translates to:
-  /// **'{count, plural, other{크레딧은 매달 {count}개 받아요. 일과와 그림을 만들 때 써요}}'**
-  String onboardingImageStyleCreditIntroMonth(int count);
-
-  /// 그림 방식 화면 크레딧 띠 아래 첫 설명 (지급량을 모를 때)
-  ///
-  /// In ko, this message translates to:
-  /// **'크레딧은 일과와 그림을 만들 때 써요'**
-  String get onboardingImageStyleCreditIntro;
-
   /// 이름 입력 화면 제목
   ///
   /// In ko, this message translates to:

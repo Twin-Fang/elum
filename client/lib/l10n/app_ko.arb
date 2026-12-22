@@ -413,14 +413,8 @@
   "onboardingImageStyleDescription": "나중에 바꿀 수 있어요",
   "@onboardingImageStyleDescription": { "description": "카드 그림 방식 화면 설명" },
 
-  "onboardingImageStyleCreditIntroWeek": "{count, plural, other{크레딧은 매주 {count}개 받아요. 일과와 그림을 만들 때 써요}}",
-  "@onboardingImageStyleCreditIntroWeek": {"description": "그림 방식 화면 크레딧 띠 아래 첫 설명 (주 단위). count 는 서버 지급량", "placeholders": {"count": {"type": "int"}}},
 
-  "onboardingImageStyleCreditIntroMonth": "{count, plural, other{크레딧은 매달 {count}개 받아요. 일과와 그림을 만들 때 써요}}",
-  "@onboardingImageStyleCreditIntroMonth": {"description": "그림 방식 화면 크레딧 띠 아래 첫 설명 (달 단위). count 는 서버 지급량", "placeholders": {"count": {"type": "int"}}},
 
-  "onboardingImageStyleCreditIntro": "크레딧은 일과와 그림을 만들 때 써요",
-  "@onboardingImageStyleCreditIntro": {"description": "그림 방식 화면 크레딧 띠 아래 첫 설명 (지급량을 모를 때)"},
 
   "onboardingNameTitle": "이룸이를 어떻게\n불러드릴까요?",
   "@onboardingNameTitle": { "description": "이름 입력 화면 제목" },

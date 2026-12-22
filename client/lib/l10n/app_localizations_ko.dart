@@ -462,29 +462,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingImageStyleDescription => '나중에 바꿀 수 있어요';
 
   @override
-  String onboardingImageStyleCreditIntroWeek(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '크레딧은 매주 $count개 받아요. 일과와 그림을 만들 때 써요',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onboardingImageStyleCreditIntroMonth(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '크레딧은 매달 $count개 받아요. 일과와 그림을 만들 때 써요',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get onboardingImageStyleCreditIntro => '크레딧은 일과와 그림을 만들 때 써요';
-
-  @override
   String get onboardingNameTitle => '이룸이를 어떻게\n불러드릴까요?';
 
   @override

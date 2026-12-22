@@ -458,29 +458,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingImageStyleDescription => '以后可以修改';
 
   @override
-  String onboardingImageStyleCreditIntroWeek(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每周获得$count个积分。制作日常和图片时使用',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String onboardingImageStyleCreditIntroMonth(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每月获得$count个积分。制作日常和图片时使用',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get onboardingImageStyleCreditIntro => '积分在制作日常和图片时使用';
-
-  @override
   String get onboardingNameTitle => '要怎么称呼\nElumi呢？';
 
   @override
