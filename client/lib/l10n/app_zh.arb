@@ -87,7 +87,7 @@
   "consentSaveFailed": "没能保存同意内容。请再试一次",
   "consentDescriptionReady": "点一下项目就能查看详细内容",
   "consentDescriptionNeeded": "使用服务需要同意条款",
-  "consentAllAgree": "同意全部服务条款",
+  "consentAllAgree": "全部同意（含可选项）",
   "consentRequiredTag": "必选",
   "consentOptionalTag": "可选",
   "consentDocumentMeta": "{label} · 版本 {version}",
@@ -1643,7 +1643,7 @@
   "guideTipOpenFailed": "无法打开指南",
   "guideTipReadAction": "去看看",
   "guardianSettingsGuides": "看护者指南",
-  "guardianHomeElumiTodayProgress": "Elumi 今天 {done}/{total}",
+  "guardianHome{name}TodayProgress": "Elumi 今天 {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "今天完成了{total}个日程中的{done}个。点击去Elumi模式",
   "guardianHomeDetailNoRoutine": "发送日程后，即可在这里查看卡片",
   "routineSentViewOnElumiScreen": "在Elumi画面查看",
@@ -1704,5 +1704,7 @@
   "modeSwitchToElumiSettings": "只有监护人可以更改设置",
   "modeSwitchNoPinTitle": "还没有密码",
   "modeSwitchNoPinMessage": "用监护人账号重新登录后\n即可设置",
-  "pinChangeJoinDescription": "这是锁定监护人画面的数字"
+  "pinChangeJoinDescription": "这是锁定监护人画面的数字",
+  "feedbackViewLog": "查看发送内容",
+  "feedbackLogTitle": "一起发送的记录"
 }

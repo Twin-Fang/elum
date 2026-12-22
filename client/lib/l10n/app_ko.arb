@@ -287,7 +287,7 @@
   "consentDescriptionNeeded": "서비스 사용을 위해 약관 동의가 필요해요",
   "@consentDescriptionNeeded": { "description": "필수 항목이 남았을 때의 부제(다음 버튼이 꺼진 이유)" },
 
-  "consentAllAgree": "서비스 이용약관 전체 동의",
+  "consentAllAgree": "선택 항목 포함 전체 동의",
   "@consentAllAgree": { "description": "전체 동의 버튼" },
 
   "consentRequiredTag": "필수",
@@ -4124,8 +4124,8 @@
   "@routineSchedulePickClear": {"description": "카드 확인 예약 도구로 연 반복 시트의 보조 버튼: 앞서 고른 반복을 빼고 닫음 (이미 고른 값이 있을 때만)"},
   "guardianSettingsGuides": "보호자 가이드",
   "@guardianSettingsGuides": {"description": "설정 약관 및 정보 묶음의 가이드 목록 줄 · 가이드 목록 화면 제목 (#1455)"},
-  "guardianHomeElumiTodayProgress": "이룸이 오늘 {done}/{total}",
-  "@guardianHomeElumiTodayProgress": {"description": "보호자 홈 상단 알약: 다 끝낸 일과 수 / 오늘 일과 수 (#1455)", "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "guardianHomeElumiTodayProgress": "{name} 오늘 {done}/{total}",
+  "@guardianHomeElumiTodayProgress": {"description": "보호자 홈 상단 알약: 다 끝낸 일과 수 / 오늘 일과 수 (#1455)", "placeholders": {"name": {"type": "String"}, "done": {"type": "int"}, "total": {"type": "int"}}},
   "guardianHomeElumiTodayProgressSemantics": "이룸이가 오늘 일과 {total}개 중 {done}개를 마쳤어요. 누르면 지금 할 일과를 자세히 봐요",
   "@guardianHomeElumiTodayProgressSemantics": {"description": "홈 상단 진행 알약 낭독 글", "placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "guardianHomeDetailNoRoutine": "일과를 보내면 여기에서 카드를 볼 수 있어요",
@@ -4227,5 +4227,9 @@
   "modeSwitchNoPinMessage": "보호자 계정으로 다시 로그인하면\n만들 수 있어요",
   "@modeSwitchNoPinMessage": {"description": "위 팝업 설명"},
   "pinChangeJoinDescription": "보호자 화면을 잠그는 번호예요",
-  "@pinChangeJoinDescription": {"description": "초대 합류 직후 비밀암호 만들기 화면의 설명 한 줄"}
+  "@pinChangeJoinDescription": {"description": "초대 합류 직후 비밀암호 만들기 화면의 설명 한 줄"},
+  "feedbackViewLog": "보내는 내용 보기",
+  "feedbackLogTitle": "함께 보내는 기록",
+  "@feedbackViewLog": {"description": "의견 보내기: 함께 가는 기록을 여는 글자 버튼"},
+  "@feedbackLogTitle": {"description": "기록 보기 시트 제목"}
 }

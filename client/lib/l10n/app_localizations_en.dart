@@ -317,7 +317,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You need to agree to the terms to use the service';
 
   @override
-  String get consentAllAgree => 'Agree to all terms';
+  String get consentAllAgree => 'Agree to all, including optional';
 
   @override
   String get consentRequiredTag => 'Required';
@@ -6130,8 +6130,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianSettingsGuides => 'Caregiver guides';
 
   @override
-  String guardianHomeElumiTodayProgress(int done, int total) {
-    return 'Elumi today $done/$total';
+  String guardianHomeElumiTodayProgress(String name, int done, int total) {
+    return '$name 오늘 $done/$total';
   }
 
   @override
@@ -6300,4 +6300,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pinChangeJoinDescription =>
       'This number locks the guardian screen';
+
+  @override
+  String get feedbackViewLog => 'See what is sent';
+
+  @override
+  String get feedbackLogTitle => 'Log sent with your feedback';
 }

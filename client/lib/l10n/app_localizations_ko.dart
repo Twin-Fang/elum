@@ -305,7 +305,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get consentDescriptionNeeded => '서비스 사용을 위해 약관 동의가 필요해요';
 
   @override
-  String get consentAllAgree => '서비스 이용약관 전체 동의';
+  String get consentAllAgree => '선택 항목 포함 전체 동의';
 
   @override
   String get consentRequiredTag => '필수';
@@ -5842,8 +5842,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianSettingsGuides => '보호자 가이드';
 
   @override
-  String guardianHomeElumiTodayProgress(int done, int total) {
-    return '이룸이 오늘 $done/$total';
+  String guardianHomeElumiTodayProgress(String name, int done, int total) {
+    return '$name 오늘 $done/$total';
   }
 
   @override
@@ -6001,4 +6001,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pinChangeJoinDescription => '보호자 화면을 잠그는 번호예요';
+
+  @override
+  String get feedbackViewLog => '보내는 내용 보기';
+
+  @override
+  String get feedbackLogTitle => '함께 보내는 기록';
 }

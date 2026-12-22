@@ -25,13 +25,14 @@ abstract final class MyPlanCardLayout {
 class MyPlanHeader extends StatelessWidget {
   const MyPlanHeader({
     super.key,
-    required this.chip,
+    this.chip,
     required this.title,
     required this.subline,
     required this.mascot,
   });
 
-  final Widget chip;
+  /// null 이면 제목부터 (제목이 요금제를 이미 말하는 Free)
+  final Widget? chip;
   final Widget title;
   final Widget? subline;
   final Widget mascot;
@@ -47,8 +48,7 @@ class MyPlanHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              chip,
-              SizedBox(height: MyPlanCardLayout.chipToTitle.h),
+              if (chip != null) ...[chip!, SizedBox(height: MyPlanCardLayout.chipToTitle.h)],
               title,
               if (subline != null) ...[
                 SizedBox(height: MyPlanCardLayout.titleToSubline.h),

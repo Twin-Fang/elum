@@ -305,7 +305,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get consentDescriptionNeeded => 'サービスを使うには規約への同意が必要です';
 
   @override
-  String get consentAllAgree => 'サービス利用規約にすべて同意';
+  String get consentAllAgree => '任意項目を含めてすべて同意';
 
   @override
   String get consentRequiredTag => '必須';
@@ -5821,8 +5821,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianSettingsGuides => '保護者ガイド';
 
   @override
-  String guardianHomeElumiTodayProgress(int done, int total) {
-    return 'Elumi 今日 $done/$total';
+  String guardianHomeElumiTodayProgress(String name, int done, int total) {
+    return '$name 오늘 $done/$total';
   }
 
   @override
@@ -5980,4 +5980,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pinChangeJoinDescription => '保護者の画面をロックする番号です';
+
+  @override
+  String get feedbackViewLog => '送る内容を見る';
+
+  @override
+  String get feedbackLogTitle => '一緒に送る記録';
 }

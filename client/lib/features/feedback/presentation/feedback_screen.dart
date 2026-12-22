@@ -14,6 +14,8 @@ import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../application/feedback_sender.dart';
+import 'feedback_log_sheet.dart';
+import '../../../core/widgets/elum_secondary_button.dart';
 import '../data/feedback_repository.dart';
 import '../../../core/theme/theme_context_ext.dart';
 
@@ -132,6 +134,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                 controller: _controller,
                 focusNode: _messageFocusNode,
                 hintText: l10n.feedbackHint,
+                textStyle: context.typo.body,
                 maxLength: FeedbackSender.maxMessageLength,
                 enabled: !_sending,
                 onChanged: (_) => setState(() {}),
@@ -142,12 +145,21 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
                 padding: EdgeInsets.symmetric(horizontal: context.space.cardInset.w),
                 child: ElumCheckRow(
                   label: l10n.feedbackIncludeLog,
+                  labelStyle: context.typo.body,
                   checked: _includeLog,
                   onChanged: _sending
                       ? null
                       : (v) => setState(() => _includeLog = v),
                 ),
               ),
+              if (_includeLog)
+                Center(
+                  child: ElumSecondaryButton(
+                    label: l10n.feedbackViewLog,
+                    onTap: _sending ? null : () => showFeedbackLogSheet(context, ref),
+                    isCompact: true,
+                  ),
+                ),
             ],
           ),
         ),

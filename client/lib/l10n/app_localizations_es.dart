@@ -319,7 +319,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Para usar el servicio tienes que aceptar los términos';
 
   @override
-  String get consentAllAgree => 'Aceptar todos los términos';
+  String get consentAllAgree => 'Aceptar todo, incluido lo opcional';
 
   @override
   String get consentRequiredTag => 'Obligatorio';
@@ -6246,8 +6246,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guardianSettingsGuides => 'Guías para cuidadores';
 
   @override
-  String guardianHomeElumiTodayProgress(int done, int total) {
-    return 'Elumi hoy $done/$total';
+  String guardianHomeElumiTodayProgress(String name, int done, int total) {
+    return '$name 오늘 $done/$total';
   }
 
   @override
@@ -6418,4 +6418,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pinChangeJoinDescription =>
       'Este número bloquea la pantalla de la persona cuidadora';
+
+  @override
+  String get feedbackViewLog => 'Ver lo que se envía';
+
+  @override
+  String get feedbackLogTitle => 'Registro que se envía';
 }

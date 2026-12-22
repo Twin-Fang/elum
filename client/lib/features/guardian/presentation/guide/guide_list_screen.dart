@@ -30,6 +30,7 @@ class GuideListScreen extends StatelessWidget {
               SettingsTile(
                 isInCard: true,
                 label: GuideTipSlot.titleOf(tip, l10n),
+                leadingIllustrationAsset: GuideTipSlot.illustrationAssetOf(tip),
                 onTap: () => context.push(Routes.guardianGuideArticleOf(tip.slug)),
               ),
           ],

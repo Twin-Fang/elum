@@ -87,7 +87,7 @@
   "consentSaveFailed": "No se pudo guardar tu aceptación. Inténtalo de nuevo.",
   "consentDescriptionReady": "Toca un punto para ver los detalles",
   "consentDescriptionNeeded": "Para usar el servicio tienes que aceptar los términos",
-  "consentAllAgree": "Aceptar todos los términos",
+  "consentAllAgree": "Aceptar todo, incluido lo opcional",
   "consentRequiredTag": "Obligatorio",
   "consentOptionalTag": "Opcional",
   "consentDocumentMeta": "{label} · Versión {version}",
@@ -1643,7 +1643,7 @@
   "guideTipOpenFailed": "No se pudo abrir la guía",
   "guideTipReadAction": "Leer",
   "guardianSettingsGuides": "Guías para cuidadores",
-  "guardianHomeElumiTodayProgress": "Elumi hoy {done}/{total}",
+  "guardianHome{name}TodayProgress": "Elumi hoy {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "Elumi terminó {done} de {total} rutinas hoy. Toca para ir al modo Elumi",
   "guardianHomeDetailNoRoutine": "Envía una rutina para ver aquí sus tarjetas",
   "routineSentViewOnElumiScreen": "Ver en la pantalla de Elumi",
@@ -1704,5 +1704,7 @@
   "modeSwitchToElumiSettings": "Solo la persona cuidadora puede cambiar los ajustes",
   "modeSwitchNoPinTitle": "Aún no hay código",
   "modeSwitchNoPinMessage": "Vuelve a iniciar sesión con la cuenta cuidadora\npara crearlo",
-  "pinChangeJoinDescription": "Este número bloquea la pantalla de la persona cuidadora"
+  "pinChangeJoinDescription": "Este número bloquea la pantalla de la persona cuidadora",
+  "feedbackViewLog": "Ver lo que se envía",
+  "feedbackLogTitle": "Registro que se envía"
 }

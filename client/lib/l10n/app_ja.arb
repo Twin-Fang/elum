@@ -87,7 +87,7 @@
   "consentSaveFailed": "同意を保存できませんでした。もう一度お試しください",
   "consentDescriptionReady": "項目をタップすると詳しい内容を見られます",
   "consentDescriptionNeeded": "サービスを使うには規約への同意が必要です",
-  "consentAllAgree": "サービス利用規約にすべて同意",
+  "consentAllAgree": "任意項目を含めてすべて同意",
   "consentRequiredTag": "必須",
   "consentOptionalTag": "任意",
   "consentDocumentMeta": "{label} · バージョン {version}",
@@ -1643,7 +1643,7 @@
   "guideTipOpenFailed": "ガイドを開けませんでした",
   "guideTipReadAction": "読んでみる",
   "guardianSettingsGuides": "保護者ガイド",
-  "guardianHomeElumiTodayProgress": "Elumi 今日 {done}/{total}",
+  "guardianHome{name}TodayProgress": "Elumi 今日 {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "今日の日課{total}件のうち{done}件を終えました。タップでElumi画面へ",
   "guardianHomeDetailNoRoutine": "日課を送るとここでカードを見られます",
   "routineSentViewOnElumiScreen": "Elumi画面で見る",
@@ -1704,5 +1704,7 @@
   "modeSwitchToElumiSettings": "設定は保護者だけが変更できます",
   "modeSwitchNoPinTitle": "暗証番号がまだありません",
   "modeSwitchNoPinMessage": "保護者のアカウントでもう一度ログインすると\n作れます",
-  "pinChangeJoinDescription": "保護者の画面をロックする番号です"
+  "pinChangeJoinDescription": "保護者の画面をロックする番号です",
+  "feedbackViewLog": "送る内容を見る",
+  "feedbackLogTitle": "一緒に送る記録"
 }

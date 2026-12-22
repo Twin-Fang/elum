@@ -635,7 +635,7 @@ abstract class AppLocalizations {
   /// 전체 동의 버튼
   ///
   /// In ko, this message translates to:
-  /// **'서비스 이용약관 전체 동의'**
+  /// **'선택 항목 포함 전체 동의'**
   String get consentAllAgree;
 
   /// 약관 행의 필수 표시. 약관 문서 화면의 머리 줄에도 쓴다
@@ -10040,8 +10040,8 @@ abstract class AppLocalizations {
   /// 보호자 홈 상단 알약: 다 끝낸 일과 수 / 오늘 일과 수 (#1455)
   ///
   /// In ko, this message translates to:
-  /// **'이룸이 오늘 {done}/{total}'**
-  String guardianHomeElumiTodayProgress(int done, int total);
+  /// **'{name} 오늘 {done}/{total}'**
+  String guardianHomeElumiTodayProgress(String name, int done, int total);
 
   /// 홈 상단 진행 알약 낭독 글
   ///
@@ -10330,6 +10330,18 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'보호자 화면을 잠그는 번호예요'**
   String get pinChangeJoinDescription;
+
+  /// 의견 보내기: 함께 가는 기록을 여는 글자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'보내는 내용 보기'**
+  String get feedbackViewLog;
+
+  /// 기록 보기 시트 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'함께 보내는 기록'**
+  String get feedbackLogTitle;
 }
 
 class _AppLocalizationsDelegate

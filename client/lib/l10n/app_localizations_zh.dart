@@ -302,7 +302,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get consentDescriptionNeeded => '使用服务需要同意条款';
 
   @override
-  String get consentAllAgree => '同意全部服务条款';
+  String get consentAllAgree => '全部同意（含可选项）';
 
   @override
   String get consentRequiredTag => '必选';
@@ -5796,8 +5796,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianSettingsGuides => '看护者指南';
 
   @override
-  String guardianHomeElumiTodayProgress(int done, int total) {
-    return 'Elumi 今天 $done/$total';
+  String guardianHomeElumiTodayProgress(String name, int done, int total) {
+    return '$name 오늘 $done/$total';
   }
 
   @override
@@ -5955,4 +5955,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pinChangeJoinDescription => '这是锁定监护人画面的数字';
+
+  @override
+  String get feedbackViewLog => '查看发送内容';
+
+  @override
+  String get feedbackLogTitle => '一起发送的记录';
 }

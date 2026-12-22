@@ -7,6 +7,7 @@ import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
+import '../../application/guardian_child_identity.dart';
 import '../../application/home_routines.dart';
 
 /// 진행 칩을 누른 횟수: 오늘 일과 칸이 듣고 지금 할 차례인 일과 상세를 엶 (이룸이 화면으로 바꾸지 않음, 돌아올 때 비밀암호가 필요해서)
@@ -21,7 +22,7 @@ class ElumiTodayProgressTapCountNotifier extends Notifier<int> {
   void recordTap() => state++;
 }
 
-/// 보호자 홈 `오늘 일과` 제목 오른쪽 이룸이 진행 칩: 체크 + `이룸이 오늘 2/5` > 누르면 지금 할 차례인 일과 상세 (#1455)
+/// 보호자 홈 `오늘 일과` 제목 오른쪽 이룸이 진행 칩: 체크 + `{이름} 오늘 2/5` > 누르면 지금 할 차례인 일과 상세 (#1455)
 /// 오늘 일과가 없으면 자리 없음. 큰 글자에서는 줄어들어 한 줄 유지
 class ElumiTodayProgressPill extends ConsumerWidget {
   const ElumiTodayProgressPill({super.key});
@@ -69,6 +70,7 @@ class ElumiTodayProgressPill extends ConsumerWidget {
               SizedBox(width: _iconToText.w),
               Text(
                 l10n.guardianHomeElumiTodayProgress(
+                  ref.watch(guardianChildIdentityProvider).name,
                   todayProgress.finishedRoutineCount,
                   todayProgress.totalRoutineCount,
                 ),

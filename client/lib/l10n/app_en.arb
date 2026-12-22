@@ -86,7 +86,7 @@
   "consentSaveFailed": "Couldn't save your agreement. Try again.",
   "consentDescriptionReady": "Tap an item to read the details",
   "consentDescriptionNeeded": "You need to agree to the terms to use the service",
-  "consentAllAgree": "Agree to all terms",
+  "consentAllAgree": "Agree to all, including optional",
   "consentRequiredTag": "Required",
   "consentOptionalTag": "Optional",
   "consentDocumentMeta": "{label} · Version {version}",
@@ -1662,7 +1662,7 @@
   "routineSchedulePickDone": "Set schedule",
   "routineSchedulePickClear": "Don't schedule",
   "guardianSettingsGuides": "Caregiver guides",
-  "guardianHomeElumiTodayProgress": "Elumi today {done}/{total}",
+  "guardianHome{name}TodayProgress": "Elumi today {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "Elumi finished {done} of {total} routines today. Tap to go to Elumi mode",
   "guardianHomeDetailNoRoutine": "Send a routine to see its cards here",
   "cardReviewSaveWithSchedule": "Sends every {summary} once saved",
@@ -1713,5 +1713,7 @@
   "modeSwitchToElumiSettings": "Only a guardian can change settings",
   "modeSwitchNoPinTitle": "No passcode yet",
   "modeSwitchNoPinMessage": "Sign in again with the guardian account\nto create one",
-  "pinChangeJoinDescription": "This number locks the guardian screen"
+  "pinChangeJoinDescription": "This number locks the guardian screen",
+  "feedbackViewLog": "See what is sent",
+  "feedbackLogTitle": "Log sent with your feedback"
 }
