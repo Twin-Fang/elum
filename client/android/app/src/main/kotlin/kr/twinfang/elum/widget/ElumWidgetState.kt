@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import java.util.TimeZone
 import kr.twinfang.elum.R
 import kr.twinfang.elum.lockscreen.LockScreenElumiCard
 import kr.twinfang.elum.lockscreen.LockScreenRoutineRow
@@ -130,6 +131,8 @@ class ElumWidgetState private constructor(
         private const val MORNING_END_HOUR = 12
         // Dart LockScreenSnapshot.dateKeyOf 와 같은 모양
         private const val DATE_KEY_PATTERN = "yyyy-MM-dd"
+        // 서비스 날짜 시간대 (Dart service_date.dart 와 같은 기준)
+        private const val SERVICE_TIME_ZONE = "Asia/Seoul"
         // 체크 칭찬 보이는 시간 (10분)
         private const val CHECK_PRAISE_DURATION_MILLIS = 10 * 60 * 1000L
 
@@ -162,6 +165,8 @@ class ElumWidgetState private constructor(
         }
 
         private fun dateKeyOf(now: Calendar): String =
-            SimpleDateFormat(DATE_KEY_PATTERN, Locale.US).format(now.time)
+            SimpleDateFormat(DATE_KEY_PATTERN, Locale.US)
+                .apply { timeZone = TimeZone.getTimeZone(SERVICE_TIME_ZONE) }
+                .format(now.time)
     }
 }

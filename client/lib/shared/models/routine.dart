@@ -4,6 +4,7 @@ import '../../core/l10n/batchim.dart';
 import '../../core/l10n/content_locale.dart';
 import '../../core/l10n/current_l10n.dart';
 import '../../core/l10n/date_labels.dart';
+import '../../core/time/service_date.dart';
 import 'action_card.dart';
 import 'credit_usage.dart';
 import 'reward_preset.dart';
@@ -147,7 +148,7 @@ abstract class Routine with _$Routine {
   /// isConfirmed만 걸면 다 끝낸 일과가 목록에서 사라진다.
   bool get isVisibleToChild => isConfirmed || status == 'COMPLETED';
 
-  /// [now] 날짜의 오늘 일과로 보여도 되는가.
+  /// [now] 시점의 오늘 일과로 보여도 되는가. 날짜는 기기가 아니라 서비스 날짜([serviceDateOf]) 기준 (#1741)
   ///
   /// 서버 `/today` 와 같은 규칙이다 — 승인 전(`PENDING_REVIEW`)은 빼고,
   /// `scheduledAt` 이 오늘이어야 한다. 앱이 받아 둔 값(메모리·오프라인 캐시·폴백)은
@@ -157,7 +158,9 @@ abstract class Routine with _$Routine {
     if (status == 'PENDING_REVIEW') return false;
     final at = scheduledAt;
     if (at == null) return true;
-    return at.year == now.year && at.month == now.month && at.day == now.day;
+    // scheduledAt 은 서버 달력의 시각 그대로, now 만 서비스 날짜로 바꿔 비교
+    final today = serviceDateOf(now);
+    return at.year == today.year && at.month == today.month && at.day == today.day;
   }
 
   /// 홈·아이 목록에 보여줄 제목.
