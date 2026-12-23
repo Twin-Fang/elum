@@ -2,10 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-import '../../../ads/application/tracking_prompt_gate.dart';
 import '../../application/guardian_wait_timing.dart';
 
-/// 코치마크를 띄워도 되는 때 판단: 화면 맨 앞, 전환 끝, 추적 허용 팝업 끝 > [onCoachMarkStartReady]
+/// 코치마크를 띄워도 되는 때 판단: 화면 맨 앞, 전환 끝 > [onCoachMarkStartReady]
 ///
 /// 가려져 있으면(공지 팝업·시트) 0.5초마다 최대 30초 다시 본다. 팝업이 닫혀도 화면이 다시
 /// 그려지지 않아서, 기다렸다 묻지 않으면 그 실행에서 영영 시작하지 못한다.
@@ -14,10 +13,6 @@ mixin CoachMarkStartGate<T extends StatefulWidget> on State<T> {
   int _coachRetryCount = 0;
   Timer? _coachSettle;
   bool _isWaitingRoute = false;
-
-  /// 추적 허용 팝업이 끝났는가. 팝업과 겹치면 막이 팝업에 가려진다
-  bool _isTrackingPromptDone = false;
-  bool _isWaitingTrackingPrompt = false;
 
   /// 맨 앞이 된 뒤 이만큼 그대로여야 시작한다. null 이면 바로 시작
   Duration? get coachMarkSettleDuration => null;
@@ -48,17 +43,6 @@ mixin CoachMarkStartGate<T extends StatefulWidget> on State<T> {
       }
 
       animation.addStatusListener(onStatus);
-      return;
-    }
-    if (!_isTrackingPromptDone) {
-      if (_isWaitingTrackingPrompt) return;
-      _isWaitingTrackingPrompt = true;
-      waitForTrackingPrompt().whenComplete(() {
-        _isTrackingPromptDone = true;
-        _isWaitingTrackingPrompt = false;
-        // 기다리는 사이 화면이 바뀌었을 수 있어 처음부터 다시 따진다
-        checkCoachMarkStart();
-      });
       return;
     }
     final settle = coachMarkSettleDuration;

@@ -152,9 +152,6 @@
 	<!-- AdMob 앱 ID. 값은 ios/Flutter/Secrets.xcconfig가 채운다(비면 Google 테스트 앱 ID). -->
 	<key>GADApplicationIdentifier</key>
 	<string>$(ELUM_ADMOB_APP_ID)</string>
-	<!-- 추적 허용 팝업에 뜨는 안내. 이룸이 정보는 쓰지 않는다는 점을 함께 알린다. -->
-	<key>NSUserTrackingUsageDescription</key>
-	<string>This is used to show ads that fit the guardian screen. Elumi's information is not used.</string>
 	<!-- Google 권장 SKAdNetwork 식별자. 광고 성과 측정에 쓰여 단가에 영향을 준다. -->
 	<key>SKAdNetworkItems</key>
 	<array>

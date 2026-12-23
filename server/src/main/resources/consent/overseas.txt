@@ -3,6 +3,7 @@
 전달받는 자   Google LLC (policies.google.com/privacy)
              OpenAI, L.L.C. (openai.com/policies/privacy-policy)
              Features & Labels Inc. (fal.ai/legal/privacy-policy)
+             Anthropic, PBC (anthropic.com/legal/privacy)
 이전되는 국가  미국
 이전 일시     카드를 만들 때마다 (네트워크를 통해 전송)
 이전 방법     HTTPS 암호화 전송
@@ -32,9 +33,8 @@
 - 이전받는 자   Google LLC (policies.google.com/privacy)
 - 이전되는 국가  미국
 - 이전 일시·방법  보호자 화면에서 광고를 불러올 때마다 HTTPS로 전송됩니다
-- 이전 항목     광고 식별자, IP 주소(대략적인 위치), 기기·앱 정보, 광고 이용 정보,
+- 이전 항목     IP 주소(대략적인 위치), 기기·앱 정보, 광고 이용 정보,
                비정상 종료·성능 진단 정보
 - 이전 목적     광고 게재, 광고 성과 측정, 부정 이용 방지
 - 보유 기간     Google의 정책에 따릅니다
-광고 식별자는 위에 적은 방법으로 거부하거나 재설정할 수 있으며, 거부해도 서비스
-이용에는 영향이 없습니다.
+광고에는 광고 식별자를 사용하지 않으며, 광고는 맞춤 광고가 아닙니다.

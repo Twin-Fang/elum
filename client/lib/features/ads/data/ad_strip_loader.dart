@@ -9,7 +9,6 @@ import '../../../core/config/ad_ids.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/logger/app_logger.dart';
 import 'ad_banner_loader.dart' show LoadedBanner;
-import 'ad_consent.dart';
 import 'ad_sdk.dart';
 
 /// 하단 띠 색 (ARGB 정수). 앱 색 토큰이 로드 때 네이티브 팩토리로 넘어간다.
@@ -110,15 +109,13 @@ class GoogleAdStripLoader implements AdStripLoader {
       if (unitId == null) return null;
 
       await AdSdk.ensureInitialized();
-      final nonPersonalized = await AdConsent.useNonPersonalized();
 
       final done = Completer<NativeAd?>();
       ad = NativeAd(
         adUnitId: unitId,
         factoryId: factoryId,
         customOptions: customOptionsOf(colors),
-        // 요청에 넘기는 것은 비개인화 여부뿐이다. 이룸이·보호자 정보는 넘기지 않는다.
-        request: AdRequest(nonPersonalizedAds: nonPersonalized),
+        request: AdSdk.request,
         listener: NativeAdListener(
           onAdLoaded: (a) {
             if (!done.isCompleted) done.complete(a as NativeAd);

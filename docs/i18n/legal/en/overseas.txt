@@ -3,6 +3,7 @@ When routine cards are created, the information below is transferred overseas.
 Recipients              Google LLC (policies.google.com/privacy)
                         OpenAI, L.L.C. (openai.com/policies/privacy-policy)
                         Features & Labels Inc. (fal.ai/legal/privacy-policy)
+                        Anthropic, PBC (anthropic.com/legal/privacy)
 Destination country     United States
 Time of transfer        Each time a card is created (transmitted over the network)
 Method of transfer      HTTPS encrypted transmission
@@ -32,11 +33,10 @@ you cannot use the service if you refuse.
 - Recipient             Google LLC (policies.google.com/privacy)
 - Destination country   United States
 - Time and method       Transmitted via HTTPS each time an ad is loaded on the Guardian mode screen
-- Items transferred     Advertising identifier, IP address (approximate location), device and app information, ad usage information,
+- Items transferred     IP address (approximate location), device and app information, ad usage information,
                         crash and performance diagnostic information
 - Purposes              Ad serving, ad performance measurement, fraud prevention
 - Retention period      In accordance with Google's policies
-You can refuse or reset the advertising identifier using the methods described above, and refusing does not affect
-your use of the service.
+Ads do not use an advertising identifier and are not personalized.
 
 This translation is provided for convenience. If it differs from the Korean version, the Korean version prevails.

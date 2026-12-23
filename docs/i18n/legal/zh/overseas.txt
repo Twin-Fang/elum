@@ -3,6 +3,7 @@
 接收方       Google LLC (policies.google.com/privacy)
              OpenAI, L.L.C. (openai.com/policies/privacy-policy)
              Features & Labels Inc. (fal.ai/legal/privacy-policy)
+             Anthropic, PBC (anthropic.com/legal/privacy)
 转移国家     美国
 转移时间     每次创建卡片时（通过网络传输）
 转移方式     HTTPS加密传输
@@ -32,11 +33,10 @@
 - 接收方       Google LLC (policies.google.com/privacy)
 - 转移国家     美国
 - 转移时间与方式  每次在监护人界面加载广告时通过HTTPS传输
-- 转移项目     广告标识符、IP地址（大致位置）、设备与应用信息、广告使用信息、
+- 转移项目     IP地址（大致位置）、设备与应用信息、广告使用信息、
                异常终止与性能诊断信息
 - 转移目的     投放广告、衡量广告效果、防止不当使用
 - 保存期间     遵循Google的政策
-广告标识符可通过上述方式拒绝或重置，拒绝后不影响服务
-的使用。
+广告不使用广告标识符，也不是个性化广告。
 
 本译文仅为方便阅读而提供。如与韩文版本有任何不一致，以韩文版本为准。
