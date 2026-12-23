@@ -37,7 +37,7 @@ class _RoutineManageCoachTriggerState
 
   /// 띄울 때인지 보고 맞으면 바로 띄운다
   ///
-  /// 조건: 이 칸이 보이는 탭 + [CoachMarkStartGate] (화면 맨 앞, 전환 끝, 추적 허용 팝업 끝)
+  /// 조건: 이 칸이 보이는 탭 + [CoachMarkStartGate] (화면 맨 앞, 전환 끝)
   void _maybeOpen() {
     if (!mounted || _isStageOpen || !TickerMode.of(context)) return;
     checkCoachMarkStart();

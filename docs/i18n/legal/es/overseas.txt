@@ -3,6 +3,7 @@ Al crear tarjetas de rutina, la siguiente información se transmite al extranjer
 Destinatarios               Google LLC (policies.google.com/privacy)
                             OpenAI, L.L.C. (openai.com/policies/privacy-policy)
                             Features & Labels Inc. (fal.ai/legal/privacy-policy)
+                            Anthropic, PBC (anthropic.com/legal/privacy)
 País de destino             Estados Unidos
 Momento de la transferencia Cada vez que se crea una tarjeta (transmisión a través de la red)
 Método de la transferencia  Transmisión cifrada mediante HTTPS
@@ -32,11 +33,10 @@ principal de ELUM, si se niega no podrá utilizar el servicio.
 - Destinatario                    Google LLC (policies.google.com/privacy)
 - País de destino                 Estados Unidos
 - Momento y método                Se transmite mediante HTTPS cada vez que se carga un anuncio en la pantalla del tutor
-- Datos transferidos              Identificador de publicidad, dirección IP (ubicación aproximada), información del dispositivo y de la aplicación, información de uso de la publicidad,
+- Datos transferidos              Dirección IP (ubicación aproximada), información del dispositivo y de la aplicación, información de uso de la publicidad,
                                   información de cierres inesperados y diagnóstico de rendimiento
 - Finalidad de la transferencia   Publicación de anuncios, medición del rendimiento publicitario, prevención del uso fraudulento
 - Periodo de conservación         Conforme a las políticas de Google
-El identificador de publicidad puede rechazarse o restablecerse mediante el método indicado anteriormente, y su rechazo no afecta
-al uso del servicio.
+Los anuncios no usan un identificador de publicidad y no son personalizados.
 
 Esta traducción se proporciona solo por conveniencia. Si difiere de la versión en coreano, prevalecerá la versión en coreano.

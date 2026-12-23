@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'features/child/application/mode_switch_controller.dart';
-import 'features/ads/data/ad_consent.dart';
 import 'core/app_status/app_status_gate.dart';
 import 'core/app_status/app_status_repository.dart';
 import 'core/app_status/store_selling.dart';
@@ -219,12 +218,9 @@ class _ElumAppState extends ConsumerState<ElumApp> {
   void initState() {
     super.initState();
     _router.routerDelegate.addListener(_onRouteChanged);
-    // 추적 허용(ATT)은 광고 요청이 아니라 앱을 열자마자 묻는다. 광고가 안 뜨는 경로로 쓰는
-    // 사람도 팝업을 보게 하려는 것이다. 첫 프레임을 그린 뒤 불러야 팝업이 뜬다.
-    // 이룸이 전용 휴대폰은 광고를 보여 주지 않으므로 묻지 않는다.
+    // 첫 프레임 뒤 할 일. 이룸이 전용 휴대폰은 결제 확인이 필요 없다
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || ref.read(localStorageProvider).isElumiDevice) return;
-      AdConsent.requestOnLaunch();
       // 끝나지 않은 스토어 결제를 서버에 다시 확인 (판매 스위치·로그인 조건은 안에서 봄)
       startStorePurchaseSync(ref);
     });

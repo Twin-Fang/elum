@@ -62,9 +62,9 @@ modificado en último lugar. Las rutinas solo pueden ser modificadas o eliminada
 - Registros de denuncias y de tutores ocultados
 
 [Publicidad — Recopilada directamente por Google en la pantalla del tutor]
-- Identificador de publicidad (identificador de publicidad de iOS, ID de publicidad de Android)
 - Dirección IP y ubicación aproximada basada en ella
-- Información del dispositivo y de la aplicación (sistema operativo, modelo del dispositivo, versión de la aplicación)
+- Información del dispositivo y de la aplicación (sistema operativo, modelo del dispositivo, versión de la aplicación) y un valor que la herramienta de anuncios usa para distinguir las instalaciones
+- No se recopilan identificadores de publicidad (IDFA, ID de publicidad)
 - Información de uso de la publicidad, como impresiones y clics en anuncios
 - Información de cierres inesperados de la aplicación y diagnóstico de rendimiento
 
@@ -143,6 +143,7 @@ Al crear tarjetas de rutina, se encarga el tratamiento a las siguientes empresas
 - Google LLC — Generación de las frases de las tarjetas, generación de las imágenes de las tarjetas
 - OpenAI, L.L.C. — Generación de las frases de las tarjetas, generación de las imágenes de las tarjetas
 - Features & Labels Inc. (fal) — Generación de las imágenes de las tarjetas
+- Anthropic, PBC — Generación de los textos de las tarjetas
 
 La información que se encarga es la descripción de la situación escrita por el tutor y las respuestas a las preguntas adicionales, el nombre con el que se llama
 a Elumi (apodo) y los objetivos de apoyo seleccionados. Las frases escritas por el tutor se transmiten tal cual, sin procesar,
@@ -157,11 +158,8 @@ En la pantalla del tutor se muestra publicidad mediante el servicio publicitario
   de creación de rutinas.
 - La información introducida en la aplicación, como el nombre, las rutinas o el contenido de las tarjetas de Elumi, no se utiliza para la publicidad ni se transmite
   a Google.
-- En iOS, puede rechazarlo en el aviso de permiso de rastreo que aparece en la primera ejecución y, si lo rechaza,
-  se mostrarán anuncios no personalizados. Puede cambiarlo en Ajustes > Privacidad y seguridad > Rastreo.
-  Si rechaza el rastreo en iOS, no se utiliza el identificador de publicidad y solo se muestran anuncios
-  no personalizados.
-- En Android, puede restablecer o eliminar el ID de publicidad en Ajustes > Google > Anuncios.
+- Ningún anuncio es personalizado. Solicitamos a Google únicamente anuncios aptos para todo público (G) y dirigidos a menores.
+- No usamos identificadores de publicidad ni rastreamos su actividad en otras aplicaciones o sitios web.
 - La forma en que Google utiliza la información publicitaria puede consultarse en
   policies.google.com/technologies/partner-sites.
 
@@ -170,6 +168,7 @@ Las empresas anteriores se encuentran en Estados Unidos, por lo que los datos pe
 - Destinatarios                   Google LLC (policies.google.com/privacy)
                                   OpenAI, L.L.C. (openai.com/policies/privacy-policy)
                                   Features & Labels Inc. (fal.ai/legal/privacy-policy)
+                                  Anthropic, PBC (anthropic.com/legal/privacy)
 - País de destino                 Estados Unidos
 - Momento y método                Se transmite cifrado mediante HTTPS cada vez que se crea una tarjeta
 - Datos transferidos              La descripción de la situación escrita por el tutor y las respuestas a las preguntas adicionales, el nombre con el que
@@ -185,12 +184,11 @@ si se niega no podrá utilizar el servicio.
 - Destinatario                    Google LLC (policies.google.com/privacy)
 - País de destino                 Estados Unidos
 - Momento y método                Se transmite mediante HTTPS cada vez que se carga un anuncio en la pantalla del tutor
-- Datos transferidos              Identificador de publicidad, dirección IP (ubicación aproximada), información del dispositivo y de la aplicación, información de uso de la publicidad,
+- Datos transferidos              Dirección IP (ubicación aproximada), información del dispositivo y de la aplicación, información de uso de la publicidad,
                                   información de cierres inesperados y diagnóstico de rendimiento
 - Finalidad de la transferencia   Publicación de anuncios, medición del rendimiento publicitario, prevención del uso fraudulento
 - Periodo de conservación         Conforme a las políticas de Google
-El identificador de publicidad puede rechazarse o restablecerse mediante el método indicado anteriormente, y su rechazo no afecta
-al uso del servicio.
+Los anuncios no usan un identificador de publicidad y no son personalizados.
 
 10. Responsable de la protección de datos personales
 - Nombre del servicio        ELUM (이룸)
@@ -205,7 +203,11 @@ Si necesita asesoramiento por una vulneración de datos personales, puede dirigi
 - Oficina de Investigación Cibernética de la Agencia Nacional de Policía (경찰청 사이버수사국) ecrm.police.go.kr / 182
 
 11. Fecha de entrada en vigor
-Esta política se aplica a partir del 27 de octubre de 2026.
+Esta política se aplica a partir del 30 de diciembre de 2026.
+- Publicado el 23 de diciembre de 2026, en vigor desde el 30 de diciembre — Todos los anuncios pasan a ser no personalizados, aptos para todo público y
+  dirigidos a menores, y ya no se usan identificadores de publicidad (a partir de la nueva versión de la aplicación).
+- Publicado el 5 de noviembre de 2026, en vigor desde el 12 de noviembre — Se añadió Anthropic, PBC (Estados Unidos), que crea los textos de las tarjetas,
+  como encargado del tratamiento y destinatario de transferencias internacionales. Los datos y la finalidad no cambian.
 - Publicado el 20 de octubre de 2026, en vigor desde el 27 de octubre — Se añadieron el apodo del tutor y los datos recibidos en Historias (compartir
   rutinas entre tutores), el alcance de su publicación y el periodo de conservación.
 - Publicado el 19 de octubre de 2026, en vigor desde el 26 de octubre — Se añadió a los datos recopilados la información del teléfono que se recibe junto con

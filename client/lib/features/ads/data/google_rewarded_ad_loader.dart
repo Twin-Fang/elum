@@ -5,7 +5,6 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../../core/config/app_config.dart';
 import '../../../core/logger/app_logger.dart';
-import 'ad_consent.dart';
 import '../../../core/config/ad_ids.dart';
 import '../domain/rewarded_ad_loader.dart';
 import 'ad_sdk.dart';
@@ -75,13 +74,11 @@ class GoogleRewardedAdLoader implements RewardedAdLoader {
       if (unitId == null) return null;
 
       await AdSdk.ensureInitialized();
-      final nonPersonalized = await AdConsent.useNonPersonalized();
 
       final loaded = Completer<RewardedAd?>();
       await RewardedAd.load(
         adUnitId: unitId,
-        // 요청에 넘기는 것은 비개인화 여부뿐이다. 이룸이·보호자 정보는 넘기지 않는다.
-        request: AdRequest(nonPersonalizedAds: nonPersonalized),
+        request: AdSdk.request,
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (ad) {
             // 시간 초과 뒤에 늦게 온 광고는 쓰지 않고 해제한다.

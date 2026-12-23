@@ -7,7 +7,6 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../../core/config/app_config.dart';
 import '../../../core/logger/app_logger.dart';
-import 'ad_consent.dart';
 import '../../../core/config/ad_ids.dart';
 import 'ad_sdk.dart';
 
@@ -50,15 +49,13 @@ class GoogleAdBannerLoader implements AdBannerLoader {
       if (unitId == null) return null;
 
       await AdSdk.ensureInitialized();
-      final nonPersonalized = await AdConsent.useNonPersonalized();
       const size = AdSize.banner;
 
       final done = Completer<BannerAd?>();
       final ad = BannerAd(
         adUnitId: unitId,
         size: size,
-        // 요청에 넘기는 것은 비개인화 여부뿐이다. 이룸이·보호자 정보는 넘기지 않는다.
-        request: AdRequest(nonPersonalizedAds: nonPersonalized),
+        request: AdSdk.request,
         listener: BannerAdListener(
           onAdLoaded: (a) => done.complete(a as BannerAd),
           onAdFailedToLoad: (a, error) {

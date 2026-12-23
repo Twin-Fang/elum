@@ -62,9 +62,9 @@ value is kept. A routine can be edited or deleted only by the guardian who creat
 - Reports and records of hiding guardians
 
 [Advertising — collected directly by Google on the Guardian mode screen]
-- Advertising identifier (iOS advertising identifier, Android advertising ID)
 - IP address and approximate location based on it
-- Device and app information (operating system, device model, app version)
+- Device and app information (operating system, device model, app version) and a value the ad tool uses to tell app installations apart
+- Advertising identifiers (IDFA, advertising ID) are not collected
 - Ad usage information such as ad impressions and clicks
 - App crash and performance diagnostic information
 
@@ -143,6 +143,7 @@ When routine cards are created, processing is entrusted to the companies below.
 - Google LLC — generating card text, generating card images
 - OpenAI, L.L.C. — generating card text, generating card images
 - Features & Labels Inc. (fal) — generating card images
+- Anthropic, PBC — generating card text
 
 The information entrusted is the situation description and answers to follow-up questions written by the guardian, the name used to call the Elumi
 (nickname), and the selected support goals. Because sentences written by the guardian are transferred as they are, without modification,
@@ -158,12 +159,8 @@ Advertisements are displayed on the Guardian mode screen through Google LLC's ad
   process.
 - Information entered in the app, such as the Elumi's name, routines, and card content, is not used for advertising or transferred to
   Google.
-- On iOS, you can refuse in the tracking permission prompt shown at first launch; if you refuse,
-  non-personalized ads are displayed. You can change this in Settings > Privacy & Security >
-  Tracking. If you refuse tracking on iOS, the advertising identifier is not used and only non-personalized
-  ads are displayed.
-- On Android, you can reset or delete the advertising ID in Settings > Google >
-  Ads.
+- No ad is personalized. We ask Google for general-audience (G) rated, child-directed ads only.
+- We do not use advertising identifiers and do not track your activity in other apps or websites.
 - How Google uses advertising information can be viewed at
   policies.google.com/technologies/partner-sites .
 
@@ -172,6 +169,7 @@ Because the companies above are located in the United States, personal informati
 - Recipients            Google LLC (policies.google.com/privacy)
                         OpenAI, L.L.C. (openai.com/policies/privacy-policy)
                         Features & Labels Inc. (fal.ai/legal/privacy-policy)
+                        Anthropic, PBC (anthropic.com/legal/privacy)
 - Destination country   United States
 - Time and method       Encrypted and transmitted via HTTPS each time a card is created
 - Items transferred     The situation description and answers to follow-up questions written by the guardian, the name used to call
@@ -187,12 +185,11 @@ you cannot use the service if you refuse.
 - Recipient             Google LLC (policies.google.com/privacy)
 - Destination country   United States
 - Time and method       Transmitted via HTTPS each time an ad is loaded on the Guardian mode screen
-- Items transferred     Advertising identifier, IP address (approximate location), device and app information, ad usage information,
+- Items transferred     IP address (approximate location), device and app information, ad usage information,
                         crash and performance diagnostic information
 - Purposes              Ad serving, ad performance measurement, fraud prevention
 - Retention period      In accordance with Google's policies
-You can refuse or reset the advertising identifier using the methods described above, and refusing does not affect
-your use of the service.
+Ads do not use an advertising identifier and are not personalized.
 
 10. Personal Information Protection Officer
 - Service name    ELUM (이룸)
@@ -207,7 +204,11 @@ If you need counseling regarding a personal information infringement, you may co
 - Cyber Bureau, Korean National Police Agency (경찰청 사이버수사국) ecrm.police.go.kr / 182
 
 11. Effective Date
-This Policy applies from October 27, 2026.
+This Policy applies from December 30, 2026.
+- Announced December 23, 2026, effective December 30 — All ads are now non-personalized, general-audience, child-directed ads, and
+  advertising identifiers are no longer used (from the new app version).
+- Announced November 5, 2026, effective November 12 — Added Anthropic, PBC (United States), which creates card text, to entrusted
+  processing and overseas transfer. The information entrusted and the purpose are unchanged.
 - Announced October 20, 2026, effective October 27 — Added the guardian nickname and the items collected in Community (sharing
   routines among guardians), the scope of visibility, and the retention period.
 - Announced October 19, 2026, effective October 26 — Added to the collected items the phone information received together with the app status log
