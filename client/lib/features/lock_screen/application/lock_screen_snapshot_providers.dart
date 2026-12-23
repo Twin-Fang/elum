@@ -6,7 +6,6 @@ import '../../../core/lock_screen/home_widget_bridge.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/storage/card_image_disk_cache.dart';
 import '../../../core/storage/local_storage.dart';
-import '../../../shared/models/action_card.dart';
 import '../../../shared/models/routine.dart';
 import '../../child/application/child_routine_notifier.dart';
 import '../../guardian/application/home_routines.dart';
@@ -36,7 +35,7 @@ final lockScreenSnapshotProvider = Provider<LockScreenSnapshot>((ref) {
   return LockScreenSnapshotBuilder.build(
     mode: mode,
     routines: routines,
-    isCardDone: (routine, card) => _isCardDone(routine, card, childProgress),
+    isCardDone: (routine, card) => childProgress.isChecked(routine.id, card),
     reminderTimeByRoutineId: reminderTimeByRoutineId,
     now: DateTime.now(),
   ).copyWithWidgetExtras(
@@ -53,13 +52,6 @@ List<Routine> _elumiVisibleRoutines(List<Routine>? fetched) => [
     (routine) => routine.isVisibleToChild && routine.steps.isNotEmpty,
   ),
 ];
-
-// 진행률과 같은 기준: 못 보낸 체크가 있는 일과(로컬 일과 포함)는 기기 기록, 아니면 서버 값
-bool _isCardDone(Routine routine, ActionCard card, ChildRoutineState progress) {
-  final isLocalOnly = routine.id.isEmpty || routine.id == 'local';
-  final useLocal = isLocalOnly || progress.pending.contains(routine.id);
-  return useLocal ? progress.isChecked(routine.id, card) : card.completed;
-}
 
 /// 요약 저장: 이룸이 카드 그림 파일 찾기(받아 둔 것만) > 잠금화면(Android)·홈 위젯(iOS) 채널로 보냄
 /// 같은 값이면 채널이 건너뜀. 실패해도 화면은 그대로 (로그만)

@@ -14,15 +14,18 @@ import '../../../core/logger/app_logger.dart';
 
 /// 아이 모드에서 보는 일과 진행 상태 (오프라인 퍼스트).
 ///
-/// **기기가 진실이다.** [progress]에 기록이 있는 일과는 서버 `completed`를 무시하고
-/// 기록을 보여준다. 기록이 없는 일과만 서버 값을 쓴다. 서버 반영이 안 끝난 일과는
-/// [pending]에 남아 있다가 다음 기회에 다시 전송된다.
+/// 화면 값 = 서버 `completed` 위에 아직 못 보낸 체크·해제([progress])를 덮은 것 (#1743)
+/// 못 보낸 일과는 [pending]에 남아 다음 기회에 다시 전송
 class ChildRoutineState {
   const ChildRoutineState({
     this.progress = const {},
     this.pending = const {},
     this.gone = const {},
+    this.acked = const {},
   });
+
+  /// routineId → 서버에 보냈고 목록이 아직 새로 안 온 체크·해제 (화면 깜빡임 방지, 저장 안 함)
+  final Map<String, Map<String, bool>> acked;
 
   /// routineId → 로컬 진행 기록.
   final Map<String, RoutineProgressRecord> progress;
@@ -38,24 +41,35 @@ class ChildRoutineState {
     Map<String, RoutineProgressRecord>? progress,
     Set<String>? pending,
     Set<String>? gone,
+    Map<String, Map<String, bool>>? acked,
   }) {
     return ChildRoutineState(
       progress: progress ?? this.progress,
       pending: pending ?? this.pending,
       gone: gone ?? this.gone,
+      acked: acked ?? this.acked,
     );
   }
 
-  /// 화면에 체크로 보이는가. 로컬 기록이 있으면 그것이, 없으면 서버 값이 기준이다.
+  /// 화면에 체크로 보이는가: 못 보낸 값 > 보낸 직후 값 > 서버 값
+  /// 서버에 없는 로컬 일과와 이전 버전의 대기 기록은 기록 전체가 기준
   bool isChecked(String routineId, ActionCard card) {
     final record = progress[routineId];
-    if (record == null) return card.completed;
-    return record.completed.contains(card.id);
+    if (record != null) {
+      final changes = record.changes;
+      if (_isLocalOnly(routineId) || changes == null) return record.completed.contains(card.id);
+      final unsent = changes[card.id];
+      if (unsent != null) return unsent;
+    }
+    return acked[routineId]?[card.id] ?? card.completed;
   }
 
   bool hasRewarded(String routineId, String cardId) =>
       progress[routineId]?.rewarded.contains(cardId) ?? false;
 }
+
+/// 서버에 올리지 않는 로컬 일과
+bool _isLocalOnly(String routineId) => routineId.isEmpty || routineId == 'local';
 
 final childRoutineProvider =
     NotifierProvider<ChildRoutineNotifier, ChildRoutineState>(
@@ -94,10 +108,22 @@ class ChildRoutineNotifier extends Notifier<ChildRoutineState> {
   ///
   /// 보상은 "처음 완료로 바뀔 때" 한 번만이다. 해제했다 다시 체크해도 안 준다.
   bool toggle({required Routine routine, required ActionCard card}) {
-    final current = state.progress[routine.id] ?? _fromServer(routine);
-    final wasChecked = current.completed.contains(card.id);
+    final current = state.progress[routine.id] ?? const RoutineProgressRecord(changes: {});
+    final wasChecked = state.isChecked(routine.id, card);
+    final isServerRoutine = !_isLocalOnly(routine.id);
 
-    final completed = Set<String>.from(current.completed);
+    // 화면에 보이던 완료 집합에 이번 누름 반영 (로컬 일과·이전 기록은 기록 집합 기준)
+    final completed = isServerRoutine && current.changes != null
+        ? {
+            for (final step in routine.steps)
+              if (state.isChecked(routine.id, step)) step.id,
+          }
+        : state.progress[routine.id] != null
+        ? Set<String>.from(current.completed)
+        : {
+            for (final step in routine.steps)
+              if (step.completed) step.id,
+          };
     wasChecked ? completed.remove(card.id) : completed.add(card.id);
 
     final shouldReward = !wasChecked && !current.rewarded.contains(card.id);
@@ -106,9 +132,9 @@ class ChildRoutineNotifier extends Notifier<ChildRoutineState> {
       rewarded: shouldReward
           ? {...current.rewarded, card.id}
           : current.rewarded,
+      changes: current.changes == null ? null : {...current.changes!, card.id: !wasChecked},
     );
 
-    final isServerRoutine = routine.id.isNotEmpty && routine.id != 'local';
     state = state.copyWith(
       progress: {...state.progress, routine.id: record},
       pending: isServerRoutine ? {...state.pending, routine.id} : state.pending,
@@ -153,6 +179,8 @@ class ChildRoutineNotifier extends Notifier<ChildRoutineState> {
     for (final id in state.pending) {
       _enqueue(id);
     }
+    // 보낸 뒤 목록을 못 받았던 일과 다시 받기
+    if (state.acked.isNotEmpty) unawaited(_releaseAcked(state.acked.keys.toSet()));
   }
 
   /// 계정이 바뀌기 전 대기열 전부 보내고 기다리기: 저장소 대기열 합치기 > 전송 > 체인이 빌 때까지 대기
@@ -188,11 +216,6 @@ class ChildRoutineNotifier extends Notifier<ChildRoutineState> {
     );
   }
 
-  /// 로컬 기록이 없을 때의 출발점 — 서버가 준 완료 상태를 그대로 옮긴다.
-  RoutineProgressRecord _fromServer(Routine routine) => RoutineProgressRecord(
-    completed: routine.steps.where((s) => s.completed).map((s) => s.id).toSet(),
-  );
-
   Future<void> _persist(String routineId, RoutineProgressRecord record) async {
     await _store.save(routineId, record);
     await _store.setPending(state.pending);
@@ -219,26 +242,32 @@ class ChildRoutineNotifier extends Notifier<ChildRoutineState> {
       return;
     }
 
-    // 전송한 집합을 기억해 둔다. 응답을 기다리는 동안 또 체크됐으면 그건 아직
-    // 서버에 없는 것이므로 대기열에서 빼지 않는다.
-    final sent = Set<String>.from(record.completed);
-    final outcome = await ref
-        .read(stepProgressRepositoryProvider)
-        .syncProgress(routineId: routineId, completedStepIds: sent);
+    // 서버는 보낸 집합을 전부로 봄: 최신 완료 상태를 받아 못 보낸 값만 덮어 보냄 (다른 기기의 체크 보존, #1743)
+    // 전송한 값은 기억: 응답을 기다리는 동안 또 누른 것은 대기열에 남김
+    final sentChanges = record.changes == null ? null : Map<String, bool>.from(record.changes!);
+    var sent = Set<String>.from(record.completed);
+    var outcome = SyncOutcome.accepted;
+    final repository = ref.read(stepProgressRepositoryProvider);
+    if (sentChanges != null) {
+      final server = await repository.fetchCompletedStepIds(routineId);
+      if (!ref.mounted) return;
+      outcome = server.outcome;
+      sent = {
+        ...server.completedStepIds.where((id) => sentChanges[id] != false),
+        for (final entry in sentChanges.entries)
+          if (entry.value) entry.key,
+      };
+    }
+    if (outcome == SyncOutcome.accepted) {
+      outcome = await repository.syncProgress(routineId: routineId, completedStepIds: sent);
+    }
 
     // 응답을 기다리는 동안 provider가 내려갔을 수 있다(테스트 teardown 등).
     if (!ref.mounted) return;
 
     switch (outcome) {
       case SyncOutcome.accepted:
-        final latest = state.progress[routineId]?.completed ?? const <String>{};
-        if (setEquals(latest, sent)) {
-          await _clearPending(routineId);
-        } else {
-          // 전송 중 바뀌었다 — 최신 집합을 다시 보낸다
-          _enqueue(routineId);
-        }
-        _refreshLists();
+        await _acknowledge(routineId, sent: sent, sentChanges: sentChanges);
       case SyncOutcome.rejected:
         // 서버가 이 상태를 거부했다(승인 전·삭제 등). 기기 기록을 버리고 서버 값으로 돌아간다.
         AppLogger.info('[sync] rejected : local progress discarded $routineId');
@@ -265,6 +294,58 @@ class ChildRoutineNotifier extends Notifier<ChildRoutineState> {
         // 그대로 둔다. 다음 트리거(복귀·온라인 전환·조작)에서 다시 보낸다.
         AppLogger.info('[sync] unreachable : queue kept $routineId');
     }
+  }
+
+  /// 전송 성공: 보낸 값은 못 보낸 목록에서 빼고, 남은 것이 있으면 다시 전송
+  Future<void> _acknowledge(
+    String routineId, {
+    required Set<String> sent,
+    required Map<String, bool>? sentChanges,
+  }) async {
+    final latest = state.progress[routineId];
+    if (latest == null) return;
+    final Map<String, bool> confirmed;
+    final Map<String, bool> remaining;
+    if (sentChanges == null) {
+      // 이전 버전 기록: 전송 중 그대로면 전부 반영, 바뀌었으면 통째로 다시 전송
+      if (!setEquals(latest.completed, sent)) return _enqueue(routineId);
+      confirmed = {for (final id in sent) id: true};
+      remaining = {};
+    } else {
+      confirmed = {
+        for (final entry in sentChanges.entries)
+          if (latest.changes?[entry.key] == entry.value) entry.key: entry.value,
+      };
+      remaining = {...?latest.changes}..removeWhere((id, _) => confirmed.containsKey(id));
+    }
+    final record = latest.copyWith(changes: remaining);
+    state = state.copyWith(
+      progress: {...state.progress, routineId: record},
+      acked: {
+        ...state.acked,
+        routineId: {...?state.acked[routineId], ...confirmed},
+      },
+    );
+    await _store.save(routineId, record);
+    if (remaining.isEmpty) {
+      await _clearPending(routineId);
+    } else {
+      _enqueue(routineId);
+    }
+    unawaited(_releaseAcked({routineId}));
+  }
+
+  /// 목록을 새로 받은 뒤 보낸 값 덮개 걷기: 이후로는 서버 값 (못 받으면 유지)
+  Future<void> _releaseAcked(Set<String> routineIds) async {
+    _refreshLists();
+    try {
+      await ref.read(todayRoutinesProvider.future);
+    } catch (error) {
+      AppLogger.info('[sync] list reload failed : sent checks kept on screen');
+      return;
+    }
+    if (!ref.mounted) return;
+    state = state.copyWith(acked: {...state.acked}..removeWhere((id, _) => routineIds.contains(id)));
   }
 
   Future<void> _clearPending(String routineId) async {
