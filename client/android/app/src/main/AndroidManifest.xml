@@ -9,6 +9,9 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
     <!-- 광고 ID 를 쓰지 않음: 어린 이룸이가 쓰는 앱, 비개인화 광고만 (#1736). 광고 SDK 가 넣는 선언까지 뺌 -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
+    <!-- Privacy Sandbox 의 광고 ID·관심사(Topics) 권한도 뺌 (맞춤 광고 안 함) -->
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove"/>
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_TOPICS" tools:node="remove"/>
     <!-- 일과 알림 (#777): 재부팅 뒤 예약 다시 걸기. 알림 권한(POST_NOTIFICATIONS)은 플러그인이 선언 -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <!-- 잠금화면 카드 권한(SYSTEM_ALERT_WINDOW, FOREGROUND_SERVICE, FOREGROUND_SERVICE_SPECIAL_USE)은 Play 특수 용도 신고 승인 뒤 되돌린다 (#1420) -->
@@ -166,7 +169,7 @@
         <meta-data
             android:name="google_analytics_automatic_screen_reporting_enabled"
             android:value="false"/>
-        <!-- 분석의 광고 식별자 3종 끔: 광고 ID, SSAID, 광고 맞춤 신호 (AD_ID 권한은 광고 SDK 용으로 남음) -->
+        <!-- 분석의 광고 식별자 3종 끔: 광고 ID, SSAID, 광고 맞춤 신호 -->
         <meta-data
             android:name="google_analytics_adid_collection_enabled"
             android:value="false"/>
