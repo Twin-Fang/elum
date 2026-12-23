@@ -1,6 +1,4 @@
 import '../../notification/application/device_notification_permission_controller.dart';
-import 'dart:io' show Platform;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,20 +21,13 @@ import '../../../core/sound/child_praise_sound.dart';
 import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_switch_tile.dart';
 import '../../../core/widgets/settings_tile.dart';
-import '../../ads/data/ump_consent.dart';
+import '../../ads/application/ad_privacy_options.dart';
 import '../../auth/application/auth_session_controller.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/router/routes.dart';
 import '../../credit/application/withdraw_credit_loss.dart';
 import 'withdraw_confirm_flow.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
-
-/// 광고 개인정보 옵션이 필요한 지역(EEA 등)인지. 휴대폰이 아니면 false
-final _isAdPrivacyOptionsRequiredProvider = FutureProvider<bool>(
-  (ref) async =>
-      (Platform.isAndroid || Platform.isIOS) &&
-      await UmpConsent.isPrivacyOptionsRequired(),
-);
 
 /// 보호자 설정 화면.
 ///
@@ -230,11 +221,11 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
                   : () => context.push(Routes.guardianTerms),
             ),
             // UMP 동의를 다시 고르는 진입점 (대상 지역만)
-            if (ref.watch(_isAdPrivacyOptionsRequiredProvider).value ?? false)
+            if (ref.watch(isAdPrivacyOptionsRequiredProvider).value ?? false)
               SettingsTile(
                 label: context.l10n.guardianSettingsAdPrivacy,
                 leadingIllustrationAsset: AppAssets.featureIconDocument,
-                onTap: busy ? null : UmpConsent.showPrivacyOptions,
+                onTap: busy ? null : showAdPrivacyOptions,
               ),
             SettingsTile(
               label: context.l10n.guardianSettingsFeedback,
