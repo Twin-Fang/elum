@@ -19,6 +19,7 @@ IN-APP PURCHASE (auto-renewable subscription group "Elum Pro")
 ADS AND PRIVACY
 - Google AdMob ads appear only on the guardian's own screens (home, past routines, saved drafts, and optional rewarded ads for credits), never on the user screen or while creating a routine. Pro subscribers see no ads. Not a Kids Category app; the audience is guardians.
 - Every ad request is non-personalized and limited to G-rated ads. The app does not use the advertising identifier (IDFA), does not track users and shows no App Tracking Transparency prompt. No ad request contains routine text, names or entered information.
+- Change in this version: the tracking permission and all tracking were removed. The App Privacy label still lists "Data Used to Track You" because the version on sale still asks for it; we will remove that section as soon as this version is released.
 - We do not collect diagnoses or disability types. The guardian's text goes to an AI provider only to generate cards; the app asks guardians not to enter personal information, and raw text is not stored in audit logs. Guardians confirm AI cards before the user screen shows them.
 
 COMMUNITY (이야기 tab in the guardian bottom bar)
