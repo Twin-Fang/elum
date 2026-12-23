@@ -17,8 +17,8 @@ IN-APP PURCHASE (auto-renewable subscription group "Elum Pro")
 - Pro adds: more monthly AI credits, free picture redraws, a weekly report, repeat schedules, the guardian's own recorded voice (microphone permission is asked only when tapping Record, 녹음), print layouts, and no ads. The core flow above works without a subscription.
 
 ADS AND PRIVACY
-- Google AdMob banners appear only on the guardian's own screens (home, saved drafts), never on the user screen, while creating a routine, or on reward screens. Pro subscribers see no ads. Not a Kids Category app; the audience is guardians.
-- On first launch, before sign-in, the App Tracking Transparency prompt is shown once. Declining changes no feature (non-personalized ads). No ad request contains routine text, names or entered information.
+- Google AdMob ads appear only on the guardian's own screens (home, past routines, saved drafts, and optional rewarded ads for credits), never on the user screen or while creating a routine. Pro subscribers see no ads. Not a Kids Category app; accounts are created and managed by adult guardians.
+- Every ad request is non-personalized, rated G and tagged as child-directed. The app does not use the advertising identifier (IDFA), does not track users and shows no App Tracking Transparency prompt. No ad request contains routine text, names or entered information.
 - We do not collect diagnoses or disability types. The guardian's text goes to an AI provider only to generate cards; the app asks guardians not to enter personal information, and raw text is not stored in audit logs. Guardians confirm AI cards before the user screen shows them.
 
 COMMUNITY (이야기 tab in the guardian bottom bar)
