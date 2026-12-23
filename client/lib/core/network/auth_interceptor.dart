@@ -83,9 +83,11 @@ class AuthInterceptor extends Interceptor {
 
   /// 새 토큰으로 원요청을 한 번 더 보낸다.
   Future<Response<dynamic>> _retry(RequestOptions options, String token) {
+    final data = options.data;
     return _dio.request<dynamic>(
       options.path,
-      data: options.data,
+      // FormData 는 한 번 보내면 다시 못 씀: 사진·음성 올리기 재전송은 복제본으로 (#1742)
+      data: data is FormData ? data.clone() : data,
       queryParameters: options.queryParameters,
       cancelToken: options.cancelToken,
       options: Options(
