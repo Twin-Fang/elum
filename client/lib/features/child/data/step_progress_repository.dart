@@ -5,6 +5,7 @@ import '../../../core/network/dio_client.dart';
 import '../../auth/data/auth_repository.dart';
 import '../../../app/dio_provider.dart';
 import '../../../core/logger/app_logger.dart';
+import '../../../shared/models/routine.dart';
 
 /// 서버가 완료 집합을 받아들였는가.
 ///
@@ -33,6 +34,23 @@ class StepProgressRepository {
 
   final Dio _dio;
 
+  /// 서버의 지금 완료 카드 id (보내기 직전 합치기용, #1743)
+  Future<({SyncOutcome outcome, Set<String> completedStepIds})> fetchCompletedStepIds(String routineId) async {
+    if (!_canSync()) return (outcome: SyncOutcome.unreachable, completedStepIds: const <String>{});
+    try {
+      final response = await _dio.get<Map<String, dynamic>>('/api/routines/$routineId');
+      final body = response.data;
+      if (body == null) return (outcome: SyncOutcome.unreachable, completedStepIds: const <String>{});
+      final completed = {
+        for (final step in Routine.fromJson(body).steps)
+          if (step.completed) step.id,
+      };
+      return (outcome: SyncOutcome.accepted, completedStepIds: completed);
+    } catch (e) {
+      return (outcome: _outcomeOfFailure(routineId, e), completedStepIds: const <String>{});
+    }
+  }
+
   Future<SyncOutcome> syncProgress({
     required String routineId,
     required Set<String> completedStepIds,
@@ -47,25 +65,31 @@ class StepProgressRepository {
         data: {'completedStepIds': completedStepIds.toList()},
       );
       return SyncOutcome.accepted;
-    } on DioException catch (e) {
-      final status = e.response?.statusCode;
-      // 404 는 일과가 없어졌다는 뜻이다 — 다른 거부와 다르게 다룬다 (E11).
-      if (status == 404) {
-        AppLogger.info('[sync] routine gone 404 : $routineId');
-        return SyncOutcome.gone;
-      }
-      // 4xx 중 서버가 "이 상태는 안 된다"고 답한 것만 거부로 본다.
-      // 401은 인터셉터가 토큰을 재발급하므로 여기까지 오면 일시 장애로 취급한다.
-      if (status != null && const {400, 403, 409}.contains(status)) {
-        AppLogger.info('[sync] rejected $status : $routineId');
-        return SyncOutcome.rejected;
-      }
-      AppLogger.info('[sync] unreachable, retry later : $routineId (${e.type.name} ${e.message})');
-      return SyncOutcome.unreachable;
-    } catch (e, stack) {
-      AppLogger.error('[sync] unexpected failure, retry later', e, stack, {'routineId': routineId});
+    } catch (e) {
+      return _outcomeOfFailure(routineId, e);
+    }
+  }
+
+  /// 요청 실패 > 결과: 404 사라짐, 400·403·409 거부, 나머지는 다음에 재시도
+  SyncOutcome _outcomeOfFailure(String routineId, Object error) {
+    if (error is! DioException) {
+      AppLogger.error('[sync] unexpected failure, retry later', error, StackTrace.current, {'routineId': routineId});
       return SyncOutcome.unreachable;
     }
+    final status = error.response?.statusCode;
+    // 404 는 일과가 없어졌다는 뜻이다 — 다른 거부와 다르게 다룬다 (E11).
+    if (status == 404) {
+      AppLogger.info('[sync] routine gone 404 : $routineId');
+      return SyncOutcome.gone;
+    }
+    // 4xx 중 서버가 "이 상태는 안 된다"고 답한 것만 거부로 본다.
+    // 401은 인터셉터가 토큰을 재발급하므로 여기까지 오면 일시 장애로 취급한다.
+    if (status != null && const {400, 403, 409}.contains(status)) {
+      AppLogger.info('[sync] rejected $status : $routineId');
+      return SyncOutcome.rejected;
+    }
+    AppLogger.info('[sync] unreachable, retry later : $routineId (${error.type.name} ${error.message})');
+    return SyncOutcome.unreachable;
   }
 }
 

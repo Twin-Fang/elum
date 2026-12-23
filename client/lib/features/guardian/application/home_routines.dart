@@ -39,22 +39,10 @@ final homeRoutinesProvider = Provider<List<Routine>>((ref) {
   ];
 });
 
-/// 일과의 진행률(0.0~1.0).
-///
-/// 서버에 아직 못 보낸 체크가 있는 동안(오프라인 포함)에만 기기 기록이 기준이다 —
-/// 방금 체크한 카드가 바로 보여야 하고, 로컬에서 푼 카드는 빠져야 한다.
-/// 다 보낸 뒤에는 서버 값이 기준이다. 기록이 남아 있다는 이유로 계속 따르면
-/// 다른 휴대폰이 끝낸 카드가 이 휴대폰에는 반영되지 않는다.
+/// 일과의 진행률(0.0~1.0): 카드별 기준은 [ChildRoutineState.isChecked] 한 곳 (못 보낸 체크 > 서버 값)
 double routineProgress(Routine routine, ChildRoutineState progress) {
   if (routine.steps.isEmpty) return 0;
-  // 서버에 올리지 않는 로컬 일과는 보낼 곳이 없으므로 항상 기기 기록이 기준이다
-  final isLocalOnly = routine.id.isEmpty || routine.id == 'local';
-  final useLocal = isLocalOnly || progress.pending.contains(routine.id);
-  final done = routine.steps
-      .where(
-        (s) => useLocal ? progress.isChecked(routine.id, s) : s.completed,
-      )
-      .length;
+  final done = routine.steps.where((step) => progress.isChecked(routine.id, step)).length;
   return done / routine.steps.length;
 }
 
