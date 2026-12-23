@@ -119,9 +119,7 @@ class RoutineRepositoryImpl implements RoutineRepository {
       '/api/routines',
       data: {
         'rawInputText': rawInputText,
-        // 서버 getTodayRoutines는 scheduledAt이 '오늘(KST)' 범위인 일과만 아이 홈에 노출한다.
-        // +1일(내일)로 저장하면 승인해도 오늘 목록에서 빠져 아이 모드가 항상 비어 보인다 → now로 저장.
-        'scheduledAt': DateTime.now().toIso8601String().split('.').first,
+        // scheduledAt 은 보내지 않음: 날짜는 서버가 정함 (#1741)
         'answers': answers,
         // 보상은 선택 항목이다. 비어 있으면 키를 아예 보내지 않는다 —
         // 빈 문자열을 보내면 서버가 "보상 없음"이 아니라 "빈 보상"으로 저장한다.

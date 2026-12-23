@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+import '../time/service_date.dart';
+
 /// 잠금화면 카드 종류: 보호자 진행 카드 · 이룸이 지금 할 카드 (네이티브 mode 값과 같은 이름)
 enum LockScreenMode {
   guardian('guardian'),
@@ -242,10 +244,13 @@ class LockScreenSnapshot {
   /// [now] 날짜의 요약인가 (어제 받아 둔 요약은 "앱을 열어 확인" 으로 대신함)
   bool isFreshOn(DateTime now) => dateKey == dateKeyOf(now);
 
-  static String dateKeyOf(DateTime time) =>
-      '${time.year.toString().padLeft(4, '0')}-'
-      '${time.month.toString().padLeft(2, '0')}-'
-      '${time.day.toString().padLeft(2, '0')}';
+  // 서비스 날짜 기준 yyyy-MM-dd (#1741)
+  static String dateKeyOf(DateTime instant) {
+    final date = serviceDateOf(instant);
+    return '${date.year.toString().padLeft(4, '0')}-'
+        '${date.month.toString().padLeft(2, '0')}-'
+        '${date.day.toString().padLeft(2, '0')}';
+  }
 
   LockScreenSnapshot copyWithElumiCard(LockScreenElumiCard? card) => _copyWith(elumiCard: card);
 

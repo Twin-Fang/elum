@@ -73,10 +73,11 @@ struct ElumWidgetSnapshot: Decodable {
 
   var isElumiDevice: Bool { mode == "elumi" }
 
-  /// 오늘 날짜의 요약인가 (yyyy-MM-dd, 기기 시간대)
+  /// 오늘 날짜의 요약인가 (yyyy-MM-dd, 서비스 날짜: Dart service_date.dart 와 같은 기준)
   func isFresh(on date: Date) -> Bool {
     let formatter = DateFormatter()
     formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.timeZone = TimeZone(identifier: "Asia/Seoul")
     formatter.dateFormat = "yyyy-MM-dd"
     return dateKey == formatter.string(from: date)
   }
