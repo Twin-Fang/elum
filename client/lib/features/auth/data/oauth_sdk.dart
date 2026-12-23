@@ -81,22 +81,24 @@ class OAuthSdk {
     if (isReauthRequired) {
       try {
         token = await UserApi.instance.loginWithKakaoAccount(prompts: [Prompt.login]);
-      } on PlatformException catch (e) {
+      } catch (e) {
         if (_isKakaoCancel(e)) return const OAuthSdkCancelled();
         rethrow;
       }
     } else if (await isKakaoTalkInstalled()) {
       try {
         token = await UserApi.instance.loginWithKakaoTalk();
-      } on PlatformException catch (e) {
+      } catch (e) {
         if (_isKakaoCancel(e)) return const OAuthSdkCancelled();
+        // 카카오톡 앱 호출 실패(PlatformException)만 계정 로그인으로 넘김
+        if (e is! PlatformException) rethrow;
         AppLogger.error('카카오톡 로그인', e);
         token = await UserApi.instance.loginWithKakaoAccount();
       }
     } else {
       try {
         token = await UserApi.instance.loginWithKakaoAccount();
-      } on PlatformException catch (e) {
+      } catch (e) {
         if (_isKakaoCancel(e)) return const OAuthSdkCancelled();
         rethrow;
       }
@@ -104,17 +106,31 @@ class OAuthSdk {
     return OAuthSdkSuccess(token.accessToken);
   }
 
-  bool _isKakaoCancel(PlatformException e) =>
-      e.code == 'CANCELED' || e.code == 'CANCELLED';
+  /// 카카오 취소 3가지: 창 닫기(PlatformException), 동의 화면 취소(access_denied), 선택창 닫기
+  bool _isKakaoCancel(Object error) => switch (error) {
+    PlatformException(:final code) => code == 'CANCELED' || code == 'CANCELLED',
+    KakaoAuthException(error: final cause) => cause == AuthErrorCause.accessDenied,
+    KakaoClientException(:final reason) => reason == ClientErrorCause.cancelled,
+    _ => false,
+  };
 
-  /// 네이버는 상태값이 `loggedIn / loggedOut / error` 셋뿐이라
-  /// **사용자 취소를 상태로 구분할 수 없다.** 에러 메시지에 cancel이 들어오면
-  /// 취소로 본다. 판단이 어긋나도 "실패" 안내가 뜰 뿐 흐름은 막히지 않는다.
+  /// 네이버 동의 거절의 오류 코드 (Android `errorCode:`, iOS `Error Code:`)
+  static final _naverAccessDenied = RegExp(r'(errorCode|Error Code):\s*access_denied\b');
+
+  /// iOS SDK `canceledByUser` 의 고정 문구 (플러그인이 코드를 넘기지 않음)
+  static const _naverIosCancelMessage = 'User canceled the request.';
+
+  /// 취소 값 (#1740)
+  /// - Android: SDK `user_cancel` (앱·웹 로그인 창 닫기) > 플러그인이 `loggedOut`, 메시지 없음
+  /// - iOS: `error` + 고정 문구
+  /// - 공통: 동의 화면 거절 `access_denied`
   Future<OAuthSdkOutcome> _naver() async {
     final result = await FlutterNaverLogin.logIn();
     if (result.status != NaverLoginStatus.loggedIn) {
       final message = result.errorMessage ?? '';
-      if (message.toLowerCase().contains('cancel')) {
+      if (result.status == NaverLoginStatus.loggedOut ||
+          message == _naverIosCancelMessage ||
+          _naverAccessDenied.hasMatch(message)) {
         return const OAuthSdkCancelled();
       }
       AppLogger.error('네이버 로그인', message.isEmpty ? result.status : message);
