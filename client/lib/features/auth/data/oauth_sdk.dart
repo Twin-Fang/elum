@@ -117,8 +117,13 @@ class OAuthSdk {
   /// 네이버 동의 거절의 오류 코드 (Android `errorCode:`, iOS `Error Code:`)
   static final _naverAccessDenied = RegExp(r'(errorCode|Error Code):\s*access_denied\b');
 
-  /// iOS SDK `canceledByUser` 의 고정 문구 (플러그인이 코드를 넘기지 않음)
-  static const _naverIosCancelMessage = 'User canceled the request.';
+  /// iOS 취소의 고정 문구 2개 (플러그인이 코드를 넘기지 않음)
+  static const _naverIosCancelMessages = {
+    // SDK `canceledByUser`
+    'User canceled the request.',
+    // 플러그인 2.1.1: 로그인 중 백그라운드 > 복귀
+    'Login cancelled by user',
+  };
 
   /// 취소 값 (#1740)
   /// - Android: SDK `user_cancel` (앱·웹 로그인 창 닫기) > 플러그인이 `loggedOut`, 메시지 없음
@@ -129,7 +134,7 @@ class OAuthSdk {
     if (result.status != NaverLoginStatus.loggedIn) {
       final message = result.errorMessage ?? '';
       if (result.status == NaverLoginStatus.loggedOut ||
-          message == _naverIosCancelMessage ||
+          _naverIosCancelMessages.contains(message) ||
           _naverAccessDenied.hasMatch(message)) {
         return const OAuthSdkCancelled();
       }
