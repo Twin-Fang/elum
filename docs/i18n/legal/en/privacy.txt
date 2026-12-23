@@ -159,7 +159,7 @@ Advertisements are displayed on the Guardian mode screen through Google LLC's ad
   process.
 - Information entered in the app, such as the Elumi's name, routines, and card content, is not used for advertising or transferred to
   Google.
-- No ad is personalized. We ask Google for general-audience (G) rated, child-directed ads only.
+- No ad is personalized. We ask Google for general-audience (G) rated ads only.
 - We do not use advertising identifiers and do not track your activity in other apps or websites.
 - How Google uses advertising information can be viewed at
   policies.google.com/technologies/partner-sites .
@@ -205,7 +205,7 @@ If you need counseling regarding a personal information infringement, you may co
 
 11. Effective Date
 This Policy applies from December 30, 2026.
-- Announced December 23, 2026, effective December 30 — All ads are now non-personalized, general-audience, child-directed ads, and
+- Announced December 23, 2026, effective December 30 — All ads are now non-personalized, general-audience ads, and
   advertising identifiers are no longer used (from the new app version).
 - Announced November 5, 2026, effective November 12 — Added Anthropic, PBC (United States), which creates card text, to entrusted
   processing and overseas transfer. The information entrusted and the purpose are unchanged.

@@ -4,8 +4,8 @@ import 'ump_consent.dart';
 
 /// 광고 SDK 설정·요청 — 띠·배너·보상형이 함께 쓴다.
 ///
-/// 이룸이(당사자)에게는 나이 제한이 없어 어린이가 광고를 볼 수 있다고 본다 (#1736):
-/// 모든 요청 비개인화, 전체이용가(G), 아동 대상 처리.
+/// 모든 요청 비개인화, 전체이용가(G) 등급 (#1736).
+/// 아동 대상 태그는 지정 안 함: Play 대상 연령이 13세 이상이라 선언과 맞춤.
 ///
 /// **처음 광고를 요청할 때 한 번만** 한다. 이룸이 전용 휴대폰은 보호자 화면을 열지
 /// 않으므로 SDK 가 시작되지도 않는다. 실패하면 다음 요청에서 다시 시도할 수 있게
@@ -25,9 +25,8 @@ abstract final class AdSdk {
       }
       await MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(
-          // 보호자 화면이라도 어린 이룸이가 볼 수 있다: 전체이용가 + 아동 대상 처리
+          // 보호자 화면이라도 이룸이가 볼 수 있어 전체이용가로 제한
           maxAdContentRating: MaxAdContentRating.g,
-          tagForChildDirectedTreatment: TagForChildDirectedTreatment.yes,
         ),
       );
       await MobileAds.instance.initialize();

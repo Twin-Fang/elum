@@ -158,7 +158,7 @@ En la pantalla del tutor se muestra publicidad mediante el servicio publicitario
   de creación de rutinas.
 - La información introducida en la aplicación, como el nombre, las rutinas o el contenido de las tarjetas de Elumi, no se utiliza para la publicidad ni se transmite
   a Google.
-- Ningún anuncio es personalizado. Solicitamos a Google únicamente anuncios aptos para todo público (G) y dirigidos a menores.
+- Ningún anuncio es personalizado. Solicitamos a Google únicamente anuncios aptos para todo público (G).
 - No usamos identificadores de publicidad ni rastreamos su actividad en otras aplicaciones o sitios web.
 - La forma en que Google utiliza la información publicitaria puede consultarse en
   policies.google.com/technologies/partner-sites.
@@ -204,8 +204,7 @@ Si necesita asesoramiento por una vulneración de datos personales, puede dirigi
 
 11. Fecha de entrada en vigor
 Esta política se aplica a partir del 30 de diciembre de 2026.
-- Publicado el 23 de diciembre de 2026, en vigor desde el 30 de diciembre — Todos los anuncios pasan a ser no personalizados, aptos para todo público y
-  dirigidos a menores, y ya no se usan identificadores de publicidad (a partir de la nueva versión de la aplicación).
+- Publicado el 23 de diciembre de 2026, en vigor desde el 30 de diciembre — Todos los anuncios pasan a ser no personalizados, aptos para todo público, y ya no se usan identificadores de publicidad (a partir de la nueva versión de la aplicación).
 - Publicado el 5 de noviembre de 2026, en vigor desde el 12 de noviembre — Se añadió Anthropic, PBC (Estados Unidos), que crea los textos de las tarjetas,
   como encargado del tratamiento y destinatario de transferencias internacionales. Los datos y la finalidad no cambian.
 - Publicado el 20 de octubre de 2026, en vigor desde el 27 de octubre — Se añadieron el apodo del tutor y los datos recibidos en Historias (compartir
