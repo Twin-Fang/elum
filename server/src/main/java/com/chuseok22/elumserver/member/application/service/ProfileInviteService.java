@@ -39,7 +39,7 @@ import org.springframework.transaction.annotation.Transactional;
  * 교착하지 않는다. 같은 코드를 동시에 넣거나(E3), 합류하는 사이에 마지막 보호자가 나가 이룸이가 지워지는(E5)
  * 경쟁은 모두 이 이룸이 행 잠금 뒤에 줄을 선다.
  *
- * <p>클래스에 읽기 전용 트랜잭션을 걸지 않는다 — 모든 메서드가 쓰기다 (ReadOnlyTransactionWriteTest).
+ * <p>클래스에 읽기 전용 트랜잭션을 걸지 않는다 — 모든 메서드가 쓰기다.
  */
 @Slf4j
 @Service

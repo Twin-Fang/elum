@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
 /**
- * 이야기 글 분류 6개: 앱 RoutineTemplateCategory 와 같은 이름 (CrossStackContractTest 가 대조)
+ * 이야기 글 분류 6개: 앱 RoutineTemplateCategory 와 같은 이름 (함께 바꿈)
  * 요청 문자열 > 분류 (모르는 값·null 은 INVALID_INPUT_VALUE), 분류 > 관리자 화면 한글 라벨
  */
 @Getter

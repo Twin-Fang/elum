@@ -186,8 +186,8 @@ Swagger  https://api.elum.suhsaechan.kr/v3/api-docs      ← 배포된 계약(Op
 > ⚠️ `rawInputText`는 **원문이므로 로그에 남기지 않는다.** 서버도 `@LogMonitoring(logResult=false)`로
 > 막아뒀다. 클라이언트 로깅 인터셉터는 원문 필드(`rawInputText`·`sanitizedInputText`·`answers`·`rewardText`)를 `****`로 가린다.
 
-> 서버 enum이나 필드명이 바뀌면 **클라이언트 도메인 모델을 먼저 맞추고** 테스트를 돌린다.
-> 서버 `CrossStackContractTest` 가 앱 enum 값과 서버 enum 을 대조한다.
+> 서버 enum이나 필드명이 바뀌면 **클라이언트 도메인 모델도 같은 작업에서 맞춘다.**
+> 앱·서버 값을 자동으로 대조하는 시험은 없다(#1709). 양쪽을 직접 열어 비교한다.
 
 ### 브랜치 전략 (필수)
 
@@ -500,7 +500,7 @@ context.typo.cardTitle.copyWith(color: ...)
 | --- | --- |
 | 1 | `server/`의 Controller·Entity·DTO를 **직접 읽는다** |
 | 2 | 클라이언트 도메인 모델(enum `apiValue`, 모델 필드명) 수정 |
-| 3 | 서버 `CrossStackContractTest` — 앱·서버 값 대조 (`cd server && ./gradlew test --tests '*CrossStackContractTest*'`) |
+| 3 | 서버 enum·에러 코드와 앱 `apiValue` 를 직접 대조 (자동 시험 없음) |
 
 > **문서가 아니라 서버 코드가 기준이다.**
 > → [enum 불일치 사고](./docs/troubleshooting.md#supportgoal-enum-값이-서버와-전부-달랐음)
@@ -539,10 +539,10 @@ context.typo.cardTitle.copyWith(color: ...)
 | 네이티브 언어 등록 (OS 앱별 언어 목록 = 연 언어, iOS 권한 문구 키) | `dart run tool/check_native_locales.dart` (원본 `lib/core/l10n/app_locales.dart` `openedAppLocales` · 여는 순서 `docs/store/locales/README.md`) | 로컬 · Flutter CI |
 | 로컬 저장 키 범위 (키마다 계정 범위 · 기기 범위 분류) | `dart run tool/check_storage_scopes.dart` (원본 `lib/core/storage/storage_keys.dart` 키 상수와 분류 목록 · 새 키는 여기 상수 + 분류 한 곳 + `shared_prefs/` 의 맞는 조각 mixin) | 로컬 · Flutter CI |
 | 안 쓰는 코드 (진입점에서 안 닿는 dart 파일 · 안 쓰는 ARB 키 · 안 쓰는 AppAssets 상수 · 이름이 안 나오는 에셋 파일) | `dart run tool/check_unused_code.dart` (예외는 스크립트 안 목록에 이유와 함께) | 로컬 |
-| 서버 계약 (에러 코드·공유 enum·연결 암호·의견 기록 표지) | 서버 `CrossStackContractTest` 가 앱 소스를 읽어 대조 | `cd server && ./gradlew test --tests '*CrossStackContractTest*'` |
+| 서버 계약 (에러 코드·공유 enum·연결 암호·의견 기록 표지) | 자동 대조 없음(#1709). 서버 코드와 앱 값을 직접 비교 | 로컬 |
 | 실제 동작 | 시뮬레이터·실기기에서 직접 띄워 확인 (`/pro-launch`) | 로컬 |
 
-- 서버 enum·에러 코드를 바꾸면 앱 값을 맞춘 뒤 `CrossStackContractTest` 를 돌린다.
+- 서버 enum·에러 코드를 바꾸면 같은 작업에서 앱 값도 맞춘다.
 - 화면을 바꿨으면 라이트·다크, 폰·태블릿에서 직접 띄워 본다. 분석 통과만으로 완료라고 하지 않는다.
 
 ### 7. 코드 생성이 필요할 때

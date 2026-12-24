@@ -73,7 +73,6 @@ SvgPicture.asset(AppAssets.splashChickBody, width: 393.w, fit: BoxFit.fitWidth)
 
 **재발 방지**:
 - `CLAUDE.md` §2 **에셋 우선 원칙** — 도형을 코드로 그리지 않는다
-- `test/splash_screen_test.dart`의 "병아리 몸통을 직접 그리지 않고 SVG로 렌더링한다"
 
 ---
 
@@ -134,7 +133,6 @@ Figma에서 텍스트처럼 보여도 `IMAGE-SVG`인 경우가 있다.
 
 **재발 방지**:
 - `CLAUDE.md` §4 — **문서가 아니라 서버 코드가 기준**
-- `test/onboarding_profile_test.dart`의 "apiValue가 서버 enum name과 일치한다"
 
 > 이 버그는 조용히 실패한다. 서버가 모르는 enum을 받으면 400을 주거나 무시하는데,
 > fallback이 있으면 데모는 돌아가서 **틀린 줄도 모른 채 발표할 뻔했다.**
@@ -325,7 +323,6 @@ unzip -p app-release.apk assets/flutter_assets/.env
 **재발 방지**:
 - 화면 문구에 사용자 입력을 넣을 땐 **빈 값일 때를 항상 고려**한다
 - 라우터 redirect로 중간 진입 차단
-- `test/onboarding_profile_test.dart`의 "호칭이 없으면 제목용 대체어를 준다"
 
 ---
 
@@ -364,14 +361,8 @@ Flutter가 기본 제공하지 않아 없으면 키보드를 내릴 방법이 �
 
 **재발 방지**
 
-- **`test/flutter_test_config.dart`** — `test/` 루트에 두면 전 테스트에 자동 적용된다.
-  오버플로를 예외로 바꿔 실패시키므로 **앞으로 어느 화면에서 나든 자동으로 걸린다.**
-  이 파일을 지우지 않는다.
-- **`showKeyboard(tester)`** 헬퍼 (`test/helpers/device_viewport.dart`) — 입력이 있는
-  화면은 이걸로 키보드를 올린 뒤 렌더링을 확인한다.
-- 이름·PIN 화면에 키보드 회귀 테스트 추가. 수정을 되돌려 24px·88px 오버플로가 실제로
-  잡히는 것을 확인했다.
-- **입력 화면을 만들면 키보드 상태를 반드시 테스트한다.** 실기기에서만 드러나는 버그다.
+- **입력 화면을 만들면 키보드를 올린 상태를 직접 띄워 본다.** 실기기(393×852)의 세로 압박은
+  키보드가 올라와야 드러난다.
 
 ---
 
@@ -438,8 +429,6 @@ ScreenUtilInit(
 )
 ```
 
-**재발 방지**: 화면 위젯 테스트 헬퍼를 `test/helpers/`에 두고 재사용한다.
-
 ---
 
 ## riverpod 3.x Override 타입 미export
@@ -498,14 +487,7 @@ testStorageOverride({bool onboardingCompleted = false}) {
 
 **재발 방지**:
 
-- **위젯 테스트는 그 위젯이 실제로 놓이는 위치와 같은 곳에 배치한다.**
-  `home:`에 넣는 것이 편하지만 `builder:`에 놓일 위젯이면 아무것도 지켜주지 못한다.
-- **고쳤다고 생각하면 수정을 되돌려 테스트가 실패하는지 확인한다.** 이번에도
-  `onNavigate` → `context.go`로 되돌려 `No GoRouter found in context`가 재현되는 것을
-  확인한 뒤에야 통과를 신뢰했다.
-- `tester.takeException()`을 `expect(..., isNull)`로 명시 검증한다. 위젯 테스트는
-  예외를 삼키고 지나갈 수 있다.
-- 관련 테스트: `test/dev_tools_overlay_test.dart`의 `실제 라우터 환경 (MaterialApp.router)` 그룹
+- `MaterialApp` 의 `builder` 에 놓는 위젯에서는 `context.go`·`showDialog`·`Overlay.of` 를 쓰지 않는다.
 
 ---
 
@@ -550,8 +532,6 @@ Set에 7장이 다 들어 있어 100%로 보였다. 로컬 상태는 메모리�
   화면이 자유롭게 상태를 바꾸면 서버 거부가 누적된다. 서버 규칙은
   `server/.../RoutineService.java`에서 직접 읽는다(추측 금지).
 - **연쇄되는 서버 요청은 `unawaited` 동시 발사 금지.** 순서 의존이 있으면 직렬 체인.
-- 관련 테스트: `test/child_step_sync_test.dart` — 순서 거부 · 서버 거부 되돌림 ·
-  직렬 전송 · 서버 완료 카드 재진입을 고정한다
 - 근본 구조 개선은 이슈 #140에서 완료했다 — 기기 기록(`RoutineProgressRecord`, shared_preferences)이 진실, 완료 집합을 `PUT /api/routines/{id}/progress`로 멱등 반영, 대기열(`progress.pending`)로 오프라인 재전송(`SyncTriggers`: 앱 시작·복귀·온라인 전환). 순서 제한(`canToggle`)은 서버 일괄 API가 순서를 검사하지 않으므로 제거됐다.
 
 ---
@@ -566,6 +546,5 @@ flutter_svg 는 `<style>` 을 읽지 못하고 버린다 (메모리 `flutter-svg
 **해결**: 원본은 고치지 않고(CC BY-SA — 변형 금지) 읽을 때 메모리에서만 클래스 규칙을 요소 속성으로
 풀어 준다 — `shared/pictogram/svg_style_inliner.dart`, 로더 `pictogram_svg_loader.dart`.
 **재발 방지**: 외부 SVG 를 새로 들일 때는 **`<style` · `<filter` · `<mask` · `<text` 를 grep 하고 실제로 그려서**
-눈으로 본다(파싱이 성공해도 색이 틀릴 수 있다). 테스트: `test/pictogram/svg_style_inliner_test.dart` 가
-262개 전수에서 `<style>`·클래스 참조가 남지 않는지, 빨간 입술이 실제 픽셀로 나오는지 확인한다.
+눈으로 본다(파싱이 성공해도 색이 틀릴 수 있다).
 남은 한계: `<text>` 를 쓴 4개(`open_shop`·`ambulance` 등)는 flutter_svg 가 글자를 못 그려 간판 글자만 빠진다.

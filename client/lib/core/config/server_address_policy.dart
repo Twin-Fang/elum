@@ -1,5 +1,5 @@
 /// 운영 API 주소 규칙: https, 운영 도메인, 포트·경로·쿼리 없음
-/// 서버 `ServerAddressPolicy.ALLOWED_API_HOSTS` 와 같은 목록 (서버 CrossStackContractTest 가 대조)
+/// 서버 `ServerAddressPolicy.ALLOWED_API_HOSTS` 와 같은 목록 (함께 바꿈)
 abstract final class ServerAddressPolicy {
   static const allowedApiHosts = <String>{
     'api.elum.suhsaechan.kr',

@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  */
 public final class DefaultJsonMapper {
 
-  // 모듈·옵션을 더하지 않는다 (AI 응답 파싱 동작 고정: DefaultJsonMapperTest)
+  // 모듈·옵션을 더하지 않는다 (AI 응답 파싱 동작 고정)
   // ObjectMapper 는 thread-safe 라 공유 가능. 생성 후 configure 호출 금지
   public static final ObjectMapper SHARED = new ObjectMapper();
 

@@ -336,7 +336,7 @@ y=675   하단 CTA 버튼 (360×66)
 ## 레이아웃 (AppLayout · 태블릿)
 
 화면 크기는 **기기 종류가 아니라 앱 창 폭**으로 가른다. 아이패드 분할 보기·안드로이드 분할 화면에서도 맞다.
-숫자는 `core/layout/app_layout.dart` 의 `AppLayout`(`context.layout`) 한 곳에만 둔다. 화면에서 `600`·`840` 을 직접 비교하지 않는다 (`test/tablet_layout_rule_test.dart` 가 막는다).
+숫자는 `core/layout/app_layout.dart` 의 `AppLayout`(`context.layout`) 한 곳에만 둔다. 화면에서 `600`·`840` 을 직접 비교하지 않는다.
 
 | 등급 | 창 폭 | 쓰임 |
 |---|---|---|

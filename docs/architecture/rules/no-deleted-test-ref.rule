@@ -1,0 +1,4 @@
+description=지운 시험(앱 시험 전부 #848, 서버 시험 #1709)을 안전장치처럼 가리키지 않음. 판정: ledger check (CI 연결 없음)
+paths=client/lib/,client/docs/,client/CLAUDE.md,client/e2e/,server/CLAUDE.md,server/src/
+extensions=.dart,.java,.md,.properties
+pattern=(?<![\w./-])(?:client/)?test/[\w./-]+_test\.dart|(?:CrossStackContract|ExceptionHandlerCoverage|ReadOnlyTransactionWrite|ValidationMessageKeys|RepositoryHygieneRules|HttpLoggingPropertiesBinding|WithdrawnRetentionMatchesPrivacyPolicy|DefaultJsonMapper|RoutineQuotaGuard|DeviceLinkService)Test\b
