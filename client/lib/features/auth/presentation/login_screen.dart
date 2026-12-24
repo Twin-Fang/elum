@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+import 'login_return_watcher.dart';
 import 'login_version_corner.dart';
 import 'login_last_used_slot.dart';
 import 'login_provider_button.dart';
@@ -75,6 +76,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   /// 진행 중인 제공자. 중복 탭과 다른 버튼 동시 탭을 막는다.
   OAuthProvider? _pending;
 
+  /// 마지막으로 시작한 시도 번호 (잠금을 푼 옛 시도의 늦은 취소·실패를 버림)
+  int _attemptSequence = 0;
+  LoginReturnWatcher? _returnWatcher;
+
   /// 실패 안내. 에러 코드를 함께 보여줘 제보를 추적할 수 있게 한다.
 
   /// 지난번에 성공한 로그인 수단. 없으면 처음 오는 사용자다.
@@ -89,6 +94,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           .where((p) => p.name == saved)
           .firstOrNull;
     }
+  }
+
+  @override
+  void dispose() {
+    _returnWatcher?.dispose();
+    super.dispose();
   }
 
   Future<void> _signIn(OAuthProvider provider) async {
@@ -108,19 +119,40 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
     }
 
+    // 결과 없이 앱으로 돌아오면 버튼 잠금 해제 (#1779)
+    final attempt = ++_attemptSequence;
+    _returnWatcher?.dispose();
+    final watcher = _returnWatcher = LoginReturnWatcher(
+      onReturnedWithoutResult: () {
+        if (mounted) setState(() => _pending = null);
+      },
+    );
+
     final result = await ref
         .read(loginControllerProvider)
-        .signIn(provider, isPinRecovery: widget.isPinRecovery);
+        .signIn(
+          provider,
+          isPinRecovery: widget.isPinRecovery,
+          onSdkCompleted: () {
+            watcher.dispose();
+            // 잠금을 푼 뒤 늦게 온 결과: 서버 교환 동안 다시 잠금
+            if (mounted && attempt == _attemptSequence) setState(() => _pending = provider);
+          },
+        );
 
     if (!mounted) return;
 
-    // 로그인에 성공했으면 이전 세션의 이룸이 상태를 버린다. 회원 정보
-    // 캐시가 남아 있으면 다른 계정의 이룸이 목록으로 고른 이룸이를 정해 버린다.
-    if (const {
+    // 새 시도가 시작된 뒤 도착한 옛 시도는 성공만 반영
+    final isSuccess = const {
       AuthOutcome.consentRequired,
       AuthOutcome.onboarding,
       AuthOutcome.home,
-    }.contains(result.outcome)) {
+    }.contains(result.outcome);
+    if (!isSuccess && attempt != _attemptSequence) return;
+
+    // 로그인에 성공했으면 이전 세션의 이룸이 상태를 버린다. 회원 정보
+    // 캐시가 남아 있으면 다른 계정의 이룸이 목록으로 고른 이룸이를 정해 버린다.
+    if (isSuccess) {
       await ref.read(loginControllerProvider).resetPreviousAccount();
       if (!mounted) return;
     }

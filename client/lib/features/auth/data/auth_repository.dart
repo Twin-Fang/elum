@@ -174,9 +174,16 @@ class AuthRepository {
   ///
   /// [isPinRecovery]: 비밀암호를 잊어 다시 로그인하는 경우. 계정 확인까지 성공해야 암호를 지우고,
   /// 그 전에 실패·취소하면 로그인 상태와 암호가 그대로 남는다 (#1632)
-  Future<AuthResult> signInWith(OAuthProvider provider, {bool isPinRecovery = false}) async {
+  ///
+  /// [onSdkCompleted]: 제공자 SDK 결과가 온 시점 (이후는 서버 교환)
+  Future<AuthResult> signInWith(
+    OAuthProvider provider, {
+    bool isPinRecovery = false,
+    void Function()? onSdkCompleted,
+  }) async {
     _guardianPinSetupAllowed = false;
     final sdkResult = await _sdk.signIn(provider, isReauthRequired: isPinRecovery);
+    onSdkCompleted?.call();
 
     switch (sdkResult) {
       case OAuthSdkCancelled():
