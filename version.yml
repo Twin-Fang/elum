@@ -76,6 +76,7 @@ metadata:
       # `type!` → major · `feat` → minor · 그 외 → patch. AI 아님, 결정적.
       # 통합 당시 기본값이 false여서 기능이 들어간 릴리스도 patch로만 올라갔다.
       semver_auto: true
+      store_locales: ["ko-KR", "en-US", "ja-JP", "zh-CN", "es-419"]   # store release note languages, first is default (projectops#829)
       code_review:
         coderabbit: true
       changelog:
