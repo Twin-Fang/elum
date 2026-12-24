@@ -9,6 +9,7 @@ import '../../../core/widgets/app_reveal.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/state/busy_state_mixin.dart';
 import '../../../core/widgets/app_info_tile.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/widgets/show_failure.dart';
@@ -129,7 +130,9 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
       // 회원 정보 캐시는 **다음 로그인에서** 버린다 (LoginScreen). 여기서 버리면
       // 이 화면이 아직 떠 있는 동안 회원 정보를 다시 받아 지운 선택을 되살린다.
       context.go(Routes.login);
-      if (doneMessage != null) showElumToastOn(messenger, doneMessage);
+      if (doneMessage != null) {
+        showElumToastOn(messenger, doneMessage, state: ElumStateKind.success);
+      }
     } else {
       _tellFailed(failure);
     }

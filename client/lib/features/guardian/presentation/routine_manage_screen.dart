@@ -226,7 +226,11 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     );
     if (result == null || !mounted) return;
     if (result.isOk) {
-      showElumToast(context, l10n.routineLibraryCopied);
+      showElumToast(
+        context,
+        l10n.routineLibraryCopied,
+        state: ElumStateKind.success,
+      );
       return;
     }
     await showFailure(
@@ -268,7 +272,11 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     );
     if (result == null || !mounted) return;
     if (result.failure == null) {
-      showElumToast(context, l10n.routineLibraryRemoved);
+      showElumToast(
+        context,
+        l10n.routineLibraryRemoved,
+        state: ElumStateKind.success,
+      );
       return;
     }
     await showFailure(

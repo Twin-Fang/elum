@@ -14,6 +14,7 @@ import '../../../../core/widgets/collapse_while_keyboard_open.dart';
 import '../../../../core/widgets/elum_bottom_fade.dart';
 import '../../../../core/widgets/elum_dialog.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import 'aurora_background.dart';
 import 'routine_flow_backdrop.dart';
@@ -148,7 +149,11 @@ class RoutineFlowScaffold extends ConsumerWidget {
     final container = ProviderScope.containerOf(context, listen: false);
     // 이미 임시저장에 있는 카드 확인은 묻지 않고 나감 + 토스트 (잃는 것 없음)
     if (kind == RoutineLeave.draft) {
-      showElumToast(context, context.l10n.routineLeaveDraftSavedToast);
+      showElumToast(
+        context,
+        context.l10n.routineLeaveDraftSavedToast,
+        state: ElumStateKind.success,
+      );
       WidgetsBinding.instance.addPostFrameCallback((_) => container.refreshRoutines());
       return true;
     }

@@ -15,6 +15,7 @@ import 'routine_loading_tile.dart';
 import 'routine_tile_gap.dart';
 import 'empty_tile_label.dart';
 import 'routine_summary_tile.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../application/guardian_home_controller.dart';
 import '../../application/home_routines.dart';
@@ -101,6 +102,7 @@ class _PastRoutineSectionState extends ConsumerState<PastRoutineSection> {
     showElumToast(
       context,
       l10n.todayRoutineCopied(copiedTitle, batchimOf(copiedTitle)),
+      state: ElumStateKind.success,
     );
   }
 

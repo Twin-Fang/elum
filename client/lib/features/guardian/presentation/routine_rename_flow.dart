@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/app_failure.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/routine_rename_sheet.dart';
 import '../../../core/widgets/show_failure.dart';
@@ -52,6 +53,10 @@ Future<Routine?> renameRoutineWithSheet(
     onSave: saveTitle,
   );
   if (title == null || !context.mounted) return null;
-  showElumToast(context, l10n.routineLibraryRenamed);
+  showElumToast(
+    context,
+    l10n.routineLibraryRenamed,
+    state: ElumStateKind.success,
+  );
   return renamedRoutine;
 }

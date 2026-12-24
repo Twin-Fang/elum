@@ -16,6 +16,7 @@ import '../application/profile_session.dart';
 import '../domain/profile_summary.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../member/application/member_providers.dart';
 
@@ -55,7 +56,7 @@ class _ProfileSwitchScreenState extends ConsumerState<ProfileSwitchScreen>
     final messenger = ScaffoldMessenger.maybeOf(context);
     final changed = context.l10n.profileSwitchChanged;
     context.popOrHome();
-    showElumToastOn(messenger, changed);
+    showElumToastOn(messenger, changed, state: ElumStateKind.success);
   }
 
   @override

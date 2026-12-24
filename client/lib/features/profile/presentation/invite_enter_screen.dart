@@ -21,6 +21,7 @@ import '../application/invite_enter_controller.dart';
 import '../data/profile_repository.dart';
 import '../domain/invite_problem.dart';
 import '../../../core/router/pop_or_home.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/router/routes.dart';
 
@@ -278,7 +279,7 @@ class _InviteEnterScreenState extends ConsumerState<InviteEnterScreen> {
     final nextRoute = await ref.read(onboardingExitRouteProvider).resolveAfterProfileReady();
     if (!mounted) return;
     context.go(nextRoute);
-    showElumToastOn(messenger, joined);
+    showElumToastOn(messenger, joined, state: ElumStateKind.success);
   }
 
   Future<void> _handleFailure(AppFailure failure) async {

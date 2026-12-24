@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/router/routes.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../member/application/plan_access.dart';
@@ -46,7 +47,13 @@ Future<void> openWeeklyReportStuckCard(
     ref.read(routineFlowProvider.notifier).loadExisting(routine);
     if (shouldSplit && stepId != null && ref.read(planAccessProvider).canSplitCards) {
       final addedCount = await CardSplitSheet.show(context, routineId: routine.id, stepId: stepId, originalTitle: stepTitle);
-      if (addedCount != null && context.mounted) showElumToast(context, l10n.cardSplitDoneToast(addedCount));
+      if (addedCount != null && context.mounted) {
+        showElumToast(
+          context,
+          l10n.cardSplitDoneToast(addedCount),
+          state: ElumStateKind.success,
+        );
+      }
       return;
     }
     ref.read(cardReviewFocusStepIdProvider.notifier).request(stepId);

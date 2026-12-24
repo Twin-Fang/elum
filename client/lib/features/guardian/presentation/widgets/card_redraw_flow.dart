@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../../shared/models/action_card.dart';
@@ -63,7 +64,13 @@ Future<void> _startRedraw({
   // 칸이 없음: 고르기는 그 카드를 다시 열 때 (다 그렸다고 토스트로만 알림). 실패는 지금 팝업
   final finishedJob = redrawJobs.jobFor(routineId, step.id);
   if (finishedJob is CardRedrawReady) {
-    if (rootContext.mounted) showElumToastOn(messenger, rootContext.l10n.cardRedrawReadyAwayToast);
+    if (rootContext.mounted) {
+      showElumToastOn(
+        messenger,
+        rootContext.l10n.cardRedrawReadyAwayToast,
+        state: ElumStateKind.success,
+      );
+    }
     return;
   }
   if (finishedJob is! CardRedrawFailed) return;
@@ -196,7 +203,13 @@ Future<void> _pickAndApply({
   if (appliedCard != null) {
     // 새 imagePath 가 오면 이미지 캐시 열쇠가 달라져 그림이 바뀐다
     notifier.applyStepImage(step.id, appliedCard.imagePath!, isAiPicture: true);
-    if (rootContext.mounted) showElumToastOn(messenger, rootContext.l10n.cardCandidateAppliedToast);
+    if (rootContext.mounted) {
+      showElumToastOn(
+        messenger,
+        rootContext.l10n.cardCandidateAppliedToast,
+        state: ElumStateKind.success,
+      );
+    }
     return;
   }
   final failureContext = targetContext();

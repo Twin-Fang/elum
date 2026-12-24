@@ -46,6 +46,7 @@ import '../../notification/application/push_permission_prompt.dart';
 import '../../../core/theme/card_layout.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_scaffold.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import 'widgets/routine_sent_toast.dart';
 import '../application/first_send_celebration.dart';
@@ -381,7 +382,11 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
     final isOrderChanged = _isOrderChanged(_orderSnapshot?.steps, steps);
     _leaveReorder(_reorderFocus);
     if (isOrderChanged) {
-      showElumToast(context, context.l10n.cardReviewReorderChangedToast);
+      showElumToast(
+        context,
+        context.l10n.cardReviewReorderChangedToast,
+        state: ElumStateKind.success,
+      );
     }
   }
 

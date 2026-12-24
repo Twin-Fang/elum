@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/home_notice_card.dart';
 import '../../../../core/widgets/show_failure.dart';
@@ -20,7 +21,7 @@ class MemoryObservationNoticeCard extends ConsumerWidget {
     final failure = await ref.read(memoryObservationNoticeProvider.notifier).applyAlways(observation);
     if (!context.mounted) return;
     if (failure == null) {
-      showElumToast(context, l10n.memoryObsDone);
+      showElumToast(context, l10n.memoryObsDone, state: ElumStateKind.success);
       return;
     }
     await showFailure(

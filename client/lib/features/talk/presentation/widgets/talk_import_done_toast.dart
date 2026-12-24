@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../domain/talk_post.dart';
 import 'talk_step_image.dart';
@@ -19,6 +20,7 @@ void showTalkImportDoneToast(
   actionLabel: actionLabel,
   onAction: onAction,
   picture: _pictureOf(postId, firstStep),
+  state: ElumStateKind.success,
 );
 
 /// 첫 카드 그림 (올린 그림·예시 그림·픽토그램이 하나도 없으면 null: 글자만)
