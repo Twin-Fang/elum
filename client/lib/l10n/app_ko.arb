@@ -2944,7 +2944,7 @@
   "@planManageSubscription": {"description": "스토어 구독 관리 화면 열기"},
   "planLegalBillingAppStore": "결제는 구매를 확인할 때 Apple ID 계정으로 청구돼요. 기간이 끝나기 최소 24시간 전에 해지하지 않으면 같은 기간과 가격으로 자동 갱신되고, 기간이 끝나기 전 24시간 안에 다음 요금이 청구돼요.",
   "@planLegalBillingAppStore": {"description": "법적 문구 — #1079 확정 전 초안 · App Store 자동 갱신 안내"},
-  "planLegalCancelAppStore": "구독 관리와 해지는 기기 설정의 Apple ID > 구독에서 할 수 있어요. 해지해도 남은 기간까지는 Pro를 쓸 수 있어요.",
+  "planLegalCancelAppStore": "구독 관리와 해지는 기기 설정 > [이름] > 구독에서 할 수 있어요. 해지해도 남은 기간까지는 Pro를 쓸 수 있어요.",
   "@planLegalCancelAppStore": {"description": "법적 문구 — #1079 확정 전 초안 · App Store 해지 안내"},
   "planLegalBillingPlayStore": "결제는 구매를 확인할 때 Google Play 계정으로 청구돼요. 해지하기 전까지 같은 기간과 가격으로 자동 갱신돼요.",
   "@planLegalBillingPlayStore": {"description": "법적 문구 — #1079 확정 전 초안 · Google Play 자동 갱신 안내"},

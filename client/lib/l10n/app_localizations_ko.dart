@@ -3791,7 +3791,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get planLegalCancelAppStore =>
-      '구독 관리와 해지는 기기 설정의 Apple ID > 구독에서 할 수 있어요. 해지해도 남은 기간까지는 Pro를 쓸 수 있어요.';
+      '구독 관리와 해지는 기기 설정 > [이름] > 구독에서 할 수 있어요. 해지해도 남은 기간까지는 Pro를 쓸 수 있어요.';
 
   @override
   String get planLegalBillingPlayStore =>
