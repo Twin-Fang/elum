@@ -115,6 +115,17 @@ platform :ios do
         FileUtils.mkdir_p(dir)
         File.write(File.join(dir, "release_notes.txt"), release_notes)
       end
+      # 언어별 문구(store_notes.py 가 만든 ko.txt, en-US.txt …)가 있으면 그 언어 파일을 덮어씀 (#1759)
+      notes_dir = (ENV["STORE_NOTES_DIR"] || "").strip
+      unless notes_dir.empty?
+        Dir.glob(File.join(notes_dir, "*.txt")).each do |note_path|
+          text = File.read(note_path).strip
+          next if text.empty?
+          dir = File.join(metadata_path, File.basename(note_path, ".txt"))
+          FileUtils.mkdir_p(dir)
+          File.write(File.join(dir, "release_notes.txt"), text)
+        end
+      end
       UI.message("📝 whatsNew 메타 작성: #{release_notes}")
 
       # 심사 메모(Notes)는 ios/fastlane/review_notes.txt 를 원본으로 삼아 매번 그 내용을 넣는다.
