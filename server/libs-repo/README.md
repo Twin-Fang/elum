@@ -1,0 +1,1 @@
+원본: https://nexus.chuseok22.com/repository/maven-releases/ 의 `com.chuseok22:logging:0.0.9` (https://github.com/Chuseok22/method-logging), `com.chuseok22:ApiChangeLog:1.0.1` (https://github.com/Chuseok22/api-change-log). 버전을 올리면 jar·pom·module 3개를 같은 경로에 받는다.

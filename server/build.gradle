@@ -16,13 +16,11 @@ java {
 
 repositories {
     mavenCentral()
+    // com.chuseok22 라이브러리 2개: 외부 넥서스가 꺼져도 빌드되게 레포 안에 둠 (#1205, libs-repo/README.md)
     maven {
-        name = 'chuseok22NexusReleases'
-        url = uri('https://nexus.chuseok22.com/repository/maven-releases/')
-        metadataSources {
-            mavenPom()
-            artifact()
-        }
+        name = 'vendoredChuseok22'
+        url = uri("$rootDir/libs-repo")
+        content { includeGroup 'com.chuseok22' }
     }
     // 보호자 닉네임 생성기(suh-random-engine)
     maven {
