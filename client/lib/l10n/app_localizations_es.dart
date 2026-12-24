@@ -6282,7 +6282,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String guardianHomeElumiTodayProgress(String name, int done, int total) {
-    return '$name 오늘 $done/$total';
+    return '$name hoy $done/$total';
   }
 
   @override

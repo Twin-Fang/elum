@@ -6165,7 +6165,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String guardianHomeElumiTodayProgress(String name, int done, int total) {
-    return '$name 오늘 $done/$total';
+    return '$name today $done/$total';
   }
 
   @override

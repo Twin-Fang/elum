@@ -74,9 +74,9 @@ class ChildRoutineTile extends StatelessWidget {
                   // 시안: `다하면`은 회색(#74757D), 보상은 검정 70% — 둘 다 16.
                   if (routine.hasReward) ...[
                     SizedBox(height: 10.h),
-                    Row(
-                      // 보상이 두 줄이 되면 `다하면` 은 첫 줄에 붙음
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    // 좁은 화면에서 `다하면` 옆이 모자라면 보상이 통째로 다음 줄로 (#1773)
+                    Wrap(
+                      spacing: space.xs,
                       children: [
                         Text(
                           context.l10n.childHomeRewardPrefix,
@@ -84,18 +84,13 @@ class ChildRoutineTile extends StatelessWidget {
                             color: colors.routineTileLabel,
                           ),
                         ),
-                        SizedBox(width: space.xs),
-                        Expanded(
-                          child: ContentLocale(
-                            language: routine.language,
-                            child: KeptText(
-                              routine.rewardDisplay,
-                              style: context.typo.body.copyWith(
-                                // 시안 검정 70% > 본문 색 토큰 70% (다크에서도 읽힘)
-                                color: colors.textPrimary.withValues(
-                                  alpha: 0.7,
-                                ),
-                              ),
+                        ContentLocale(
+                          language: routine.language,
+                          child: KeptText(
+                            routine.rewardDisplay,
+                            style: context.typo.body.copyWith(
+                              // 시안 검정 70% > 본문 색 토큰 70% (다크에서도 읽힘)
+                              color: colors.textPrimary.withValues(alpha: 0.7),
                             ),
                           ),
                         ),

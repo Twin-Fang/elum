@@ -40,6 +40,19 @@ public class UsageLimitSettings {
     return Duration.ofSeconds(integerReader.applyAsInt(ConfigKey.ROUTINE_REQUEST_COOLDOWN_SECONDS));
   }
 
+  /// 회원별 추가 질문 한도 (24시간 창)
+  public int routineQuestionDailyLimit() {
+    return integerReader.applyAsInt(ConfigKey.ROUTINE_QUESTION_DAILY_LIMIT);
+  }
+
+  public int routineAnswerMaxCount() {
+    return integerReader.applyAsInt(ConfigKey.ROUTINE_ANSWER_MAX_COUNT);
+  }
+
+  public int routineAnswerMaxLength() {
+    return integerReader.applyAsInt(ConfigKey.ROUTINE_ANSWER_MAX_LENGTH);
+  }
+
   /// 회원별 카드 그림 한도 (10분 창)
   public int routineStepImageLimitPerTenMinutes() {
     return integerReader.applyAsInt(ConfigKey.ROUTINE_STEP_IMAGE_LIMIT_PER_10_MINUTES);
