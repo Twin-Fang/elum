@@ -1651,6 +1651,7 @@
   "guideTipReadAction": "読んでみる",
   "guardianSettingsGuides": "保護者ガイド",
   "guardianHome{name}TodayProgress": "Elumi 今日 {done}/{total}",
+  "guardianHomeElumiTodayProgress": "{name} 今日 {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "今日の日課{total}件のうち{done}件を終えました。タップでElumi画面へ",
   "guardianHomeDetailNoRoutine": "日課を送るとここでカードを見られます",
   "routineSentViewOnElumiScreen": "Elumi画面で見る",

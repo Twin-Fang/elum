@@ -5817,7 +5817,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String guardianHomeElumiTodayProgress(String name, int done, int total) {
-    return '$name 오늘 $done/$total';
+    return '$name 今天 $done/$total';
   }
 
   @override
