@@ -102,6 +102,32 @@ TEST_FLAGS=(
 # 아무것도 안 하는 것이 곧 안전장치다.
 RELEASE_FLAGS=()
 
+# ── 서버 주소 확인 (release 전용, #1766) ────────────────────────────
+#
+# 주소 조건 3개: https, 옛 도메인 아님, /healthz 200 (인증서 확인 켠 채). 하나라도 어기면 빌드 실패
+# Secret 의 옛 주소가 스토어에 나가 새 설치자가 로그인하지 못한 일이 있었다
+RETIRED_SERVER_DOMAIN="chuseok22.com"
+HEALTH_CHECK_PATH="/healthz"
+
+check_server_address() {
+  local url status
+  url="$(grep -E '^ELUM_API_BASE_URL=' "$ENV_FILE" | tail -1 | cut -d= -f2- | tr -d '"'"'"' \r' || true)"
+  url="${url%/}"
+  case "$url" in
+    https://*) ;;
+    *) echo "::error::ELUM_API_BASE_URL 이 없거나 https 가 아닙니다" >&2; exit 1 ;;
+  esac
+  case "$url" in
+    *"$RETIRED_SERVER_DOMAIN"*) echo "::error::ELUM_API_BASE_URL 이 옛 서버(${RETIRED_SERVER_DOMAIN})입니다. Secret CLIENT_ENV_FILE 을 고치세요" >&2; exit 1 ;;
+  esac
+  status="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 --retry 3 --retry-delay 5 "${url}${HEALTH_CHECK_PATH}" || true)"
+  if [ "$status" != "200" ]; then
+    echo "::error::ELUM_API_BASE_URL 의 ${HEALTH_CHECK_PATH} 응답이 200 이 아닙니다 (${status:-연결 실패})" >&2
+    exit 1
+  fi
+  echo "✅ 서버 주소 확인: ${HEALTH_CHECK_PATH} 200"
+}
+
 # ── 적용 ─────────────────────────────────────────────────────────
 
 strip_dev_keys() {
@@ -210,4 +236,5 @@ if [ "$MODE" = "release" ]; then
     exit 1
   fi
   echo "✅ 런타임·컴파일타임 양쪽 모두 꺼진 것을 확인했습니다"
+  check_server_address
 fi
