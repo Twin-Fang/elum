@@ -1651,6 +1651,7 @@
   "guideTipReadAction": "Leer",
   "guardianSettingsGuides": "Guías para cuidadores",
   "guardianHome{name}TodayProgress": "Elumi hoy {done}/{total}",
+  "guardianHomeElumiTodayProgress": "{name} hoy {done}/{total}",
   "guardianHomeElumiTodayProgressSemantics": "Elumi terminó {done} de {total} rutinas hoy. Toca para ir al modo Elumi",
   "guardianHomeDetailNoRoutine": "Envía una rutina para ver aquí sus tarjetas",
   "routineSentViewOnElumiScreen": "Ver en la pantalla de Elumi",
