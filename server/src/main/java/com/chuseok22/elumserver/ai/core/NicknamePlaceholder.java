@@ -116,7 +116,7 @@ public final class NicknamePlaceholder {
       return out.toString();
     } catch (RuntimeException e) {
       // 치환만 포기한다 — AI 결과는 그대로 쓴다(자리표시가 보일 뿐 일과 생성은 이어진다).
-      log.warn("이룸이 이름 치환 실패, 원문 그대로 둔다", e);
+      log.warn("[nickname] name substitution failed, keeping original", e);
       return text;
     }
   }
@@ -165,7 +165,7 @@ public final class NicknamePlaceholder {
       out.append(text, searchFrom, text.length());
       return out.toString();
     } catch (RuntimeException e) {
-      log.warn("이룸이 이름 가리기 실패, 원문 그대로 둔다", e);
+      log.warn("[nickname] name masking failed, keeping original", e);
       return text;
     }
   }

@@ -250,7 +250,7 @@ public class RoutineStepEditService {
     } catch (CustomException e) {
       if (e.getErrorCode() == ErrorCode.AI_CREDIT_INSUFFICIENT
         || e.getErrorCode() == ErrorCode.AI_CREDIT_ACCOUNT_FROZEN) {
-        log.info("크레딧 거절 — 카드만 저장하고 그림은 건너뛴다: memberId={}, routineId={}, reason={}",
+        log.info("[routine step] credit rejected, saving card without image : memberId={}, routineId={}, reason={}",
           caller.memberId(), routineId, e.getErrorCode());
         return RoutineResponse.from(routine).withImageSkippedReason(e.getErrorCode().name());
       }

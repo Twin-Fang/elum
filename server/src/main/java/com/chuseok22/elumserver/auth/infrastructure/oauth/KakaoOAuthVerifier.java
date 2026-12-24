@@ -47,14 +47,14 @@ public class KakaoOAuthVerifier implements OAuthVerifier {
     String configuredAppId = oAuthProperties.kakao().appId();
     if (configuredAppId == null || configuredAppId.isBlank()) {
       // 앱 ID를 모르면 남의 앱 토큰을 걸러낼 수 없다. 통과시키지 않는다.
-      log.error("카카오 앱 ID가 설정되지 않아 토큰을 검증할 수 없습니다");
+      log.error("[kakao oauth] app id not configured, cannot verify token");
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
 
     JsonNode tokenInfo = get(TOKEN_INFO_URL, accessToken);
     String appId = tokenInfo.path("app_id").asText(null);
     if (!configuredAppId.equals(appId)) {
-      log.warn("카카오 토큰이 우리 앱을 위해 발급된 것이 아닙니다. appId={}", appId);
+      log.warn("[kakao oauth] token not issued for this app : appId={}", appId);
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
 
@@ -81,7 +81,7 @@ public class KakaoOAuthVerifier implements OAuthVerifier {
       return MAPPER.readTree(body);
     } catch (Exception e) {
       // 만료·위조·카카오 장애를 구분해 알리지 않는다. 공격자에게 힌트가 된다.
-      log.warn("카카오 API 호출에 실패했습니다. url={}", url, e);
+      log.warn("[kakao oauth] API call failed : url={}", url, e);
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
   }

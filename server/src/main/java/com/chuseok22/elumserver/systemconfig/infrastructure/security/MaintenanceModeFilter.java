@@ -66,7 +66,7 @@ public class MaintenanceModeFilter extends OncePerRequestFilter {
         chain.doFilter(request, response);
         return;
       }
-      log.info("[이전 잠금] 요청을 막았습니다 — {} {}", request.getMethod(), path);
+      log.info("[migration lock] request blocked : {} {}", request.getMethod(), path);
       FilterErrorResponseWriter.write(response, ErrorCode.MAINTENANCE_MODE, message());
       return;
     }
@@ -74,7 +74,7 @@ public class MaintenanceModeFilter extends OncePerRequestFilter {
       chain.doFilter(request, response);
       return;
     }
-    log.info("[점검 모드] 요청을 막았습니다 — {} {}", request.getMethod(), path);
+    log.info("[maintenance] request blocked : {} {}", request.getMethod(), path);
     FilterErrorResponseWriter.write(response, ErrorCode.MAINTENANCE_MODE, message());
   }
 
@@ -86,7 +86,7 @@ public class MaintenanceModeFilter extends OncePerRequestFilter {
     try {
       return systemConfigService.getBoolean(ConfigKey.MAINTENANCE_MODE);
     } catch (RuntimeException e) {
-      log.warn("[점검 모드] 설정을 읽지 못해 막지 않고 통과시킵니다", e);
+      log.warn("[maintenance] setting unreadable, letting through", e);
       return false;
     }
   }

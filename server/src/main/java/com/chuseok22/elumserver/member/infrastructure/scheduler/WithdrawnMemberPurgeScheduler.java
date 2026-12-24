@@ -43,7 +43,7 @@ public class WithdrawnMemberPurgeScheduler {
       expiredIds = withdrawnMemberService.findExpiredIds();
     } catch (Exception e) {
       // 밖으로 던져도 스케줄러가 삼킨다. 여기서 원인과 함께 남겨야 추적된다. 다음 정리 때 다시 돈다.
-      log.error("보관 기간이 지난 탈퇴 계정을 고르지 못했습니다 — 다음 정리 때 다시 시도합니다", e);
+      log.error("[withdrawn purge] selecting expired accounts failed, retrying on next run", e);
       return new PurgeResult(0, 0);
     }
 
@@ -55,12 +55,12 @@ public class WithdrawnMemberPurgeScheduler {
         purged++;
       } catch (Exception e) {
         failed++;
-        log.error("탈퇴 계정 완전 삭제에 실패했습니다 — 다음 정리 때 다시 시도합니다: memberId={}", memberId, e);
+        log.error("[withdrawn purge] account purge failed, retrying on next run : memberId={}", memberId, e);
       }
     }
 
     if (!expiredIds.isEmpty()) {
-      log.info("보관 기간이 지난 탈퇴 계정 정리: 대상={}, 지움={}, 실패={}", expiredIds.size(), purged, failed);
+      log.info("[withdrawn purge] expired accounts processed : targets={}, deleted={}, failed={}", expiredIds.size(), purged, failed);
     }
     return new PurgeResult(purged, failed);
   }

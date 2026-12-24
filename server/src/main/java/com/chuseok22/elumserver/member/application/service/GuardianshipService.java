@@ -107,7 +107,7 @@ public class GuardianshipService {
     // 완전 삭제의 계정 삭제를 막는다 — 구독 표 때 탈퇴가 그렇게 통째로 실패한 채 배포됐다. 치우고 흔적을 남긴다.
     List<Routine> stray = routineRepository.findAllByCreatedBy(memberId);
     if (!stray.isEmpty()) {
-      log.warn("관계 밖에 남은 일과를 지웁니다: memberId={}, count={}", memberId, stray.size());
+      log.warn("[guardianship] deleting routines left outside the relationship : memberId={}, count={}", memberId, stray.size());
       routineRepository.deleteAll(stray);
     }
   }
@@ -155,7 +155,7 @@ public class GuardianshipService {
     if (remaining.isEmpty()) {
       removeProfile(profile, now);
     }
-    log.info("이룸이에서 나갔습니다: memberId={}, profileId={}, 남은 보호자={}", memberId, profileId, remaining.size());
+    log.info("[guardianship] left elumi profile : memberId={}, profileId={}, remainingGuardians={}", memberId, profileId, remaining.size());
     return true;
   }
 

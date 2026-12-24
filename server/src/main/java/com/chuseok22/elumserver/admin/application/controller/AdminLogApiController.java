@@ -105,7 +105,7 @@ public class AdminLogApiController {
         .contentLength(size)
         .body(new InputStreamResource(body));
     } catch (IOException e) {
-      log.warn("[관리자 로그] 다운로드 준비 실패: path={}", path, e);
+      log.warn("[admin log] download preparation failed : path={}", path, e);
       throw new CustomException(ErrorCode.LOG_FILE_READ_FAILED);
     }
   }

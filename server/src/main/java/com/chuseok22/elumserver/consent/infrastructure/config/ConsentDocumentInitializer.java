@@ -54,7 +54,7 @@ public class ConsentDocumentInitializer implements ApplicationRunner {
       if (body == null) {
         // 본문을 못 읽었는데 빈 문서를 만들면 앱이 빈 약관을 띄운다. 그것보다는
         // 문서가 아예 없어서 앱이 번들 기본값으로 떨어지는 편이 낫다.
-        log.error("약관 기본 본문을 읽지 못해 문서를 만들지 않습니다. key={}", key);
+        log.error("[consent] default body unreadable, document not created : key={}", key);
         continue;
       }
       ConsentDocument document = new ConsentDocument();
@@ -67,7 +67,7 @@ public class ConsentDocumentInitializer implements ApplicationRunner {
       document.setRequired(key.isRequired());
       document.setPublishedAt(LocalDateTime.now());
       consentDocumentRepository.save(document);
-      log.info("약관 문서를 생성했습니다. key={} version={}", key, INITIAL_VERSION);
+      log.info("[consent] document created : key={}, version={}", key, INITIAL_VERSION);
     }
   }
 
@@ -78,7 +78,7 @@ public class ConsentDocumentInitializer implements ApplicationRunner {
   private void syncRequired(ConsentDocument document) {
     boolean lawful = document.getConsentKey().isRequired();
     if (document.isRequired() != lawful) {
-      log.warn("약관 필수 여부가 법이 정한 값과 달라 바로잡습니다. key={} {} -> {}",
+      log.warn("[consent] required flag differed from the legal value, corrected : key={}, {} -> {}",
         document.getConsentKey(), document.isRequired(), lawful);
       document.setRequired(lawful);
     }
@@ -89,7 +89,7 @@ public class ConsentDocumentInitializer implements ApplicationRunner {
     try (var stream = resource.getInputStream()) {
       return StreamUtils.copyToString(stream, StandardCharsets.UTF_8).strip();
     } catch (IOException e) {
-      log.error("약관 본문 파일을 읽지 못했습니다. path={}", key.getDefaultBodyResource(), e);
+      log.error("[consent] body file read failed : path={}", key.getDefaultBodyResource(), e);
       return null;
     }
   }

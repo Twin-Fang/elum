@@ -48,7 +48,7 @@ public class PictogramCatalog {
     this.ids = List.copyOf(ids);
     this.idSet = Set.copyOf(this.ids);
     if (fallbackId != null && !idSet.contains(fallbackId)) {
-      log.warn("픽토그램 폴백 id 가 카탈로그에 없어 폴백 없이 동작한다: fallbackId={}", fallbackId);
+      log.warn("[pictogram] fallback id not in catalog, running without fallback : fallbackId={}", fallbackId);
       this.fallbackId = null;
     } else {
       this.fallbackId = fallbackId;
@@ -125,14 +125,14 @@ public class PictogramCatalog {
   private static Loaded loadFromClasspath(String path) {
     ClassPathResource resource = new ClassPathResource(path);
     if (!resource.exists()) {
-      log.warn("픽토그램 카탈로그 파일이 없어 빈 카탈로그로 시작한다 — 모든 카드의 pictogramId 는 null 이다: path={}",
+      log.warn("[pictogram] catalog file missing, starting empty (every pictogramId is null) : path={}",
         path);
       return new Loaded(List.of(), null);
     }
     try (InputStream in = resource.getInputStream()) {
       return parse(in);
     } catch (IOException | RuntimeException e) {
-      log.warn("픽토그램 카탈로그를 읽지 못해 빈 카탈로그로 시작한다 — 모든 카드의 pictogramId 는 null 이다: path={}",
+      log.warn("[pictogram] catalog unreadable, starting empty (every pictogramId is null) : path={}",
         path, e);
       return new Loaded(List.of(), null);
     }

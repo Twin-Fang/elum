@@ -69,7 +69,7 @@ public class LocalFileRoutineImageStorage implements RoutineImageStorage {
       Files.write(file, image.bytes());
       return key;
     } catch (IOException e) {
-      log.warn("일과 이미지 저장 실패: batchId={}, stepOrder={}", batchId, stepOrder, e);
+      log.warn("[routine image] save failed : batchId={}, stepOrder={}", batchId, stepOrder, e);
       throw new CustomException(ErrorCode.ROUTINE_AI_GENERATION_FAILED);
     }
   }
@@ -81,7 +81,7 @@ public class LocalFileRoutineImageStorage implements RoutineImageStorage {
     }
     Path dir = base().resolve(batchId).normalize();
     if (!dir.startsWith(base())) {
-      log.warn("허용 범위 밖의 경로라 삭제하지 않습니다: batchId={}", batchId);
+      log.warn("[routine image] path outside allowed root, not deleting : batchId={}", batchId);
       return;
     }
     try (Stream<Path> paths = Files.walk(dir)) {
@@ -89,14 +89,14 @@ public class LocalFileRoutineImageStorage implements RoutineImageStorage {
         try {
           Files.deleteIfExists(path);
         } catch (IOException e) {
-          log.warn("고아 이미지 삭제 실패: path={}", path, e);
+          log.warn("[routine image] orphan delete failed : path={}", path, e);
         }
       });
-      log.info("저장 실패로 생성 이미지를 정리했습니다: batchId={}", batchId);
+      log.info("[routine image] generated images cleaned after save failure : batchId={}", batchId);
     } catch (java.nio.file.NoSuchFileException e) {
       // 이미지가 한 장도 안 만들어졌으면 폴더 자체가 없다. 정상이다.
     } catch (IOException e) {
-      log.warn("고아 이미지 정리 실패: batchId={}", batchId, e);
+      log.warn("[routine image] orphan cleanup failed : batchId={}", batchId, e);
     }
   }
 
@@ -184,12 +184,12 @@ public class LocalFileRoutineImageStorage implements RoutineImageStorage {
       }
       return key;
     } catch (IOException | RuntimeException e) {
-      log.warn("카드 사진 저장 실패: stepId={}", stepId, e);
+      log.warn("[card photo] save failed : stepId={}", stepId, e);
       if (temp != null) {
         try {
           Files.deleteIfExists(temp);
         } catch (IOException cleanup) {
-          log.warn("카드 사진 임시 파일 정리 실패: path={}", temp, cleanup);
+          log.warn("[card photo] temp file cleanup failed : path={}", temp, cleanup);
         }
       }
       throw new CustomException(ErrorCode.ROUTINE_STEP_IMAGE_SAVE_FAILED);
@@ -204,7 +204,7 @@ public class LocalFileRoutineImageStorage implements RoutineImageStorage {
     try {
       Files.deleteIfExists(resolve(key));
     } catch (IOException e) {
-      log.warn("카드 그림 삭제 실패: key={}", key, e);
+      log.warn("[routine image] card image delete failed : key={}", key, e);
     }
   }
 
@@ -216,7 +216,7 @@ public class LocalFileRoutineImageStorage implements RoutineImageStorage {
       // 운영체제의 형식 추측(probeContentType)은 환경마다 달라 확장자로 정한다 — 저장할 때 정한 확장자다.
       return new ImageContent(bytes, StoredImageFormat.contentTypeOf(key));
     } catch (IOException e) {
-      log.warn("일과 이미지 조회 실패: key={}", key, e);
+      log.warn("[routine image] read failed : key={}", key, e);
       throw new CustomException(ErrorCode.ROUTINE_STEP_IMAGE_NOT_FOUND);
     }
   }

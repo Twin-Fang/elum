@@ -270,7 +270,7 @@ public class AdminMemberService {
       throw new CustomException(ErrorCode.MEMBER_NOT_WITHDRAWN);
     }
     withdrawnMemberService.purge(memberId);
-    log.info("관리자가 탈퇴 계정을 즉시 완전 삭제했습니다: memberId={}, admin={}", memberId, adminUsername);
+    log.info("[admin member] withdrawn account purged immediately : memberId={}, admin={}", memberId, adminUsername);
   }
 
   // 상태 필터가 없으면 탈퇴 계정을 뺀다. 탈퇴 계정은 "탈퇴" 필터로만 본다.

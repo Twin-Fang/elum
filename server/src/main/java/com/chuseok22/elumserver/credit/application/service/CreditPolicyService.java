@@ -128,7 +128,7 @@ public class CreditPolicyService {
 
     // 이 서버는 바로 새 버전을 본다. 다른 서버는 캐시 TTL 안에 따라온다.
     cached = null;
-    log.info("크레딧 정책 발행: version={}, enabled={}, actor={}", nextVersion, draft.enabled(), actor);
+    log.info("[credit policy] published : version={}, enabled={}, actor={}", nextVersion, draft.enabled(), actor);
     return saved;
   }
 
@@ -172,7 +172,7 @@ public class CreditPolicyService {
       return JSON.writeValueAsString(byName);
     } catch (JsonProcessingException e) {
       // 문자열·정수 맵이라 실제로는 나지 않는다. 나면 발행을 실패시킨다 — 빈 정책을 남기지 않는다.
-      log.error("크레딧 정책 JSON 직렬화 실패: values={}", values, e);
+      log.error("[credit policy] JSON serialization failed : values={}", values, e);
       throw new CustomException(ErrorCode.INTERNAL_SERVER_ERROR);
     }
   }

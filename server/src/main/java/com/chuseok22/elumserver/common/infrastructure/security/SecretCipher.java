@@ -40,7 +40,7 @@ public class SecretCipher {
       ? deriveKey(secretProperties.masterKey())
       : null;
     if (this.key == null) {
-      log.warn("비밀값 마스터 키가 없습니다. 외부 API 키를 화면에서 저장할 수 없습니다.");
+      log.warn("[secret] master key missing, external API keys cannot be saved from the screen");
     }
   }
 
@@ -66,7 +66,7 @@ public class SecretCipher {
       return Base64.getEncoder().encodeToString(combined);
     } catch (Exception e) {
       // 암호화 실패의 원인에는 평문이 섞일 수 있으므로 예외 메시지를 로그에 남기지 않는다.
-      log.error("비밀값 암호화에 실패했습니다: {}", e.getClass().getSimpleName());
+      log.error("[secret] encryption failed : {}", e.getClass().getSimpleName());
       return null;
     }
   }
@@ -90,7 +90,7 @@ public class SecretCipher {
       cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(TAG_BITS, iv));
       return new String(cipher.doFinal(encrypted), StandardCharsets.UTF_8);
     } catch (Exception e) {
-      log.warn("비밀값 복호화에 실패했습니다. 마스터 키가 바뀌었거나 값이 손상됐습니다: {}",
+      log.warn("[secret] decryption failed, master key changed or value corrupted : {}",
         e.getClass().getSimpleName());
       return null;
     }

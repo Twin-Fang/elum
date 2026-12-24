@@ -78,7 +78,7 @@ public class RoutineStepPhotoService {
     try {
       return image.getBytes();
     } catch (IOException e) {
-      log.warn("카드 사진 업로드를 읽지 못했다", e);
+      log.warn("[card photo] upload unreadable", e);
       throw new CustomException(ErrorCode.ROUTINE_STEP_IMAGE_INVALID_TYPE);
     }
   }
@@ -129,7 +129,7 @@ public class RoutineStepPhotoService {
       }
       routineImageStorage.delete(oldKey);
     } catch (RuntimeException e) {
-      log.warn("카드의 옛 그림을 지우지 못했다: stepId={}, key={}", stepId, oldKey, e);
+      log.warn("[card photo] old image delete failed : stepId={}, key={}", stepId, oldKey, e);
     }
   }
 }

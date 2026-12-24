@@ -82,7 +82,7 @@ public class RefreshTokenService {
     if (linkId != null && !linkAccessValidator.isLinkActive(linkId)) {
       int revoked = refreshTokenRevoker.revokeDeviceInNewTransaction(
         current.getMemberId(), current.getDeviceId(), now, RevokeReason.DEVICE_UNLINKED);
-      log.info("끊긴 연결의 이룸이 휴대폰 갱신을 거절했습니다. memberId={}, deviceId={}, 끊은 세션={}",
+      log.info("[refresh token] rejected for a disconnected device : memberId={}, deviceId={}, disconnectedSessions={}",
         current.getMemberId(), current.getDeviceId(), revoked);
       throw new CustomException(ErrorCode.REFRESH_TOKEN_INVALID);
     }
@@ -104,7 +104,7 @@ public class RefreshTokenService {
         ? refreshTokenRevoker.revokeDeviceInNewTransaction(
             current.getMemberId(), current.getDeviceId(), now, RevokeReason.REUSE_DETECTED)
         : refreshTokenRevoker.revokeGuardianSessionsInNewTransaction(current.getMemberId(), now);
-      log.warn("리프레시 토큰이 재사용되어 세션을 끊었습니다. memberId={}, 이룸이 휴대폰={}, 끊은 수={}",
+      log.warn("[refresh token] reuse detected, sessions revoked : memberId={}, isElumiDevice={}, revoked={}",
         current.getMemberId(), linkId != null, revoked);
       throw new CustomException(ErrorCode.REFRESH_TOKEN_REUSED);
     }
@@ -113,7 +113,7 @@ public class RefreshTokenService {
     // 사유가 비었으면(V27 이전에 끊긴 행) 회전인지 로그아웃인지 몰라 역시 거절만 한다 — 모르는 신호로
     // 다른 휴대폰까지 끊으면 D1 이 그대로 남는다. 끊긴 토큰은 어차피 쓸 수 없다.
     if (current.getRevokedAt() != null) {
-      log.info("이미 끊긴 리프레시 토큰으로 갱신을 거절했습니다. memberId={}, 사유={}",
+      log.info("[refresh token] rejected, token already revoked : memberId={}, reason={}",
         current.getMemberId(), current.getRevokeReason());
       throw new CustomException(ErrorCode.REFRESH_TOKEN_INVALID);
     }

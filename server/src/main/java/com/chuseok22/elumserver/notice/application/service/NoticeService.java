@@ -439,7 +439,7 @@ public class NoticeService {
     try {
       bytes = image.getBytes();
     } catch (IOException e) {
-      log.warn("공지 이미지 읽기 실패: name={}", image.getOriginalFilename(), e);
+      log.warn("[notice] image read failed : name={}", image.getOriginalFilename(), e);
       throw new CustomException(ErrorCode.NOTICE_IMAGE_INVALID_TYPE);
     }
     NoticeImageType type = NoticeImageType.detect(bytes)

@@ -169,7 +169,7 @@ public class LogFileLocator {
         .sorted(Comparator.comparing(FileItem::lastModified).reversed())
         .toList();
     } catch (IOException e) {
-      log.warn("[관리자 로그] 폴더 목록 읽기 실패: dir={}", dir, e);
+      log.warn("[admin log] directory listing failed : dir={}", dir, e);
       throw new CustomException(ErrorCode.LOG_FILE_READ_FAILED);
     }
   }
@@ -188,7 +188,7 @@ public class LogFileLocator {
         deletable
       ));
     } catch (IOException e) {
-      log.debug("[관리자 로그] 목록 중 사라진 파일: {}", path);
+      log.debug("[admin log] file disappeared while listing : {}", path);
       return Optional.empty();
     }
   }

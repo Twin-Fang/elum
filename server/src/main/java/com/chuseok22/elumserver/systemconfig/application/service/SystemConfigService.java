@@ -58,7 +58,7 @@ public class SystemConfigService {
     try {
       number = Integer.parseInt(getString(key).trim());
     } catch (NumberFormatException e) {
-      log.warn("시스템 설정 정수 파싱 실패, 기본값 사용: key={}, value={}", key, storedValue(key));
+      log.warn("[system config] integer parse failed, using default : key={}, value={}", key, storedValue(key));
       return Integer.parseInt(defaultValueFor(key));
     }
     // 범위 밖 저장값(수동 DB 조작·옛 규칙으로 저장) > 기본값 (한도 0·세마포어 0 같은 멈춤 방지)
@@ -73,7 +73,7 @@ public class SystemConfigService {
     try {
       return Double.parseDouble(getString(key).trim());
     } catch (NumberFormatException e) {
-      log.warn("시스템 설정 소수 파싱 실패, 기본값 사용: key={}, value={}", key, storedValue(key));
+      log.warn("[system config] decimal parse failed, using default : key={}, value={}", key, storedValue(key));
       return Double.parseDouble(defaultValueFor(key));
     }
   }
@@ -88,7 +88,7 @@ public class SystemConfigService {
     if ("false".equalsIgnoreCase(value)) {
       return false;
     }
-    log.warn("시스템 설정 불리언 파싱 실패, 기본값 사용: key={}, value={}", key, value);
+    log.warn("[system config] boolean parse failed, using default : key={}, value={}", key, value);
     return Boolean.parseBoolean(defaultValueFor(key));
   }
 
@@ -106,7 +106,7 @@ public class SystemConfigService {
     }
     String decrypted = secretCipher.decrypt(stored);
     if (decrypted == null) {
-      log.warn("비밀값을 풀지 못했습니다. 다시 저장해야 합니다: key={}", key);
+      log.warn("[system config] secret could not be decrypted, save it again : key={}", key);
       return "";
     }
     return decrypted;
@@ -339,7 +339,7 @@ public class SystemConfigService {
         .forEach(config -> loaded.put(config.getConfigKey(), config.getConfigValue()));
       cache = Map.copyOf(loaded);
     } catch (Exception e) {
-      log.warn("시스템 설정 캐시 리로드 실패, 기존 캐시 유지", e);
+      log.warn("[system config] cache reload failed, keeping current cache", e);
     } finally {
       cacheLoadedAtMillis = System.currentTimeMillis();
     }

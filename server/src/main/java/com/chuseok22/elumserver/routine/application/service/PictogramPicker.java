@@ -79,7 +79,7 @@ public class PictogramPicker {
     }
     try {
       if (aiDailyBudgetGuard.isReached()) {
-        log.warn("AI 하루 비용 상한 — 픽토그램 고르기를 건너뛰고 폴백을 쓴다");
+        log.warn("[pictogram] daily AI cost cap, skipping selection and using fallback");
         return catalog.fallbackId();
       }
       if (!requestGuard.tryRecordPictogram(memberId)) {
@@ -93,18 +93,18 @@ public class PictogramPicker {
         .get(timeout.toMillis(), TimeUnit.MILLISECONDS);
       String resolved = catalog.resolve(readPictogramId(json));
       if (resolved != null && !resolved.equals(catalog.fallbackId())) {
-        log.info("픽토그램 선택: pictogramId={}", resolved);
+        log.info("[pictogram] selected : pictogramId={}", resolved);
       } else {
-        log.info("픽토그램 폴백 적용: responseLength={}", LogTextLength.of(json));
+        log.info("[pictogram] fallback applied : responseLength={}", LogTextLength.of(json));
       }
       return resolved;
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      log.warn("픽토그램 고르기 중단 — 폴백을 쓴다", e);
+      log.warn("[pictogram] selection stopped, using fallback", e);
       return catalog.fallbackId();
     } catch (Exception e) {
       // 타임아웃·호출 실패·파싱 실패·제공자 사용 불가 전부 같다 — 카드는 폴백 그림으로 만든다.
-      log.warn("픽토그램 고르기 실패 — 폴백을 쓴다: titleLength={}", LogTextLength.of(title), e);
+      log.warn("[pictogram] selection failed, using fallback : titleLength={}", LogTextLength.of(title), e);
       return catalog.fallbackId();
     }
   }

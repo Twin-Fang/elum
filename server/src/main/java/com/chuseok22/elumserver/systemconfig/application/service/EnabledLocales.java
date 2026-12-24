@@ -32,7 +32,7 @@ public class EnabledLocales {
     try {
       return parse(systemConfigService.getString(ConfigKey.ENABLED_CONTENT_LOCALES));
     } catch (RuntimeException e) {
-      log.warn("[EnabledLocales] 설정을 읽지 못해 ko 만 켜진 것으로 봅니다", e);
+      log.warn("[enabled locales] setting unreadable, treating only ko as on", e);
       return Collections.unmodifiableSet(EnumSet.of(AppLocale.KO));
     }
   }
@@ -65,7 +65,7 @@ public class EnabledLocales {
         try {
           result.add(AppLocale.fromCode(code));
         } catch (IllegalArgumentException e) {
-          log.warn("[EnabledLocales] 알 수 없는 언어 코드는 건너뜁니다: {}", token);
+          log.warn("[enabled locales] unknown language code skipped : {}", token);
         }
       }
     }

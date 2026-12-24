@@ -199,7 +199,7 @@ public class AdminNoticeController {
     // 화면은 그대로 그리되 상태 코드는 실패로 둔다. 200 이면 모니터링이 성공으로 센다.
     // 저장 실패처럼 관리자가 고칠 수 없는 것은 500 그대로 둔다.
     response.setStatus(e.getErrorCode().getStatus().value());
-    log.info("[공지 관리] 저장 거부 {} — 공지 {}", e.getErrorCode().name(), editingId == null ? "(새 공지)" : editingId);
+    log.info("[admin notice] save rejected : {}, notice={}", e.getErrorCode().name(), editingId == null ? "(new)" : editingId);
     return EDIT_VIEW;
   }
 
@@ -244,7 +244,7 @@ public class AdminNoticeController {
       return JSON.writeValueAsString(data);
     } catch (JsonProcessingException e) {
       // 미리보기가 없어도 편집은 된다. 빈 자료로 그리고 원인은 남긴다.
-      log.warn("[공지 관리] 미리보기 자료를 만들지 못했습니다", e);
+      log.warn("[admin notice] preview data build failed", e);
       return "{\"hideDays\":7,\"notices\":[]}";
     }
   }
