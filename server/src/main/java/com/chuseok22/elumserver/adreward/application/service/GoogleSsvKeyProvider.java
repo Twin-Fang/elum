@@ -110,10 +110,10 @@ public class GoogleSsvKeyProvider implements SsvKeyProvider {
     } catch (RuntimeException e) {
       if (!keys.isEmpty()) {
         // 만료됐거나 새 키를 못 받았어도 아는 키로는 검증할 수 있다. 완전히 멈추는 것보다 낫다.
-        log.warn("Google SSV 공개키를 새로 받지 못해 가진 캐시로 검증한다: {}", e.toString());
+        log.warn("[ad ssv key] refresh failed, verifying with cached keys : {}", e.toString());
         return;
       }
-      log.error("Google SSV 공개키를 받지 못했고 캐시도 없다", e);
+      log.error("[ad ssv key] fetch failed and no cache", e);
       throw new SsvKeysUnavailableException("Google 공개키를 받지 못했다", e);
     }
   }
@@ -136,7 +136,7 @@ public class GoogleSsvKeyProvider implements SsvKeyProvider {
           result.put(keyId, factory.generatePublic(new X509EncodedKeySpec(Base64.getDecoder().decode(der))));
         } catch (Exception e) {
           // 키 하나가 깨졌다고 나머지까지 못 쓰게 하지 않는다.
-          log.warn("Google SSV 공개키 하나를 읽지 못했다: keyId={}", keyId);
+          log.warn("[ad ssv key] one public key unreadable : keyId={}", keyId);
         }
       }
       if (result.isEmpty()) {

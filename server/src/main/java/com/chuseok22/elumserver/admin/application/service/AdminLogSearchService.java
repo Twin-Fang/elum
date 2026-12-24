@@ -83,7 +83,7 @@ public class AdminLogSearchService {
         matched += keepIfMatches(current, filter, kept, max);
       }
     } catch (IOException e) {
-      log.warn("[관리자 로그] 로그 검색 중 읽기 실패: path={}", target, e);
+      log.warn("[admin log] read failed during search : path={}", target, e);
       throw new CustomException(ErrorCode.LOG_FILE_READ_FAILED);
     }
 

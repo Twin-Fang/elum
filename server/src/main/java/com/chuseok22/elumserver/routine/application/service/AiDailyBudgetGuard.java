@@ -76,7 +76,7 @@ public class AiDailyBudgetGuard {
     // -1 말고 음수나 숫자가 아닌 값은 뜻이 없다. 잘못 넣은 값 하나로 모든 생성이 멈추지
     // 않도록 끈 것으로 본다 — 계정 한도의 이상한 음수와 같은 처리다.
     if (Double.isNaN(budget) || budget < 0) {
-      log.warn("알 수 없는 AI 하루 비용 상한 — 끈 것으로 본다: value={}", budget);
+      log.warn("[ai budget] unknown daily cost cap, treated as off : value={}", budget);
       return false;
     }
     double spent;
@@ -86,11 +86,11 @@ public class AiDailyBudgetGuard {
       // created_at 인덱스(idx_ai_call_log_created)를 탄다.
       spent = aiCallLogRepository.statsSince(todayStart()).getTotalCostUsd();
     } catch (Exception e) {
-      log.warn("오늘 AI 비용 집계 실패 — 상한을 보지 않고 통과시킨다", e);
+      log.warn("[ai budget] today's cost aggregation failed, letting through without cap", e);
       return false;
     }
     if (spent >= budget) {
-      log.warn("AI 하루 비용 상한 도달 — 새 AI 생성을 멈춘다: spentUsd={}, budgetUsd={}", spent, budget);
+      log.warn("[ai budget] daily cost cap reached, stopping new AI generation : spentUsd={}, budgetUsd={}", spent, budget);
       notifyBudgetReached(spent, budget);
       return true;
     }

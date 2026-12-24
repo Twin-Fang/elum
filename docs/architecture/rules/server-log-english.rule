@@ -1,0 +1,4 @@
+description=서버 로그 문구는 영어 + [기능] 접두사 (#1138). 한글 문구를 넣지 않음. 판정: ledger check (CI 연결 없음)
+paths=server/src/main/java/
+extensions=.java
+pattern=log\.(info|warn|error|debug|trace)\(\s*"[^"]*[가-힣]

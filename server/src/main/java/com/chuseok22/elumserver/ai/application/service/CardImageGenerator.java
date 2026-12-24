@@ -115,12 +115,12 @@ public class CardImageGenerator {
       try {
         scene = usableScene(imagePromptTranslator.translateImagePrompt(request.descriptionWithGuardianRequest()));
       } catch (Exception e) {
-        log.warn("영어 장면 번역 실패 — 이 카드는 OpenAI 로 그린다: provider={}, descriptionLength={}",
+        log.warn("[card image] scene translation failed, drawing with OpenAI : provider={}, descriptionLength={}",
           selected, LogTextLength.of(request.description()), e);
         return fallbackToOpenAi(request, client, e, null);
       }
       if (scene == null) {
-        log.warn("번역 결과를 영어 장면으로 쓸 수 없다(비었거나 영어가 아닌 글자·너무 김) — 이 카드는 OpenAI 로 그린다");
+        log.warn("[card image] translation unusable as English scene (empty, non-English or too long), drawing with OpenAI");
         return fallbackToOpenAi(request, client, new IllegalStateException("번역 결과를 쓸 수 없음"), null);
       }
     }
@@ -132,7 +132,7 @@ public class CardImageGenerator {
         ? client.generate(scene, request.characterType(), seed)
         : client.generateWithGuardianRequest(scene, request.characterType(), seed);
     } catch (Exception e) {
-      log.warn("{} 그림 실패 — 이 카드는 OpenAI 로 그린다: sceneLength={}", selected, LogTextLength.of(scene), e);
+      log.warn("[card image] {} image failed, drawing with OpenAI : sceneLength={}", selected, LogTextLength.of(scene), e);
       // 다시 그리기면 Cloudflare 와 같은 요청 반영 장면을 OpenAI 에도 (첫 그림은 기존대로)
       return fallbackToOpenAi(request, client, e, request.guardianRequest() == null ? null : scene);
     }
@@ -162,19 +162,19 @@ public class CardImageGenerator {
     try {
       scene = usableScene(imagePromptTranslator.translateRealisticImagePrompt(request.descriptionWithGuardianRequest()));
     } catch (Exception e) {
-      log.warn("실사 장면 번역 실패 — 이 카드는 OpenAI 로 그린다: provider={}, descriptionLength={}",
+      log.warn("[card image] realistic scene translation failed, drawing with OpenAI : provider={}, descriptionLength={}",
         selected, LogTextLength.of(request.description()), e);
       return fallbackToOpenAi(request, client, e, null);
     }
     if (scene == null) {
-      log.warn("실사 번역 결과를 영어 장면으로 쓸 수 없다(비었거나 영어가 아닌 글자·너무 김) — 이 카드는 OpenAI 로 그린다");
+      log.warn("[card image] realistic translation unusable as English scene (empty, non-English or too long), drawing with OpenAI");
       return fallbackToOpenAi(request, client, new IllegalStateException("번역 결과를 쓸 수 없음"), null);
     }
 
     try {
       return client.generateRealistic(scene, FluxSeed.of(request.seedKey()));
     } catch (Exception e) {
-      log.warn("{} 실사 그림 실패 — 이 카드는 OpenAI 로 그린다: sceneLength={}", selected, LogTextLength.of(scene), e);
+      log.warn("[card image] {} realistic image failed, drawing with OpenAI : sceneLength={}", selected, LogTextLength.of(scene), e);
       return fallbackToOpenAi(request, client, e, null);
     }
   }

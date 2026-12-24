@@ -167,7 +167,7 @@ public class OpenAiTextClient implements TextGenerationClient {
     );
 
     long startedAt = System.currentTimeMillis();
-    log.info("OpenAI 텍스트 생성 호출 시작: model={}, callType={}", model, callType);
+    log.info("[openai text] call start : model={}, callType={}", model, callType);
     try {
       OpenAiChatResponse response = restClient.post()
         .uri("/v1/chat/completions")
@@ -178,13 +178,13 @@ public class OpenAiTextClient implements TextGenerationClient {
 
       String content = extractContent(response);
       long elapsedMs = System.currentTimeMillis() - startedAt;
-      log.info("OpenAI 텍스트 생성 호출 완료: model={}, elapsedMs={}, responseLength={}",
+      log.info("[openai text] call done : model={}, elapsedMs={}, responseLength={}",
         model, elapsedMs, LogTextLength.of(content));
       aiCallLogService.recordSuccess(callType, model, elapsedMs, toUsageMetadata(response));
       return content;
     } catch (Exception e) {
       long elapsedMs = System.currentTimeMillis() - startedAt;
-      log.warn("OpenAI 텍스트 생성 호출 실패: model={}, elapsedMs={}", model, elapsedMs, e);
+      log.warn("[openai text] call failed : model={}, elapsedMs={}", model, elapsedMs, e);
       aiCallLogService.recordFailure(callType, model, elapsedMs, e.getMessage());
       throw e;
     }

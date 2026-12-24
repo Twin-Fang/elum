@@ -122,7 +122,7 @@ public class SubscriptionService {
 
     recordHistory(memberId, SubscriptionHistoryAction.GRANT, beforePlan, PlanType.PRO,
       isLimitedPeriod ? days : null, beforeExpiresAt, expiresAt, reason.trim(), actor, now);
-    log.info("관리자가 Pro를 발급했습니다: memberId={}, expiresAt={}, reason={}, actor={}",
+    log.info("[pro grant] issued by admin : memberId={}, expiresAt={}, reason={}, actor={}",
       memberId, expiresAt, reason, actor);
     return saved;
   }
@@ -149,7 +149,7 @@ public class SubscriptionService {
 
       recordHistory(memberId, SubscriptionHistoryAction.REVOKE, beforePlan, PlanType.FREE,
         null, beforeExpiresAt, null, reasonOrDefault, actor, now);
-      log.info("관리자가 Pro를 회수했습니다: memberId={}, actor={}", memberId, actor);
+      log.info("[pro grant] revoked by admin : memberId={}, actor={}", memberId, actor);
     });
   }
 

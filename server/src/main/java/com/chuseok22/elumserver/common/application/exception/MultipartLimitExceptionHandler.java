@@ -33,7 +33,7 @@ public class MultipartLimitExceptionHandler {
 
   @ExceptionHandler(MaxUploadSizeExceededException.class)
   public ResponseEntity<ErrorResponse> handleMaxUploadSize(MaxUploadSizeExceededException e, HttpServletRequest request) {
-    log.warn("[MaxUploadSizeExceededException] 한도 초과 uri={}: {}", request.getRequestURI(), e.getMessage());
+    log.warn("[error] MaxUploadSizeExceededException over limit : uri={}, {}", request.getRequestURI(), e.getMessage());
     if (!request.getRequestURI().startsWith("/api/")) {
       return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).build();
     }

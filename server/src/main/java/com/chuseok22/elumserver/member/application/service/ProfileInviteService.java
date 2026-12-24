@@ -109,7 +109,7 @@ public class ProfileInviteService {
     profileInviteRepository.save(invite);
 
     // 코드 원문은 찍지 않는다. 이 값은 그대로 이룸이 일과를 여는 자격증명이다.
-    log.info("초대 코드 발급: memberId={}, profileId={}, expiresAt={}", memberId, profileId, invite.getExpiresAt());
+    log.info("[profile invite] code issued : memberId={}, profileId={}, expiresAt={}", memberId, profileId, invite.getExpiresAt());
     return new ProfileInviteResponse(code, invite.getExpiresAt(), CodeDigest.CODE_TTL.toSeconds());
   }
 
@@ -242,7 +242,7 @@ public class ProfileInviteService {
     // 합류 저장이 끝난 성공 경로에서만 발행 (실패 경로는 위에서 예외로 빠짐)
     eventPublisher.publishEvent(new CoGuardianJoinedEvent(profileId, memberId));
 
-    log.info("초대 코드로 합류: memberId={}, profileId={}, issuedBy={}, 지운 빈 이룸이={}",
+    log.info("[profile invite] joined by code : memberId={}, profileId={}, issuedBy={}, removedEmptyProfiles={}",
       memberId, profileId, invite.getIssuedBy(), removed.size());
     return new ProfileJoinResponse(ProfileSummaryResponse.from(profile), removed);
   }
@@ -264,7 +264,7 @@ public class ProfileInviteService {
     invite.setFailedAttempts(invite.getFailedAttempts() + 1);
     if (invite.getFailedAttempts() >= CodeDigest.MAX_FAILED_ATTEMPTS && invite.getRevokedAt() == null) {
       invite.setRevokedAt(now);
-      log.warn("초대 코드 시도 횟수 초과로 폐기: inviteId={}", invite.getId());
+      log.warn("[profile invite] code discarded, attempt limit exceeded : inviteId={}", invite.getId());
     }
   }
 }

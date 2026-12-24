@@ -72,7 +72,7 @@ public class CreditAccountService {
     }
     AiCreditAccount created = new AiCreditAccount();
     created.setMemberId(memberId);
-    log.info("크레딧 계정 생성(첫 요청): memberId={}", memberId);
+    log.info("[credit account] created on first request : memberId={}", memberId);
     return lockAccountById(accountRepository.save(created).getId());
   }
 
@@ -86,7 +86,7 @@ public class CreditAccountService {
   public AiCreditAccount lockAccountById(String accountId) {
     AiCreditAccount account = accountRepository.findByIdForUpdate(accountId)
       .orElseThrow(() -> {
-        log.error("크레딧 계정을 잠그지 못했다 — 행이 없다: accountId={}", accountId);
+        log.error("[credit account] lock failed, row missing : accountId={}", accountId);
         return new CustomException(ErrorCode.AI_CREDIT_UNAVAILABLE);
       });
     return refreshed(account);
@@ -274,16 +274,16 @@ public class CreditAccountService {
       if (account.getMemberId() == null) {
         if (accountRepository.findByMemberId(memberId).isPresent()) {
           // 이 회원이 이미 첫 요청으로 새 계정을 받았다. 둘을 합치는 일은 관리자 판단으로 남긴다.
-          log.warn("재가입 계정 재연결 보류 — 회원에게 이미 계정이 있다: memberId={}, accountId={}",
+          log.warn("[credit account] rejoin relink held, member already has an account : memberId={}, accountId={}",
             memberId, account.getId());
           return;
         }
         account.setMemberId(memberId);
         accountRepository.save(account);
-        log.info("재가입 회원에 크레딧 계정을 다시 붙였다: memberId={}, accountId={}", memberId, account.getId());
+        log.info("[credit account] reattached to rejoined member : memberId={}, accountId={}", memberId, account.getId());
       } else if (!account.getMemberId().equals(memberId)) {
         // 한 소셜 신원은 한 회원에게만 있다. 여기 오면 데이터가 어긋난 것이라 빼앗지 않고 남긴다.
-        log.warn("다른 회원이 쓰는 신원 키 — 연결하지 않는다: memberId={}, accountId={}", memberId, account.getId());
+        log.warn("[credit account] identity key used by another member, not linked : memberId={}, accountId={}", memberId, account.getId());
       }
       return;
     }

@@ -60,7 +60,7 @@ public class JwkKeyResolver {
 
     PublicKey key = fetched.keys().get(kid);
     if (key == null) {
-      log.warn("JWKS에 없는 kid입니다. url={}, kid={}", jwksUrl, kid);
+      log.warn("[jwks] unknown kid : url={}, kid={}", jwksUrl, kid);
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
     return key;
@@ -74,7 +74,7 @@ public class JwkKeyResolver {
         .retrieve()
         .body(String.class);
     } catch (Exception e) {
-      log.warn("JWKS 조회에 실패했습니다. url={}", jwksUrl, e);
+      log.warn("[jwks] fetch failed : url={}", jwksUrl, e);
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
 
@@ -110,7 +110,7 @@ public class JwkKeyResolver {
     } catch (CustomException e) {
       throw e;
     } catch (Exception e) {
-      log.warn("JWKS 파싱에 실패했습니다. url={}", jwksUrl, e);
+      log.warn("[jwks] parse failed : url={}", jwksUrl, e);
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
   }

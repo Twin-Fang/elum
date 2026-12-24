@@ -105,7 +105,7 @@ public class OpenAiImageClient implements ImageGenerationClient {
     String apiKey = systemConfigService.getSecret(ConfigKey.OPENAI_API_KEY);
 
     long startedAt = System.currentTimeMillis();
-    log.info("OpenAI 이미지 생성 호출 시작: model={}, quality={}, characterType={}",
+    log.info("[openai image] call start : model={}, quality={}, characterType={}",
       model, quality, characterType);
     try {
       OpenAiImageResponse response = requestImageWithRateLimitRetry(apiKey, Map.of(
@@ -125,12 +125,12 @@ public class OpenAiImageClient implements ImageGenerationClient {
       aiCallLogService.recordSuccess(
         AiCallType.OPENAI_IMAGE, model, System.currentTimeMillis() - startedAt,
         toUsageMetadata(response));
-      log.info("OpenAI 이미지 생성 호출 완료: model={}, elapsedMs={}",
+      log.info("[openai image] call done : model={}, elapsedMs={}",
         model, System.currentTimeMillis() - startedAt);
       return image;
     } catch (Exception e) {
       long elapsedMs = System.currentTimeMillis() - startedAt;
-      log.warn("OpenAI 이미지 생성 호출 실패: model={}, elapsedMs={}", model, elapsedMs, e);
+      log.warn("[openai image] call failed : model={}, elapsedMs={}", model, elapsedMs, e);
       aiCallLogService.recordFailure(AiCallType.OPENAI_IMAGE, model, elapsedMs, e.getMessage());
       throw e;
     }
@@ -159,11 +159,11 @@ public class OpenAiImageClient implements ImageGenerationClient {
         boolean isRetryExhausted = retryCount >= MAX_RATE_LIMIT_RETRY_COUNT
           || totalWaitMilliseconds + waitMilliseconds > MAX_RATE_LIMIT_TOTAL_WAIT_MILLISECONDS;
         if (isRetryExhausted) {
-          log.warn("OpenAI 이미지 429 재시도 한도 초과: retryCount={}, totalWaitMs={}",
+          log.warn("[openai image] 429 retry limit exceeded : retryCount={}, totalWaitMs={}",
             retryCount, totalWaitMilliseconds);
           throw e;
         }
-        log.info("OpenAI 이미지 429 대기 후 재시도: retryCount={}, waitMs={}", retryCount + 1, waitMilliseconds);
+        log.info("[openai image] waiting after 429 then retrying : retryCount={}, waitMs={}", retryCount + 1, waitMilliseconds);
         sleepOrThrow(waitMilliseconds, e);
         totalWaitMilliseconds += waitMilliseconds;
       }

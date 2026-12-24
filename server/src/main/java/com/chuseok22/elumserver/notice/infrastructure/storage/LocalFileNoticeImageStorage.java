@@ -37,7 +37,7 @@ public class LocalFileNoticeImageStorage implements NoticeImageStorage {
       Files.write(file, bytes);
       return key;
     } catch (IOException e) {
-      log.warn("공지 이미지 저장 실패: noticeId={}", noticeId, e);
+      log.warn("[notice image] save failed : noticeId={}", noticeId, e);
       throw new CustomException(ErrorCode.NOTICE_IMAGE_SAVE_FAILED);
     }
   }
@@ -54,7 +54,7 @@ public class LocalFileNoticeImageStorage implements NoticeImageStorage {
         .orElse("application/octet-stream");
       return new ImageContent(bytes, contentType);
     } catch (IOException e) {
-      log.warn("공지 이미지 조회 실패: key={}", key);
+      log.warn("[notice image] read failed : key={}", key);
       throw new CustomException(ErrorCode.NOTICE_IMAGE_NOT_FOUND);
     }
   }
@@ -77,7 +77,7 @@ public class LocalFileNoticeImageStorage implements NoticeImageStorage {
         }
       }
     } catch (IOException e) {
-      log.warn("공지 이미지 삭제 실패(다음 흐름은 계속한다): key={}", key, e);
+      log.warn("[notice image] delete failed (flow continues) : key={}", key, e);
     }
   }
 

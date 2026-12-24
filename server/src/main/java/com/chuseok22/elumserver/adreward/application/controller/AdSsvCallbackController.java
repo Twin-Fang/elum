@@ -50,14 +50,14 @@ public class AdSsvCallbackController implements AdSsvCallbackControllerDocs {
       // 디코딩 전 원문이 필요하다 — 서명은 원문 쿼리에 대한 것이다.
       callback = verifier.verify(request.getQueryString());
     } catch (SsvInvalidException e) {
-      log.warn("광고 보상 콜백을 거절했다(서명·형식): {}", e.getMessage());
+      log.warn("[ad reward] callback rejected (signature or format) : {}", e.getMessage());
       return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("invalid");
     } catch (SsvKeysUnavailableException e) {
       return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body("unavailable");
     }
 
     AdRewardResult result = grantService.grant(callback);
-    log.info("광고 보상 콜백 처리: outcome={}, reason={}", result.outcome(), result.reason());
+    log.info("[ad reward] callback handled : outcome={}, reason={}", result.outcome(), result.reason());
     return ResponseEntity.ok("ok");
   }
 }

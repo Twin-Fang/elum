@@ -71,7 +71,7 @@ public class ImageClientRouter {
     try {
       return ImageProvider.valueOf(raw.trim());
     } catch (IllegalArgumentException e) {
-      log.warn("알 수 없는 이미지 제공자 설정, 기본값을 쓴다: value={}", raw);
+      log.warn("[image provider] unknown setting, using default : value={}", raw);
       return ImageProvider.GEMINI;
     }
   }

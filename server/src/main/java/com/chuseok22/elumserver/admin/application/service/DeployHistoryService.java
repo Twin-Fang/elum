@@ -48,7 +48,7 @@ public class DeployHistoryService {
     try {
       lines = Files.readAllLines(file, StandardCharsets.UTF_8);
     } catch (IOException e) {
-      log.warn("[배포 이력] 읽기 실패: file={}", file, e);
+      log.warn("[deploy history] read failed : file={}", file, e);
       throw new CustomException(ErrorCode.LOG_FILE_READ_FAILED);
     }
     return new DeployHistoryResponse(locator.instance(), judge(lines, now));

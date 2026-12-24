@@ -78,7 +78,7 @@ public class DeployHistoryRecorder {
       Files.createDirectories(file.getParent());
       Files.writeString(file, line, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
     } catch (IOException | RuntimeException e) {
-      log.warn("[배포 이력] 기록 실패: event={}, file={}", event, file, e);
+      log.warn("[deploy history] record failed : event={}, file={}", event, file, e);
     }
   }
 
@@ -96,7 +96,7 @@ public class DeployHistoryRecorder {
       Files.write(temp, lines.subList(lines.size() - MAX_LINES, lines.size()), StandardCharsets.UTF_8);
       Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
     } catch (IOException | RuntimeException e) {
-      log.warn("[배포 이력] 정리 실패: file={}", file, e);
+      log.warn("[deploy history] cleanup failed : file={}", file, e);
     }
   }
 }

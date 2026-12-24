@@ -116,7 +116,7 @@ public class WithdrawnMemberService {
     guardianshipService.createOwnProfile(member);
     subscriptionService.createFreeIfAbsent(member);
 
-    log.info("보관 중이던 탈퇴 계정을 되살렸습니다: memberId={}", member.getId());
+    log.info("[withdrawn member] retained account revived : memberId={}", member.getId());
   }
 
   /**
@@ -174,7 +174,7 @@ public class WithdrawnMemberService {
     // Hibernate 는 넣기를 지우기보다 먼저 보내서 고유 제약(username, provider+provider_user_id)에 걸린다.
     memberRepository.flush();
 
-    log.info("탈퇴 계정을 완전히 지웠습니다: memberId={}", memberId);
+    log.info("[withdrawn member] account purged : memberId={}", memberId);
   }
 
   /** 보관 기간이 지난 탈퇴 계정 ID. 탈퇴 시각이 지금에서 보관 기간을 뺀 시각 이전이면 대상이다. */

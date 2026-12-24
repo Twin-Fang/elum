@@ -89,7 +89,7 @@ public class AdminViewExceptionHandler {
     ErrorCode code = e.getErrorCode();
     // 상태 코드를 실제로 내려 준다. 화면만 바꾸고 200을 주면 로그·모니터링이 정상으로 센다.
     response.setStatus(code.getStatus().value());
-    log.info("[관리자 화면] {} — {} {}", code.name(), request.getMethod(), request.getRequestURI());
+    log.info("[admin screen] {} : {} {}", code.name(), request.getMethod(), request.getRequestURI());
 
     model.addAttribute("status", code.getStatus().value());
     model.addAttribute("error", code.getMessage());
@@ -109,7 +109,7 @@ public class AdminViewExceptionHandler {
     MethodArgumentTypeMismatchException e, Model model, HttpServletRequest request, HttpServletResponse response
   ) {
     response.setStatus(HttpStatus.NOT_FOUND.value());
-    log.info("[관리자 화면] 없는 키 — {} {}", request.getMethod(), request.getRequestURI());
+    log.info("[admin screen] missing key : {} {}", request.getMethod(), request.getRequestURI());
     model.addAttribute("status", HttpStatus.NOT_FOUND.value());
     model.addAttribute("error", "없는 항목입니다. 주소를 확인해주세요.");
     model.addAttribute("path", request.getRequestURI());

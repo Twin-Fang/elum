@@ -27,7 +27,7 @@ public class AppLocaleConverter implements AttributeConverter<AppLocale, String>
     try {
       return AppLocale.fromCode(dbData);
     } catch (IllegalArgumentException e) {
-      log.warn("[AppLocaleConverter] 알 수 없는 언어 코드를 ko 로 읽습니다: {}", dbData);
+      log.warn("[locale] unknown language code read as ko : {}", dbData);
       return AppLocale.KO;
     }
   }

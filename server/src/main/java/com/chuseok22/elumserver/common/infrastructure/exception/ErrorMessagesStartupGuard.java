@@ -37,7 +37,7 @@ public class ErrorMessagesStartupGuard implements ApplicationRunner {
       }
     }
     if (broken.isEmpty()) {
-      log.info("[ErrorMessagesStartupGuard] 에러 문구 확인 완료: {}개", ErrorCode.values().length);
+      log.info("[error messages] verified : count={}", ErrorCode.values().length);
       return;
     }
     String head = broken.stream().limit(MAX_CODES_IN_MESSAGE).toList().toString();

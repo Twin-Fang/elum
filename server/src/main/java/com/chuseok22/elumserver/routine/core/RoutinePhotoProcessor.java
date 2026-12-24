@@ -139,7 +139,7 @@ public class RoutinePhotoProcessor {
       throw e;
     } catch (IOException | RuntimeException e) {
       // 깨진 파일, 읽지 못하는 색 공간이 여기로 온다. 사용자에겐 "이 사진은 못 쓴다"이다.
-      log.warn("카드 사진 디코드 실패: {}", e.toString());
+      log.warn("[card photo] decode failed : {}", e.toString());
       throw new CustomException(ErrorCode.ROUTINE_STEP_IMAGE_INVALID_TYPE);
     } finally {
       if (reader != null) {
@@ -307,7 +307,7 @@ public class RoutinePhotoProcessor {
   public byte[] encodeJpeg(BufferedImage image) {
     Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("jpeg");
     if (!writers.hasNext()) {
-      log.error("JPEG 인코더를 찾을 수 없다");
+      log.error("[card photo] JPEG encoder not found");
       throw new CustomException(ErrorCode.ROUTINE_STEP_IMAGE_SAVE_FAILED);
     }
     ImageWriter writer = writers.next();
@@ -322,7 +322,7 @@ public class RoutinePhotoProcessor {
       stream.flush();
       return out.toByteArray();
     } catch (IOException e) {
-      log.warn("카드 사진 JPEG 인코딩 실패", e);
+      log.warn("[card photo] JPEG encoding failed", e);
       throw new CustomException(ErrorCode.ROUTINE_STEP_IMAGE_SAVE_FAILED);
     } finally {
       writer.dispose();

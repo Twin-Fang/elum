@@ -42,7 +42,7 @@ public class TextClientRouter {
       .filter(TextGenerationClient::available)
       .toList();
     if (usableChain.isEmpty()) {
-      log.error("텍스트 제공자를 쓸 수 없습니다. 키가 설정되지 않았습니다: chain={}", chain());
+      log.error("[text provider] no usable provider, keys not configured : chain={}", chain());
       throw new CustomException(ErrorCode.TEXT_PROVIDER_UNAVAILABLE);
     }
     return usableChain.size() == 1 ? usableChain.get(0) : new FallbackTextGenerationClient(usableChain);
@@ -60,7 +60,7 @@ public class TextClientRouter {
       try {
         ordered.add(TextProvider.valueOf(name.toUpperCase(Locale.ROOT)));
       } catch (IllegalArgumentException e) {
-        log.warn("알 수 없는 대체 텍스트 제공자 설정, 건너뛴다: value={}", name);
+        log.warn("[text provider] unknown fallback setting skipped : value={}", name);
       }
     }
     return List.copyOf(ordered);
@@ -86,7 +86,7 @@ public class TextClientRouter {
     try {
       return TextProvider.valueOf(raw.trim());
     } catch (IllegalArgumentException e) {
-      log.warn("알 수 없는 텍스트 제공자 설정, 기본값을 쓴다: value={}", raw);
+      log.warn("[text provider] unknown setting, using default : value={}", raw);
       return TextProvider.GEMINI;
     }
   }

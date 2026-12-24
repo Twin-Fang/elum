@@ -139,7 +139,7 @@ public class FluxImageClient implements EnglishSceneImageClient {
 
     long startedAt = System.currentTimeMillis();
     // 프롬프트 원문 대신 글자 수만 기록
-    log.info("FLUX 이미지 생성 호출 시작: model={}, seed={}, promptLength={}", model, seed, LogTextLength.of(prompt));
+    log.info("[flux] image call start : model={}, seed={}, promptLength={}", model, seed, LogTextLength.of(prompt));
     try {
       FluxImageResponse response = restClient.post()
         .uri("/" + model)
@@ -151,12 +151,12 @@ public class FluxImageClient implements EnglishSceneImageClient {
       GeneratedImage image = download(response);
       aiCallLogService.recordSuccess(
         AiCallType.FLUX_IMAGE, model, System.currentTimeMillis() - startedAt, null);
-      log.info("FLUX 이미지 생성 호출 완료: model={}, elapsedMs={}",
+      log.info("[flux] image call done : model={}, elapsedMs={}",
         model, System.currentTimeMillis() - startedAt);
       return image;
     } catch (Exception e) {
       long elapsedMs = System.currentTimeMillis() - startedAt;
-      log.warn("FLUX 이미지 생성 호출 실패: model={}, elapsedMs={}", model, elapsedMs, e);
+      log.warn("[flux] image call failed : model={}, elapsedMs={}", model, elapsedMs, e);
       aiCallLogService.recordFailure(AiCallType.FLUX_IMAGE, model, elapsedMs, e.getMessage());
       throw e;
     }

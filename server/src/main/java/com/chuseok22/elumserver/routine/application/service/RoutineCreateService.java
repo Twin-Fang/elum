@@ -135,7 +135,7 @@ public class RoutineCreateService {
     if (idempotencyKey != null && !idempotencyKey.isBlank()) {
       Optional<String> settledRoutineId = creditReservationService.findSettledRoutineId(caller.memberId(), requestKey);
       if (settledRoutineId.isPresent()) {
-        log.info("같은 멱등 키의 일과를 돌려준다(한도 검사 전, AI 재호출 없음): memberId={}, routineId={}",
+        log.info("[routine create] same idempotency key, returning existing routine (before limit check, no AI call) : memberId={}, routineId={}",
           caller.memberId(), settledRoutineId.get());
         return routineCreationWriter.loadSaved(caller, settledRoutineId.get());
       }
@@ -156,7 +156,7 @@ public class RoutineCreateService {
       caller.memberId(), CreditJobKind.ROUTINE_CREATE, requestKey, true);
     if (reservation.outcome() == CreditReservation.Outcome.ALREADY_SETTLED) {
       // 선조회와 예약 사이에 같은 키가 끝난 경우다(동시 재전송).
-      log.info("같은 멱등 키의 일과를 돌려준다(AI 재호출 없음): memberId={}, routineId={}",
+      log.info("[routine create] same idempotency key, returning existing routine (no AI call) : memberId={}, routineId={}",
         caller.memberId(), reservation.routineId());
       return routineCreationWriter.loadSaved(caller, reservation.routineId());
     }

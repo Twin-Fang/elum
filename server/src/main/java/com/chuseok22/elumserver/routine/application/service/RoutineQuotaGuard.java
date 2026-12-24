@@ -86,7 +86,7 @@ public class RoutineQuotaGuard {
     try {
       return creditPolicyService.current().isEnabled();
     } catch (Exception e) {
-      log.warn("크레딧 정책 조회 실패 — 기존 횟수 한도를 건다", e);
+      log.warn("[routine quota] credit policy lookup failed, applying legacy count limit", e);
       return false;
     }
   }
@@ -116,7 +116,7 @@ public class RoutineQuotaGuard {
       throw quotaUnavailable(memberId, limit, e);
     }
     if (!entitlementService.isWithinLimit(plan, limit, used)) {
-      log.info("일과 생성 한도 초과: memberId={}, limit={}, used={}", memberId, limit, used);
+      log.info("[routine quota] creation limit exceeded : memberId={}, limit={}, used={}", memberId, limit, used);
       throw new CustomException(onExceeded);
     }
   }
@@ -132,7 +132,7 @@ public class RoutineQuotaGuard {
       throw quotaUnavailable(memberId, Entitlement.ROUTINE_MAX_COUNT, e);
     }
     if (!entitlementService.isWithinLimit(plan, Entitlement.ROUTINE_MAX_COUNT, owned)) {
-      log.info("보유 일과 개수 한도 초과: memberId={}, owned={}", memberId, owned);
+      log.info("[routine quota] owned routine limit exceeded : memberId={}, owned={}", memberId, owned);
       throw new CustomException(ErrorCode.ROUTINE_COUNT_LIMIT_EXCEEDED);
     }
   }
