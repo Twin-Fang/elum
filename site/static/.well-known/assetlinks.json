@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "kr.twinfang.elum",
+      "sha256_cert_fingerprints": [
+        "CC:2D:6F:FB:B0:8B:34:8C:2E:A7:51:28:D7:E1:32:A9:CD:D3:B4:11:D9:45:C9:B4:58:88:C7:B1:41:72:FF:49",
+        "F7:A8:97:83:78:9C:AC:83:58:A3:65:7A:89:88:7C:7E:8B:71:E9:09:9C:CF:7D:1A:BA:3A:0D:26:D6:BF:BE:44"
+      ]
+    }
+  }
+]
