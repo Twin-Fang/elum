@@ -8,6 +8,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/min_tap_target.dart';
 import '../../../../core/widgets/show_failure.dart';
@@ -59,7 +60,11 @@ class _RoutineImageStylePillState extends ConsumerState<RoutineImageStylePill> {
     if (!mounted) return;
     setState(() => _isSaving = false);
     if (failure == null) {
-      showElumToast(context, context.l10n.imageStyleChangedSnack);
+      showElumToast(
+        context,
+        context.l10n.imageStyleChangedSnack,
+        state: ElumStateKind.success,
+      );
       return;
     }
     // Pro 가 끝나 서버가 거절(403)했으면 실패 팝업 대신 Pro 안내 (#1149)

@@ -8,6 +8,7 @@ import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/settings_group.dart';
 import '../../../../core/widgets/settings_switch_tile.dart';
@@ -71,7 +72,11 @@ class _RoutineReminderSheetState extends ConsumerState<RoutineReminderSheet> {
     setState(() => _isSaving = false);
     switch (result) {
       case ReminderSaveResult.scheduled:
-        showElumToast(context, context.l10n.reminderSavedToast);
+        showElumToast(
+          context,
+          context.l10n.reminderSavedToast,
+          state: ElumStateKind.success,
+        );
         Navigator.of(context).pop();
       case ReminderSaveResult.permissionDenied:
         showFailure(
@@ -95,7 +100,11 @@ class _RoutineReminderSheetState extends ConsumerState<RoutineReminderSheet> {
   Future<void> _clear() async {
     await ref.read(routineReminderProvider.notifier).clear(widget.routine.id);
     if (!mounted) return;
-    showElumToast(context, context.l10n.reminderClearedToast);
+    showElumToast(
+      context,
+      context.l10n.reminderClearedToast,
+      state: ElumStateKind.success,
+    );
     Navigator.of(context).pop();
   }
 

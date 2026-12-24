@@ -14,6 +14,7 @@ import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_centered_headline.dart';
 import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/faded_scroll_view.dart';
 import '../../../core/widgets/kept_text.dart';
@@ -222,7 +223,11 @@ class _RewardSetupScreenState extends ConsumerState<RewardSetupScreen>
         return;
       }
       context.popOrHome();
-      showElumToastOn(messenger, l10n.rewardRemovedToast);
+      showElumToastOn(
+        messenger,
+        l10n.rewardRemovedToast,
+        state: ElumStateKind.success,
+      );
     }, key: _removeRewardBusyKey);
   }
 

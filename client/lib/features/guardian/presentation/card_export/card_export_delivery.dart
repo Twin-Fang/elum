@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/share_origin.dart';
 import '../../../../core/widgets/elum_dialog.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../data/card_export_files.dart';
@@ -22,7 +23,11 @@ class CardExportDelivery {
     final l10n = context.l10n;
     switch (outcome) {
       case CardSaveOutcome.saved:
-        showElumToast(context, l10n.cardExportSaved(pngs.length));
+        showElumToast(
+          context,
+          l10n.cardExportSaved(pngs.length),
+          state: ElumStateKind.success,
+        );
       case CardSaveOutcome.permissionDenied:
         final shouldOpenSettings = await showElumDialog<bool>(
           context: context,

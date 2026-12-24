@@ -87,7 +87,11 @@ class _TalkLinkShareScreenState extends ConsumerState<TalkLinkShareScreen> {
       if (!mounted) return;
       await _openShareSheet(preview.title, created.postId, origin);
       if (!mounted) return;
-      showElumToastOn(messenger, l10n.talkLinkCreated);
+      showElumToastOn(
+        messenger,
+        l10n.talkLinkCreated,
+        state: ElumStateKind.success,
+      );
       context.popOrHome();
     } catch (e) {
       if (!mounted) return;

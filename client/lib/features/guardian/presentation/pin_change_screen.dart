@@ -22,6 +22,7 @@ import '../../auth/application/auth_session_controller.dart';
 import '../application/pin_change_controller.dart';
 import '../../onboarding/domain/onboarding_profile.dart';
 import '../../../core/router/pop_or_home.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/router/routes.dart';
 
@@ -280,6 +281,7 @@ class _PinChangeScreenState extends ConsumerState<PinChangeScreen>
       widget.createOnly
           ? l10n.pinChangeCreatedSnack
           : l10n.pinChangeChangedSnack,
+      state: ElumStateKind.success,
     );
   }
 

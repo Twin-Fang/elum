@@ -61,7 +61,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     setState(() => _sending = false);
 
     if (result.isOk) {
-      showElumToastOn(messenger, sentText);
+      showElumToastOn(messenger, sentText, state: ElumStateKind.success);
       context.popOrHome();
       return;
     }

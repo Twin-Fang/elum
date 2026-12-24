@@ -169,7 +169,11 @@ class _TalkShareScreenState extends ConsumerState<TalkShareScreen> {
           .submit();
       if (!mounted) return;
       router.pushReplacement(Routes.guardianTalkPostOf(postId));
-      showElumToastOn(messenger, l10n.talkShareDone);
+      showElumToastOn(
+        messenger,
+        l10n.talkShareDone,
+        state: ElumStateKind.success,
+      );
     } catch (e) {
       // 입력은 그대로 두고 안내만 띄운다
       if (!mounted) return;
