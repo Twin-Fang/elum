@@ -499,6 +499,23 @@ public enum ConfigKey {
       + "그려 비용이 크다. 다음 요청부터 반영. 1~600",
     ConfigValueType.INTEGER, List.of(), "30", 1, 600
   ),
+  ROUTINE_QUESTION_DAILY_LIMIT(
+    ConfigGroup.USAGE_LIMIT, "추가 질문 하루 한도 (회)",
+    "회원별로 24시간에 AI 추가 질문을 몇 번까지 만들지. 크레딧을 쓰지 않는 AI 호출이다. 넘으면 질문 없이 다음 "
+      + "단계로 간다. 다음 요청부터 반영. 1~1000",
+    ConfigValueType.INTEGER, List.of(), "60", 1, 1000
+  ),
+  ROUTINE_ANSWER_MAX_COUNT(
+    ConfigGroup.USAGE_LIMIT, "일과 만들기 답변 개수 상한",
+    "일과를 만들 때 함께 보내는 답변(선택지+직접 입력)의 최대 개수. 넘으면 AI 를 부르지 않고 거절한다. 1~200",
+    ConfigValueType.INTEGER, List.of(), "50", 1, 200
+  ),
+  ROUTINE_ANSWER_MAX_LENGTH(
+    ConfigGroup.USAGE_LIMIT, "일과 만들기 답변 하나의 글자 수 상한",
+    "답변 하나의 최대 글자 수. 앱의 직접 입력 칸은 20자까지라 20 아래로는 못 낮춘다. 넘으면 AI 를 부르지 않고 "
+      + "거절한다. 20~1000",
+    ConfigValueType.INTEGER, List.of(), "100", 20, 1000
+  ),
   ROUTINE_STEP_IMAGE_LIMIT_PER_10_MINUTES(
     ConfigGroup.USAGE_LIMIT, "카드 그림 생성 한도 (10분당 장)",
     "보호자가 직접 추가한 카드의 그림을 회원별로 10분에 몇 장까지 그릴지. 넘으면 카드는 두고 그림만 건너뛴다. "
