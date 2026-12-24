@@ -21,7 +21,6 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 
 // admin은 Thymeleaf SSR이라 JSON 에러 대신 기본 에러 페이지를 받아야 하므로 REST API 도메인 패키지로 범위를 좁힌다.
 // 새 도메인 패키지를 만들면 basePackages 에 더한다 — 빠뜨리면 CustomException 이 잡히지 않아 400·404 가 500 으로 나간다.
-// 빠뜨림은 ExceptionHandlerCoverageTest 가 잡는다.
 // admin 중 JSON 을 돌려주는 컨트롤러는 @JsonErrorResponse 를 붙여 이 범위에 넣는다.
 @RestControllerAdvice(
   basePackages = {

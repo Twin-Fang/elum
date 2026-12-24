@@ -74,7 +74,6 @@ class ArchitectureRulesTest {
     assertThat(violations).as("common 이 도메인을 알게 됐다. 그 클래스를 도메인 쪽으로 옮기거나 common 에 인터페이스를 둔다").isEmpty();
   }
 
-  // 라이브러리 전역 HTTP 헤더·본문 로그 플래그는 HttpLoggingPropertiesBindingTest 가 고정
   @Test
   @DisplayName("ai·routine·admin·member 컨트롤러의 @LogMonitoring 은 요청·응답 본문 로그를 켜지 않는다")
   void controllersDoNotLogRequestAndResponseBodies() throws IOException {

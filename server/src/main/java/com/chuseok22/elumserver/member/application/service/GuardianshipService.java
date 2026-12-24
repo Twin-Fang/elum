@@ -35,7 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
  * <p>원칙은 하나다 — <b>한 사람이 나가면 자기 것만 지운다.</b> 그래서 탈퇴와 나가기가 서로
  * 부딪치지 않는다. 마지막 보호자가 나가면 돌볼 사람이 없으므로 이룸이도 지운다.
  *
- * <p>클래스에 읽기 전용 트랜잭션을 걸지 않는다 — 모든 메서드가 쓰기다 (ReadOnlyTransactionWriteTest).
+ * <p>클래스에 읽기 전용 트랜잭션을 걸지 않는다 — 모든 메서드가 쓰기다.
  */
 @Slf4j
 @Service

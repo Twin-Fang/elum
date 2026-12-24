@@ -13,7 +13,7 @@ enum RoutineTemplateCategory {
 
   const RoutineTemplateCategory(this.serverValue);
 
-  /// 서버 TalkCategory 와 같은 이름 (CrossStackContractTest 가 대조)
+  /// 서버 TalkCategory 와 같은 이름 (함께 바꿈)
   final String serverValue;
 
   /// 서버 값 > 카테고리 (모르는 값·null 은 null)

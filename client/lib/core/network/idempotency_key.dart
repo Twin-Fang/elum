@@ -1,6 +1,6 @@
 import 'dart:math';
 
-/// 요청 멱등 키 헤더 이름. 서버 짝: IdempotencyHeader.NAME (CrossStackContractTest 가 대조)
+/// 요청 멱등 키 헤더 이름. 서버 짝: IdempotencyHeader.NAME (함께 바꿈)
 const idempotencyKeyHeader = 'Idempotency-Key';
 
 /// 요청 멱등 키 — UUID v4.
