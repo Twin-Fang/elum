@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/time/service_date.dart';
 import '../../../app/dio_provider.dart';
 import '../../profile/application/profile_session.dart';
 import '../data/weekly_report_repository.dart';
@@ -46,15 +47,15 @@ final weeklyReportFreePreviewWeekProvider = Provider.autoDispose<DateTime?>((ref
 /// 보고 있는 주 (월요일 0시). 화면을 다시 열면 이번 주부터
 class WeeklyReportWeekNotifier extends Notifier<DateTime> {
   @override
-  DateTime build() => weekStartOf(DateTime.now());
+  DateTime build() => weekStartOf(serviceDateOf(DateTime.now()));
 
-  bool get canShowNextWeek => state.isBefore(weekStartOf(DateTime.now()));
+  bool get canShowNextWeek => state.isBefore(weekStartOf(serviceDateOf(DateTime.now())));
 
   void showPreviousWeek() => state = _shifted(-1);
 
   /// 그 날이 든 주로 이동 (이번 주보다 뒤면 이번 주)
   void showWeekOf(DateTime date) {
-    final thisWeek = weekStartOf(DateTime.now());
+    final thisWeek = weekStartOf(serviceDateOf(DateTime.now()));
     final target = weekStartOf(date);
     state = target.isAfter(thisWeek) ? thisWeek : target;
   }

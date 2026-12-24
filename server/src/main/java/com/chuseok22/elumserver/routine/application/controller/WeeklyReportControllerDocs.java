@@ -27,7 +27,7 @@ public interface WeeklyReportControllerDocs {
   @Operation(
     summary = "주간 리포트 조회 (#1074, Pro)",
     description = """
-      이룸이 한 명의 한 주(월요일 0시 ~ 다음 월요일 0시, 서버 시간대 Asia/Seoul) 요약입니다.
+      이룸이 한 명의 한 주(월요일 0시 ~ 다음 월요일 0시, 가족 시간대) 요약입니다.
       그 주 `scheduledAt` 에 보낸 일과(CONFIRMED·COMPLETED, 일과관리 복사본 제외)의 완료 기록만 셉니다.
 
       - `weekStart` 는 그 주 아무 날이어도 됩니다. 월요일로 맞춥니다. 없으면 이번 주입니다.
@@ -70,7 +70,7 @@ public interface WeeklyReportControllerDocs {
   @Operation(
     summary = "주간 리포트를 볼 수 있는 주 목록",
     description = """
-      마친 일과가 있는 주의 월요일과 그 주에 마친 일과 수를 최신순 최대 26개 돌려줍니다 (서버 시간대 Asia/Seoul).
+      마친 일과가 있는 주의 월요일과 그 주에 마친 일과 수를 최신순 최대 26개 돌려줍니다 (가족 시간대).
 
       - 권한(`WEEKLY_REPORT`)과 무관하게 보호자면 볼 수 있습니다. 리포트 본문(`GET /api/routines/weekly-report`)만 잠깁니다.
       - `freePreviewWeekStart`: Free 가 볼 수 있는 한 주. 미리 보기 설정이 꺼져 있거나, 이미 권한이 있거나, 마친 일과가 없으면 `null`.

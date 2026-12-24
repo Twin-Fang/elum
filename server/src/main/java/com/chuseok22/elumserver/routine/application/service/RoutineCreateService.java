@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.ai.core.AiCallContext;
 import com.chuseok22.elumserver.ai.core.InputLanguageDetector;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
@@ -204,7 +205,7 @@ public class RoutineCreateService {
     routine.setTitle(generation.title());
     // scheduledAt 은 비워서 보낼 수 있음. DB 는 NOT NULL 이라 서버가 채움 (값을 요구하면 빠뜨린 호출이 AI 를 다 태운 뒤 DB 에서 터짐)
     routine.setScheduledAt(
-      request.scheduledAt() != null ? request.scheduledAt() : LocalDateTime.now()
+      request.scheduledAt() != null ? request.scheduledAt() : FamilyTime.now(profile.getTimeZone())
     );
     routine.setStatus(RoutineStatus.PENDING_REVIEW);
     // 보상은 선택 항목이다. 보호자가 건너뛰면 null로 남고 이룸이 화면에서 보상 UI를 띄우지 않는다.

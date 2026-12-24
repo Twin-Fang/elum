@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.common.locale.AppLocale;
@@ -108,7 +109,7 @@ public class RoutineExampleService {
     routine.setSanitizedInputText(title);
     routine.setTitle(title);
     routine.setLanguage(language);
-    routine.setScheduledAt(LocalDate.now().atTime(example.scheduledTime()));
+    routine.setScheduledAt(FamilyTime.today(profile.getTimeZone()).atTime(example.scheduledTime()));
     // 보호자가 고른 예시라 승인 없이 바로 이룸이에게 보임
     routine.setStatus(RoutineStatus.CONFIRMED);
     routine.setDisplayOrder(displayOrder);

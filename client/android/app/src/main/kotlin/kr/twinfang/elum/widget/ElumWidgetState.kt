@@ -131,8 +131,8 @@ class ElumWidgetState private constructor(
         private const val MORNING_END_HOUR = 12
         // Dart LockScreenSnapshot.dateKeyOf 와 같은 모양
         private const val DATE_KEY_PATTERN = "yyyy-MM-dd"
-        // 서비스 날짜 시간대 (Dart service_date.dart 와 같은 기준)
-        private const val SERVICE_TIME_ZONE = "Asia/Seoul"
+        // 요약에 시간대가 없을 때 (Dart service_date.dart 기본값)
+        private const val DEFAULT_TIME_ZONE = "Asia/Seoul"
         // 체크 칭찬 보이는 시간 (10분)
         private const val CHECK_PRAISE_DURATION_MILLIS = 10 * 60 * 1000L
 
@@ -150,7 +150,7 @@ class ElumWidgetState private constructor(
 
         /** 표 순서: stale > empty > done > night > evening > morning > ready > progress */
         fun lumiStateOf(snapshot: LockScreenSnapshot?, now: Calendar): LumiState {
-            if (snapshot == null || snapshot.dateKey != dateKeyOf(now)) return LumiState.STALE
+            if (snapshot == null || snapshot.dateKey != dateKeyOf(now, snapshot.timeZone)) return LumiState.STALE
             if (snapshot.totalCount <= 0) return LumiState.EMPTY
             if (snapshot.doneCount >= snapshot.totalCount) return LumiState.DONE
             val hour = now.get(Calendar.HOUR_OF_DAY)
@@ -164,9 +164,9 @@ class ElumWidgetState private constructor(
             }
         }
 
-        private fun dateKeyOf(now: Calendar): String =
+        private fun dateKeyOf(now: Calendar, timeZoneId: String?): String =
             SimpleDateFormat(DATE_KEY_PATTERN, Locale.US)
-                .apply { timeZone = TimeZone.getTimeZone(SERVICE_TIME_ZONE) }
+                .apply { timeZone = TimeZone.getTimeZone(timeZoneId ?: DEFAULT_TIME_ZONE) }
                 .format(now.time)
     }
 }

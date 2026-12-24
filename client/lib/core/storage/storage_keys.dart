@@ -13,6 +13,8 @@ abstract final class StorageKeys {
   static const imageStyle = 'imageStyle';
   static const onboardingCompleted = 'onboardingCompleted';
   static const selectedProfileId = 'selectedProfileId';
+  // 서버가 알려 준 가족 시간대 id (#1744)
+  static const familyTimeZoneId = 'familyTimeZoneId';
   static const legacyGuardianPin = 'guardianPin';
   static const elumiDevice = 'isElumiDevice';
   static const elumiLinkLost = 'isElumiLinkLost';
@@ -92,6 +94,7 @@ abstract final class StorageKeys {
     imageStyle,
     onboardingCompleted,
     selectedProfileId,
+    familyTimeZoneId,
     legacyGuardianPin,
     elumiDevice,
     elumiLinkLost,

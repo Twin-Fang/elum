@@ -283,6 +283,8 @@ class LockScreenSnapshot {
   String toJsonString() => jsonEncode({
     'mode': mode.wireName,
     'dateKey': dateKey,
+    // 위젯이 dateKey 와 같은 달력으로 오늘을 비교 (#1744)
+    'timeZone': familyTimeZoneId,
     'doneCount': doneCount,
     'totalCount': totalCount,
     'nextRoutineTitle': nextRoutineTitle,

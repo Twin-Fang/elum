@@ -22,6 +22,8 @@ data class LockScreenSnapshot(
     val starCount: Int = 0,
     // 오늘 일과 순서대로 최대 4개 (오늘 일과 목록 위젯, 옛 요약에는 없음 > 빈 목록)
     val routines: List<LockScreenRoutineRow> = emptyList(),
+    // dateKey 를 만든 가족 시간대 (#1744, 옛 요약에는 없음 > null = 서울)
+    val timeZone: String? = null,
 ) {
     val hasElumiCard: Boolean
         get() = elumiCard != null
@@ -61,6 +63,7 @@ data class LockScreenSnapshot(
                     streakDays = root.optInt("streakDays", 0).coerceAtLeast(0),
                     starCount = root.optInt("starCount", 0).coerceAtLeast(0),
                     routines = LockScreenRoutineRow.parseList(root),
+                    timeZone = root.optStringOrNull("timeZone"),
                 )
             } catch (_: Exception) {
                 null

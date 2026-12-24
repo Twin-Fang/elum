@@ -9,7 +9,7 @@ import java.util.stream.IntStream;
 
 /**
  * 주간 리포트 한 주: 월요일 0시 ~ 다음 월요일 0시 (끝 미포함)
- * 크레딧 주기(CreditPeriod)와 같은 월요일 시작 · 시스템 시간대(운영 TZ=Asia/Seoul) 기준
+ * 크레딧 주기(CreditPeriod)와 같은 월요일 시작 · 날짜는 일과의 scheduledAt(가족 벽시계 시각) 기준
  */
 public record ReportWeek(LocalDate start) {
 

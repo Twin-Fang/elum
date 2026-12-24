@@ -43,6 +43,8 @@ struct ElumWidgetRoutineRow: Decodable, Identifiable {
 struct ElumWidgetSnapshot: Decodable {
   let mode: String
   let dateKey: String
+  // dateKey 를 만든 가족 시간대 (#1744, 옛 요약에는 없음)
+  let timeZone: String?
   let doneCount: Int
   let totalCount: Int
   let nextRoutineTitle: String?
@@ -54,13 +56,14 @@ struct ElumWidgetSnapshot: Decodable {
   let routines: [ElumWidgetRoutineRow]
 
   enum CodingKeys: String, CodingKey {
-    case mode, dateKey, doneCount, totalCount, nextRoutineTitle, elumiCard, elumiName, streakDays, starCount, routines
+    case mode, dateKey, timeZone, doneCount, totalCount, nextRoutineTitle, elumiCard, elumiName, streakDays, starCount, routines
   }
 
   init(from decoder: Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     mode = (try? container.decode(String.self, forKey: .mode)) ?? "guardian"
     dateKey = try container.decode(String.self, forKey: .dateKey)
+    timeZone = try? container.decodeIfPresent(String.self, forKey: .timeZone)
     doneCount = (try? container.decode(Int.self, forKey: .doneCount)) ?? 0
     totalCount = (try? container.decode(Int.self, forKey: .totalCount)) ?? 0
     nextRoutineTitle = try? container.decodeIfPresent(String.self, forKey: .nextRoutineTitle)
@@ -77,7 +80,8 @@ struct ElumWidgetSnapshot: Decodable {
   func isFresh(on date: Date) -> Bool {
     let formatter = DateFormatter()
     formatter.locale = Locale(identifier: "en_US_POSIX")
-    formatter.timeZone = TimeZone(identifier: "Asia/Seoul")
+    formatter.timeZone = TimeZone(identifier: timeZone ?? "Asia/Seoul")
+      ?? TimeZone(identifier: "Asia/Seoul")
     formatter.dateFormat = "yyyy-MM-dd"
     return dateKey == formatter.string(from: date)
   }

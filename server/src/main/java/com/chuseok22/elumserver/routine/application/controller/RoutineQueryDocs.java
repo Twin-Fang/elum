@@ -67,7 +67,7 @@ public interface RoutineQueryDocs {
   @Operation(
     summary = "오늘의 일과 목록 조회",
     description = """
-      아이 홈 화면에 노출할 "오늘 할 일" 목록입니다. scheduledAt이 오늘(KST) 범위에 속하면서
+      아이 홈 화면에 노출할 "오늘 할 일" 목록입니다. scheduledAt이 오늘(가족 시간대) 범위에 속하면서
       상태가 CONFIRMED 또는 COMPLETED인 일과만 예정 시각(scheduledAt) 오름차순으로 반환합니다.
       보호자 승인 전(PENDING_REVIEW) 일과는 포함되지 않습니다.
       """

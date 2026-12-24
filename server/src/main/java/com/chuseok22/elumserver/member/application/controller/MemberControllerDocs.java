@@ -1,5 +1,7 @@
 package com.chuseok22.elumserver.member.application.controller;
 
+import com.chuseok22.elumserver.member.application.dto.response.FamilyTimeZoneResponse;
+import com.chuseok22.elumserver.member.application.dto.request.FamilyTimeZoneRequest;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorResponse;
 import com.chuseok22.elumserver.member.application.dto.request.GuardianNicknameUpdateRequest;
 import com.chuseok22.elumserver.member.application.dto.request.MemberCharacterUpdateRequest;
@@ -79,6 +81,24 @@ public interface MemberControllerDocs {
   ResponseEntity<MemberResponse> getMyInfo(
     Authentication authentication,
     @Parameter(in = ParameterIn.HEADER, name = Caller.PROFILE_HEADER, description = Caller.PROFILE_HEADER_DESCRIPTION) String profileId
+  );
+
+  @Operation(
+    summary = "가족 시간대 알리기",
+    description = """
+      일과의 "오늘"이 바뀌는 자정을 정합니다 (#1744). 앱이 켜질 때 이 휴대폰의 시간대를 보냅니다.
+
+      - 이룸이 휴대폰이 보낸 값을 저장합니다.
+      - 보호자 휴대폰의 값은 연결된 이룸이 휴대폰이 없을 때만 저장합니다.
+      - 응답은 이 가족이 쓰는 시간대입니다. 지역 이름이 아니면 `400 INVALID_INPUT_VALUE`.
+      - 보내지 않는 옛 앱은 `Asia/Seoul` 그대로입니다.
+      """
+  )
+  @SecurityRequirement(name = "bearerAuth")
+  ResponseEntity<FamilyTimeZoneResponse> reportTimeZone(
+    Authentication authentication,
+    @Parameter(in = ParameterIn.HEADER, name = Caller.PROFILE_HEADER, description = Caller.PROFILE_HEADER_DESCRIPTION) String profileId,
+    FamilyTimeZoneRequest request
   );
 
   @Operation(
