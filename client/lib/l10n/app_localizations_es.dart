@@ -4037,7 +4037,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get planLegalCancelAppStore =>
-      'Puedes gestionar y cancelar tu suscripción en Ajustes > Apple ID > Suscripciones de tu dispositivo. Después de cancelar, puedes usar Pro hasta el final del periodo pagado.';
+      'Puedes gestionar y cancelar tu suscripción en Ajustes > [tu nombre] > Suscripciones de tu dispositivo. Después de cancelar, puedes usar Pro hasta el final del periodo pagado.';
 
   @override
   String get planLegalBillingPlayStore =>

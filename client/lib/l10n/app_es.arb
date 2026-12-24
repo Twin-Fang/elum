@@ -1105,7 +1105,7 @@
   "planPrivacyPolicy": "Política de privacidad",
   "planManageSubscription": "Gestionar suscripción",
   "planLegalBillingAppStore": "El pago se carga a tu cuenta de Apple ID al confirmar la compra. La suscripción se renueva automáticamente con la misma duración y precio, salvo que la canceles al menos 24 horas antes de que termine el periodo. El siguiente periodo se carga a tu cuenta dentro de las 24 horas previas a su fin.",
-  "planLegalCancelAppStore": "Puedes gestionar y cancelar tu suscripción en Ajustes > Apple ID > Suscripciones de tu dispositivo. Después de cancelar, puedes usar Pro hasta el final del periodo pagado.",
+  "planLegalCancelAppStore": "Puedes gestionar y cancelar tu suscripción en Ajustes > [tu nombre] > Suscripciones de tu dispositivo. Después de cancelar, puedes usar Pro hasta el final del periodo pagado.",
   "planLegalBillingPlayStore": "El pago se carga a tu cuenta de Google Play al confirmar la compra. La suscripción se renueva automáticamente con la misma duración y precio hasta que la canceles.",
   "planLegalCancelPlayStore": "Puedes gestionar y cancelar tu suscripción en Google Play Store, en Pagos y suscripciones > Suscripciones. Después de cancelar, puedes usar Pro hasta el final del periodo pagado.",
   "planTrialDays": "{count, plural, one{{count} día} other{{count} días}}",

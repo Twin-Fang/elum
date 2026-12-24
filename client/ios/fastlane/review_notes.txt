@@ -13,7 +13,7 @@ IN-APP PURCHASE (auto-renewable subscription group "Elum Pro")
 - Pro Monthly (elum_pro_monthly) and Pro Yearly (elum_pro_yearly), with a 7-day free trial for new subscribers.
 - Purchase screen: Guardian > My info (내 정보) > My plan (내 요금제) > "Learn about Pro" (Pro 알아보기). It also opens when AI credits run out or a Pro-only feature is tapped.
 - Subscribe: pick a plan, tap "Start 7 days free" (7일 무료로 시작하기), enter the guardian passcode, then confirm on the App Store sheet (Sandbox account).
-- Same screen: Restore purchases (구매 복원), Terms of Use (이용약관), Privacy Policy (개인정보처리방침). Manage in Settings > Apple ID > Subscriptions.
+- Same screen: Restore purchases (구매 복원), Terms of Use (이용약관), Privacy Policy (개인정보처리방침). Manage in Settings > [your name] > Subscriptions.
 - Pro adds: more monthly AI credits, free picture redraws, a weekly report, repeat schedules, the guardian's own recorded voice (microphone permission is asked only when tapping Record, 녹음), print layouts, and no ads. The core flow above works without a subscription.
 
 ADS AND PRIVACY

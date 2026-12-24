@@ -3779,7 +3779,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get planLegalCancelAppStore =>
-      'サブスクリプションの管理と解約は、端末の設定 > Apple ID > サブスクリプションでできます。解約しても残りの期間まではProを使えます。';
+      'サブスクリプションの管理と解約は、端末の設定 > [ユーザ名] > サブスクリプションでできます。解約しても残りの期間まではProを使えます。';
 
   @override
   String get planLegalBillingPlayStore =>
