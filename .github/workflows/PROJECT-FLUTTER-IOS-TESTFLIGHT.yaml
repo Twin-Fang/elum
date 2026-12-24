@@ -159,7 +159,7 @@ env:
   # This value does not affect TestFlight 'What to Test' (for internal testers) — that always uses CHANGELOG.
   # Giving a value to the manual run input whats_new_override makes that text win for that run only.
   # Android (PROJECT-FLUTTER-ANDROID-PLAYSTORE-CICD.yaml) has a setting with the same name. Change both together.
-  STORE_WHATS_NEW_OVERRIDE: "이번 버전에서 버그를 고치고 성능을 개선했어요."
+  STORE_WHATS_NEW_OVERRIDE: ""
 
 jobs:
   prepare-build:
@@ -309,12 +309,11 @@ jobs:
         run: |
           VERSION="${{ steps.current_version.outputs.version }}"
           # Default text shown to stores/testers, so it follows the repo language (#769). English if the catalog cannot be read
-          DEFAULT_NOTES=$(python3 .github/scripts/i18n/messages.py get test_testflight.notes.version_update --var "version=$VERSION" 2>/dev/null) \
-            || DEFAULT_NOTES="v$VERSION update"
+          DEFAULT_NOTES="버그를 수정하고 안정성을 개선했습니다."
 
           if [ -f "CHANGELOG.json" ]; then
             python3 ./.github/scripts/changelog_manager.py generate-md
-            python3 ./.github/scripts/changelog_manager.py export --version $VERSION --output final_release_notes.txt
+            python3 ./.github/scripts/changelog_manager.py export --version $VERSION --output final_release_notes.txt --store
 
             # Use the default text when the extraction is empty
             if [ ! -s final_release_notes.txt ]; then
