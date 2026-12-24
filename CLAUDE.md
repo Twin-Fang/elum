@@ -185,6 +185,20 @@ git log origin/develop..origin/main --oneline    # 내용이 있으면 main > de
 의도를 모르는 변경이 작업트리에 있으면 **건드리지 말고 그대로 둔다.** 내 변경만 커밋하고
 나머지는 그 세션이 처리하도록 남겨두는 것이 안전하다.
 
+## 아키텍처 규칙
+
+코드를 쓰거나 고칠 때는 `docs/architecture/CONVENTIONS.md` 와 `docs/architecture/stacks/{flutter,spring}.md` 를 따른다.
+이 파일과 `client/CLAUDE.md`, `server/CLAUDE.md` 의 규칙이 다르면 저장소 규칙이 우선한다.
+
+| 막는 장치 | 위치 | 도는 곳 |
+|---|---|---|
+| 앱 계층·디자인·문구·저장 키 검사 | `client/tool/check_*.dart` (동결 `client/tool/*_allowed.txt`) | 로컬 · Flutter CI |
+| 서버 구조 시험 | `server/src/test/java/.../ArchitectureRulesTest.java` | `./gradlew test` · Spring CI |
+| 글자 검색 규칙 | `docs/architecture/rules/*.rule` | 로컬 `code-consult ledger . check` (CI 연결 없음) |
+
+- Flutter·Spring CI 는 `develop` 으로 가는 PR 에서만 돈다. `main` 으로 PR 을 올리면 로컬에서 검사를 직접 돌린다
+- `*.allow`, `*_allowed.txt` 동결 목록에 줄을 더하지 않는다
+
 ## 이슈 제목 규칙
 
 모노레포이므로 카테고리를 **2단계**(모듈 + 주제)로 나눈다.
