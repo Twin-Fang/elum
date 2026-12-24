@@ -28,6 +28,27 @@ def review_recovery_guide(app_version, build_number)
   "버전 #{app_version} 에 빌드 #{build_number} 선택 > '심사에 추가' > 제출"
 end
 
+require "json"
+require "open3"
+
+# 레포의 iPhone 그림이 App Store Connect 와 같으면 false (비우기·업로드 생략), 판단 불가면 true (기존처럼 교체)
+def screenshots_changed?(app_id, app_version, path, display_types)
+  script = File.join(ENV["GITHUB_WORKSPACE"] || File.expand_path("../..", Dir.pwd), ".github", "scripts", "ios_screenshots.py")
+  return true unless File.file?(script) && File.directory?(path)
+  env = { "ASC_KEY_ID" => ENV["APP_STORE_CONNECT_API_KEY_ID"].to_s, "ASC_ISSUER_ID" => ENV["APP_STORE_CONNECT_ISSUER_ID"].to_s,
+          "ASC_KEY_PATH" => ENV["API_KEY_PATH"].to_s }
+  args = ["python3", script, "--bundle-id", app_id, "--version", app_version.to_s, "--path", path]
+  display_types.each { |type| args.push("--display-type", type) }
+  output, status = Open3.capture2(env, *args)
+  return true unless status.success?
+  answer = JSON.parse(output.lines.last.to_s)
+  UI.message("🖼️  스크린샷 비교: #{answer['reason']}")
+  answer["changed"] != false
+rescue StandardError => error
+  UI.important("🖼️  스크린샷 비교 실패 (#{error.class}), 교체 진행")
+  true
+end
+
 # 취소한 그 제출의 종료 + 버전 편집 가능 확인 (10초 간격, 최대 5분). 조회 오류는 미확인으로 보고 계속
 def wait_review_cancel_finished(app, submission_ids)
   last_seen = "조회 전"
@@ -39,7 +60,7 @@ def wait_review_cancel_finished(app, submission_ids)
       edit_version = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
       version_state = edit_version && (edit_version.app_version_state || edit_version.app_store_state)
       last_seen = "submission=#{states.join(',')} version=#{version_state}"
-      states.all? { |state| state && !["CANCELING", "WAITING_FOR_REVIEW"].include?(state) } &&
+      states.all? { |state| state && !["CANCELING", "WAITING_FOR_REVIEW", "UNRESOLVED_ISSUES"].include?(state) } &&
         !is_canceling && ["DEVELOPER_REJECTED", "PREPARE_FOR_SUBMISSION", "REJECTED", "METADATA_REJECTED"].include?(version_state)
     rescue StandardError => error
       UI.important("취소 확인 조회 실패, 다시 확인: #{error.message}")
@@ -146,14 +167,16 @@ platform :ios do
       UI.message("📂 metadata_path=#{metadata_path}")
 
       # 심사 자동 제출이면 먼저 심사 대기 중인 옛 제출을 내린다 (대기 중이면 빌드를 못 바꿔 deliver 실패)
-      cancel_waiting_review_submissions(app_id: app_id, app_version: app_ver) if submit_to_appstore
+      # 반려된 제출을 내리지 못하면 업로드는 성공으로 두고 제출만 보류
+      if submit_to_appstore && cancel_waiting_review_submissions(app_id: app_id, app_version: app_ver) == false
+        submit_to_appstore = false
+      end
 
       # iPhone 스크린샷 교체 준비: 레포 PNG 있으면 iPhone 세트만 비움 (iPad 유지, #1369)
       #   생성: docs/store/promo/render_store_images.py --to-ios-metadata · 실패하면 이번엔 스크린샷 건너뜀
       screenshots_path = File.join(workspace, ENV["APP_ROOT"] || ".", "ios", "fastlane", "screenshots")
-      should_upload_screenshots = clear_iphone_screenshot_sets(
-        app_id: app_id, app_version: app_ver, screenshots_path: screenshots_path
-      )
+      should_upload_screenshots = screenshots_changed?(app_id, app_ver, screenshots_path, ["APP_IPHONE_67", "APP_IPHONE_65"]) &&
+                                  clear_iphone_screenshot_sets(app_id: app_id, app_version: app_ver, screenshots_path: screenshots_path)
 
       # 취소 직후에는 빌드 연결이 잠시 거절될 수 있어 60초 간격 최대 5회 시도
       deliver_attempt = 0
@@ -245,27 +268,46 @@ platform :ios do
     app = Spaceship::ConnectAPI::App.find(options[:app_id])
     UI.user_error!("App Store Connect 에서 앱을 찾지 못했습니다: #{options[:app_id]}") if app.nil?
 
-    # 심사 대기 상태만 대상 (심사 중·승인·반려는 건드리지 않음)
+    # 반려(UNRESOLVED_ISSUES)된 제출도 열려 있으면 새 제출이 거절됨 > 새 빌드를 낼 때만 취소 (심사 중·승인은 건드리지 않음)
     waiting_submissions = app.get_review_submissions(filter: { state: "WAITING_FOR_REVIEW" })
-    if waiting_submissions.empty?
-      UI.message("⏭️  심사 대기 중인 제출 없음 — 취소 건너뜀")
-    else
-      # 새 빌드가 제출 가능(VALID)한지 먼저 확인: 아니면 앞 제출 유지
-      new_build = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: options[:app_version], build_number: ENV["BUILD_NUMBER"], platform: "IOS").first
-      unless new_build && new_build.processing_state == "VALID"
-        UI.user_error!("새 빌드 #{options[:app_version]} (#{ENV['BUILD_NUMBER']}) 제출 불가 상태: 앞 제출은 취소하지 않음")
-      end
+    rejected_submissions = app.get_review_submissions(filter: { state: "UNRESOLVED_ISSUES" })
+                              .reject { |submission| submission.respond_to?(:items_only?) && submission.items_only? }
+    if waiting_submissions.empty? && rejected_submissions.empty?
+      UI.message("⏭️  심사 대기·반려 제출 없음 — 취소 건너뜀")
+      next true
+    end
 
-      waiting_submissions.each do |submission|
-        UI.important("🗑️  심사 대기 제출 취소: #{submission.id}")
+    # 새 빌드가 제출 가능(VALID)한지 먼저 확인: 아니면 앞 제출 유지
+    new_build = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: options[:app_version], build_number: ENV["BUILD_NUMBER"], platform: "IOS").first
+    unless new_build && new_build.processing_state == "VALID"
+      UI.user_error!("새 빌드 #{options[:app_version]} (#{ENV['BUILD_NUMBER']}) 제출 불가 상태: 앞 제출은 취소하지 않음")
+    end
+
+    # 반려 제출은 같은 버전의 새 빌드이거나 더 높은 버전일 때만 취소
+    edit_version = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+    rejected_version = edit_version&.version_string
+    if !rejected_submissions.empty? && rejected_version && Gem::Version.new(options[:app_version]) < Gem::Version.new(rejected_version)
+      UI.important("⚠️  반려된 버전 #{rejected_version} 보다 낮은 #{options[:app_version]} 는 제출 보류")
+      puts "::warning::반려된 #{rejected_version} 제출이 열려 있어 #{options[:app_version]} 제출을 보류함"
+      next false
+    end
+
+    submissions_to_cancel = waiting_submissions + rejected_submissions
+    begin
+      submissions_to_cancel.each do |submission|
+        UI.important("🗑️  심사 제출 취소: 버전 #{rejected_version || '확인 불가'} (#{submission.id}, #{submission.state}) > #{options[:app_version]} 제출")
         submission.cancel_submission
       end
-      is_cancel_finished, last_seen = wait_review_cancel_finished(app, waiting_submissions.map(&:id))
-      unless is_cancel_finished
-        message = "심사 취소 확인 시간 초과 (#{last_seen}): 새 제출 중단. #{review_recovery_guide(options[:app_version], ENV['BUILD_NUMBER'])}"
-        puts "::error::#{message}"
-        UI.user_error!(message)
-      end
+    rescue StandardError => error
+      puts "::warning::앞 심사 제출을 취소하지 못해 제출만 보류함(업로드 완료). App Store Connect > 앱 심사에서 취소한 뒤 빌드 #{ENV['BUILD_NUMBER']} 를 제출: #{error.message}"
+      next false
     end
+    is_cancel_finished, last_seen = wait_review_cancel_finished(app, submissions_to_cancel.map(&:id))
+    unless is_cancel_finished
+      message = "심사 취소 확인 시간 초과 (#{last_seen}): 새 제출 중단. #{review_recovery_guide(options[:app_version], ENV['BUILD_NUMBER'])}"
+      puts "::error::#{message}"
+      UI.user_error!(message)
+    end
+    true
   end
 end
