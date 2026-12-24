@@ -5,6 +5,7 @@ import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.common.infrastructure.store.SharedStateStore;
 import com.chuseok22.elumserver.systemconfig.application.service.UsageLimitSettings;
 import java.time.Duration;
+import java.util.List;
 import java.util.function.Supplier;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -24,12 +25,12 @@ public class RoutineRequestCooldownGuard {
   // 추가 질문: 차감이 없는 AI 호출이라 회원당 하루 횟수 상한 (#1691)
   private static final String QUESTION_KEY_PREFIX = "routine-question:";
   private static final Duration QUESTION_WINDOW = Duration.ofDays(1);
-  static final int MAX_QUESTIONS_PER_DAY = 60;
   // 그림 기호 고르기: 카드 추가·분할의 차감 없는 AI 호출 (#1693)
   private static final String PICTOGRAM_KEY_PREFIX = "routine-pictogram:";
   static final int MAX_PICTOGRAMS_PER_DAY = 200;
 
   private final SharedStateStore sharedStateStore;
+  private final UsageLimitSettings usageLimitSettings;
   // 간격: 요청마다 설정(ROUTINE_REQUEST_COOLDOWN_SECONDS)에서 읽음
   private final Supplier<Duration> cooldownSupplier;
 
@@ -38,6 +39,7 @@ public class RoutineRequestCooldownGuard {
   @Autowired
   public RoutineRequestCooldownGuard(SharedStateStore sharedStateStore, UsageLimitSettings usageLimitSettings) {
     this.sharedStateStore = sharedStateStore;
+    this.usageLimitSettings = usageLimitSettings;
     this.cooldownSupplier = usageLimitSettings::routineRequestCooldown;
   }
 
@@ -45,6 +47,7 @@ public class RoutineRequestCooldownGuard {
   // cooldown을 주입받는 생성자를 패키지 내부에 별도로 둔다.
   RoutineRequestCooldownGuard(SharedStateStore sharedStateStore, Duration cooldown) {
     this.sharedStateStore = sharedStateStore;
+    this.usageLimitSettings = UsageLimitSettings.fromDefaults();
     this.cooldownSupplier = () -> cooldown;
   }
 
@@ -60,7 +63,20 @@ public class RoutineRequestCooldownGuard {
   /// 추가 질문 1회 기록. 하루 상한 안이면 true (넘으면 질문 없이 다음 단계로)
   public boolean tryRecordQuestion(String memberId) {
     return sharedStateStore.tryRecordInWindow(
-      QUESTION_KEY_PREFIX + memberId, QUESTION_WINDOW, MAX_QUESTIONS_PER_DAY, System.currentTimeMillis());
+      QUESTION_KEY_PREFIX + memberId, QUESTION_WINDOW, usageLimitSettings.routineQuestionDailyLimit(),
+      System.currentTimeMillis());
+  }
+
+  /// 일과 생성 답변의 개수·항목 길이가 설정 상한을 넘으면 거절 (AI 에 그대로 실려 가는 입력)
+  public void guardAnswers(List<String> answers) {
+    if (answers == null) {
+      return;
+    }
+    int maxLength = usageLimitSettings.routineAnswerMaxLength();
+    if (answers.size() > usageLimitSettings.routineAnswerMaxCount()
+      || answers.stream().anyMatch(answer -> answer != null && answer.length() > maxLength)) {
+      throw new CustomException(ErrorCode.ROUTINE_ANSWERS_LIMIT_EXCEEDED);
+    }
   }
 
   /// 그림 기호 AI 1회 기록. 하루 상한 안이면 true (넘으면 기본 그림)

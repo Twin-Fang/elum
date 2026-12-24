@@ -127,6 +127,7 @@ public class RoutineCreateService {
   // 비용 상한까지 모든 거절을 예약 앞에 둔다 — 거절될 요청이 예약·원장을 남기지 않게.
   @Transactional(propagation = Propagation.NOT_SUPPORTED)
   public RoutineResponse create(Caller caller, RoutineCreateRequest request, String idempotencyKey) {
+    routineRequestCooldownGuard.guardAnswers(request.answers());
     String requestKey = requestKeyOf(idempotencyKey);
     // 같은 키가 이미 끝났으면 쿨다운·한도·예산보다 먼저 돌려준다. 응답을 놓친 재전송은 새 생성이 아니다 —
     // 한도를 막 채운 요청이나 30초 안의 재전송이 막히면 이미 청구된 일과를 받을 길이 없다.
