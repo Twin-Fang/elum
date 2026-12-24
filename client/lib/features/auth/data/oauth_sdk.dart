@@ -66,6 +66,8 @@ class OAuthSdk {
         OAuthProvider.apple => await _apple(),
       };
     } catch (e, st) {
+      // 카카오 취소는 어느 갈래에서 났든 여기 한 곳에서 판정 (#1755)
+      if (provider == OAuthProvider.kakao && _isKakaoCancel(e)) return const OAuthSdkCancelled();
       AppLogger.error('[oauth] sign in failed : ${provider.name}', e, st);
       return OAuthSdkFailure('SDK-${provider.name.toUpperCase()}');
     }
@@ -79,29 +81,18 @@ class OAuthSdk {
     OAuthToken token;
     // 재인증: 카카오톡 간편 로그인은 비밀번호를 묻지 않으므로 계정 로그인 + prompt=login
     if (isReauthRequired) {
-      try {
-        token = await UserApi.instance.loginWithKakaoAccount(prompts: [Prompt.login]);
-      } catch (e) {
-        if (_isKakaoCancel(e)) return const OAuthSdkCancelled();
-        rethrow;
-      }
+      token = await UserApi.instance.loginWithKakaoAccount(prompts: [Prompt.login]);
     } else if (await isKakaoTalkInstalled()) {
       try {
         token = await UserApi.instance.loginWithKakaoTalk();
       } catch (e) {
-        if (_isKakaoCancel(e)) return const OAuthSdkCancelled();
-        // 카카오톡 앱 호출 실패(PlatformException)만 계정 로그인으로 넘김
-        if (e is! PlatformException) rethrow;
+        // 취소(계정 로그인으로 넘기지 않음) 또는 앱 호출 실패가 아닌 것은 그대로 던짐
+        if (_isKakaoCancel(e) || e is! PlatformException) rethrow;
         AppLogger.error('카카오톡 로그인', e);
         token = await UserApi.instance.loginWithKakaoAccount();
       }
     } else {
-      try {
-        token = await UserApi.instance.loginWithKakaoAccount();
-      } catch (e) {
-        if (_isKakaoCancel(e)) return const OAuthSdkCancelled();
-        rethrow;
-      }
+      token = await UserApi.instance.loginWithKakaoAccount();
     }
     return OAuthSdkSuccess(token.accessToken);
   }
