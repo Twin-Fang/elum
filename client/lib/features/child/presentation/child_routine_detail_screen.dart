@@ -16,6 +16,7 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../shared/models/action_card.dart';
 import '../../../shared/models/routine.dart';
+import 'widgets/child_progress_marks.dart';
 import 'widgets/elumi_failure_notice.dart';
 import 'widgets/reward_banner.dart';
 import 'widgets/child_card_page_controller.dart';
@@ -471,6 +472,8 @@ class _ChildRoutineDetailScreenState
     // 완료 후에만 뜨는 별 연출과 다른 기능이다 — 끝까지 가는 힘이 여기서 나온다.
     final rewardBanner = RewardBanner.maybe(routine);
 
+    final checkedCount = cards.where((card) => progress.isChecked(routine.id, card)).length;
+
     // 태블릿: 순서 줄 + 꽉 찬 카드 한 장, 체크 버튼은 카드 안 (#789). 폰은 아래 시안 배치 그대로
     if (context.layoutMetrics.isScaleOverridden) {
       final currentIndex = cards.isEmpty
@@ -508,7 +511,18 @@ class _ChildRoutineDetailScreenState
           children: [
             SizedBox(height: ChildRoutineDetailScreen._backTop.h),
             topBar,
-            SizedBox(height: ChildRoutineDetailScreen._topBarToReward.h),
+            // 남은 카드 점: 제목과 보상 칩 사이 빈 자리 (자리 높이 그대로라 카드 위치는 안 바뀜)
+            SizedBox(
+              height: ChildRoutineDetailScreen._topBarToReward.h,
+              child: cards.length < 2
+                  ? null
+                  : Center(
+                      child: Semantics(
+                        label: context.l10n.childHomeGroupProgress(checkedCount, cards.length),
+                        child: ChildProgressMarks(doneCount: checkedCount, total: cards.length),
+                      ),
+                    ),
+            ),
             // **보상이 없어도 칩 자리는 비워 둔다.** 시안은 칩·카드·버튼이 모두 고정
             // 자리라, 자리를 걷으면 일과마다 카드가 오르내려 보인다.
             // 최소 높이라 큰 글씨에서는 칩이 늘어나고 아래 카드 자리(Flexible)가 줄어든다
