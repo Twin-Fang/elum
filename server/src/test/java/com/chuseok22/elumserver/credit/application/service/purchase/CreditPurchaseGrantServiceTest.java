@@ -6,6 +6,7 @@ import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.chuseok22.elumserver.license.application.service.SubscriptionService;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.credit.application.dto.response.CreditPurchaseResponse;
@@ -70,6 +71,8 @@ class CreditPurchaseGrantServiceTest {
   private AiCreditRefundHoldRepository holdRepository;
   @Mock
   private EntityManager entityManager;
+  @Mock
+  private SubscriptionService subscriptionService;
 
   private final CreditTestStore store = new CreditTestStore();
   private CreditAccountService accountService;
@@ -89,13 +92,14 @@ class CreditPurchaseGrantServiceTest {
     refundService = new CreditPurchaseRefundService(accountService, purchaseRepository, grantRepository, ledgerRepository,
       holdRepository, CLOCK);
     service = new CreditPurchaseGrantService(new CreditPackCatalog(config), accountService, purchaseRepository,
-      grantRepository, ledgerRepository, refundService, mock(PlatformTransactionManager.class), CLOCK);
+      grantRepository, ledgerRepository, refundService, subscriptionService, mock(PlatformTransactionManager.class), CLOCK);
+    lenient().when(subscriptionService.isActiveMember("member-a")).thenReturn(true);
     store.account("acc-a", "member-a");
     store.account("acc-b", "member-b");
   }
 
   private CreditPurchaseResponse buy(String memberId, String transactionId) {
-    return service.grantOnce(memberId, SubscriptionSource.APPLE_IAP, transactionId, PRODUCT_ID);
+    return service.grantOnce(memberId, SubscriptionSource.APPLE_IAP, transactionId, PRODUCT_ID, null);
   }
 
   @Test
@@ -112,6 +116,32 @@ class CreditPurchaseGrantServiceTest {
     assertThat(store.grants).hasSize(1);
     assertThat(store.purchases).hasSize(1);
     assertThat(store.ledgerOf(CreditLedgerType.GRANT)).singleElement().satisfies(line -> assertThat(line.getDelta()).isEqualTo(150));
+  }
+
+  private CreditPurchaseResponse buyPaidBy(String memberId, String appAccountId) {
+    return service.grantOnce(memberId, SubscriptionSource.APPLE_IAP, TRANSACTION_ID, PRODUCT_ID, appAccountId);
+  }
+
+  @Test
+  @DisplayName("결제한 회원이 요청하면 적립하고, 같은 구매를 다시 보내도 한 번만 적립한다")
+  void purchaserRequests_grantsOnce() {
+    assertThat(buyPaidBy("member-a", "MEMBER-A").status()).isEqualTo(CreditPurchaseResultStatus.GRANTED);
+    assertThat(buyPaidBy("member-a", "member-a").status()).isEqualTo(CreditPurchaseResultStatus.ALREADY_GRANTED);
+    assertThat(store.purchases).hasSize(1);
+  }
+
+  @Test
+  @DisplayName("다른 활성 회원이 결제한 구매는 적립하지 않고, 결제한 회원은 나중에 받는다")
+  void otherActivePurchaser_isRejectedAndCanClaimLater() {
+    assertThatThrownBy(() -> buyPaidBy("member-b", "member-a")).isInstanceOf(CustomException.class);
+    assertThat(store.purchases).isEmpty();
+    assertThat(buyPaidBy("member-a", "member-a").status()).isEqualTo(CreditPurchaseResultStatus.GRANTED);
+  }
+
+  @Test
+  @DisplayName("결제한 회원이 탈퇴했으면 요청 회원에게 적립한다 (구독과 같은 규칙)")
+  void withdrawnPurchaser_grantsToRequester() {
+    assertThat(buyPaidBy("member-b", "member-gone").status()).isEqualTo(CreditPurchaseResultStatus.GRANTED);
   }
 
   @Test

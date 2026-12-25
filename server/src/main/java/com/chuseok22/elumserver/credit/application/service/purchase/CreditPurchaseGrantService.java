@@ -1,5 +1,8 @@
 package com.chuseok22.elumserver.credit.application.service.purchase;
 
+import com.chuseok22.elumserver.license.application.service.store.StoreLogValues;
+import com.chuseok22.elumserver.license.application.service.store.StorePurchaseBindingPolicy;
+import com.chuseok22.elumserver.license.application.service.SubscriptionService;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.credit.application.dto.response.CreditPurchaseResponse;
@@ -29,7 +32,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * 스토어 거래 하나를 크레딧으로 적립: 꾸러미 확인 > 계정 잠금 > 기존 기록 확인 > 묶음·구매 기록·원장 저장 > 보류한 환불 회수
+ * 스토어 거래 하나를 크레딧으로 적립: 꾸러미 확인 > 계정 잠금 > 기존 기록 확인 > 결제한 회원 대조 > 묶음·구매 기록·원장 저장 > 보류한 환불 회수
  * 적립 묶음은 PURCHASE · 만료 없음 · refId 가 거래 id. 같은 거래는 한 번만 (기록 확인 + 거래 유니크)
  */
 @Slf4j
@@ -42,6 +45,7 @@ public class CreditPurchaseGrantService {
   private final AiCreditGrantRepository grantRepository;
   private final AiCreditLedgerRepository ledgerRepository;
   private final CreditPurchaseRefundService refundService;
+  private final SubscriptionService subscriptionService;
   private final TransactionTemplate transaction;
   private final Clock clock;
 
@@ -49,16 +53,18 @@ public class CreditPurchaseGrantService {
   public CreditPurchaseGrantService(
     CreditPackCatalog packCatalog, CreditAccountService accountService, AiCreditPurchaseRepository purchaseRepository,
     AiCreditGrantRepository grantRepository, AiCreditLedgerRepository ledgerRepository,
-    CreditPurchaseRefundService refundService, PlatformTransactionManager transactionManager
+    CreditPurchaseRefundService refundService, SubscriptionService subscriptionService,
+    PlatformTransactionManager transactionManager
   ) {
     this(packCatalog, accountService, purchaseRepository, grantRepository, ledgerRepository, refundService,
-      transactionManager, Clock.systemDefaultZone());
+      subscriptionService, transactionManager, Clock.systemDefaultZone());
   }
 
   CreditPurchaseGrantService(
     CreditPackCatalog packCatalog, CreditAccountService accountService, AiCreditPurchaseRepository purchaseRepository,
     AiCreditGrantRepository grantRepository, AiCreditLedgerRepository ledgerRepository,
-    CreditPurchaseRefundService refundService, PlatformTransactionManager transactionManager, Clock clock
+    CreditPurchaseRefundService refundService, SubscriptionService subscriptionService,
+    PlatformTransactionManager transactionManager, Clock clock
   ) {
     this.packCatalog = packCatalog;
     this.accountService = accountService;
@@ -66,6 +72,7 @@ public class CreditPurchaseGrantService {
     this.grantRepository = grantRepository;
     this.ledgerRepository = ledgerRepository;
     this.refundService = refundService;
+    this.subscriptionService = subscriptionService;
     this.transaction = new TransactionTemplate(transactionManager);
     this.clock = clock;
   }
@@ -73,11 +80,14 @@ public class CreditPurchaseGrantService {
   /**
    * 트랜잭션 밖에서 부른다: 두 회원이 같은 새 거래를 동시에 보내 유니크에 걸리면 한 번 다시 해서 주인 불일치로 거절한다
    *
-   * @throws CustomException 꾸러미에 없는 상품, 다른 회원에 적립된 거래
+   * @param appAccountId 구매 때 앱이 실은 회원 id (Apple appAccountToken, Google obfuscatedExternalAccountId), 없으면 null
+   * @throws CustomException 꾸러미에 없는 상품, 다른 회원에 적립된 거래, 다른 회원이 결제한 거래
    */
-  public CreditPurchaseResponse grantOnce(String memberId, SubscriptionSource store, String transactionId, String productId) {
+  public CreditPurchaseResponse grantOnce(
+    String memberId, SubscriptionSource store, String transactionId, String productId, String appAccountId
+  ) {
     return retryOnceOnConflict(() -> transaction.execute(
-      status -> grant(memberId, store, transactionId, productId)));
+      status -> grant(memberId, store, transactionId, productId, appAccountId)));
   }
 
   /// 구매 응답에 쓸 지금 사용 가능량 (계정이 없으면 0)
@@ -87,7 +97,9 @@ public class CreditPurchaseGrantService {
   }
 
   // 계정 잠금(MANDATORY) 때문에 호출하는 쪽이 만든 트랜잭션 안에서만 부른다
-  private CreditPurchaseResponse grant(String memberId, SubscriptionSource store, String transactionId, String productId) {
+  private CreditPurchaseResponse grant(
+    String memberId, SubscriptionSource store, String transactionId, String productId, String appAccountId
+  ) {
     Pack pack = packCatalog.findPack(productId)
       .orElseThrow(() -> new CustomException(ErrorCode.SUBSCRIPTION_PRODUCT_NOT_ALLOWED));
     AiCreditAccount account = accountService.lockAccount(memberId);
@@ -97,6 +109,7 @@ public class CreditPurchaseGrantService {
     if (existing.isPresent()) {
       return responseForExisting(existing.get(), account, memberId, now);
     }
+    requirePurchaser(store, memberId, appAccountId);
     AiCreditGrant grant = new AiCreditGrant();
     grant.setAccountId(account.getId());
     grant.setSource(CreditGrantSource.PURCHASE);
@@ -133,6 +146,15 @@ public class CreditPurchaseGrantService {
         CreditPurchaseResultStatus.ALREADY_GRANTED, 0, accountService.balance(account, now).available());
     }
     return new CreditPurchaseResponse(CreditPurchaseResultStatus.GRANTED, pack.credits(), balanceBefore + pack.credits());
+  }
+
+  // 새 적립만: 구독과 같은 규칙 (다른 활성 회원이 결제했으면 거절, 값 없음·탈퇴한 결제자는 요청 회원)
+  private void requirePurchaser(SubscriptionSource store, String memberId, String appAccountId) {
+    if (StorePurchaseBindingPolicy.decide(null, appAccountId, memberId, subscriptionService::isActiveMember).isRejected()) {
+      log.warn("[credit purchase] rejected 400 : bought by other member : store={}, member={}",
+        store, StoreLogValues.mask(memberId));
+      throw new CustomException(ErrorCode.CREDIT_PURCHASE_OWNED_BY_OTHER_MEMBER);
+    }
   }
 
   // 같은 계정의 재시도면 ALREADY_GRANTED, 다른 계정이 먼저 받은 거래면 거절

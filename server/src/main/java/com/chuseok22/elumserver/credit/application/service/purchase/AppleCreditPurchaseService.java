@@ -44,7 +44,8 @@ public class AppleCreditPurchaseService {
     try {
       JWSTransactionDecodedPayload transaction = verifiedConsumable(signedTransaction);
       return grantService.grantOnce(
-        memberId, SubscriptionSource.APPLE_IAP, transaction.getTransactionId(), transaction.getProductId());
+        memberId, SubscriptionSource.APPLE_IAP, transaction.getTransactionId(), transaction.getProductId(),
+        transaction.getAppAccountToken() == null ? null : transaction.getAppAccountToken().toString());
     } catch (StoreVerifyRejectedException e) {
       log.warn("[credit purchase] rejected 400 : {} : store=APPLE_IAP, member={}",
         e.getReason(), StoreLogValues.mask(memberId));
