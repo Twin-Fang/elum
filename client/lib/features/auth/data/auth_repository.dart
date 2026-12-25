@@ -5,92 +5,19 @@ import '../../../core/logger/app_logger.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/notifications/routine_reminder_reset_hook.dart';
 import '../../../core/push/push_unregister_hook.dart';
-import '../../../core/network/profile_header_interceptor.dart';
 import '../../../core/network/server_error_code.dart';
 import '../../../core/storage/local_storage.dart';
 import '../../../core/storage/token_store.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/storage/card_image_disk_cache.dart';
+import 'auth_result.dart';
+import 'member_destination_resolver.dart';
 import 'oauth_sdk.dart';
+import 'session_token_refresher.dart';
 import '../../../core/storage/account_wipe.dart';
 import '../../../app/dio_provider.dart';
 
-/// 로그인 결과. 화면이 다음 목적지를 정하는 데 쓴다.
-enum AuthOutcome {
-  /// 약관 동의를 받지 않은 계정 — 동의 화면부터.
-  ///
-  /// 동의 없이는 서비스를 쓸 수 없으므로 아이 정보를 입력받기 전에 먼저 받는다.
-  /// 온보딩을 다 하고 나서 동의를 거부하면 입력한 것이 전부 버려진다.
-  consentRequired,
-
-  /// 동의는 마쳤고 아이 정보가 없는 계정 — 온보딩을 진행한다
-  onboarding,
-
-  /// 전부 마친 계정 — 보호자 홈으로 바로 간다
-  home,
-
-  /// 사용자가 제공자 화면을 닫았다. **오류가 아니다.**
-  /// 스스로 닫은 것에 에러를 띄우면 뭘 잘못한 줄 안다
-  cancelled,
-
-  /// 같은 이메일이 이미 다른 방법으로 가입돼 있다
-  emailConflict,
-
-  /// 암호 찾기에서 쓰던 계정과 다른 계정으로 로그인 (암호·로그인 상태 유지)
-  otherAccount,
-
-  /// 인증 실패 — 화면에 에러 코드와 함께 재시도를 안내한다.
-  ///
-  /// **갈래를 나눠 둔 이유는 제보를 받았을 때 어디서 터졌는지 가리기 위해서다.**
-  /// 사용자에게는 넷 다 "로그인하지 못했어요"로 같지만, 붙는 코드가 달라
-  /// 스크린샷 한 장으로 원인을 좁힐 수 있다. 특히 [failedSdk]는 스토어로 받은
-  /// 빌드에서만 나기 쉽다 — Play 가 앱을 다시 서명하므로 앱 서명 키의
-  /// SHA-1·키해시를 제공자에 등록하지 않으면 그 빌드에서만 깨진다.
-  ///
-  /// 소셜 SDK 자체가 실패했다 (`E-AUTH-SDK`).
-  failedSdk,
-
-  /// 서버가 응답은 줬는데 토큰이 비어 있다 (`E-AUTH-TOKEN`).
-  failedToken,
-
-  /// 토큰 교환 API 가 오프라인도 409 도 아닌 오류를 냈다 (`E-AUTH-API`).
-  failedApi,
-
-  /// 위 어느 것도 아닌 예외 (`E-AUTH`).
-  failed,
-
-  /// 서버에 닿지 못했다 (DNS·연결 실패·타임아웃).
-  ///
-  /// [failed]와 나눠둔 이유는 보여줄 문구가 다르기 때문이다. 네트워크가 끊긴 건데
-  /// "다시 로그인해 주세요"라고 하면 사용자는 로그인만 계속 누르게 된다
-  offline,
-}
-
-/// 로그인 한 번의 결과 — 갈래와 **그 실패가 무엇이었는지**를 함께 돌려준다.
-///
-/// **실패는 그 호출의 결과지 저장소의 상태가 아니다** — 저장소 필드에 담아 두면
-/// 요청이 겹칠 때 엉뚱한 실패를 보여줄 수 있어 결과에 실어 돌려준다.
-class AuthResult {
-  const AuthResult(this.outcome, {this.failure});
-
-  final AuthOutcome outcome;
-
-  /// 실패했을 때 서버·네트워크가 알려준 것. 성공이면 null.
-  ///
-  /// 화면은 이것을 [AppFailure.messageOr] 에 넘겨 **서버 문구를 그대로** 띄운다.
-  final AppFailure? failure;
-}
-
-/// 서버에 닿지 못한 실패인가. 응답 자체를 못 받은 경우가 여기에 해당한다.
-bool _isOffline(AppFailure f) =>
-    f.fault == NetworkFault.offline ||
-    f.fault == NetworkFault.timeout ||
-    f.fault == NetworkFault.badCertificate;
-
-/// 암호 찾기 로그인의 계정 불일치 신호 (밖으로 나가지 않음)
-class _OtherAccountException implements Exception {
-  const _OtherAccountException();
-}
+export 'auth_result.dart';
 
 /// 소셜 로그인 기반 인증.
 ///
@@ -113,12 +40,20 @@ class AuthRepository {
        _sdk = sdk,
        _imageCache = imageCache,
        _unregisterPush = unregisterPush,
-       _resetRoutineReminders = resetRoutineReminders;
+       _resetRoutineReminders = resetRoutineReminders,
+       _destinationResolver = MemberDestinationResolver(
+         dio: dio,
+         storage: storage,
+         resetRoutineReminders: resetRoutineReminders,
+       ),
+       _tokenRefresher = SessionTokenRefresher(dio: dio, tokens: tokens);
 
   final Dio _dio;
   final LocalStorage _storage;
   final TokenStore _tokens;
   final OAuthSdk _sdk;
+  final MemberDestinationResolver _destinationResolver;
+  final SessionTokenRefresher _tokenRefresher;
 
   /// 기기에 남은 카드 그림. 보호자가 올린 사진이 들어 있어 계정이 끝나면 함께 지운다.
   final CardImageDiskCache? _imageCache;
@@ -128,14 +63,6 @@ class AuthRepository {
 
   /// 다른 계정 로그인·로그아웃·탈퇴 때 이 기기 일과 알림 예약 취소 (알림 글에 이전 계정 일과 제목)
   final RoutineReminderReset? _resetRoutineReminders;
-
-  /// 진행 중인 갱신 요청. **동시에 여러 번 갱신하지 않기 위한 장치다.**
-  ///
-  /// 홈 화면이 API 3개를 동시에 부르다 다 같이 401을 받으면 각자 갱신을 시도한다.
-  /// 서버는 리프레시 토큰을 한 번 쓰면 폐기하는 회전 방식이라, 두 번째 요청은
-  /// **탈취로 간주돼 계정의 모든 세션이 끊긴다.** 첫 요청만 실제로 보내고
-  /// 나머지는 그 결과를 함께 기다린다.
-  Future<String?>? _refreshInFlight;
 
   bool _isRestoring = false;
   bool get hasSession => !_isRestoring && _tokens.hasSession;
@@ -263,18 +190,23 @@ class AuthRepository {
       // 회원 복원이 끝나기 전 토큰을 영속화하면 재실행 시 새 토큰에 옛 프로필이 붙는다.
       exchanged = true;
       await _tokens.clear();
-      final outcome = await _resolveDestination(
+      final outcome = await _destinationResolver.resolve(
         previousOwner,
         previousProfile,
         access,
         isPinRecovery: isPinRecovery,
       );
+      // 보호자 홈으로 가는데 이 휴대폰에 잠금이 없으면 암호 만들기 대기
+      if (outcome == AuthOutcome.home) {
+        guardianPinSetupPending = !await _storage.hasPin();
+        _guardianPinSetupAllowed = guardianPinSetupPending;
+      }
       if (lastLoginProviderName != null) {
         await _storage.setLastLoginProvider(lastLoginProviderName);
       }
       await _tokens.save(accessToken: access, refreshToken: refresh);
       return AuthResult(outcome);
-    } on _OtherAccountException {
+    } on OtherAccountException {
       await _discardIncompleteSession();
       await _restorePreviousSession(previousOwner, previousAccess, previousRefresh);
       return const AuthResult(AuthOutcome.otherAccount);
@@ -285,7 +217,7 @@ class AuthRepository {
       }
       // 판정은 전역 인터셉터가 이미 해 뒀다. 여기서 본문을 다시 파싱하지 않는다.
       final failure = AppFailure.of(e);
-      if (_isOffline(failure)) {
+      if (isOfflineFailure(failure)) {
         return AuthResult(AuthOutcome.offline, failure: failure);
       }
 
@@ -331,178 +263,8 @@ class AuthRepository {
     }
   }
 
-  /// 다음에 보여줄 화면을 정한다. 요청 한 번으로 끝내기 위해 회원 정보에
-  /// 동의 완료 여부를 함께 담아 받는다.
-  ///
-  /// 순서는 **동의 → 아이 정보 → 홈**이다. 동의를 마지막에 받으면 아이 정보를
-  /// 다 입력한 뒤 거부했을 때 그 입력이 전부 버려진다.
-  Future<AuthOutcome> _resolveDestination(
-    String? previousOwner,
-    String? previousProfile,
-    String access, {
-    bool isPinRecovery = false,
-  }) async {
-    final response = await _dio.get<Map<String, dynamic>>(
-      '/api/member/me',
-      options: Options(
-        headers: {'Authorization': 'Bearer $access'},
-        extra: {ProfileHeaderInterceptor.skipKey: true},
-      ),
-    );
-    var body = response.data;
-    final memberId = body?['id'];
-    if (body == null ||
-        memberId is! String ||
-        memberId.isEmpty ||
-        body['requiredConsentsCompleted'] is! bool) {
-      throw const FormatException('invalid member snapshot');
-    }
-    final sameAccount = previousOwner == memberId;
-    // 암호 찾기: 쓰던 계정이 아니면 본인 확인 실패 (다른 계정으로 잠금만 지우는 것 차단, #1664)
-    if (isPinRecovery && previousOwner != null && !sameAccount) {
-      throw const _OtherAccountException();
-    }
-    final profiles = body['profiles'];
-    if (profiles != null && profiles is! List) {
-      throw const FormatException('invalid profile list');
-    }
-    String? selectedId;
-    if (profiles is List && profiles.isNotEmpty) {
-      if (profiles.any(
-        (p) => p is! Map || p['id'] is! String || (p['id'] as String).isEmpty,
-      )) {
-        throw const FormatException('invalid profile');
-      }
-      selectedId =
-          sameAccount &&
-              profiles.any((p) => (p as Map)['id'] == previousProfile)
-          ? previousProfile
-          : (profiles.first as Map)['id'] as String;
-      // 최초 응답은 첫 프로필의 정보다. 이전 선택이 살아있으면 그 프로필로 다시 읽는다.
-      if (selectedId != (profiles.first as Map)['id']) {
-        final selected = await _dio.get<Map<String, dynamic>>(
-          '/api/member/me',
-          options: Options(
-            headers: {
-              'Authorization': 'Bearer $access',
-              ProfileHeaderInterceptor.headerName: selectedId,
-            },
-            extra: {ProfileHeaderInterceptor.skipKey: true},
-          ),
-        );
-        body = selected.data;
-        if (body == null ||
-            body['id'] != memberId ||
-            body['requiredConsentsCompleted'] != true) {
-          throw const FormatException('invalid selected member snapshot');
-        }
-      }
-    }
-    final nickname = body['nickname'];
-    if (nickname != null && nickname is! String) {
-      throw const FormatException('invalid nickname');
-    }
-    final goals = body['supportGoals'];
-    if (goals != null && (goals is! List || goals.any((g) => g is! String))) {
-      throw const FormatException('invalid support goals');
-    }
-    final character = body['character'];
-    final imageStyle = body['imageStyle'];
-    if ((character != null && character is! String) ||
-        (imageStyle != null && imageStyle is! String)) {
-      throw const FormatException('invalid profile settings');
-    }
-    // 응답을 검증한 뒤에만 계정 범위 로컬 상태를 교체한다. 조회 실패는 기존 큐를 보존한다.
-    if (!sameAccount) {
-      await _storage.clearAll();
-      await resetRoutineRemindersSafely(
-        _resetRoutineReminders,
-        reason: 'sign in other account',
-      );
-    }
-    if (sameAccount &&
-        previousProfile != null &&
-        selectedId != previousProfile) {
-      await _storage.clearChildProfile();
-    }
-    // 암호 찾기: 계정 확인이 끝난 뒤에만 지움 (뒤에서 암호 만들기로 이어짐)
-    if (isPinRecovery) await _storage.clearPin();
-    await _storage.setAccountMemberId(memberId);
-    await _storage.setElumiDevice(false);
-    // `연결이 끊어졌어요` 표식은 남긴다 — 끊긴 이룸이 휴대폰은 로그인한 뒤 연결 화면에서 그 말을 듣는다.
-    // 다시 연결하면 내려간다.
-    await _storage.setResumeOnElumiScreen(false);
-    await _storage.setSelectedRole('guardian');
-    if (body['requiredConsentsCompleted'] != true) {
-      await _storage.clearChildProfile();
-      return AuthOutcome.consentRequired;
-    }
-    if ((profiles is List && profiles.isEmpty) ||
-        nickname == null ||
-        nickname.trim().isEmpty) {
-      await _storage.clearChildProfile();
-      return AuthOutcome.onboarding;
-    }
-    if (selectedId != null) await _storage.setSelectedProfileId(selectedId);
-    await _storage.setNickname(nickname);
-    await _storage.setGoals(goals is List ? goals.cast<String>() : const []);
-    await _storage.setCharacter(character is String ? character : '');
-    await _storage.setImageStyle(imageStyle is String ? imageStyle : 'CARTOON');
-    await _storage.setOnboardingCompleted(true);
-    guardianPinSetupPending = !await _storage.hasPin();
-    _guardianPinSetupAllowed = guardianPinSetupPending;
-    return AuthOutcome.home;
-  }
-
   /// 리프레시 토큰으로 액세스 토큰을 다시 받는다. [AuthInterceptor]가 401에서 부른다.
-  Future<String?> refreshAccessToken() {
-    return _refreshInFlight ??= _performRefresh().whenComplete(
-      () => _refreshInFlight = null,
-    );
-  }
-
-  Future<String?> _performRefresh() async {
-    final refresh = _tokens.refreshToken;
-    if (refresh == null || refresh.isEmpty) return null;
-
-    try {
-      final response = await _dio.post<Map<String, dynamic>>(
-        '/api/auth/refresh',
-        data: {'refreshToken': refresh},
-      );
-
-      final access = response.data?['accessToken']?.toString();
-      final nextRefresh = response.data?['refreshToken']?.toString();
-      if (access == null ||
-          access.isEmpty ||
-          nextRefresh == null ||
-          nextRefresh.isEmpty) {
-        return null;
-      }
-
-      // 기다리는 동안 다른 계정이 로그인하면 늦은 응답으로 새 세션을 덮어쓰지 않는다.
-      if (_tokens.refreshToken != refresh) return null;
-      // 회전 방식이라 리프레시 토큰도 매번 새 값으로 바뀐다. 반드시 덮어쓴다.
-      await _tokens.save(accessToken: access, refreshToken: nextRefresh);
-      return access;
-    } on DioException catch (e) {
-      if (_isOffline(AppFailure.of(e))) {
-        // 네트워크 문제는 세션 문제가 아니다. 토큰을 지우면 안 된다.
-        AppLogger.error('토큰 갱신', '서버에 닿지 못했다');
-        return null;
-      }
-      // 401이면 토큰이 만료·폐기됐거나 재사용으로 감지된 것이다.
-      // 어느 쪽이든 이 세션은 끝났으므로 지우고 다시 로그인시킨다.
-      if (e.response?.statusCode == 401 && _tokens.refreshToken == refresh) {
-        AppLogger.error('토큰 갱신', '세션이 만료되었다');
-        await _tokens.clear();
-      }
-      return null;
-    } catch (e) {
-      AppLogger.error('토큰 갱신', e);
-      return null;
-    }
-  }
+  Future<String?> refreshAccessToken() => _tokenRefresher.refresh();
 
   /// 로그아웃: 푸시 토큰 해제 > 서버 세션 끊기 > 로컬 지우기 (일과 알림 예약·토큰·저장값)
   ///
