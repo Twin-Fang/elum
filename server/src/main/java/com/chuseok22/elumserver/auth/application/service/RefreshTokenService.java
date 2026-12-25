@@ -98,7 +98,10 @@ public class RefreshTokenService {
       // 응답 유실 재시도: 유예 시간 안이고 뒤 토큰을 아직 쓰지 않았으면 그 토큰을 버리고 새로 발급
       RefreshToken unused = findUnusedSuccessor(current, now);
       if (unused != null) {
-        return replace(unused, deviceId, linkId, now);
+        RotationResult reissued = replace(unused, deviceId, linkId, now);
+        // 이 응답도 잃으면 같은 옛 토큰이 또 온다. 옛 토큰을 새 토큰에 다시 잇는다 (유예 30초는 첫 회전부터)
+        current.setReplacedById(unused.getReplacedById());
+        return reissued;
       }
       int revoked = linkId != null
         ? refreshTokenRevoker.revokeDeviceInNewTransaction(
