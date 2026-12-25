@@ -407,4 +407,8 @@ public interface RoutineRepository extends JpaRepository<Routine, String> {
     """)
   List<String> findProfileIdsCompletedBetween(@Param("completed") RoutineStatus completed,
     @Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
+
+  /** 일과를 읽지 않고 이룸이 id 만. 이룸이 행을 먼저 잠근 뒤 일과를 새로 읽으려는 호출부용 */
+  @Query("select r.profile.id from Routine r where r.id = :routineId")
+  Optional<String> findProfileIdById(@Param("routineId") String routineId);
 }
