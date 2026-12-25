@@ -20,7 +20,7 @@ site/
 │   ├── <언어>.json             # 공통 문구 + 첫 화면
 │   └── guides/<글>.<언어>.json  # 안내 글
 ├── assets/             # site.css · site.js · img/
-├── static/             # 손으로 관리하는 페이지 (방침 · 삭제 안내 · 초대 · 연결 · 404)
+├── static/             # 손으로 관리하는 페이지 (방침 · 삭제 안내 · 초대 · 연결 · 404 · .well-known 앱 연결 확인 파일)
 ├── verification/       # 검색엔진 소유 확인 파일 (지우면 확인이 풀린다)
 └── synology/           # NAS 컨테이너 설정 · 배포 스크립트
 ```
