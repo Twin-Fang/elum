@@ -160,18 +160,29 @@ public class TalkPostService {
 
   /**
    * 내리기: 내 글 확인 > 제목·한마디 비움 + DELETED > 카드 삭제 > 커밋 뒤 그림 파일 삭제 (같은 원본은 다시 올릴 수 있음)
+   * 관리자가 가린 글도 내용은 지우되 상태는 가림 그대로 (가린 기록). 빈 제목이 "쓴 사람이 지운 가린 글"
    */
   @Transactional
   public void delete(Caller caller, String postId) {
-    TalkPost post = findOwnVisiblePost(caller, postId);
+    TalkPost post = findOwnDeletablePost(caller, postId);
     // 개인정보처리방침: 내린 글의 본문은 남기지 않음 (title 은 NOT NULL 이라 빈 문자열)
     post.setTitle(DELETED_POST_TITLE);
     post.setNote(null);
-    post.setStatus(TalkPostStatus.DELETED);
+    if (post.getStatus() == TalkPostStatus.VISIBLE) {
+      post.setStatus(TalkPostStatus.DELETED);
+    }
     talkPostRepository.saveAndFlush(post);
     talkPostStepRepository.deleteAllByPostId(postId);
     deleteImagesAfterCommit(postId);
     log.info("[talk post] deleted : postId={}", postId);
+  }
+
+  // 내릴 수 있는 글: 보이는 글, 또는 아직 내용이 남은 내 가린 글 (남의 가린 글은 없는 글)
+  private TalkPost findOwnDeletablePost(Caller caller, String postId) {
+    return talkPostRepository.findById(postId)
+      .filter(found -> found.getStatus() == TalkPostStatus.HIDDEN_BY_ADMIN
+        && found.getAuthorMemberId().equals(caller.memberId()) && !DELETED_POST_TITLE.equals(found.getTitle()))
+      .orElseGet(() -> findOwnVisiblePost(caller, postId));
   }
 
   // 없거나 이미 내린 글은 NOT_FOUND, 남의 글은 NOT_AUTHOR
@@ -191,6 +202,14 @@ public class TalkPostService {
     String note = TalkTextRules.normalizeNote(rawNote);
     if (note == null) {
       return null;
+    }
+    // 원본 일과가 없으면 가릴 호칭을 알 수 없다 > 바꾸지 않은 한마디만 그대로 받는다
+    if (!routineShareService.isSourcePresent(post.getSourceRoutineId())) {
+      if (note.equals(post.getNote())) {
+        return note;
+      }
+      log.info("[talk post] rejected 409 : note edit without source routine");
+      throw new CustomException(ErrorCode.TALK_NOTE_SOURCE_GONE);
     }
     String nickname = routineShareService.findProfileNickname(post.getSourceRoutineId());
     String maskedNote;

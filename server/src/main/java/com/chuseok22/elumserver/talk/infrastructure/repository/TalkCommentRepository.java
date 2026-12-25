@@ -20,7 +20,7 @@ public interface TalkCommentRepository extends JpaRepository<TalkComment, String
    */
   @Query("select c from TalkComment c where c.postId = :postId "
     + "and (c.status = :status or (c.status = com.chuseok22.elumserver.talk.core.TalkCommentStatus.HIDDEN_BY_ADMIN "
-    + "and c.authorMemberId = :viewerMemberId)) "
+    + "and c.authorMemberId = :viewerMemberId and c.body <> '')) "
     + "and (c.createdAt > :cursorCreatedAt or (c.createdAt = :cursorCreatedAt and c.id > :cursorId)) "
     + "order by c.createdAt asc, c.id asc")
   List<TalkComment> findCommentPage(

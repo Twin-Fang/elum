@@ -184,7 +184,10 @@ public class TalkAdminService {
    * 같은 일과로 올린 보이는 글이 따로 있으면 유니크에 걸려 SOURCE_ALREADY_VISIBLE (트랜잭션 밖이라 이 예외로 롤백 표시가 남지 않음)
    */
   public TalkAdminChange restorePost(String postId) {
-    requirePost(postId);
+    // 쓴 사람이 지운 가린 글은 되돌릴 내용이 없다
+    if (requirePost(postId).getTitle().isEmpty()) {
+      return new TalkAdminChange(postId, TalkAdminChange.Result.UNCHANGED);
+    }
     try {
       int changedCount = talkPostRepository.updateStatusIfCurrent(
         postId, TalkPostStatus.VISIBLE, TalkPostStatus.HIDDEN_BY_ADMIN);
@@ -218,6 +221,9 @@ public class TalkAdminService {
   @Transactional
   public TalkAdminChange restoreComment(String commentId) {
     TalkComment comment = requireComment(commentId);
+    if (comment.getBody().isEmpty()) {
+      return new TalkAdminChange(comment.getPostId(), TalkAdminChange.Result.UNCHANGED);
+    }
     int changedCount = talkCommentRepository.updateStatusIfCurrent(
       commentId, TalkCommentStatus.VISIBLE, TalkCommentStatus.HIDDEN_BY_ADMIN);
     if (changedCount == 0) {
