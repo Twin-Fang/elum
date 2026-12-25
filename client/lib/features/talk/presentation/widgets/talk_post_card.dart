@@ -12,6 +12,7 @@ import 'talk_step_tile.dart';
 
 /// 피드 글 카드 (시안 1783:6713): 분류 · 시간 > 제목 > 한마디 > 카드 그림 4장(+N) > 숫자 줄 | 작성자
 /// 카드 전체를 누르면 상세로 간다. 가져오기는 상세에서만 한다
+/// 가려진 내 글은 `가려진 글` 표시와 제목만 남긴다
 class TalkPostCard extends StatelessWidget {
   const TalkPostCard({super.key, required this.post, required this.onTap});
 
@@ -53,7 +54,9 @@ class TalkPostCard extends StatelessWidget {
             // 분류 칩 · 오른쪽 시간 (분류 없는 글은 시간만)
             Row(
               children: [
-                if (category != null)
+                if (post.isHidden)
+                  TalkCategoryBadge(label: l10n.talkHiddenPostLabel)
+                else if (category != null)
                   TalkCategoryBadge(label: category.labelOf(l10n)),
                 const Spacer(),
                 Text(
@@ -69,7 +72,7 @@ class TalkPostCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: typo.talkPostTitle.copyWith(color: colors.talkTitleText),
             ),
-            if (note != null && note.isNotEmpty) ...[
+            if (!post.isHidden && note != null && note.isNotEmpty) ...[
               SizedBox(height: _titleToNote.h),
               Text(
                 note,
@@ -87,11 +90,13 @@ class TalkPostCard extends StatelessWidget {
                 maxVisibleSteps: _maxVisibleSteps,
               ),
             ],
-            SizedBox(height: _imagesToStats.h),
-            TalkStatRow(
-              post: post,
-              authorName: post.authorNickname ?? l10n.talkAuthorFallback,
-            ),
+            if (!post.isHidden) ...[
+              SizedBox(height: _imagesToStats.h),
+              TalkStatRow(
+                post: post,
+                authorName: post.authorNickname ?? l10n.talkAuthorFallback,
+              ),
+            ],
           ],
         ),
       ),

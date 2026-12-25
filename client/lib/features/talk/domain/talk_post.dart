@@ -65,6 +65,7 @@ class TalkPostSummary {
     this.authorNickname,
     this.category,
     this.note,
+    this.isHidden = false,
   });
 
   final String id;
@@ -85,6 +86,9 @@ class TalkPostSummary {
   final int commentCount;
   final int importCount;
   final DateTime createdAt;
+
+  /// 운영자가 가린 내 글 (내가 쓴 글 목록에만 온다)
+  final bool isHidden;
 
   /// id·제목·올린 시각이 깨졌으면 null (그 글만 버린다)
   static TalkPostSummary? fromJson(Map<String, dynamic> json) {
@@ -107,6 +111,7 @@ class TalkPostSummary {
       commentCount: TalkJson.count(json['commentCount']),
       importCount: TalkJson.count(json['importCount']),
       createdAt: createdAt,
+      isHidden: TalkJson.flag(json['isHidden']),
     );
   }
 }

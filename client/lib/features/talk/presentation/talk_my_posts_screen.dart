@@ -13,11 +13,16 @@ import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import '../../../core/widgets/elum_state_icon.dart';
+import '../../../core/widgets/elum_toast.dart';
+import '../../../core/widgets/show_failure.dart';
 import '../../../core/widgets/scroll_near_end.dart';
 import '../application/talk_feed_controller.dart';
 import '../application/talk_my_posts_controller.dart';
 import '../domain/talk_post.dart';
 import '../domain/talk_screen_codes.dart';
+import 'widgets/talk_delete_dialogs.dart';
+import 'widgets/talk_hidden_post_sheet.dart';
 import 'widgets/talk_list_end_state.dart';
 import 'widgets/talk_post_card.dart';
 
@@ -61,8 +66,42 @@ class _TalkMyPostsScreenState extends ConsumerState<TalkMyPostsScreen> {
     }
   }
 
-  void _openPost(TalkPostSummary post) =>
-      context.push(Routes.guardianTalkPostOf(post.id));
+  /// 가려진 글은 상세가 없어 안내 시트를, 나머지는 상세를 연다
+  void _openPost(TalkPostSummary post) {
+    if (post.isHidden) {
+      _openHiddenPost(post);
+      return;
+    }
+    context.push(Routes.guardianTalkPostOf(post.id));
+  }
+
+  /// 안내 시트 > 삭제 확인 > 삭제 > 토스트
+  Future<void> _openHiddenPost(TalkPostSummary post) async {
+    final shouldDelete = await showTalkHiddenPostSheet(context);
+    if (!shouldDelete || !mounted) return;
+    final isConfirmed = await confirmTalkHiddenPostDelete(context);
+    if (!isConfirmed || !mounted) return;
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    try {
+      await ref.read(talkMyPostsControllerProvider.notifier).delete(post.id);
+    } catch (e) {
+      if (!mounted) return;
+      await showFailure(
+        context,
+        e,
+        title: l10n.talkHiddenPostDeleteFailedTitle,
+        fallback: l10n.talkFailedFallback,
+        fallbackCode: TalkScreenCodes.managePost,
+      );
+      return;
+    }
+    showElumToastOn(
+      messenger,
+      l10n.talkHiddenPostDeleteDone,
+      state: ElumStateKind.success,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {

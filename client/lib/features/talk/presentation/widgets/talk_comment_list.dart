@@ -155,14 +155,14 @@ class _CommentRow extends StatelessWidget {
     final colors = context.colors;
     final typo = context.typo;
 
-    // 가린 댓글은 지우기·신고 메뉴가 의미 없어 ⋯ 와 길게 누르기를 뺀다
+    // 가린 댓글도 내 것이라 ⋯ 메뉴(지우기)는 그대로 둔다
     final isHidden = comment.isHidden;
     final name = comment.authorNickname ?? l10n.talkAuthorFallback;
 
     // 길게 누를 수 있는 판이라 누르는 동안 살짝 줄어든다
     return AppPressable(
       onTap: null,
-      onLongPress: isHidden ? null : onMenuRequested,
+      onLongPress: onMenuRequested,
       scaleDown: AppPressable.scaleCard,
       child: Container(
         padding: EdgeInsets.fromLTRB(
@@ -183,7 +183,7 @@ class _CommentRow extends StatelessWidget {
               children: [
                 Padding(
                   // ⋯ 자리만큼 이름 줄을 비운다
-                  padding: EdgeInsets.only(right: isHidden ? 0 : _padding.w),
+                  padding: EdgeInsets.only(right: _padding.w),
                   child: TalkDetailPostedRow(
                     authorName: comment.isMine
                         ? l10n.talkCommentAuthorMine(name)
@@ -196,12 +196,11 @@ class _CommentRow extends StatelessWidget {
                     createdAt: comment.createdAt,
                   ),
                 ),
-                if (!isHidden)
-                  Positioned(
-                    top: _dotsTop.w,
-                    right: _dotsRight.w,
-                    child: TalkMoreDotsButton(onTap: onMenuRequested),
-                  ),
+                Positioned(
+                  top: _dotsTop.w,
+                  right: _dotsRight.w,
+                  child: TalkMoreDotsButton(onTap: onMenuRequested),
+                ),
               ],
             ),
             SizedBox(height: _headerToBody.h),

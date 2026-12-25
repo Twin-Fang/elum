@@ -137,6 +137,10 @@ class TalkCommentController extends AsyncNotifier<TalkCommentState> {
     await _repository.deleteComment(commentId);
     if (!ref.mounted) return;
     final current = state.value;
+    // 가린 댓글은 가릴 때 이미 댓글 수에서 빠졌다
+    final wasHidden =
+        current?.items.any((comment) => comment.id == commentId && comment.isHidden) ??
+        false;
     if (current != null) {
       state = AsyncData(
         current.copyWith(
@@ -147,9 +151,11 @@ class TalkCommentController extends AsyncNotifier<TalkCommentState> {
         ),
       );
     }
-    ref
-        .read(talkDetailControllerProvider(postId).notifier)
-        .adjustCommentCount(-1);
+    if (!wasHidden) {
+      ref
+          .read(talkDetailControllerProvider(postId).notifier)
+          .adjustCommentCount(-1);
+    }
   }
 
   /// 댓글 신고 (중복 신고는 서버가 TALK_REPORT_DUPLICATED 로 거절)

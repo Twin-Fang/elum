@@ -40,7 +40,8 @@ class TalkRepository {
       _call('fetchMyPosts', () async {
         final response = await _dio.get<Map<String, dynamic>>(
           '/api/talk/posts/mine',
-          queryParameters: {'cursor': ?cursor},
+          // includeHidden: 가려진 내 글도 상태값과 함께 받는다
+          queryParameters: {'cursor': ?cursor, 'includeHidden': true},
           options: _accountLevelOptions,
         );
         return TalkFeedPage.fromJson(_mapBodyOf(response));
