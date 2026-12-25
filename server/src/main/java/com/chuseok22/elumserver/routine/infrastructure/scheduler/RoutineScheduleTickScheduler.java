@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.infrastructure.scheduler;
 
+import com.chuseok22.elumserver.common.infrastructure.config.SchedulingConfig;
 import com.chuseok22.elumserver.notification.core.NotificationTime;
 import com.chuseok22.elumserver.routine.application.service.RoutineScheduleRunner;
 import com.chuseok22.elumserver.systemconfig.application.service.MigrationLock;
@@ -21,7 +22,8 @@ public class RoutineScheduleTickScheduler {
   private final MigrationLock migrationLock;
 
   // 매분 0초 (한국 시각)
-  @Scheduled(cron = "${elum.routine.schedule-tick-cron:0 * * * * *}", zone = NotificationTime.ZONE_ID_NAME)
+  @Scheduled(cron = "${elum.routine.schedule-tick-cron:0 * * * * *}", zone = NotificationTime.ZONE_ID_NAME,
+    scheduler = SchedulingConfig.ROUTINE_TICK_SCHEDULER)
   public void run() {
     if (migrationLock.isBlockingScheduledJob("RoutineScheduleTickScheduler")) {
       return;

@@ -39,6 +39,9 @@ public class RoutineProgressService {
   // 보내도 결과가 같다(멱등).
   @Transactional
   public RoutineResponse syncProgress(Caller caller, String routineId, List<String> completedStepIds) {
+    // 두 휴대폰이 같은 체크를 동시에 보내면 둘 다 "아직 안 함"을 읽어 별이 두 번 오른다. 읽기 전에 줄 세운다.
+    // 이룸이 행 > 일과 순서는 나가기·일과 저장과 같다 (교착 방지). 없는 일과는 아래에서 404
+    routineRepository.findProfileIdById(routineId).ifPresent(profileRepository::findByIdForUpdate);
     Routine routine = getRoutineFor(caller, routineId, RoutineAction.PROGRESS);
     if (routine.getStatus() != RoutineStatus.CONFIRMED && routine.getStatus() != RoutineStatus.COMPLETED) {
       throw new CustomException(ErrorCode.ROUTINE_INVALID_STATUS);
