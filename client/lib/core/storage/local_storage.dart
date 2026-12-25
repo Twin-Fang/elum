@@ -64,6 +64,10 @@ abstract interface class LocalStorage {
   Future<void> setSelectedProfileId(String v);
   Future<void> clearSelectedProfileId();
 
+  /// 마지막으로 받은 가족 시간대 id (서버에 닿기 전의 "오늘" 계산용, #1744)
+  String? get familyTimeZoneId;
+  Future<void> setFamilyTimeZoneId(String v);
+
   /// 이 휴대폰이 이룸이(당사자) 것인가.
   ///
   /// 연결 암호로 붙은 휴대폰에는 로그인할 계정이 없다. 세션이 끊겼을 때

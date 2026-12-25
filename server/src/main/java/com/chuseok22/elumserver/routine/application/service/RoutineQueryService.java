@@ -1,5 +1,7 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
+import com.chuseok22.elumserver.member.infrastructure.entity.Profile;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.common.locale.CurrentLocale;
@@ -99,11 +101,12 @@ public class RoutineQueryService {
   /// 보낸 일과(CONFIRMED·COMPLETED)만 준다 — 오늘 일과와 같은 기준이다.
   /// 상태를 거르지 않으면 오늘 만들다 둔 임시저장이 내일 지난 일과에 뜬다.
   public List<RoutineResponse> getPastRoutines(Caller caller) {
+    Profile profile = profileAccessGuard.profileFor(caller, ProfileAction.VIEW);
     return routineRepository
       .findAllByProfileIdAndStatusInAndScheduledAtBeforeOrderByScheduledAtDesc(
-        profileAccessGuard.profileFor(caller, ProfileAction.VIEW).getId(),
+        profile.getId(),
         List.of(RoutineStatus.CONFIRMED, RoutineStatus.COMPLETED),
-        LocalDate.now().atStartOfDay())
+        FamilyTime.today(profile.getTimeZone()).atStartOfDay())
       .stream()
       // 일과관리 복사본은 보낸 적이 없어 지난 일과가 아니다 (#804). 개수 자르기 전에 거른다
       .filter(routine -> !routine.isLibraryOnly())
@@ -154,15 +157,16 @@ public class RoutineQueryService {
   }
 
   // 아이 홈 화면 "오늘 할 일" 리스트용. 보호자 승인 전(PENDING_REVIEW) 일과는 제외하고,
-  // scheduledAt이 오늘(KST) 안에 있는 CONFIRMED/COMPLETED 일과만 예정 시각 순으로 반환한다.
+  // scheduledAt이 가족 시간대의 오늘 안에 있는 CONFIRMED/COMPLETED 일과만 예정 시각 순으로 반환한다.
   public List<RoutineResponse> getTodayRoutines(Caller caller) {
-    LocalDate today = LocalDate.now();
+    Profile profile = profileAccessGuard.profileFor(caller, ProfileAction.VIEW);
+    LocalDate today = FamilyTime.today(profile.getTimeZone());
     LocalDateTime startOfDay = today.atStartOfDay();
     LocalDateTime endOfDay = today.atTime(LocalTime.MAX);
     // 조회 열쇠는 profileId (memberId 와 다른 값)
     // 보이는 순서 → 예정 시각 차례로 줄 세운다.
     List<Routine> routines = routineRepository.findTodayOrdered(
-      profileAccessGuard.profileFor(caller, ProfileAction.VIEW).getId(),
+      profile.getId(),
       List.of(RoutineStatus.CONFIRMED, RoutineStatus.COMPLETED), startOfDay, endOfDay
     );
     return routines.stream().map(RoutineResponse::from).toList();

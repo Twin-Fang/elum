@@ -1,5 +1,9 @@
 package com.chuseok22.elumserver.member.application.controller;
 
+import org.springframework.web.bind.annotation.PutMapping;
+import com.chuseok22.elumserver.member.application.service.FamilyTimeZoneService;
+import com.chuseok22.elumserver.member.application.dto.response.FamilyTimeZoneResponse;
+import com.chuseok22.elumserver.member.application.dto.request.FamilyTimeZoneRequest;
 import com.chuseok22.elumserver.member.application.dto.request.GuardianNicknameUpdateRequest;
 import com.chuseok22.elumserver.member.application.dto.request.MemberCharacterUpdateRequest;
 import com.chuseok22.elumserver.member.application.dto.request.MemberConsentRequest;
@@ -34,6 +38,7 @@ public class MemberController implements MemberControllerDocs {
 
   private final MemberService memberService;
   private final OnboardingService onboardingService;
+  private final FamilyTimeZoneService familyTimeZoneService;
 
   @LogMonitoring(logParameters = false, logResult = false, logExecutionTime = true)
   @GetMapping("/me")
@@ -42,6 +47,18 @@ public class MemberController implements MemberControllerDocs {
     @RequestHeader(value = Caller.PROFILE_HEADER, required = false) String profileId
   ) {
     return ResponseEntity.ok(memberService.getMyInfo(Caller.from(authentication, profileId)));
+  }
+
+  // 두 휴대폰이 앱을 켤 때 부름 (이룸이 휴대폰도 허용, SecurityConfig)
+  @Override
+  @LogMonitoring(logParameters = false, logResult = false, logExecutionTime = true)
+  @PutMapping("/time-zone")
+  public ResponseEntity<FamilyTimeZoneResponse> reportTimeZone(
+    Authentication authentication,
+    @RequestHeader(value = Caller.PROFILE_HEADER, required = false) String profileId,
+    @RequestBody FamilyTimeZoneRequest request
+  ) {
+    return ResponseEntity.ok(familyTimeZoneService.report(Caller.from(authentication, profileId), request.timeZone()));
   }
 
   @LogMonitoring(logParameters = false, logResult = false, logExecutionTime = true)

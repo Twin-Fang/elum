@@ -2,6 +2,7 @@ package com.chuseok22.elumserver.routine.application.controller;
 
 import com.chuseok22.elumserver.common.infrastructure.constant.IdempotencyHeader;
 import com.chuseok22.elumserver.member.application.service.Caller;
+import com.chuseok22.elumserver.member.application.service.FamilyTimeZoneService;
 import com.chuseok22.elumserver.routine.application.dto.request.CardSplitRequest;
 import com.chuseok22.elumserver.routine.application.dto.request.RewardUpdateRequest;
 import com.chuseok22.elumserver.routine.application.dto.request.RoutineCreateRequest;
@@ -54,6 +55,7 @@ public class RoutineController implements RoutineControllerDocs {
   private final CardSplitService cardSplitService;
   private final RoutineCreateService routineCreateService;
   private final RoutineQueryService routineQueryService;
+  private final FamilyTimeZoneService familyTimeZoneService;
   private final RoutineProgressService routineProgressService;
   private final RoutineScheduleRunner routineScheduleRunner;
   // 원문 가리기와 만든 사람 정보를 모든 일과 응답에 같은 방식으로 입힌다.
@@ -113,9 +115,11 @@ public class RoutineController implements RoutineControllerDocs {
   @GetMapping("/today")
   public ResponseEntity<List<RoutineResponse>> getTodayRoutines(
     Authentication authentication,
-    @RequestHeader(value = Caller.PROFILE_HEADER, required = false) String profileId
+    @RequestHeader(value = Caller.PROFILE_HEADER, required = false) String profileId,
+    @RequestHeader(value = FamilyTimeZoneService.AWARE_HEADER, required = false) String timeZoneAware
   ) {
     Caller caller = Caller.from(authentication, profileId);
+    familyTimeZoneService.observe(caller, timeZoneAware);
     // 오늘 요일 반복 일과를 먼저 오늘 일과로 만든다 (#782, 이미 만들었으면 건너뜀 · 실패해도 조회는 그대로)
     routineScheduleRunner.materializeTodayFor(caller);
     return ResponseEntity.ok(routineAuthorResolver.forCaller(caller, routineQueryService.getTodayRoutines(caller)));
@@ -191,9 +195,11 @@ public class RoutineController implements RoutineControllerDocs {
   @GetMapping("/past")
   public ResponseEntity<List<RoutineResponse>> getPastRoutines(
     Authentication authentication,
-    @RequestHeader(value = Caller.PROFILE_HEADER, required = false) String profileId
+    @RequestHeader(value = Caller.PROFILE_HEADER, required = false) String profileId,
+    @RequestHeader(value = FamilyTimeZoneService.AWARE_HEADER, required = false) String timeZoneAware
   ) {
     Caller caller = Caller.from(authentication, profileId);
+    familyTimeZoneService.observe(caller, timeZoneAware);
     return ResponseEntity.ok(routineAuthorResolver.forCaller(caller, routineQueryService.getPastRoutines(caller)));
   }
 

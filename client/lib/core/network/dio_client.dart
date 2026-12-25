@@ -16,6 +16,8 @@ abstract final class DioClient {
         connectTimeout: AppConfig.connectTimeout,
         receiveTimeout: AppConfig.receiveTimeout,
         contentType: 'application/json',
+        // 가족 시간대를 아는 앱 표시 (서버 FamilyTimeZoneService.AWARE_HEADER, #1744)
+        headers: {'X-Elum-Time-Zone-Aware': '1'},
       ),
     );
 

@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.member.application.service.Caller;
@@ -59,7 +60,7 @@ final class RoutineRules {
     copy.setTitle(origin.getTitle());
     // 카드 글이 원본 그대로이므로 언어도 원본을 따른다 (복제한 사람의 화면 언어가 아니다)
     copy.setLanguage(origin.getLanguage());
-    copy.setScheduledAt(LocalDate.now().atTime(9, 0));
+    copy.setScheduledAt(FamilyTime.today(origin.getProfile().getTimeZone()).atTime(9, 0));
     // 이미 검토를 거친 카드라 다시 승인받지 않는다. 바로 오늘 할 일이 된다.
     copy.setStatus(RoutineStatus.CONFIRMED);
     copy.setRewardText(origin.getRewardText());

@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.common.locale.AppLocale;
@@ -118,7 +119,7 @@ public class RoutineLibraryService {
     }
     copy.setSourceRoutineId(null);
     copy.setLibraryOnly(true);
-    copy.setScheduledAt(LocalDateTime.now());
+    copy.setScheduledAt(FamilyTime.now(original.getProfile().getTimeZone()));
     return copy;
   }
 
@@ -129,7 +130,7 @@ public class RoutineLibraryService {
 
   /// 오늘 이미 보냈는가: 원본 자체가 오늘 홈 일과이거나(복사본 제외), 이 원본으로 보낸 일과가 오늘 있음
   boolean isAlreadySentToday(Routine original) {
-    return RoutineRules.isSentOn(routineRepository, original, LocalDate.now());
+    return RoutineRules.isSentOn(routineRepository, original, FamilyTime.today(original.getProfile().getTimeZone()));
   }
 
   /// 지워도 되는 복사본인가: 복사하기로 만든 일과 · 완료한 단계 0 · 이 일과로 보낸 일과 없음

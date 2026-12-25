@@ -21,6 +21,7 @@ import 'core/storage/installation_store.dart';
 import 'core/l10n/l10n_context.dart';
 import 'core/layout/adaptive_screen_scale.dart';
 import 'core/theme/app_theme.dart';
+import 'core/time/service_date.dart';
 import 'core/widgets/elum_error_view.dart';
 import 'core/widgets/routine_preview_hook.dart';
 import 'features/auth/data/auth_repository.dart';
@@ -70,6 +71,7 @@ Future<void> main() async {
   // 저장소는 앱 시작 시 한 번만 초기화하고 provider로 주입한다.
   final storage = await SharedPrefsStorage.create();
   AppLogger.storageRead('SharedPreferences', 'initialized');
+  useFamilyTimeZone(storage.familyTimeZoneId);
 
   // 지난번 서버에서 받은 시간값으로 시작한다. 서버에 닿기 전 첫 요청(Dio 생성)부터
   // 이 값을 쓴다. 한 번도 받은 적 없으면 코드 기본값 그대로다.

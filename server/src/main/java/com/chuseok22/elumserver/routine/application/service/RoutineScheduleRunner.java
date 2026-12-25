@@ -1,5 +1,8 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.infrastructure.repository.ProfileRepository;
+import com.chuseok22.elumserver.member.infrastructure.entity.Profile;
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.license.application.service.EntitlementService;
 import com.chuseok22.elumserver.license.core.Entitlement;
 import com.chuseok22.elumserver.member.application.service.Caller;
@@ -38,23 +41,25 @@ public class RoutineScheduleRunner {
   private final RoutineScheduleMaterializer routineScheduleMaterializer;
   private final EntitlementService entitlementService;
   private final ProfileAccessGuard profileAccessGuard;
+  private final ProfileRepository profileRepository;
   private final Clock clock;
 
   @Autowired
   public RoutineScheduleRunner(RoutineScheduleRepository routineScheduleRepository,
     RoutineScheduleMaterializer routineScheduleMaterializer, EntitlementService entitlementService,
-    ProfileAccessGuard profileAccessGuard) {
+    ProfileAccessGuard profileAccessGuard, ProfileRepository profileRepository) {
     this(routineScheduleRepository, routineScheduleMaterializer, entitlementService, profileAccessGuard,
-      Clock.system(NotificationTime.ZONE_ID));
+      profileRepository, Clock.system(NotificationTime.ZONE_ID));
   }
 
   RoutineScheduleRunner(RoutineScheduleRepository routineScheduleRepository,
     RoutineScheduleMaterializer routineScheduleMaterializer, EntitlementService entitlementService,
-    ProfileAccessGuard profileAccessGuard, Clock clock) {
+    ProfileAccessGuard profileAccessGuard, ProfileRepository profileRepository, Clock clock) {
     this.routineScheduleRepository = routineScheduleRepository;
     this.routineScheduleMaterializer = routineScheduleMaterializer;
     this.entitlementService = entitlementService;
     this.profileAccessGuard = profileAccessGuard;
+    this.profileRepository = profileRepository;
     this.clock = clock;
   }
 
@@ -70,9 +75,15 @@ public class RoutineScheduleRunner {
 
   /** 이 이룸이의 오늘 요일 예약 > 아직 안 만든 것만 오늘 일과로 (시각이 지나기 전부터 목록에 뜸) */
   public void materializeTodayFor(String profileId) {
-    LocalDate today = LocalDate.now(clock);
+    List<RoutineSchedule> schedules = routineScheduleRepository.findAllByProfileId(profileId);
+    if (schedules.isEmpty()) {
+      return;
+    }
+    // 가족 시간대의 오늘
+    LocalDate today = FamilyTime.today(
+      profileRepository.findById(profileId).map(Profile::getTimeZone).orElse(null), clock);
     Map<String, Boolean> isActiveByOwner = new HashMap<>();
-    for (RoutineSchedule schedule : routineScheduleRepository.findAllByProfileId(profileId)) {
+    for (RoutineSchedule schedule : schedules) {
       if (!RoutineScheduleWeekdays.isOn(schedule.getWeekdaysMask(), today.getDayOfWeek())
         || today.equals(schedule.getLastMaterializedDate())
         || !isActive(schedule, isActiveByOwner)) {
@@ -88,13 +99,24 @@ public class RoutineScheduleRunner {
     }
   }
 
-  /** 1분마다: 지금까지 되짚는 폭 안의 시각 예약 > 오늘 요일만 > 오늘 일과 만들기 + 알림. 결과별 건수 */
+  /** 1분마다: 시간대별로 지금까지 되짚는 폭 안의 시각 예약 > 오늘 요일만 > 오늘 일과 만들기 + 알림. 결과별 건수 */
   public Map<RoutineScheduleRunResult, Integer> notifyDue() {
-    LocalDateTime now = LocalDateTime.now(clock).truncatedTo(ChronoUnit.MINUTES);
-    LocalDate today = now.toLocalDate();
     Map<RoutineScheduleRunResult, Integer> countByResult = new EnumMap<>(RoutineScheduleRunResult.class);
     Map<String, Boolean> isActiveByOwner = new HashMap<>();
-    for (RoutineSchedule schedule : dueSchedulesAt(now.toLocalTime())) {
+    for (String timeZone : routineScheduleRepository.findScheduledTimeZones()) {
+      notifyDueIn(timeZone, isActiveByOwner, countByResult);
+    }
+    if (!countByResult.isEmpty()) {
+      log.info("[routine schedule] tick : {}", countByResult);
+    }
+    return countByResult;
+  }
+
+  private void notifyDueIn(String timeZone, Map<String, Boolean> isActiveByOwner,
+    Map<RoutineScheduleRunResult, Integer> countByResult) {
+    LocalDateTime now = FamilyTime.now(timeZone, clock).truncatedTo(ChronoUnit.MINUTES);
+    LocalDate today = now.toLocalDate();
+    for (RoutineSchedule schedule : dueSchedulesAt(timeZone, now.toLocalTime())) {
       if (!RoutineScheduleWeekdays.isOn(schedule.getWeekdaysMask(), today.getDayOfWeek())
         || today.equals(schedule.getLastNotifiedDate())) {
         continue;
@@ -104,19 +126,15 @@ public class RoutineScheduleRunner {
         : RoutineScheduleRunResult.PAUSED;
       countByResult.merge(runResult, 1, Integer::sum);
     }
-    if (!countByResult.isEmpty()) {
-      log.info("[routine schedule] tick {} : {}", now.toLocalTime(), countByResult);
-    }
-    return countByResult;
   }
 
   // 되짚는 폭: 지금 - 5분 ~ 지금 (자정을 넘겨 어제로 가지 않음: 어제 시각은 어제 일)
-  private List<RoutineSchedule> dueSchedulesAt(LocalTime now) {
+  private List<RoutineSchedule> dueSchedulesAt(String timeZone, LocalTime now) {
     LocalTime from = now.minusMinutes(CATCH_UP_MINUTES);
     if (from.isAfter(now)) {
       from = LocalTime.MIN;
     }
-    return routineScheduleRepository.findAllByTimeOfDayBetween(from, now);
+    return routineScheduleRepository.findAllDueInTimeZone(timeZone, from, now);
   }
 
   private RoutineScheduleRunResult runOne(RoutineSchedule schedule, LocalDate today) {

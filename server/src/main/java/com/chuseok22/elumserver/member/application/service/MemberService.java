@@ -201,7 +201,7 @@ public class MemberService {
     return MemberResponse.from(
       member, profile, profiles, entitlementService.snapshot(member.getId()), toGuardianAccount(member),
       subscriptionStatusService.statusOf(member.getId()), entitlementService.planSnapshot(PlanType.PRO),
-      elumiStreakService.streakOf(profile == null ? null : profile.getId()));
+      elumiStreakService.streakOf(profile));
   }
 
   /**
