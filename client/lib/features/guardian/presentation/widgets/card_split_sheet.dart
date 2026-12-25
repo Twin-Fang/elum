@@ -8,7 +8,7 @@ import '../../../../core/network/app_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
-import '../../../../core/widgets/elum_error_code_text.dart';
+import '../../../../core/widgets/elum_error_view.dart';
 import '../../../../core/widgets/elum_sheet_action_row.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
 import '../../../../core/widgets/gem_loading_centerpiece.dart';
@@ -224,14 +224,18 @@ class _CardSplitSheetState extends ConsumerState<CardSplitSheet> {
   Widget _failedFrame(BuildContext context) {
     final l10n = context.l10n;
     final failure = _failure ?? const AppFailure(fault: NetworkFault.app);
-    // 에러 코드는 본문 크기가 아니라 앱 공통 작은 회색 한 줄
+    // 구역 실패 공통 모양 (문구 > 코드) 아래 시트 버튼 줄 (#1704)
     return ElumSheetFrame(
-      title: failure.bodyOr(l10n.cardSplitFailedFallback),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          ElumErrorCodeText(failure.badgeOr(cardSplitErrorCode), textAlign: TextAlign.start),
+          ElumErrorView.failure(
+            failure,
+            fallback: l10n.cardSplitFailedFallback,
+            fallbackCode: cardSplitErrorCode,
+            compact: true,
+          ),
           SizedBox(height: context.space.md.h),
           ElumSheetActionRow(
             cancelLabel: l10n.commonClose,

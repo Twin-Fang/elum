@@ -5,11 +5,12 @@ import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_celebration.dart';
 import '../../../core/widgets/elum_button.dart';
-import '../../../core/widgets/elum_error_code_text.dart';
+import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_sheet_action_row.dart';
 import '../../../core/widgets/gem_loading_centerpiece.dart';
 
-/// 결제 단계 안내 한 덩이: 제목 > 설명 > (코드) > 버튼 (하나면 꽉 찬 버튼, 둘이면 시트 버튼 줄)
+/// 결제 단계 안내 한 덩이: 제목 > 설명 > 버튼 (하나면 꽉 찬 버튼, 둘이면 시트 버튼 줄)
+/// 코드가 있으면 실패: 구역 실패 공통 모양([ElumErrorView] 작은 모드)으로 (#1704)
 class PlanStateMessage extends StatelessWidget {
   const PlanStateMessage({
     super.key,
@@ -47,23 +48,22 @@ class PlanStateMessage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.space.xs.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: typo.sheetStepTitle.copyWith(color: colors.sheetTitleText)),
-              if (body != null) ...[
-                SizedBox(height: context.space.xs.h),
-                Text(body, style: typo.sheetDescription.copyWith(color: colors.sheetTitleText)),
+        if (errorCode != null)
+          ElumErrorView(message: title, description: body, errorCode: errorCode, compact: true)
+        else
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: context.space.xs.w),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: typo.sheetStepTitle.copyWith(color: colors.sheetTitleText)),
+                if (body != null) ...[
+                  SizedBox(height: context.space.xs.h),
+                  Text(body, style: typo.sheetDescription.copyWith(color: colors.sheetTitleText)),
+                ],
               ],
-              if (errorCode != null) ...[
-                SizedBox(height: context.space.xs.h),
-                ElumErrorCodeText(errorCode, textAlign: TextAlign.start),
-              ],
-            ],
+            ),
           ),
-        ),
         SizedBox(height: context.space.lg.h),
         if (secondaryLabel == null)
           ElumButton(label: primaryLabel, loading: isPrimaryLoading, onPressed: onPrimary)
