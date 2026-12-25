@@ -8,6 +8,8 @@ import static org.assertj.core.api.Assertions.within;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -35,6 +37,15 @@ import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.junit.jupiter.api.Nested;
+import java.util.Map;
+import com.chuseok22.elumserver.member.infrastructure.repository.ProfileGuardianRepository;
+import com.chuseok22.elumserver.member.infrastructure.entity.ProfileGuardian;
+import com.chuseok22.elumserver.member.infrastructure.entity.Profile;
+import com.chuseok22.elumserver.member.core.FamilyTime;
+import com.chuseok22.elumserver.link.infrastructure.entity.DeviceLink;
+import com.chuseok22.elumserver.link.application.service.DeviceLinkService;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
@@ -163,4 +174,76 @@ class WithdrawnMemberServiceTest {
     verify(memberRepository, never()).delete(any(Member.class));
     verifyNoInteractions(aiCallLogRepository, authIdentityRepository);
   }
+
+  /** 가족 시간대 판정에서 안 쓰는 휴대폰 제외 (#1787): 해외 가족은 켜지고, 옛 휴대폰이 돌아오면 서울 */
+  @Nested
+  class FamilyTimeZoneInactivePhone {
+
+    private static final String LOS_ANGELES = "America/Los_Angeles";
+
+    private final ProfileAccessGuard profileAccessGuard = mock(ProfileAccessGuard.class);
+    private final ProfileGuardianRepository guardians = mock(ProfileGuardianRepository.class);
+    private final DeviceLinkRepository links = mock(DeviceLinkRepository.class);
+    private final DeviceLinkService deviceLinkService = mock(DeviceLinkService.class);
+    private final FamilyTimeZoneService familyTimeZoneService = new FamilyTimeZoneService(
+      profileAccessGuard, guardians, links, deviceLinkService, mock(PlatformTransactionManager.class));
+
+    @Test
+    @DisplayName("60일 넘게 안 쓴 옛 앱 보호자·이룸이 폰은 빼고 적용, 그 폰이 다시 조회하면 서울")
+    void inactiveOldPhones_excludedUntilTheyReturn() {
+      Profile profile = family(guardian("new", true, 0), guardian("old", false, 61));
+      oldElumiPhone(LocalDateTime.now().minusDays(61));
+
+      familyTimeZoneService.report(Caller.guardian("new"), LOS_ANGELES);
+      assertThat(profile.getTimeZone()).isEqualTo(LOS_ANGELES);
+
+      familyTimeZoneService.observe(Caller.guardian("old"), null);
+      assertThat(profile.getTimeZone()).isEqualTo(FamilyTime.DEFAULT_ZONE_ID);
+    }
+
+    @Test
+    @DisplayName("쓰고 있는 옛 앱 휴대폰이 있으면 서울 (보호자, 이룸이 각각)")
+    void activeOldPhone_keepsSeoul() {
+      Profile withOldGuardian = family(guardian("new", true, 0), guardian("old", false, 59));
+      familyTimeZoneService.report(Caller.guardian("new"), LOS_ANGELES);
+      assertThat(withOldGuardian.getTimeZone()).isEqualTo(FamilyTime.DEFAULT_ZONE_ID);
+
+      Profile withOldElumi = family(guardian("new", true, 0));
+      oldElumiPhone(LocalDateTime.now().minusDays(1));
+      familyTimeZoneService.report(Caller.guardian("new"), LOS_ANGELES);
+      assertThat(withOldElumi.getTimeZone()).isEqualTo(FamilyTime.DEFAULT_ZONE_ID);
+    }
+
+    private Profile family(ProfileGuardian... members) {
+      Profile profile = new Profile();
+      profile.setId("p1");
+      when(profileAccessGuard.profileFor(any(), any())).thenReturn(profile);
+      when(guardians.findAllByProfileIdOrderByJoinedAtAsc("p1")).thenReturn(List.of(members));
+      for (ProfileGuardian member : members) {
+        lenient().when(guardians.findByProfileIdAndMemberId("p1", member.getMember().getId()))
+          .thenReturn(Optional.of(member));
+      }
+      return profile;
+    }
+
+    private ProfileGuardian guardian(String memberId, boolean isAware, int idleDays) {
+      Member member = new Member();
+      member.setId(memberId);
+      member.setLastGuardianActivityAt(LocalDateTime.now().minusDays(idleDays));
+      ProfileGuardian guardian = new ProfileGuardian();
+      guardian.setMember(member);
+      guardian.setJoinedAt(LocalDateTime.now().minusDays(100));
+      guardian.setTimeZoneAware(isAware);
+      return guardian;
+    }
+
+    private void oldElumiPhone(LocalDateTime lastSessionAt) {
+      DeviceLink link = new DeviceLink();
+      link.setId("l1");
+      link.setRedeemedAt(LocalDateTime.now().minusDays(100));
+      when(links.findAllByProfileId("p1")).thenReturn(List.of(link));
+      lenient().when(deviceLinkService.lastSessionAtByLinkId(any())).thenReturn(Map.of("l1", lastSessionAt));
+    }
+  }
 }
+

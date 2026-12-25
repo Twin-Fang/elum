@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -118,7 +120,7 @@ class PlanLegalNotice extends StatelessWidget {
 }
 
 /// 바닥 작은 글자 줄: 이용약관 | 개인정보처리방침 | 구매 복원 (가격을 못 불러와도 늘 보임)
-/// 스토어 심사 필수 링크라 버튼 판 없이 작은 글자 + 세로선 (보조 버튼과 무게를 나눔, #1401)
+/// 스토어 심사 필수 링크라 버튼 판 없이 작은 글자 + 세로선 (#1401). 안 들어가면 선 없이 한 줄에 하나씩
 class PlanLinksRow extends StatelessWidget {
   const PlanLinksRow({
     super.key,
@@ -134,19 +136,43 @@ class PlanLinksRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    const divider = ElumMetaDivider(height: _dividerHeight);
-    return Wrap(
-      alignment: WrapAlignment.center,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: context.space.xs.w,
-      children: [
-        _PlanFooterLink(label: l10n.planTermsOfUse, onTap: onTermsTap),
-        divider,
-        _PlanFooterLink(label: l10n.planPrivacyPolicy, onTap: onPrivacyTap),
-        divider,
-        _PlanFooterLink(label: l10n.planRestore, onTap: onRestoreTap),
-      ],
+    final links = [
+      (label: l10n.planTermsOfUse, onTap: onTermsTap),
+      (label: l10n.planPrivacyPolicy, onTap: onPrivacyTap),
+      (label: l10n.planRestore, onTap: onRestoreTap),
+    ];
+    final spacing = context.space.xs.w;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isOneLine = _oneLineWidth(context, [for (final link in links) link.label], spacing) <= constraints.maxWidth;
+        final children = [
+          for (final (index, link) in links.indexed) ...[
+            if (isOneLine && index > 0) const ElumMetaDivider(height: _dividerHeight),
+            _PlanFooterLink(label: link.label, onTap: link.onTap),
+          ],
+        ];
+        if (!isOneLine) return Column(mainAxisSize: MainAxisSize.min, children: children);
+        return Row(mainAxisAlignment: MainAxisAlignment.center, spacing: spacing, children: children);
+      },
     );
+  }
+
+  /// 한 줄에 놓을 때의 폭: 글자(누름 최소 폭) + 세로선 + 사이 간격
+  double _oneLineWidth(BuildContext context, List<String> labels, double spacing) {
+    var width = 0.0;
+    for (final label in labels) {
+      final painter = TextPainter(
+        text: TextSpan(text: label, style: DefaultTextStyle.of(context).style.merge(context.typo.helpLink)),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      width += math.max(MinTapTarget.minimumSize, painter.width);
+      painter.dispose();
+    }
+    // 세로선 1px 씩 + 조각(글자·선) 사이 간격
+    final dividerCount = labels.length - 1;
+    return width + dividerCount + spacing * (dividerCount * 2);
   }
 
   /// 글자 사이 세로선 높이 (글자 14 보다 살짝 낮게)

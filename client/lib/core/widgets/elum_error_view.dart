@@ -8,6 +8,7 @@ import '../theme/theme_context_ext.dart';
 import 'elum_empty_state.dart';
 import 'elum_error_code_text.dart';
 import 'elum_secondary_button.dart';
+import 'kept_text.dart';
 
 /// 실패를 실패로 보여주는 공통 화면.
 ///
@@ -113,7 +114,8 @@ class ElumErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            // 어절 단위 줄바꿈 (낱말 중간에서 꺾이지 않게, 전체 화면 모드와 같음)
+            KeptText(
               message,
               textAlign: TextAlign.center,
               style: typo.promptBody.copyWith(color: colors.textPrimary),
@@ -126,7 +128,7 @@ class ElumErrorView extends StatelessWidget {
             // 넘치지 않는다 — 줄인 이유는 100 짜리 일러스트와 여백이었지
             // 이 한 줄이 아니었다.
             if (description != null)
-              Text(
+              KeptText(
                 description!,
                 textAlign: TextAlign.center,
                 style: typo.promptBody.copyWith(color: colors.textSecondary),

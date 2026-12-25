@@ -50,6 +50,9 @@ class ElumCircleIconButton extends StatelessWidget {
   static const diameter = 48.0;
   static const defaultIconSize = 22.0;
 
+  /// 꺼진 버튼의 진하기
+  static const _disabledOpacity = 0.4;
+
   /// PRO 배지 튀어나옴 (원 아래 가장자리에 걸침)
   static const _badgeHang = 9.0;
 
@@ -86,7 +89,12 @@ class ElumCircleIconButton extends StatelessWidget {
       // 정사각형이라 가로세로 모두 .w
       child: SizedBox.square(
         dimension: touchSize.w,
-        child: Center(child: ProBadgeHang(isShown: shouldShowProBadge, hang: _badgeHang, child: circle)),
+        child: Center(
+          child: Opacity(
+            opacity: onTap == null ? _disabledOpacity : 1,
+            child: ProBadgeHang(isShown: shouldShowProBadge, hang: _badgeHang, child: circle),
+          ),
+        ),
       ),
     );
   }

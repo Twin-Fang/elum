@@ -3,17 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/l10n_context.dart';
-import '../../../../core/layout/app_text_scale.dart';
 import '../../../../core/widgets/elum_bottom_fade.dart';
 import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_overlay_toast.dart';
-import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_scaffold.dart';
 import '../../../../core/widgets/reorder_finger_follow.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../shared/models/action_card.dart';
 import '../../../../shared/models/routine.dart';
+import 'routine_detail_bottom_action.dart';
 import 'routine_detail_header.dart';
 import 'routine_detail_reward_row.dart';
 import 'routine_detail_step_badge.dart';
@@ -25,7 +24,10 @@ import '../../application/library_talk_import_state.dart';
 import '../routine_rename_flow.dart';
 import 'routine_reminder_row.dart';
 import 'routine_schedule_row.dart';
+import 'routine_sheet_action.dart';
 import '../../application/routine_schedule_controller.dart';
+
+export 'routine_sheet_action.dart';
 
 // 알림 줄 노출 여부: 알림 설계 확정 전까지 false (코드는 유지)
 const _isReminderRowVisible = false;
@@ -40,30 +42,6 @@ const _isReminderRowVisible = false;
 /// **시트에서 할 수 있는 고치기는 순서와 일과 이름뿐이다** (이름은 시안 1274:8038 연필). 문구·그림·보상은 전부
 /// `편집하기`로 보낸다. 여기서 이것저것 고칠 수 있게 하면 시트와 편집 화면의
 /// 경계가 사라져 둘 다 어중간해진다.
-/// 시트를 닫으며 부르는 쪽에 알리는 것.
-///
-/// 시트는 **화면을 직접 밀지 않는다.** 시트가 뜬 채로 그 위에 화면이 얹히면
-/// 뒤로가기를 두 번 눌러야 홈으로 나온다.
-enum RoutineSheetAction {
-  /// 오늘 일과 — 검토 화면으로 보낸다.
-  edit,
-
-  /// 지난 일과 — 오늘 날짜로 복제한다.
-  rerun,
-
-  /// 일과관리 원본 — 오늘 이룸이에게 보낸다 (#805).
-  send,
-
-  /// 일과관리 원본 — `⋯` 로 빠른 메뉴를 연다 (#834).
-  more,
-
-  /// 카드 저장하기 화면을 연다 (#1073). 화면은 부르는 쪽이 민다
-  export,
-
-  /// 보상 줄 > 보상 고치기 화면 (#1536). 화면은 부르는 쪽이 민다 ([openRoutineRewardEditor])
-  editReward,
-}
-
 class RoutineDetailSheet extends ConsumerStatefulWidget {
   const RoutineDetailSheet({
     super.key,
@@ -385,30 +363,6 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
     );
   }
 
-  /// 아래 버튼: 일과관리 원본 `카드 고치기` · `오늘 보내기`, 지난 일과 `다시하기`, 오늘 일과 `편집하기` (끝낸 일과는 꺼짐)
-  Widget _buildBottomAction(BuildContext context) {
-    if (widget.isLibrary) {
-      return _LibraryActions(
-        isEditable: widget.routine.isEditableByMe,
-        isInGroup: widget.isInGroup,
-        onAction: _finish,
-      );
-    }
-    final l10n = context.l10n;
-    return ElumButton(
-      label: widget.isPast
-          ? l10n.routineDetailRerun
-          : _finishedToday
-          ? l10n.routineDetailFinishedToday
-          : l10n.routineDetailEdit,
-      labelStyle: context.typo.sheetActionLabel,
-      // 다 끝낸 오늘 일과는 눌리지 않는다. 지난 일과의 `다시하기`는 그대로 둔다.
-      onPressed: _finishedToday
-          ? null
-          : () => _finish(widget.isPast ? RoutineSheetAction.rerun : RoutineSheetAction.edit),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
@@ -469,7 +423,14 @@ class _RoutineDetailSheetState extends ConsumerState<RoutineDetailSheet> {
                     color: colors.background,
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, buttonBottom),
-                      child: _buildBottomAction(context),
+                      child: RoutineDetailBottomAction(
+                        isLibrary: widget.isLibrary,
+                        isPast: widget.isPast,
+                        isFinishedToday: _finishedToday,
+                        isEditable: widget.routine.isEditableByMe,
+                        isInGroup: widget.isInGroup,
+                        onAction: _finish,
+                      ),
                     ),
                   ),
                 ),
@@ -494,52 +455,4 @@ class _StepItemKey extends GlobalObjectKey {
 
   @override
   int get hashCode => Object.hash(id, sheet);
-}
-
-/// 일과관리 원본의 아래 버튼 두 개: `카드 고치기`(보조, 웜그레이 + 남색 글) · 사이 8 · `오늘 보내기`(주)
-/// 큰 글자면 위 `오늘 보내기`, 아래 `카드 고치기` 전체 폭
-///
-/// 남이 만든 원본은 고치지 못하므로 보내기 하나만 둔다 — 보내기는 누구나 할 수 있다.
-class _LibraryActions extends StatelessWidget {
-  const _LibraryActions({required this.isEditable, required this.isInGroup, required this.onAction});
-
-  final bool isEditable;
-  final bool isInGroup;
-  final ValueChanged<RoutineSheetAction> onAction;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final labelStyle = context.typo.sheetActionLabel;
-    final sendButton = ElumButton(
-      label: isInGroup
-          ? context.l10n.routineLibrarySendOnlyThis
-          : context.l10n.routineLibrarySendToday,
-      labelStyle: labelStyle,
-      onPressed: () => onAction(RoutineSheetAction.send),
-    );
-    if (!isEditable) return sendButton;
-    final editButton = ElumButton(
-      label: context.l10n.routineLibraryEditCards,
-      labelStyle: labelStyle,
-      backgroundColor: colors.buttonNeutral,
-      labelColor: colors.buttonNeutralText,
-      onPressed: () => onAction(RoutineSheetAction.edit),
-    );
-    // 큰 글자: 위 보내기 · 아래 카드 고치기 전체 폭 (옆에 두면 `카드 고치`/`기`로 꺾임)
-    if (AppTextScale.isLargeTextOf(context)) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [sendButton, SizedBox(height: context.space.xs.h), editButton],
-      );
-    }
-    return Row(
-      children: [
-        Expanded(flex: 2, child: editButton),
-        SizedBox(width: context.space.xs.w),
-        Expanded(flex: 3, child: sendButton),
-      ],
-    );
-  }
 }

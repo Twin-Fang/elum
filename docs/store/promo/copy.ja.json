@@ -16,7 +16,7 @@
       "title": "毎日の日課を\n行動カードで一枚ずつ",
       "subtitle": "絵と短い文で\n今日やることを順番に見せます",
       "theme": "peach",
-      "art": "scene_01"
+      "art": "lumi/lumi_holding_card.webp"
     },
     {
       "id": "02_input",

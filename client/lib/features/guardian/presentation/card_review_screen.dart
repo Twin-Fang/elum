@@ -13,23 +13,14 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/app_pop_in.dart';
 import '../../../shared/models/action_card.dart';
-import '../../child/data/speech_service.dart';
-import '../../member/application/member_providers.dart';
-import '../../member/application/plan_access.dart';
 import '../application/card_review_focus.dart';
 import '../application/memory_observation_notice.dart';
-import '../../../shared/models/image_style.dart';
-import '../domain/card_add_picture_choice.dart';
 import '../application/card_review_coach_notifier.dart';
 import '../application/routine_notifier.dart';
-import '../data/card_photo.dart';
-import '../application/credit_cost_preview.dart';
 import 'card_review_added_image.dart';
 import 'card_review_rename.dart';
 import 'card_review_schedule_send.dart';
 import 'widgets/action_card_view.dart';
-import 'widgets/card_edit_sheet.dart';
-import 'widgets/card_voice_block.dart';
 import 'widgets/card_review_coach_mark.dart';
 import '../../../core/layout/layout_context_ext.dart';
 import '../../../shared/models/routine.dart';
@@ -44,13 +35,25 @@ import 'widgets/routine_flow_scaffold.dart';
 import '../../../core/router/routes.dart';
 import '../../notification/application/push_permission_prompt.dart';
 import '../../../core/theme/card_layout.dart';
-import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import 'widgets/routine_sent_toast.dart';
 import '../application/first_send_celebration.dart';
+import '../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../shared/models/image_style.dart';
+import '../../member/application/member_providers.dart';
+import '../../member/application/plan_access.dart';
+import '../../subscription/domain/plan_benefit.dart';
+import '../application/credit_cost_preview.dart';
+import '../data/card_photo.dart';
+import '../domain/card_add_picture_choice.dart';
+import 'widgets/card_edit_sheet.dart';
+import 'widgets/card_voice_block.dart';
+import '../../child/data/speech_service.dart';
 
+part 'card_review_card_editing.dart';
+part 'card_review_card_speech.dart';
 part 'card_review_screen_parts.dart';
 
 /// Figma `보호자_카드확인`(1173:5541 기본 · 1197:5798 순서 변경).
@@ -87,7 +90,9 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
         BusyStateMixin<CardReviewScreen>,
         CardReviewAddedImage<CardReviewScreen>,
         CardReviewRename<CardReviewScreen>,
-        CardReviewScheduleSend<CardReviewScreen> {
+        CardReviewScheduleSend<CardReviewScreen>,
+        CardReviewCardSpeech<CardReviewScreen>,
+        CardReviewCardEditing<CardReviewScreen> {
   late PageController _controller = _newController(0);
 
   /// 순서 변경 모드를 나오면 페이지 뷰가 새로 만들어진다. 이전 위치를 기억하면 카드
@@ -124,18 +129,11 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
   /// 순서 바꾸기 모드에서 정면에 서 있는 카드 자리. 마치면 그 카드부터 이어 본다.
   int _reorderFocus = 0;
 
-  /// 지금 읽고 있는 카드 id. null이면 아무것도 안 읽고 있다.
-  String? _speakingId;
-
   /// 지금 보고 있는 카드 인덱스. `이 카드 수정하기`가 이 카드를 대상으로 한다.
   int _currentIndex = 0;
 
   /// 튀어나오기를 이미 한 카드 id (넘겨 갔다 돌아와도 다시 튀지 않게, 처음 한 번만)
   final _poppedCardIds = <String>{};
-
-  /// dispose에서 `ref`를 읽으면 "unmounted" 오류가 난다.
-  /// 미리 잡아두고 정리할 때 쓴다.
-  SpeechService? _speech;
 
   final _coachKeys = CardReviewCoachKeys();
 
@@ -145,7 +143,7 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
     // 첫 프레임 뒤: 소리 서비스 잡기, 만든 일과 그림 안내 (토스트는 Scaffold 가 선 뒤에 띄움)
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      _speech = ref.read(speechServiceProvider);
+      holdSpeechService();
       showMissingAiImageNoticeIfPending();
       _openRequestedCard();
     });
@@ -159,83 +157,15 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
     if (index < 0) return;
     setState(() => _currentIndex = index);
     if (_controller.hasClients) _controller.jumpToPage(index);
-    _edit(steps[index]);
+    editCard(steps[index]);
   }
 
   @override
   void dispose() {
     // 화면을 벗어나도 소리가 남으면 다음 화면까지 따라온다
-    _speech?.stop();
+    stopSpeech();
     _controller.dispose();
     super.dispose();
-  }
-
-  /// 카드 지우기 — **묻고 나서** 뺀다.
-  ///
-  /// `✕` 가 곧바로 지우면 잘못 눌러도 되돌릴 길이 없다. 카드 그림은 AI 가 만든
-  /// 것이라 다시 받으려면 크레딧이 든다. 일과 삭제 팝업과 같은 모양을 쓴다.
-  /// 바깥을 눌러 닫으면 false 라 취소로 다룬다.
-  Future<void> _confirmRemove(ActionCard card) async {
-    final confirmed = await confirmDangerousAction(
-      context,
-      icon: ElumDangerIcon.trash,
-      title: context.l10n.cardReviewDeleteConfirmTitle,
-      actionLabel: context.l10n.cardReviewDeleteAction,
-    );
-    // 팝업이 떠 있는 사이 화면이 닫혔으면 건드리지 않는다
-    if (!confirmed || !mounted) return;
-    ref.read(routineFlowProvider.notifier).removeStep(card.id);
-  }
-
-  /// 미리 만든 단계 음성 위치 (#675). 일과 id 가 없으면(저장 전) 기기 음성만
-  // 보호자 목소리는 Pro 일 때만 (이룸이가 듣는 것과 맞춤)
-  StoredSpeechSource? _storedSpeechOf(ActionCard card) => storedSpeechOf(
-    ref.read(routineFlowProvider).routine?.id,
-    card,
-    shouldIncludeGuardianVoice: ref
-        .read(planAccessProvider)
-        .canUseGuardianVoice,
-  );
-
-  /// 카드를 읽어준다. 읽는 중에 다시 누르면 멈춘다.
-  ///
-  /// 아동이 여러 번 누를 때 소리가 겹치면 알아들을 수 없다.
-  Future<void> _speak(ActionCard card) async {
-    final speech = ref.read(speechServiceProvider);
-
-    if (_speakingId == card.id) {
-      await speech.stop();
-      if (mounted) setState(() => _speakingId = null);
-      return;
-    }
-
-    setState(() => _speakingId = card.id);
-
-    // 제목만 읽으면 무엇을 해야 하는지가 빠지고, 설명만 읽으면 화면의
-    // 큰 제목과 어긋난다. 둘을 이어 붙인다.
-    final language = ref.read(routineFlowProvider).routine?.language ?? 'ko';
-    final ok = await speech.speak(
-      '${card.displayTitle}. ${card.description}',
-      language: language,
-      stored: _storedSpeechOf(card),
-    );
-
-    if (!mounted) return;
-    setState(() => _speakingId = null);
-
-    // 음성이 없는 언어는 안내창 없이 글만 보여준다
-    if (!ok && shouldShowSpeechFailure(language)) _showFailure();
-  }
-
-  /// 소리를 낼 수 없을 때. 식별자는 보호자가 제보할 때 필요하다.
-  void _showFailure() {
-    showFailure(
-      context,
-      null,
-      title: context.l10n.cardReviewSoundFailedTitle,
-      fallback: context.l10n.cardReviewSoundFailedFallback,
-      fallbackCode: 'E-TTS',
-    );
   }
 
   Future<void> _save() => runBusy(_saveNow);
@@ -243,131 +173,26 @@ class _CardReviewScreenState extends ConsumerState<CardReviewScreen>
   /// 서버 임시저장 상태: 저장하면 승인되어 이룸이 기기로 감
   static const _draftStatus = 'PENDING_REVIEW';
 
-  /// 지금 보고 있는 카드의 제목·설명을 바텀시트로 수정한다.
-  /// [shouldStartPhotoPick]: 열자마자 사진 고르기 (카드 추가하기에서 `사진 넣기` 를 고른 뒤)
-  Future<void> _edit(ActionCard card, {bool shouldStartPhotoPick = false}) async {
-    final serverCard = CardPhotoTarget.of(
-      routineId: ref.read(routineFlowProvider).routine?.id ?? '',
-      stepId: card.id,
-    );
-    final edited = await CardEditSheet.show(
-      context,
-      // displayTitle이 아니라 실제 title을 넘긴다. title이 없는 카드는
-      // displayTitle이 description을 대신 돌려주는데, 그 값이 제목칸에 채워지면
-      // 사용자가 제목을 안 고쳤을 때 title=description으로 저장돼 제목·설명이
-      // 똑같아진다. title이 비면 제목칸도 비워 사용자가 직접 채우게 한다.
-      title: card.title,
-      description: card.description,
-      // 서버 id 가 있는 카드만 사진으로 바꿀 수 있다. 아니면 칩이 없다.
-      photo: serverCard,
-      shouldStartPhotoPick: shouldStartPhotoPick && serverCard != null,
-      // 녹음 칸: 서버 카드이고 Pro 이거나 녹음이 남아 있을 때만 (Free 에게는 녹음 전 칸을 보이지 않음)
-      voice:
-          CardVoiceBlock.isShownFor(
-            canUseGuardianVoice: ref
-                .read(planAccessProvider)
-                .canUseGuardianVoice,
-            guardianVoicePath: card.guardianVoicePath,
-          )
-          ? serverCard
-          : null,
-    );
-    // 저장 없이 닫았다 — 아무것도 바꾸지 않는다
-    if (edited == null || !mounted) return;
-
-    final failure = await ref
-        .read(routineFlowProvider.notifier)
-        .updateStep(
-          stepId: card.id,
-          title: edited.title,
-          description: edited.description,
-        );
-
-    // 서버 반영 실패 — 로컬에는 반영됐지만 저장하기(승인) 전에 앱을 끄면
-    // 사라진다. 에러 코드가 있어야 제보를 추적할 수 있다.
-    if (failure != null && mounted) {
-      showFailure(
-        context,
-        failure,
-        title: context.l10n.cardReviewEditFailedTitle,
-        fallback: context.l10n.cardReviewEditFailedFallback,
-        fallbackCode: 'E-STEP',
-      );
-    }
-  }
-
-  /// 새 카드를 직접 추가한다 (시안 1197:6044).
-  ///
-  /// 서버에 **시트 안에서** 넣는다 — 실패하면 시트가 열린 채 쓴 글이 남는다.
-  /// 그림: AI로 그리기 > 서버가 그림 (#868) · 사진 넣기 > 새 카드 고치기 시트 + 사진 고르기 · 나중에 > 그림 없이 (#1549)
-  /// 성공하면 새 카드로 넘어간다.
-  Future<void> _add() async {
-    final notifier = ref.read(routineFlowProvider.notifier);
-    final before = ref.read(routineFlowProvider).routine?.steps.length ?? 0;
-
-    // 사진 넣기를 골랐으면 추가 뒤 새 카드 고치기 시트를 열어 사진 고르기를 띄움
-    String? photoPickStepId;
-    final added = await CardEditSheet.showAdd(
-      context,
-      imageCredits: ref.read(creditCostPreviewProvider)?.imageCredits,
-      canDrawAiPicture: (ref.read(memberProvider).value?.imageStyle ?? ImageStyle.character).drawsCardImages,
-      onSubmit: (title, description, picture) async {
-        final outcome = await notifier.addStep(
-          title: title,
-          description: description,
-          shouldGenerateImage: picture.shouldGenerateImage,
-        );
-        final failure = outcome.failure;
-        if (failure == null) {
-          if (picture.shouldGenerateImage) followAddedCardImage(outcome.addedStepId, outcome.imageState);
-          if (picture == CardAddPictureChoice.photo) photoPickStepId = outcome.addedStepId;
-          return true;
-        }
-        if (mounted) {
-          showFailure(
-            context,
-            failure,
-            title: context.l10n.cardReviewAddFailedTitle,
-            fallback: context.l10n.cardReviewAddFailedFallback,
-            fallbackCode: 'E-STEP-ADD',
-          );
-        }
-        return false;
-      },
-    );
-    if (added == null || !mounted) return;
-
-    // 새 카드는 맨 뒤다. 다음 프레임에 페이지 수가 늘어난 뒤 그 카드로 간다.
-    final last = before; // 추가 전 개수 = 새 카드의 인덱스
-    setState(() => _currentIndex = last);
+  /// 다음 프레임에 페이지 수가 늘어난 뒤 그 카드로 간다.
+  @override
+  void showNewCard(int index) {
+    setState(() => _currentIndex = index);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _controller.hasClients) {
         _controller.animateToPage(
-          last,
+          index,
           duration: AppMotion.normal,
           curve: AppMotion.entry,
         );
       }
     });
-    _openPhotoPickForAddedCard(photoPickStepId);
-  }
-
-  /// 새 카드 고치기 시트 + 사진 고르기 (카드 추가하기에서 `사진 넣기`)
-  void _openPhotoPickForAddedCard(String? stepId) {
-    if (stepId == null) return;
-    for (final card in ref.read(routineFlowProvider).routine?.steps ?? const <ActionCard>[]) {
-      if (card.id == stepId) {
-        unawaited(_edit(card, shouldStartPhotoPick: true));
-        return;
-      }
-    }
   }
 
   /// 순서 변경 모드에 들어간다. 읽던 소리는 끊는다 — 카드가 움직이는데 이어 읽으면 어긋난다.
   void _enterReorder() {
-    _speech?.stop();
+    stopSpeech();
     setState(() {
-      _speakingId = null;
+      speakingId = null;
       _orderSnapshot = ref.read(routineFlowProvider.notifier).snapshotOrder();
       // 보던 카드에서 시작한다 — 아니면 늘 1번으로 돌아간다.
       _indexAtEnter = _currentIndex;
