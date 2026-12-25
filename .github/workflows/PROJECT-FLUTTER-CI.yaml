@@ -2,12 +2,11 @@
 # Flutter CI (code analysis and build verification) workflow
 # ==========================================================================================
 #
-# On PR creation or a push to main, this workflow
+# On a pull request to main or develop, this workflow
 # verifies static analysis (flutter analyze) and the Android/iOS app builds.
 #
 # Key points:
-# - Runs automatically on PR creation/update
-# - Runs automatically on a push to main
+# - Runs automatically on creation/update of a PR to main or develop
 # - Checks code quality with flutter analyze
 # - Android/iOS builds can be enabled/disabled individually
 # - Analyze Only mode: run code analysis only, without builds
@@ -46,9 +45,9 @@
 name: PROJECT-Flutter-CI
 
 on:
-  # develop 푸시는 그 PR 에서 이미 돈 검사의 반복이라 뺀다. 앱 코드가 바뀐 PR 만 돈다
+  # 푸시는 그 PR 에서 이미 돈 검사의 반복이라 뺀다. 앱 코드가 바뀐 PR 만 돈다
   pull_request:
-    branches: [develop]
+    branches: [main, develop]
     types: [opened, synchronize, reopened]
     paths:
       - 'client/**'
