@@ -932,7 +932,6 @@
   "talkCommentAuthorPostWriter": "{name}(投稿者)",
   "talkCommentHiddenNotice": "運営ポリシーにより非表示にしました",
   "talkHiddenPostLabel": "非表示の投稿",
-  "talkHiddenPostReasonTitle": "通報の理由",
   "talkCommentsFailed": "コメントを読み込めませんでした",
   "talkCommentHint": "コメントを書いてみましょう",
   "talkCommentSend": "コメントする",

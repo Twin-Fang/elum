@@ -3171,9 +3171,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkHiddenPostLabel => '被隐藏的帖子';
 
   @override
-  String get talkHiddenPostReasonTitle => '举报原因';
-
-  @override
   String get talkCommentsFailed => '没能加载评论';
 
   @override

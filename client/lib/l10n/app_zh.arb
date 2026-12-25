@@ -932,7 +932,6 @@
   "talkCommentAuthorPostWriter": "{name}(发帖人)",
   "talkCommentHiddenNotice": "根据运营政策已隐藏",
   "talkHiddenPostLabel": "被隐藏的帖子",
-  "talkHiddenPostReasonTitle": "举报原因",
   "talkCommentsFailed": "没能加载评论",
   "talkCommentHint": "留个评论吧",
   "talkCommentSend": "发表评论",

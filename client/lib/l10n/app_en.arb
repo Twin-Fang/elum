@@ -891,7 +891,6 @@
   "talkCommentAuthorPostWriter": "{name} (author)",
   "talkCommentHiddenNotice": "Hidden under our community policy",
   "talkHiddenPostLabel": "Hidden post",
-  "talkHiddenPostReasonTitle": "Report reasons",
   "talkCommentsFailed": "Couldn't load comments",
   "talkCommentHint": "Leave a comment",
   "talkCommentSend": "Post comment",

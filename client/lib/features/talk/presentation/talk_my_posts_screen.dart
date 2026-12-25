@@ -66,7 +66,7 @@ class _TalkMyPostsScreenState extends ConsumerState<TalkMyPostsScreen> {
     }
   }
 
-  /// 가려진 글은 상세가 없어 사유 시트를, 나머지는 상세를 연다
+  /// 가려진 글은 상세가 없어 안내 시트를, 나머지는 상세를 연다
   void _openPost(TalkPostSummary post) {
     if (post.isHidden) {
       _openHiddenPost(post);
@@ -75,9 +75,9 @@ class _TalkMyPostsScreenState extends ConsumerState<TalkMyPostsScreen> {
     context.push(Routes.guardianTalkPostOf(post.id));
   }
 
-  /// 사유 시트 > 확인 > 내리기 > 토스트 (상세의 내리기와 같은 확인 창·문구)
+  /// 안내 시트 > 확인 > 내리기 > 토스트 (상세의 내리기와 같은 확인 창·문구)
   Future<void> _openHiddenPost(TalkPostSummary post) async {
-    final shouldTakeDown = await showTalkHiddenPostSheet(context, post);
+    final shouldTakeDown = await showTalkHiddenPostSheet(context);
     if (!shouldTakeDown || !mounted) return;
     final isConfirmed = await confirmTalkTakeDown(context);
     if (!isConfirmed || !mounted) return;

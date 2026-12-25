@@ -3402,9 +3402,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get talkHiddenPostLabel => 'Publicación oculta';
 
   @override
-  String get talkHiddenPostReasonTitle => 'Motivos de la denuncia';
-
-  @override
   String get talkCommentsFailed => 'No se pudieron cargar los comentarios';
 
   @override

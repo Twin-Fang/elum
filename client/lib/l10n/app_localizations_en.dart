@@ -3340,9 +3340,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkHiddenPostLabel => 'Hidden post';
 
   @override
-  String get talkHiddenPostReasonTitle => 'Report reasons';
-
-  @override
   String get talkCommentsFailed => 'Couldn\'t load comments';
 
   @override
