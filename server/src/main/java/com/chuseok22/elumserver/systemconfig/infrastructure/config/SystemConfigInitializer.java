@@ -30,7 +30,7 @@ public class SystemConfigInitializer implements ApplicationRunner {
       config.setConfigKey(key);
       config.setConfigValue(systemConfigService.defaultValueFor(key));
       systemConfigRepository.save(config);
-      log.info("[SystemConfigInitializer] 시스템 설정 기본값 생성: {}={}", key, config.getConfigValue());
+      log.info("[system config] default created : {}={}", key, config.getConfigValue());
     }
   }
 }

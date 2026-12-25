@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../member/application/plan_access.dart';
 import '../../../subscription/application/plan_paywall_entry.dart';
@@ -60,7 +61,13 @@ class CardSplitChip extends ConsumerWidget {
     );
     if (addedCount == null) return;
     if (context.mounted) Navigator.of(context).pop();
-    if (rootContext.mounted) showElumToastOn(messenger, rootContext.l10n.cardSplitDoneToast(addedCount));
+    if (rootContext.mounted) {
+      showElumToastOn(
+        messenger,
+        rootContext.l10n.cardSplitDoneToast(addedCount),
+        state: ElumStateKind.success,
+      );
+    }
   }
 
   String _findOriginalTitle(WidgetRef ref) {

@@ -6,6 +6,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/share_origin.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/show_failure.dart';
 import '../../../profile/application/invite_sharer.dart';
@@ -21,7 +22,11 @@ Future<void> copyIssuedCode(
   final l10n = context.l10n;
   try {
     await Clipboard.setData(ClipboardData(text: issued.code));
-    showElumToastOn(messenger, l10n.issuedCodeCopied);
+    showElumToastOn(
+      messenger,
+      l10n.issuedCodeCopied,
+      state: ElumStateKind.success,
+    );
   } catch (error) {
     // 복사가 막혀도 코드는 화면에 그대로 있다 - 팝업으로 알리고 에러 코드를 붙인다.
     if (!context.mounted) return;

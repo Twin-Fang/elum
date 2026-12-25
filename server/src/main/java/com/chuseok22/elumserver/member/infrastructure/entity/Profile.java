@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.member.infrastructure.entity;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.common.infrastructure.entity.BaseEntity;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
@@ -75,6 +76,14 @@ public class Profile extends BaseEntity {
   /** 누적 별. 당사자가 카드를 완료할 때마다 늘어난다. */
   @Column(nullable = false, columnDefinition = "integer not null default 0")
   private Integer totalStars = 0;
+
+  /** 지금 적용하는 가족 시간대 (IANA 이름). 일과의 "오늘"을 정함 (#1744, V81) */
+  @Column(name = "time_zone", nullable = false, length = 50, columnDefinition = "varchar(50) not null default 'Asia/Seoul'")
+  private String timeZone = FamilyTime.DEFAULT_ZONE_ID;
+
+  /** 보호자 새 앱이 알려 준 시간대. 모든 휴대폰이 새 앱일 때만 timeZone 이 됨 */
+  @Column(name = "guardian_time_zone", nullable = false, length = 50, columnDefinition = "varchar(50) not null default 'Asia/Seoul'")
+  private String guardianTimeZone = FamilyTime.DEFAULT_ZONE_ID;
 
   /// null 이면 만화 — 그림 방식이 생기기 전 행과 옛 코드가 넣은 행이 기존 동작을 그대로 타게 한다.
   public ImageStyle getImageStyle() {

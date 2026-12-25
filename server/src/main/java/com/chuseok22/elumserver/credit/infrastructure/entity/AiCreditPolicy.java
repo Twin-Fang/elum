@@ -133,7 +133,7 @@ public class AiCreditPolicy extends BaseEntity {
       return JSON.writeValueAsString(costs);
     } catch (Exception e) {
       // 직렬화 실패 시 원래 단가로 남김 (공짜로 새지 않게)
-      log.warn("크레딧 단가 JSON 직렬화 실패 — 원래 단가를 쓴다: action={}", action, e);
+      log.warn("[credit policy] price JSON serialization failed, using original price : action={}", action, e);
       return actionCostsJson;
     }
   }
@@ -146,7 +146,7 @@ public class AiCreditPolicy extends BaseEntity {
       Map<String, Integer> parsed = JSON.readValue(json, INT_MAP);
       return parsed == null ? Map.of() : parsed;
     } catch (Exception e) {
-      log.warn("크레딧 정책 JSON 파싱 실패 — 기본값으로 계산한다: json={}", json, e);
+      log.warn("[credit policy] JSON parse failed, computing with defaults : json={}", json, e);
       return Map.of();
     }
   }

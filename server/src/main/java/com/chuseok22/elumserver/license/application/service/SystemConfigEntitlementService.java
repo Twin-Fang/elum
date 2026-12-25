@@ -73,7 +73,7 @@ public class SystemConfigEntitlementService implements EntitlementService {
       return decideAppliedPlan(subscription.orElse(null), now,
         () -> memberProPromotion.findPromotion(memberId, subscription.orElse(null), now));
     } catch (Exception e) {
-      log.warn("구독 조회 실패 — Free로 계속 진행한다: memberId={}", memberId, e);
+      log.warn("[entitlement] subscription lookup failed, continuing as Free : memberId={}", memberId, e);
       return AppliedPlan.FREE;
     }
   }
@@ -183,7 +183,7 @@ public class SystemConfigEntitlementService implements EntitlementService {
     // 음수 한도는 -1(무제한) 말고는 뜻이 없다. 설정에 잘못된 값이 들어가도 사용자를
     // 막지 않고 통과시킨다.
     if (allowed < 0) {
-      log.warn("알 수 없는 한도 값 — 통과시킨다: entitlement={}, value={}", limit, allowed);
+      log.warn("[entitlement] unknown limit value, letting through : entitlement={}, value={}", limit, allowed);
       return true;
     }
     return current < allowed;

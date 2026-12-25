@@ -15,7 +15,8 @@ import 'elum_top_route_observer.dart';
 import 'min_tap_target.dart';
 
 /// 저장·변경 뒤 토스트 (앱 토스트는 모두 여기): 판 색·글자·모서리는 테마, 안쪽 배치만 여기
-/// 앞 그림: [picture] > 평면 상태 판 [state] (기본 성공 민트 체크, 못 한 일 실패, 알림만 안내 · #1551)
+/// 앞 그림: [picture] > 평면 상태 판 [state] (해낸 일 성공 민트 체크, 못 한 일 실패, 알림만 안내 · #1551)
+/// [state] 필수: 기본값이 있으면 실패·안내 문장에 성공 체크가 붙음 (#1562, #1599)
 /// [actionLabel] + [onAction] 을 함께 주면 문구 옆 누르는 글자 (`보러 가기` 등, 문구와 같은 크기)
 void showElumToast(
   BuildContext context,
@@ -23,7 +24,7 @@ void showElumToast(
   String? actionLabel,
   VoidCallback? onAction,
   Widget? picture,
-  ElumStateKind state = ElumStateKind.success,
+  required ElumStateKind state,
 }) => showElumToastOn(
   ScaffoldMessenger.maybeOf(context),
   message,
@@ -41,7 +42,7 @@ void showElumToastOn(
   String? actionLabel,
   VoidCallback? onAction,
   Widget? picture,
-  ElumStateKind state = ElumStateKind.success,
+  required ElumStateKind state,
 }) {
   if (requestedMessenger == null) {
     // 알림 하나 못 띄웠다고 동작을 멈출 일은 아니다. 대신 흔적은 남긴다.

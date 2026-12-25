@@ -77,6 +77,10 @@ public class DeviceLink extends BaseEntity {
   @Column(name = "failed_attempts", nullable = false)
   private int failedAttempts;
 
+  /** 이 휴대폰 앱이 가족 시간대를 아는 새 앱인가 (마지막 요청 기준, #1744) */
+  @Column(name = "is_time_zone_aware", nullable = false, columnDefinition = "boolean not null default false")
+  private boolean timeZoneAware;
+
   /** 아직 쓸 수 있는 암호인가. */
   public boolean isRedeemable(LocalDateTime now) {
     return redeemedAt == null && revokedAt == null && expiresAt.isAfter(now);

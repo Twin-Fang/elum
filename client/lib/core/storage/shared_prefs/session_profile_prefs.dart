@@ -26,6 +26,12 @@ mixin SessionProfilePrefs on SharedPrefsAccess implements LocalStorage {
   }
 
   @override
+  String? get familyTimeZoneId => prefs.getString(StorageKeys.familyTimeZoneId);
+
+  @override
+  Future<void> setFamilyTimeZoneId(String v) => prefs.setString(StorageKeys.familyTimeZoneId, v);
+
+  @override
   String? get lastLoginProvider {
     final value = prefs.getString(StorageKeys.lastLoginProvider);
     AppLogger.storageRead(StorageKeys.lastLoginProvider, value);

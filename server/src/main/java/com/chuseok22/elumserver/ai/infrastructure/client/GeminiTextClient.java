@@ -299,7 +299,7 @@ public class GeminiTextClient implements TextGenerationClient {
     long startedAt = System.currentTimeMillis();
     // 원문 대신 글자 수만 기록 (지시문·보호자 입력 공통)
     log.info(
-      "Gemini 텍스트 생성 호출 시작: model={}, systemPromptLength={}, userContentLength={}",
+      "[gemini text] call start : model={}, systemPromptLength={}, userContentLength={}",
       model, LogTextLength.of(systemPrompt), LogTextLength.of(userContentText)
     );
     try {
@@ -311,7 +311,7 @@ public class GeminiTextClient implements TextGenerationClient {
         .body(GeminiGenerateContentResponse.class);
       long elapsedMs = System.currentTimeMillis() - startedAt;
       log.info(
-        "Gemini 텍스트 생성 호출 완료: model={}, elapsedMs={}, responseLength={}",
+        "[gemini text] call done : model={}, elapsedMs={}, responseLength={}",
         model, elapsedMs, responseTextLength(response)
       );
       aiCallLogService.recordSuccess(
@@ -321,7 +321,7 @@ public class GeminiTextClient implements TextGenerationClient {
     } catch (Exception e) {
       long elapsedMs = System.currentTimeMillis() - startedAt;
       log.warn(
-        "Gemini 텍스트 생성 호출 실패: model={}, elapsedMs={}, systemPromptLength={}, userContentLength={}",
+        "[gemini text] call failed : model={}, elapsedMs={}, systemPromptLength={}, userContentLength={}",
         model, elapsedMs, LogTextLength.of(systemPrompt), LogTextLength.of(userContentText), e
       );
       aiCallLogService.recordFailure(callType, model, elapsedMs, e.getMessage());
@@ -403,7 +403,7 @@ public class GeminiTextClient implements TextGenerationClient {
     try {
       return Optional.of(Integer.parseInt(raw.trim()));
     } catch (NumberFormatException e) {
-      log.warn("생각 토큰 상한 설정을 읽지 못해 보내지 않는다: value={}", raw);
+      log.warn("[gemini text] thinking budget setting unreadable, not sent : value={}", raw);
       return Optional.empty();
     }
   }

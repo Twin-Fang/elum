@@ -39,7 +39,7 @@ class CreditReservationReturns {
   void releaseLocked(String jobId, String reason) {
     String accountId = jobRepository.findAccountIdById(jobId).orElse(null);
     if (accountId == null) {
-      log.warn("반환할 크레딧 작업이 없다: jobId={}", jobId);
+      log.warn("[credit reservation] no job to return : jobId={}", jobId);
       return;
     }
     AiCreditAccount account = accountService.lockAccountById(accountId);
@@ -77,7 +77,7 @@ class CreditReservationReturns {
       line.setPolicyVersion(job.getPolicyVersion());
       line.setReason("멈춘 예약 자동 반환");
       ledgerRepository.save(line);
-      log.warn("멈춘 크레딧 예약을 만료시켰다: accountId={}, jobId={}, startedAt={}",
+      log.warn("[credit reservation] stalled reservation expired : accountId={}, jobId={}, startedAt={}",
         account.getId(), job.getId(), job.getStartedAt());
     }
     return stale.size();

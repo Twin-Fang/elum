@@ -167,7 +167,7 @@ public class AdminCreditService {
         ledgerRepository.save(line);
       }
     }
-    log.info("관리자 크레딧 조정: memberId={}, type={}, amount={}, {} → {}, actor={}",
+    log.info("[admin credit] adjusted : memberId={}, type={}, amount={}, {} -> {}, actor={}",
       memberId, type, amount, result.availableBefore(), result.availableAfter(), actor);
     return result;
   }
@@ -291,7 +291,7 @@ public class AdminCreditService {
     line.setJobId(jobId);
     line.setPolicyVersion(job.getPolicyVersion());
     ledgerRepository.save(line);
-    log.info("관리자 크레딧 예약 수동 반환: jobId={}, accountId={}, actor={}", jobId, accountId, actor);
+    log.info("[admin credit] reservation returned manually : jobId={}, accountId={}, actor={}", jobId, accountId, actor);
     return account.getMemberId();
   }
 

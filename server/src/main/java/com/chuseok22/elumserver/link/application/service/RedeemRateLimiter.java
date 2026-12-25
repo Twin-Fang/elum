@@ -35,7 +35,7 @@ public class RedeemRateLimiter {
     boolean allowed = sharedStateStore.tryRecordInWindow(
       KEY_PREFIX + caller, WINDOW, usageLimitSettings.linkRedeemLimitPerMinute(), System.currentTimeMillis());
     if (!allowed) {
-      log.warn("연결 암호 시도가 너무 잦습니다: caller={}", caller);
+      log.warn("[device link] code attempts too frequent : caller={}", caller);
     }
     return allowed;
   }

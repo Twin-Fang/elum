@@ -56,7 +56,7 @@ public class AdminLogLevelService {
       Optional<LogLevel> original = originals.remove(name);
       if (original != null) {
         loggingSystem.setLogLevel(name, original.orElse(null));
-        log.info("[관리자 로그] 로거 레벨 복구: logger={}, level={}", name, original.map(Enum::name).orElse("(상속)"));
+        log.info("[admin log] logger level restored : logger={}, level={}", name, original.map(Enum::name).orElse("(inherited)"));
       }
       return describe(name);
     }
@@ -66,7 +66,7 @@ public class AdminLogLevelService {
     }
     originals.computeIfAbsent(name, key -> Optional.ofNullable(configured(key)));
     loggingSystem.setLogLevel(name, target);
-    log.info("[관리자 로그] 로거 레벨 변경: logger={}, level={}", name, target);
+    log.info("[admin log] logger level changed : logger={}, level={}", name, target);
     return describe(name);
   }
 

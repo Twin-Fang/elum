@@ -3779,7 +3779,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get planLegalCancelAppStore =>
-      'サブスクリプションの管理と解約は、端末の設定 > Apple ID > サブスクリプションでできます。解約しても残りの期間まではProを使えます。';
+      'サブスクリプションの管理と解約は、端末の設定 > [ユーザ名] > サブスクリプションでできます。解約しても残りの期間まではProを使えます。';
 
   @override
   String get planLegalBillingPlayStore =>
@@ -5842,7 +5842,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String guardianHomeElumiTodayProgress(String name, int done, int total) {
-    return '$name 오늘 $done/$total';
+    return '$name 今日 $done/$total';
   }
 
   @override

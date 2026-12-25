@@ -107,7 +107,7 @@ public class DeviceLinkService {
     deviceLinkRepository.save(link);
 
     // 암호 원문은 찍지 않는다. 이 값은 그대로 계정에 붙는 자격증명이다.
-    log.info("연결 암호 발급: memberId={}, expiresAt={}", memberId, link.getExpiresAt());
+    log.info("[device link] code issued : memberId={}, expiresAt={}", memberId, link.getExpiresAt());
     return new LinkCodeResponse(code, link.getExpiresAt(), CODE_TTL.toSeconds());
   }
 
@@ -266,7 +266,7 @@ public class DeviceLinkService {
       member.getId(), member.getUsername(), LinkRole.ELUMI, link.getId());
     String refreshToken = refreshTokenService.issue(member.getId(), deviceId);
 
-    log.info("이룸이 휴대폰 연결됨: memberId={}, deviceId={}", member.getId(), deviceId);
+    log.info("[device link] elumi phone connected : memberId={}, deviceId={}", member.getId(), deviceId);
     return new TokenResponse(accessToken, "Bearer", jwtProperties.accessExpMillis(), refreshToken);
   }
 
@@ -340,7 +340,7 @@ public class DeviceLinkService {
       ? link.getLinkedDeviceId() : ElumiDeviceId.of(link.getId());
     int killed = refreshTokenRepository.revokeByMemberIdAndDeviceId(
       link.getMemberId(), deviceId, now, RevokeReason.DEVICE_UNLINKED);
-    log.info("이룸이 휴대폰 연결 끊음: memberId={}, deviceId={}, 끊은 세션={}",
+    log.info("[device link] elumi phone disconnected : memberId={}, deviceId={}, disconnectedSessions={}",
       link.getMemberId(), deviceId, killed);
     // 끊긴 기기에 알림이 가지 않게 그 기기 푸시 토큰도 지움
     pushDeviceService.removeLinkDevices(link.getId());
@@ -350,7 +350,7 @@ public class DeviceLinkService {
     link.setFailedAttempts(link.getFailedAttempts() + 1);
     if (link.getFailedAttempts() >= MAX_FAILED_ATTEMPTS) {
       link.setRevokedAt(now);
-      log.warn("연결 암호 시도 횟수 초과로 폐기: linkId={}", link.getId());
+      log.warn("[device link] code discarded, attempt limit exceeded : linkId={}", link.getId());
     }
   }
 

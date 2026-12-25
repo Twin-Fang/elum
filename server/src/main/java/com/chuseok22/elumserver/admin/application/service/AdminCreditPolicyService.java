@@ -108,7 +108,7 @@ public class AdminCreditPolicyService {
     if (AiCreditPolicy.GRANT_APPLY_IMMEDIATE.equals(draft.grantApply())) {
       adjusted = applyToCurrentWeek(published, actor, draft.reason());
     }
-    log.info("관리자 크레딧 정책 발행: version={}, apply={}, adjustedAccounts={}, actor={}",
+    log.info("[admin credit] policy published : version={}, apply={}, adjustedAccounts={}, actor={}",
       published.getVersion(), draft.grantApply(), adjusted, actor);
     return new PublishResult(published, adjusted);
   }

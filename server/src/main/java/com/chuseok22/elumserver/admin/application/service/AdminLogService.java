@@ -58,7 +58,7 @@ public class AdminLogService {
       String content = new String(buffer, 0, lastNewline + 1, StandardCharsets.UTF_8);
       return new LogTailResponse(true, start + lastNewline + 1, content);
     } catch (IOException e) {
-      log.warn("[관리자 로그] 로그 파일 읽기 실패: path={}", logFile, e);
+      log.warn("[admin log] log file read failed : path={}", logFile, e);
       throw new CustomException(ErrorCode.LOG_FILE_READ_FAILED);
     }
   }
@@ -78,9 +78,9 @@ public class AdminLogService {
     }
     try {
       Files.delete(file);
-      log.info("[관리자 로그] 로그 파일 삭제: path={}", path);
+      log.info("[admin log] log file deleted : path={}", path);
     } catch (IOException e) {
-      log.warn("[관리자 로그] 로그 파일 삭제 실패: path={}", path, e);
+      log.warn("[admin log] log file delete failed : path={}", path, e);
       throw new CustomException(ErrorCode.LOG_FILE_DELETE_FAILED);
     }
   }

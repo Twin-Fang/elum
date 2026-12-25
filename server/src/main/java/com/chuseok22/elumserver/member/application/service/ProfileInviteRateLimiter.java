@@ -38,7 +38,7 @@ public class ProfileInviteRateLimiter {
       REDEEM_PREFIX + memberId, WINDOW, usageLimitSettings.profileInviteRedeemLimitPerTenMinutes(),
       System.currentTimeMillis());
     if (!allowed) {
-      log.warn("초대 코드 입력이 너무 잦습니다: memberId={}", memberId);
+      log.warn("[profile invite] code entry too frequent : memberId={}", memberId);
     }
     return allowed;
   }
@@ -49,7 +49,7 @@ public class ProfileInviteRateLimiter {
       ISSUE_PREFIX + memberId, WINDOW, usageLimitSettings.profileInviteIssueLimitPerTenMinutes(),
       System.currentTimeMillis());
     if (!allowed) {
-      log.warn("초대 코드 발급이 너무 잦습니다: memberId={}", memberId);
+      log.warn("[profile invite] code issue too frequent : memberId={}", memberId);
     }
     return allowed;
   }

@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.ai.core.AiCallContext;
 import com.chuseok22.elumserver.ai.core.InputLanguageDetector;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
@@ -127,6 +128,7 @@ public class RoutineCreateService {
   // 비용 상한까지 모든 거절을 예약 앞에 둔다 — 거절될 요청이 예약·원장을 남기지 않게.
   @Transactional(propagation = Propagation.NOT_SUPPORTED)
   public RoutineResponse create(Caller caller, RoutineCreateRequest request, String idempotencyKey) {
+    routineRequestCooldownGuard.guardAnswers(request.answers());
     String requestKey = requestKeyOf(idempotencyKey);
     // 같은 키가 이미 끝났으면 쿨다운·한도·예산보다 먼저 돌려준다. 응답을 놓친 재전송은 새 생성이 아니다 —
     // 한도를 막 채운 요청이나 30초 안의 재전송이 막히면 이미 청구된 일과를 받을 길이 없다.
@@ -134,7 +136,7 @@ public class RoutineCreateService {
     if (idempotencyKey != null && !idempotencyKey.isBlank()) {
       Optional<String> settledRoutineId = creditReservationService.findSettledRoutineId(caller.memberId(), requestKey);
       if (settledRoutineId.isPresent()) {
-        log.info("같은 멱등 키의 일과를 돌려준다(한도 검사 전, AI 재호출 없음): memberId={}, routineId={}",
+        log.info("[routine create] same idempotency key, returning existing routine (before limit check, no AI call) : memberId={}, routineId={}",
           caller.memberId(), settledRoutineId.get());
         return routineCreationWriter.loadSaved(caller, settledRoutineId.get());
       }
@@ -155,7 +157,7 @@ public class RoutineCreateService {
       caller.memberId(), CreditJobKind.ROUTINE_CREATE, requestKey, true);
     if (reservation.outcome() == CreditReservation.Outcome.ALREADY_SETTLED) {
       // 선조회와 예약 사이에 같은 키가 끝난 경우다(동시 재전송).
-      log.info("같은 멱등 키의 일과를 돌려준다(AI 재호출 없음): memberId={}, routineId={}",
+      log.info("[routine create] same idempotency key, returning existing routine (no AI call) : memberId={}, routineId={}",
         caller.memberId(), reservation.routineId());
       return routineCreationWriter.loadSaved(caller, reservation.routineId());
     }
@@ -203,7 +205,7 @@ public class RoutineCreateService {
     routine.setTitle(generation.title());
     // scheduledAt 은 비워서 보낼 수 있음. DB 는 NOT NULL 이라 서버가 채움 (값을 요구하면 빠뜨린 호출이 AI 를 다 태운 뒤 DB 에서 터짐)
     routine.setScheduledAt(
-      request.scheduledAt() != null ? request.scheduledAt() : LocalDateTime.now()
+      request.scheduledAt() != null ? request.scheduledAt() : FamilyTime.now(profile.getTimeZone())
     );
     routine.setStatus(RoutineStatus.PENDING_REVIEW);
     // 보상은 선택 항목이다. 보호자가 건너뛰면 null로 남고 이룸이 화면에서 보상 UI를 띄우지 않는다.

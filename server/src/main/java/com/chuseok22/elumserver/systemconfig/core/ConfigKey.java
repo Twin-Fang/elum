@@ -238,7 +238,7 @@ public enum ConfigKey {
   // 남긴다. 같은 계정으로 다시 가입해 무료 사용량을 0 부터 새로 받는 것을 막기 위해서다. 지나면 스케줄러가
   // 완전히 지운다. 설명 문구도 방침과 같은 항목을 말해야 한다.
   // 365(1년)로 둔다. 개인정보처리방침 4조가 "탈퇴일로부터 1년간 보관"이라고 약속하므로
-  // 이 값을 바꾸려면 방침을 먼저 개정·고지해야 한다. WithdrawnRetentionMatchesPrivacyPolicyTest 가 둘을 묶는다.
+  // 이 값을 바꾸려면 방침을 먼저 개정·고지해야 한다. 두 값은 손으로 함께 맞춘다.
   MEMBER_WITHDRAWN_RETENTION_DAYS(
     ConfigGroup.MEMBER, "탈퇴 계정 보관 일수",
     "탈퇴 뒤 계정 식별값(소셜 로그인 식별번호·서비스 아이디)·AI 이용 기록·비밀번호 변환값(아이디 가입)·약관 동의 기록을 남겨 두는 기간. 이 안에 같은 소셜 계정이나 같은 아이디와 비밀번호로 로그인하면 이전 계정을 빈 상태로 되살려 사용량을 잇고(약관 동의는 다시 받는다), 지나면 완전히 지운다. ⚠️ 개인정보처리방침 4조의 보관 기간(1년 = 365)과 같아야 한다 — 바꾸려면 방침을 먼저 개정하고 시행 7일 전에 알린다. 1~3650",
@@ -498,6 +498,23 @@ public enum ConfigKey {
     "같은 회원이 일과 만들기·다시 만들기를 다시 부르기까지 기다려야 하는 시간. 일과 하나가 카드 수만큼 그림을 "
       + "그려 비용이 크다. 다음 요청부터 반영. 1~600",
     ConfigValueType.INTEGER, List.of(), "30", 1, 600
+  ),
+  ROUTINE_QUESTION_DAILY_LIMIT(
+    ConfigGroup.USAGE_LIMIT, "추가 질문 하루 한도 (회)",
+    "회원별로 24시간에 AI 추가 질문을 몇 번까지 만들지. 크레딧을 쓰지 않는 AI 호출이다. 넘으면 질문 없이 다음 "
+      + "단계로 간다. 다음 요청부터 반영. 1~1000",
+    ConfigValueType.INTEGER, List.of(), "60", 1, 1000
+  ),
+  ROUTINE_ANSWER_MAX_COUNT(
+    ConfigGroup.USAGE_LIMIT, "일과 만들기 답변 개수 상한",
+    "일과를 만들 때 함께 보내는 답변(선택지+직접 입력)의 최대 개수. 넘으면 AI 를 부르지 않고 거절한다. 1~200",
+    ConfigValueType.INTEGER, List.of(), "50", 1, 200
+  ),
+  ROUTINE_ANSWER_MAX_LENGTH(
+    ConfigGroup.USAGE_LIMIT, "일과 만들기 답변 하나의 글자 수 상한",
+    "답변 하나의 최대 글자 수. 앱의 직접 입력 칸은 20자까지라 20 아래로는 못 낮춘다. 넘으면 AI 를 부르지 않고 "
+      + "거절한다. 20~1000",
+    ConfigValueType.INTEGER, List.of(), "100", 20, 1000
   ),
   ROUTINE_STEP_IMAGE_LIMIT_PER_10_MINUTES(
     ConfigGroup.USAGE_LIMIT, "카드 그림 생성 한도 (10분당 장)",

@@ -3961,7 +3961,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planLegalCancelAppStore =>
-      'You can manage and cancel your subscription in Settings > Apple ID > Subscriptions on your device. After you cancel, you can use Pro until the end of the paid period.';
+      'You can manage and cancel your subscription in Settings > [your name] > Subscriptions on your device. After you cancel, you can use Pro until the end of the paid period.';
 
   @override
   String get planLegalBillingPlayStore =>
@@ -6165,7 +6165,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String guardianHomeElumiTodayProgress(String name, int done, int total) {
-    return '$name 오늘 $done/$total';
+    return '$name today $done/$total';
   }
 
   @override

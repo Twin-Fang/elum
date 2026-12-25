@@ -16,8 +16,21 @@ public interface RoutineScheduleRepository extends JpaRepository<RoutineSchedule
 
   List<RoutineSchedule> findAllByProfileId(String profileId);
 
-  /// 1분마다: 이 시각 구간(양 끝 포함)에 걸린 예약 (요일은 부르는 쪽이 거름)
-  List<RoutineSchedule> findAllByTimeOfDayBetween(LocalTime from, LocalTime to);
+  /// 1분마다: 이 시간대 가족의 예약 중 시각 구간(양 끝 포함)에 걸린 것 (요일은 부르는 쪽이 거름)
+  @Query("""
+    select s from RoutineSchedule s
+    where s.timeOfDay between :from and :to
+      and s.profileId in (select p.id from Profile p where p.timeZone = :timeZone)
+    """)
+  List<RoutineSchedule> findAllDueInTimeZone(@Param("timeZone") String timeZone, @Param("from") LocalTime from,
+    @Param("to") LocalTime to);
+
+  /// 예약을 가진 가족의 시간대 목록
+  @Query("""
+    select distinct p.timeZone from Profile p
+    where p.id in (select s.profileId from RoutineSchedule s)
+    """)
+  List<String> findScheduledTimeZones();
 
   void deleteByRoutineId(String routineId);
 

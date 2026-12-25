@@ -41,7 +41,7 @@ import org.springframework.test.web.servlet.MockMvc;
  * 이룸이 휴대폰 연결 끊기의 **문 앞** (#363): 누가 어느 경로로 끊을 수 있는가.
  *
  * <p>같은 계정(`sub`)을 쓰는 두 휴대폰 중 이룸이 휴대폰은 자기 연결만, 보호자는 `linkId` 로 연결을 끊는다.
- * 서비스 안의 판단은 {@code DeviceLinkServiceTest} 가 보고, 여기서는 URL 규칙과 컨트롤러의 역할 검사,
+ * 여기서는 서비스 안의 판단이 아니라 URL 규칙과 컨트롤러의 역할 검사,
  * 그리고 이룸이 휴대폰의 연결 ID 가 서비스까지 실려 가는지를 본다.
  */
 @WebMvcTest(controllers = DeviceLinkController.class)

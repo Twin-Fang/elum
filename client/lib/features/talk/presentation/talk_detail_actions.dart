@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/pop_or_home.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../application/talk_comment_controller.dart';
@@ -153,6 +154,7 @@ class TalkDetailActions {
       onAction: () {
         if (context.mounted) _blockPostAuthor(post);
       },
+      state: ElumStateKind.success,
     );
   }
 
@@ -172,6 +174,7 @@ class TalkDetailActions {
       onAction: () {
         if (context.mounted) _blockCommentAuthor(comment);
       },
+      state: ElumStateKind.success,
     );
   }
 
@@ -197,7 +200,11 @@ class TalkDetailActions {
       );
       return;
     }
-    showElumToastOn(messenger, l10n.talkBlockDone);
+    showElumToastOn(
+      messenger,
+      l10n.talkBlockDone,
+      state: ElumStateKind.success,
+    );
     if (context.mounted) context.popOrHome();
   }
 
@@ -223,14 +230,20 @@ class TalkDetailActions {
       );
       return;
     }
-    showElumToastOn(messenger, l10n.talkBlockDone);
+    showElumToastOn(
+      messenger,
+      l10n.talkBlockDone,
+      state: ElumStateKind.success,
+    );
   }
 
   Future<void> _editPost(TalkPostDetail post) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final savedText = context.l10n.talkEditSaved;
     final isSaved = await showTalkEditSheet(context, post);
-    if (isSaved) showElumToastOn(messenger, savedText);
+    if (isSaved) {
+      showElumToastOn(messenger, savedText, state: ElumStateKind.success);
+    }
   }
 
   /// 내 글 내리기: 확인 > 요청 > 토스트 > 상세 닫기
@@ -252,7 +265,11 @@ class TalkDetailActions {
       );
       return;
     }
-    showElumToastOn(messenger, l10n.talkTakeDownDone);
+    showElumToastOn(
+      messenger,
+      l10n.talkTakeDownDone,
+      state: ElumStateKind.success,
+    );
     if (context.mounted) context.popOrHome();
   }
 
@@ -275,6 +292,10 @@ class TalkDetailActions {
       );
       return;
     }
-    showElumToastOn(messenger, l10n.talkCommentDeleteDone);
+    showElumToastOn(
+      messenger,
+      l10n.talkCommentDeleteDone,
+      state: ElumStateKind.success,
+    );
   }
 }

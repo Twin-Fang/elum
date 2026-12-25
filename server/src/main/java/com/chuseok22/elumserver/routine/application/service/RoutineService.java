@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.member.application.service.Caller;
@@ -53,7 +54,7 @@ public class RoutineService {
     // 승인한 날이 곧 그 일과를 하는 날이다.
     // 날짜 선택 UI를 두지 않는 대신, 미리 만들어 둔 일과를 그날 승인하면 그날 일과가 된다.
     // (아이 홈은 scheduledAt이 오늘인 CONFIRMED만 조회하므로 이 갱신이 없으면 미리 만든 일과가 뜨지 않는다)
-    routine.setScheduledAt(LocalDate.now().atTime(9, 0));
+    routine.setScheduledAt(FamilyTime.today(routine.getProfile().getTimeZone()).atTime(9, 0));
     publishRoutineSent(caller, routine);
     // AI 가 만든 일과(처음 카드 사본 있음)면 커밋 뒤 비동기로 고친 것 찾기
     if (routine.getAiDraftCards() != null) {
@@ -179,7 +180,7 @@ public class RoutineService {
       byId.put(routine.getId(), routine);
     }
     // 그사이 오늘 일과가 늘었다 — 보낸 목록으로는 새 일과의 자리를 알 수 없다.
-    if (hasTodayRoutineMissingFrom(profile.getId(), byId.keySet())) {
+    if (hasTodayRoutineMissingFrom(profile, byId.keySet())) {
       throw new CustomException(ErrorCode.ROUTINE_ORDER_CONFLICT);
     }
 
@@ -195,10 +196,10 @@ public class RoutineService {
    * (today_routine_section.dart homeRoutinesProvider). 같은 기준으로 세야 멀쩡한 요청을 409 로 막지 않는다
    * — 보낸 목록에만 있는 일과는 문제가 아니다.
    */
-  private boolean hasTodayRoutineMissingFrom(String profileId, Set<String> sent) {
-    LocalDate today = LocalDate.now();
+  private boolean hasTodayRoutineMissingFrom(Profile profile, Set<String> sent) {
+    LocalDate today = FamilyTime.today(profile.getTimeZone());
     return routineRepository.findTodayOrdered(
-        profileId, List.of(RoutineStatus.CONFIRMED, RoutineStatus.COMPLETED),
+        profile.getId(), List.of(RoutineStatus.CONFIRMED, RoutineStatus.COMPLETED),
         today.atStartOfDay(), today.atTime(LocalTime.MAX))
       .stream()
       .filter(routine -> !routine.getSteps().isEmpty())

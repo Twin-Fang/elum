@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.member.application.service.Caller;
@@ -174,7 +175,7 @@ public class RoutineShareService {
     routine.setSanitizedInputText(draft.title());
     routine.setTitle(draft.title());
     routine.setLanguage(draft.language());
-    routine.setScheduledAt(LocalDateTime.now());
+    routine.setScheduledAt(FamilyTime.now(profile.getTimeZone()));
     routine.setStatus(RoutineStatus.CONFIRMED);
     routine.setLibraryOnly(true);
     routine.setSourceRoutineId(null);

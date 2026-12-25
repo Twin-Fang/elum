@@ -432,7 +432,7 @@ public class AdminCreditQueryService {
     try {
       return dailyBudgetGuard.isReached();
     } catch (RuntimeException e) {
-      log.warn("관리자 크레딧 개요 — 비용 상한 확인 실패, 경고를 띄우지 않는다", e);
+      log.warn("[admin credit] cost cap check failed on overview : warning hidden", e);
       return false;
     }
   }

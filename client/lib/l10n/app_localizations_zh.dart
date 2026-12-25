@@ -3761,7 +3761,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get planLegalCancelAppStore =>
-      '可以在设备设置的Apple ID > 订阅中管理和取消订阅。取消后，剩余期间内仍可使用Pro。';
+      '可以在设备设置 > [你的姓名] > 订阅中管理和取消订阅。取消后，剩余期间内仍可使用Pro。';
 
   @override
   String get planLegalBillingPlayStore =>
@@ -5817,7 +5817,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String guardianHomeElumiTodayProgress(String name, int done, int total) {
-    return '$name 오늘 $done/$total';
+    return '$name 今天 $done/$total';
   }
 
   @override

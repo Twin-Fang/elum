@@ -35,7 +35,7 @@ import org.springframework.transaction.annotation.Transactional;
  * <p>원칙은 하나다 — <b>한 사람이 나가면 자기 것만 지운다.</b> 그래서 탈퇴와 나가기가 서로
  * 부딪치지 않는다. 마지막 보호자가 나가면 돌볼 사람이 없으므로 이룸이도 지운다.
  *
- * <p>클래스에 읽기 전용 트랜잭션을 걸지 않는다 — 모든 메서드가 쓰기다 (ReadOnlyTransactionWriteTest).
+ * <p>클래스에 읽기 전용 트랜잭션을 걸지 않는다 — 모든 메서드가 쓰기다.
  */
 @Slf4j
 @Service
@@ -107,7 +107,7 @@ public class GuardianshipService {
     // 완전 삭제의 계정 삭제를 막는다 — 구독 표 때 탈퇴가 그렇게 통째로 실패한 채 배포됐다. 치우고 흔적을 남긴다.
     List<Routine> stray = routineRepository.findAllByCreatedBy(memberId);
     if (!stray.isEmpty()) {
-      log.warn("관계 밖에 남은 일과를 지웁니다: memberId={}, count={}", memberId, stray.size());
+      log.warn("[guardianship] deleting routines left outside the relationship : memberId={}, count={}", memberId, stray.size());
       routineRepository.deleteAll(stray);
     }
   }
@@ -155,7 +155,7 @@ public class GuardianshipService {
     if (remaining.isEmpty()) {
       removeProfile(profile, now);
     }
-    log.info("이룸이에서 나갔습니다: memberId={}, profileId={}, 남은 보호자={}", memberId, profileId, remaining.size());
+    log.info("[guardianship] left elumi profile : memberId={}, profileId={}, remainingGuardians={}", memberId, profileId, remaining.size());
     return true;
   }
 

@@ -24,6 +24,7 @@ import 'guardian_edit_sheet.dart';
 import 'widgets/guardian_person_row.dart';
 import '../../../core/widgets/settings_tile.dart';
 import '../../../core/router/pop_or_home.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/kept_text.dart';
@@ -135,7 +136,11 @@ class _GuardiansScreenState extends ConsumerState<GuardiansScreen>
       case LeftOutcome.switched || LeftOutcome.stayed:
         context.go(Routes.guardian);
     }
-    showElumToastOn(messenger, l10n.guardiansLeft(profileName));
+    showElumToastOn(
+      messenger,
+      l10n.guardiansLeft(profileName),
+      state: ElumStateKind.success,
+    );
   }
 
   /// 마지막 보호자 둘째 단계: `그만두기` 입력이 맞아야 그만두기가 켜짐

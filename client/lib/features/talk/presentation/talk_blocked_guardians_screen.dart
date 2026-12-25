@@ -11,6 +11,7 @@ import '../../../core/widgets/elum_empty_state.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../application/talk_blocks_controller.dart';
@@ -95,7 +96,11 @@ class TalkBlockedGuardiansScreen extends ConsumerWidget {
       );
       return;
     }
-    showElumToastOn(messenger, l10n.talkUnblockDone);
+    showElumToastOn(
+      messenger,
+      l10n.talkUnblockDone,
+      state: ElumStateKind.success,
+    );
   }
 }
 

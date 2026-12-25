@@ -55,7 +55,7 @@ public class MemberAccessGuard implements TokenAccessValidator {
       memberVisitRecorder.recordFirstVisitOfDay(memberId, LocalDate.now());
       return true;
     } catch (Exception e) {
-      log.warn("회원 접근 상태 확인 실패, 가용성 우선으로 통과: memberId={}", memberId, e);
+      log.warn("[member access] state check failed, letting through for availability : memberId={}", memberId, e);
       return true;
     }
   }

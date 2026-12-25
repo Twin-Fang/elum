@@ -69,4 +69,8 @@ public class ProfileGuardian extends BaseEntity {
    */
   @Column(name = "joined_at", nullable = false)
   private LocalDateTime joinedAt;
+
+  /** 이 휴대폰 앱이 가족 시간대를 아는 새 앱인가 (마지막 요청 기준, #1744) */
+  @Column(name = "is_time_zone_aware", nullable = false, columnDefinition = "boolean not null default false")
+  private boolean timeZoneAware;
 }

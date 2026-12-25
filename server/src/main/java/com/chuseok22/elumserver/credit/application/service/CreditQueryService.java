@@ -139,7 +139,7 @@ public class CreditQueryService {
       throw new CustomException(ErrorCode.AI_CREDIT_ACCOUNT_FROZEN);
     }
     if (snapshot.balance().available() < snapshot.routineCreateStartCost()) {
-      log.info("크레딧 부족 — 추가 질문을 막는다: memberId={}, available={}", memberId, snapshot.balance().available());
+      log.info("[credit query] insufficient credit, follow-up question blocked : memberId={}, available={}", memberId, snapshot.balance().available());
       throw new CustomException(ErrorCode.AI_CREDIT_INSUFFICIENT);
     }
   }
@@ -159,7 +159,7 @@ public class CreditQueryService {
     try {
       return policyService.current();
     } catch (RuntimeException e) {
-      log.error("크레딧 정책 조회 실패 — 막는다", e);
+      log.error("[credit query] policy lookup failed, blocking", e);
       throw new CustomException(ErrorCode.AI_CREDIT_UNAVAILABLE);
     }
   }
@@ -186,11 +186,11 @@ public class CreditQueryService {
     } catch (CustomException e) {
       throw e;
     } catch (RuntimeException e) {
-      log.error("크레딧 조회 실패(장부 오류) — 막는다: memberId={}", memberId, e);
+      log.error("[credit query] lookup failed (ledger error), blocking : memberId={}", memberId, e);
       throw new CustomException(ErrorCode.AI_CREDIT_UNAVAILABLE);
     }
     if (snapshot == null) {
-      log.error("크레딧 조회 결과가 비었다: memberId={}", memberId);
+      log.error("[credit query] lookup returned empty : memberId={}", memberId);
       throw new CustomException(ErrorCode.AI_CREDIT_UNAVAILABLE);
     }
     return snapshot;

@@ -53,14 +53,14 @@ public class NaverOAuthVerifier implements OAuthVerifier {
         .body(String.class);
       root = MAPPER.readTree(body);
     } catch (Exception e) {
-      log.warn("네이버 API 호출에 실패했습니다", e);
+      log.warn("[naver oauth] API call failed", e);
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
 
     // 네이버는 HTTP 200으로 응답하면서 본문의 resultcode로 실패를 알린다.
     // 상태 코드만 보면 실패를 성공으로 읽는다.
     if (!"00".equals(root.path("resultcode").asText())) {
-      log.warn("네이버가 토큰을 거부했습니다. resultcode={}", root.path("resultcode").asText());
+      log.warn("[naver oauth] token rejected : resultcode={}", root.path("resultcode").asText());
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
 

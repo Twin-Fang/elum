@@ -21,7 +21,6 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 
 // admin은 Thymeleaf SSR이라 JSON 에러 대신 기본 에러 페이지를 받아야 하므로 REST API 도메인 패키지로 범위를 좁힌다.
 // 새 도메인 패키지를 만들면 basePackages 에 더한다 — 빠뜨리면 CustomException 이 잡히지 않아 400·404 가 500 으로 나간다.
-// 빠뜨림은 ExceptionHandlerCoverageTest 가 잡는다.
 // admin 중 JSON 을 돌려주는 컨트롤러는 @JsonErrorResponse 를 붙여 이 범위에 넣는다.
 @RestControllerAdvice(
   basePackages = {
@@ -51,7 +50,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(CustomException.class)
   public ResponseEntity<ErrorResponse> handleCustomException(CustomException e) {
-    log.warn("[CustomException] 발생: {}", e.getMessage());
+    log.warn("[error] CustomException : {}", e.getMessage());
     ErrorCode errorCode = e.getErrorCode();
     // 5xx 급증 알림의 대표 에러 코드
     ServerErrorSurgeFilter.markErrorCode(errorCode);
@@ -68,7 +67,7 @@ public class GlobalExceptionHandler {
       .map(error -> error.getField() + ": " + messages.ofValidation(error, locale))
       .findFirst()
       .orElse(messages.of(ErrorCode.INVALID_INPUT_VALUE, locale));
-    log.warn("[ValidationException] 발생: {}", detail);
+    log.warn("[error] ValidationException : {}", detail);
     ErrorCode errorCode = ErrorCode.INVALID_INPUT_VALUE;
     return ResponseEntity
       .status(errorCode.getStatus())
@@ -77,7 +76,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(HttpMessageNotReadableException.class)
   public ResponseEntity<ErrorResponse> handleMessageNotReadable(HttpMessageNotReadableException e) {
-    log.warn("[HttpMessageNotReadableException] 발생: {}", e.getMessage());
+    log.warn("[error] HttpMessageNotReadableException : {}", e.getMessage());
     ErrorCode errorCode = ErrorCode.INVALID_INPUT_VALUE;
     return ResponseEntity
       .status(errorCode.getStatus())
@@ -90,7 +89,7 @@ public class GlobalExceptionHandler {
   // 오류가 서버 오류로 잘못 보고된다.
   @ExceptionHandler(MethodArgumentTypeMismatchException.class)
   public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException e) {
-    log.warn("[MethodArgumentTypeMismatchException] 발생: {}", e.getMessage());
+    log.warn("[error] MethodArgumentTypeMismatchException : {}", e.getMessage());
     ErrorCode errorCode = ErrorCode.INVALID_INPUT_VALUE;
     return ResponseEntity
       .status(errorCode.getStatus())
@@ -99,7 +98,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
   public ResponseEntity<ErrorResponse> handleMethodNotSupported(HttpRequestMethodNotSupportedException e) {
-    log.warn("[HttpRequestMethodNotSupportedException] 발생: {}", e.getMessage());
+    log.warn("[error] HttpRequestMethodNotSupportedException : {}", e.getMessage());
     ErrorCode errorCode = ErrorCode.METHOD_NOT_ALLOWED;
     return ResponseEntity
       .status(errorCode.getStatus())
@@ -111,7 +110,7 @@ public class GlobalExceptionHandler {
   // 카드 사진 5MB 는 서비스에서 따로 막는다.
   @ExceptionHandler(MaxUploadSizeExceededException.class)
   public ResponseEntity<ErrorResponse> handleMaxUploadSize(MaxUploadSizeExceededException e) {
-    log.warn("[MaxUploadSizeExceededException] 발생: {}", e.getMessage());
+    log.warn("[error] MaxUploadSizeExceededException : {}", e.getMessage());
     ErrorCode errorCode = ErrorCode.ROUTINE_STEP_IMAGE_TOO_LARGE;
     return ResponseEntity
       .status(errorCode.getStatus())
@@ -121,7 +120,7 @@ public class GlobalExceptionHandler {
   // multipart 파싱 실패, 필수 파트(image) 누락은 클라이언트 입력 오류다.
   @ExceptionHandler({MultipartException.class, MissingServletRequestPartException.class})
   public ResponseEntity<ErrorResponse> handleMultipart(Exception e) {
-    log.warn("[MultipartException] 발생: {}", e.getMessage());
+    log.warn("[error] MultipartException : {}", e.getMessage());
     ErrorCode errorCode = ErrorCode.INVALID_INPUT_VALUE;
     return ResponseEntity
       .status(errorCode.getStatus())
@@ -130,7 +129,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   public ResponseEntity<ErrorResponse> handleException(Exception e) {
-    log.error("[UnhandledException] 발생", e);
+    log.error("[error] UnhandledException", e);
     ErrorCode errorCode = ErrorCode.INTERNAL_SERVER_ERROR;
     ServerErrorSurgeFilter.markErrorCode(errorCode);
     return ResponseEntity

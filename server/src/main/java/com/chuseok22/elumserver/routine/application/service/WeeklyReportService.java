@@ -1,5 +1,6 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.common.infrastructure.exception.CustomException;
 import com.chuseok22.elumserver.common.infrastructure.exception.ErrorCode;
 import com.chuseok22.elumserver.common.locale.CurrentLocale;
@@ -43,7 +44,7 @@ public class WeeklyReportService {
       entitlementService.requireAllowed(caller.memberId(), Entitlement.WEEKLY_REPORT);
     }
 
-    LocalDate today = LocalDate.now();
+    LocalDate today = FamilyTime.today(profile.getTimeZone());
     ReportWeek week = resolveWeek(requestedWeekStart, today);
     if (!hasWeeklyReportEntitlement) {
       requireFirstWeekPreview(profileId, week);

@@ -43,19 +43,19 @@ public abstract class IdTokenVerifier implements OAuthVerifier {
     List<String> audiences = allowedAudiences();
     if (audiences.isEmpty()) {
       // 설정 누락을 "검증 생략"으로 흘려보내지 않는다. 열린 문으로 두느니 로그인을 막는다.
-      log.error("{} 클라이언트 ID가 설정되지 않아 ID 토큰을 검증할 수 없습니다", provider());
+      log.error("[id token] {} client id not configured, cannot verify", provider());
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
 
     Claims claims = parseAndVerifySignature(idToken);
 
     if (!allowedIssuers().contains(claims.getIssuer())) {
-      log.warn("{} ID 토큰의 발급자가 일치하지 않습니다. iss={}", provider(), claims.getIssuer());
+      log.warn("[id token] {} issuer mismatch : iss={}", provider(), claims.getIssuer());
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
 
     if (audienceOf(claims).stream().noneMatch(audiences::contains)) {
-      log.warn("{} ID 토큰이 우리 앱을 위해 발급된 것이 아닙니다", provider());
+      log.warn("[id token] {} audience is not this app", provider());
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
 
@@ -78,7 +78,7 @@ public abstract class IdTokenVerifier implements OAuthVerifier {
         .parseSignedClaims(idToken)
         .getPayload();
     } catch (Exception e) {
-      log.warn("{} ID 토큰 검증에 실패했습니다", provider(), e);
+      log.warn("[id token] {} verification failed", provider(), e);
       throw new CustomException(ErrorCode.OAUTH_VERIFICATION_FAILED);
     }
   }

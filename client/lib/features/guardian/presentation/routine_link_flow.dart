@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../shared/models/routine.dart';
@@ -54,5 +55,11 @@ Future<void> turnOffRoutineLink(
     );
     return;
   }
-  if (context.mounted) showElumToast(context, l10n.talkLinkTurnOffDone);
+  if (context.mounted) {
+    showElumToast(
+      context,
+      l10n.talkLinkTurnOffDone,
+      state: ElumStateKind.success,
+    );
+  }
 }

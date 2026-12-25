@@ -131,6 +131,14 @@ class InMemoryStorage implements LocalStorage {
   @override
   Future<void> clearSelectedProfileId() async => _selectedProfileId = null;
 
+  String? _familyTimeZoneId;
+
+  @override
+  String? get familyTimeZoneId => _familyTimeZoneId;
+
+  @override
+  Future<void> setFamilyTimeZoneId(String v) async => _familyTimeZoneId = v;
+
   bool _childHapticOn;
 
   @override
@@ -514,6 +522,7 @@ class InMemoryStorage implements LocalStorage {
     _imageStyle = null;
     _completed = false;
     _selectedProfileId = null;
+    _familyTimeZoneId = null;
     _progress.clear();
     _cachedToday = null;
     _cachedTodayOwner = null;
@@ -541,6 +550,7 @@ class InMemoryStorage implements LocalStorage {
     _imageStyle = null;
     _completed = false;
     _selectedProfileId = null;
+    _familyTimeZoneId = null;
     _accessToken = null;
     _resumeElumiScreen = false;
     _progress.clear();

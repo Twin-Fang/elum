@@ -11,6 +11,7 @@ import com.chuseok22.elumserver.common.infrastructure.jwt.JwtProvider;
 import com.chuseok22.elumserver.common.infrastructure.jwt.LinkAccessValidator;
 import com.chuseok22.elumserver.common.infrastructure.jwt.TokenAccessValidator;
 import com.chuseok22.elumserver.member.application.controller.MemberController;
+import com.chuseok22.elumserver.member.application.service.FamilyTimeZoneService;
 import com.chuseok22.elumserver.member.application.service.MemberService;
 import com.chuseok22.elumserver.member.application.service.OnboardingService;
 import com.chuseok22.elumserver.systemconfig.application.service.SystemConfigService;
@@ -70,6 +71,8 @@ class SecurityConfigInternalPathTest {
     INTERNAL_PROBE_CALL_COUNT.set(0);
   }
 
+  @MockitoBean
+  private FamilyTimeZoneService familyTimeZoneService;
   @MockitoBean
   private MemberService memberService;
   @MockitoBean

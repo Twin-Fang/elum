@@ -61,7 +61,7 @@ public class RoutinePhrasesStartupGuard implements ApplicationRunner {
     Map<AppLocale, List<String>> incomplete = target.incompleteLocales(locales);
     int suggestionCount = target.suggestions(AppLocale.KO).size();
     if (numbering.isEmpty() && incomplete.isEmpty() && suggestionCount >= MIN_SUGGESTIONS) {
-      log.info("[RoutinePhrasesStartupGuard] 서버 문구 확인 완료: {}", locales);
+      log.info("[routine phrases] server phrases verified : {}", locales);
       return;
     }
 

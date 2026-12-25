@@ -8,6 +8,7 @@ import '../../../../core/widgets/elum_bottom_sheet.dart';
 import '../../../../core/widgets/elum_button.dart';
 import '../../../../core/widgets/elum_sheet_frame.dart';
 import '../../../../core/widgets/elum_secondary_button.dart';
+import '../../../../core/widgets/elum_state_icon.dart';
 import '../../../../core/widgets/elum_toast.dart';
 import '../../../../core/widgets/pro_upsell_button.dart';
 import '../../../../core/widgets/settings_group.dart';
@@ -122,7 +123,11 @@ class _RoutineScheduleSheetState extends ConsumerState<RoutineScheduleSheet> {
       await _showFailure(failure);
       return;
     }
-    showElumToast(context, context.l10n.routineScheduleSavedToast);
+    showElumToast(
+      context,
+      context.l10n.routineScheduleSavedToast,
+      state: ElumStateKind.success,
+    );
     Navigator.of(context).pop();
   }
 
@@ -138,7 +143,11 @@ class _RoutineScheduleSheetState extends ConsumerState<RoutineScheduleSheet> {
       await _showFailure(failure);
       return;
     }
-    showElumToast(context, context.l10n.routineScheduleTurnedOffToast);
+    showElumToast(
+      context,
+      context.l10n.routineScheduleTurnedOffToast,
+      state: ElumStateKind.success,
+    );
     Navigator.of(context).pop();
   }
 

@@ -165,7 +165,9 @@ class MyInfoNicknameCard extends StatelessWidget {
       context,
       currentNickname: nickname,
     );
-    if (isSaved) showElumToastOn(messenger, changedMessage);
+    if (isSaved) {
+      showElumToastOn(messenger, changedMessage, state: ElumStateKind.success);
+    }
   }
 
   /// 가입 방법 배지 (가입 방법을 모르면 이름표 3D 그림)

@@ -71,7 +71,7 @@ public class AdRewardGrantService {
     AdRewardSession session = sessionRepository.findByNonceForUpdate(callback.customData()).orElse(null);
     if (session == null) {
       // 서명은 맞지만 우리가 만든 세션이 아니다. 조용히 200 으로 답해 Google 이 다시 보내지 않게 한다.
-      log.warn("광고 보상 콜백의 세션을 찾지 못했다: nonce={}…", preview(callback.customData()));
+      log.warn("[ad reward] session not found for callback : nonce={}…", preview(callback.customData()));
       return AdRewardResult.ignored();
     }
     LocalDateTime now = LocalDateTime.now(clock);
@@ -82,12 +82,12 @@ public class AdRewardGrantService {
       return alreadyGranted(session, callback);
     }
     if (session.getStatus() != AdRewardStatus.PENDING) {
-      log.warn("끝난 세션에 콜백이 왔다: sessionId={}, status={}", session.getId(), session.getStatus());
+      log.warn("[ad reward] callback for a finished session : sessionId={}, status={}", session.getId(), session.getStatus());
       return AdRewardResult.rejected(AdRewardRejectReason.NOT_PENDING);
     }
     if (sessionRepository.existsByTransactionId(callback.transactionId())) {
       // 같은 시청(transaction_id)을 다른 세션으로 다시 쓰려는 시도다. 지급하지 않고, 이 세션은 PENDING 으로 둔다.
-      log.warn("이미 쓰인 transaction_id 다: sessionId={}", session.getId());
+      log.warn("[ad reward] transaction_id already used : sessionId={}", session.getId());
       return AdRewardResult.duplicate();
     }
     if (session.isExpiredAt(now)) {
@@ -102,7 +102,7 @@ public class AdRewardGrantService {
       session.setStatus(AdRewardStatus.REJECTED);
       session.setRejectReason(rejection);
       sessionRepository.save(session);
-      log.info("광고 보상을 주지 않았다: sessionId={}, reason={}", session.getId(), rejection);
+      log.info("[ad reward] not granted : sessionId={}, reason={}", session.getId(), rejection);
       return AdRewardResult.rejected(rejection);
     }
 
@@ -136,7 +136,7 @@ public class AdRewardGrantService {
     session.setTransactionId(callback.transactionId());
     session.setGrantId(saved.getId());
     sessionRepository.save(session);
-    log.info("광고 보상 지급: memberId={}, sessionId={}, credits={}", session.getMemberId(), session.getId(), credits);
+    log.info("[ad reward] granted : memberId={}, sessionId={}, credits={}", session.getMemberId(), session.getId(), credits);
     return AdRewardResult.granted();
   }
 
@@ -146,7 +146,7 @@ public class AdRewardGrantService {
       return AdRewardResult.duplicate();
     }
     // 이미 지급된 세션에 새 시청이 왔다. 더 주지 않고 세션도 바꾸지 않는다. 앱은 지급 뒤 새 세션을 받아야 한다.
-    log.warn("이미 지급된 세션에 새 시청이 왔다: sessionId={}", session.getId());
+    log.warn("[ad reward] new view on an already granted session : sessionId={}", session.getId());
     return AdRewardResult.rejected(AdRewardRejectReason.NOT_PENDING);
   }
 

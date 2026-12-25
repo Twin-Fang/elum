@@ -118,15 +118,15 @@ public class CreditReservationService {
     } catch (CustomException e) {
       throw e;
     } catch (RuntimeException e) {
-      log.error("크레딧 예약 실패(장부 오류) — 막는다: memberId={}, kind={}, requestKey={}", memberId, kind, requestKey, e);
+      log.error("[credit reservation] failed (ledger error), blocking : memberId={}, kind={}, requestKey={}", memberId, kind, requestKey, e);
       throw new CustomException(ErrorCode.AI_CREDIT_UNAVAILABLE);
     }
     if (result == null) {
-      log.error("크레딧 예약 결과가 비었다: memberId={}, kind={}", memberId, kind);
+      log.error("[credit reservation] result empty : memberId={}, kind={}", memberId, kind);
       throw new CustomException(ErrorCode.AI_CREDIT_UNAVAILABLE);
     }
     if (result.rejection() != null) {
-      log.info("크레딧 예약 거절: memberId={}, kind={}, reason={}, allowOverage={}",
+      log.info("[credit reservation] rejected : memberId={}, kind={}, reason={}, allowOverage={}",
         memberId, kind, result.rejection(), allowOverage);
       throw new CustomException(result.rejection());
     }
@@ -244,7 +244,7 @@ public class CreditReservationService {
         .filter(job -> job.getStatus() == CreditJobStatus.SETTLED)
         .map(AiCreditJob::getRoutineId);
     } catch (RuntimeException e) {
-      log.warn("멱등 키 선조회 실패 — 예약 단계에서 다시 본다: memberId={}, requestKey={}", memberId, requestKey, e);
+      log.warn("[credit reservation] idempotency key pre-check failed, rechecked at reservation : memberId={}, requestKey={}", memberId, requestKey, e);
       return Optional.empty();
     }
   }
@@ -260,7 +260,7 @@ public class CreditReservationService {
     try {
       alwaysNew.executeWithoutResult(status -> reservationReturns.releaseLocked(jobId, reason));
     } catch (RuntimeException e) {
-      log.error("크레딧 예약 반환 실패 — TTL 만료가 복구한다: jobId={}, reason={}", jobId, reason, e);
+      log.error("[credit reservation] return failed, TTL expiry will recover : jobId={}, reason={}", jobId, reason, e);
     }
   }
 
@@ -302,7 +302,7 @@ public class CreditReservationService {
   }
 
   private static CustomException unknownJob(String jobId) {
-    log.error("정산할 크레딧 작업이 없다: jobId={}", jobId);
+    log.error("[credit reservation] no job to settle : jobId={}", jobId);
     return new CustomException(ErrorCode.AI_CREDIT_UNAVAILABLE);
   }
 

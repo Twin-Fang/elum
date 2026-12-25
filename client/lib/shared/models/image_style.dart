@@ -4,7 +4,7 @@ import '../../core/l10n/current_l10n.dart';
 /// **글(카드 문장)은 어느 방식이든 계속 만든다.**
 enum ImageStyle {
   // 순서 = 화면 배치 (Free 먼저). apiValue 는 서버 `ImageStyle` enum name 과 같아야 함
-  // (어긋나면 PATCH /api/member/image-style 역직렬화 실패, CrossStackContractTest 가 대조)
+  // (어긋나면 PATCH /api/member/image-style 역직렬화 실패, 함께 바꿈)
 
   /// 이모지 그림: AI 그림 없이 서버가 고른 Twemoji 가 그림 자리를 채움
   emoji('EMOJI'),

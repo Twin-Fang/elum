@@ -73,7 +73,11 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
           if (detailAction == null) await _reopenGroup(entry.group.id);
         }
       case GroupSheetAction.ungroupedEmpty:
-        showElumToast(context, context.l10n.routineGroupUngroupedEmpty);
+        showElumToast(
+          context,
+          context.l10n.routineGroupUngroupedEmpty,
+          state: ElumStateKind.success,
+        );
     }
   }
 
@@ -234,7 +238,11 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
     final sendAttempt = await runBusy(() => _groups.sendToday(entry.group));
     if (sendAttempt == null || !mounted) return;
     if (sendAttempt.isOk) {
-      showElumToast(context, l10n.routineGroupSent(entry.group.name));
+      showElumToast(
+        context,
+        l10n.routineGroupSent(entry.group.name),
+        state: ElumStateKind.success,
+      );
       return;
     }
     // 다른 기기에서 먼저 다 보냈다 — 실패 팝업이 아니라 안내로 충분하다
@@ -311,7 +319,7 @@ mixin LibraryGroupActions<T extends ConsumerStatefulWidget>
     final outcome = await runBusy(() async => (failure: await task()));
     if (outcome == null || !mounted) return false;
     if (outcome.failure == null) {
-      showElumToast(context, success);
+      showElumToast(context, success, state: ElumStateKind.success);
       return true;
     }
     await showFailure(

@@ -27,7 +27,7 @@ public class AdminAccountInitializer implements ApplicationRunner {
 
     adminProperties.accounts().forEach(account -> {
       if (adminRepository.existsByUsername(account.username())) {
-        log.info("[AdminAccountInitializer] 이미 존재하는 관리자 계정 스킵: {}", account.username());
+        log.info("[admin account init] existing admin account skipped : {}", account.username());
         return;
       }
 
@@ -35,7 +35,7 @@ public class AdminAccountInitializer implements ApplicationRunner {
       admin.setUsername(account.username());
       admin.setPassword(passwordEncoder.encode(account.password()));
       adminRepository.save(admin);
-      log.info("[AdminAccountInitializer] 관리자 계정 생성 완료: {}", account.username());
+      log.info("[admin account init] admin account created : {}", account.username());
     });
   }
 }

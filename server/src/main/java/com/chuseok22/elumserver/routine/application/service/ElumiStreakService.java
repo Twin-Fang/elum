@@ -1,5 +1,7 @@
 package com.chuseok22.elumserver.routine.application.service;
 
+import com.chuseok22.elumserver.member.infrastructure.entity.Profile;
+import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.notification.core.NotificationTime;
 import com.chuseok22.elumserver.routine.core.ElumiStreak;
 import com.chuseok22.elumserver.routine.core.ElumiStreakCalculator;
@@ -50,14 +52,16 @@ public class ElumiStreakService {
   }
 
   /// 이룸이 한 명의 지금 기록 (이룸이가 없으면 기록 없음)
-  public ElumiStreak streakOf(String profileId) {
-    if (profileId == null) {
+  public ElumiStreak streakOf(Profile profile) {
+    if (profile == null) {
       return ElumiStreak.NONE;
     }
-    LocalDate today = LocalDate.now(clock);
-    List<LocalDate> completionDates = routineRepository.findCompletedAtsByProfileSince(profileId,
-        RoutineStatus.COMPLETED, lookbackStartOf(today)).stream()
-      .map(LocalDateTime::toLocalDate)
+    // 마친 날은 가족이 있는 곳의 날짜로 셈 (completedAt 은 서버 시각)
+    String timeZone = profile.getTimeZone();
+    LocalDate today = FamilyTime.today(timeZone, clock);
+    List<LocalDate> completionDates = routineRepository.findCompletedAtsByProfileSince(profile.getId(),
+        RoutineStatus.COMPLETED, lookbackStartOf(today).minusDays(1)).stream()
+      .map(completedAt -> FamilyTime.dateOf(completedAt, timeZone))
       .toList();
     return ElumiStreakCalculator.calculate(completionDates, today);
   }

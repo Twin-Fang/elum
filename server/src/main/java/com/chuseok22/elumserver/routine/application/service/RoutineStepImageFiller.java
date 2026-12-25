@@ -85,7 +85,7 @@ public class RoutineStepImageFiller {
           });
         } catch (RuntimeException e) {
           // 실행기가 거절하면(종료 중) 그림은 없다. 예약만 돌려준다.
-          log.warn("추가 카드 그림 작업을 시작하지 못했다: routineId={}, stepId={}", routineId, stepId, e);
+          log.warn("[routine step image] job for added card did not start : routineId={}, stepId={}", routineId, stepId, e);
           releaseCredit(creditJobId, "그림 작업 시작 실패");
         }
       }
@@ -117,18 +117,18 @@ public class RoutineStepImageFiller {
       // 그새 카드(또는 일과·이룸이)가 지워졌으면 그림을 만들지 않는다 — 한 장 한 장이 돈이다 (다중 보호자 E18).
       // 비용 관문보다 먼저 본다. 없는 카드 때문에 회원의 그림 횟수가 깎이면 안 된다.
       if (!routineStepRepository.existsById(stepId)) {
-        log.warn("그림을 채울 카드가 없어 그만둔다: routineId={}, stepId={}", routineId, stepId);
+        log.warn("[routine step image] no card to fill, stopping : routineId={}, stepId={}", routineId, stepId);
         releaseReason = "카드가 지워짐";
         return;
       }
       if (aiDailyBudgetGuard.isReached()) {
-        log.warn("AI 하루 비용 상한 — 추가 카드 그림을 건너뛰고 기본 그림으로 둔다: routineId={}, stepId={}",
+        log.warn("[routine step image] daily AI cost cap, keeping default image : routineId={}, stepId={}",
           routineId, stepId);
         releaseReason = "하루 비용 상한";
         return;
       }
       if (!routineStepImageThrottle.tryAcquire(memberId)) {
-        log.warn("추가 카드 그림이 너무 잦다 — 이번 그림은 건너뛴다: memberId={}, routineId={}, stepId={}",
+        log.warn("[routine step image] too frequent, skipping this image : memberId={}, routineId={}, stepId={}",
           memberId, routineId, stepId);
         releaseReason = "추가 그림 횟수 제한";
         return;
@@ -137,7 +137,7 @@ public class RoutineStepImageFiller {
       GeneratedImage image = cardImageGenerator.generate(
         new CardImageGenerator.CardImageRequest(description, null, characterType, seedKey, imageStyle));
       if (image == null) {
-        log.warn("추가 카드 이미지가 비어 돌아왔다: routineId={}, stepId={}", routineId, stepId);
+        log.warn("[routine step image] empty image returned : routineId={}, stepId={}", routineId, stepId);
         releaseReason = "그림 생성 결과 없음";
         return;
       }
@@ -151,13 +151,13 @@ public class RoutineStepImageFiller {
         // deleteBatch(stepId) 를 쓰지 않는다 — 그 폴더에는 보호자가 올린 사진도 있어 함께 지워진다.
         // 정산은 하지 않고 반환한다: 카드에 붙지 않은 그림은 청구하지 않는다. (카드 삭제와 사진 교체를
         // 구분하지 않고 같은 규칙으로 다룬다 — 두 경우 모두 보호자는 AI 그림을 받지 못했다.)
-        log.warn("그림을 만드는 사이 카드가 지워졌거나 사진으로 바뀌어 AI 그림을 버린다: routineId={}, stepId={}",
+        log.warn("[routine step image] card deleted or changed to photo meanwhile, discarding AI image : routineId={}, stepId={}",
           routineId, stepId);
         routineImageStorage.delete(imagePath);
         releaseReason = "그림을 만드는 사이 카드가 지워졌거나 사진으로 바뀜";
         return;
       }
-      log.info("추가 카드 이미지 완료: routineId={}, stepId={}", routineId, stepId);
+      log.info("[routine step image] done : routineId={}, stepId={}", routineId, stepId);
       // 카드에 실제로 붙었으니 청구한다. 정산은 자기 트랜잭션에서 한다(이 스레드엔 트랜잭션이 없다).
       if (creditJobId != null) {
         creditReservationService.settle(creditJobId, 0, 1, routineId, stepId);
@@ -169,7 +169,7 @@ public class RoutineStepImageFiller {
         log.warn("[card image] skipped : image provider unavailable (api key not configured), {}, routineId={}, stepId={}",
           ((CustomException) e).getDetail(), routineId, stepId);
       } else {
-        log.warn("추가 카드 이미지 실패 — 기본 그림으로 둔다: routineId={}, stepId={}",
+        log.warn("[routine step image] failed, keeping default image : routineId={}, stepId={}",
           routineId, stepId, e);
       }
       // 그림을 붙인 뒤 정산만 실패했을 수도 있다 — 그래도 반환한다. 그림 1장이 무료가 될 뿐 빚은 남기지 않는다.

@@ -113,7 +113,7 @@ public class GoogleSubscriptionWithdrawalCanceler {
 
   /**
    * 해지 대상: Google 구독 + 회원에 묶임 + 자동 갱신 꺼짐 확인 안 됨(모름 포함) + 회수 안 됨 + 끝난 상태 아님
-   * 갱신 여부 조건 <-> 앱 탈퇴 안내 hasRenewingStoreSubscriptionProvider (CrossStackContractTest 대조, #1191)
+   * 갱신 여부 조건 <-> 앱 탈퇴 안내 hasRenewingStoreSubscriptionProvider (함께 바꿈, #1191)
    */
   public static boolean isRenewingGoogleSubscription(StorePurchase purchase) {
     return purchase.getStore() == SubscriptionSource.GOOGLE_IAP

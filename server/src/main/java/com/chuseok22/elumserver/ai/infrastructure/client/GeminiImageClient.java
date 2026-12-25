@@ -117,7 +117,7 @@ public class GeminiImageClient implements ImageGenerationClient {
     long startedAt = System.currentTimeMillis();
     // API 키는 로그에 남기지 않는다 — 원문을 찍으면 운영 로그와 관리자 로그 화면에 드러난다.
     log.info(
-      "Gemini 이미지 생성 호출 시작: model={}, characterType={}, promptLength={}",
+      "[gemini image] call start : model={}, characterType={}, promptLength={}",
       model, characterType, LogTextLength.of(promptText)
     );
     try {
@@ -128,7 +128,7 @@ public class GeminiImageClient implements ImageGenerationClient {
         .retrieve()
         .body(GeminiGenerateContentResponse.class);
       log.info(
-        "Gemini 이미지 생성 호출 완료: model={}, elapsedMs={}, response={}",
+        "[gemini image] call done : model={}, elapsedMs={}, response={}",
         model, System.currentTimeMillis() - startedAt, describeResponse(response)
       );
       // extractImage까지 성공해야 진짜 성공이다 — 응답에 이미지가 없으면 catch로 떨어져
@@ -142,7 +142,7 @@ public class GeminiImageClient implements ImageGenerationClient {
     } catch (Exception e) {
       long elapsedMs = System.currentTimeMillis() - startedAt;
       log.warn(
-        "Gemini 이미지 생성 호출 실패: model={}, elapsedMs={}, characterType={}, promptLength={}",
+        "[gemini image] call failed : model={}, elapsedMs={}, characterType={}, promptLength={}",
         model, elapsedMs, characterType, LogTextLength.of(promptText), e
       );
       aiCallLogService.recordFailure(AiCallType.GEMINI_IMAGE, model, elapsedMs, e.getMessage());

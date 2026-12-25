@@ -53,8 +53,7 @@
             </intent-filter>
             <!-- 초대 링크 (#365). 안내 페이지의 `앱에서 열기` 가 elum://invite?code=… 를 부르면 앱이 열린다.
                  host 를 invite·link(이룸이 휴대폰 연결 암호)로 좁혀 다른 elum:// 주소(소셜 로그인 콜백 등)를 가로채지 않는다.
-                 https 웹 링크를 앱이 바로 받는 App Links 는 도메인 검증 파일(assetlinks.json)을
-                 twin-fang.github.io 루트에 둘 수 있을 때 더한다 — 지금은 선언하지 않는다. -->
+                 https 웹 링크를 바로 받는 App Links 는 아래 별도 필터 -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
@@ -73,6 +72,15 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="https" android:host="api.elum.suhsaechan.kr" android:pathPrefix="/s/"/>
+            </intent-filter>
+            <!-- 초대·연결 링크 App Links: https://elum.suhsaechan.kr/{invite|link}/#code=… (#1325)
+                 소개 사이트 site/static/.well-known/assetlinks.json 으로 검증, 실패하면 안내 페이지가 열림 -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="elum.suhsaechan.kr" android:pathPrefix="/invite"/>
+                <data android:scheme="https" android:host="elum.suhsaechan.kr" android:pathPrefix="/link"/>
             </intent-filter>
         </activity>
         <!-- 홈 위젯 5종 (#1465): 오늘 루미 · 지금 할 카드 · 별과 연속 · 오늘 일과 목록 · 빠른 만들기. 권한·서비스 없이 요약 JSON 만 읽음 (kr.twinfang.elum.widget) -->

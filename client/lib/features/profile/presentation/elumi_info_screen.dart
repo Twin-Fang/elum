@@ -13,6 +13,7 @@ import '../../../core/widgets/character_badge.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/widgets/elum_state_body.dart';
+import '../../../core/widgets/elum_state_icon.dart';
 import '../../../core/widgets/elum_toast.dart';
 import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_tile.dart';
@@ -108,6 +109,7 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
       showElumToastOn(
         ScaffoldMessenger.maybeOf(context),
         successMessage ?? context.l10n.elumiInfoSaved,
+        state: ElumStateKind.success,
       );
       return;
     }
@@ -130,7 +132,11 @@ class _ElumiInfoScreenState extends ConsumerState<ElumiInfoScreen>
       return true;
     }, key: _ElumiInfoField.switchProfile);
     if (switched == null || !mounted) return;
-    showElumToastOn(ScaffoldMessenger.maybeOf(context), context.l10n.profileSwitchChanged);
+    showElumToastOn(
+      ScaffoldMessenger.maybeOf(context),
+      context.l10n.profileSwitchChanged,
+      state: ElumStateKind.success,
+    );
   }
 
   /// 모르는 캐릭터 값이면 첫 캐릭터 (화면이 죽지 않게)

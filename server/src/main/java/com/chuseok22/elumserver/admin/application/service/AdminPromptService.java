@@ -205,7 +205,7 @@ public class AdminPromptService {
       // 제공자 사용 불가 등 업무 예외는 코드를 그대로 전달
       throw e;
     } catch (Exception e) {
-      log.warn("[관리자 테스트] 텍스트 생성 실패: systemPromptLength={}, sampleInputLength={}",
+      log.warn("[admin prompt test] text generation failed : systemPromptLength={}, sampleInputLength={}",
         LogTextLength.of(systemPrompt), LogTextLength.of(sampleInput), e);
       throw new CustomException(ErrorCode.PROMPT_TEST_GEMINI_TEXT_FAILED);
     }
@@ -219,7 +219,7 @@ public class AdminPromptService {
       // 제공자 사용 불가 등 업무 예외는 코드를 그대로 전달
       throw e;
     } catch (Exception e) {
-      log.warn("[관리자 테스트] 질문 생성 실패: systemPromptLength={}, sampleInputLength={}",
+      log.warn("[admin prompt test] question generation failed : systemPromptLength={}, sampleInputLength={}",
         LogTextLength.of(systemPrompt), LogTextLength.of(sampleInput), e);
       throw new CustomException(ErrorCode.PROMPT_TEST_GEMINI_TEXT_FAILED);
     }
@@ -232,7 +232,7 @@ public class AdminPromptService {
       // 제공자 사용 불가 등 업무 예외는 코드를 그대로 전달
       throw e;
     } catch (Exception e) {
-      log.warn("[관리자 테스트] FLUX 이미지 생성 실패: prefixLength={}, sampleInputLength={}",
+      log.warn("[admin prompt test] FLUX image generation failed : prefixLength={}, sampleInputLength={}",
         LogTextLength.of(prefix), LogTextLength.of(sampleScene), e);
       throw new CustomException(ErrorCode.PROMPT_TEST_GEMINI_IMAGE_FAILED);
     }
@@ -257,7 +257,7 @@ public class AdminPromptService {
     } catch (CustomException e) {
       throw e;
     } catch (Exception e) {
-      log.warn("[관리자 테스트] Cloudflare 인물 그림 실패: appearanceLength={}, sampleInputLength={}",
+      log.warn("[admin prompt test] Cloudflare person image failed : appearanceLength={}, sampleInputLength={}",
         LogTextLength.of(appearance), LogTextLength.of(sampleScene), e);
       throw new CustomException(ErrorCode.PROMPT_TEST_GEMINI_IMAGE_FAILED);
     }
@@ -270,7 +270,7 @@ public class AdminPromptService {
       // 제공자 사용 불가 등 업무 예외는 코드를 그대로 전달
       throw e;
     } catch (Exception e) {
-      log.warn("[관리자 테스트] 그림 문장 번역 실패: sampleInputLength={}", LogTextLength.of(sampleInput), e);
+      log.warn("[admin prompt test] scene translation failed : sampleInputLength={}", LogTextLength.of(sampleInput), e);
       throw new CustomException(ErrorCode.PROMPT_TEST_GEMINI_TEXT_FAILED);
     }
   }
@@ -308,7 +308,7 @@ public class AdminPromptService {
       // 제공자 사용 불가 등 업무 예외는 코드를 그대로 전달
       throw e;
     } catch (Exception e) {
-      log.warn("[관리자 테스트] 이미지 생성 실패: prefixLength={}, sampleInputLength={}",
+      log.warn("[admin prompt test] image generation failed : prefixLength={}, sampleInputLength={}",
         LogTextLength.of(prefix), LogTextLength.of(sampleInput), e);
       throw new CustomException(ErrorCode.PROMPT_TEST_GEMINI_IMAGE_FAILED);
     }

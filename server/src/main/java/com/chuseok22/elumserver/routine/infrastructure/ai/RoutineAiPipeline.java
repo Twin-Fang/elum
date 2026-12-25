@@ -155,7 +155,7 @@ public class RoutineAiPipeline {
           (first, second) -> first // 같은 supportGoal이 중복되면 먼저 나온 것만 채택한다.
         ));
     } catch (Exception e) {
-      log.warn("AI 추가 질문 생성 실패, 목표별 고정 매핑으로 대체: responseLength={}", LogTextLength.of(json), e);
+      log.warn("[ai pipeline] follow-up question generation failed, using fixed mapping : responseLength={}", LogTextLength.of(json), e);
       return Map.of();
     }
   }
@@ -210,28 +210,28 @@ public class RoutineAiPipeline {
       // title은 Routine.title이 NOT NULL이라, 스키마 위반으로 누락되면 DB 제약 위반(500)이
       // 아니라 여기서 먼저 502로 처리한다.
       if (draft.title() == null || draft.title().isBlank()) {
-        log.warn("AI가 title 없이 응답함: responseLength={}", LogTextLength.of(json));
+        log.warn("[ai pipeline] response without title : responseLength={}", LogTextLength.of(json));
         throw new CustomException(ErrorCode.ROUTINE_AI_GENERATION_FAILED);
       }
       // 빈 배열: 입력에 이룸이가 할 행동이 없다는 AI 판단 (지어내지 않음). 실패가 아니라 안내
       if (draft.steps() != null && draft.steps().isEmpty()) {
-        log.info("AI가 카드 0장으로 응답함: responseLength={}", LogTextLength.of(json));
+        log.info("[ai pipeline] response with zero cards : responseLength={}", LogTextLength.of(json));
         throw new CustomException(ErrorCode.ROUTINE_INPUT_NOT_ACTIONABLE);
       }
       if (draft.steps() == null || draft.steps().size() > RoutineStepLimits.MAX_STEP_COUNT) {
-        log.warn("AI가 반환한 단계 수가 허용 범위를 벗어남: count={}, responseLength={}",
+        log.warn("[ai pipeline] step count out of range : count={}, responseLength={}",
           draft.steps() == null ? 0 : draft.steps().size(), LogTextLength.of(json));
         throw new CustomException(ErrorCode.ROUTINE_STEP_LIMIT_EXCEEDED);
       }
       if (draft.steps().stream().anyMatch(step -> step.title() == null || step.title().isBlank())) {
-        log.warn("AI가 일부 단계에 title 없이 응답함: responseLength={}", LogTextLength.of(json));
+        log.warn("[ai pipeline] some steps without title : responseLength={}", LogTextLength.of(json));
         throw new CustomException(ErrorCode.ROUTINE_AI_GENERATION_FAILED);
       }
       return normalizeOrder(draft, pictogramCatalog);
     } catch (CustomException e) {
       throw e;
     } catch (Exception e) {
-      log.warn("Gemini 텍스트 생성/응답 파싱 실패: responseLength={}", LogTextLength.of(json), e);
+      log.warn("[ai pipeline] Gemini text generation or parse failed : responseLength={}", LogTextLength.of(json), e);
       throw new CustomException(ErrorCode.ROUTINE_AI_GENERATION_FAILED);
     }
   }
@@ -256,7 +256,7 @@ public class RoutineAiPipeline {
     }
     // 폴백 비율이 높으면 스키마 설명·카탈로그를 손봐야 한다는 신호다.
     if (fallbackCount > 0) {
-      log.info("픽토그램 폴백 적용: fallback={}/{}", fallbackCount, draft.steps().size());
+      log.info("[ai pipeline] pictogram fallback applied : fallback={}/{}", fallbackCount, draft.steps().size());
     }
     return new RoutineStepDraft(draft.title(), normalized);
   }
@@ -296,7 +296,7 @@ public class RoutineAiPipeline {
       int failedImageCount = (int) stepResults.stream().filter(StepResult::isAiImageFailed).count();
       return new RoutineGenerationResult(draft.title(), steps, batchId, failedImageCount);
     } catch (CompletionException e) {
-      log.warn("단계별 이미지 생성 실패", e);
+      log.warn("[ai pipeline] per-step image generation failed", e);
       throw new CustomException(ErrorCode.ROUTINE_AI_GENERATION_FAILED);
     } finally {
       executor.shutdown();
@@ -371,15 +371,15 @@ public class RoutineAiPipeline {
       }
       // 안전 거절은 CardImageGenerator 가 장면을 바꿔 이미 한 번 더 시도했다 — 같은 요청 반복은 낭비라 기본 그림으로
       if (ImageSafetyRejection.isRejection(first)) {
-        log.warn("이미지 안전 거절, 기본 그림으로 진행: descriptionLength={}", LogTextLength.of(description));
+        log.warn("[ai pipeline] image safety refusal, continuing with default image : descriptionLength={}", LogTextLength.of(description));
         return null;
       }
-      log.warn("이미지 생성 1차 실패, 1회 재시도: descriptionLength={}", LogTextLength.of(description), first);
+      log.warn("[ai pipeline] image generation failed once, retrying : descriptionLength={}", LogTextLength.of(description), first);
       try {
         return cardImageGenerator.generate(request);
       } catch (Exception retry) {
         // 재시도까지 실패 — 이 단계만 이미지 없이 진행한다. 일과 전체를 포기하지 않는다.
-        log.warn("이미지 생성 재시도까지 실패, 이미지 없이 진행: descriptionLength={}", LogTextLength.of(description), retry);
+        log.warn("[ai pipeline] image generation failed after retry, continuing without image : descriptionLength={}", LogTextLength.of(description), retry);
         return null;
       }
     }

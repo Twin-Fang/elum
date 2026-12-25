@@ -162,7 +162,7 @@ public class OAuthLoginService {
       .filter(existing -> !identity.getMemberId().equals(existing.getMemberId()))
       .isPresent();
     if (takenByOther) {
-      log.info("되살린 계정의 이메일이 다른 계정에서 쓰이고 있어 비워 둡니다. memberId={}", identity.getMemberId());
+      log.info("[oauth login] revived account email used by another account, cleared : memberId={}", identity.getMemberId());
       return;
     }
     identity.setEmail(oAuthUser.email());
@@ -175,7 +175,7 @@ public class OAuthLoginService {
     if (oAuthUser.hasTrustedEmail()) {
       authIdentityRepository.findFirstByEmailAndEmailVerifiedTrue(oAuthUser.email())
         .ifPresent(existing -> {
-          log.info("이미 가입된 이메일로 신규 소셜 로그인이 시도되었습니다. provider={}", provider);
+          log.info("[oauth login] new social login with an already registered email : provider={}", provider);
           throw new CustomException(ErrorCode.OAUTH_EMAIL_CONFLICT);
         });
     }
@@ -221,7 +221,7 @@ public class OAuthLoginService {
       try {
         creditAccountService.linkIdentity(memberId, CreditAccountService.identityKey(provider.name(), providerUserId));
       } catch (RuntimeException e) {
-        log.error("크레딧 계정 신원 연결 실패 — 로그인은 계속한다: memberId={}, provider={}", memberId, provider, e);
+        log.error("[oauth login] credit identity link failed, login continues : memberId={}, provider={}", memberId, provider, e);
       }
     };
     if (TransactionSynchronizationManager.isSynchronizationActive()) {
