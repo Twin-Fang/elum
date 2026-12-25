@@ -23,6 +23,9 @@ public interface TalkPostRepository extends JpaRepository<TalkPost, String> {
   boolean existsBySourceRoutineIdAndStatusAndVisibility(String sourceRoutineId, TalkPostStatus status,
     TalkPostVisibility visibility);
 
+  // 같은 원본에 이 상태의 글이 있는가 (공개 범위 무관)
+  boolean existsBySourceRoutineIdAndStatus(String sourceRoutineId, TalkPostStatus status);
+
   // 같은 원본의 켜진 글 (링크 다시 보내기용)
   Optional<TalkPost> findFirstBySourceRoutineIdAndStatusAndVisibility(String sourceRoutineId, TalkPostStatus status,
     TalkPostVisibility visibility);
