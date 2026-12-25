@@ -115,7 +115,8 @@ class _CardExportScreenState extends ConsumerState<CardExportScreen> {
                   routine: widget.routine,
                   pictures: pictures,
                 ),
-          onUpsellTap: access.shouldPromoteBenefit(PlanBenefit.cardExportAllLayouts)
+          // Pro 미리 보기 중에는 아래 띠가 권유 (한 화면에 권유 하나)
+          onUpsellTap: _proPreview == null && access.shouldPromoteBenefit(PlanBenefit.cardExportAllLayouts)
               ? () => openPlanPaywall(context, ref, highlight: PlanBenefit.cardExportAllLayouts)
               : null,
         ),

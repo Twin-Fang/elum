@@ -31,8 +31,8 @@ class PlanPaywallScaffold extends ConsumerStatefulWidget {
 }
 
 class _PlanPaywallScaffoldState extends ConsumerState<PlanPaywallScaffold> {
-  /// 위쪽 띠 높이: ✕ 아래 끝(12 + 32) + 흐려지는 구간 16
-  static const _topFadeHeight = 60.0;
+  /// 띠에서 ✕ 아래로 흐려지는 구간
+  static const _topFadeLength = 16.0;
 
   /// 내용이 맨 위에서 내려갔는가 (맨 위면 머리 그림 배경을 가리지 않게 띠를 숨김)
   bool _isScrolled = false;
@@ -48,6 +48,9 @@ class _PlanPaywallScaffoldState extends ConsumerState<PlanPaywallScaffold> {
     final isBusy = ref.watch(planPurchaseStateProvider.select((state) => state.isBusy));
     final footer = widget.footer;
     final background = context.colors.background;
+    // 위쪽 띠: ✕ 아래 끝까지는 불투명 (글자가 ✕ 에 잘려 보이지 않게) + 흐려지는 구간
+    final opaqueHeight = PlanPaywallScaffold._closeInset.h + ElumCircleIconButton.diameter.w;
+    final fadeHeight = opaqueHeight + _topFadeLength.h;
     return PopScope(
       canPop: !isBusy,
       child: Column(
@@ -71,13 +74,13 @@ class _PlanPaywallScaffoldState extends ConsumerState<PlanPaywallScaffold> {
                       opacity: _isScrolled ? 1 : 0,
                       duration: AppMotion.fast,
                       child: Container(
-                        height: _topFadeHeight.h,
+                        height: fadeHeight,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [background, background, background.withValues(alpha: 0)],
-                            stops: const [0, 0.7, 1],
+                            stops: [0, opaqueHeight / fadeHeight, 1],
                           ),
                         ),
                       ),
