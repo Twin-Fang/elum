@@ -16,6 +16,7 @@ import '../core/network/dio_client.dart';
 import '../core/network/failure_interceptor.dart';
 import '../core/network/profile_header_interceptor.dart';
 import '../core/network/session_expiry.dart';
+import '../core/push/push_unregister_hook.dart';
 import '../core/storage/card_image_disk_cache.dart';
 import '../core/storage/local_storage.dart';
 import '../core/storage/token_store.dart';
@@ -83,6 +84,8 @@ final dioProvider = Provider<Dio>((ref) {
         // 세션이 끝났으면 기기에 남은 카드 그림(보호자 사진 포함)도 치운다.
         // 다른 계정이 이어 로그인해도 이전 계정의 그림이 남지 않게 한다. clear 는 throw 하지 않는다.
         unawaited(ref.read(cardImageDiskCacheProvider).clear());
+        // 로그인 화면으로 나간 휴대폰에 이전 계정 푸시가 오지 않게 기기 토큰 삭제 (세션이 없어 서버 호출은 안 함)
+        unawaited(ref.read(pushUnregisterProvider)());
         ref.read(sessionExpiryProvider.notifier).markExpired();
       },
     ),
