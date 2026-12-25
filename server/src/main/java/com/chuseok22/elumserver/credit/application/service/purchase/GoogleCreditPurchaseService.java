@@ -68,7 +68,8 @@ public class GoogleCreditPurchaseService {
       requirePaidAndAllowed(purchase, product);
 
       CreditPurchaseResponse purchaseResponse = grantService.grantOnce(
-        memberId, SubscriptionSource.GOOGLE_IAP, purchase.path("orderId").asText(), product);
+        memberId, SubscriptionSource.GOOGLE_IAP, purchase.path("orderId").asText(), product,
+        purchase.path("obfuscatedExternalAccountId").asText(null));
       consumeIfNeeded(purchase, product, token, serviceAccountJson);
       return purchaseResponse;
     } catch (StoreVerifyRejectedException e) {
