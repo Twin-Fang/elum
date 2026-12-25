@@ -89,6 +89,12 @@ public class PushDeviceService {
       .ifPresent(pushDeviceRepository::delete);
   }
 
+  /// 세션 전부 끊기(정지·강제 로그아웃): 보호자·이룸이 기기 토큰 전부 삭제 (다시 로그인하면 다시 등록)
+  @Transactional
+  public void removeMemberDevices(String memberId) {
+    pushDeviceRepository.deleteAllByMemberId(memberId);
+  }
+
   /// 연결 끊김: 그 이룸이 기기 토큰 전부 삭제 > 지운 수
   @Transactional
   public int removeLinkDevices(String linkId) {
