@@ -29,7 +29,8 @@ Future<bool> showTalkReportSheet(
   return isReported ?? false;
 }
 
-String _reasonLabelOf(AppLocalizations l10n, TalkReportReason reason) =>
+/// 신고 사유 > 화면 문구 (신고 시트, 가려진 글 시트)
+String talkReportReasonLabel(AppLocalizations l10n, TalkReportReason reason) =>
     switch (reason) {
       TalkReportReason.personalInfo => l10n.talkReportReasonPersonalInfo,
       TalkReportReason.offensive => l10n.talkReportReasonOffensive,
@@ -106,7 +107,7 @@ class _TalkReportSheetState extends State<_TalkReportSheet> {
                   if (reason != TalkReportReason.values.first)
                     SizedBox(height: _choiceGap.h),
                   TalkChoiceRow(
-                    label: _reasonLabelOf(l10n, reason),
+                    label: talkReportReasonLabel(l10n, reason),
                     isSelected: reason == _selectedReason,
                     onTap: _isSending
                         ? null

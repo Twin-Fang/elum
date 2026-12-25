@@ -931,6 +931,8 @@
   "talkCommentAuthorMine": "{name} (yo)",
   "talkCommentAuthorPostWriter": "{name} (autor)",
   "talkCommentHiddenNotice": "Se ocultó según nuestras normas",
+  "talkHiddenPostLabel": "Publicación oculta",
+  "talkHiddenPostReasonTitle": "Motivos de la denuncia",
   "talkCommentsFailed": "No se pudieron cargar los comentarios",
   "talkCommentHint": "Deja un comentario",
   "talkCommentSend": "Publicar",

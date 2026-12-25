@@ -3181,6 +3181,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkCommentHiddenNotice => '運営ポリシーにより非表示にしました';
 
   @override
+  String get talkHiddenPostLabel => '非表示の投稿';
+
+  @override
+  String get talkHiddenPostReasonTitle => '通報の理由';
+
+  @override
   String get talkCommentsFailed => 'コメントを読み込めませんでした';
 
   @override

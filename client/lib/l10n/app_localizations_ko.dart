@@ -3193,6 +3193,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkCommentHiddenNotice => '운영 정책에 따라 가렸어요';
 
   @override
+  String get talkHiddenPostLabel => '가려진 글';
+
+  @override
+  String get talkHiddenPostReasonTitle => '신고 사유';
+
+  @override
   String get talkCommentsFailed => '댓글을 불러오지 못했어요';
 
   @override

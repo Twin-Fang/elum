@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../guardian/domain/routine_template.dart';
 import 'talk_json.dart';
+import 'talk_report_reason.dart';
 
 /// 글 카드 1장의 그림 정보 (서버 `StepThumb`·`DetailStep`)
 /// 그림 우선순위: 올린 그림(hasImage) > 예시 이미지 > 픽토그램. 목록 미리보기에는 제목·설명이 없다
@@ -65,6 +66,8 @@ class TalkPostSummary {
     this.authorNickname,
     this.category,
     this.note,
+    this.isHidden = false,
+    this.hiddenReasons = const [],
   });
 
   final String id;
@@ -85,6 +88,12 @@ class TalkPostSummary {
   final int commentCount;
   final int importCount;
   final DateTime createdAt;
+
+  /// 운영자가 가린 내 글 (내가 쓴 글 목록에만 온다)
+  final bool isHidden;
+
+  /// 가려진 글에 들어온 신고 사유. 신고 없이 가렸으면 빈 목록
+  final List<TalkReportReason> hiddenReasons;
 
   /// id·제목·올린 시각이 깨졌으면 null (그 글만 버린다)
   static TalkPostSummary? fromJson(Map<String, dynamic> json) {
@@ -107,6 +116,8 @@ class TalkPostSummary {
       commentCount: TalkJson.count(json['commentCount']),
       importCount: TalkJson.count(json['importCount']),
       createdAt: createdAt,
+      isHidden: TalkJson.flag(json['isHidden']),
+      hiddenReasons: TalkReportReason.listFromServer(json['hiddenReasons']),
     );
   }
 }

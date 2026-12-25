@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/logger/app_logger.dart';
 import '../data/talk_repository.dart';
 import 'talk_feed_controller.dart';
+import 'talk_lists_invalidation.dart';
 
 /// 내가 쓴 글 목록 (내 정보 > 내가 쓴 글): 피드와 같은 상태 모양
 final talkMyPostsControllerProvider =
@@ -18,6 +19,13 @@ class TalkMyPostsController extends AsyncNotifier<TalkFeedState> {
   Future<TalkFeedState> build() async {
     final page = await _repository.fetchMyPosts();
     return TalkFeedState(items: page.items, nextCursor: page.nextCursor);
+  }
+
+  /// 내 글 내리기 > 내가 쓴 글·피드 다시 받기
+  Future<void> delete(String postId) async {
+    await _repository.delete(postId);
+    if (!ref.mounted) return;
+    invalidateTalkLists(ref);
   }
 
   /// 다음 쪽 이어 붙이기 (받는 중이거나 마지막 쪽이면 무시, id 중복 제거)

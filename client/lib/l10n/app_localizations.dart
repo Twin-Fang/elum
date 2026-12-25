@@ -5699,6 +5699,18 @@ abstract class AppLocalizations {
   /// **'운영 정책에 따라 가렸어요'**
   String get talkCommentHiddenNotice;
 
+  /// 내가 쓴 글: 가려진 글 표시와 시트 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'가려진 글'**
+  String get talkHiddenPostLabel;
+
+  /// 가려진 글 시트: 신고 사유 목록 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'신고 사유'**
+  String get talkHiddenPostReasonTitle;
+
   /// 상세 화면: 댓글 첫 쪽 불러오기 실패 안내(다시 하기 버튼과 에러 코드가 아래에 붙는다)
   ///
   /// In ko, this message translates to:

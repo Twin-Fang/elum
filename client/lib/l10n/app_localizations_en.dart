@@ -3337,6 +3337,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkCommentHiddenNotice => 'Hidden under our community policy';
 
   @override
+  String get talkHiddenPostLabel => 'Hidden post';
+
+  @override
+  String get talkHiddenPostReasonTitle => 'Report reasons';
+
+  @override
   String get talkCommentsFailed => 'Couldn\'t load comments';
 
   @override
