@@ -45,4 +45,8 @@ public interface ProfileRepository extends JpaRepository<Profile, String> {
   @Query("update Profile p set p.totalStars = case when p.totalStars + :delta < 0 then 0 else p.totalStars + :delta end "
     + "where p.id = :profileId")
   int addStars(@Param("profileId") String profileId, @Param("delta") int delta);
+
+  /// 가족들이 쓰는 시간대 목록 (시간대별 예약 작업용)
+  @Query("select distinct p.timeZone from Profile p")
+  List<String> findDistinctTimeZones();
 }

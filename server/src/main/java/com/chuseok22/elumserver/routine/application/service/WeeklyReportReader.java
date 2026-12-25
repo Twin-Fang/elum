@@ -82,9 +82,10 @@ public class WeeklyReportReader {
     return Optional.ofNullable(earliest).map(at -> ReportWeek.containing(at.toLocalDate()).start());
   }
 
-  /// 그 주에 마친 일과가 있는 이룸이 id
-  public List<String> findProfileIdsWithCompletedRoutines(ReportWeek week) {
-    return routineRepository.findProfileIdsWithStatusBetween(RoutineStatus.COMPLETED, week.startAt(), week.lastMoment());
+  /// 그 주에 마친 일과가 있는, 그 시간대 가족의 이룸이 id
+  public List<String> findProfileIdsWithCompletedRoutines(ReportWeek week, String timeZone) {
+    return routineRepository.findProfileIdsWithStatusBetween(
+      RoutineStatus.COMPLETED, week.startAt(), week.lastMoment(), timeZone);
   }
 
   /// 인사이트: 기록 없는 주면 null. 지난주 일과·이전 완료 열쇠를 각 1회 조회
