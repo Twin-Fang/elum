@@ -12,6 +12,10 @@ public interface DeviceLinkRepository extends JpaRepository<DeviceLink, String> 
 
   Optional<DeviceLink> findByCodeHash(String codeHash);
 
+  /** 연결 행을 읽기 전에 잠글 이룸이를 알아낸다. 엔티티를 먼저 읽으면 잠금을 기다린 뒤에도 옛 값이 남는다. */
+  @Query("select d.profileId from DeviceLink d where d.codeHash = :codeHash")
+  Optional<String> findProfileIdByCodeHash(@Param("codeHash") String codeHash);
+
   /** 이 계정의 살아 있는 연결·발급분. 최신이 앞에 온다. */
   List<DeviceLink> findByMemberIdAndRevokedAtIsNullOrderByCreatedAtDesc(String memberId);
 
