@@ -29,6 +29,9 @@ public interface TalkReportRepository extends JpaRepository<TalkReport, String> 
   // 글 상세: 그 글과 댓글에 들어온 신고, 최근 순
   List<TalkReport> findByPostIdOrderByCreatedAtDescIdAsc(String postId);
 
+  // 글 자체에 들어온 신고 (댓글 신고 제외): 가려진 글의 사유 표시용
+  List<TalkReport> findByTargetTypeAndTargetIdIn(TalkReportTargetType targetType, Collection<String> targetIds);
+
   // 글 목록: 글별 미처리 신고 수 (행: postId, 건수)
   @Query("select r.postId, count(r) from TalkReport r where r.postId in :postIds and r.resolvedAt is null "
     + "group by r.postId")

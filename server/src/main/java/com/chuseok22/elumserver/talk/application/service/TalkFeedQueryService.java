@@ -7,6 +7,10 @@ import com.chuseok22.elumserver.common.locale.AppLocale;
 import com.chuseok22.elumserver.member.application.service.Caller;
 import com.chuseok22.elumserver.member.application.service.MemberService;
 import com.chuseok22.elumserver.routine.infrastructure.storage.RoutineImageStorage.ImageContent;
+import com.chuseok22.elumserver.talk.core.TalkReportReason;
+import com.chuseok22.elumserver.talk.core.TalkReportTargetType;
+import com.chuseok22.elumserver.talk.infrastructure.entity.TalkReport;
+import com.chuseok22.elumserver.talk.infrastructure.repository.TalkReportRepository;
 import com.chuseok22.elumserver.talk.application.dto.response.TalkFeedPageResponse;
 import com.chuseok22.elumserver.talk.application.dto.response.TalkPostDetailResponse;
 import com.chuseok22.elumserver.talk.application.dto.response.TalkPostDetailResponse.DetailStep;
@@ -27,6 +31,7 @@ import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -42,7 +47,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 이야기 읽기: 피드, 인기, 내 글 목록, 상세, 카드 그림, 내가 나눈 일과 매핑
- * 보이는 글만, 차단한 보호자·정지 회원 글 제외, 응답에 회원 id·이메일 없음
+ * 보이는 글만 (예외: 내 글 목록에서 요청하면 내 가린 글), 차단한 보호자·정지 회원 글 제외, 응답에 회원 id·이메일 없음
  */
 @Service
 @Transactional(readOnly = true)
@@ -63,6 +68,7 @@ public class TalkFeedQueryService {
   private final TalkPostStepRepository talkPostStepRepository;
   private final TalkHelpfulRepository talkHelpfulRepository;
   private final TalkImportRepository talkImportRepository;
+  private final TalkReportRepository talkReportRepository;
   private final TalkImageStorage talkImageStorage;
   private final MemberService memberService;
   private final TalkPostAccess talkPostAccess;
@@ -72,17 +78,19 @@ public class TalkFeedQueryService {
   public TalkFeedQueryService(
     TalkPostRepository talkPostRepository, TalkPostStepRepository talkPostStepRepository,
     TalkHelpfulRepository talkHelpfulRepository, TalkImportRepository talkImportRepository,
-    TalkImageStorage talkImageStorage, MemberService memberService, TalkPostAccess talkPostAccess
+    TalkImageStorage talkImageStorage, MemberService memberService, TalkPostAccess talkPostAccess,
+    TalkReportRepository talkReportRepository
   ) {
     this(talkPostRepository, talkPostStepRepository, talkHelpfulRepository, talkImportRepository,
-      talkImageStorage, memberService, talkPostAccess, Clock.systemDefaultZone());
+      talkImageStorage, memberService, talkPostAccess, talkReportRepository, Clock.systemDefaultZone());
   }
 
   // 테스트가 시계를 고정할 수 있게 둔다
   TalkFeedQueryService(
     TalkPostRepository talkPostRepository, TalkPostStepRepository talkPostStepRepository,
     TalkHelpfulRepository talkHelpfulRepository, TalkImportRepository talkImportRepository,
-    TalkImageStorage talkImageStorage, MemberService memberService, TalkPostAccess talkPostAccess, Clock clock
+    TalkImageStorage talkImageStorage, MemberService memberService, TalkPostAccess talkPostAccess,
+    TalkReportRepository talkReportRepository, Clock clock
   ) {
     this.talkPostRepository = talkPostRepository;
     this.talkPostStepRepository = talkPostStepRepository;
@@ -91,6 +99,7 @@ public class TalkFeedQueryService {
     this.talkImageStorage = talkImageStorage;
     this.memberService = memberService;
     this.talkPostAccess = talkPostAccess;
+    this.talkReportRepository = talkReportRepository;
     this.clock = clock;
   }
 
@@ -164,15 +173,20 @@ public class TalkFeedQueryService {
   }
 
   /**
-   * 내 글 한 쪽: 내가 쓴 보이는 글 최신순 읽기 > size 만큼 자르고 nextCursor
+   * 내 글 한 쪽: 내가 쓴 보이는 글(요청하면 가린 글 포함) 최신순 읽기 > size 만큼 자르고 nextCursor
    * 내려간 글 제외, 언어·차단 거름 없음 (내 글), cursor 형식이 틀리면 첫 쪽, size 는 1~50 (기본 20)
    */
-  public TalkFeedPageResponse myPosts(Caller caller, String cursor, Integer size) {
+  public TalkFeedPageResponse myPosts(Caller caller, String cursor, Integer size, boolean shouldIncludeHidden) {
     int pageSize = AppCursorPageSize.resolve(size);
     TalkCursor position = TalkCursor.decode(cursor).orElse(null);
-    List<TalkPost> fetched = talkPostRepository.findMyPostsPage(caller.memberId(), TalkPostStatus.VISIBLE,
-      position == null ? NO_CURSOR_CREATED_AT : position.createdAt(),
-      position == null ? "" : position.id(), PageRequest.of(0, pageSize + 1));
+    LocalDateTime cursorCreatedAt = position == null ? NO_CURSOR_CREATED_AT : position.createdAt();
+    String cursorId = position == null ? "" : position.id();
+    PageRequest firstRows = PageRequest.of(0, pageSize + 1);
+    // 상태를 모르는 옛 앱이 가린 글을 보통 글로 보이지 않게, 요청한 앱에만 포함
+    List<TalkPost> fetched = shouldIncludeHidden
+      ? talkPostRepository.findMyPostsPageIncludingHidden(caller.memberId(), cursorCreatedAt, cursorId, firstRows)
+      : talkPostRepository.findMyPostsPage(
+        caller.memberId(), TalkPostStatus.VISIBLE, cursorCreatedAt, cursorId, firstRows);
 
     // 한 건 더 읽혔으면 다음 쪽이 있음
     boolean hasNextPage = fetched.size() > pageSize;
@@ -248,12 +262,38 @@ public class TalkFeedQueryService {
     Set<String> authorIds = posts.stream().map(TalkPost::getAuthorMemberId).collect(Collectors.toSet());
     Map<String, String> nicknameByMemberId = memberService.nicknamesOf(authorIds);
     Map<String, List<StepThumb>> thumbsByPostId = shouldIncludePreviewSteps ? previewStepsByPostId(posts) : Map.of();
+    Map<String, List<String>> reasonsByHiddenPostId = hiddenReasonsByPostId(posts);
     return posts.stream()
-      .map(post -> new TalkPostSummaryResponse(post.getId(), nicknameByMemberId.get(post.getAuthorMemberId()),
-        post.getAuthorMemberId().equals(caller.memberId()), post.getTitle(), categoryNameOf(post),
-        post.getStepCount(), thumbsByPostId.getOrDefault(post.getId(), List.of()), post.getNote(),
-        post.getHelpfulCount(), post.getCommentCount(), post.getImportCount(), post.getCreatedAt()))
+      .map(post -> {
+        boolean isHidden = post.getStatus() == TalkPostStatus.HIDDEN_BY_ADMIN;
+        // 가린 글의 카드 그림은 내려받을 수 없어 앞 카드를 비움
+        List<StepThumb> thumbs = isHidden ? List.of() : thumbsByPostId.getOrDefault(post.getId(), List.of());
+        return new TalkPostSummaryResponse(post.getId(), nicknameByMemberId.get(post.getAuthorMemberId()),
+          post.getAuthorMemberId().equals(caller.memberId()), post.getTitle(), categoryNameOf(post),
+          post.getStepCount(), thumbs, post.getNote(),
+          post.getHelpfulCount(), post.getCommentCount(), post.getImportCount(), post.getCreatedAt(),
+          isHidden, reasonsByHiddenPostId.getOrDefault(post.getId(), List.of()));
+      })
       .toList();
+  }
+
+  // 가린 글 id > 신고 사유 (중복 제거, 선언 순서). 신고자·시각은 읽어도 응답에 싣지 않음
+  private Map<String, List<String>> hiddenReasonsByPostId(List<TalkPost> posts) {
+    List<String> hiddenPostIds = posts.stream()
+      .filter(post -> post.getStatus() == TalkPostStatus.HIDDEN_BY_ADMIN)
+      .map(TalkPost::getId)
+      .toList();
+    if (hiddenPostIds.isEmpty()) {
+      return Map.of();
+    }
+    Map<String, Set<TalkReportReason>> reasonsByPostId = new HashMap<>();
+    for (TalkReport report : talkReportRepository.findByTargetTypeAndTargetIdIn(TalkReportTargetType.POST, hiddenPostIds)) {
+      reasonsByPostId.computeIfAbsent(report.getTargetId(), key -> EnumSet.noneOf(TalkReportReason.class))
+        .add(report.getReason());
+    }
+    return reasonsByPostId.entrySet().stream()
+      .collect(Collectors.toMap(Map.Entry::getKey,
+        entry -> entry.getValue().stream().map(Enum::name).toList()));
   }
 
   // 분류 이름 (링크 글은 분류가 없어 null)

@@ -63,6 +63,21 @@ public interface TalkPostRepository extends JpaRepository<TalkPost, String> {
     Pageable pageable);
 
   /**
+   * 내 글 한 쪽 (가려진 글 포함): findMyPostsPage 와 같은 순서·범위에 내용이 남은 내 가린 글을 더함
+   * 쓴 사람이 이미 지운 가린 글(빈 제목)은 빠짐
+   */
+  @Query("select p from TalkPost p where p.authorMemberId = :authorMemberId "
+    + "and (p.status = com.chuseok22.elumserver.talk.core.TalkPostStatus.VISIBLE "
+    + "or (p.status = com.chuseok22.elumserver.talk.core.TalkPostStatus.HIDDEN_BY_ADMIN and p.title <> '')) "
+    + "and p.visibility = com.chuseok22.elumserver.talk.core.TalkPostVisibility.PUBLIC "
+    + "and (p.createdAt < :cursorCreatedAt or (p.createdAt = :cursorCreatedAt and p.id < :cursorId)) "
+    + "order by p.createdAt desc, p.id desc")
+  List<TalkPost> findMyPostsPageIncludingHidden(
+    @Param("authorMemberId") String authorMemberId,
+    @Param("cursorCreatedAt") LocalDateTime cursorCreatedAt, @Param("cursorId") String cursorId,
+    Pageable pageable);
+
+  /**
    * 인기 글 id: 공개 글만, since 이후 가져간 고유 보호자 수 내림차순 (같으면 최신순, 시각도 같으면 id 큰 순), 가져간 기록 없는 글은 빠짐
    */
   @Query("select p.id from TalkPost p, TalkImport i where i.postId = p.id and p.status = :status "

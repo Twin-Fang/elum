@@ -74,9 +74,10 @@ public class TalkController implements TalkControllerDocs {
   public ResponseEntity<TalkFeedPageResponse> getMyPosts(
     Authentication authentication,
     @RequestParam(required = false) String cursor,
-    @RequestParam(required = false) Integer size
+    @RequestParam(required = false) Integer size,
+    @RequestParam(defaultValue = "false") boolean includeHidden
   ) {
-    return ResponseEntity.ok(talkFeedQueryService.myPosts(Caller.from(authentication), cursor, size));
+    return ResponseEntity.ok(talkFeedQueryService.myPosts(Caller.from(authentication), cursor, size, includeHidden));
   }
 
   @LogMonitoring(logParameters = false, logResult = false, logExecutionTime = true)
