@@ -36,6 +36,9 @@ class StorePurchaseVerifier {
   /// 이번 복원에서 스토어 구독이 서버 확인(ACTIVE)까지 됐는지
   bool _hasRestoredActive = false;
 
+  /// 이번 복원에서 서버가 아직 확인 중(PENDING)이라고 답한 구매가 있는지
+  bool _hasRestorePending = false;
+
   /// 복원 소식 서버 확인을 기다리는 최대 시간
   static const _restoreMaxWait = Duration(seconds: 20);
   static const _restorePollInterval = Duration(milliseconds: 200);
@@ -50,6 +53,7 @@ class StorePurchaseVerifier {
     _isRestoring = true;
     _restoreFailure = null;
     _hasRestoredActive = false;
+    _hasRestorePending = false;
   }
 
   /// 복원 중 모은 마지막 확인 실패 원인 (없으면 null)
@@ -57,10 +61,17 @@ class StorePurchaseVerifier {
 
   bool get hasRestoredActive => _hasRestoredActive;
 
+  /// 복원한 구매의 확인이 아직 안 끝났는지 (서버 PENDING, 기다려도 응답 없음)
+  bool get isRestoreStillChecking => _hasRestorePending || _verifyingKeys.isNotEmpty;
+
+  /// 계정이 바뀜: 앞 계정의 구매를 `다시 확인` 대상에서 뺌 (거래는 스토어에 남음)
+  void forgetUnsettled() => _lastUnsettledPurchase = null;
+
   void endRestore() => _isRestoring = false;
 
   /// 서버 확인 한 건 (순서: 증빙 > 서버 > 마무리 > 다시 받기)
-  Future<void> verify(StorePurchaseUpdate update) async {
+  /// [isAutomaticRecheck] 자동 재확인: 거절(400)·만료 구매는 화면에 알리지 않음 (지금 하는 결제를 막지 않게)
+  Future<void> verify(StorePurchaseUpdate update, {bool isAutomaticRecheck = false}) async {
     if (!update.hasVerificationToken) {
       AppLogger.info('[plan purchase] skipped : empty verification token');
       return;
@@ -73,11 +84,11 @@ class StorePurchaseVerifier {
         _flow.apply(const PlanPurchaseEvent.verificationFailed(null, isRetryable: true));
         return;
       }
-      _flow.apply(const PlanPurchaseEvent.verificationStarted());
+      if (!isAutomaticRecheck) _flow.apply(const PlanPurchaseEvent.verificationStarted());
       final attempt = await _requestVerification(update);
       final verificationResult = attempt.value;
       if (verificationResult == null) {
-        _onVerificationFailed(update, attempt.failure);
+        _onVerificationFailed(update, attempt.failure, isAutomaticRecheck: isAutomaticRecheck);
         return;
       }
       if (verificationResult.verification.isSettled) {
@@ -88,8 +99,10 @@ class StorePurchaseVerifier {
         }
       } else {
         _rememberUnsettled(update);
+        if (_isRestoring) _hasRestorePending = true;
       }
       _refreshPlanViews();
+      if (isAutomaticRecheck && verificationResult.verification == StoreVerification.inactive) return;
       _flow.apply(PlanPurchaseEvent.verificationFinished(verificationResult.verification));
     } finally {
       _verifyingKeys.remove(update.dedupeKey);
@@ -129,13 +142,18 @@ class StorePurchaseVerifier {
   }
 
   /// 확인 실패: 거래는 남겨 둠 (다음 실행·다시 확인에서 재시도). 400 은 다시 해도 같아 실패로 끝냄
-  void _onVerificationFailed(StorePurchaseUpdate update, AppFailure? failure) {
+  void _onVerificationFailed(
+    StorePurchaseUpdate update,
+    AppFailure? failure, {
+    required bool isAutomaticRecheck,
+  }) {
     final isRetryable = StorePurchaseVerifier.isRetryable(failure);
     AppLogger.info(
       '[plan purchase] verification failed : ${failure?.badgeOr(PlanErrorCode.verify)} retryable=$isRetryable',
     );
     if (isRetryable) _rememberUnsettled(update);
     if (_isRestoring) _restoreFailure = failure;
+    if (isAutomaticRecheck && !isRetryable) return;
     _flow.apply(PlanPurchaseEvent.verificationFailed(failure, isRetryable: isRetryable));
   }
 

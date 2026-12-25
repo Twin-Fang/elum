@@ -17,8 +17,8 @@ import 'plan_purchase_notifier.dart';
 import 'plan_store_catalog.dart';
 import 'store_purchase_verifier.dart';
 
-/// 구매 복원 결과 3개: 되찾음, 되찾을 것 없음, 실패
-enum PlanRestoreResult { restored, nothingToRestore, failed }
+/// 구매 복원 결과 4개: 되찾음, 아직 확인 중, 되찾을 것 없음, 실패
+enum PlanRestoreResult { restored, stillChecking, nothingToRestore, failed }
 
 /// 구매 복원 결과 + 실패 원인
 class PlanRestoreOutcome {
@@ -75,6 +75,9 @@ class StorePurchaseCoordinator {
   Future<void> buy(PlanOffer offer) async {
     if (!_flow.apply(const PlanPurchaseEvent.purchaseRequested())) return;
     await start();
+    await _verifier.waitForVerifications();
+    // 남은 구매 재확인으로 Pro 가 켜졌거나 확인 중이면 결제창을 열지 않음 (월간 + 연간 이중 결제 방지)
+    if (_ref.read(planPurchaseStateProvider).phase != PlanPurchasePhase.purchasing) return;
     final memberId = await _readMemberId();
     if (!isPurchaseAccountToken(memberId)) {
       AppLogger.info('[plan purchase] rejected : member id is not a uuid');
@@ -118,6 +121,7 @@ class StorePurchaseCoordinator {
     switch (outcome.result) {
       case PlanRestoreResult.restored:
         _flow.apply(const PlanPurchaseEvent.verificationFinished(StoreVerification.active));
+      case PlanRestoreResult.stillChecking:
       case PlanRestoreResult.nothingToRestore:
         _flow.apply(const PlanPurchaseEvent.verificationFinished(StoreVerification.pending));
       case PlanRestoreResult.failed:
@@ -130,7 +134,7 @@ class StorePurchaseCoordinator {
     }
   }
 
-  /// 구매 복원: 스토어 복원 > 복원 소식 서버 확인 대기 > 스토어 구독이 확인됐을 때만 성공 (체험·선물 Pro 는 되찾은 것 아님)
+  /// 구매 복원: 스토어 복원 > 복원 소식 서버 확인 대기 > 스토어 구독이 있을 때만 성공 (체험·선물 Pro 는 되찾은 것 아님)
   Future<PlanRestoreOutcome> restore() async {
     await start();
     _verifier.beginRestore();
@@ -139,14 +143,19 @@ class StorePurchaseCoordinator {
       await Future<void>.delayed(_restoreSettleDelay);
       await _verifier.waitForVerifications();
       final failure = _verifier.restoreFailure;
-      // 요금제 표시 갱신
       _ref.invalidate(memberProvider);
-      await _ref.read(memberProvider.future);
-      if (_verifier.hasRestoredActive) {
+      final member = await _ref.read(memberProvider.future);
+      // 이번에 확인됐거나, 서버가 이미 아는 스토어 구독 (스토어 소식이 늦어도 구독자는 성공)
+      final hasStoreSubscription =
+          member?.entitlements.isPro == true && member?.subscription?.isStorePurchase == true;
+      if (_verifier.hasRestoredActive || hasStoreSubscription) {
         return const PlanRestoreOutcome(PlanRestoreResult.restored);
       }
       if (failure != null) {
         return PlanRestoreOutcome(PlanRestoreResult.failed, failure: failure);
+      }
+      if (_verifier.isRestoreStillChecking) {
+        return const PlanRestoreOutcome(PlanRestoreResult.stillChecking);
       }
       return const PlanRestoreOutcome(PlanRestoreResult.nothingToRestore);
     } catch (error, stack) {
@@ -215,12 +224,19 @@ class StorePurchaseCoordinator {
         if (!isSubscriptionProduct(purchase.productId)) {
           await _ref.read(creditPurchaseCoordinatorProvider).recheckSilently(purchase);
         } else if (purchase.status == StorePurchaseStatus.purchased) {
-          await _verifier.verify(purchase);
+          await _verifier.verify(purchase, isAutomaticRecheck: true);
         }
       }
     } catch (error, stack) {
       AppLogger.error('[plan purchase] past purchases failed', error, stack);
     }
+  }
+
+  /// 로그인 뒤: 앞 계정의 `다시 확인` 대상을 버리고 남은 결제를 이 계정으로 확인
+  Future<void> recheckAfterSignIn() async {
+    _verifier.forgetUnsettled();
+    _ref.read(creditPurchaseCoordinatorProvider).forgetUnsettled();
+    await start();
   }
 
   Future<String?> _readMemberId() async {
