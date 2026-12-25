@@ -84,7 +84,7 @@ public interface TalkControllerDocs {
       내가 올린 보이는 글을 최신순으로 한 쪽씩 돌려줍니다. 응답 모양은 피드와 같습니다.
       `cursor` 는 이전 응답의 `nextCursor` (형식이 틀리면 첫 쪽), `size` 는 1~50 (기본 20).
       내려간 글은 빠지고, 언어·숨긴 보호자 조건은 걸지 않습니다.
-      `includeHidden=true` 를 보내면 관리자가 가린 내 글도 `isHidden`, `hiddenReasons`(신고 사유 코드)와 함께 옵니다.
+      `includeHidden=true` 를 보내면 관리자가 가린 내 글도 `isHidden` 과 함께 옵니다. 가린 이유·신고 내용은 주지 않습니다.
       가린 글은 카드 그림 없이 오고, 이 값을 보내지 않는 옛 앱에는 지금처럼 보이는 글만 옵니다.
       """
   )

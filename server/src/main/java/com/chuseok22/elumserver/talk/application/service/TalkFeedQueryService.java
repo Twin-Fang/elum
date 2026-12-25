@@ -7,10 +7,6 @@ import com.chuseok22.elumserver.common.locale.AppLocale;
 import com.chuseok22.elumserver.member.application.service.Caller;
 import com.chuseok22.elumserver.member.application.service.MemberService;
 import com.chuseok22.elumserver.routine.infrastructure.storage.RoutineImageStorage.ImageContent;
-import com.chuseok22.elumserver.talk.core.TalkReportReason;
-import com.chuseok22.elumserver.talk.core.TalkReportTargetType;
-import com.chuseok22.elumserver.talk.infrastructure.entity.TalkReport;
-import com.chuseok22.elumserver.talk.infrastructure.repository.TalkReportRepository;
 import com.chuseok22.elumserver.talk.application.dto.response.TalkFeedPageResponse;
 import com.chuseok22.elumserver.talk.application.dto.response.TalkPostDetailResponse;
 import com.chuseok22.elumserver.talk.application.dto.response.TalkPostDetailResponse.DetailStep;
@@ -31,7 +27,6 @@ import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -68,7 +63,6 @@ public class TalkFeedQueryService {
   private final TalkPostStepRepository talkPostStepRepository;
   private final TalkHelpfulRepository talkHelpfulRepository;
   private final TalkImportRepository talkImportRepository;
-  private final TalkReportRepository talkReportRepository;
   private final TalkImageStorage talkImageStorage;
   private final MemberService memberService;
   private final TalkPostAccess talkPostAccess;
@@ -78,19 +72,17 @@ public class TalkFeedQueryService {
   public TalkFeedQueryService(
     TalkPostRepository talkPostRepository, TalkPostStepRepository talkPostStepRepository,
     TalkHelpfulRepository talkHelpfulRepository, TalkImportRepository talkImportRepository,
-    TalkImageStorage talkImageStorage, MemberService memberService, TalkPostAccess talkPostAccess,
-    TalkReportRepository talkReportRepository
+    TalkImageStorage talkImageStorage, MemberService memberService, TalkPostAccess talkPostAccess
   ) {
     this(talkPostRepository, talkPostStepRepository, talkHelpfulRepository, talkImportRepository,
-      talkImageStorage, memberService, talkPostAccess, talkReportRepository, Clock.systemDefaultZone());
+      talkImageStorage, memberService, talkPostAccess, Clock.systemDefaultZone());
   }
 
   // 테스트가 시계를 고정할 수 있게 둔다
   TalkFeedQueryService(
     TalkPostRepository talkPostRepository, TalkPostStepRepository talkPostStepRepository,
     TalkHelpfulRepository talkHelpfulRepository, TalkImportRepository talkImportRepository,
-    TalkImageStorage talkImageStorage, MemberService memberService, TalkPostAccess talkPostAccess,
-    TalkReportRepository talkReportRepository, Clock clock
+    TalkImageStorage talkImageStorage, MemberService memberService, TalkPostAccess talkPostAccess, Clock clock
   ) {
     this.talkPostRepository = talkPostRepository;
     this.talkPostStepRepository = talkPostStepRepository;
@@ -99,7 +91,6 @@ public class TalkFeedQueryService {
     this.talkImageStorage = talkImageStorage;
     this.memberService = memberService;
     this.talkPostAccess = talkPostAccess;
-    this.talkReportRepository = talkReportRepository;
     this.clock = clock;
   }
 
@@ -262,7 +253,6 @@ public class TalkFeedQueryService {
     Set<String> authorIds = posts.stream().map(TalkPost::getAuthorMemberId).collect(Collectors.toSet());
     Map<String, String> nicknameByMemberId = memberService.nicknamesOf(authorIds);
     Map<String, List<StepThumb>> thumbsByPostId = shouldIncludePreviewSteps ? previewStepsByPostId(posts) : Map.of();
-    Map<String, List<String>> reasonsByHiddenPostId = hiddenReasonsByPostId(posts);
     return posts.stream()
       .map(post -> {
         boolean isHidden = post.getStatus() == TalkPostStatus.HIDDEN_BY_ADMIN;
@@ -272,28 +262,9 @@ public class TalkFeedQueryService {
           post.getAuthorMemberId().equals(caller.memberId()), post.getTitle(), categoryNameOf(post),
           post.getStepCount(), thumbs, post.getNote(),
           post.getHelpfulCount(), post.getCommentCount(), post.getImportCount(), post.getCreatedAt(),
-          isHidden, reasonsByHiddenPostId.getOrDefault(post.getId(), List.of()));
+          isHidden);
       })
       .toList();
-  }
-
-  // 가린 글 id > 신고 사유 (중복 제거, 선언 순서). 신고자·시각은 읽어도 응답에 싣지 않음
-  private Map<String, List<String>> hiddenReasonsByPostId(List<TalkPost> posts) {
-    List<String> hiddenPostIds = posts.stream()
-      .filter(post -> post.getStatus() == TalkPostStatus.HIDDEN_BY_ADMIN)
-      .map(TalkPost::getId)
-      .toList();
-    if (hiddenPostIds.isEmpty()) {
-      return Map.of();
-    }
-    Map<String, Set<TalkReportReason>> reasonsByPostId = new HashMap<>();
-    for (TalkReport report : talkReportRepository.findByTargetTypeAndTargetIdIn(TalkReportTargetType.POST, hiddenPostIds)) {
-      reasonsByPostId.computeIfAbsent(report.getTargetId(), key -> EnumSet.noneOf(TalkReportReason.class))
-        .add(report.getReason());
-    }
-    return reasonsByPostId.entrySet().stream()
-      .collect(Collectors.toMap(Map.Entry::getKey,
-        entry -> entry.getValue().stream().map(Enum::name).toList()));
   }
 
   // 분류 이름 (링크 글은 분류가 없어 null)
