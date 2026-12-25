@@ -25,6 +25,7 @@ import com.chuseok22.elumserver.member.application.service.ProfileAccessGuard.Pr
 import com.chuseok22.elumserver.member.infrastructure.entity.Member;
 import com.chuseok22.elumserver.member.infrastructure.entity.Profile;
 import com.chuseok22.elumserver.member.infrastructure.repository.MemberRepository;
+import com.chuseok22.elumserver.member.infrastructure.repository.ProfileRepository;
 import com.chuseok22.elumserver.notification.application.service.PushDeviceService;
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -67,6 +68,7 @@ public class DeviceLinkService {
 
   private final DeviceLinkRepository deviceLinkRepository;
   private final MemberRepository memberRepository;
+  private final ProfileRepository profileRepository;
   private final ProfileAccessGuard profileAccessGuard;
   private final ProfileGuardianService profileGuardianService;
   private final RefreshTokenRepository refreshTokenRepository;
@@ -238,7 +240,11 @@ public class DeviceLinkService {
       throw new CustomException(ErrorCode.DEVICE_LINK_NOT_FOUND);
     }
 
-    DeviceLink link = deviceLinkRepository.findByCodeHash(hash(code))
+    String codeHash = hash(code);
+    // 보호자 나가기와 같은 이룸이 행을 잠가 차례로 처리한다. 겹치면 끊긴 연결이 뒤의 저장에 덮인다.
+    deviceLinkRepository.findProfileIdByCodeHash(codeHash).ifPresent(profileRepository::findByIdForUpdate);
+
+    DeviceLink link = deviceLinkRepository.findByCodeHash(codeHash)
       .orElseThrow(() -> new CustomException(ErrorCode.DEVICE_LINK_NOT_FOUND));
 
     LocalDateTime now = LocalDateTime.now();
@@ -252,6 +258,12 @@ public class DeviceLinkService {
     }
     if (!link.getExpiresAt().isAfter(now)) {
       throw new CustomException(ErrorCode.DEVICE_LINK_EXPIRED);
+    }
+
+    // 암호를 만든 보호자가 그 사이 이 이룸이에서 나갔으면 그 암호로는 붙지 않는다.
+    if (link.getProfileId() != null
+      && !profileAccessGuard.isGuardianOf(link.getMemberId(), link.getProfileId())) {
+      throw new CustomException(ErrorCode.DEVICE_LINK_NOT_FOUND);
     }
 
     Member member = requireMember(link.getMemberId());
