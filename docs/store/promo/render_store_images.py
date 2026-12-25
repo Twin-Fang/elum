@@ -134,7 +134,12 @@ def build_slide_html(slide: dict, screen_path: pathlib.Path | None, art_path: pa
     art_side = 'right:-6px' if is_art_on_right else 'left:-6px'
     phone_shift = '-18px' if is_art_on_right else '18px'
     # 짧은 규격(안드로이드 9:16)은 휴대폰을 덜 보여 주고 제목 공간 유지
-    phone_top_css = 236 if height_css > 900 else 222
+    is_short_size = height_css <= 900
+    phone_top_css = 222 if is_short_size else 236
+    # 안드로이드 첫 장: 캐릭터를 작고 낮게 (카드 문장을 가리지 않게)
+    is_art_small = is_short_size and slide_index == 1
+    art_width_css = 160 if is_art_small else 200
+    art_bottom_css = 4 if is_art_small else max(height_css * 0.02, 10)
     if screen_path:
         phone_html = (f'<div class="phone"><div class="screen"><img src="{screen_path.as_uri()}">'
                       f'<div class="island"></div></div></div>')
@@ -162,7 +167,7 @@ p{{margin-top:12px;font-weight:500;font-size:15.5px;line-height:1.5;color:#5E5F6
 .screen img{{display:block;width:100%}}
 .island{{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:84px;height:24px;
   border-radius:20px;background:#000}}
-.art{{position:absolute;{art_side};bottom:{max(height_css * 0.02, 10):.0f}px;width:200px;
+.art{{position:absolute;{art_side};bottom:{art_bottom_css:.0f}px;width:{art_width_css}px;
   filter:drop-shadow(0 12px 18px rgba(36,38,52,.16))}}
 .art-only{{position:absolute;left:50%;top:{phone_top_css + (height_css - phone_top_css) / 2:.0f}px;width:380px;
   transform:translate(-50%,-50%);filter:drop-shadow(0 16px 26px rgba(36,38,52,.18))}}
