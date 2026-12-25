@@ -35,6 +35,10 @@ class CreditPurchaseCoordinator {
   /// 결제는 됐는데 서버가 아직 처리 끝내지 않은 마지막 구매 (`다시 확인하기` 대상)
   StorePurchaseUpdate? _lastUnsettledPurchase;
 
+  /// 결제 중 상품 id 없는 결과가 와서 다시 확인한 결과: 새로 넣은 크레딧 수, 확인이 안 끝난 구매가 있는지
+  int? _recheckGrantedCredits;
+  bool _hasRecheckUnconfirmed = false;
+
   /// StoreKit 2: 같은 상품에 끝나지 않은 거래가 있어 새 결제를 막음
   static const _duplicateTransactionCode = 'storekit_duplicate_product_object';
 
@@ -45,6 +49,8 @@ class CreditPurchaseCoordinator {
   Future<void> buy(CreditPack pack) async {
     if (!_flow.begin()) return;
     await _ref.read(storePurchaseCoordinatorProvider).start();
+    // 남은 구매가 확인이 필요하다고 나오면 결제창을 열지 않음 (`다시 확인하기` 먼저)
+    if (!_ref.read(creditPurchaseStateProvider).isBusy) return;
     final memberId = await _readMemberId();
     if (!isPurchaseAccountToken(memberId)) {
       AppLogger.info('[credit purchase] rejected : member id is not a uuid');
@@ -58,7 +64,10 @@ class CreditPurchaseCoordinator {
       if (error.code == _duplicateTransactionCode) {
         // 이전 결제가 확인을 기다림 > 다시 결제시키지 않고 그 거래를 다시 확인
         AppLogger.info('[credit purchase] unfinished transaction exists : recheck');
-        await retryVerification();
+        // 남은 거래를 못 찾으면 조용히 끝내지 않고 안내
+        if (!await retryVerification()) {
+          _flow.failed(error, CreditPurchaseErrorCode.store);
+        }
         return;
       }
       AppLogger.error('[credit purchase] buy failed', error, stack, {'code': error.code});
@@ -84,19 +93,26 @@ class CreditPurchaseCoordinator {
     }
   }
 
+  /// 계정이 바뀜: 앞 계정의 구매를 `다시 확인` 대상에서 뺌 (거래는 스토어에 남음)
+  void forgetUnsettled() => _lastUnsettledPurchase = null;
+
   /// `다시 확인하기`: 남은 구매를 다시 보냄. 기억한 구매가 없으면 스토어에 남은 거래를 다시 받아 확인
-  Future<void> retryVerification() async {
+  /// 반환: 확인할 구매를 찾았는지
+  Future<bool> retryVerification() async {
     final unsettled = _lastUnsettledPurchase;
     if (unsettled != null) {
       await verify(unsettled);
-      return;
+      return true;
     }
+    var hasFoundPurchase = false;
     _flow.startVerifying();
     try {
       await _store.restore();
       for (final purchase in await _store.unsettledPastPurchases()) {
         if (!isCreditProduct(purchase.productId)) continue;
-        if (purchase.status == StorePurchaseStatus.purchased) await verify(purchase);
+        if (purchase.status != StorePurchaseStatus.purchased) continue;
+        hasFoundPurchase = true;
+        await verify(purchase);
       }
     } catch (error, stack) {
       AppLogger.error('[credit purchase] recheck failed', error, stack);
@@ -106,34 +122,48 @@ class CreditPurchaseCoordinator {
       refreshCreditSummary(_ref);
       _flow.settledSilently();
     }
+    return hasFoundPurchase;
   }
 
   /// 서버 확인 한 건 (순서: 증빙 > 서버 > 마무리 > 잔액 다시 받기)
-  Future<void> verify(StorePurchaseUpdate update) async {
+  /// [isAutomaticRecheck] 자동 재확인: 거절(400)은 화면에 알리지 않고, 진행 표시를 건드리지 않음
+  Future<void> verify(StorePurchaseUpdate update, {bool isAutomaticRecheck = false}) async {
     if (!update.hasVerificationToken) return;
-    if (!_verifyingKeys.add(update.dedupeKey)) return;
+    if (!_verifyingKeys.add(update.dedupeKey)) {
+      _hasRecheckUnconfirmed = true;
+      return;
+    }
     try {
       if (!_canCallServer) {
         // 로그인 전·이룸이 기기 > 거래를 남겨 두면 다음 실행에 스토어가 다시 보냄
         _lastUnsettledPurchase = update;
+        _hasRecheckUnconfirmed = true;
         _flow.needsRecheck();
         return;
       }
-      _flow.startVerifying();
+      if (!isAutomaticRecheck) _flow.startVerifying();
       final attempt = await _request(update);
       final verifyResponse = attempt.value;
       if (verifyResponse == null) {
-        _onVerifyFailed(update, attempt.failure);
+        _onVerifyFailed(update, attempt.failure, isAutomaticRecheck: isAutomaticRecheck);
         return;
       }
       if (!verifyResponse.status.isSettled) {
         _lastUnsettledPurchase = update;
+        _hasRecheckUnconfirmed = true;
         _flow.needsRecheck(failureCode: CreditPurchaseErrorCode.verify);
         return;
       }
       await _finish(update);
       if (_lastUnsettledPurchase?.dedupeKey == update.dedupeKey) _lastUnsettledPurchase = null;
       refreshCreditSummary(_ref);
+      // 다른 결제를 시작하는 중이면 알림으로 그 흐름을 끊지 않음
+      if (isAutomaticRecheck && _ref.read(creditPurchaseStateProvider).isBusy) {
+        if (verifyResponse.status == CreditPurchaseStatus.granted) {
+          _recheckGrantedCredits = verifyResponse.grantedCredits;
+        }
+        return;
+      }
       // 같은 결제가 두 번 와서 이미 넣은 거래면 알림 띠 없이 조용히
       if (verifyResponse.status == CreditPurchaseStatus.granted) {
         _flow.granted(verifyResponse.grantedCredits);
@@ -147,7 +177,31 @@ class CreditPurchaseCoordinator {
 
   /// 앱 시작 때 끝나지 않은 크레딧 구매를 조용히 다시 확인 (구독 코디네이터의 Android 재확인이 넘김)
   Future<void> recheckSilently(StorePurchaseUpdate update) async {
-    if (update.status == StorePurchaseStatus.purchased) await verify(update);
+    if (update.status == StorePurchaseStatus.purchased) {
+      await verify(update, isAutomaticRecheck: true);
+    } else {
+      _hasRecheckUnconfirmed = true;
+    }
+  }
+
+  /// 상품 id 없는 결과의 재확인 시작
+  void beginResultRecheck() {
+    _recheckGrantedCredits = null;
+    _hasRecheckUnconfirmed = false;
+  }
+
+  /// 재확인을 마친 뒤 진행 중인 결제 끝내기: 적립됨 > 성공, 모름 > 확인 중, 남은 구매 없음 > 실패
+  /// [hasQueriedStore] 스토어에 남은 구매를 실제로 물어봤는지, [storeError] 스토어가 알린 오류 (오류가 아니면 null)
+  void finishAfterRecheck({required bool hasQueriedStore, Object? storeError, required bool isStoreError}) {
+    if (!_ref.read(creditPurchaseStateProvider).isBusy) return;
+    final grantedCredits = _recheckGrantedCredits;
+    if (grantedCredits != null) {
+      _flow.granted(grantedCredits);
+    } else if (_hasRecheckUnconfirmed || !hasQueriedStore || !isStoreError) {
+      _flow.needsRecheck(failureCode: CreditPurchaseErrorCode.verify);
+    } else {
+      _flow.failed(storeError, CreditPurchaseErrorCode.store);
+    }
   }
 
   /// 이 상품 id 가 크레딧 꾸러미인가 (구독 상품이 아니면 소모성으로 봄)
@@ -165,13 +219,18 @@ class CreditPurchaseCoordinator {
   }
 
   /// 확인 실패: 거래는 남겨 둠. 400 은 다시 해도 같아 실패로 끝냄, 그 밖(연결 · 5xx)은 `다시 확인하기`
-  void _onVerifyFailed(StorePurchaseUpdate update, AppFailure? failure) {
+  void _onVerifyFailed(
+    StorePurchaseUpdate update,
+    AppFailure? failure, {
+    required bool isAutomaticRecheck,
+  }) {
     final isRetryable = failure == null || failure.server?.statusCode != 400;
     AppLogger.info('[credit purchase] verification failed : ${failure?.badgeOr(CreditPurchaseErrorCode.verify)} retryable=$isRetryable');
     if (isRetryable) {
       _lastUnsettledPurchase = update;
+      _hasRecheckUnconfirmed = true;
       _flow.needsRecheck(failure: failure, failureCode: CreditPurchaseErrorCode.verify);
-    } else {
+    } else if (!isAutomaticRecheck) {
       _flow.failed(failure, CreditPurchaseErrorCode.verify);
     }
   }

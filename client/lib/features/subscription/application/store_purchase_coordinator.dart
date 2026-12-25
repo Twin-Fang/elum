@@ -17,8 +17,8 @@ import 'plan_purchase_notifier.dart';
 import 'plan_store_catalog.dart';
 import 'store_purchase_verifier.dart';
 
-/// 구매 복원 결과 3개: 되찾음, 되찾을 것 없음, 실패
-enum PlanRestoreResult { restored, nothingToRestore, failed }
+/// 구매 복원 결과 4개: 되찾음, 아직 확인 중, 되찾을 것 없음, 실패
+enum PlanRestoreResult { restored, stillChecking, nothingToRestore, failed }
 
 /// 구매 복원 결과 + 실패 원인
 class PlanRestoreOutcome {
@@ -58,13 +58,12 @@ class StorePurchaseCoordinator {
   StoreBillingClient get _store => _ref.read(storeBillingClientProvider);
   PlanPurchaseNotifier get _flow => _ref.read(planPurchaseStateProvider.notifier);
 
-  /// 구매 소식 듣기 시작 + Android 미확인 구매 다시 확인 (앱 시작 · 요금제 화면 열 때, 여러 번 불러도 1번)
+  /// 구매 소식 듣기 시작(1번) + Android 미확인 구매 다시 확인(부를 때마다: 앱 시작 · 로그인 뒤 · 요금제 화면 열 때)
   ///
   /// 보호자 기기 + 스토어 연동일 때만 (서버 판매 스위치와 무관 — 기존 구독 갱신·미확인 결제 처리 유지). 이룸이 기기는 스토어를 건드리지 않음
   Future<void> start() async {
-    if (_purchaseSubscription != null) return;
     if (!_ref.read(isPlanStoreConnectedProvider)) return;
-    _purchaseSubscription = _store.purchaseUpdates.listen(
+    _purchaseSubscription ??= _store.purchaseUpdates.listen(
       (updates) => unawaited(_onPurchaseUpdates(updates)),
       onError: (Object error, StackTrace stack) =>
           AppLogger.error('[plan purchase] stream failed', error, stack),
@@ -76,6 +75,9 @@ class StorePurchaseCoordinator {
   Future<void> buy(PlanOffer offer) async {
     if (!_flow.apply(const PlanPurchaseEvent.purchaseRequested())) return;
     await start();
+    await _verifier.waitForVerifications();
+    // 남은 구매 재확인으로 Pro 가 켜졌거나 확인 중이면 결제창을 열지 않음 (월간 + 연간 이중 결제 방지)
+    if (_ref.read(planPurchaseStateProvider).phase != PlanPurchasePhase.purchasing) return;
     final memberId = await _readMemberId();
     if (!isPurchaseAccountToken(memberId)) {
       AppLogger.info('[plan purchase] rejected : member id is not a uuid');
@@ -119,6 +121,7 @@ class StorePurchaseCoordinator {
     switch (outcome.result) {
       case PlanRestoreResult.restored:
         _flow.apply(const PlanPurchaseEvent.verificationFinished(StoreVerification.active));
+      case PlanRestoreResult.stillChecking:
       case PlanRestoreResult.nothingToRestore:
         _flow.apply(const PlanPurchaseEvent.verificationFinished(StoreVerification.pending));
       case PlanRestoreResult.failed:
@@ -131,7 +134,7 @@ class StorePurchaseCoordinator {
     }
   }
 
-  /// 구매 복원: 스토어 복원 > 복원 소식 서버 확인 대기 > 회원 정보 다시 받아 Pro 인지 확인
+  /// 구매 복원: 스토어 복원 > 복원 소식 서버 확인 대기 > 스토어 구독이 있을 때만 성공 (체험·선물 Pro 는 되찾은 것 아님)
   Future<PlanRestoreOutcome> restore() async {
     await start();
     _verifier.beginRestore();
@@ -140,12 +143,19 @@ class StorePurchaseCoordinator {
       await Future<void>.delayed(_restoreSettleDelay);
       await _verifier.waitForVerifications();
       final failure = _verifier.restoreFailure;
-      final member = await _ref.refresh(memberProvider.future);
-      if (member?.entitlements.isPro == true) {
+      _ref.invalidate(memberProvider);
+      final member = await _ref.read(memberProvider.future);
+      // 이번에 확인됐거나, 서버가 이미 아는 스토어 구독 (스토어 소식이 늦어도 구독자는 성공)
+      final hasStoreSubscription =
+          member?.entitlements.isPro == true && member?.subscription?.isStorePurchase == true;
+      if (_verifier.hasRestoredActive || hasStoreSubscription) {
         return const PlanRestoreOutcome(PlanRestoreResult.restored);
       }
       if (failure != null) {
         return PlanRestoreOutcome(PlanRestoreResult.failed, failure: failure);
+      }
+      if (_verifier.isRestoreStillChecking) {
+        return const PlanRestoreOutcome(PlanRestoreResult.stillChecking);
       }
       return const PlanRestoreOutcome(PlanRestoreResult.nothingToRestore);
     } catch (error, stack) {
@@ -194,32 +204,51 @@ class StorePurchaseCoordinator {
         _flow.apply(const PlanPurchaseEvent.storeCanceled());
         await _ref.read(creditPurchaseCoordinatorProvider).onStoreUpdate(update);
       case StorePurchaseStatus.error:
-        await _recheckUnsettledPurchases();
-        // 되찾은 구매가 있으면 흐름이 확인 단계로 넘어가 아래 실패는 무시됨
-        _flow.apply(PlanPurchaseEvent.storeFailed(update.errorCode));
-        await _ref.read(creditPurchaseCoordinatorProvider).onStoreUpdate(update);
       case StorePurchaseStatus.pending:
       case StorePurchaseStatus.purchased:
       case StorePurchaseStatus.restored:
-        await _recheckUnsettledPurchases();
+        final isStoreError = update.status == StorePurchaseStatus.error;
+        final credit = _ref.read(creditPurchaseCoordinatorProvider)..beginResultRecheck();
+        final hasQueriedStore = await _recheckUnsettledPurchases();
+        // 되찾은 구매가 있으면 흐름이 확인 단계로 넘어가 아래 결과는 무시됨. 스토어에 못 물어봤으면 확인 중
+        if (isStoreError) {
+          _flow.apply(hasQueriedStore
+              ? PlanPurchaseEvent.storeFailed(update.errorCode)
+              : const PlanPurchaseEvent.verificationFailed(null, isRetryable: true));
+        }
+        credit.finishAfterRecheck(
+          hasQueriedStore: hasQueriedStore,
+          storeError: update.errorCode,
+          isStoreError: isStoreError,
+        );
     }
   }
 
   /// Android: acknowledge 안 된 지난 구매를 조용히 다시 확인 (서버 확인이 끊긴 결제)
-  Future<void> _recheckUnsettledPurchases() async {
-    if (!_verifier.canCallServer) return;
+  /// 반환: 스토어에 남은 구매를 물어봤는지
+  Future<bool> _recheckUnsettledPurchases() async {
+    if (!_verifier.canCallServer) return false;
     try {
       final purchases = await _store.unsettledPastPurchases();
       for (final purchase in purchases) {
         if (!isSubscriptionProduct(purchase.productId)) {
           await _ref.read(creditPurchaseCoordinatorProvider).recheckSilently(purchase);
         } else if (purchase.status == StorePurchaseStatus.purchased) {
-          await _verifier.verify(purchase);
+          await _verifier.verify(purchase, isAutomaticRecheck: true);
         }
       }
+      return true;
     } catch (error, stack) {
       AppLogger.error('[plan purchase] past purchases failed', error, stack);
+      return false;
     }
+  }
+
+  /// 로그인 뒤: 앞 계정의 `다시 확인` 대상을 버리고 남은 결제를 이 계정으로 확인
+  Future<void> recheckAfterSignIn() async {
+    _verifier.forgetUnsettled();
+    _ref.read(creditPurchaseCoordinatorProvider).forgetUnsettled();
+    await start();
   }
 
   Future<String?> _readMemberId() async {
