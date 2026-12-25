@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/text/keep_words.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/app_pressable.dart';
 import '../../../../core/widgets/pro_badge.dart';
@@ -68,7 +69,12 @@ class RoutineMemoryHeroCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (isProBadgeShown) ...[const ProBadge(), SizedBox(height: space.xs.h)],
-                      Text(l10n.memoryHeroTitle(elumiName), style: context.typo.cardTitle.copyWith(color: colors.textPrimary, height: 1.3)),
+                      // 그림 옆 좁은 칸: 큰 글자에서 낱말 중간(`메모 / 리`)이 아니라 띄어쓰기에서 꺾음
+                      Text(
+                        shapeForWrap(l10n.memoryHeroTitle(elumiName), context.appLocale),
+                        semanticsLabel: l10n.memoryHeroTitle(elumiName),
+                        style: context.typo.cardTitle.copyWith(color: colors.textPrimary, height: 1.3),
+                      ),
                       SizedBox(height: space.xs.h),
                       Text(l10n.memoryHeroBody, style: context.typo.creditBody.copyWith(color: colors.textSecondary)),
                     ],
