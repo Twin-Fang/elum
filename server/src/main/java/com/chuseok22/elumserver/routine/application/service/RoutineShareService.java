@@ -98,6 +98,12 @@ public class RoutineShareService {
       .isPresent();
   }
 
+  /** 원본 일과가 남아 있는가 (없으면 호칭을 알 수 없다) */
+  @Transactional(readOnly = true)
+  public boolean isSourcePresent(String routineId) {
+    return routineId != null && routineRepository.existsById(routineId);
+  }
+
   /**
    * 일과의 이룸이 호칭 (글 고치기 때 한마디 이름 가리기용): 일과가 지워졌으면 null, 권한 확인 없음(글쓴이 확인은 호출부)
    */

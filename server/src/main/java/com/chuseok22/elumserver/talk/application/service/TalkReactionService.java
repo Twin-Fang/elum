@@ -182,11 +182,18 @@ public class TalkReactionService {
   @Transactional
   public void deleteComment(Caller caller, String commentId) {
     TalkComment comment = talkCommentRepository.findById(commentId)
-      .filter(found -> found.getStatus() == TalkCommentStatus.VISIBLE)
+      .filter(found -> found.getStatus() == TalkCommentStatus.VISIBLE || isOwnHiddenComment(caller, found))
       .orElseThrow(() -> new CustomException(ErrorCode.TALK_COMMENT_NOT_FOUND));
     if (!comment.getAuthorMemberId().equals(caller.memberId())) {
       log.warn("[talk comment] rejected 403 : not the author");
       throw new CustomException(ErrorCode.TALK_NOT_AUTHOR);
+    }
+    // 가린 댓글은 본문만 비우고 상태는 남긴다 (가린 기록). 가릴 때 이미 뺐으므로 댓글 수는 그대로
+    if (comment.getStatus() == TalkCommentStatus.HIDDEN_BY_ADMIN) {
+      comment.setBody("");
+      talkCommentRepository.save(comment);
+      log.info("[talk comment] hidden comment body removed : postId={}", comment.getPostId());
+      return;
     }
     // 내가 바꾼 경우에만 댓글 수 감소 (동시에 두 번 지워도 한 번만)
     int changedCount = talkCommentRepository.updateStatusIfVisible(
@@ -195,6 +202,12 @@ public class TalkReactionService {
       talkPostRepository.decreaseCommentCount(comment.getPostId());
       log.info("[talk comment] deleted : postId={}", comment.getPostId());
     }
+  }
+
+  // 내용이 남아 있는 내 가린 댓글 (남의 것은 없는 댓글)
+  private static boolean isOwnHiddenComment(Caller caller, TalkComment comment) {
+    return comment.getStatus() == TalkCommentStatus.HIDDEN_BY_ADMIN
+      && comment.getAuthorMemberId().equals(caller.memberId()) && !comment.getBody().isEmpty();
   }
 
   // 보이지 않는 글은 없는 글로 취급

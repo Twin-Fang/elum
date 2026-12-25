@@ -287,6 +287,7 @@ enum ServerErrorCode {
   talkCommentNotFound('TALK_COMMENT_NOT_FOUND'),
   talkRulesNotAgreed('TALK_RULES_NOT_AGREED'),
   talkNotAuthor('TALK_NOT_AUTHOR'),
+  talkNoteSourceGone('TALK_NOTE_SOURCE_GONE'),
   talkRoutineNotShareable('TALK_ROUTINE_NOT_SHAREABLE'),
   talkRoutineNotMine('TALK_ROUTINE_NOT_MINE'),
   talkAlreadyShared('TALK_ALREADY_SHARED'),
