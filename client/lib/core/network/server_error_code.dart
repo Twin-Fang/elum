@@ -288,6 +288,7 @@ enum ServerErrorCode {
   talkRulesNotAgreed('TALK_RULES_NOT_AGREED'),
   talkNotAuthor('TALK_NOT_AUTHOR'),
   talkRoutineNotShareable('TALK_ROUTINE_NOT_SHAREABLE'),
+  talkRoutineNotMine('TALK_ROUTINE_NOT_MINE'),
   talkAlreadyShared('TALK_ALREADY_SHARED'),
   talkTextTooLong('TALK_TEXT_TOO_LONG'),
   talkTextNotAllowed('TALK_TEXT_NOT_ALLOWED'),

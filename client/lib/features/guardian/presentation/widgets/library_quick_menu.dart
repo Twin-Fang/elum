@@ -99,7 +99,8 @@ List<QuickMenuRow<LibraryMenuAction>> libraryMenuRows(
       icon: AppAssets.iconCopy,
       label: l10n.routineLibraryMenuCopy,
     ),
-    if (canShareToTalk)
+    // 올리기는 내가 만든 일과만. 이미 올린 내 글은 계속 열 수 있다
+    if (canShareToTalk && (isMine || hasSharedPost))
       QuickMenuRow(
         value: LibraryMenuAction.shareToTalk,
         icon: AppAssets.iconBook,

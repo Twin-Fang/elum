@@ -157,7 +157,7 @@ public interface TalkControllerDocs {
     summary = "이야기 올리기 미리보기",
     description = """
       올리기 전에 이룸이 이름을 가린 글과 사진 카드 여부를 보여줍니다. 저장하지 않습니다.
-      나눌 수 없는 일과면 400 `TALK_ROUTINE_NOT_SHAREABLE`.
+      나눌 수 없는 일과면 400 `TALK_ROUTINE_NOT_SHAREABLE`, 남이 만든 일과면 403 `TALK_ROUTINE_NOT_MINE`.
       """
   )
   @SecurityRequirement(name = "bearerAuth")
@@ -179,7 +179,7 @@ public interface TalkControllerDocs {
       **검사**
       1. 이용 규칙에 동의하지 않았으면 403 `TALK_RULES_NOT_AGREED`.
       2. 분류가 6개 중 하나가 아니면 400 `INVALID_INPUT_VALUE`.
-      3. 나눌 수 없는 일과면 400 `TALK_ROUTINE_NOT_SHAREABLE`, 이미 나눈 일과면 409 `TALK_ALREADY_SHARED`.
+      3. 남이 만든 일과면 403 `TALK_ROUTINE_NOT_MINE`, 나눌 수 없는 일과면 400 `TALK_ROUTINE_NOT_SHAREABLE`, 이미 나눈 일과면 409 `TALK_ALREADY_SHARED`.
       4. 금칙어가 있으면 400 `TALK_TEXT_NOT_ALLOWED`, 한마디가 길면 400 `TALK_TEXT_TOO_LONG`.
       """
   )

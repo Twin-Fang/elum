@@ -54,6 +54,7 @@ public class RoutineShareService {
   @Transactional(readOnly = true)
   public RoutineShareSnapshot snapshotForShare(Caller caller, String routineId) {
     Routine original = shareableOriginalOf(caller, routineId, ErrorCode.TALK_ROUTINE_NOT_SHAREABLE);
+    requireCreator(caller, original, ErrorCode.TALK_ROUTINE_NOT_MINE);
     return toSnapshot(original);
   }
 
@@ -66,10 +67,7 @@ public class RoutineShareService {
   @Transactional(readOnly = true)
   public RoutineShareSnapshot snapshotForLinkShare(Caller caller, String routineId) {
     Routine original = shareableOriginalOf(caller, routineId, ErrorCode.TALK_LINK_ROUTINE_NOT_SHAREABLE);
-    if (!caller.memberId().equals(original.getCreatedBy())) {
-      log.info("[talk link] rejected 403 : routine is not created by caller");
-      throw new CustomException(ErrorCode.TALK_LINK_ROUTINE_NOT_MINE);
-    }
+    requireCreator(caller, original, ErrorCode.TALK_LINK_ROUTINE_NOT_MINE);
     return toSnapshot(original);
   }
 
@@ -224,6 +222,14 @@ public class RoutineShareService {
       throw new CustomException(notShareableCode);
     }
     return original;
+  }
+
+  /** 밖으로 내보내는 것(이야기 글·링크)은 원본을 만든 보호자만. 사진이 든 일과라 함께 돌본다는 것만으로는 안 된다 */
+  private static void requireCreator(Caller caller, Routine original, ErrorCode notMineCode) {
+    if (!caller.memberId().equals(original.getCreatedBy())) {
+      log.info("[routine share] rejected 403 : routine of another guardian, routineId={}", original.getId());
+      throw new CustomException(notMineCode);
+    }
   }
 
   private static RoutineShareSnapshot toSnapshot(Routine original) {
