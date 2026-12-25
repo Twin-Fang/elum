@@ -244,6 +244,9 @@ class LockScreenSnapshot {
   /// [now] 날짜의 요약인가 (어제 받아 둔 요약은 "앱을 열어 확인" 으로 대신함)
   bool isFreshOn(DateTime now) => dateKey == dateKeyOf(now);
 
+  /// 오늘 요약이고 일과를 모두 끝냈는지 (일과가 없는 날은 아님)
+  bool isAllDoneOn(DateTime now) => isFreshOn(now) && totalCount > 0 && doneCount >= totalCount;
+
   // 서비스 날짜 기준 yyyy-MM-dd (#1741)
   static String dateKeyOf(DateTime instant) {
     final date = serviceDateOf(instant);

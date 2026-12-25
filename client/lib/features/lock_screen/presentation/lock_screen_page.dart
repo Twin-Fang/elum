@@ -139,7 +139,7 @@ class LockScreenCardView extends StatelessWidget {
     if (mode == LockScreenMode.elumi) {
       return LockScreenFrame(
         onClose: onClose,
-        body: const ElumiLockFallbackCard(),
+        body: ElumiLockFallbackCard(isAllDone: snapshot != null && snapshot.isAllDoneOn(now)),
         actions: [
           ElumButton(
             label: context.l10n.lockScreenOpenApp,
