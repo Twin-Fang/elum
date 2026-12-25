@@ -16,8 +16,10 @@ import '../../data/guardian_voice_api.dart';
 import '../../data/guardian_voice_recorder.dart';
 import 'card_voice_view.dart';
 import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
+import '../../../../core/assets/app_assets.dart';
+import 'card_edit_chip.dart';
 
-/// 카드 수정 시트 안의 보호자 목소리 칸 (Pro): 녹음 > 멈춤 > 올리기 > 듣기 · 다시 녹음 · 지우기
+/// 카드 수정 시트 안의 보호자 목소리 칸 (Pro): 녹음 > 멈춤 > 올리기 > 듣기 · 다시 녹음 · 지우기 (Free 는 살 수 있을 때 PRO 입구 칩)
 ///
 /// 상태 전환만 맡고 그리기는 [CardVoiceView]. 마이크가 막혀도 카드는 기본 목소리로 계속 읽힘
 /// 서버 id 가 있는 카드에서만 (사진 칸과 같은 조건)
@@ -30,9 +32,9 @@ class CardVoiceBlock extends ConsumerStatefulWidget {
   /// 칸 최소 높이 (임시 시안 — 시트 입력칸 68 보다 조금 크게). 글이 길면 더 자람
   static const minHeight = 76.0;
 
-  /// 칸을 둘지: Pro 이거나 녹음이 남아 있을 때 (결제 전에는 Free 에게 녹음 칸을 보이지 않음)
-  static bool isShownFor({required bool canUseGuardianVoice, required String? guardianVoicePath}) =>
-      canUseGuardianVoice || guardianVoicePath != null;
+  /// 칸을 둘지: 입구 대상(Pro · Free 인데 살 수 있음)이거나 녹음이 남아 있을 때
+  static bool isShownFor({required bool canShowGuardianVoiceEntry, required String? guardianVoicePath}) =>
+      canShowGuardianVoiceEntry || guardianVoicePath != null;
 
   @override
   ConsumerState<CardVoiceBlock> createState() => _CardVoiceBlockState();
@@ -273,10 +275,23 @@ class _CardVoiceBlockState extends ConsumerState<CardVoiceBlock> {
 
   @override
   Widget build(BuildContext context) {
+    final access = ref.watch(planAccessProvider);
+    final voiceKey = _voiceKey();
+    // Free 이고 남은 녹음 없음 > 녹음 칸 대신 PRO 입구 칩
+    if (voiceKey == null && access.shouldShowTeaserFor(PlanBenefit.guardianVoice)) {
+      return Center(
+        child: CardEditChip(
+          asset: AppAssets.iconMicrophone,
+          label: context.l10n.guardianVoiceRecordAction,
+          shouldShowProBadge: true,
+          onTap: () => explainProFeature(context, ref, benefit: PlanBenefit.guardianVoice),
+        ),
+      );
+    }
     return CardVoiceView(
       phase: _phase,
-      canRecord: ref.watch(planAccessProvider).canUseGuardianVoice,
-      voiceKey: _voiceKey(),
+      canRecord: access.canUseGuardianVoice,
+      voiceKey: voiceKey,
       isPlaying: _isPlaying,
       elapsedSeconds: _elapsedSeconds,
       recordedSeconds: _recordedSeconds,

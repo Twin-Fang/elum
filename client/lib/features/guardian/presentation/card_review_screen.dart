@@ -44,6 +44,7 @@ import '../../../core/widgets/elum_danger_confirm_dialog.dart';
 import '../../../shared/models/image_style.dart';
 import '../../member/application/member_providers.dart';
 import '../../member/application/plan_access.dart';
+import '../../subscription/domain/plan_benefit.dart';
 import '../application/credit_cost_preview.dart';
 import '../data/card_photo.dart';
 import '../domain/card_add_picture_choice.dart';
