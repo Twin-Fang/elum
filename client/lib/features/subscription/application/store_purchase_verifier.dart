@@ -33,6 +33,9 @@ class StorePurchaseVerifier {
   bool _isRestoring = false;
   Object? _restoreFailure;
 
+  /// 이번 복원에서 스토어 구독이 서버 확인(ACTIVE)까지 됐는지
+  bool _hasRestoredActive = false;
+
   /// 복원 소식 서버 확인을 기다리는 최대 시간
   static const _restoreMaxWait = Duration(seconds: 20);
   static const _restorePollInterval = Duration(milliseconds: 200);
@@ -46,10 +49,13 @@ class StorePurchaseVerifier {
   void beginRestore() {
     _isRestoring = true;
     _restoreFailure = null;
+    _hasRestoredActive = false;
   }
 
   /// 복원 중 모은 마지막 확인 실패 원인 (없으면 null)
   Object? get restoreFailure => _restoreFailure;
+
+  bool get hasRestoredActive => _hasRestoredActive;
 
   void endRestore() => _isRestoring = false;
 
@@ -77,6 +83,9 @@ class StorePurchaseVerifier {
       if (verificationResult.verification.isSettled) {
         await _settle(update, verificationResult.verification);
         _forgetUnsettled(update);
+        if (_isRestoring && verificationResult.verification == StoreVerification.active) {
+          _hasRestoredActive = true;
+        }
       } else {
         _rememberUnsettled(update);
       }

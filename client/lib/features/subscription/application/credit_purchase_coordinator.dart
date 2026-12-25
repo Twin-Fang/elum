@@ -58,7 +58,10 @@ class CreditPurchaseCoordinator {
       if (error.code == _duplicateTransactionCode) {
         // 이전 결제가 확인을 기다림 > 다시 결제시키지 않고 그 거래를 다시 확인
         AppLogger.info('[credit purchase] unfinished transaction exists : recheck');
-        await retryVerification();
+        // 남은 거래를 못 찾으면 조용히 끝내지 않고 안내
+        if (!await retryVerification()) {
+          _flow.failed(error, CreditPurchaseErrorCode.store);
+        }
         return;
       }
       AppLogger.error('[credit purchase] buy failed', error, stack, {'code': error.code});
@@ -85,18 +88,22 @@ class CreditPurchaseCoordinator {
   }
 
   /// `다시 확인하기`: 남은 구매를 다시 보냄. 기억한 구매가 없으면 스토어에 남은 거래를 다시 받아 확인
-  Future<void> retryVerification() async {
+  /// 반환: 확인할 구매를 찾았는지
+  Future<bool> retryVerification() async {
     final unsettled = _lastUnsettledPurchase;
     if (unsettled != null) {
       await verify(unsettled);
-      return;
+      return true;
     }
+    var hasFoundPurchase = false;
     _flow.startVerifying();
     try {
       await _store.restore();
       for (final purchase in await _store.unsettledPastPurchases()) {
         if (!isCreditProduct(purchase.productId)) continue;
-        if (purchase.status == StorePurchaseStatus.purchased) await verify(purchase);
+        if (purchase.status != StorePurchaseStatus.purchased) continue;
+        hasFoundPurchase = true;
+        await verify(purchase);
       }
     } catch (error, stack) {
       AppLogger.error('[credit purchase] recheck failed', error, stack);
@@ -106,6 +113,7 @@ class CreditPurchaseCoordinator {
       refreshCreditSummary(_ref);
       _flow.settledSilently();
     }
+    return hasFoundPurchase;
   }
 
   /// 서버 확인 한 건 (순서: 증빙 > 서버 > 마무리 > 잔액 다시 받기)

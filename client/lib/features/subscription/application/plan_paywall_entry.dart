@@ -97,6 +97,9 @@ Future<void> openStoreSubscriptionManagement(BuildContext context, WidgetRef ref
 void startStorePurchaseSync(WidgetRef ref) =>
     unawaited(ref.read(storePurchaseCoordinatorProvider).start());
 
+/// 로그인 뒤 남은 결제 다시 확인 (화면 없는 곳에서 부름)
+void recheckStorePurchases(Ref ref) => unawaited(ref.read(storePurchaseCoordinatorProvider).start());
+
 /// 서버가 'Pro 기능'이라 거절한 코드 7개 (앱 판정이 늦었거나 Pro 가 막 끝남). 실패 팝업이 아니라 Pro 안내로 돌림
 const _proOnlyRejectionCodes = {
   ServerErrorCode.aiImageNotAllowed,

@@ -58,13 +58,12 @@ class StorePurchaseCoordinator {
   StoreBillingClient get _store => _ref.read(storeBillingClientProvider);
   PlanPurchaseNotifier get _flow => _ref.read(planPurchaseStateProvider.notifier);
 
-  /// 구매 소식 듣기 시작 + Android 미확인 구매 다시 확인 (앱 시작 · 요금제 화면 열 때, 여러 번 불러도 1번)
+  /// 구매 소식 듣기 시작(1번) + Android 미확인 구매 다시 확인(부를 때마다: 앱 시작 · 로그인 뒤 · 요금제 화면 열 때)
   ///
   /// 보호자 기기 + 스토어 연동일 때만 (서버 판매 스위치와 무관 — 기존 구독 갱신·미확인 결제 처리 유지). 이룸이 기기는 스토어를 건드리지 않음
   Future<void> start() async {
-    if (_purchaseSubscription != null) return;
     if (!_ref.read(isPlanStoreConnectedProvider)) return;
-    _purchaseSubscription = _store.purchaseUpdates.listen(
+    _purchaseSubscription ??= _store.purchaseUpdates.listen(
       (updates) => unawaited(_onPurchaseUpdates(updates)),
       onError: (Object error, StackTrace stack) =>
           AppLogger.error('[plan purchase] stream failed', error, stack),
@@ -131,7 +130,7 @@ class StorePurchaseCoordinator {
     }
   }
 
-  /// 구매 복원: 스토어 복원 > 복원 소식 서버 확인 대기 > 회원 정보 다시 받아 Pro 인지 확인
+  /// 구매 복원: 스토어 복원 > 복원 소식 서버 확인 대기 > 스토어 구독이 확인됐을 때만 성공 (체험·선물 Pro 는 되찾은 것 아님)
   Future<PlanRestoreOutcome> restore() async {
     await start();
     _verifier.beginRestore();
@@ -140,8 +139,10 @@ class StorePurchaseCoordinator {
       await Future<void>.delayed(_restoreSettleDelay);
       await _verifier.waitForVerifications();
       final failure = _verifier.restoreFailure;
-      final member = await _ref.refresh(memberProvider.future);
-      if (member?.entitlements.isPro == true) {
+      // 요금제 표시 갱신
+      _ref.invalidate(memberProvider);
+      await _ref.read(memberProvider.future);
+      if (_verifier.hasRestoredActive) {
         return const PlanRestoreOutcome(PlanRestoreResult.restored);
       }
       if (failure != null) {
