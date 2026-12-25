@@ -34,7 +34,7 @@ public class TalkLinkService {
   private final RoutineShareService routineShareService;
 
   /**
-   * 링크 만들기: 입력 확인 > 스냅샷(내가 만든 공유 가능 일과) > 켜진 링크 있으면 그대로 > 없으면 링크 글 저장
+   * 링크 만들기: 입력 확인 > 스냅샷(내가 만든 공유 가능 일과) > 가린 글 확인 > 켜진 링크 있으면 그대로 > 없으면 링크 글 저장
    * 분류·한마디·이용 규칙 동의를 받지 않음 (피드에 오르지 않는 글)
    *
    * @throws CustomException 남이 만든 일과 TALK_LINK_ROUTINE_NOT_MINE, 공유 불가 TALK_LINK_ROUTINE_NOT_SHAREABLE,
@@ -47,6 +47,12 @@ public class TalkLinkService {
       throw new CustomException(ErrorCode.INVALID_INPUT_VALUE);
     }
     RoutineShareSnapshot snapshot = routineShareService.snapshotForLinkShare(caller, routineId);
+
+    // 운영에서 가린 글이 있는 일과는 링크를 만들지도 돌려주지도 않음
+    if (talkPostRepository.existsBySourceRoutineIdAndStatus(
+      snapshot.originalRoutineId(), TalkPostStatus.HIDDEN_BY_ADMIN)) {
+      throw new CustomException(ErrorCode.TALK_LINK_ROUTINE_NOT_SHAREABLE);
+    }
 
     // 같은 원본의 켜진 링크 (두 번 눌러도 링크는 하나)
     Optional<TalkPost> activeLink = talkPostRepository.findFirstBySourceRoutineIdAndStatusAndVisibility(

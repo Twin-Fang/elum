@@ -94,6 +94,11 @@ public class TalkPostService {
 
     // 올릴 수 있는 일과인지 (스냅샷, 같은 원본의 공개 글 중복)
     RoutineShareSnapshot snapshot = snapshotOf(caller, request.routineId());
+    // 운영에서 가린 글이 있는 일과는 공개 범위와 상관없이 다시 나누지 않음
+    if (talkPostRepository.existsBySourceRoutineIdAndStatus(
+      snapshot.originalRoutineId(), TalkPostStatus.HIDDEN_BY_ADMIN)) {
+      throw new CustomException(ErrorCode.TALK_ROUTINE_NOT_SHAREABLE);
+    }
     if (talkPostRepository.existsBySourceRoutineIdAndStatusAndVisibility(
       snapshot.originalRoutineId(), TalkPostStatus.VISIBLE, TalkPostVisibility.PUBLIC)) {
       throw new CustomException(ErrorCode.TALK_ALREADY_SHARED);
