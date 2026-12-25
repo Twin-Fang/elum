@@ -1,15 +1,46 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-24T02:27:41Z",
-    "currentVersion": "2.119.1",
+    "lastUpdated": "2026-12-25T06:02:15Z",
+    "currentVersion": "2.120.0",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 380
+    "totalReleases": 381
   },
   "releases": [
+    {
+      "version": "2.120.0",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-25",
+      "pr_number": 1792,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **새 기능**\n  * 초대·연결 링크를 누르면 앱이 바로 열려요\n  * 가족이 모두 새 버전을 쓰면, 오늘의 일과가 가족이 있는 곳의 날짜에 맞춰 바뀌어요\n\n* **버그 수정**\n  * iPhone에서 카카오톡에 갔다가 로그인하지 않고 돌아와도 로그인 화면이 멈추지 않아요\n  * iPhone에서 네이버 로그인 중에 다른 앱에 다녀와도 로그인이 이어져요\n  * 다른 언어를 써도 보호자 홈의 진행 표시가 그 언어로 나와요\n  * 글자를 크게 해도 이룸이 홈의 보상 글이 끊기지 않아요\n  * 구독 해지 안내의 메뉴 경로를 바로잡았어요\n\nStore release notes (translations)\n\n**en-US**\n- Tapping an invite or connection link now opens the app directly\n- When the whole family uses the new version, today's routine follows the date where your family lives\n- The sign-in screen no longer gets stuck when you come back from KakaoTalk without signing in on iPhone\n- Naver sign-in on iPhone continues after you switch to another app\n- The progress label on the guardian home now shows in your language\n- Reward text on the child home is no longer cut off with large text\n- Fixed the menu path for cancelling a subscription\n\n**ja-JP**\n- 招待・接続リンクをタップすると、アプリがすぐに開くようになりました\n- 家族全員が新しいバージョンを使うと、今日のルーティンが家族のいる場所の日付に合わせて切り替わります\n- iPhoneでKakaoTalkからログインせずに戻っても、ログイン画面が止まらなくなりました\n- iPhoneでNAVERログイン中に他のアプリを開いても、ログインが続くようになりました\n- 保護者ホームの進み具合の表示が、選んだ言語で出るようになりました\n- 文字を大きくしても、ごほうびの文が途切れなくなりました\n- 定期購入の解約案内のメニュー表記を直しました\n\n**zh-CN**\n- 点击邀请或连接链接即可直接打开应用\n- 全家都使用新版本后，今日日程会按家人所在地的日期切换\n- 在 iPhone 上从 KakaoTalk 未登录就返回时，登录界面不再卡住\n- 在 iPhone 上进行 NAVER 登录时切换到其他应用，登录也能继续\n- 监护人首页的进度标签现在会以所选语言显示\n- 放大字体时，奖励文字不再被截断\n- 修正了取消订阅说明中的菜单路径\n\n**es-419**\n- Al tocar un enlace de invitación o conexión, la app se abre directamente\n- Cuando toda la familia use la versión nueva, la rutina de hoy seguirá la fecha del lugar donde vive tu familia\n- En iPhone, la pantalla de inicio de sesión ya no se queda trabada al volver de KakaoTalk sin iniciar sesión\n- El inicio de sesión con Naver en iPhone continúa aunque cambies de app\n- El avance en la pantalla del tutor ahora aparece en tu idioma\n- El texto de la recompensa ya no se corta con letra grande\n- Corregimos la ruta del menú para cancelar la suscripción",
+      "parsed_changes": {
+        "새_기능": {
+          "title": "새 기능",
+          "items": [
+            "초대·연결 링크를 누르면 앱이 바로 열려요",
+            "가족이 모두 새 버전을 쓰면, 오늘의 일과가 가족이 있는 곳의 날짜에 맞춰 바뀌어요"
+          ]
+        },
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "iPhone에서 카카오톡에 갔다가 로그인하지 않고 돌아와도 로그인 화면이 멈추지 않아요",
+            "iPhone에서 네이버 로그인 중에 다른 앱에 다녀와도 로그인이 이어져요",
+            "다른 언어를 써도 보호자 홈의 진행 표시가 그 언어로 나와요",
+            "글자를 크게 해도 이룸이 홈의 보상 글이 끊기지 않아요",
+            "구독 해지 안내의 메뉴 경로를 바로잡았어요"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "2.119.1",
       "project_type": "flutter",
