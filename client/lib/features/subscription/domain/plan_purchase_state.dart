@@ -115,6 +115,9 @@ sealed class PlanPurchaseEvent {
 
   /// 요금제 화면을 닫음 (진행 중이면 그대로 둠)
   const factory PlanPurchaseEvent.dismissed() = _Dismissed;
+
+  /// 스토어 답이 끝내 없어 사용자가 화면을 닫음 (#1808)
+  const factory PlanPurchaseEvent.purchaseAbandoned() = _PurchaseAbandoned;
 }
 
 final class _PurchaseRequested extends PlanPurchaseEvent {
@@ -158,6 +161,10 @@ final class _Dismissed extends PlanPurchaseEvent {
   const _Dismissed();
 }
 
+final class _PurchaseAbandoned extends PlanPurchaseEvent {
+  const _PurchaseAbandoned();
+}
+
 /// 결제 단계 전이 (순수 함수)
 ///
 /// 규칙 3개
@@ -178,6 +185,9 @@ PlanPurchaseState reducePlanPurchase(
     case _Dismissed():
       // 결제창·확인 요청이 살아 있으면 결과를 받아야 함 > 그대로
       return state.isBusy ? state : PlanPurchaseState.idle;
+    case _PurchaseAbandoned():
+      // 확인 중(verifying)은 결제가 된 것 > 결과를 그대로 받음. 결제창 답만 기다리던 흐름만 처음으로
+      return state.phase == PlanPurchasePhase.purchasing ? PlanPurchaseState.idle : state;
     case _StoreCanceled():
     case _StorePending():
     case _StoreFailed():

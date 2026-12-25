@@ -162,6 +162,11 @@ class StorePurchaseCoordinator {
       AppLogger.info(
         '[plan purchase] store update : ${update.platform.name} ${update.status.name}',
       );
+      // Android 는 결제창 닫기·거절을 상품 id 없는 소식으로 보냄 > 어느 결제인지 몰라 두 흐름에 모두 알림 (#1808)
+      if (update.productId.isEmpty) {
+        await _onResultWithoutProduct(update);
+        continue;
+      }
       // 크레딧 꾸러미는 구독과 같은 구매 소식을 나눠 받음 > 상품 id 로 갈라 크레딧 쪽에 넘김
       if (!isSubscriptionProduct(update.productId)) {
         await _ref.read(creditPurchaseCoordinatorProvider).onStoreUpdate(update);
@@ -178,6 +183,25 @@ class StorePurchaseCoordinator {
         case StorePurchaseStatus.restored:
           await _verifier.verify(update);
       }
+    }
+  }
+
+  /// 상품 id 없는 결과: 진행 중인 흐름만 끝냄 (흐름이 없으면 두 쪽 다 무시)
+  /// 취소 말고는 결제가 됐을 수 있음 > 스토어에 남은 구매를 다시 확인 (돈 낸 사람을 실패로 두지 않게)
+  Future<void> _onResultWithoutProduct(StorePurchaseUpdate update) async {
+    switch (update.status) {
+      case StorePurchaseStatus.canceled:
+        _flow.apply(const PlanPurchaseEvent.storeCanceled());
+        await _ref.read(creditPurchaseCoordinatorProvider).onStoreUpdate(update);
+      case StorePurchaseStatus.error:
+        await _recheckUnsettledPurchases();
+        // 되찾은 구매가 있으면 흐름이 확인 단계로 넘어가 아래 실패는 무시됨
+        _flow.apply(PlanPurchaseEvent.storeFailed(update.errorCode));
+        await _ref.read(creditPurchaseCoordinatorProvider).onStoreUpdate(update);
+      case StorePurchaseStatus.pending:
+      case StorePurchaseStatus.purchased:
+      case StorePurchaseStatus.restored:
+        await _recheckUnsettledPurchases();
     }
   }
 
