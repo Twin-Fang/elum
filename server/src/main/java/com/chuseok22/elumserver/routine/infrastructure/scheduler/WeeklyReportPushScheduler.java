@@ -9,7 +9,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
- * 주간 리포트 월요일 알림 예약 작업: 월요일 한국 시각 8시부터 10시까지 매시 정각
+ * 주간 리포트 월요일 알림 예약 작업: 매시 정각 (가족 시간대마다 월요일 아침이 달라 시각 판정은 WeeklyReportPushService)
  * 첫 실행이 건수 상한에 막혀 남긴 이룸이를 다음 실행이 잇고, 이미 보낸 이룸이는 알림 묶음 키가 다시 보내지 않음
  */
 @Slf4j
@@ -20,7 +20,7 @@ public class WeeklyReportPushScheduler {
   private final WeeklyReportPushService weeklyReportPushService;
   private final MigrationLock migrationLock;
 
-  @Scheduled(cron = "${elum.routine.weekly-report-push-cron:0 0 8-10 * * MON}", zone = NotificationTime.ZONE_ID_NAME)
+  @Scheduled(cron = "${elum.routine.weekly-report-push-cron:0 0 * * * *}", zone = NotificationTime.ZONE_ID_NAME)
   public void run() {
     if (migrationLock.isBlockingScheduledJob("WeeklyReportPushScheduler")) {
       return;

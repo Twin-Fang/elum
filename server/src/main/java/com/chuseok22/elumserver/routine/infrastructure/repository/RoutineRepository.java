@@ -230,13 +230,13 @@ public interface RoutineRepository extends JpaRepository<Routine, String> {
   LocalDateTime findEarliestScheduledAtByProfileIdAndStatus(
     @Param("profileId") String profileId, @Param("status") RoutineStatus status);
 
-  /// 기간 안에 해당 상태 일과가 있는 이룸이 id (일과관리 복사본 제외)
+  /// 기간 안에 해당 상태 일과가 있는 그 시간대 가족의 이룸이 id (일과관리 복사본 제외)
   @Query("""
     select distinct r.profile.id from Routine r
-    where r.status = :status and r.scheduledAt between :from and :to and r.libraryOnly = false
+    where r.status = :status and r.scheduledAt between :from and :to and r.libraryOnly = false and r.profile.timeZone = :timeZone
     """)
   List<String> findProfileIdsWithStatusBetween(
-    @Param("status") RoutineStatus status, @Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
+    @Param("status") RoutineStatus status, @Param("from") LocalDateTime from, @Param("to") LocalDateTime to, @Param("timeZone") String timeZone);
 
   // --- AI 메모리 ---
 

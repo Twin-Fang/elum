@@ -912,7 +912,7 @@ public enum ConfigKey {
   ),
   WEEKLY_REPORT_PUSH_ENABLED(
     ConfigGroup.WEEKLY_REPORT, "주간 리포트 월요일 알림",
-    "켜면 매주 월요일 아침(한국 시각 8시) 주간 리포트 권한이 있는 보호자에게 '한 주 리포트가 왔어요' 알림을 보낸다. "
+    "켜면 매주 월요일 아침(가족 시간대 8시, 시간대를 정하지 않은 가족은 한국 시각) 주간 리포트 권한이 있는 보호자에게 '한 주 리포트가 왔어요' 알림을 보낸다. "
       + "지난주에 마친 일과가 있는 이룸이만, 같은 주는 한 번만 보낸다. Free 보호자 포함 여부는 '주간 리포트 알림 Free 포함'",
     ConfigValueType.BOOLEAN, List.of(), "false"
   ),
