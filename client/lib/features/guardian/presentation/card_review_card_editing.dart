@@ -41,12 +41,12 @@ mixin CardReviewCardEditing<T extends ConsumerStatefulWidget>
       // 서버 id 가 있는 카드만 사진으로 바꿀 수 있다. 아니면 칩이 없다.
       photo: serverCard,
       shouldStartPhotoPick: shouldStartPhotoPick && serverCard != null,
-      // 녹음 칸: 서버 카드이고 Pro 이거나 녹음이 남아 있을 때만 (Free 에게는 녹음 전 칸을 보이지 않음)
+      // 녹음 칸: 서버 카드이고 입구 대상이거나 녹음이 남아 있을 때만
       voice:
           CardVoiceBlock.isShownFor(
-            canUseGuardianVoice: ref
+            canShowGuardianVoiceEntry: ref
                 .read(planAccessProvider)
-                .canUseGuardianVoice,
+                .shouldShowEntryFor(PlanBenefit.guardianVoice),
             guardianVoicePath: card.guardianVoicePath,
           )
           ? serverCard

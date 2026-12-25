@@ -8,8 +8,10 @@ import '../../../core/widgets/elum_button.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_sheet_action_row.dart';
 import '../../../core/widgets/gem_loading_centerpiece.dart';
+import '../../../core/widgets/elum_guide_panel.dart';
+import '../../../core/widgets/pro_badge.dart';
 
-/// 결제 단계 안내 한 덩이: 제목 > 설명 > 버튼 (하나면 꽉 찬 버튼, 둘이면 시트 버튼 줄)
+/// 결제 단계 안내 한 덩이: 머리 그림 > PRO 배지 > 제목 > 설명 > 버튼 (하나면 꽉 찬 버튼, 둘이면 시트 버튼 줄)
 /// 코드가 있으면 실패: 구역 실패 공통 모양([ElumErrorView] 작은 모드)으로 (#1704)
 class PlanStateMessage extends StatelessWidget {
   const PlanStateMessage({
@@ -54,12 +56,15 @@ class PlanStateMessage extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: context.space.xs.w),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: typo.sheetStepTitle.copyWith(color: colors.sheetTitleText)),
+                const ElumGuideIllustration(asset: AppAssets.myPlanProLumi, size: ElumGuideIllustrationSize.dialog),
+                SizedBox(height: context.space.sm.h),
+                const ProBadge(),
+                SizedBox(height: context.space.sm.h),
+                Text(title, textAlign: TextAlign.center, style: typo.sheetStepTitle.copyWith(color: colors.sheetTitleText)),
                 if (body != null) ...[
                   SizedBox(height: context.space.xs.h),
-                  Text(body, style: typo.sheetDescription.copyWith(color: colors.sheetTitleText)),
+                  Text(body, textAlign: TextAlign.center, style: typo.sheetDescription.copyWith(color: colors.sheetTitleText)),
                 ],
               ],
             ),
