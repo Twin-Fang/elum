@@ -58,6 +58,13 @@ Future<void> restorePlanPurchases(BuildContext context, WidgetRef ref) async {
         title: l10n.planRestoreDone,
         actions: [ElumDialogAction(label: l10n.commonConfirm)],
       );
+    case PlanRestoreResult.stillChecking:
+      await showElumDialog<void>(
+        context: context,
+        title: l10n.planVerificationPendingTitle,
+        message: l10n.planVerificationPendingBody,
+        actions: [ElumDialogAction(label: l10n.commonConfirm)],
+      );
     case PlanRestoreResult.nothingToRestore:
       await showPlanRestoreNothingDialog(context);
     case PlanRestoreResult.failed:

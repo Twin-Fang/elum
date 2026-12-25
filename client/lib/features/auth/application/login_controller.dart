@@ -9,6 +9,7 @@ import '../../onboarding/application/onboarding_notifier.dart';
 import '../../notification/application/push_token_registrar.dart';
 import '../../notification/application/unread_summary_provider.dart';
 import '../../profile/application/profile_session.dart';
+import '../../subscription/application/plan_paywall_entry.dart';
 import '../data/auth_repository.dart';
 import '../data/oauth_sdk.dart';
 import 'account_reset.dart';
@@ -52,6 +53,8 @@ class LoginController {
     await _ref.read(childRoutineProvider.notifier).hydrate();
     // 이 기기가 이미 알림 권한을 받아 둔 상태면 새 계정으로 푸시 토큰 등록 (기다리지 않음, 실패는 안에서 기록)
     unawaited(_ref.read(pushTokenRegistrarProvider).syncRegistration());
+    // 로그아웃 상태에서 남은 결제를 이 계정으로 다시 확인 (Android 는 확인 안 되면 자동 환불)
+    recheckStorePurchases(_ref);
   }
 
   /// 이전 계정의 이룸이 정보를 메모리에서 잊는다.
