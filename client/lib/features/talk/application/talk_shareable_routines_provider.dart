@@ -5,7 +5,7 @@ import '../../../shared/models/routine.dart';
 import '../../guardian/application/routine_providers.dart';
 import 'talk_my_shared_posts_provider.dart';
 
-/// 올릴 수 있는 일과: 일과관리 원본 중 예시·이야기에서 가져온 일과·이미 올린 일과 제외
+/// 올릴 수 있는 일과: 일과관리 원본 중 남이 만든 일과·예시·이야기에서 가져온 일과·이미 올린 일과 제외
 /// 숨긴 원본·임시저장은 서버가 일과관리 목록에서 이미 뺀다
 final talkShareableRoutinesProvider = FutureProvider.autoDispose<List<Routine>>(
   (ref) async {
@@ -15,7 +15,8 @@ final talkShareableRoutinesProvider = FutureProvider.autoDispose<List<Routine>>(
     );
     return [
       for (final routine in libraryRoutines)
-        if (!routine.isExample &&
+        if (routine.isEditableByMe &&
+            !routine.isExample &&
             routine.talkPostId == null &&
             !sharedPostIdByRoutineId.containsKey(routine.id))
           routine,

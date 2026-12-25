@@ -33,7 +33,9 @@ class TalkShareHintLink extends ConsumerWidget {
         .where((libraryRoutine) => libraryRoutine.id == originalRoutineId)
         .firstOrNull;
     if (original == null) return false;
-    return !original.isExample && original.talkPostId == null;
+    return original.isEditableByMe &&
+        !original.isExample &&
+        original.talkPostId == null;
   }
 
   @override
