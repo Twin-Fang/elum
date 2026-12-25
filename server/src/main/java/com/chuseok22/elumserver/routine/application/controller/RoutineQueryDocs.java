@@ -78,7 +78,8 @@ public interface RoutineQueryDocs {
   })
   ResponseEntity<List<RoutineResponse>> getTodayRoutines(
     Authentication authentication,
-    @Parameter(in = ParameterIn.HEADER, name = Caller.PROFILE_HEADER, description = Caller.PROFILE_HEADER_DESCRIPTION) String profileId
+    @Parameter(in = ParameterIn.HEADER, name = Caller.PROFILE_HEADER, description = Caller.PROFILE_HEADER_DESCRIPTION) String profileId,
+    @Parameter(hidden = true) String timeZoneAware
   );
 
   @Operation(

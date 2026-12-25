@@ -10,7 +10,7 @@ class FamilyTimeZoneRepository {
 
   final Dio _dio;
 
-  /// 보낸 값 > 이 가족의 시간대 (이룸이 휴대폰이 연결돼 있으면 보호자 값은 반영 안 됨)
+  /// 보낸 값 > 이 가족에 적용 중인 시간대 (보호자 값만 반영, 옛 앱 휴대폰이 있으면 서울)
   Future<String?> report(String deviceTimeZoneId) =>
       logged('FamilyTimeZoneRepository', 'report', () async {
         final response = await _dio.put<Map<String, dynamic>>(

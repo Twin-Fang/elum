@@ -88,10 +88,10 @@ public interface MemberControllerDocs {
     description = """
       일과의 "오늘"이 바뀌는 자정을 정합니다 (#1744). 앱이 켜질 때 이 휴대폰의 시간대를 보냅니다.
 
-      - 이룸이 휴대폰이 보낸 값을 저장합니다.
-      - 보호자 휴대폰의 값은 연결된 이룸이 휴대폰이 없을 때만 저장합니다.
-      - 응답은 이 가족이 쓰는 시간대입니다. 지역 이름이 아니면 `400 INVALID_INPUT_VALUE`.
-      - 보내지 않는 옛 앱은 `Asia/Seoul` 그대로입니다.
+      - 보호자 휴대폰이 보낸 값만 저장합니다. 이룸이 휴대폰은 새 앱이라는 표시만 남깁니다.
+      - 모든 보호자와 연결된 이룸이 휴대폰이 새 앱일 때만 그 값을 씁니다. 아니면 `Asia/Seoul` 입니다.
+      - 새 앱은 요청마다 `X-Elum-Time-Zone-Aware` 헤더를 싣습니다. 오늘·지난 일과 조회에서 헤더가 없으면 옛 앱으로 봅니다.
+      - 응답은 지금 적용 중인 시간대입니다. 지역 이름이 아니면 `400 INVALID_INPUT_VALUE`.
       """
   )
   @SecurityRequirement(name = "bearerAuth")
