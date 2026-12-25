@@ -30,6 +30,6 @@ public interface PushDeviceRepository extends JpaRepository<PushDevice, String> 
   @Transactional(propagation = Propagation.REQUIRES_NEW)
   void deleteByToken(String token);
 
-  /// 탈퇴·완전 삭제: 회원의 기기 전부
+  /// 탈퇴·완전 삭제·정지·강제 로그아웃: 회원의 기기 전부
   int deleteAllByMemberId(String memberId);
 }

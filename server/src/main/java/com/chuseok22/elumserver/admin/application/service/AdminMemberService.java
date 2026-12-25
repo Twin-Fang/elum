@@ -33,6 +33,7 @@ import com.chuseok22.elumserver.member.infrastructure.repository.MemberRepositor
 import com.chuseok22.elumserver.member.infrastructure.repository.ProfileGuardianRepository;
 import com.chuseok22.elumserver.member.infrastructure.repository.ProfileGuardianRepository.MemberGuardianshipCount;
 import com.chuseok22.elumserver.member.infrastructure.repository.ProfileRepository;
+import com.chuseok22.elumserver.notification.application.service.PushDeviceService;
 import com.chuseok22.elumserver.routine.infrastructure.entity.Routine;
 import com.chuseok22.elumserver.routine.infrastructure.repository.RoutineRepository;
 import com.chuseok22.elumserver.routine.infrastructure.repository.RoutineRepository.MemberRoutineCount;
@@ -69,6 +70,7 @@ public class AdminMemberService {
   private final ProfileGuardianRepository profileGuardianRepository;
   private final AiCallLogRepository aiCallLogRepository;
   private final RefreshTokenService refreshTokenService;
+  private final PushDeviceService pushDeviceService;
   private final AuthIdentityQueryService authIdentityQueryService;
   private final SubscriptionService subscriptionService;
   private final EntitlementService entitlementService;
@@ -238,6 +240,8 @@ public class AdminMemberService {
     // 일과·관계는 건드리지 않는다 — 나간 것이 아니다 (다중 보호자 E32). 그가 붙인 이룸이 휴대폰도
     // 토큰 주인(sub)이 같아 함께 막힌다.
     refreshTokenService.revokeAll(memberId, RevokeReason.SUSPENDED);
+    // 끊긴 휴대폰에 알림이 계속 가지 않게
+    pushDeviceService.removeMemberDevices(memberId);
   }
 
   @Transactional
@@ -253,6 +257,7 @@ public class AdminMemberService {
     // 강제 로그아웃이 성립하려면 세션 자체를 끊어야 한다.
     // 이 보호자가 붙인 이룸이 휴대폰도 토큰 주인(sub)이 같아 함께 끊긴다 — 받아들인 동작이다 (다중 보호자 E35).
     refreshTokenService.revokeAll(memberId, RevokeReason.FORCE_LOGOUT);
+    pushDeviceService.removeMemberDevices(memberId);
   }
 
   /**
