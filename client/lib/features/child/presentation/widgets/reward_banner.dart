@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
+import '../../../../core/text/keep_words.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../shared/models/routine.dart';
 
@@ -59,11 +60,17 @@ class RewardBanner extends StatelessWidget {
   /// 칩 높이 — 패딩 16 + 글자 16 + 패딩 16. 보상이 없을 때 자리를 비워 둘 때 쓴다.
   static const height = 48.0;
 
+  /// 큰 글자·긴 보상에서 넘어가는 최대 줄 수 (한 줄 말줄임이면 무슨 보상인지 안 보임)
+  static const _maxLines = 2;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     // 직접 적은 보상에는 그림이 없다. 빈 글자를 그대로 두면 문구 앞에 빈칸만 남는다.
     final display = emoji.isEmpty ? text : '$emoji $text';
+    final prefix = context.l10n.rewardBannerPrefix;
+    // 두 줄이 될 때 낱말 중간이 아니라 띄어쓰기에서 꺾음
+    final shaped = keepWordsParts([prefix, display], locale: Locale(language));
 
     return Container(
       width: width.w,
@@ -81,13 +88,13 @@ class RewardBanner extends StatelessWidget {
         TextSpan(
           children: [
             TextSpan(
-              text: context.l10n.rewardBannerPrefix,
+              text: shaped.first,
               style: TextStyle(
                 color: onDark ? colors.surface : colors.routineTileLabel,
               ),
             ),
             TextSpan(
-              text: display,
+              text: shaped.last,
               style: TextStyle(
                 locale: contentLocaleOf(language),
                 color: onDark ? colors.checkDone : colors.rewardChipHighlight,
@@ -95,7 +102,8 @@ class RewardBanner extends StatelessWidget {
             ),
           ],
         ),
-        maxLines: 1,
+        semanticsLabel: '$prefix$display',
+        maxLines: _maxLines,
         overflow: TextOverflow.ellipsis,
         textAlign: TextAlign.center,
         style: context.typo.rewardChipLabel,

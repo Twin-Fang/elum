@@ -11,6 +11,7 @@ import '../../../core/theme/app_motion.dart';
 import '../../../core/widgets/app_count_up.dart';
 import '../../../core/widgets/app_pop_in.dart';
 import '../../../core/widgets/elum_back_button.dart';
+import '../../../core/widgets/kept_text.dart';
 import '../../../core/router/pop_or_home.dart';
 import '../../member/application/member_providers.dart';
 
@@ -44,6 +45,10 @@ class ChildStarsScreen extends ConsumerWidget {
 
   /// 가운데 큰 별 — 후광까지 포함한 에셋이라 자리도 후광 기준이다.
   static const _bigStar = (x: 64.7, y: 195.7, size: 263.7);
+
+  /// 누적 개수와 안내 문구의 시안 y 좌표
+  static const _countTop = 481.0;
+  static const _guideTop = 594.0;
 
 
   /// 이룸이가 누르는 화면이라 그림보다 훨씬 넓게 받는다 (아동 모드 규칙 64).
@@ -88,42 +93,49 @@ class ChildStarsScreen extends ConsumerWidget {
                 child: Image.asset(AppAssets.starBig, width: _bigStar.size.w),
               ),
             ),
-            // 누적 개수 (Figma y=481 · 80/w800 · 노랑에서 흰색으로)
+            // 누적 개수 (Figma y=481 · 80/w800 · 노랑에서 흰색으로) > 안내 문구 (y=594 · 20/w400)
+            // 한 세로줄: 큰 글자에서 숫자가 커지면 문구가 밀려남 (따로 못 박으면 겹침)
             Positioned(
-              top: 481.h,
+              top: _countTop.h,
               left: 0,
               right: 0,
-              child: Center(
-                child: ShaderMask(
-                  // 시안은 왼쪽 14% 지점까지 노랑을 유지하고 그 뒤로 흰색이 된다.
-                  shaderCallback: (bounds) => LinearGradient(
-                    colors: [colors.starsNumberStart, colors.surface],
-                    stops: const [0.14, 1],
-                  ).createShader(bounds),
-                  // 0 > 모은 수로 세며 올라감 (별이 자리 잡은 뒤)
-                  child: AppCountUp(
-                    from: 0,
-                    to: stars,
-                    delay: AppMotion.normal,
-                    format: (value) => '$value',
-                    style: context.typo.starsCount.copyWith(
-                      color: colors.surface,
+              child: Column(
+                children: [
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: (_guideTop - _countTop).h),
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      heightFactor: 1,
+                      child: ShaderMask(
+                        // 시안은 왼쪽 14% 지점까지 노랑을 유지하고 그 뒤로 흰색이 된다.
+                        shaderCallback: (bounds) => LinearGradient(
+                          colors: [colors.starsNumberStart, colors.surface],
+                          stops: const [0.14, 1],
+                        ).createShader(bounds),
+                        // 0 > 모은 수로 세며 올라감 (별이 자리 잡은 뒤)
+                        child: AppCountUp(
+                          from: 0,
+                          to: stars,
+                          delay: AppMotion.normal,
+                          format: (value) => '$value',
+                          style: context.typo.starsCount.copyWith(
+                            color: colors.surface,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-            ),
-            // 안내 문구 (Figma y=594 · 20/w400 · 중앙)
-            Positioned(
-              top: 594.h,
-              left: 0,
-              right: 0,
-              child: Text(
-                context.l10n.childStarsEarned(stars),
-                textAlign: TextAlign.center,
-                style: context.typo.cardDescription.copyWith(
-                  color: colors.surface,
-                ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: context.space.screenH),
+                    child: KeptText(
+                      context.l10n.childStarsEarned(stars),
+                      textAlign: TextAlign.center,
+                      style: context.typo.cardDescription.copyWith(
+                        color: colors.surface,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
             // 뒤로가기 (원 x=16 · 중심 y=87): 누를 자리 64
