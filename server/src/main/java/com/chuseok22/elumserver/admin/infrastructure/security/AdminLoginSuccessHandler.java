@@ -30,7 +30,7 @@ public class AdminLoginSuccessHandler extends SimpleUrlAuthenticationSuccessHand
     HttpServletResponse response,
     Authentication authentication
   ) throws IOException, ServletException {
-    sharedStateStore.clearWindow(AdminLoginAttemptFilter.attemptKeyOf(request));
+    AdminLoginAttemptFilter.attemptKeysOf(request).forEach(sharedStateStore::clearWindow);
     super.onAuthenticationSuccess(request, response, authentication);
   }
 }
