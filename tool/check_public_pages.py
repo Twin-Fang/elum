@@ -19,15 +19,39 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import pathlib
 import re
 import sys
+import urllib.error
 import urllib.request
 
 BASE = "https://elum.suhsaechan.kr"
 CONSENT = pathlib.Path(__file__).resolve().parent.parent / "server/src/main/resources/consent"
 
 PAGES = ("index.html", "privacy.html", "delete.html")
+
+# 앱이 서버에 못 닿을 때 읽는 예비 주소 파일 (#1133): 원본 1개 + GitHub Pages 게시본
+FALLBACK_SOURCE = pathlib.Path(__file__).resolve().parent.parent / "site/static/server-address.json"
+FALLBACK_URL = "https://twin-fang.github.io/elum/server-address.json"
+FALLBACK_ADDRESS = {"apiBaseUrl": "https://api.elum.suhsaechan.kr"}
+
+
+def check_fallback_address() -> list[str]:
+    """원본과 게시본의 주소 확인. 아직 게시 전(404)이면 알리기만 한다."""
+    if json.loads(FALLBACK_SOURCE.read_text(encoding="utf-8")) != FALLBACK_ADDRESS:
+        return ["site/static/server-address.json 이 운영 API 주소와 다르다"]
+    try:
+        with urllib.request.urlopen(FALLBACK_URL, timeout=15) as r:
+            published = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            print(f"알림: {FALLBACK_URL} 이 아직 게시되지 않았다")
+            return []
+        return [f"{FALLBACK_URL} 조회 실패 (HTTP {e.code})"]
+    except Exception as e:
+        return [f"{FALLBACK_URL} 조회 실패 ({type(e).__name__})"]
+    return [] if published == FALLBACK_ADDRESS else [f"{FALLBACK_URL} 내용이 원본과 다르다"]
 
 
 def strip_tags(raw: str) -> str:
@@ -53,7 +77,7 @@ def main() -> int:
     args = ap.parse_args()
 
     pages: dict[str, str] = {}
-    problems: list[str] = []
+    problems: list[str] = [] if args.dir else check_fallback_address()
 
     for name in PAGES:
         raw = load(name, args.dir)
