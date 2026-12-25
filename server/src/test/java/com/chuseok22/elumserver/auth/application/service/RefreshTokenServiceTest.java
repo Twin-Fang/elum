@@ -109,4 +109,37 @@ class RefreshTokenServiceTest {
     verify(refreshTokenRevoker, never()).revokeDeviceInNewTransaction(anyString(), anyString(), any(), any());
     verify(refreshTokenRepository, never()).save(any(RefreshToken.class));
   }
+
+  @Test
+  @DisplayName("#1693 갱신 응답을 유예 안에 두 번 잃어도 같은 옛 토큰으로 다시 받는다 — 탈취로 끊지 않는다")
+  void rotate_responseLostTwiceWithinGrace_issuesAgain() {
+    when(jwtProperties.refreshExpMillis()).thenReturn(15552000000L);
+    java.util.Map<String, RefreshToken> rows = new java.util.HashMap<>();
+    RefreshToken original = livingToken();
+    rows.put(original.getId(), original);
+    when(refreshTokenRepository.findByTokenHash(anyString())).thenReturn(Optional.of(original));
+    when(refreshTokenRepository.findById(anyString()))
+      .thenAnswer(invocation -> Optional.ofNullable(rows.get(invocation.<String>getArgument(0))));
+    when(refreshTokenRepository.save(any(RefreshToken.class))).thenAnswer(invocation -> {
+      RefreshToken token = invocation.getArgument(0);
+      token.setId("rt-" + savedCount.incrementAndGet());
+      rows.put(token.getId(), token);
+      return token;
+    });
+
+    refreshTokenService.rotate("raw-old", "device-1");
+    refreshTokenService.rotate("raw-old", "device-1");
+    refreshTokenService.rotate("raw-old", "device-1");
+
+    assertThat(rows.values()).filteredOn(token -> token.getRevokedAt() == null)
+      .extracting(RefreshToken::getId).containsExactly("rt-3");
+    verify(refreshTokenRevoker, never()).revokeGuardianSessionsInNewTransaction(anyString(), any());
+
+    // 유예는 첫 회전부터 30초 — 재발급으로 늘어나지 않는다
+    original.setRevokedAt(LocalDateTime.now().minusSeconds(31));
+    assertThatThrownBy(() -> refreshTokenService.rotate("raw-old", "device-1"))
+      .isInstanceOf(CustomException.class)
+      .satisfies(e -> assertThat(((CustomException) e).getErrorCode())
+        .isEqualTo(ErrorCode.REFRESH_TOKEN_REUSED));
+  }
 }
