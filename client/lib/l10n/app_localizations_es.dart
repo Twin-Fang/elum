@@ -3402,6 +3402,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get talkHiddenPostLabel => 'Publicación oculta';
 
   @override
+  String get talkHiddenPostDeleteAction => 'Eliminar';
+
+  @override
+  String get talkHiddenPostDeleteTitle => '¿Eliminar esta publicación?';
+
+  @override
+  String get talkDeleteIrreversibleMessage =>
+      'Una vez eliminado, no se puede deshacer.';
+
+  @override
+  String get talkHiddenPostDeleteDone => 'Publicación eliminada';
+
+  @override
+  String get talkHiddenPostDeleteFailedTitle =>
+      'No se pudo eliminar la publicación';
+
+  @override
   String get talkCommentsFailed => 'No se pudieron cargar los comentarios';
 
   @override

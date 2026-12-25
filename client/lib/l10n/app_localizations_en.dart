@@ -3340,6 +3340,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get talkHiddenPostLabel => 'Hidden post';
 
   @override
+  String get talkHiddenPostDeleteAction => 'Delete';
+
+  @override
+  String get talkHiddenPostDeleteTitle => 'Delete this post?';
+
+  @override
+  String get talkDeleteIrreversibleMessage =>
+      'Once deleted, it can\'t be undone.';
+
+  @override
+  String get talkHiddenPostDeleteDone => 'Post deleted';
+
+  @override
+  String get talkHiddenPostDeleteFailedTitle => 'Couldn\'t delete the post';
+
+  @override
   String get talkCommentsFailed => 'Couldn\'t load comments';
 
   @override

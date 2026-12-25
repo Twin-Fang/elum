@@ -3184,6 +3184,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkHiddenPostLabel => '非表示の投稿';
 
   @override
+  String get talkHiddenPostDeleteAction => '削除する';
+
+  @override
+  String get talkHiddenPostDeleteTitle => 'この投稿を削除しますか？';
+
+  @override
+  String get talkDeleteIrreversibleMessage => '削除すると元に戻せません。';
+
+  @override
+  String get talkHiddenPostDeleteDone => '投稿を削除しました';
+
+  @override
+  String get talkHiddenPostDeleteFailedTitle => '投稿を削除できませんでした';
+
+  @override
   String get talkCommentsFailed => 'コメントを読み込めませんでした';
 
   @override

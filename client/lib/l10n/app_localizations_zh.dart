@@ -3171,6 +3171,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkHiddenPostLabel => '被隐藏的帖子';
 
   @override
+  String get talkHiddenPostDeleteAction => '删除';
+
+  @override
+  String get talkHiddenPostDeleteTitle => '要删除这条帖子吗？';
+
+  @override
+  String get talkDeleteIrreversibleMessage => '删除后无法恢复。';
+
+  @override
+  String get talkHiddenPostDeleteDone => '已删除帖子';
+
+  @override
+  String get talkHiddenPostDeleteFailedTitle => '无法删除帖子';
+
+  @override
   String get talkCommentsFailed => '没能加载评论';
 
   @override

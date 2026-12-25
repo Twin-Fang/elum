@@ -275,7 +275,10 @@ class TalkDetailActions {
 
   /// 내 댓글 지우기: 확인 > 요청 > 토스트 `댓글을 지웠어요` (글 내리기와 같은 순서)
   Future<void> _deleteComment(TalkComment comment) async {
-    final isConfirmed = await confirmTalkCommentDelete(context);
+    final isConfirmed = await confirmTalkCommentDelete(
+      context,
+      isHidden: comment.isHidden,
+    );
     if (!isConfirmed || !context.mounted) return;
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);

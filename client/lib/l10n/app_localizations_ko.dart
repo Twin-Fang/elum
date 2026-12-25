@@ -3196,6 +3196,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkHiddenPostLabel => '가려진 글';
 
   @override
+  String get talkHiddenPostDeleteAction => '삭제하기';
+
+  @override
+  String get talkHiddenPostDeleteTitle => '이 글을 삭제할까요?';
+
+  @override
+  String get talkDeleteIrreversibleMessage => '삭제하면 되돌릴 수 없어요.';
+
+  @override
+  String get talkHiddenPostDeleteDone => '글을 삭제했어요';
+
+  @override
+  String get talkHiddenPostDeleteFailedTitle => '글을 삭제하지 못했어요';
+
+  @override
   String get talkCommentsFailed => '댓글을 불러오지 못했어요';
 
   @override

@@ -5705,6 +5705,36 @@ abstract class AppLocalizations {
   /// **'가려진 글'**
   String get talkHiddenPostLabel;
 
+  /// 가려진 글 시트·확인 창의 삭제 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'삭제하기'**
+  String get talkHiddenPostDeleteAction;
+
+  /// 가려진 글 삭제 확인 창 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이 글을 삭제할까요?'**
+  String get talkHiddenPostDeleteTitle;
+
+  /// 되돌릴 수 없는 삭제 확인 창 안내 (가려진 글·댓글)
+  ///
+  /// In ko, this message translates to:
+  /// **'삭제하면 되돌릴 수 없어요.'**
+  String get talkDeleteIrreversibleMessage;
+
+  /// 가려진 글 삭제 성공 토스트
+  ///
+  /// In ko, this message translates to:
+  /// **'글을 삭제했어요'**
+  String get talkHiddenPostDeleteDone;
+
+  /// 가려진 글 삭제 실패 팝업 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'글을 삭제하지 못했어요'**
+  String get talkHiddenPostDeleteFailedTitle;
+
   /// 상세 화면: 댓글 첫 쪽 불러오기 실패 안내(다시 하기 버튼과 에러 코드가 아래에 붙는다)
   ///
   /// In ko, this message translates to:

@@ -75,11 +75,11 @@ class _TalkMyPostsScreenState extends ConsumerState<TalkMyPostsScreen> {
     context.push(Routes.guardianTalkPostOf(post.id));
   }
 
-  /// 안내 시트 > 확인 > 내리기 > 토스트 (상세의 내리기와 같은 확인 창·문구)
+  /// 안내 시트 > 삭제 확인 > 삭제 > 토스트
   Future<void> _openHiddenPost(TalkPostSummary post) async {
-    final shouldTakeDown = await showTalkHiddenPostSheet(context);
-    if (!shouldTakeDown || !mounted) return;
-    final isConfirmed = await confirmTalkTakeDown(context);
+    final shouldDelete = await showTalkHiddenPostSheet(context);
+    if (!shouldDelete || !mounted) return;
+    final isConfirmed = await confirmTalkHiddenPostDelete(context);
     if (!isConfirmed || !mounted) return;
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.maybeOf(context);
@@ -90,7 +90,7 @@ class _TalkMyPostsScreenState extends ConsumerState<TalkMyPostsScreen> {
       await showFailure(
         context,
         e,
-        title: l10n.talkTakeDownFailedTitle,
+        title: l10n.talkHiddenPostDeleteFailedTitle,
         fallback: l10n.talkFailedFallback,
         fallbackCode: TalkScreenCodes.managePost,
       );
@@ -98,7 +98,7 @@ class _TalkMyPostsScreenState extends ConsumerState<TalkMyPostsScreen> {
     }
     showElumToastOn(
       messenger,
-      l10n.talkTakeDownDone,
+      l10n.talkHiddenPostDeleteDone,
       state: ElumStateKind.success,
     );
   }
