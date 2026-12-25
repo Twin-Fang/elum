@@ -76,12 +76,12 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
           index: index,
           routineId: routineId,
           language: routine?.language ?? 'ko',
-          onSpeak: () => _speak(cards[index]),
-          isSpeaking: _speakingId == cards[index].id,
+          onSpeak: () => speakCard(cards[index]),
+          isSpeaking: speakingId == cards[index].id,
           isImageGenerating: isAddedCardImageGenerating(cards[index].id),
           // 마지막 한 장은 지울 수 없다 — 버튼 자체를 숨긴다
           onDelete: cards.length > 1
-              ? () => _confirmRemove(cards[index])
+              ? () => confirmRemoveCard(cards[index])
               : null,
         );
         // 카드가 도착하면 한 장씩 톡 튀어나옴 (카드마다 처음 한 번, 넘겨 다시 그려질 때는 그대로)
@@ -185,9 +185,9 @@ extension _CardReviewScreenParts on _CardReviewScreenState {
       onEdit: () => _runAfterLeavingReorder(() {
         final steps = ref.read(routineFlowProvider).routine?.steps ?? cards;
         if (steps.isEmpty) return;
-        _edit(steps[_currentIndex.clamp(0, steps.length - 1)]);
+        editCard(steps[_currentIndex.clamp(0, steps.length - 1)]);
       }),
-      onAdd: () => _runAfterLeavingReorder(_add),
+      onAdd: () => _runAfterLeavingReorder(addCard),
       schedule: hasScheduleTool
           ? (
               isActive: isScheduleToolActive,
