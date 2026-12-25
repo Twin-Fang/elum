@@ -16,7 +16,8 @@ import org.springframework.http.HttpMethod;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * 관리자 로그인 시도 제한: 15분 안에 접속 주소별 100회, 접속 주소+아이디별 20회, 아이디별 50회 (#1102)
+ * 관리자 로그인 시도 제한: 15분 안에 접속 주소별 100회, 접속 주소+아이디별 20회 (#1102)
+ * 아이디 하나에 여러 주소를 합쳐 50회를 넘으면 막지 않고 경고만 남김 (막으면 남이 관리자를 잠글 수 있음)
  * 로그인 성공 시 기록 초기화(AdminLoginSuccessHandler) > 실패만 쌓임
  * 접속 주소는 앞단 프록시가 덮어쓰는 X-Real-IP 만 믿음 (X-Forwarded-For 는 요청자가 앞부분을 채울 수 있음)
  * 한도 초과 > 인증을 거치지 않고 로그인 화면으로 되돌림 (거부된 시도는 창에 남기지 않아 시간이 지나면 풀림)
@@ -26,14 +27,14 @@ import org.springframework.web.filter.OncePerRequestFilter;
 public class AdminLoginAttemptFilter extends OncePerRequestFilter {
 
   // 허용 횟수 (마지막 성공 뒤 시도만 남는다: 테스트·이전 도구가 자주 드나들어도 막히지 않게)
-  // 주소+아이디 상한이 아이디 상한보다 낮아야 한 곳에서의 시도만으로 계정이 잠기지 않는다
   private static final int MAX_ATTEMPTS_PER_CLIENT = 100;
   private static final int MAX_ATTEMPTS_PER_CLIENT_USERNAME = 20;
-  private static final int MAX_ATTEMPTS_PER_USERNAME = 50;
+  private static final int USERNAME_WARNING_THRESHOLD = 50;
   private static final Duration ATTEMPT_WINDOW = Duration.ofMinutes(15);
   private static final String CLIENT_KEY_PREFIX = "admin-login:client:";
   private static final String CLIENT_USERNAME_KEY_PREFIX = "admin-login:client-user:";
   private static final String USERNAME_KEY_PREFIX = "admin-login:user:";
+  private static final String USERNAME_WARNING_KEY_PREFIX = "admin-login:warned:";
   private static final String CLIENT_ADDRESS_HEADER = "X-Real-IP";
   // IPv6 최대 45자, 그보다 긴 값은 잘라 열쇠 크기를 묶는다
   private static final int MAX_CLIENT_KEY_LENGTH = 64;
@@ -63,18 +64,26 @@ public class AdminLoginAttemptFilter extends OncePerRequestFilter {
     String normalizedUsername = normalizeUsername(request.getParameter(USERNAME_PARAMETER));
     List<String> keys = toAttemptKeys(clientAddressOf(request), normalizedUsername);
     long now = System.currentTimeMillis();
-    // 좁은 것부터 확인: 앞에서 거절되면 아이디별 횟수는 늘지 않는다 (순서 = 주소, 주소+아이디, 아이디)
+    // 열쇠 순서 = 주소, 주소+아이디, 아이디. 앞의 둘에서 거절되면 아이디별 횟수는 늘지 않는다
     boolean isAttemptAllowed =
       sharedStateStore.tryRecordInWindow(keys.get(0), ATTEMPT_WINDOW, MAX_ATTEMPTS_PER_CLIENT, now)
-        && sharedStateStore.tryRecordInWindow(keys.get(1), ATTEMPT_WINDOW, MAX_ATTEMPTS_PER_CLIENT_USERNAME, now)
-        && sharedStateStore.tryRecordInWindow(keys.get(2), ATTEMPT_WINDOW, MAX_ATTEMPTS_PER_USERNAME, now);
+        && sharedStateStore.tryRecordInWindow(keys.get(1), ATTEMPT_WINDOW, MAX_ATTEMPTS_PER_CLIENT_USERNAME, now);
 
     if (!isAttemptAllowed) {
       log.warn("[admin login] rejected 302 : too many attempts, username={}", sanitizeForLog(normalizedUsername));
       response.sendRedirect(request.getContextPath() + LOCKED_REDIRECT_PATH);
       return;
     }
+    warnIfManyAttempts(keys.get(2), normalizedUsername, now);
     filterChain.doFilter(request, response);
+  }
+
+  // 여러 주소에서 한 아이디를 두드리는 경우를 운영자가 알 수 있게 15분에 한 번 남김
+  private void warnIfManyAttempts(String usernameKey, String normalizedUsername, long now) {
+    if (!sharedStateStore.tryRecordInWindow(usernameKey, ATTEMPT_WINDOW, USERNAME_WARNING_THRESHOLD, now)
+      && sharedStateStore.firstSeen(USERNAME_WARNING_KEY_PREFIX + normalizedUsername, ATTEMPT_WINDOW, now)) {
+      log.warn("[admin login] many attempts from several addresses, username={}", sanitizeForLog(normalizedUsername));
+    }
   }
 
   /// 로그인 요청 > 시도 기록 열쇠들 (성공 처리기가 같은 열쇠로 기록을 지운다)
