@@ -18,6 +18,11 @@ PROMO_DIR = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = PROMO_DIR.parents[2]
 FONT_DIR = REPO_ROOT / 'client/assets/fonts'
 LOGO_PATH = REPO_ROOT / 'brand/logo_elum.svg'
+# 앱에 든 캐릭터 원본 (copy.*.json 의 art 가 .webp 면 여기서 읽음)
+APP_IMAGES_DIR = REPO_ROOT / 'client/assets/images'
+# 흰 배경 판정 밝기 하한 (RGB 최솟값). 옅은 얼룩·갇힌 흰 면이 남는 그림만 낮춤
+DEFAULT_WHITE_MINIMUM = 238
+WHITE_MINIMUM_BY_ART = {'scene_04': 210, 'scene_05': 232, 'scene_06': 205}
 
 # 스토어 규격 (가로, 세로 픽셀): App Store 6.9형·6.5형, Google Play 휴대폰 9:16
 STORE_SIZES = {
@@ -75,17 +80,18 @@ def find_forbidden_words(copy: dict) -> list[str]:
     return [word for word in words if re.search(word, text, re.IGNORECASE)]
 
 
-def make_transparent_art(source: pathlib.Path, target: pathlib.Path) -> pathlib.Path:
+def make_transparent_art(source: pathlib.Path, target: pathlib.Path,
+                         white_minimum: int) -> pathlib.Path:
     """흰 배경 그림 > 테두리와 이어진 흰 영역만 투명 (캐릭터 안쪽 흰색 보존)"""
     if target.exists() and target.stat().st_mtime > source.stat().st_mtime:
         return target
     image = Image.open(source).convert('RGBA')
     width, height = image.size
     pixels = image.load()
-    # 거의 흰색 판정 (밝기 하한 238)
+    # 거의 흰색 판정
     def is_near_white(x, y):
         red, green, blue, _ = pixels[x, y]
-        return min(red, green, blue) >= 238
+        return min(red, green, blue) >= white_minimum
     # 테두리에서 시작하는 흰 영역 채우기
     visited = bytearray(width * height)
     stack = [(x, y) for x in range(width) for y in (0, height - 1)]
@@ -104,6 +110,15 @@ def make_transparent_art(source: pathlib.Path, target: pathlib.Path) -> pathlib.
     target.parent.mkdir(parents=True, exist_ok=True)
     image.save(target)
     return target
+
+
+def resolve_art_path(art_name: str, work_dir: pathlib.Path) -> pathlib.Path:
+    """art 이름 > 그림 경로: 앱 자산(.webp, 투명 배경)은 그대로, 시안 그림은 흰 배경 제거"""
+    if art_name.endswith('.webp'):
+        return APP_IMAGES_DIR / art_name
+    return make_transparent_art(PROMO_DIR / f'art/{art_name}.png',
+                                work_dir / f'{art_name}_transparent.png',
+                                WHITE_MINIMUM_BY_ART.get(art_name, DEFAULT_WHITE_MINIMUM))
 
 
 def build_font_faces() -> str:
@@ -247,8 +262,7 @@ def render_language(language: str, screens_fallback: pathlib.Path | None) -> lis
                 if not screen_path.exists():
                     print(f'[promo render] art only : screen missing {language}/{slide["screen"]}')
                     screen_path = None
-                art_path = make_transparent_art(PROMO_DIR / f'art/{slide["art"]}.png',
-                                                work_dir / f'{slide["art"]}_transparent.png')
+                art_path = resolve_art_path(slide['art'], work_dir)
                 html = build_slide_html(slide, screen_path, art_path, index, height_css)
                 out_file = PROMO_DIR / f'out/{language}/{size_name}/{slide["id"]}.png'
                 render_html(page, html, work_dir / 'slide.html', (width_px, height_px), out_file)

@@ -16,7 +16,7 @@
       "title": "하루 일과를\n행동카드로 한 장씩",
       "subtitle": "그림과 짧은 문장으로\n오늘 할 일을 차례대로 보여 줘요",
       "theme": "peach",
-      "art": "scene_01"
+      "art": "lumi/lumi_holding_card.webp"
     },
     {
       "id": "02_input",

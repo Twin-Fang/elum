@@ -16,7 +16,7 @@
       "title": "每天的日程\n用行为卡片一张一张",
       "subtitle": "用图片和短句\n按顺序展示今天要做的事",
       "theme": "peach",
-      "art": "scene_01"
+      "art": "lumi/lumi_holding_card.webp"
     },
     {
       "id": "02_input",
