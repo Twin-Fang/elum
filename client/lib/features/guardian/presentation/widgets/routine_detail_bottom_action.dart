@@ -5,6 +5,7 @@ import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/layout/app_text_scale.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_button.dart';
+import '../../../../core/widgets/elum_button_row.dart';
 import 'routine_sheet_action.dart';
 
 /// 아래 버튼: 일과관리 원본 `카드 고치기` · `오늘 보내기`, 지난 일과 `다시하기`, 오늘 일과 `편집하기` (끝낸 일과는 꺼짐)
@@ -66,16 +67,18 @@ class _LibraryActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final labelStyle = context.typo.sheetActionLabel;
+    final sendLabel = isInGroup
+        ? context.l10n.routineLibrarySendOnlyThis
+        : context.l10n.routineLibrarySendToday;
+    final editLabel = context.l10n.routineLibraryEditCards;
     final sendButton = ElumButton(
-      label: isInGroup
-          ? context.l10n.routineLibrarySendOnlyThis
-          : context.l10n.routineLibrarySendToday,
+      label: sendLabel,
       labelStyle: labelStyle,
       onPressed: () => onAction(RoutineSheetAction.send),
     );
     if (!isEditable) return sendButton;
     final editButton = ElumButton(
-      label: context.l10n.routineLibraryEditCards,
+      label: editLabel,
       labelStyle: labelStyle,
       backgroundColor: colors.buttonNeutral,
       labelColor: colors.buttonNeutralText,
@@ -89,11 +92,13 @@ class _LibraryActions extends StatelessWidget {
         children: [sendButton, SizedBox(height: context.space.xs.h), editButton],
       );
     }
-    return Row(
-      children: [
-        Expanded(flex: 2, child: editButton),
-        SizedBox(width: context.space.xs.w),
-        Expanded(flex: 3, child: sendButton),
+    // 한쪽 글이 제 칸에 안 들어가면 위아래로
+    final padding = context.space.md.w;
+    return ElumButtonRow(
+      gap: context.space.xs.w,
+      slots: [
+        ElumButtonSlot(label: editLabel, style: labelStyle, padding: padding, flex: 2, child: editButton),
+        ElumButtonSlot(label: sendLabel, style: labelStyle, padding: padding, flex: 3, isPrimary: true, child: sendButton),
       ],
     );
   }

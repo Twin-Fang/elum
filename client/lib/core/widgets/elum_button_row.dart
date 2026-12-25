@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// 나란한 버튼 한 칸: 버튼과, 한 줄에 들어가는지 잴 값
@@ -8,6 +10,7 @@ class ElumButtonSlot {
     required this.padding,
     required this.child,
     this.flex = 1,
+    this.minWidth,
     this.isPrimary = false,
   });
 
@@ -19,12 +22,15 @@ class ElumButtonSlot {
   final Widget child;
   final int flex;
 
+  /// 정하면 비율 대신 고정 폭 칸: 이 값 이상, 문구가 길면 한 줄에 들어갈 만큼 넓힘
+  final double? minWidth;
+
   /// 위아래로 쌓을 때 위에 두는 버튼
   final bool isPrimary;
 }
 
 /// 나란한 버튼 줄. 문구 하나라도 제 칸에 한 줄로 안 들어가면 위아래로 쌓음 (#1673)
-/// 쓰는 곳 3개: 팝업 버튼 줄, 일과 묶음 시트, 기억 규칙 시트
+/// 쓰는 곳: 팝업 버튼 줄, 시트 버튼 줄, 일과 묶음·일과 상세·기억 규칙 시트, 카드 저장 줄
 class ElumButtonRow extends StatelessWidget {
   const ElumButtonRow({super.key, required this.slots, required this.gap});
 
@@ -35,7 +41,8 @@ class ElumButtonRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (_shouldStack(context, constraints.maxWidth)) {
+        final fixedWidths = [for (final slot in slots) _fixedWidthOf(context, slot)];
+        if (_shouldStack(context, constraints.maxWidth, fixedWidths)) {
           final ordered = [...slots.where((s) => s.isPrimary), ...slots.where((s) => !s.isPrimary)];
           return Column(
             mainAxisSize: MainAxisSize.min,
@@ -52,7 +59,10 @@ class ElumButtonRow extends StatelessWidget {
             children: [
               for (final (i, slot) in slots.indexed) ...[
                 if (i > 0) SizedBox(width: gap),
-                Expanded(flex: slot.flex, child: slot.child),
+                if (fixedWidths[i] case final width?)
+                  SizedBox(width: width, child: slot.child)
+                else
+                  Expanded(flex: slot.flex, child: slot.child),
               ],
             ],
           ),
@@ -61,21 +71,43 @@ class ElumButtonRow extends StatelessWidget {
     );
   }
 
-  /// 문구 폭(기본 글자 스타일의 자간까지) > 칸 폭
-  bool _shouldStack(BuildContext context, double width) {
+  /// 고정 폭 칸의 폭: max(최소 폭, 문구 + 좌우 여백). 비율 칸은 null
+  double? _fixedWidthOf(BuildContext context, ElumButtonSlot slot) {
+    final minWidth = slot.minWidth;
+    if (minWidth == null) return null;
+    return math.max(minWidth, (_labelWidth(context, slot) + slot.padding * 2).ceilToDouble());
+  }
+
+  /// 비율 칸의 문구 폭 > 고정 칸을 뺀 나머지에서 제 몫
+  bool _shouldStack(BuildContext context, double width, List<double?> fixedWidths) {
     if (slots.length < 2) return false;
-    final totalFlex = slots.fold(0, (sum, slot) => sum + slot.flex);
-    final buttonsWidth = width - gap * (slots.length - 1);
-    return slots.any((slot) {
-      final painter = TextPainter(
-        text: TextSpan(text: slot.label, style: DefaultTextStyle.of(context).style.merge(slot.style)),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-        locale: Localizations.maybeLocaleOf(context),
-      )..layout();
-      final isTooWide = painter.width > buttonsWidth * slot.flex / totalFlex - slot.padding * 2;
-      painter.dispose();
-      return isTooWide;
-    });
+    var flexWidth = width - gap * (slots.length - 1);
+    var totalFlex = 0;
+    for (final (i, slot) in slots.indexed) {
+      final fixedWidth = fixedWidths[i];
+      if (fixedWidth == null) {
+        totalFlex += slot.flex;
+      } else {
+        flexWidth -= fixedWidth;
+      }
+    }
+    return slots.indexed.any(
+      (entry) =>
+          fixedWidths[entry.$1] == null &&
+          _labelWidth(context, entry.$2) > flexWidth * entry.$2.flex / totalFlex - entry.$2.padding * 2,
+    );
+  }
+
+  /// 문구 한 줄 폭 (기본 글자 스타일의 자간까지)
+  double _labelWidth(BuildContext context, ElumButtonSlot slot) {
+    final painter = TextPainter(
+      text: TextSpan(text: slot.label, style: DefaultTextStyle.of(context).style.merge(slot.style)),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
   }
 }
