@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import '../config/app_config.dart';
 import '../logger/app_logger.dart';
 import '../storage/token_store.dart';
 
@@ -39,7 +40,8 @@ class AuthInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     // 로그인·갱신 요청에는 토큰이 필요 없다. 만료된 토큰을 붙이면 오히려 방해된다.
-    if (!options.path.startsWith('/api/auth')) {
+    // 다른 곳을 가리키는 전체 주소 요청에는 붙이지 않음 (#1133)
+    if (!options.path.startsWith('/api/auth') && AppConfig.isTokenHost(options.uri.host)) {
       final token = _tokens.accessToken;
       if (token != null && token.isNotEmpty) {
         options.headers['Authorization'] = 'Bearer $token';

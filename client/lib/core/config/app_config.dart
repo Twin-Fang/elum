@@ -44,12 +44,20 @@ abstract final class AppConfig {
   /// 운영 API 주소
   static const productionApiBaseUrl = 'https://api.elum.suhsaechan.kr';
 
+  /// 예비 주소 파일 (API 서버와 다른 곳: GitHub Pages). 원본 `site/static/server-address.json`
+  static const serverAddressFallbackUrl = 'https://twin-fang.github.io/elum/server-address.json';
+
   /// 빌드에 넣은 기본 주소 (`.env`, 없으면 운영)
   static String get defaultApiBaseUrl => _string('ELUM_API_BASE_URL', productionApiBaseUrl);
 
   /// 운영 서버를 보고 있는가: 지금 주소가 운영 도메인 (개발자 도구 테스트 계정·서버 표시 판단)
   static bool get isProductionApiServer =>
       ServerAddressPolicy.toAllowedApiBaseUrl(apiBaseUrl) != null;
+
+  /// 로그인 토큰을 보내도 되는 호스트: 운영 도메인 + 지금 API 주소 호스트
+  static bool isTokenHost(String host) =>
+      ServerAddressPolicy.isAllowedApiHost(host) ||
+      host.toLowerCase() == Uri.tryParse(apiBaseUrl)?.host.toLowerCase();
 
   /// 앱이 받는 이야기 공유 웹 링크 호스트: 운영 도메인 + 지금 주소 호스트
   static Set<String> get acceptedWebLinkHosts {

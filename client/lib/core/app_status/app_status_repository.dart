@@ -4,13 +4,15 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../dev/dev_simulation.dart';
 import '../logger/app_logger.dart';
+import '../network/app_failure.dart';
 import '../server_address/server_address_switch.dart';
 import 'app_status.dart';
 import 'app_status_recheck.dart';
 import '../../app/dio_provider.dart';
 
-/// 앱 상태 조회 결과: 상태, 서버에 닿지 못했나 (서버 지정 주소 되돌리기 판단, #831)
-typedef AppStatusFetchResult = ({AppStatus status, bool isServerUnreachable});
+/// 앱 상태 조회 결과: 상태, 서버에 닿지 못했나 (서버 지정 주소 되돌리기 판단, #831),
+/// 네트워크·인증서 문제로 응답을 못 받았나 (예비 주소 판단, #1133)
+typedef AppStatusFetchResult = ({AppStatus status, bool isServerUnreachable, bool hasNoResponse});
 
 /// 앱 상태 판정 재료: 상태, 지금 앱 버전, 새 서버로 바로 다시 띄워야 하나 (#831)
 typedef AppStatusCheck = ({AppStatus status, String version, bool isServerSwitchReady});
@@ -31,6 +33,15 @@ bool isServerUnreachableError(Object error) {
   };
 }
 
+/// 응답 없이 끝난 네트워크·인증서 실패인가 (401·4xx·5xx 처럼 응답이 온 것은 아님)
+bool isNoResponseError(Object error) {
+  if (error is! DioException || error.response != null) return false;
+  return switch (AppFailure.of(error).fault) {
+    NetworkFault.offline || NetworkFault.timeout || NetworkFault.badCertificate => true,
+    NetworkFault.cancelled || NetworkFault.none || NetworkFault.app => false,
+  };
+}
+
 /// 앱 상태를 서버에 묻는다.
 ///
 /// **실패는 조용히 넘긴다.** 이 요청이 안 되면 그냥 평소처럼 진행한다 —
@@ -45,13 +56,17 @@ class AppStatusRepository {
     try {
       final response = await _dio.get<Map<String, dynamic>>('/api/app/status');
       final data = response.data;
-      if (data == null) return (status: AppStatus.unknown, isServerUnreachable: false);
-      return (status: AppStatus.fromJson(data), isServerUnreachable: false);
+      if (data == null) return (status: AppStatus.unknown, isServerUnreachable: false, hasNoResponse: false);
+      return (status: AppStatus.fromJson(data), isServerUnreachable: false, hasNoResponse: false);
     } catch (e) {
       final isServerUnreachable = isServerUnreachableError(e);
       // 요청 실패 자체는 네트워크 기록이 남김 > 여기는 "그대로 진행"한 결정만 (오류 원문 없음)
       AppLogger.info('앱 상태를 확인하지 못해 그대로 진행 (서버 도달 불가: $isServerUnreachable)');
-      return (status: AppStatus.unknown, isServerUnreachable: isServerUnreachable);
+      return (
+        status: AppStatus.unknown,
+        isServerUnreachable: isServerUnreachable,
+        hasNoResponse: isNoResponseError(e),
+      );
     }
   }
 
@@ -104,7 +119,9 @@ final appStatusProvider = FutureProvider<AppStatusCheck>(
     await serverAddressSwitch.recordLaunchOutcome(
       isServerUnreachable: fetched.isServerUnreachable,
     );
-    final isServerSwitchReady = await serverAddressSwitch.prepareSwitch(fetched.status);
+    final isServerSwitchReady = fetched.hasNoResponse
+        ? await serverAddressSwitch.prepareFallbackSwitch()
+        : await serverAddressSwitch.prepareSwitch(fetched.status);
     return (
       status: fetched.status,
       version: results[1] as String,
