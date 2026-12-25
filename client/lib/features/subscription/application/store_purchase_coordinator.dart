@@ -204,20 +204,30 @@ class StorePurchaseCoordinator {
         _flow.apply(const PlanPurchaseEvent.storeCanceled());
         await _ref.read(creditPurchaseCoordinatorProvider).onStoreUpdate(update);
       case StorePurchaseStatus.error:
-        await _recheckUnsettledPurchases();
-        // 되찾은 구매가 있으면 흐름이 확인 단계로 넘어가 아래 실패는 무시됨
-        _flow.apply(PlanPurchaseEvent.storeFailed(update.errorCode));
-        await _ref.read(creditPurchaseCoordinatorProvider).onStoreUpdate(update);
       case StorePurchaseStatus.pending:
       case StorePurchaseStatus.purchased:
       case StorePurchaseStatus.restored:
-        await _recheckUnsettledPurchases();
+        final isStoreError = update.status == StorePurchaseStatus.error;
+        final credit = _ref.read(creditPurchaseCoordinatorProvider)..beginResultRecheck();
+        final hasQueriedStore = await _recheckUnsettledPurchases();
+        // 되찾은 구매가 있으면 흐름이 확인 단계로 넘어가 아래 결과는 무시됨. 스토어에 못 물어봤으면 확인 중
+        if (isStoreError) {
+          _flow.apply(hasQueriedStore
+              ? PlanPurchaseEvent.storeFailed(update.errorCode)
+              : const PlanPurchaseEvent.verificationFailed(null, isRetryable: true));
+        }
+        credit.finishAfterRecheck(
+          hasQueriedStore: hasQueriedStore,
+          storeError: update.errorCode,
+          isStoreError: isStoreError,
+        );
     }
   }
 
   /// Android: acknowledge 안 된 지난 구매를 조용히 다시 확인 (서버 확인이 끊긴 결제)
-  Future<void> _recheckUnsettledPurchases() async {
-    if (!_verifier.canCallServer) return;
+  /// 반환: 스토어에 남은 구매를 물어봤는지
+  Future<bool> _recheckUnsettledPurchases() async {
+    if (!_verifier.canCallServer) return false;
     try {
       final purchases = await _store.unsettledPastPurchases();
       for (final purchase in purchases) {
@@ -227,8 +237,10 @@ class StorePurchaseCoordinator {
           await _verifier.verify(purchase, isAutomaticRecheck: true);
         }
       }
+      return true;
     } catch (error, stack) {
       AppLogger.error('[plan purchase] past purchases failed', error, stack);
+      return false;
     }
   }
 
