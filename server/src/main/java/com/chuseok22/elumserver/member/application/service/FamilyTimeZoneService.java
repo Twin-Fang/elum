@@ -10,10 +10,11 @@ import com.chuseok22.elumserver.member.core.FamilyTime;
 import com.chuseok22.elumserver.member.infrastructure.entity.Profile;
 import com.chuseok22.elumserver.member.infrastructure.entity.ProfileGuardian;
 import com.chuseok22.elumserver.member.infrastructure.repository.ProfileGuardianRepository;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * 가족 시간대: 휴대폰별 새 앱 여부 기록, 보호자 값 저장, 적용값 결정 (#1744)
@@ -21,22 +22,43 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class FamilyTimeZoneService {
 
   /** 새 앱이 요청마다 싣는 헤더 (앱 dio_client.dart) */
   public static final String AWARE_HEADER = "X-Elum-Time-Zone-Aware";
 
+  // 조회에 곁들이는 기록이 잠금을 기다리는 최대 시간 (초)
+  private static final int OBSERVE_TIMEOUT_SECONDS = 2;
+
   private final ProfileAccessGuard profileAccessGuard;
   private final ProfileGuardianRepository profileGuardianRepository;
   private final DeviceLinkRepository deviceLinkRepository;
+  private final TransactionTemplate observeTransaction;
 
-  /// 오늘·지난 일과 조회 때: 이 휴대폰의 새 앱 여부 기록 > 적용값 다시 정함 (옛 앱으로 되돌아간 경우 포함)
-  @Transactional
+  public FamilyTimeZoneService(ProfileAccessGuard profileAccessGuard, ProfileGuardianRepository profileGuardianRepository,
+    DeviceLinkRepository deviceLinkRepository, PlatformTransactionManager transactionManager) {
+    this.profileAccessGuard = profileAccessGuard;
+    this.profileGuardianRepository = profileGuardianRepository;
+    this.deviceLinkRepository = deviceLinkRepository;
+    this.observeTransaction = new TransactionTemplate(transactionManager);
+    this.observeTransaction.setTimeout(OBSERVE_TIMEOUT_SECONDS);
+  }
+
+  /// 오늘·지난 일과 조회 전: 이 휴대폰의 새 앱 여부 기록 > 적용값 다시 정함. 어떤 실패도 던지지 않음
   public void observe(Caller caller, String awareHeader) {
-    Profile profile = profileAccessGuard.profileFor(caller, ProfileAction.VIEW);
-    markPhone(caller, profile, awareHeader != null);
-    applyTimeZone(profile);
+    try {
+      observeTransaction.executeWithoutResult(status -> {
+        Profile profile = profileAccessGuard.profileFor(caller, ProfileAction.VIEW);
+        markPhone(caller, profile, awareHeader != null);
+        applyTimeZone(profile);
+      });
+    } catch (CustomException exception) {
+      // 이룸이 확인 실패(403·404)는 이어지는 조회가 같은 코드로 답함
+      log.debug("[family time zone] observe skipped : {}", exception.getClass().getSimpleName());
+    } catch (RuntimeException exception) {
+      // 저장 실패·잠금 대기가 오늘 일과 조회를 막지 않음
+      log.warn("[family time zone] observe failed : {}", exception.getClass().getSimpleName());
+    }
   }
 
   /// 시간대 확인 > 새 앱 기록 > 보호자 값만 저장 > 이 가족에 적용 중인 시간대

@@ -197,7 +197,7 @@ public class SecurityConfig {
         // 반대로 하면 엔드포인트가 늘 때마다 막는 걸 잊는다.
         .requestMatchers(HttpMethod.GET, "/api/routines/**", "/api/member/me").hasAnyAuthority(ELUMI, GUARDIAN)
         .requestMatchers(HttpMethod.PUT, "/api/routines/*/progress").hasAnyAuthority(ELUMI, GUARDIAN)
-        // 가족 시간대: 이룸이 휴대폰 값이 우선이라 두 휴대폰 모두 (#1744)
+        // 가족 시간대: 보호자 값 저장, 이룸이 휴대폰은 새 앱 표시만 (#1744)
         .requestMatchers(HttpMethod.PUT, "/api/member/time-zone").hasAnyAuthority(ELUMI, GUARDIAN)
         // 이룸이 휴대폰이 자기 연결을 끊는다. 보호자 토큰도 컨트롤러까지 보내 코드가 있는 403 으로 답하게 한다.
         .requestMatchers(HttpMethod.DELETE, "/api/device-links/current").hasAnyAuthority(ELUMI, GUARDIAN)
