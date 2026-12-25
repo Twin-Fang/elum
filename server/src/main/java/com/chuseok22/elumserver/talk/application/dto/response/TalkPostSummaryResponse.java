@@ -29,7 +29,9 @@ public record TalkPostSummaryResponse(
   @Schema(description = "가져간 수")
   int importCount,
   @Schema(description = "올린 시각")
-  LocalDateTime createdAt
+  LocalDateTime createdAt,
+  @Schema(description = "관리자가 가린 내 글인가. 내 글 목록에서 includeHidden=true 일 때만 true")
+  boolean isHidden
 ) {
 
   @Schema(description = "카드 1장의 그림 정보. 올린 그림(hasImage) > 예시 이미지 > 픽토그램 순으로 그린다")
