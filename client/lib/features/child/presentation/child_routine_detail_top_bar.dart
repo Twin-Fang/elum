@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/l10n/content_locale.dart';
+import '../../../core/text/keep_words.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_back_button.dart';
 import '../../../core/widgets/elum_centered_title_row.dart';
@@ -31,6 +32,9 @@ class ChildRoutineDetailTopBar extends StatelessWidget {
   static const _box = ElumBackButton.boxSize;
   static const _left = 16.0;
 
+  /// 두 줄일 때 윗줄과 아랫줄이 붙지 않는 줄 높이 배수
+  static const _titleLineHeight = 1.25;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -46,13 +50,16 @@ class ChildRoutineDetailTopBar extends StatelessWidget {
         ),
         title: ContentLocale(
           language: language,
+          // 긴 제목·큰 글자: 어절 단위로 두 줄까지 (한 줄 말줄임이면 무슨 일과인지 안 보임)
           child: Text(
-            title,
+            shapeForWrap(title, Locale(language)),
+            semanticsLabel: title,
             textAlign: TextAlign.center,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: context.typo.childDetailTitle.copyWith(
               color: context.colors.textPrimary,
+              height: _titleLineHeight,
             ),
           ),
         ),
