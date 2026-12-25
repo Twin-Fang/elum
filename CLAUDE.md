@@ -188,7 +188,7 @@ git push origin main
 | 서버 구조 시험 | `server/src/test/java/.../ArchitectureRulesTest.java` | `./gradlew test` · Spring CI |
 | 글자 검색 규칙 | `docs/architecture/rules/*.rule` | 로컬 `code-consult ledger . check` (CI 연결 없음) |
 
-- Flutter·Spring CI 는 `develop` 으로 가는 PR 에서만 돈다. 지금 PR 은 `main` 으로 가므로 CI 가 돌지 않는다. 로컬에서 검사를 직접 돌린다
+- Flutter·Spring CI 는 `main`·`develop` 으로 가는 PR 에서 돈다 (`deploy` 로 가는 PR 은 제외)
 - `*.allow`, `*_allowed.txt` 동결 목록에 줄을 더하지 않는다
 
 ## 이슈 제목 규칙
