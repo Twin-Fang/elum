@@ -64,7 +64,16 @@ class AuthInterceptor extends Interceptor {
       return handler.next(err);
     }
 
+    // 요청 뒤 다른 계정이 로그인 > 지금 계정으로 다시 보내지 않음
+    if (_isFromOtherAccount(err.requestOptions, _tokens.accessToken)) {
+      return handler.next(err);
+    }
+
     final token = await _refresh();
+    // 갱신 대기 중 계정이 바뀐 경우 (성공·실패 공통)
+    if (_isFromOtherAccount(err.requestOptions, _tokens.accessToken)) {
+      return handler.next(err);
+    }
     if (token == null || token.isEmpty) {
       // 네트워크·서버 임시 실패는 세션 종료가 아니다. 확정 폐기 때만 갱신기가 토큰을 지운다.
       if (!_tokens.hasSession) {
@@ -81,6 +90,16 @@ class AuthInterceptor extends Interceptor {
       AppLogger.error('요청 재시도', e);
       handler.next(err);
     }
+  }
+
+  /// 보낸 토큰의 회원 <-> 지금 토큰의 회원 (로그인 전·해석 불가 토큰은 같은 것으로 취급)
+  bool _isFromOtherAccount(RequestOptions options, String? currentToken) {
+    final sentHeader = options.headers['Authorization']?.toString();
+    final sentOwner = SecureTokenStore.memberIdHint(
+      sentHeader?.split(' ').last,
+    );
+    if (sentOwner == null || currentToken == null) return false;
+    return SecureTokenStore.memberIdHint(currentToken) != sentOwner;
   }
 
   /// 새 토큰으로 원요청을 한 번 더 보낸다.
