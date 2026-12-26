@@ -3256,6 +3256,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkTakeDownMessage => '내린 글은 다른 보호자에게 더 이상 보이지 않아요.';
 
   @override
+  String get talkTakeDownIrreversibleMessage => '내리면 되돌릴 수 없어요.';
+
+  @override
   String get talkTakeDownDone => '글을 내렸어요';
 
   @override

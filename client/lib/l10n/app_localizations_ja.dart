@@ -3244,6 +3244,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkTakeDownMessage => '取り下げた投稿は、ほかの保護者にはもう見えません。';
 
   @override
+  String get talkTakeDownIrreversibleMessage => '取り下げると元に戻せません。';
+
+  @override
   String get talkTakeDownDone => '投稿を取り下げました';
 
   @override

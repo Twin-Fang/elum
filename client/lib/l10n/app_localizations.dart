@@ -5825,6 +5825,12 @@ abstract class AppLocalizations {
   /// **'내린 글은 다른 보호자에게 더 이상 보이지 않아요.'**
   String get talkTakeDownMessage;
 
+  /// 내 글 내리기 확인 창 둘째 줄 (#1838)
+  ///
+  /// In ko, this message translates to:
+  /// **'내리면 되돌릴 수 없어요.'**
+  String get talkTakeDownIrreversibleMessage;
+
   /// 글 내리기 성공 안내(토스트)
   ///
   /// In ko, this message translates to:

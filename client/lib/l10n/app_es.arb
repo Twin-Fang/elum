@@ -952,6 +952,7 @@
   "talkMoreLabel": "Más",
   "talkTakeDownTitle": "¿Retirar esta publicación?",
   "talkTakeDownMessage": "Cuando la retires, los demás tutores ya no la verán.",
+  "talkTakeDownIrreversibleMessage": "Si la retiras, no podrás deshacerlo.",
   "talkTakeDownDone": "Retiraste la publicación",
   "talkTakeDownFailedTitle": "No se pudo retirar la publicación",
   "talkEditTitle": "Editar publicación",

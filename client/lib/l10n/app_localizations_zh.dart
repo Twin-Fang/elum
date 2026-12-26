@@ -3231,6 +3231,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkTakeDownMessage => '下架的帖子其他监护人就看不到了。';
 
   @override
+  String get talkTakeDownIrreversibleMessage => '下架后无法恢复。';
+
+  @override
   String get talkTakeDownDone => '帖子已下架';
 
   @override
