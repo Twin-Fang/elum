@@ -325,7 +325,8 @@ class _LinkCodeScreenState extends ConsumerState<LinkCodeScreen> {
                       fallback: context.l10n.linkCodeIssueFailedFallback,
                       fallbackCode: 'E-LINK-NEW',
                       onRetry: () => _issue(force: true),
-                      compact: true,
+                      // 설정 진입은 초대 코드 화면과 같은 전체 모양, 온보딩은 아래 주 버튼이 있어 축소 (#1660)
+                      compact: !fromSettings,
                     )
                   : null,
               isRenewing: _isRenewing,

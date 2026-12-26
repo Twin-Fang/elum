@@ -174,7 +174,7 @@
   "linkCodeSettingsTitle": "连接Elumi的设备",
   "linkCodeAskTitle": "要连接{name}的\n设备吗？",
   "linkCodeEnterHint": "请在{name}的设备上输入下面的连接码",
-  "linkCodeIssueFailedFallback": "没能生成连接码。请再试一次",
+  "linkCodeIssueFailedFallback": "没能生成连接码",
   "linkCodeSuccessTitle": "设备连接成功！",
   "linkCodeStartButton": "开始",
   "linkCodeLater": "以后再说",

@@ -618,7 +618,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get linkCodeIssueFailedFallback => '코드를 만들지 못했어요. 다시 해 주세요';
+  String get linkCodeIssueFailedFallback => '코드를 만들지 못했어요';
 
   @override
   String get linkCodeSuccessTitle => '기기 연결에 성공했어요!';

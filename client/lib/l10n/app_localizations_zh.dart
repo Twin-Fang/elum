@@ -610,7 +610,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get linkCodeIssueFailedFallback => '没能生成连接码。请再试一次';
+  String get linkCodeIssueFailedFallback => '没能生成连接码';
 
   @override
   String get linkCodeSuccessTitle => '设备连接成功！';

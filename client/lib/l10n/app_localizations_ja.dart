@@ -613,7 +613,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get linkCodeIssueFailedFallback => 'コードを作れませんでした。もう一度お試しください';
+  String get linkCodeIssueFailedFallback => 'コードを作れませんでした';
 
   @override
   String get linkCodeSuccessTitle => '端末の接続に成功しました！';

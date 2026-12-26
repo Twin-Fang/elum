@@ -566,7 +566,7 @@
     "placeholders": { "name": { "type": "String" }, "batchim": { "type": "String" } }
   },
 
-  "linkCodeIssueFailedFallback": "코드를 만들지 못했어요. 다시 해 주세요",
+  "linkCodeIssueFailedFallback": "코드를 만들지 못했어요",
   "@linkCodeIssueFailedFallback": {"description": "연결 코드 발급 실패 시 서버가 문구를 못 줄 때의 기본 안내"},
 
   "linkCodeSuccessTitle": "기기 연결에 성공했어요!",
