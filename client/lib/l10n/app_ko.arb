@@ -2619,6 +2619,8 @@
   "@talkTakeDownTitle": { "description": "내 글 내리기 확인 대화상자 제목" },
   "talkTakeDownMessage": "내린 글은 다른 보호자에게 더 이상 보이지 않아요.",
   "@talkTakeDownMessage": { "description": "내 글 내리기 확인 대화상자 안내" },
+  "talkTakeDownIrreversibleMessage": "내리면 되돌릴 수 없어요.",
+  "@talkTakeDownIrreversibleMessage": { "description": "내 글 내리기 확인 창 둘째 줄 (#1838)" },
   "talkTakeDownDone": "글을 내렸어요",
   "@talkTakeDownDone": { "description": "글 내리기 성공 안내(토스트)" },
   "talkTakeDownFailedTitle": "글을 내리지 못했어요",

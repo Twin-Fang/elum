@@ -7,7 +7,8 @@ import '../../../../core/widgets/elum_danger_confirm_dialog.dart';
 Future<bool> confirmTalkTakeDown(BuildContext context) => _confirmDelete(
   context,
   title: context.l10n.talkTakeDownTitle,
-  message: context.l10n.talkTakeDownMessage,
+  // 내리기는 실제 삭제 > 되돌릴 수 없다는 줄을 덧붙임 (#1838)
+  message: '${context.l10n.talkTakeDownMessage}\n${context.l10n.talkTakeDownIrreversibleMessage}',
   actionLabel: context.l10n.talkMenuTakeDown,
 );
 

@@ -952,6 +952,7 @@
   "talkMoreLabel": "その他",
   "talkTakeDownTitle": "この投稿を取り下げますか?",
   "talkTakeDownMessage": "取り下げた投稿は、ほかの保護者にはもう見えません。",
+  "talkTakeDownIrreversibleMessage": "取り下げると元に戻せません。",
   "talkTakeDownDone": "投稿を取り下げました",
   "talkTakeDownFailedTitle": "投稿を取り下げられませんでした",
   "talkEditTitle": "投稿を直す",

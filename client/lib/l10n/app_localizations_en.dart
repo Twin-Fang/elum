@@ -3401,6 +3401,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Other guardians won\'t see a post once you take it down.';
 
   @override
+  String get talkTakeDownIrreversibleMessage =>
+      'Once you take it down, you can\'t undo it.';
+
+  @override
   String get talkTakeDownDone => 'Post taken down';
 
   @override

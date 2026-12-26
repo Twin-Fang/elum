@@ -3464,6 +3464,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando la retires, los demás tutores ya no la verán.';
 
   @override
+  String get talkTakeDownIrreversibleMessage =>
+      'Si la retiras, no podrás deshacerlo.';
+
+  @override
   String get talkTakeDownDone => 'Retiraste la publicación';
 
   @override

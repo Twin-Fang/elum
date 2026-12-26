@@ -911,6 +911,7 @@
   "talkMoreLabel": "More",
   "talkTakeDownTitle": "Take down this post?",
   "talkTakeDownMessage": "Other guardians won't see a post once you take it down.",
+  "talkTakeDownIrreversibleMessage": "Once you take it down, you can't undo it.",
   "talkTakeDownDone": "Post taken down",
   "talkTakeDownFailedTitle": "Couldn't take down the post",
   "talkEditTitle": "Edit post",

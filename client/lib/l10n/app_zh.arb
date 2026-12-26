@@ -952,6 +952,7 @@
   "talkMoreLabel": "更多",
   "talkTakeDownTitle": "要下架这个帖子吗？",
   "talkTakeDownMessage": "下架的帖子其他监护人就看不到了。",
+  "talkTakeDownIrreversibleMessage": "下架后无法恢复。",
   "talkTakeDownDone": "帖子已下架",
   "talkTakeDownFailedTitle": "没能下架帖子",
   "talkEditTitle": "修改帖子",
