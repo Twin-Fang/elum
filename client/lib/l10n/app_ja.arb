@@ -174,7 +174,7 @@
   "linkCodeSettingsTitle": "Elumiの端末を接続",
   "linkCodeAskTitle": "{name}の端末を\n接続しますか？",
   "linkCodeEnterHint": "{name}の端末で下のコードを入力してください",
-  "linkCodeIssueFailedFallback": "コードを作れませんでした。もう一度お試しください",
+  "linkCodeIssueFailedFallback": "コードを作れませんでした",
   "linkCodeSuccessTitle": "端末の接続に成功しました！",
   "linkCodeStartButton": "はじめる",
   "linkCodeLater": "あとで",

@@ -648,8 +648,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get linkCodeIssueFailedFallback =>
-      'No se pudo crear el código. Inténtalo de nuevo.';
+  String get linkCodeIssueFailedFallback => 'No se pudo crear el código';
 
   @override
   String get linkCodeSuccessTitle => '¡El dispositivo está conectado!';

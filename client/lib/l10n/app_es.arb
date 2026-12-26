@@ -174,7 +174,7 @@
   "linkCodeSettingsTitle": "Conectar el dispositivo de Elumi",
   "linkCodeAskTitle": "¿Conectar el dispositivo\nde {name}?",
   "linkCodeEnterHint": "Escribe este código en el dispositivo de {name}",
-  "linkCodeIssueFailedFallback": "No se pudo crear el código. Inténtalo de nuevo.",
+  "linkCodeIssueFailedFallback": "No se pudo crear el código",
   "linkCodeSuccessTitle": "¡El dispositivo está conectado!",
   "linkCodeStartButton": "Empezar",
   "linkCodeLater": "Más tarde",

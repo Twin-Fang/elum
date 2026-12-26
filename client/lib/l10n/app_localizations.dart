@@ -1157,7 +1157,7 @@ abstract class AppLocalizations {
   /// 연결 코드 발급 실패 시 서버가 문구를 못 줄 때의 기본 안내
   ///
   /// In ko, this message translates to:
-  /// **'코드를 만들지 못했어요. 다시 해 주세요'**
+  /// **'코드를 만들지 못했어요'**
   String get linkCodeIssueFailedFallback;
 
   /// 이룸이 기기가 연결됐을 때 팝업 제목
