@@ -33,8 +33,7 @@ on:
     # exist, so this workflow never ran once (#565).
     # Release PRs (develop->main) have base main and are naturally excluded, which also removes
     # runs cut off at merge time and left as failures.
-    # 이 레포의 작업 PR 은 develop 을 향함 (main 은 릴리스 모음, #1330)
-    branches: ["develop"]
+    branches: ["main"]
 
 permissions:
   contents: read
@@ -58,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.ref }}

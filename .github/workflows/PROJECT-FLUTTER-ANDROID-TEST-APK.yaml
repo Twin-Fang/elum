@@ -122,7 +122,7 @@ jobs:
       # Fetched from the default branch — the merge ref of a PR closed event may already be gone
       - name: Check out the message catalog
         continue-on-error: true
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             .github/scripts/i18n
@@ -130,6 +130,18 @@ jobs:
           sparse-checkout-cone-mode: false
           path: .projectops-messages
           ref: ${{ github.event.repository.default_branch }}
+
+      # First install: the default branch has no catalog yet, so take it from the running ref
+      - name: Check out the message catalog from this ref
+        if: hashFiles('.projectops-messages/.github/scripts/i18n/messages.py') == ''
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts/i18n
+            version.yml
+          sparse-checkout-cone-mode: false
+          path: .projectops-messages
 
       - name: Load comment messages
         working-directory: ${{ github.workspace }}
@@ -143,7 +155,7 @@ jobs:
       - name: Check that the branch exists first
         id: verify_branch
         if: github.event_name == 'repository_dispatch'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           # A branch name from outside goes via env, never into script source (#646)
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
@@ -210,7 +222,7 @@ jobs:
       - name: Create the progress comment
         id: progress_comment
         if: github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -252,12 +264,14 @@ jobs:
             core.setOutput('start_time', startTime.toString());
 
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          ref: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.branch_name || github.ref }}
+          # A requested branch is built as asked; a run of this workflow builds its own commit, however long it waited
+          ref: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.branch_name || github.sha }}
 
       - name: Pull latest changes
+        if: github.event_name == 'repository_dispatch'
         env:
           BRANCH_NAME: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.branch_name || github.ref_name }}
         run: |
@@ -409,7 +423,7 @@ jobs:
       - name: Update progress - cancelled (prepare job)
         if: cancelled() && github.event_name == 'repository_dispatch' && steps.progress_comment.outputs.comment_id != ''
         continue-on-error: true
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           COMMENT_ID: ${{ steps.progress_comment.outputs.comment_id }}
           START_TIME: ${{ steps.progress_comment.outputs.start_time }}
@@ -481,7 +495,7 @@ jobs:
       # Fetched from the default branch — the merge ref of a PR closed event may already be gone
       - name: Check out the message catalog
         continue-on-error: true
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             .github/scripts/i18n
@@ -489,6 +503,18 @@ jobs:
           sparse-checkout-cone-mode: false
           path: .projectops-messages
           ref: ${{ github.event.repository.default_branch }}
+
+      # First install: the default branch has no catalog yet, so take it from the running ref
+      - name: Check out the message catalog from this ref
+        if: hashFiles('.projectops-messages/.github/scripts/i18n/messages.py') == ''
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts/i18n
+            version.yml
+          sparse-checkout-cone-mode: false
+          path: .projectops-messages
 
       - name: Load comment messages
         working-directory: ${{ github.workspace }}
@@ -500,7 +526,7 @@ jobs:
           rm -rf .projectops-messages
 
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           # Check out the SHA pinned by the prep job. Checking out by branch name would mix in commits pushed meanwhile,
@@ -570,14 +596,14 @@ jobs:
 
       # Flutter and Gradle cache
       - name: Cache Flutter dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: ${{ runner.os }}-flutter-pub-${{ hashFiles('**/pubspec.lock') }}
           restore-keys: ${{ runner.os }}-flutter-pub-
 
       - name: Cache Gradle dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.gradle/caches
@@ -607,7 +633,7 @@ jobs:
 
       # Set up Java
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: ${{ vars.JAVA_VERSION || env.JAVA_VERSION }}
@@ -621,7 +647,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1
         with:
-          ruby-version: "3.4.1"
+          ruby-version: "3.4"  # newest 3.4.x for the runner image; 3.4.1 has no ubuntu-26.04 build
           bundler-cache: true
 
       - name: Verify Ruby version
@@ -643,7 +669,7 @@ jobs:
       - name: Progress - prepare done
         id: progress_step1
         if: github.event_name == 'repository_dispatch' && needs.prepare-test-build.outputs.progress_comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -800,7 +826,7 @@ jobs:
       - name: Progress - APK build done
         id: progress_step2
         if: github.event_name == 'repository_dispatch' && needs.prepare-test-build.outputs.progress_comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
@@ -922,7 +948,7 @@ jobs:
       # Upload the APK and build info as artifacts (with the branch name)
       - name: Upload APK and build info as Artifact
         id: upload_artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.apk_filename.outputs.artifact_name }}
           # Artifact actions ignore defaults and always use the repo root, so the APP_ROOT prefix is needed
@@ -936,7 +962,7 @@ jobs:
       - name: Record artifact upload time
         id: artifact_time
         if: github.event_name == 'repository_dispatch' && needs.prepare-test-build.outputs.progress_comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const { elapsed: formatElapsed } = require(`${process.env.RUNNER_TEMP}/projectops-messages.cjs`);
@@ -958,7 +984,7 @@ jobs:
           echo "$FIREBASE_SA_BASE64" | base64 --decode > firebase-service-account.json
           echo "✅ Firebase service account JSON file created"
 
-      # Tester notes: one layout for every test build, in the repo language (#1303, #769).
+      # Tester notes: one layout for every test build, in the repo language.
       # The script comes from the default branch so branches that have not merged it yet get the same notes;
       # if it cannot run, a fixed English header is used and the upload still happens
       - name: Compose Firebase release notes
@@ -993,18 +1019,53 @@ jobs:
             echo "__PROJECTOPS_NOTES__"
           } >> "$GITHUB_OUTPUT"
 
+      # App id and tester group: this workflow's env, else the Firebase deploy workflow's env (both must match).
+      # A template placeholder never reaches the upload: Firebase answers it with HTTP 400
+      - name: Resolve Firebase app settings
+        id: firebase_settings
+        if: needs.prepare-test-build.outputs.firebase_available == 'true'
+        working-directory: ${{ github.workspace }}
+        env:
+          APP_ID: ${{ env.FIREBASE_APP_ID }}
+          TESTER_GROUP: ${{ env.FIREBASE_TESTER_GROUP }}
+          DEPLOY_WORKFLOW: .github/workflows/PROJECT-FLUTTER-ANDROID-FIREBASE-CICD.yaml
+        run: |
+          # Unset: empty, a {PLACEHOLDER}, or the deploy template's sample value
+          is_unset() { case "$1" in ""|"{"*"}"|your-firebase-app-id) return 0;; esac; return 1; }
+          read_deploy_value() {
+            [ -f "$DEPLOY_WORKFLOW" ] || return 0
+            sed -n "s/^[[:space:]]*$1:[[:space:]]*[\"']\{0,1\}\([^\"'#]*\)[\"']\{0,1\}.*/\1/p" "$DEPLOY_WORKFLOW" \
+              | head -n 1 | sed 's/[[:space:]]*$//'
+          }
+          if is_unset "$APP_ID"; then
+            APP_ID=$(read_deploy_value FIREBASE_APP_ID)
+            is_unset "$APP_ID" || echo "ℹ️ FIREBASE_APP_ID taken from $DEPLOY_WORKFLOW"
+          fi
+          if is_unset "$TESTER_GROUP"; then
+            TESTER_GROUP=$(read_deploy_value FIREBASE_TESTER_GROUP)
+            is_unset "$TESTER_GROUP" && TESTER_GROUP=""
+          fi
+          if is_unset "$APP_ID"; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::error title=Firebase App Distribution::FIREBASE_APP_ID is not set in this workflow's env (still a template placeholder). Set it, or run .github/util/flutter/firebase-wizard. The APK artifact was uploaded."
+            exit 0
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          echo "app_id=$APP_ID" >> "$GITHUB_OUTPUT"
+          echo "tester_group=$TESTER_GROUP" >> "$GITHUB_OUTPUT"
+
       - name: Upload to Firebase App Distribution
         id: firebase_upload
-        if: needs.prepare-test-build.outputs.firebase_available == 'true'
+        if: needs.prepare-test-build.outputs.firebase_available == 'true' && steps.firebase_settings.outputs.configured == 'true'
         continue-on-error: true
         uses: wzieba/Firebase-Distribution-Github-Action@bd494989dd4bec0343f78adee87fe66e48279ad6 # v1
         with:
-          appId: ${{ env.FIREBASE_APP_ID }}
+          appId: ${{ steps.firebase_settings.outputs.app_id }}
           # ⚠️ uses: actions ignore the job's defaults.working-directory
           #    and always resolve paths from the repo root.
           #    Credentials and the APK are created in APP_ROOT, so the prefix is needed.
           serviceCredentialsFile: ${{ env.APP_ROOT }}/firebase-service-account.json
-          groups: ${{ env.FIREBASE_TESTER_GROUP }}
+          groups: ${{ steps.firebase_settings.outputs.tester_group }}
           file: ${{ env.APP_ROOT }}/android/app/build/outputs/apk/release/${{ steps.apk_filename.outputs.apk_name }}
           releaseNotes: ${{ steps.firebase_notes.outputs.notes }}
 
@@ -1016,18 +1077,22 @@ jobs:
         id: firebase_result
         if: needs.prepare-test-build.outputs.firebase_available == 'true'
         run: |
-          if [ "${{ steps.firebase_upload.outcome }}" == "success" ]; then
+          # outcome, not conclusion: continue-on-error turns a failed upload's conclusion into success
+          if [ "${{ steps.firebase_settings.outputs.configured }}" != "true" ]; then
+            echo "status=not_configured" >> $GITHUB_OUTPUT
+            echo "❌ Firebase App Distribution skipped - FIREBASE_APP_ID is not set; the APK artifact was uploaded"
+          elif [ "${{ steps.firebase_upload.outcome }}" == "success" ]; then
             echo "status=success" >> $GITHUB_OUTPUT
             echo "✅ Firebase App Distribution upload succeeded"
           else
             echo "status=failure" >> $GITHUB_OUTPUT
-            echo "❌ Firebase App Distribution upload failed - the APK artifact was uploaded"
+            echo "::error title=Firebase App Distribution::Upload failed (see the Upload to Firebase App Distribution step log). The APK artifact was uploaded."
           fi
 
       - name: Record Firebase upload time
         id: firebase_time
         if: needs.prepare-test-build.outputs.firebase_available == 'true' && github.event_name == 'repository_dispatch' && needs.prepare-test-build.outputs.progress_comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const { elapsed: formatElapsed } = require(`${process.env.RUNNER_TEMP}/projectops-messages.cjs`);
@@ -1042,7 +1107,7 @@ jobs:
       # Final progress update - success
       - name: Final progress update - success
         if: success() && github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != '' && needs.prepare-test-build.outputs.progress_comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ needs.prepare-test-build.outputs.branch_name }}
           VERSION_CHANGED: ${{ needs.prepare-test-build.outputs.version_changed }}
@@ -1077,6 +1142,7 @@ jobs:
 
             const firebaseAvailable = '${{ needs.prepare-test-build.outputs.firebase_available }}' === 'true';
             const firebaseSuccess = '${{ steps.firebase_result.outputs.status }}' === 'success';
+            const firebaseNotConfigured = '${{ steps.firebase_result.outputs.status }}' === 'not_configured';
 
             const lines = [
               t('test_apk.heading.success'),
@@ -1114,6 +1180,8 @@ jobs:
 
             if (firebaseAvailable && firebaseSuccess) {
               lines.push(t('test_apk.firebase.installable'));
+            } else if (firebaseAvailable && firebaseNotConfigured) {
+              lines.push(t('test_apk.firebase.not_configured'));
             } else if (firebaseAvailable && !firebaseSuccess) {
               lines.push(t('test_apk.firebase.upload_failed'));
             }
@@ -1165,7 +1233,7 @@ jobs:
       # Final progress update - failure
       - name: Final progress update - failure
         if: failure() && github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != '' && needs.prepare-test-build.outputs.progress_comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ needs.prepare-test-build.outputs.branch_name }}
           VERSION_CHANGED: ${{ needs.prepare-test-build.outputs.version_changed }}
@@ -1282,7 +1350,7 @@ jobs:
       - name: Update progress - cancelled (build job)
         if: cancelled() && github.event_name == 'repository_dispatch' && needs.prepare-test-build.outputs.progress_comment_id != ''
         continue-on-error: true
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           COMMENT_ID: ${{ needs.prepare-test-build.outputs.progress_comment_id }}
           START_TIME: ${{ needs.prepare-test-build.outputs.progress_start_time }}

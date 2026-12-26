@@ -64,6 +64,18 @@ concurrency:
 
 on:
   workflow_dispatch:
+    inputs:
+      # Another runner for this run only, e.g. when xcode-27 gives none ("not acquired by Runner")
+      runner:
+        description: "Runner for this run (empty = repo variable IOS_RUNNER, then xcode-27). e.g. macos-26"
+        required: false
+        default: ""
+        type: string
+      xcode_version:
+        description: "Xcode for this run (empty = the workflow or repo setting, then the runner's latest). e.g. 26.6"
+        required: false
+        default: ""
+        type: string
   repository_dispatch:
     types: [build-ios-app]
 
@@ -114,7 +126,7 @@ jobs:
       # Fetched from the default branch — the merge ref of a PR closed event may already be gone
       - name: Check out the message catalog
         continue-on-error: true
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             .github/scripts/i18n
@@ -122,6 +134,18 @@ jobs:
           sparse-checkout-cone-mode: false
           path: .projectops-messages
           ref: ${{ github.event.repository.default_branch }}
+
+      # First install: the default branch has no catalog yet, so take it from the running ref
+      - name: Check out the message catalog from this ref
+        if: hashFiles('.projectops-messages/.github/scripts/i18n/messages.py') == ''
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts/i18n
+            version.yml
+          sparse-checkout-cone-mode: false
+          path: .projectops-messages
 
       - name: Load comment messages
         working-directory: ${{ github.workspace }}
@@ -134,7 +158,7 @@ jobs:
 
       - name: Check that the branch exists
         id: verify_branch
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
         with:
@@ -194,7 +218,7 @@ jobs:
         id: progress
         if: github.event.client_payload.pr_number != ''
         continue-on-error: true
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
         with:
@@ -242,7 +266,7 @@ jobs:
       - name: Update progress - cancelled (notify job)
         if: cancelled() && github.event_name == 'repository_dispatch' && steps.progress.outputs.comment_id != ''
         continue-on-error: true
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           COMMENT_ID: ${{ steps.progress.outputs.comment_id }}
           START_TIME: ${{ steps.progress.outputs.start_time }}
@@ -307,7 +331,7 @@ jobs:
   # ===================================================================
   prepare-test-build:
     name: Prepare test build
-    runs-on: ${{ vars.IOS_RUNNER || 'xcode-27' }}  # iOS 27 SDK runner (ITMS-90725); repo variable IOS_RUNNER=macos-26 keeps Xcode 26
+    runs-on: ${{ github.event.inputs.runner || vars.IOS_RUNNER || 'xcode-27' }}  # iOS 27 SDK runner (ITMS-90725); repo variable IOS_RUNNER=macos-26 keeps Xcode 26
     defaults:
       run:
         shell: bash
@@ -341,7 +365,7 @@ jobs:
       # Fetched from the default branch — the merge ref of a PR closed event may already be gone
       - name: Check out the message catalog
         continue-on-error: true
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             .github/scripts/i18n
@@ -349,6 +373,18 @@ jobs:
           sparse-checkout-cone-mode: false
           path: .projectops-messages
           ref: ${{ github.event.repository.default_branch }}
+
+      # First install: the default branch has no catalog yet, so take it from the running ref
+      - name: Check out the message catalog from this ref
+        if: hashFiles('.projectops-messages/.github/scripts/i18n/messages.py') == ''
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts/i18n
+            version.yml
+          sparse-checkout-cone-mode: false
+          path: .projectops-messages
 
       - name: Load comment messages
         working-directory: ${{ github.workspace }}
@@ -360,12 +396,14 @@ jobs:
           rm -rf .projectops-messages
 
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
-          ref: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.branch_name || github.ref }}
+          # A requested branch is built as asked; a run of this workflow builds its own commit, however long it waited
+          ref: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.branch_name || github.sha }}
 
       - name: Pull latest changes
+        if: github.event_name == 'repository_dispatch'
         env:
           # A branch name from outside goes via env, not script source (#646)
           BRANCH_NAME: ${{ github.event_name == 'repository_dispatch' && github.event.client_payload.branch_name || github.ref_name }}
@@ -385,7 +423,7 @@ jobs:
       - name: Select Xcode version
         working-directory: ${{ github.workspace }}
         env:
-          XCODE_VERSION: ${{ env.XCODE_VERSION || vars.XCODE_VERSION }}
+          XCODE_VERSION: ${{ github.event.inputs.xcode_version || env.XCODE_VERSION || vars.XCODE_VERSION }}
         run: python3 .github/scripts/select_xcode.py select --apply
 
       - name: Create .env file
@@ -570,7 +608,7 @@ jobs:
           echo "----------------------------------------"
 
       - name: Upload release notes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-notes
           # Release notes are created in APP_ROOT, but artifact actions use the repo root, so the prefix is needed
@@ -578,7 +616,7 @@ jobs:
           retention-days: 1
 
       - name: Upload project files
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: project-files
           # Artifact actions ignore defaults (working-directory) and always use the repo root, so the APP_ROOT prefix is needed
@@ -597,7 +635,7 @@ jobs:
       # Progress update - preparation failed
       - name: Update progress - preparation failed
         if: failure() && github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != '' && needs.notify-start.outputs.comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
         with:
@@ -647,7 +685,7 @@ jobs:
       - name: Update progress - cancelled (prepare job)
         if: cancelled() && github.event_name == 'repository_dispatch' && needs.notify-start.outputs.comment_id != ''
         continue-on-error: true
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           COMMENT_ID: ${{ needs.notify-start.outputs.comment_id }}
           START_TIME: ${{ needs.notify-start.outputs.start_time }}
@@ -716,7 +754,7 @@ jobs:
   #   ios_release.py handles archive through upload: deciding the number, verifying bundle numbers and retrying.
   build-upload-ios-test:
     name: iOS test build and TestFlight upload
-    runs-on: ${{ vars.IOS_RUNNER || 'xcode-27' }}  # iOS 27 SDK runner (ITMS-90725); repo variable IOS_RUNNER=macos-26 keeps Xcode 26
+    runs-on: ${{ github.event.inputs.runner || vars.IOS_RUNNER || 'xcode-27' }}  # iOS 27 SDK runner (ITMS-90725); repo variable IOS_RUNNER=macos-26 keeps Xcode 26
     defaults:
       run:
         shell: bash
@@ -733,7 +771,7 @@ jobs:
       # Fetched from the default branch — the merge ref of a PR closed event may already be gone
       - name: Check out the message catalog
         continue-on-error: true
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             .github/scripts/i18n
@@ -741,6 +779,18 @@ jobs:
           sparse-checkout-cone-mode: false
           path: .projectops-messages
           ref: ${{ github.event.repository.default_branch }}
+
+      # First install: the default branch has no catalog yet, so take it from the running ref
+      - name: Check out the message catalog from this ref
+        if: hashFiles('.projectops-messages/.github/scripts/i18n/messages.py') == ''
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            .github/scripts/i18n
+            version.yml
+          sparse-checkout-cone-mode: false
+          path: .projectops-messages
 
       - name: Load comment messages
         working-directory: ${{ github.workspace }}
@@ -755,7 +805,7 @@ jobs:
       - name: Update progress - preparation done
         id: progress_step1
         if: github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != '' && needs.notify-start.outputs.comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
           # Reason text may contain quotes or backticks, so read it from env instead of inlining it in script source
@@ -822,7 +872,7 @@ jobs:
       # Check out the SHA pinned by the prep job. Checking out by branch name would mix in commits pushed meanwhile,
       # and the commit shown in the comment would differ from the code built, so no pull either.
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.prepare-test-build.outputs.commit_sha }}
@@ -832,7 +882,7 @@ jobs:
       - name: Select Xcode version
         working-directory: ${{ github.workspace }}
         env:
-          XCODE_VERSION: ${{ env.XCODE_VERSION || vars.XCODE_VERSION }}
+          XCODE_VERSION: ${{ github.event.inputs.xcode_version || env.XCODE_VERSION || vars.XCODE_VERSION }}
         run: python3 .github/scripts/select_xcode.py select --apply
 
       - name: Install iOS device platform
@@ -859,7 +909,7 @@ jobs:
           done
 
       - name: Download project files
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: project-files
           path: .
@@ -909,7 +959,7 @@ jobs:
           cache: true
 
       - name: Cache Flutter dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.pub-cache
           key: ${{ runner.os }}-flutter-pub-${{ hashFiles('**/pubspec.lock') }}
@@ -1014,7 +1064,7 @@ jobs:
           echo "ASC_KEY_PATH=$HOME/.appstoreconnect/private_keys/AuthKey_${API_KEY_ID}.p8" >> "$GITHUB_ENV"
 
       - name: Download release notes
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: release-notes
           # ⚠️ When the upload path is a single file, upload-artifact flattens the path.
@@ -1063,7 +1113,7 @@ jobs:
       - name: Update progress - IPA build done
         id: progress_step2
         if: success() && github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != '' && needs.notify-start.outputs.comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
           VERSION_CHANGED: ${{ needs.prepare-test-build.outputs.version_changed }}
@@ -1132,7 +1182,7 @@ jobs:
       # so it judges by build_phase, which already has a result, instead of upload_phase, which has not run yet.
       - name: Update progress comment on build failure
         if: failure() && steps.build_phase.outcome != 'success' && github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != '' && needs.notify-start.outputs.comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
           VERSION_CHANGED: ${{ needs.prepare-test-build.outputs.version_changed }}
@@ -1283,7 +1333,7 @@ jobs:
       # Final progress update - success
       - name: Final progress update - success
         if: success() && github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != '' && needs.notify-start.outputs.comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
           VERSION_CHANGED: ${{ needs.prepare-test-build.outputs.version_changed }}
@@ -1359,7 +1409,7 @@ jobs:
       # Final progress update - failure (when the upload stage failed)
       - name: Final progress update - failure
         if: failure() && steps.upload_phase.outcome == 'failure' && github.event_name == 'repository_dispatch' && github.event.client_payload.pr_number != '' && needs.notify-start.outputs.comment_id != ''
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           BRANCH_NAME: ${{ github.event.client_payload.branch_name }}
           VERSION_CHANGED: ${{ needs.prepare-test-build.outputs.version_changed }}
@@ -1435,7 +1485,7 @@ jobs:
       - name: Update progress - cancelled (build job)
         if: cancelled() && github.event_name == 'repository_dispatch' && needs.notify-start.outputs.comment_id != ''
         continue-on-error: true
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           COMMENT_ID: ${{ needs.notify-start.outputs.comment_id }}
           START_TIME: ${{ needs.notify-start.outputs.start_time }}
@@ -1495,3 +1545,25 @@ jobs:
             });
 
             console.log('🚫 Progress updated: cancelled');
+
+  # A job that got no runner fails with nothing in its log: this says what to run instead
+  runner-help:
+    name: Explain a missing runner
+    needs: [prepare-test-build, build-upload-ios-test]
+    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+    steps:
+      - name: Checkout scripts
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Explain
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/ios_runner_help.py
