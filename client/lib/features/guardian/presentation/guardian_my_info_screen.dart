@@ -56,12 +56,15 @@ class GuardianMyInfoScreen extends ConsumerWidget {
       const MyPlanCard(),
       SizedBox(height: context.space.cardGap.h),
       const AiCreditCard(),
-      if (account != null || isAccountLoading) MyInfoNicknameCard(account: account),
-      if (profiles != null && profiles.isNotEmpty) ...[
+      // 간격은 앞 카드에 딸림: 카드가 없으면 간격도 없음
+      if (account != null || isAccountLoading) ...[
+        MyInfoNicknameCard(account: account),
         SizedBox(height: context.space.cardGap.h),
-        MyInfoElumiGroup(profiles: profiles),
       ],
-      SizedBox(height: context.space.cardGap.h),
+      if (profiles != null && profiles.isNotEmpty) ...[
+        MyInfoElumiGroup(profiles: profiles),
+        SizedBox(height: context.space.cardGap.h),
+      ],
       _buildShortcuts(context, ref),
     ];
 
