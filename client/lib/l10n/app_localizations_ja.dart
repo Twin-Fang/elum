@@ -100,8 +100,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get adRewardNotWatched => '広告を最後まで見るとクレジットをもらえます。\n最初からもう一度お試しください';
 
   @override
-  String get adRewardSlow =>
-      'クレジットの確認に時間がかかっています。\n広告をもう一度見る必要はありません。マイ情報 → マイクレジットで確認してください';
+  String get adRewardSlow => 'クレジットの確認が遅れています\n少ししてからマイクレジットで確認してください';
 
   @override
   String get adRewardDailyLimit => '今日、広告でもらえるクレジットはすべてもらいました。\n明日もう一度お試しください';
@@ -239,9 +238,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get roleSelectTitle => 'この端末は誰が\n使いますか？';
-
-  @override
-  String get roleSelectDescription => '保護者モードとElumiモードに分かれています';
 
   @override
   String get loginKakaoButton => 'Kakaoでログイン';
@@ -482,7 +478,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinConfirmTitle => 'パスコードをもう一度\n入力してください';
 
   @override
-  String get pinDescription => '保護者モードに切り替えるときに使うパスコードです';
+  String get pinDescription => '保護者の画面を開くときに使います';
 
   @override
   String get pinMismatch => 'パスコードが違います。もう一度入力してください';
@@ -527,8 +523,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get elumiSettingsDisconnectTitle => 'この端末の接続を切りますか？';
 
   @override
-  String get elumiSettingsDisconnectMessage =>
-      '日課と星は保護者の端末に残ります\nまた使うには保護者から\n接続コードをもらってください';
+  String get elumiSettingsDisconnectMessage => 'もう一度使うには保護者から\n接続コードをもらいます';
 
   @override
   String get elumiSettingsDisconnectAction => '接続を切る';
@@ -694,12 +689,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardiansLeaveConfirmTitle => '一緒に見守るのをやめますか？';
 
   @override
-  String get guardiansLeaveConfirmMessageLast =>
-      'ほかの保護者がいません\n抜けるとElumiと作った日課、集めた星がすべて消えます\n元に戻せません';
+  String get guardiansLeaveConfirmMessageLast => 'イルミ、日課、星がすべて消えます\n元に戻せません';
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      '自分が接続したElumiの端末があれば接続が切れます\n残った保護者が新しい接続コードを作るとまた使えます\n自分が作った日課は消えます\nElumiとほかの保護者の日課・星はそのまま残ります';
+      '自分が作った日課は消え\n自分が接続した端末は切れます';
 
   @override
   String get guardiansLeaveConfirmAction => 'やめる';
@@ -1105,9 +1099,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String guardianHomeGreeting(String name) {
     return 'こんにちは、\n$nameの保護者さん 👋🏻';
   }
-
-  @override
-  String get guardianHomeSubtitle => '今日はどんな日課を準備しますか？';
 
   @override
   String get pinChangeMismatchCreate => 'パスコードが違います。もう一度入力してください';
@@ -2884,7 +2875,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pushPermissionSheetTitle => 'Elumiが日課を終えたらお知らせしますか？';
 
   @override
-  String get pushPermissionSheetBody => 'ほかの保護者からのお知らせやクレジットの案内も届きます';
+  String get pushPermissionSheetBody => '保護者のお知らせとクレジットもお伝えします';
 
   @override
   String get pushPermissionAllow => '通知を受け取る';
@@ -3300,8 +3291,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get talkBlockMessage =>
-      'この保護者の投稿とコメントが見えなくなります。相手には分かりません。マイ情報 › 非表示の保護者でまた見られます。';
+  String get talkBlockMessage => 'この保護者の投稿とコメントは表示されません\nマイ情報で元に戻せます';
 
   @override
   String get talkBlockAction => '非表示にする';
@@ -3431,8 +3421,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkLinkConfirmTitle => 'この日課をリンクで送りますか?';
 
   @override
-  String get talkLinkConfirmGuide =>
-      'リンクを受け取った人だけが見られます。トークには投稿されません。\n送ったあとも日課管理でリンクをオフにできます';
+  String get talkLinkConfirmGuide => 'リンクを受け取った人だけが見られます\n日課の管理でオフにできます';
 
   @override
   String get talkLinkResendGuide => '最初に送った内容のまま送ります\n変えるにはリンクをオフにして作り直します';
@@ -3465,8 +3454,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkLinkTurnOffTitle => 'リンクをオフにしますか?';
 
   @override
-  String get talkLinkTurnOffMessage =>
-      'リンクを受け取った人はもう見られません。すでに取り込んだ日課はそのまま残ります';
+  String get talkLinkTurnOffMessage => '受け取った人はもう見られません';
 
   @override
   String get talkLinkTurnOffDone => 'リンクをオフにしました';
@@ -3476,9 +3464,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => '受け取った日課';
-
-  @override
-  String get talkReportDescription => '運営チームが確認し、ルールに合わない場合は非表示にします';
 
   @override
   String get talkCommentDeleteDone => 'コメントを削除しました';
@@ -3547,10 +3532,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get licenseScreenTitle => 'オープンソースライセンス';
-
-  @override
-  String get licenseScreenGuide =>
-      'elumは下記の絵、フォント、プログラムを使って作りました。項目をタップするとライセンス全文を見られます。';
 
   @override
   String get licenseGroupArtwork => '絵';
@@ -4857,7 +4838,7 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '今日のクレジットなし$freeCount回を使い切りました。クレジットを$credits個使います',
+      other: 'クレジットを$credits個使います',
     );
     return '$_temp0';
   }
@@ -5229,10 +5210,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get proExplainCardSplitReason => '難しい行動を一歩ずつできます';
 
   @override
-  String get proExplainFreeImageRegenerateReason => '気に入るまでクレジットを気にせず絵を直せます';
+  String get proExplainFreeImageRegenerateReason => '気に入るまで描き直せます';
 
   @override
-  String get creditTopUpAdCheckFailed => '広告の情報を読み込めませんでした。少し待ってから、もう一度開いてください';
+  String get creditTopUpAdCheckFailed => '広告を読み込めませんでした';
 
   @override
   String get creditTopUpPackLink => 'クレジットパックを見る';
@@ -5674,7 +5655,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lockScreenGuardianIntroTitle => '画面をつけると、今日のElumiの日課をすぐ表示します';
 
   @override
-  String get lockScreenElumiIntroTitle => '日課の時間に画面をつけると、今やるカードを1枚大きく表示します';
+  String get lockScreenElumiIntroTitle => '画面をつけると今やるカードが見えます';
 
   @override
   String get lockScreenIntroNoAdsNote => '広告なし。いつでもオフにできます';

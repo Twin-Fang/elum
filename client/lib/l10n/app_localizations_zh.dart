@@ -100,7 +100,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get adRewardNotWatched => '看完广告才能获得积分。\n请从头再来一次';
 
   @override
-  String get adRewardSlow => '积分确认比较慢。\n不用再看一次广告。请在 我的信息 → 我的积分 中查看';
+  String get adRewardSlow => '积分确认较慢\n请稍后在“我的积分”中查看';
 
   @override
   String get adRewardDailyLimit => '今天通过广告能获得的积分已经全部领取了。\n请明天再来';
@@ -237,9 +237,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get roleSelectTitle => '这台设备\n由谁使用？';
-
-  @override
-  String get roleSelectDescription => '分为监护人模式和Elumi模式';
 
   @override
   String get loginKakaoButton => '用Kakao登录';
@@ -479,7 +476,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pinConfirmTitle => '请再输入\n一次密码';
 
   @override
-  String get pinDescription => '切换到监护人模式时使用这个密码';
+  String get pinDescription => '打开监护人画面时使用';
 
   @override
   String get pinMismatch => '密码不一致。请重新输入';
@@ -524,8 +521,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get elumiSettingsDisconnectTitle => '要断开这台设备的连接吗？';
 
   @override
-  String get elumiSettingsDisconnectMessage =>
-      '日程和星星会保留在监护人的设备上\n想再次使用，需要\n向监护人领取连接码';
+  String get elumiSettingsDisconnectMessage => '要再次使用，请向监护人\n领取连接码';
 
   @override
   String get elumiSettingsDisconnectAction => '断开连接';
@@ -691,12 +687,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardiansLeaveConfirmTitle => '要停止一起照顾吗？';
 
   @override
-  String get guardiansLeaveConfirmMessageLast =>
-      '没有一起照顾的监护人\n离开后，和Elumi一起做的日程、攒的星星都会消失\n无法恢复';
+  String get guardiansLeaveConfirmMessageLast => '伊露米、日程和星星都会消失\n无法恢复';
 
   @override
-  String get guardiansLeaveConfirmMessageOthers =>
-      '如果有我连接的Elumi设备，连接会断开\n需要其他监护人制作新的连接码才能再次使用\n我做的日程会消失\nElumi和其他监护人的日程、星星都会保留';
+  String get guardiansLeaveConfirmMessageOthers => '你制作的日程会消失\n你连接的设备会断开';
 
   @override
   String get guardiansLeaveConfirmAction => '停止';
@@ -1101,9 +1095,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String guardianHomeGreeting(String name) {
     return '你好，\n$name的监护人 👋🏻';
   }
-
-  @override
-  String get guardianHomeSubtitle => '今天要准备什么日程呢？';
 
   @override
   String get pinChangeMismatchCreate => '密码不一致。请重新输入';
@@ -2871,7 +2862,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pushPermissionSheetTitle => 'Elumi完成日程时要通知你吗？';
 
   @override
-  String get pushPermissionSheetBody => '也会通知其他监护人的消息和积分提醒';
+  String get pushPermissionSheetBody => '也会通知监护人动态和积分';
 
   @override
   String get pushPermissionAllow => '接收通知';
@@ -3287,8 +3278,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get talkBlockMessage =>
-      '你将看不到这位监护人的帖子和评论。对方不会知道。可以在“我的信息 › 已隐藏的监护人”中重新查看。';
+  String get talkBlockMessage => '不再显示这位监护人的帖子和评论\n可在“我的信息”中恢复';
 
   @override
   String get talkBlockAction => '隐藏';
@@ -3417,7 +3407,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkLinkConfirmTitle => '要用链接发送这个日程吗？';
 
   @override
-  String get talkLinkConfirmGuide => '只有收到链接的人才能看到，不会发到故事区。\n发送后也可以在日程管理里关闭链接';
+  String get talkLinkConfirmGuide => '只有收到链接的人能看到\n可在日程管理中关闭';
 
   @override
   String get talkLinkResendGuide => '按第一次发送时的样子再次发送\n要修改请关闭链接后重新制作';
@@ -3449,7 +3439,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkLinkTurnOffTitle => '要关闭链接吗？';
 
   @override
-  String get talkLinkTurnOffMessage => '收到链接的人将无法再查看。已经拿去的日程会保留';
+  String get talkLinkTurnOffMessage => '收到链接的人将无法再查看';
 
   @override
   String get talkLinkTurnOffDone => '已关闭链接';
@@ -3459,9 +3449,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => '收到的日程';
-
-  @override
-  String get talkReportDescription => '运营团队会审核，违反规则的内容将被隐藏';
 
   @override
   String get talkCommentDeleteDone => '已删除评论';
@@ -3530,9 +3517,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get licenseScreenTitle => '开源许可';
-
-  @override
-  String get licenseScreenGuide => 'elum使用了下面的图片、字体和程序。点一下项目可以查看许可全文。';
 
   @override
   String get licenseGroupArtwork => '图片';
@@ -4836,7 +4820,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '今天$freeCount次不用积分的机会已用完，将使用$credits个积分',
+      other: '使用 $credits 个积分',
     );
     return '$_temp0';
   }
@@ -5206,10 +5190,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proExplainCardSplitReason => '难的行动一步一步完成';
 
   @override
-  String get proExplainFreeImageRegenerateReason => '不用担心积分，可以改到满意为止';
+  String get proExplainFreeImageRegenerateReason => '重画到满意为止';
 
   @override
-  String get creditTopUpAdCheckFailed => '没能加载广告信息。请稍后再打开';
+  String get creditTopUpAdCheckFailed => '无法加载广告';
 
   @override
   String get creditTopUpPackLink => '查看积分礼包';
@@ -5651,7 +5635,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lockScreenGuardianIntroTitle => '打开屏幕就能马上看到Elumi今天的日程';
 
   @override
-  String get lockScreenElumiIntroTitle => '到了日程时间，打开屏幕就会大大地显示现在要做的一张卡片';
+  String get lockScreenElumiIntroTitle => '点亮屏幕就能看到现在要做的卡片';
 
   @override
   String get lockScreenIntroNoAdsNote => '没有广告，随时可关';

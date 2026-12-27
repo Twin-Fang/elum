@@ -103,7 +103,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adRewardSlow =>
-      'Checking your credits is taking a while.\nNo need to watch the ad again. Check My info → My credits';
+      'Checking credits is slow\nSee My credits in a moment';
 
   @override
   String get adRewardDailyLimit =>
@@ -249,9 +249,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleSelectTitle => 'Who will use\nthis device?';
-
-  @override
-  String get roleSelectDescription => 'There are Guardian mode and Elumi mode';
 
   @override
   String get loginKakaoButton => 'Log in with Kakao';
@@ -502,8 +499,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pinConfirmTitle => 'Enter the passcode\none more time';
 
   @override
-  String get pinDescription =>
-      'You\'ll use this passcode to switch to Guardian mode';
+  String get pinDescription => 'Used to open the guardian screen';
 
   @override
   String get pinMismatch => 'The passcodes don\'t match. Try again.';
@@ -551,7 +547,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get elumiSettingsDisconnectMessage =>
-      'Routines and stars stay on the guardian\'s device\nTo use it again, get a\nlink code from a guardian';
+      'To use it again, get a link code\nfrom a guardian';
 
   @override
   String get elumiSettingsDisconnectAction => 'Disconnect';
@@ -722,11 +718,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardiansLeaveConfirmMessageLast =>
-      'There are no other guardians\nIf you leave, the routines and stars made with Elumi will be gone\nThis can\'t be undone';
+      'Elumi, routines and stars will all be gone\nThis can\'t be undone';
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      'If you connected Elumi\'s device, it will be disconnected\nA remaining guardian needs to make a new link code to use it again\nRoutines you made will be gone\nElumi\'s and other guardians\' routines and stars stay';
+      'Routines you made will be gone and\ndevices you connected will disconnect';
 
   @override
   String get guardiansLeaveConfirmAction => 'Stop';
@@ -1171,9 +1167,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String guardianHomeGreeting(String name) {
     return 'Hello,\n$name 👋🏻';
   }
-
-  @override
-  String get guardianHomeSubtitle => 'What routine should we prepare today?';
 
   @override
   String get pinChangeMismatchCreate =>
@@ -3026,8 +3019,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Want a heads-up when your ELUM user finishes a routine?';
 
   @override
-  String get pushPermissionSheetBody =>
-      'You\'ll also get updates from other guardians and credit reminders';
+  String get pushPermissionSheetBody => 'Guardian updates and credits too';
 
   @override
   String get pushPermissionAllow => 'Turn on';
@@ -3460,7 +3452,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkBlockMessage =>
-      'You won\'t see this guardian\'s posts and comments. They won\'t know. You can see them again in My info › Hidden guardians.';
+      'You won\'t see this guardian\'s posts and comments\nYou can undo this in My info';
 
   @override
   String get talkBlockAction => 'Hide';
@@ -3596,7 +3588,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkLinkConfirmGuide =>
-      'Only people with the link can see it. It won\'t be posted to Community.\nYou can turn off the link in Routines anytime';
+      'Only people with the link can see it\nYou can turn it off in Routines';
 
   @override
   String get talkLinkResendGuide =>
@@ -3631,7 +3623,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkLinkTurnOffMessage =>
-      'People with the link can\'t see it anymore. Routines they already took stay';
+      'People who got the link can\'t see it anymore';
 
   @override
   String get talkLinkTurnOffDone => 'Link turned off';
@@ -3641,10 +3633,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => 'Shared routine';
-
-  @override
-  String get talkReportDescription =>
-      'Our team will review it and hide it if it breaks the rules';
 
   @override
   String get talkCommentDeleteDone => 'Comment deleted';
@@ -3717,10 +3705,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licenseScreenTitle => 'Open source licenses';
-
-  @override
-  String get licenseScreenGuide =>
-      'Elum is built with the artwork, fonts, and software below. Tap an item to read its full license.';
 
   @override
   String get licenseGroupArtwork => 'Artwork';
@@ -5123,9 +5107,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other:
-          'Used all $freeCount no-credit redraws today, uses $credits credits',
-      one: 'Used all $freeCount no-credit redraws today, uses $credits credit',
+      other: 'Uses $credits credits',
+      one: 'Uses $credits credit',
     );
     return '$_temp0';
   }
@@ -5514,12 +5497,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get proExplainCardSplitReason => 'Take hard tasks one step at a time';
 
   @override
-  String get proExplainFreeImageRegenerateReason =>
-      'Fix a picture until you like it without worrying about credits';
+  String get proExplainFreeImageRegenerateReason => 'Redraw until you like it';
 
   @override
-  String get creditTopUpAdCheckFailed =>
-      'Couldn\'t load ad info. Try again in a moment';
+  String get creditTopUpAdCheckFailed => 'Couldn\'t load the ad';
 
   @override
   String get creditTopUpPackLink => 'See credit packs';
@@ -5989,7 +5970,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lockScreenElumiIntroTitle =>
-      'At routine time, turning on the screen shows one big card to do now';
+      'Turn on the screen to see the card to do now';
 
   @override
   String get lockScreenIntroNoAdsNote => 'No ads. Turn it off anytime';

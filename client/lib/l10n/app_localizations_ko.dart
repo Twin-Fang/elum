@@ -100,8 +100,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get adRewardNotWatched => '광고를 끝까지 봐야 크레딧을 받을 수 있어요.\n처음부터 다시 해 주세요';
 
   @override
-  String get adRewardSlow =>
-      '크레딧 확인이 늦어지고 있어요.\n광고는 다시 안 봐도 돼요. 내 정보 → 내 크레딧 보기에서 확인해 주세요';
+  String get adRewardSlow => '크레딧 확인이 늦어요\n잠시 후 내 크레딧에서 확인해 주세요';
 
   @override
   String get adRewardDailyLimit => '오늘은 광고로 받을 수 있는 크레딧을 모두 받았어요.\n내일 다시 해 주세요';
@@ -240,9 +239,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get roleSelectTitle => '이 기기는 누가\n사용하나요?';
-
-  @override
-  String get roleSelectDescription => '보호자모드와 이룸이모드가 나눠져 있어요';
 
   @override
   String get loginKakaoButton => '카카오로 로그인';
@@ -483,7 +479,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pinConfirmTitle => '암호를 한 번 더\n입력해 주세요';
 
   @override
-  String get pinDescription => '보호자모드로 변경할 때 사용하는 암호예요';
+  String get pinDescription => '보호자 화면을 열 때 써요';
 
   @override
   String get pinMismatch => '암호가 달라요. 다시 넣어 주세요';
@@ -529,8 +525,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiSettingsDisconnectTitle => '이 기기 연결을 끊을까요?';
 
   @override
-  String get elumiSettingsDisconnectMessage =>
-      '일과와 별은 보호자 기기에 남아요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요';
+  String get elumiSettingsDisconnectMessage => '다시 쓰려면 보호자에게\n연결 코드를 받아요';
 
   @override
   String get elumiSettingsDisconnectAction => '연결 끊기';
@@ -700,11 +695,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guardiansLeaveConfirmMessageLast =>
-      '함께하는 보호자가 없어요\n나가면 이룸이와 만든 일과, 모은 별이 모두 사라져요\n되돌릴 수 없어요';
+      '이룸이, 일과, 별이 모두 사라져요\n되돌릴 수 없어요';
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      '내가 연결한 이룸이 기기가 있다면 연결이 끊어져요\n남은 보호자가 새 연결 코드를 만들어야 다시 쓸 수 있어요\n내가 만든 일과는 사라져요\n이룸이와 다른 보호자의 일과와 별은 그대로예요';
+      '내가 만든 일과는 사라지고\n내가 연결한 기기는 끊겨요';
 
   @override
   String get guardiansLeaveConfirmAction => '그만두기';
@@ -1111,9 +1106,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String guardianHomeGreeting(String name) {
     return '안녕하세요,\n$name 보호자님 👋🏻';
   }
-
-  @override
-  String get guardianHomeSubtitle => '오늘은 어떤 일과를 준비할까요?';
 
   @override
   String get pinChangeMismatchCreate => '암호가 달라요. 다시 넣어 주세요';
@@ -2895,7 +2887,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pushPermissionSheetTitle => '이룸이가 일과를 끝내면 알려 드릴까요?';
 
   @override
-  String get pushPermissionSheetBody => '다른 보호자의 소식과 크레딧 안내도 함께 알려 드려요';
+  String get pushPermissionSheetBody => '보호자 소식과 크레딧도 알려요';
 
   @override
   String get pushPermissionAllow => '알림 받기';
@@ -3312,8 +3304,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get talkBlockMessage =>
-      '이 보호자의 글과 댓글이 나에게 안 보여요. 상대방은 알 수 없어요. 내 정보 › 숨긴 보호자에서 다시 볼 수 있어요.';
+  String get talkBlockMessage => '이 보호자의 글과 댓글이 안 보여요\n내 정보에서 되돌릴 수 있어요';
 
   @override
   String get talkBlockAction => '숨기기';
@@ -3443,8 +3434,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkLinkConfirmTitle => '이 일과를 링크로 보낼까요?';
 
   @override
-  String get talkLinkConfirmGuide =>
-      '링크를 받은 사람만 볼 수 있어요. 이야기에는 올라가지 않아요.\n보낸 뒤에도 일과 관리에서 링크를 끌 수 있어요';
+  String get talkLinkConfirmGuide => '링크를 받은 사람만 봐요\n일과 관리에서 끌 수 있어요';
 
   @override
   String get talkLinkResendGuide => '처음 보낸 모습 그대로 다시 보내요\n바꾸려면 링크를 끄고 다시 만들어요';
@@ -3477,8 +3467,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkLinkTurnOffTitle => '링크를 끌까요?';
 
   @override
-  String get talkLinkTurnOffMessage =>
-      '링크를 받은 사람은 더 볼 수 없어요. 이미 가져간 일과는 그대로 남아요';
+  String get talkLinkTurnOffMessage => '받은 사람은 더 볼 수 없어요';
 
   @override
   String get talkLinkTurnOffDone => '링크를 껐어요';
@@ -3488,9 +3477,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => '받은 일과';
-
-  @override
-  String get talkReportDescription => '운영자가 확인하고 규칙에 맞지 않으면 가려요';
 
   @override
   String get talkCommentDeleteDone => '댓글을 지웠어요';
@@ -3559,10 +3545,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get licenseScreenTitle => '오픈소스 라이선스';
-
-  @override
-  String get licenseScreenGuide =>
-      '이룸은 아래 그림, 글꼴, 프로그램을 사용해 만들었어요. 항목을 누르면 라이선스 전문을 볼 수 있어요.';
 
   @override
   String get licenseGroupArtwork => '그림';
@@ -4874,7 +4856,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other: '오늘 크레딧 없이 그리는 $freeCount번을 다 썼어요, 크레딧 $credits개를 써요',
+      other: '크레딧 $credits개를 써요',
     );
     return '$_temp0';
   }
@@ -5248,11 +5230,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get proExplainCardSplitReason => '어려운 행동을 한 걸음씩 해요';
 
   @override
-  String get proExplainFreeImageRegenerateReason =>
-      '그림이 마음에 들 때까지 크레딧 걱정 없이 고칠 수 있어요';
+  String get proExplainFreeImageRegenerateReason => '마음에 들 때까지 다시 그려요';
 
   @override
-  String get creditTopUpAdCheckFailed => '광고 정보를 불러오지 못했어요. 잠시 후 다시 열어 주세요';
+  String get creditTopUpAdCheckFailed => '광고를 불러오지 못했어요';
 
   @override
   String get creditTopUpPackLink => '크레딧 꾸러미 보기';
@@ -5697,7 +5678,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lockScreenGuardianIntroTitle => '화면을 켜면 오늘 이룸이 일과를 바로 보여 줘요';
 
   @override
-  String get lockScreenElumiIntroTitle => '일과 시간에 화면을 켜면 지금 할 카드 한 장을 크게 보여 줘요';
+  String get lockScreenElumiIntroTitle => '화면을 켜면 지금 할 카드가 보여요';
 
   @override
   String get lockScreenIntroNoAdsNote => '광고 없이 보여요. 언제든 꺼요';

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/kept_text.dart';
 
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/theme_context_ext.dart';
@@ -26,8 +24,6 @@ class OpenSourceLicensesScreen extends StatelessWidget {
   static const _horizontalPadding = 16.0;
   // 뒤로가기 하단(107) > 안내 글 (약관 목록 첫 묶음과 같음)
   static const _headToBody = 24.0;
-  static const _guideInset = AppSpacing.standardCardInset;
-  static const _guideLineHeight = 1.4;
 
   @override
   Widget build(BuildContext context) {
@@ -41,19 +37,6 @@ class OpenSourceLicensesScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(height: _headToBody.h),
-            // 묶음 제목과 같은 시작선
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: _guideInset.w),
-              // 낱말 중간에서 줄이 바뀌지 않게 어절 단위로
-              child: KeptText(
-                l10n.licenseScreenGuide,
-                style: context.typo.body.copyWith(
-                  color: context.colors.textSecondary,
-                  height: _guideLineHeight,
-                ),
-              ),
-            ),
-            SizedBox(height: context.space.sectionGap.h),
             SettingsGroup(
               header: l10n.licenseGroupArtwork,
               children: const [

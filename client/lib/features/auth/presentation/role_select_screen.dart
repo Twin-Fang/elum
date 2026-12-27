@@ -97,9 +97,6 @@ class _RoleSelectScreenState extends ConsumerState<RoleSelectScreen> {
             ElumHeader(
               // `기기`는 시안 그대로 (이룸이는 태블릿도 씀, 2026-10-19 합의)
               title: context.l10n.roleSelectTitle,
-              // `모드`는 시안 그대로 둔다. 널리 쓰이는 말이고, 시안을 고치면
-              // 디자이너와 화면이 어긋나 매번 대조해야 한다.
-              description: context.l10n.roleSelectDescription,
               hasBackButton: context.canPop(),
               shouldRevealOnEnter: true,
             ),
