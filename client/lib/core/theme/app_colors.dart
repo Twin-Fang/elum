@@ -1642,7 +1642,7 @@ class AppColors extends ThemeExtension<AppColors> {
     proPlanBadgeOutline: Color(0x26A06E00),
     proPlanCtaStart: Color(0xFF55CFBA),
     proPlanCtaEnd: Color(0xFF3FB7C9),
-    proPlanCtaText: Color(0xFFFFFFFF),
+    proPlanCtaText: Color(0xFF242634),
     proPlanHeroGlow: Color(0xFFD8F5EE),
     proPlanProCardRing: Color(0xFF55CFBA),
     proPlanProCardShadow: Color(0x5955CFBA),

@@ -103,7 +103,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get adRewardSlow =>
-      'La comprobación de créditos está tardando.\nNo hace falta ver el anuncio otra vez. Revísalo en Mi información → Mis créditos';
+      'La comprobación va lenta\nRevisa Mis créditos en un momento';
 
   @override
   String get adRewardDailyLimit =>
@@ -249,9 +249,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get roleSelectTitle => '¿Quién va a usar\neste dispositivo?';
-
-  @override
-  String get roleSelectDescription => 'Hay modo tutor y modo Elumi';
 
   @override
   String get loginKakaoButton => 'Iniciar sesión con Kakao';
@@ -507,8 +504,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pinConfirmTitle => 'Escribe la contraseña\nuna vez más';
 
   @override
-  String get pinDescription =>
-      'Usarás esta contraseña para cambiar al modo tutor';
+  String get pinDescription => 'Se usa para abrir la pantalla del tutor';
 
   @override
   String get pinMismatch => 'Las contraseñas no coinciden. Inténtalo de nuevo.';
@@ -559,7 +555,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get elumiSettingsDisconnectMessage =>
-      'Las rutinas y las estrellas se quedan en el dispositivo del tutor\nPara volver a usarlo, pide\nun código de conexión a un tutor';
+      'Las rutinas y las estrellas se quedan\nPara volver a usarlo, pide un código a tu tutor';
 
   @override
   String get elumiSettingsDisconnectAction => 'Desconectar';
@@ -732,11 +728,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guardiansLeaveConfirmMessageLast =>
-      'No hay otros tutores\nSi sales, se borrarán las rutinas creadas con Elumi y las estrellas reunidas\nNo se puede deshacer';
+      'Elumi, las rutinas y las estrellas desaparecerán\nNo se puede deshacer';
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      'Si conectaste el dispositivo de Elumi, se desconectará\nOtro tutor tendrá que crear un código de conexión nuevo para volver a usarlo\nSe borrarán las rutinas que creaste\nLas rutinas y estrellas de Elumi y de los demás tutores se quedan';
+      'Tus rutinas desaparecerán\nLas rutinas y estrellas de otros tutores se quedan\nTus dispositivos necesitan un código nuevo';
 
   @override
   String get guardiansLeaveConfirmAction => 'Dejarlo';
@@ -1202,9 +1198,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String guardianHomeGreeting(String name) {
     return 'Hola,\n$name 👋🏻';
   }
-
-  @override
-  String get guardianHomeSubtitle => '¿Qué rutina preparamos hoy?';
 
   @override
   String get pinChangeMismatchCreate =>
@@ -3084,8 +3077,7 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Quieres que te avisemos cuando Elumi termine una rutina?';
 
   @override
-  String get pushPermissionSheetBody =>
-      'También recibirás novedades de otros tutores y avisos de créditos';
+  String get pushPermissionSheetBody => 'También avisos de tutores y créditos';
 
   @override
   String get pushPermissionAllow => 'Activar';
@@ -3524,7 +3516,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get talkBlockMessage =>
-      'No verás las publicaciones ni los comentarios de este tutor. Esa persona no lo sabrá. Puedes volver a verlos en Mi información › Tutores ocultos.';
+      'No verás sus publicaciones ni comentarios\nNo se enterará\nPuedes revertirlo en Mi información';
 
   @override
   String get talkBlockAction => 'Ocultar';
@@ -3662,7 +3654,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get talkLinkConfirmGuide =>
-      'Solo quien reciba el enlace podrá verlo. No se publica en Historias.\nPuedes desactivar el enlace en Rutinas cuando quieras';
+      'Solo lo ve quien tenga el enlace\nPuedes desactivarlo en Rutinas';
 
   @override
   String get talkLinkResendGuide =>
@@ -3697,7 +3689,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get talkLinkTurnOffMessage =>
-      'Quien tenga el enlace ya no podrá verlo. Las rutinas que ya se llevaron se mantienen';
+      'Quien lo recibió ya no podrá verlo\nLas rutinas que ya se llevaron se quedan';
 
   @override
   String get talkLinkTurnOffDone => 'Enlace desactivado';
@@ -3707,10 +3699,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get talkLinkReceivedTitle => 'Rutina recibida';
-
-  @override
-  String get talkReportDescription =>
-      'Nuestro equipo lo revisará y lo ocultará si incumple las normas';
 
   @override
   String get talkCommentDeleteDone => 'Comentario eliminado';
@@ -3784,10 +3772,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get licenseScreenTitle => 'Licencias de código abierto';
-
-  @override
-  String get licenseScreenGuide =>
-      'elum está hecha con las ilustraciones, fuentes y programas de abajo. Toca un elemento para leer su licencia completa.';
 
   @override
   String get licenseGroupArtwork => 'Ilustraciones';
@@ -5215,10 +5199,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       credits,
       locale: localeName,
-      other:
-          'Ya usaste los $freeCount dibujos sin créditos de hoy, usa $credits créditos',
-      one:
-          'Ya usaste los $freeCount dibujos sin créditos de hoy, usa $credits crédito',
+      other: 'Usa $credits créditos',
+      one: 'Usa $credits crédito',
     );
     return '$_temp0';
   }
@@ -5620,11 +5602,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get proExplainFreeImageRegenerateReason =>
-      'Corrige el dibujo hasta que te guste sin preocuparte por los créditos';
+      'Vuelve a dibujar hasta que te guste';
 
   @override
-  String get creditTopUpAdCheckFailed =>
-      'No se pudo cargar la información del anuncio. Ábrelo de nuevo en un momento';
+  String get creditTopUpAdCheckFailed => 'No se pudo cargar el anuncio';
 
   @override
   String get creditTopUpPackLink => 'Ver paquetes de créditos';
@@ -6096,7 +6077,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get lockScreenElumiIntroTitle =>
-      'A la hora de la rutina, al encender la pantalla se ve en grande la tarjeta que toca ahora';
+      'Al encender la pantalla verás la tarjeta de ahora';
 
   @override
   String get lockScreenIntroNoAdsNote =>

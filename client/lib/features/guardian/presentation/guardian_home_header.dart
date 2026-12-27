@@ -48,7 +48,6 @@ class GuardianHomeHeader extends ConsumerWidget {
 
   /// 머리 줄 ↔ 인사말 11 · 인사말 ↔ 부제 12
   static const _rowToGreeting = 11.0;
-  static const _greetingToSubtitle = 12.0;
 
   /// 로고 ↔ 요금제 칩
   static const _logoToPlanChip = 8.0;
@@ -113,11 +112,6 @@ class GuardianHomeHeader extends ConsumerWidget {
         // 이미 24 짜리 큰 제목이라 최대 배율에서는 한 글자씩 꺾인다. 이 글만 2배에서 멈춘다.
         textScaler: _greetingScaler(context),
         style: context.typo.greeting.copyWith(color: colors.textPrimary),
-      ),
-      SizedBox(height: _greetingToSubtitle.h),
-      Text(
-        context.l10n.guardianHomeSubtitle,
-        style: context.typo.body.copyWith(color: colors.routineTileLabel),
       ),
     ];
     final children = switch (part) {

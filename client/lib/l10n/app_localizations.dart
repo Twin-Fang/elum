@@ -239,7 +239,7 @@ abstract class AppLocalizations {
   /// 시청은 끝났는데 지급 확인이 오지 않을 때의 안내
   ///
   /// In ko, this message translates to:
-  /// **'크레딧 확인이 늦어지고 있어요.\n광고는 다시 안 봐도 돼요. 내 정보 → 내 크레딧 보기에서 확인해 주세요'**
+  /// **'크레딧 확인이 늦어요\n잠시 후 내 크레딧에서 확인해 주세요'**
   String get adRewardSlow;
 
   /// 하루 한도를 다 받았을 때의 안내
@@ -505,12 +505,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'이 기기는 누가\n사용하나요?'**
   String get roleSelectTitle;
-
-  /// 역할 선택 화면 부제
-  ///
-  /// In ko, this message translates to:
-  /// **'보호자모드와 이룸이모드가 나눠져 있어요'**
-  String get roleSelectDescription;
 
   /// 카카오 로그인 버튼
   ///
@@ -917,7 +911,7 @@ abstract class AppLocalizations {
   /// 비밀암호 화면 설명
   ///
   /// In ko, this message translates to:
-  /// **'보호자모드로 변경할 때 사용하는 암호예요'**
+  /// **'보호자 화면을 열 때 써요'**
   String get pinDescription;
 
   /// 재입력이 처음 암호와 다를 때 설명 자리에 뜨는 안내
@@ -1007,7 +1001,7 @@ abstract class AppLocalizations {
   /// 이룸이 기기 연결 끊기 확인 팝업 본문
   ///
   /// In ko, this message translates to:
-  /// **'일과와 별은 보호자 기기에 남아요\n다시 쓰려면 보호자에게\n연결 코드를 받아야 해요'**
+  /// **'일과와 별은 그대로 남아요\n다시 쓰려면 보호자에게 연결 코드를 받아요'**
   String get elumiSettingsDisconnectMessage;
 
   /// 연결 끊기 확인 팝업의 위험 버튼 (행동 이름, #1171)
@@ -1301,13 +1295,13 @@ abstract class AppLocalizations {
   /// 마지막 보호자가 나갈 때의 확인 팝업 설명
   ///
   /// In ko, this message translates to:
-  /// **'함께하는 보호자가 없어요\n나가면 이룸이와 만든 일과, 모은 별이 모두 사라져요\n되돌릴 수 없어요'**
+  /// **'이룸이, 일과, 별이 모두 사라져요\n되돌릴 수 없어요'**
   String get guardiansLeaveConfirmMessageLast;
 
   /// 다른 보호자가 남아 있을 때의 확인 팝업 설명
   ///
   /// In ko, this message translates to:
-  /// **'내가 연결한 이룸이 기기가 있다면 연결이 끊어져요\n남은 보호자가 새 연결 코드를 만들어야 다시 쓸 수 있어요\n내가 만든 일과는 사라져요\n이룸이와 다른 보호자의 일과와 별은 그대로예요'**
+  /// **'내가 만든 일과는 사라져요\n다른 보호자의 일과와 별은 그대로예요\n내가 연결한 기기는 새 코드로 다시 연결해야 해요'**
   String get guardiansLeaveConfirmMessageOthers;
 
   /// 함께 돌보기 그만두기 확인 팝업의 위험 버튼
@@ -2035,12 +2029,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'안녕하세요,\n{name} 보호자님 👋🏻'**
   String guardianHomeGreeting(String name);
-
-  /// 보호자 홈 인사말 아래 안내 문구
-  ///
-  /// In ko, this message translates to:
-  /// **'오늘은 어떤 일과를 준비할까요?'**
-  String get guardianHomeSubtitle;
 
   /// 비밀암호 만들기에서 확인 입력이 다를 때의 안내(온보딩 문구와 같다)
   ///
@@ -5216,7 +5204,7 @@ abstract class AppLocalizations {
   /// 알림 권한 안내 시트 설명 — 받게 되는 알림 종류
   ///
   /// In ko, this message translates to:
-  /// **'다른 보호자의 소식과 크레딧 안내도 함께 알려 드려요'**
+  /// **'보호자 소식과 크레딧도 알려요'**
   String get pushPermissionSheetBody;
 
   /// 알림 권한 안내 시트의 허용 버튼 (누르면 시스템 권한 창)
@@ -5936,7 +5924,7 @@ abstract class AppLocalizations {
   /// 글쓴이 숨기기 확인 대화상자 안내
   ///
   /// In ko, this message translates to:
-  /// **'이 보호자의 글과 댓글이 나에게 안 보여요. 상대방은 알 수 없어요. 내 정보 › 숨긴 보호자에서 다시 볼 수 있어요.'**
+  /// **'이 보호자의 글과 댓글이 안 보여요\n상대방은 알 수 없어요\n내 정보에서 되돌릴 수 있어요'**
   String get talkBlockMessage;
 
   /// 글쓴이 숨기기 확인 대화상자 버튼
@@ -6194,7 +6182,7 @@ abstract class AppLocalizations {
   /// 링크로 보내기 화면 안내: 링크를 받은 사람만 보고, 이야기에 안 올라가고, 나중에 끌 수 있다
   ///
   /// In ko, this message translates to:
-  /// **'링크를 받은 사람만 볼 수 있어요. 이야기에는 올라가지 않아요.\n보낸 뒤에도 일과 관리에서 링크를 끌 수 있어요'**
+  /// **'링크를 받은 사람만 봐요\n일과 관리에서 끌 수 있어요'**
   String get talkLinkConfirmGuide;
 
   /// 링크로 보내기 화면 안내: 이미 켜진 링크가 있어 같은 링크를 다시 보낼 때 (처음 보낸 모습 그대로)
@@ -6254,7 +6242,7 @@ abstract class AppLocalizations {
   /// 링크 끄기 확인 팝업 안내: 받은 사람은 더 못 보고, 이미 가져간 일과는 남는다
   ///
   /// In ko, this message translates to:
-  /// **'링크를 받은 사람은 더 볼 수 없어요. 이미 가져간 일과는 그대로 남아요'**
+  /// **'받은 사람은 더 볼 수 없어요\n이미 가져간 일과는 남아요'**
   String get talkLinkTurnOffMessage;
 
   /// 링크를 끈 뒤 토스트
@@ -6274,12 +6262,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'받은 일과'**
   String get talkLinkReceivedTitle;
-
-  /// 신고 시트 설명: 신고 뒤 처리
-  ///
-  /// In ko, this message translates to:
-  /// **'운영자가 확인하고 규칙에 맞지 않으면 가려요'**
-  String get talkReportDescription;
 
   /// 댓글 지운 뒤 토스트
   ///
@@ -6370,12 +6352,6 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'오픈소스 라이선스'**
   String get licenseScreenTitle;
-
-  /// 라이선스 화면 안내
-  ///
-  /// In ko, this message translates to:
-  /// **'이룸은 아래 그림, 글꼴, 프로그램을 사용해 만들었어요. 항목을 누르면 라이선스 전문을 볼 수 있어요.'**
-  String get licenseScreenGuide;
 
   /// 라이선스 묶음 제목
   ///
@@ -8487,7 +8463,7 @@ abstract class AppLocalizations {
   /// 다시 그리기 비용 (Pro, 오늘 무료 횟수를 다 씀). freeCount 는 하루 무료 한도
   ///
   /// In ko, this message translates to:
-  /// **'{credits, plural, other{오늘 크레딧 없이 그리는 {freeCount}번을 다 썼어요, 크레딧 {credits}개를 써요}}'**
+  /// **'{credits, plural, other{크레딧 {credits}개를 써요}}'**
   String cardRegenerateCostProUsedUp(int credits, int freeCount);
 
   /// 다시 그리기 시트 (Free) 사실 한 줄. count 는 서버 하루 무료 한도
@@ -9081,13 +9057,13 @@ abstract class AppLocalizations {
   /// Pro 기능 설명 시트: 크레딧 없이 다시 그리기가 왜 좋은지 한 줄
   ///
   /// In ko, this message translates to:
-  /// **'그림이 마음에 들 때까지 크레딧 걱정 없이 고칠 수 있어요'**
+  /// **'마음에 들 때까지 다시 그려요'**
   String get proExplainFreeImageRegenerateReason;
 
   /// 광고 제안 조회가 실패해 버튼을 끈 이유
   ///
   /// In ko, this message translates to:
-  /// **'광고 정보를 불러오지 못했어요. 잠시 후 다시 열어 주세요'**
+  /// **'광고를 불러오지 못했어요'**
   String get creditTopUpAdCheckFailed;
 
   /// 시트의 꾸러미 화면 글자 버튼
@@ -9765,7 +9741,7 @@ abstract class AppLocalizations {
   /// 잠금화면 카드 설정 위 소개 카드 제목 (이룸이 기기)
   ///
   /// In ko, this message translates to:
-  /// **'일과 시간에 화면을 켜면 지금 할 카드 한 장을 크게 보여 줘요'**
+  /// **'화면을 켜면 지금 할 카드가 보여요'**
   String get lockScreenElumiIntroTitle;
 
   /// 잠금화면 카드 소개 한 줄 (정책 안내: 광고·결제 없음, 기본 꺼짐)
