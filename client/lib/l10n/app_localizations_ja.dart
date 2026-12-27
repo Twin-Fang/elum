@@ -523,7 +523,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get elumiSettingsDisconnectTitle => 'この端末の接続を切りますか？';
 
   @override
-  String get elumiSettingsDisconnectMessage => 'もう一度使うには保護者から\n接続コードをもらいます';
+  String get elumiSettingsDisconnectMessage =>
+      '日課と星はそのまま残ります\nもう一度使うには保護者から接続コードをもらいます';
 
   @override
   String get elumiSettingsDisconnectAction => '接続を切る';
@@ -3455,7 +3456,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get talkLinkTurnOffTitle => 'リンクをオフにしますか?';
 
   @override
-  String get talkLinkTurnOffMessage => '受け取った人はもう見られません';
+  String get talkLinkTurnOffMessage => '受け取った人はもう見られません\n取り込んだ日課は残ります';
 
   @override
   String get talkLinkTurnOffDone => 'リンクをオフにしました';

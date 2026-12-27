@@ -555,7 +555,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get elumiSettingsDisconnectMessage =>
-      'Para volver a usarlo, pide\nun código a tu tutor';
+      'Las rutinas y las estrellas se quedan\nPara volver a usarlo, pide un código a tu tutor';
 
   @override
   String get elumiSettingsDisconnectAction => 'Desconectar';
@@ -3689,7 +3689,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get talkLinkTurnOffMessage =>
-      'Quienes lo recibieron ya no podrán verlo';
+      'Quien lo recibió ya no podrá verlo\nLas rutinas que ya se llevaron se quedan';
 
   @override
   String get talkLinkTurnOffDone => 'Enlace desactivado';

@@ -521,7 +521,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get elumiSettingsDisconnectTitle => '要断开这台设备的连接吗？';
 
   @override
-  String get elumiSettingsDisconnectMessage => '要再次使用，请向监护人\n领取连接码';
+  String get elumiSettingsDisconnectMessage => '日程和星星会保留\n要再次使用，请向监护人领取连接码';
 
   @override
   String get elumiSettingsDisconnectAction => '断开连接';
@@ -3440,7 +3440,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get talkLinkTurnOffTitle => '要关闭链接吗？';
 
   @override
-  String get talkLinkTurnOffMessage => '收到链接的人将无法再查看';
+  String get talkLinkTurnOffMessage => '收到链接的人将无法再查看\n已经拿去的日程会保留';
 
   @override
   String get talkLinkTurnOffDone => '已关闭链接';

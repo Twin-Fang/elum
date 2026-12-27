@@ -547,7 +547,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get elumiSettingsDisconnectMessage =>
-      'To use it again, get a link code\nfrom a guardian';
+      'Routines and stars stay\nTo use it again, get a link code from a guardian';
 
   @override
   String get elumiSettingsDisconnectAction => 'Disconnect';
@@ -3623,7 +3623,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkLinkTurnOffMessage =>
-      'People who got the link can\'t see it anymore';
+      'People with the link can\'t see it anymore\nRoutines they took stay';
 
   @override
   String get talkLinkTurnOffDone => 'Link turned off';

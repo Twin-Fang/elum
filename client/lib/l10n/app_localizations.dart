@@ -1001,7 +1001,7 @@ abstract class AppLocalizations {
   /// 이룸이 기기 연결 끊기 확인 팝업 본문
   ///
   /// In ko, this message translates to:
-  /// **'다시 쓰려면 보호자에게\n연결 코드를 받아요'**
+  /// **'일과와 별은 그대로 남아요\n다시 쓰려면 보호자에게 연결 코드를 받아요'**
   String get elumiSettingsDisconnectMessage;
 
   /// 연결 끊기 확인 팝업의 위험 버튼 (행동 이름, #1171)
@@ -6242,7 +6242,7 @@ abstract class AppLocalizations {
   /// 링크 끄기 확인 팝업 안내: 받은 사람은 더 못 보고, 이미 가져간 일과는 남는다
   ///
   /// In ko, this message translates to:
-  /// **'받은 사람은 더 볼 수 없어요'**
+  /// **'받은 사람은 더 볼 수 없어요\n이미 가져간 일과는 남아요'**
   String get talkLinkTurnOffMessage;
 
   /// 링크를 끈 뒤 토스트

@@ -525,7 +525,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get elumiSettingsDisconnectTitle => '이 기기 연결을 끊을까요?';
 
   @override
-  String get elumiSettingsDisconnectMessage => '다시 쓰려면 보호자에게\n연결 코드를 받아요';
+  String get elumiSettingsDisconnectMessage =>
+      '일과와 별은 그대로 남아요\n다시 쓰려면 보호자에게 연결 코드를 받아요';
 
   @override
   String get elumiSettingsDisconnectAction => '연결 끊기';
@@ -3468,7 +3469,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get talkLinkTurnOffTitle => '링크를 끌까요?';
 
   @override
-  String get talkLinkTurnOffMessage => '받은 사람은 더 볼 수 없어요';
+  String get talkLinkTurnOffMessage => '받은 사람은 더 볼 수 없어요\n이미 가져간 일과는 남아요';
 
   @override
   String get talkLinkTurnOffDone => '링크를 껐어요';
