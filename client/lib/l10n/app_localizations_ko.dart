@@ -699,7 +699,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      '내가 만든 일과는 사라지고\n내가 연결한 기기는 끊겨요';
+      '내가 만든 일과는 사라져요\n다른 보호자의 일과와 별은 그대로예요\n내가 연결한 기기는 새 코드로 다시 연결해야 해요';
 
   @override
   String get guardiansLeaveConfirmAction => '그만두기';
@@ -3304,7 +3304,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get talkBlockMessage => '이 보호자의 글과 댓글이 안 보여요\n내 정보에서 되돌릴 수 있어요';
+  String get talkBlockMessage =>
+      '이 보호자의 글과 댓글이 안 보여요\n상대방은 알 수 없어요\n내 정보에서 되돌릴 수 있어요';
 
   @override
   String get talkBlockAction => '숨기기';

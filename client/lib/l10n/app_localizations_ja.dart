@@ -693,7 +693,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      '自分が作った日課は消え\n自分が接続した端末は切れます';
+      '自分が作った日課は消えます\n他の保護者の日課と星はそのままです\n自分が接続した端末は新しいコードで再接続が必要です';
 
   @override
   String get guardiansLeaveConfirmAction => 'やめる';
@@ -3291,7 +3291,8 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get talkBlockMessage => 'この保護者の投稿とコメントは表示されません\nマイ情報で元に戻せます';
+  String get talkBlockMessage =>
+      'この保護者の投稿とコメントは表示されません\n相手にはわかりません\nマイ情報で元に戻せます';
 
   @override
   String get talkBlockAction => '非表示にする';

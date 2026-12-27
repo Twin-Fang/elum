@@ -722,7 +722,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guardiansLeaveConfirmMessageOthers =>
-      'Routines you made will be gone and\ndevices you connected will disconnect';
+      'Routines you made will be gone\nOther guardians\' routines and stars stay\nDevices you connected need a new code';
 
   @override
   String get guardiansLeaveConfirmAction => 'Stop';
@@ -3452,7 +3452,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get talkBlockMessage =>
-      'You won\'t see this guardian\'s posts and comments\nYou can undo this in My info';
+      'You won\'t see this guardian\'s posts and comments\nThey won\'t know\nYou can undo this in My info';
 
   @override
   String get talkBlockAction => 'Hide';

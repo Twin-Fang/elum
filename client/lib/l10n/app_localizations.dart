@@ -1301,7 +1301,7 @@ abstract class AppLocalizations {
   /// 다른 보호자가 남아 있을 때의 확인 팝업 설명
   ///
   /// In ko, this message translates to:
-  /// **'내가 만든 일과는 사라지고\n내가 연결한 기기는 끊겨요'**
+  /// **'내가 만든 일과는 사라져요\n다른 보호자의 일과와 별은 그대로예요\n내가 연결한 기기는 새 코드로 다시 연결해야 해요'**
   String get guardiansLeaveConfirmMessageOthers;
 
   /// 함께 돌보기 그만두기 확인 팝업의 위험 버튼
@@ -5924,7 +5924,7 @@ abstract class AppLocalizations {
   /// 글쓴이 숨기기 확인 대화상자 안내
   ///
   /// In ko, this message translates to:
-  /// **'이 보호자의 글과 댓글이 안 보여요\n내 정보에서 되돌릴 수 있어요'**
+  /// **'이 보호자의 글과 댓글이 안 보여요\n상대방은 알 수 없어요\n내 정보에서 되돌릴 수 있어요'**
   String get talkBlockMessage;
 
   /// 글쓴이 숨기기 확인 대화상자 버튼

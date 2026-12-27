@@ -14,6 +14,8 @@ Future<bool> confirmTalkBlock(
     icon: ElumDangerIcon.alert,
     title: l10n.talkBlockTitle(nickname ?? l10n.talkAuthorFallback),
     message: l10n.talkBlockMessage,
+    // 낱말 가운데서 줄이 끊기지 않게
+    keepWordsInMessage: true,
     actionLabel: l10n.talkBlockAction,
   );
 }

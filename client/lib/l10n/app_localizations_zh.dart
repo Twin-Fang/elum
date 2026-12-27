@@ -690,7 +690,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardiansLeaveConfirmMessageLast => '伊露米、日程和星星都会消失\n无法恢复';
 
   @override
-  String get guardiansLeaveConfirmMessageOthers => '你制作的日程会消失\n你连接的设备会断开';
+  String get guardiansLeaveConfirmMessageOthers =>
+      '你制作的日程会消失\n其他监护人的日程和星星保持不变\n你连接的设备需用新连接码重新连接';
 
   @override
   String get guardiansLeaveConfirmAction => '停止';
@@ -3278,7 +3279,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get talkBlockMessage => '不再显示这位监护人的帖子和评论\n可在“我的信息”中恢复';
+  String get talkBlockMessage => '不再显示这位监护人的帖子和评论\n对方不会知道\n可在“我的信息”中恢复';
 
   @override
   String get talkBlockAction => '隐藏';

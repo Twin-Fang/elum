@@ -640,7 +640,7 @@
   "guardiansLeaveConfirmMessageLast": "이룸이, 일과, 별이 모두 사라져요\n되돌릴 수 없어요",
   "@guardiansLeaveConfirmMessageLast": {"description": "마지막 보호자가 나갈 때의 확인 팝업 설명"},
 
-  "guardiansLeaveConfirmMessageOthers": "내가 만든 일과는 사라지고\n내가 연결한 기기는 끊겨요",
+  "guardiansLeaveConfirmMessageOthers": "내가 만든 일과는 사라져요\n다른 보호자의 일과와 별은 그대로예요\n내가 연결한 기기는 새 코드로 다시 연결해야 해요",
   "@guardiansLeaveConfirmMessageOthers": {"description": "다른 보호자가 남아 있을 때의 확인 팝업 설명"},
 
   "guardiansLeaveConfirmAction": "그만두기",
@@ -2654,7 +2654,7 @@
     "description": "글쓴이 숨기기 확인 대화상자 제목",
     "placeholders": { "nickname": { "type": "String" } }
   },
-  "talkBlockMessage": "이 보호자의 글과 댓글이 안 보여요\n내 정보에서 되돌릴 수 있어요",
+  "talkBlockMessage": "이 보호자의 글과 댓글이 안 보여요\n상대방은 알 수 없어요\n내 정보에서 되돌릴 수 있어요",
   "@talkBlockMessage": { "description": "글쓴이 숨기기 확인 대화상자 안내" },
   "talkBlockAction": "숨기기",
   "@talkBlockAction": { "description": "글쓴이 숨기기 확인 대화상자 버튼" },
