@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/assets/app_assets.dart';
+import '../../../core/text/keep_words.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
 import '../../../core/l10n/batchim.dart';
@@ -46,6 +47,9 @@ class ChildNoRoutine extends StatelessWidget {
       CardCharacter.cat => colors.catSelectedFill,
       CardCharacter.fox => colors.foxSelectedFill,
     };
+    final hint = isElumiDevice
+        ? context.l10n.childHomeEmptyHintDevice
+        : context.l10n.childHomeEmptyHint;
 
     // 작은 화면·큰 글꼴에서도 넘치지 않게 스크롤로 감싼다.
     //
@@ -69,11 +73,15 @@ class ChildNoRoutine extends StatelessWidget {
             ),
           ),
           SizedBox(height: 14.h),
-          Text(
-            isElumiDevice
-                ? context.l10n.childHomeEmptyHintDevice
-                : context.l10n.childHomeEmptyHint,
-            style: context.typo.body.copyWith(color: colors.textSecondary),
+          // 큰 글꼴에서 두 줄이 되면 어절·문절 단위로 줄바꿈 (#1637)
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: context.space.screenH),
+            child: Text(
+              shapeForWrap(hint, context.appLocale),
+              semanticsLabel: hint,
+              textAlign: TextAlign.center,
+              style: context.typo.body.copyWith(color: colors.textSecondary),
+            ),
           ),
           if (errorCode != null) ...[
             SizedBox(height: 8.h),
