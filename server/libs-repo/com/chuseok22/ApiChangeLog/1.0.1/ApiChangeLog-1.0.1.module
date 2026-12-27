@@ -1,0 +1,73 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.chuseok22",
+    "module": "ApiChangeLog",
+    "version": "1.0.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "ApiChangeLog-1.0.1-plain.jar",
+          "url": "ApiChangeLog-1.0.1-plain.jar",
+          "size": 9906,
+          "sha512": "df51543c914072603b842766b3a0b4241a1165cbde693669d5b67771d327a907946f7dcb523a5b2a32507fd0cb4e962193ae97ef634de0ae881eab55bb2362ac",
+          "sha256": "8f8743a78ad773fc4ce9fdc852de7e8c8f7e63d28249747a2cc81bbc042b4259",
+          "sha1": "c3e598ff5962535c0aaf8522547ba59f737190d3",
+          "md5": "7026a0a4ad4e783325eb7ec2a7374516"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.boot",
+          "module": "spring-boot-starter-web"
+        },
+        {
+          "group": "org.springdoc",
+          "module": "springdoc-openapi-starter-webmvc-ui",
+          "version": {
+            "requires": "2.8.3"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "ApiChangeLog-1.0.1-plain.jar",
+          "url": "ApiChangeLog-1.0.1-plain.jar",
+          "size": 9906,
+          "sha512": "df51543c914072603b842766b3a0b4241a1165cbde693669d5b67771d327a907946f7dcb523a5b2a32507fd0cb4e962193ae97ef634de0ae881eab55bb2362ac",
+          "sha256": "8f8743a78ad773fc4ce9fdc852de7e8c8f7e63d28249747a2cc81bbc042b4259",
+          "sha1": "c3e598ff5962535c0aaf8522547ba59f737190d3",
+          "md5": "7026a0a4ad4e783325eb7ec2a7374516"
+        }
+      ]
+    }
+  ]
+}
