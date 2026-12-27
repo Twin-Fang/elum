@@ -1,15 +1,52 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-25T06:02:15Z",
-    "currentVersion": "2.120.0",
+    "lastUpdated": "2026-12-27T09:39:38Z",
+    "currentVersion": "2.121.0",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 381
+    "totalReleases": 382
   },
   "releases": [
+    {
+      "version": "2.121.0",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-27",
+      "pr_number": 1847,
+      "raw_summary": "## 릴리스 노트\n\n* **버그 수정**\n  * Android에서 결제창을 닫아도 요금제 화면이 멈추지 않아요\n  * 관리자가 가린 내 글과 댓글도 직접 지울 수 있어요\n  * 글을 내리기 전에 되돌릴 수 없다는 것을 알려 드려요\n  * 로그인이 끝난 휴대폰에는 이전 계정 알림이 오지 않아요\n\n* **개선**\n  * 이룸이 화면에서 남은 카드 수를 점으로 보여 줘요\n  * 요금제 화면과 실패 화면을 다듬었어요\n  * 안내 문구를 짧게 하고 민트색 버튼 글자를 또렷하게 했어요",
+      "parsed_changes": {
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "Android에서 결제창을 닫아도 요금제 화면이 멈추지 않아요",
+            "관리자가 가린 내 글과 댓글도 직접 지울 수 있어요",
+            "글을 내리기 전에 되돌릴 수 없다는 것을 알려 드려요",
+            "로그인이 끝난 휴대폰에는 이전 계정 알림이 오지 않아요"
+          ]
+        },
+        "개선": {
+          "title": "개선",
+          "items": [
+            "이룸이 화면에서 남은 카드 수를 점으로 보여 줘요",
+            "요금제 화면과 실패 화면을 다듬었어요",
+            "안내 문구를 짧게 하고 민트색 버튼 글자를 또렷하게 했어요"
+          ]
+        }
+      },
+      "parse_method": "markdown",
+      "store_notes": {
+        "en-US": "- On Android, the plan screen no longer freezes after you close the payment window\n- You can now delete your own posts and comments that were hidden\n- Before removing a post, we tell you it can't be undone\n- Signed-out phones no longer get the previous account's notifications\n- The child screen shows remaining cards as dots\n- Cleaner plan and error screens\n- Shorter messages and easier-to-read mint buttons",
+        "ja-JP": "- Androidで支払い画面を閉じても料金プラン画面が固まらないようになりました\n- 非表示にされた自分の投稿とコメントを削除できます\n- 投稿を取り下げる前に、元に戻せないことをお知らせします\n- ログインが切れた端末に前のアカウントの通知が届かないようになりました\n- 子ども向け画面で残りのカード数を点で表示します\n- 料金プラン画面とエラー画面を整えました\n- 案内文を短くし、ミント色のボタンの文字を読みやすくしました",
+        "zh-CN": "- 在 Android 上关闭支付窗口后，套餐页面不再卡住\n- 被隐藏的本人帖子和评论现在可以删除\n- 撤下帖子前会提示无法恢复\n- 登录已失效的手机不再收到之前账号的通知\n- 儿童界面用圆点显示剩余卡片数\n- 优化了套餐页面和错误页面\n- 提示文字更简短，薄荷色按钮上的文字更清晰",
+        "es-419": "- En Android, la pantalla de planes ya no se congela al cerrar la ventana de pago\n- Ahora puedes borrar tus publicaciones y comentarios ocultados\n- Antes de retirar una publicación, te avisamos que no se puede deshacer\n- Los teléfonos sin sesión ya no reciben avisos de la cuenta anterior\n- La pantalla infantil muestra las tarjetas que faltan con puntos\n- Mejoramos las pantallas de planes y de error\n- Mensajes más cortos y botones menta más fáciles de leer"
+      }
+    },
     {
       "version": "2.120.0",
       "project_type": "flutter",
