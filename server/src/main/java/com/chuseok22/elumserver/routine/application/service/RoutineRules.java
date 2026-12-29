@@ -48,6 +48,7 @@ final class RoutineRules {
 
   /**
    * 카드 복사: 제목·언어·보상·단계(글·그림·픽토그램·예시 이미지·보호자 목소리) > 저장 전 새 일과 (오늘 09:00, CONFIRMED)
+   * 만든 사람은 복사한 보호자, 내보낼 권한과 이야기 표시는 원본에서 이어 받음
    * 복제·보내기·복사하기가 함께 쓴다. AI 를 부르지 않고 원문은 복사하지 않음 (서비스 원칙 5)
    */
   static Routine copyCardsOf(Routine origin, String createdBy) {
