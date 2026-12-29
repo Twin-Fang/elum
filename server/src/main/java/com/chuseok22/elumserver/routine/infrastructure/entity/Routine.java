@@ -174,6 +174,15 @@ public class Routine extends BaseEntity {
   @Column(name = "talk_post_id")
   private String talkPostId;
 
+  /// 복사본의 원래 만든 보호자 ID (밖으로 내보낼 권한 기준). 직접 만든 일과는 null
+  @Column(name = "share_owner_member_id")
+  private String shareOwnerMemberId;
+
+  /** 이야기 글·링크로 내보낼 수 있는 보호자: 복사본은 원래 만든 사람, 그 외는 만든 사람 */
+  public String shareOwnerOrCreator() {
+    return shareOwnerMemberId != null ? shareOwnerMemberId : createdBy;
+  }
+
   /// 일과관리 칸 순서 (#844). 묶음 밖 낱개 원본의 자리. 묶음의 displayOrder 와 같은 번호 공간(0부터), 없으면 null(맨 뒤)
   @Column(name = "library_order")
   private Integer libraryOrder;

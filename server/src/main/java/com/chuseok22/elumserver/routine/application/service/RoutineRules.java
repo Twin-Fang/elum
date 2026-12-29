@@ -48,6 +48,7 @@ final class RoutineRules {
 
   /**
    * 카드 복사: 제목·언어·보상·단계(글·그림·픽토그램·예시 이미지·보호자 목소리) > 저장 전 새 일과 (오늘 09:00, CONFIRMED)
+   * 만든 사람은 복사한 보호자, 내보낼 권한과 이야기 표시는 원본에서 이어 받음
    * 복제·보내기·복사하기가 함께 쓴다. AI 를 부르지 않고 원문은 복사하지 않음 (서비스 원칙 5)
    */
   static Routine copyCardsOf(Routine origin, String createdBy) {
@@ -55,6 +56,9 @@ final class RoutineRules {
     copy.setProfile(origin.getProfile());
     // 복제본은 복제한 사람의 일과다. 원본을 누가 만들었든 원본은 그대로 남는다.
     copy.setCreatedBy(createdBy);
+    // 복사로 바뀌지 않는 값 2개: 내보낼 권한(원래 만든 사람), 이야기에서 가져온 표시(재공유 금지) (#1810)
+    copy.setShareOwnerMemberId(origin.shareOwnerOrCreator());
+    copy.setTalkPostId(origin.getTalkPostId());
     copy.setRawInputText(origin.getTitle());
     copy.setSanitizedInputText(origin.getTitle());
     copy.setTitle(origin.getTitle());
