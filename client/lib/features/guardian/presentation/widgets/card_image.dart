@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_motion.dart';
+import '../../../../core/widgets/app_reveal.dart';
+import '../../../../core/widgets/elum_spinner.dart';
 import '../../../../shared/example_card_image/example_card_art.dart';
 import '../../../../shared/example_card_image/example_card_image_catalog.dart';
 import '../../../../shared/pictogram/pictogram_art.dart';
@@ -76,6 +78,9 @@ class CardImage extends ConsumerWidget {
     required this.emptyBuilder,
   });
 
+  /// 기다림 표시 지름 (썸네일 칸에도 들어가는 크기, 화면 비율 미적용)
+  static const _loadingSpinnerSize = 24.0;
+
   final String routineId;
   final String stepId;
 
@@ -125,10 +130,16 @@ class CardImage extends ConsumerWidget {
     );
 
     final child = switch (state) {
-      // 받는 중에는 **아무것도 그리지 않는다.** 기본 카드를 먼저 보여주면 그림이
-      // 오는 카드마다 기본 카드가 번쩍였다 사라진다. 자리는 부모가 지킨다
-      // (그림칸은 고정 비율이라 비어 있어도 카드가 흔들리지 않는다).
-      CardImageState.loading => const SizedBox.expand(key: ValueKey('loading')),
+      // 받는 중에는 기본 카드를 그리지 않음 (그림이 오는 카드마다 번쩍였다 사라짐)
+      // 오래 걸릴 때만 늦게 기다림 표시 (바로 받는 그림에는 안 보임)
+      CardImageState.loading => const SizedBox.expand(
+        key: ValueKey('loading'),
+        child: AppReveal(
+          delay: AppMotion.slow,
+          offset: 0,
+          child: Center(child: ElumSpinner(size: _loadingSpinnerSize)),
+        ),
+      ),
       CardImageState.none => KeyedSubtree(
         key: const ValueKey('none'),
         child: _noPictureBuilder(context),
