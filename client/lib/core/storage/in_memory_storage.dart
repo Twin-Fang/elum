@@ -155,6 +155,14 @@ class InMemoryStorage implements LocalStorage {
   @override
   Future<void> setChildPraiseSoundOn(bool v) async => _childPraiseSoundOn = v;
 
+  bool _childSlowReadingOn = false;
+
+  @override
+  bool get isChildSlowReadingOn => _childSlowReadingOn;
+
+  @override
+  Future<void> setChildSlowReadingOn(bool v) async => _childSlowReadingOn = v;
+
   bool _childScreenAwakeOn = true;
 
   @override

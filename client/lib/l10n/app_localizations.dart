@@ -2819,6 +2819,18 @@ abstract class AppLocalizations {
   /// **'카드 체크 칭찬 소리'**
   String get guardianSettingsPraiseSound;
 
+  /// 보호자·이룸이 설정의 스위치 줄 — 켜면 카드를 0.8배속으로 읽음
+  ///
+  /// In ko, this message translates to:
+  /// **'느리게 읽기'**
+  String get settingsSlowReadingLabel;
+
+  /// 읽기 속도를 고르면 바로 소리로 들려주는 견본 문장
+  ///
+  /// In ko, this message translates to:
+  /// **'이렇게 읽어 드려요.'**
+  String get readingSpeedSample;
+
   /// 설정 줄 — 이룸이 일과 진행(카드) 화면이 떠 있는 동안 기기 화면 꺼짐 막기 켜기/끄기 (#970)
   ///
   /// In ko, this message translates to:

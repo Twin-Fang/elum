@@ -451,6 +451,8 @@
   "guardianSettingsProfileSwitch": "切换Elumi",
   "guardianSettingsHaptic": "勾选卡片时振动",
   "guardianSettingsPraiseSound": "勾选卡片时的表扬声音",
+  "settingsSlowReadingLabel": "慢速朗读",
+  "readingSpeedSample": "我会这样读给你听。",
   "guardianSettingsScreenAwake": "看卡片时保持屏幕常亮",
   "questionMakeCards": "制作卡片",
   "questionCustomAdd": "+ 自己填写",

@@ -1614,6 +1614,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guardianSettingsPraiseSound => 'Praise sound on card check';
 
   @override
+  String get settingsSlowReadingLabel => 'Read slowly';
+
+  @override
+  String get readingSpeedSample => 'This is how I will read.';
+
+  @override
   String get guardianSettingsScreenAwake =>
       'Keep screen on while viewing cards';
 

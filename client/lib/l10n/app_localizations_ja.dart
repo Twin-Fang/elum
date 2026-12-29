@@ -1530,6 +1530,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guardianSettingsPraiseSound => 'カードチェック時のほめる音';
 
   @override
+  String get settingsSlowReadingLabel => 'ゆっくり読む';
+
+  @override
+  String get readingSpeedSample => 'このように読みます。';
+
+  @override
   String get guardianSettingsScreenAwake => 'カードを見るとき画面をつけておく';
 
   @override

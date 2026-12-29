@@ -1657,6 +1657,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sonido de elogio al marcar una tarjeta';
 
   @override
+  String get settingsSlowReadingLabel => 'Leer despacio';
+
+  @override
+  String get readingSpeedSample => 'Así voy a leer.';
+
+  @override
   String get guardianSettingsScreenAwake =>
       'Mantener la pantalla encendida al ver tarjetas';
 

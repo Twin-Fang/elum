@@ -451,6 +451,8 @@
   "guardianSettingsProfileSwitch": "Elumiを切り替える",
   "guardianSettingsHaptic": "カードチェック時の振動",
   "guardianSettingsPraiseSound": "カードチェック時のほめる音",
+  "settingsSlowReadingLabel": "ゆっくり読む",
+  "readingSpeedSample": "このように読みます。",
   "guardianSettingsScreenAwake": "カードを見るとき画面をつけておく",
   "questionMakeCards": "カードを作る",
   "questionCustomAdd": "+ 自分で入力する",

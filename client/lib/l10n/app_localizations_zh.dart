@@ -1523,6 +1523,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guardianSettingsPraiseSound => '勾选卡片时的表扬声音';
 
   @override
+  String get settingsSlowReadingLabel => '慢速朗读';
+
+  @override
+  String get readingSpeedSample => '我会这样读给你听。';
+
+  @override
   String get guardianSettingsScreenAwake => '看卡片时保持屏幕常亮';
 
   @override

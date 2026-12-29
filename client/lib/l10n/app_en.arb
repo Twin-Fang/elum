@@ -605,6 +605,8 @@
   "elumiSettingsPraiseSoundLabel": "Praise sound on card check",
   "guardianSettingsPraiseSound": "Praise sound on card check",
   "elumiSettingsScreenAwakeLabel": "Keep screen on while viewing cards",
+  "settingsSlowReadingLabel": "Read slowly",
+  "readingSpeedSample": "This is how I will read.",
   "guardianSettingsScreenAwake": "Keep screen on while viewing cards",
   "reminderRowLabel": "Routine reminder",
   "reminderRowOff": "No reminder",

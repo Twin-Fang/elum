@@ -19,6 +19,8 @@ import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/device/screen_awake.dart';
 import '../../../core/haptics/child_haptics.dart';
 import '../../../core/sound/child_praise_sound.dart';
+import '../../../core/sound/child_reading_speed.dart';
+import '../../child/application/slow_reading_choice.dart';
 import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_switch_tile.dart';
 import '../../../core/widgets/settings_tile.dart';
@@ -192,6 +194,7 @@ class _GuardianSettingsScreenState extends ConsumerState<GuardianSettingsScreen>
           children: const [
             _HapticTile(),
             _PraiseSoundTile(),
+            _SlowReadingTile(),
             _ScreenAwakeTile(),
           ],
         ),
@@ -373,6 +376,22 @@ class _PraiseSoundTile extends ConsumerWidget {
       leadingIllustrationAsset: AppAssets.featureIconPraiseSound,
       value: ref.watch(childPraiseSoundOnProvider),
       onChanged: (on) => ref.read(childPraiseSoundOnProvider.notifier).set(on),
+    );
+  }
+}
+
+/// 카드 느리게 읽기 줄. 고르면 그 속도로 한 문장 들려줌
+class _SlowReadingTile extends ConsumerWidget {
+  const _SlowReadingTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return SettingsSwitchTile(
+      isInCard: true,
+      label: context.l10n.settingsSlowReadingLabel,
+      leadingIllustrationAsset: AppAssets.featureIconPraiseSound,
+      value: ref.watch(childSlowReadingOnProvider),
+      onChanged: (on) => chooseSlowReading(ref, on),
     );
   }
 }
