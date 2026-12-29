@@ -1,11 +1,8 @@
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/haptics/child_haptics.dart';
-import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/kept_text.dart';
@@ -13,9 +10,10 @@ import '../../../core/widgets/routine_progress_ring.dart';
 import '../../../core/l10n/content_locale.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../shared/models/routine.dart';
+import '../../../app/elumi_routine_picture.dart';
 import '../../../core/router/routes.dart';
 
-/// 일과 한 줄 (Figma 356:5079).
+/// 일과 한 줄 (Figma 356:5079): 첫 카드 그림 > 이름·보상 > 진행 링
 ///
 /// 미완료는 회색 + 진행률 링, 전부 끝내면 민트 배경 + 채운 체크.
 /// 탭하면 카드 상세로 들어간다.
@@ -42,17 +40,18 @@ class ChildRoutineTile extends StatelessWidget {
       },
       scaleDown: AppPressable.scaleCard,
       child: Container(
-        // 보상이 있으면 한 줄이 늘어 타일이 높아진다. 시안은 92.
-        // 최소 높이만 정한다 — 큰 글자 설정에서 내용이 더 높아지면 넘치지 않고 늘어난다.
-        constraints: BoxConstraints(minHeight: (routine.hasReward ? 92 : 68).h),
-        // 제목은 글선(판 안 20), 화살표 우 16 (위아래: 이름이 여러 줄로 늘어도 가장자리에 붙지 않게)
-        padding: EdgeInsets.fromLTRB(space.cardInset.w, space.sm, 16.w, space.sm),
+        // 그림(64)이 들어가는 높이. 큰 글자에서 내용이 더 높아지면 늘어난다
+        constraints: BoxConstraints(minHeight: (ElumiRoutinePicture.size + space.sm * 2).h),
+        // 그림은 판 안 12, 진행 링 우 16 (위아래: 이름이 여러 줄로 늘어도 가장자리에 붙지 않게)
+        padding: EdgeInsets.fromLTRB(space.sm.w, space.sm, space.md.w, space.sm),
         decoration: BoxDecoration(
           color: isDone ? colors.childTileDone : colors.routineTileBg,
           borderRadius: BorderRadius.circular(space.cardRadius),
         ),
         child: Row(
           children: [
+            ElumiRoutinePicture(routine: routine),
+            SizedBox(width: space.sm.w),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -103,21 +102,6 @@ class ChildRoutineTile extends StatelessWidget {
             SizedBox(width: space.xs),
             // 숫자 없이 채움만 (이룸이 화면은 그림이 먼저)
             RoutineProgressRing(progress: progress, isPercentVisible: false),
-            SizedBox(width: space.xs),
-            // 아래 방향 원본을 반시계 90° 돌려 `>`로 만든다
-            Transform.rotate(
-              angle: -math.pi / 2,
-              child: SvgPicture.asset(
-                AppAssets.iconAngleSmall,
-                width: 24.w,
-                height: 24.w,
-                // 시안 PNG 실측 #74757D (`다하면` 글자와 같은 회색)
-                colorFilter: ColorFilter.mode(
-                  colors.routineTileLabel,
-                  BlendMode.srcIn,
-                ),
-              ),
-            ),
           ],
         ),
       ),
