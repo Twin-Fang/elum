@@ -3,7 +3,7 @@ import '../local_storage.dart';
 import '../storage_keys.dart';
 import 'shared_prefs_access.dart';
 
-/// 이 기기의 사용 설정: 이룸이 진동, 칭찬 소리, 화면 켜 두기, 이야기 보기 방식
+/// 이 기기의 사용 설정: 이룸이 진동, 칭찬 소리, 느리게 읽기, 화면 켜 두기, 이야기 보기 방식
 /// SharedPrefsStorage 의 한 조각 (키 범위 분류는 StorageKeys)
 mixin DeviceSettingPrefs on SharedPrefsAccess implements LocalStorage {
   @override
@@ -22,6 +22,15 @@ mixin DeviceSettingPrefs on SharedPrefsAccess implements LocalStorage {
   Future<void> setChildPraiseSoundOn(bool v) async {
     AppLogger.storageWrite(StorageKeys.childPraiseSoundOn, '$v');
     await prefs.setBool(StorageKeys.childPraiseSoundOn, v);
+  }
+
+  @override
+  bool get isChildSlowReadingOn => prefs.getBool(StorageKeys.childSlowReadingOn) ?? false;
+
+  @override
+  Future<void> setChildSlowReadingOn(bool v) async {
+    AppLogger.storageWrite(StorageKeys.childSlowReadingOn, '$v');
+    await prefs.setBool(StorageKeys.childSlowReadingOn, v);
   }
 
   @override

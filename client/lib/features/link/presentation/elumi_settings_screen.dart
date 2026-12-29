@@ -13,6 +13,8 @@ import '../../../core/widgets/elum_scaffold.dart';
 import '../../../core/device/screen_awake.dart';
 import '../../../core/haptics/child_haptics.dart';
 import '../../../core/sound/child_praise_sound.dart';
+import '../../../core/sound/child_reading_speed.dart';
+import '../../child/application/slow_reading_choice.dart';
 import '../../../core/widgets/settings_group.dart';
 import '../../../core/widgets/settings_switch_tile.dart';
 import '../../../core/widgets/settings_tile.dart';
@@ -173,6 +175,14 @@ class _ElumiSettingsScreenState extends ConsumerState<ElumiSettingsScreen>
                   value: ref.watch(childPraiseSoundOnProvider),
                   onChanged: (on) =>
                       ref.read(childPraiseSoundOnProvider.notifier).set(on),
+                ),
+                // 카드 느리게 읽기. 보호자 설정과 같은 값
+                SettingsSwitchTile(
+                  hasTapHaptic: false,
+                  label: context.l10n.settingsSlowReadingLabel,
+                  leadingIllustrationAsset: AppAssets.featureIconPraiseSound,
+                  value: ref.watch(childSlowReadingOnProvider),
+                  onChanged: (on) => chooseSlowReading(ref, on),
                 ),
                 // 일과 진행 화면 켜 두기 (#970). 보호자 설정과 같은 값
                 SettingsSwitchTile(

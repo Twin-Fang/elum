@@ -304,6 +304,10 @@ abstract interface class LocalStorage {
   bool get isChildPraiseSoundOn;
   Future<void> setChildPraiseSoundOn(bool v);
 
+  /// 카드를 느리게 읽어 줄지. 칭찬 소리와 같은 이유로 휴대폰에 속하고 기본은 꺼짐(보통 속도)
+  bool get isChildSlowReadingOn;
+  Future<void> setChildSlowReadingOn(bool v);
+
   /// 일과 진행(카드) 화면이 떠 있는 동안 기기 화면을 켜 둘지. 진동과 같은 이유로 기기에 속하고 기본은 켜짐 (#970)
   bool get isChildScreenAwakeOn;
   Future<void> setChildScreenAwakeOn(bool v);

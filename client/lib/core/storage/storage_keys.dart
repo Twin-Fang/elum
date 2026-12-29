@@ -54,6 +54,7 @@ abstract final class StorageKeys {
   static const storeReviewRequested = 'storeReview.requested';
   static const childHapticOn = 'haptic.childOn';
   static const childPraiseSoundOn = 'sound.childPraiseOn';
+  static const childSlowReadingOn = 'sound.childSlowReadingOn';
   static const childScreenAwakeOn = 'screen.childAwakeOn';
   // 일과 알림: {routineId: {hour, minute, isDaily, title}} JSON
   static const routineReminders = 'reminder.routines';
@@ -139,6 +140,7 @@ abstract final class StorageKeys {
     storeReviewRequested,
     childHapticOn,
     childPraiseSoundOn,
+    childSlowReadingOn,
     childScreenAwakeOn,
     talkGridView,
     dismissedGuideTipSlugs,

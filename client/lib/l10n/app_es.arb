@@ -451,6 +451,8 @@
   "guardianSettingsProfileSwitch": "Cambiar de Elumi",
   "guardianSettingsHaptic": "Vibrar al marcar una tarjeta",
   "guardianSettingsPraiseSound": "Sonido de elogio al marcar una tarjeta",
+  "settingsSlowReadingLabel": "Leer despacio",
+  "readingSpeedSample": "Así voy a leer.",
   "guardianSettingsScreenAwake": "Mantener la pantalla encendida al ver tarjetas",
   "questionMakeCards": "Crear tarjetas",
   "questionCustomAdd": "+ Escribir la mía",

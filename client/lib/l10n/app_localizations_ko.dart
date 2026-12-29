@@ -1534,6 +1534,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guardianSettingsPraiseSound => '카드 체크 칭찬 소리';
 
   @override
+  String get settingsSlowReadingLabel => '느리게 읽기';
+
+  @override
+  String get readingSpeedSample => '이렇게 읽어 드려요.';
+
+  @override
   String get guardianSettingsScreenAwake => '카드 볼 때 화면 켜 두기';
 
   @override

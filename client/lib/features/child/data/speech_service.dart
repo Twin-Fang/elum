@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import '../../../core/sound/child_reading_speed.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/config/app_config.dart';
 import '../../../shared/models/action_card.dart';
@@ -41,20 +42,28 @@ String ttsLocaleOf(String language) => switch (language) {
   _ => 'ko-KR',
 };
 
+/// 읽기 배속(1.0 보통)을 돌려줌. 보호자 녹음에는 쓰지 않음
+typedef ReadingRate = double Function();
+
+double _normalRate() => normalReadingRate;
+
 /// 기기 내장 TTS.
 ///
 /// 네트워크가 필요 없고 지연이 짧아 **1순위**다.
 /// 다만 한국어 음성이 없는 기기·에뮬레이터에서는 조용히 실패한다.
 class DeviceSpeech implements SpeechService {
-  DeviceSpeech({FlutterTts? tts, bool? isAndroid})
+  DeviceSpeech({FlutterTts? tts, bool? isAndroid, this.readingRate = _normalRate})
     : _tts = tts ?? FlutterTts(),
       _isAndroid = isAndroid ?? defaultTargetPlatform == TargetPlatform.android;
 
   final FlutterTts _tts;
   final bool _isAndroid;
   String? _configuredLanguage;
-  var _rateSet = false;
+  double? _appliedRate;
   var _engineChosen = false;
+
+  /// 설정의 읽기 배속 (읽을 때마다 물음)
+  final ReadingRate readingRate;
 
   /// 안드로이드 기본 엔진은 제조사마다 달라 느린 속도에서 소리가 갈라지는 것이 있다.
   /// Google 음성 서비스가 깔려 있으면 그것으로 고정한다.
@@ -63,6 +72,16 @@ class DeviceSpeech implements SpeechService {
 
   /// 아동이 듣기 편한 속도. 기본값(1.0)은 조금 빠르다.
   static const _rate = 0.45;
+
+  /// 애플 기기의 느리게 값. 속도 값이 계단식이라 0.45 × 0.8 = 0.36 은 0.45 와 똑같이 들림
+  /// (합성 길이 실측: 0.2 가 0.79배). 안드로이드는 선형이라 곱한 값을 그대로 씀
+  static const _appleSlowRate = 0.2;
+
+  double get _speechRate {
+    final factor = readingRate();
+    if (factor == normalReadingRate) return _rate;
+    return _isAndroid ? _rate * factor : _appleSlowRate;
+  }
 
   @override
   Future<bool> speak(String text, {String language = 'ko', StoredSpeechSource? stored}) async {
@@ -94,9 +113,10 @@ class DeviceSpeech implements SpeechService {
       await _tts.setLanguage(tag);
       _configuredLanguage = tag;
     }
-    if (!_rateSet) {
-      await _tts.setSpeechRate(_rate);
-      _rateSet = true;
+    final rate = _speechRate;
+    if (_appliedRate != rate) {
+      await _tts.setSpeechRate(rate);
+      _appliedRate = rate;
     }
     return true;
   }
@@ -152,12 +172,13 @@ class DeviceSpeech implements SpeechService {
 /// 엔진은 `supertonic`을 고정한다. CPU 전용이라 "GPU 1개만 실행" 정책의 예외이며
 /// 항상 켜져 있다. GPU 엔진을 고르면 꺼져 있어 503이 난다.
 class RemoteSpeech implements SpeechService {
-  RemoteSpeech({Dio? dio, AudioPlayer? player})
+  RemoteSpeech({Dio? dio, AudioPlayer? player, this.readingRate = _normalRate})
     : _dio = dio ?? Dio(),
       _player = player ?? AudioPlayer();
 
   final Dio _dio;
   final AudioPlayer _player;
+  final ReadingRate readingRate;
 
   /// CPU 전용이라 항상 켜져 있는 엔진
   static const engine = 'supertonic';
@@ -205,6 +226,7 @@ class RemoteSpeech implements SpeechService {
       if (bytes == null || bytes.isEmpty) return false;
 
       await _player.stop();
+      await _player.setPlaybackRate(readingRate());
       await _player.play(BytesSource(Uint8List.fromList(bytes)));
       return true;
     } catch (e) {
@@ -230,12 +252,13 @@ class RemoteSpeech implements SpeechService {
 ///
 /// 한국어 일과만 (서버 음성이 한국어 목소리). 위치가 없거나 받지 못하면 false > 다음 순서로.
 class StoredSpeech implements SpeechService {
-  StoredSpeech({required CardSpeechRepository repository, AudioPlayer? player})
+  StoredSpeech({required CardSpeechRepository repository, AudioPlayer? player, this.readingRate = _normalRate})
       : _repository = repository,
         _player = player ?? AudioPlayer();
 
   final CardSpeechRepository _repository;
   final AudioPlayer _player;
+  final ReadingRate readingRate;
 
   @override
   Future<bool> speak(String text, {String language = 'ko', StoredSpeechSource? stored}) async {
@@ -244,6 +267,7 @@ class StoredSpeech implements SpeechService {
       final file = await _repository.fileFor(stored);
       if (file == null) return false;
       await _player.stop();
+      await _player.setPlaybackRate(readingRate());
       await _player.play(DeviceFileSource(file.path));
       return true;
     } catch (e) {
@@ -372,12 +396,13 @@ bool shouldShowSpeechFailure(String language) =>
     RemoteSpeech.supportedLanguages.contains(language);
 
 final speechServiceProvider = Provider<SpeechService>((ref) {
+  double readingRate() => ref.read(childSlowReadingOnProvider) ? slowReadingRate : normalReadingRate;
   final service = FallbackSpeech(speechEnginesFor(
     isAndroid: defaultTargetPlatform == TargetPlatform.android,
     guardianVoice: GuardianVoiceSpeech(repository: ref.watch(guardianVoiceRepositoryProvider)),
-    createStored: () => StoredSpeech(repository: ref.watch(cardSpeechRepositoryProvider)),
-    device: DeviceSpeech(),
-    remote: RemoteSpeech(),
+    createStored: () => StoredSpeech(repository: ref.watch(cardSpeechRepositoryProvider), readingRate: readingRate),
+    device: DeviceSpeech(readingRate: readingRate),
+    remote: RemoteSpeech(readingRate: readingRate),
   ));
   ref.onDispose(service.dispose);
   return service;
