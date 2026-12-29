@@ -230,9 +230,9 @@ public class RoutineShareService {
     return original;
   }
 
-  /** 밖으로 내보내는 것(이야기 글·링크)은 원본을 만든 보호자만. 사진이 든 일과라 함께 돌본다는 것만으로는 안 된다 */
+  /** 밖으로 내보내는 것(이야기 글·링크)은 원본을 만든 보호자만 (복사본은 복사 전 만든 보호자). 사진이 든 일과라 함께 돌본다는 것만으로는 안 된다 */
   private static void requireCreator(Caller caller, Routine original, ErrorCode notMineCode) {
-    if (!caller.memberId().equals(original.getCreatedBy())) {
+    if (!caller.memberId().equals(original.shareOwnerOrCreator())) {
       log.info("[routine share] rejected 403 : routine of another guardian, routineId={}", original.getId());
       throw new CustomException(notMineCode);
     }

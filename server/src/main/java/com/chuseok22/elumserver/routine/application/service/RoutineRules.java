@@ -55,6 +55,9 @@ final class RoutineRules {
     copy.setProfile(origin.getProfile());
     // 복제본은 복제한 사람의 일과다. 원본을 누가 만들었든 원본은 그대로 남는다.
     copy.setCreatedBy(createdBy);
+    // 복사로 바뀌지 않는 값 2개: 내보낼 권한(원래 만든 사람), 이야기에서 가져온 표시(재공유 금지) (#1810)
+    copy.setShareOwnerMemberId(origin.shareOwnerOrCreator());
+    copy.setTalkPostId(origin.getTalkPostId());
     copy.setRawInputText(origin.getTitle());
     copy.setSanitizedInputText(origin.getTitle());
     copy.setTitle(origin.getTitle());
