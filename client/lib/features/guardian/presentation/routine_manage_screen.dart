@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/widgets/app_remove_motion.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/network/server_error_code.dart';
@@ -62,6 +63,9 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
         LibraryGroupActions<RoutineManageScreen> {
   /// 정리 상태: 칸이 흔들리고 ⊖ 가 붙고 바로 끌 수 있다 (#837)
   bool _isArranging = false;
+
+  /// 지우기를 확인한 칸 (사라진 상태)
+  final _removing = RemovingItems();
 
   // --- 동작 ---
 
@@ -250,7 +254,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     runBusy: runBusy,
   );
 
-  /// 지우기: 확인 팝업 > 일과관리에서 뺀다 (이룸이가 한 기록은 서버가 남긴다)
+  /// 지우기: 확인 팝업 > 칸 사라짐 > 일과관리에서 뺀다 (이룸이가 한 기록은 서버가 남긴다)
   Future<void> _remove(Routine routine) async {
     final l10n = context.l10n;
     final isConfirmed = await confirmDangerousAction(
@@ -263,15 +267,27 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       actionLabel: l10n.routineLibraryMenuRemove,
     );
     if (!isConfirmed || !mounted) return;
-    final result = await runBusy(
-      () async => (
-        failure: await ref
+    // 확인하면 바로 사라지게 하고, 지우지 못했으면 다시 보임
+    final removeAttempt = await runBusy(() async {
+      setState(() => _removing.hide(routine.id));
+      var isRemoved = false;
+      try {
+        final failure = await ref
             .read(routineLibraryControllerProvider)
-            .removeFromLibrary(routine.id),
-      ),
-    );
-    if (result == null || !mounted) return;
-    if (result.failure == null) {
+            .removeFromLibrary(routine.id);
+        isRemoved = failure == null;
+        if (isRemoved && mounted) {
+          _removing.markDeleted(routine.id);
+          // 컨트롤러가 이미 다시 받기를 시작함 > 벌써 받았으면 바로 해제
+          if (_removing.releaseOn(ref.read(routineLibraryProvider))) setState(() {});
+        }
+        return (failure: failure);
+      } finally {
+        if (!isRemoved && mounted) setState(() => _removing.restore(routine.id));
+      }
+    });
+    if (removeAttempt == null || !mounted) return;
+    if (removeAttempt.failure == null) {
       showElumToast(
         context,
         l10n.routineLibraryRemoved,
@@ -281,7 +297,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     }
     await showFailure(
       context,
-      result.failure,
+      removeAttempt.failure,
       title: l10n.routineLibraryRemoveFailedTitle,
       fallback: l10n.routineLibraryActionFailedFallback,
       fallbackCode: 'E-LIB-DEL',
@@ -349,6 +365,10 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
   Widget build(BuildContext context) {
     final colors = context.colors;
     final space = context.space;
+    // 원본 목록으로 판단: 묶음 합친 목록은 다시 받는 중에도 data 라 새 목록인지 모름
+    ref.listen(routineLibraryProvider, (_, next) {
+      if (_removing.releaseOn(next)) setState(() {});
+    });
     final async = ref.watch(libraryEntriesProvider);
     final sentIds = ref.watch(sentTodaySourceIdsProvider);
     // 메뉴가 열릴 때 올린 글·켜진 링크를 알도록 미리 받아 둔다 (autoDispose 라 보는 동안만 유지)
@@ -365,6 +385,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       // 목록이 오면 한 번 떠오름 (스피너에서 툭 바뀌지 않게)
       AsyncValue(:final value?) when value.isNotEmpty => AppReveal(child: LibraryEntryGrid(
         entries: value,
+        removingIds: _removing.hiddenIds,
         sentIds: sentIds,
         bottomSpace: bottomSpace,
         onRoutineTap: busy ? null : openRoutineDetail,

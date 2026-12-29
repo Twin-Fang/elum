@@ -11,6 +11,7 @@ import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/routine_row_layout.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/app_remove_motion.dart';
 import '../../../core/widgets/app_pressable.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_scaffold.dart';
@@ -52,6 +53,9 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
   /// 지금 밀려 열려 있는 줄. 둘이 동시에 열리면 어느 버튼이 누구 것인지 모른다.
   String? _openId;
 
+  /// 지우기를 확인한 줄 (접힌 상태)
+  final _removing = RemovingItems();
+
   @override
   void initState() {
     super.initState();
@@ -72,6 +76,9 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(draftRoutinesProvider, (_, next) {
+      if (_removing.releaseOn(next)) setState(() {});
+    });
     final drafts = ref.watch(draftRoutinesProvider);
     final space = context.space;
 
@@ -110,35 +117,42 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [_Empty()],
                     )
-                  : ListView.separated(
+                  : ListView.builder(
                       padding: EdgeInsets.only(bottom: space.xl),
                       itemCount: list.length,
-                      // 시안 — 줄과 줄 사이 8 (131 + 68 → 207)
-                      separatorBuilder: (_, _) => SizedBox(height: 8.h),
                       itemBuilder: (context, i) {
                         final routine = list[i];
-                        return RoutineSwipeActions(
-                          isOpen: _openId == routine.id,
-                          onOpenChanged: (open) => setState(
-                            () => _openId = open ? routine.id : null,
-                          ),
-                          onDelete: () => _delete(routine),
-                          // 시안(1274:9262) — 버튼 끝이 줄 끝(377)보다 2 안쪽이다
-                          endInset: 2,
-                          deleteLabel: context.l10n.draftRoutinesDeleteLabel,
-                          // 지우는 중인 줄은 밀리지 않는다
-                          enabled: !isBusy(routine.id),
-                          child: _DraftTile(
-                            routine: routine,
-                            highlighted: _openId == routine.id,
-                            deleting: isBusy(routine.id),
-                            onDeletePressed: () => _delete(routine),
-                            // 열려 있을 때 누르면 이어서가 아니라 닫는다
-                            onTap: () => _openId == routine.id
-                                ? setState(() => _openId = null)
-                                : _resume(context, ref, routine),
-                            // 길게 누르면 지우기 확인 (밀기를 모르는 보호자 길)
-                            onLongPress: () => _delete(routine),
+                        final isLastRow = i == list.length - 1;
+                        // 줄 사이 8 (시안: 131 + 68 → 207). 접힐 때 간격도 같이 접히게 줄 안에 둠
+                        return AppCollapse(
+                          key: ValueKey(routine.id),
+                          isCollapsed: _removing.hiddenIds.contains(routine.id),
+                          child: Padding(
+                            padding: EdgeInsets.only(bottom: isLastRow ? 0 : space.xs.h),
+                            child: RoutineSwipeActions(
+                              isOpen: _openId == routine.id,
+                              onOpenChanged: (open) => setState(
+                                () => _openId = open ? routine.id : null,
+                              ),
+                              onDelete: () => _delete(routine),
+                              // 시안(1274:9262) — 버튼 끝이 줄 끝(377)보다 2 안쪽이다
+                              endInset: 2,
+                              deleteLabel: context.l10n.draftRoutinesDeleteLabel,
+                              // 지우는 중인 줄은 밀리지 않는다
+                              enabled: !isBusy(routine.id),
+                              child: _DraftTile(
+                                routine: routine,
+                                highlighted: _openId == routine.id,
+                                deleting: isBusy(routine.id),
+                                onDeletePressed: () => _delete(routine),
+                                // 열려 있을 때 누르면 이어서가 아니라 닫는다
+                                onTap: () => _openId == routine.id
+                                    ? setState(() => _openId = null)
+                                    : _resume(context, ref, routine),
+                                // 길게 누르면 지우기 확인 (밀기를 모르는 보호자 길)
+                                onLongPress: () => _delete(routine),
+                              ),
+                            ),
                           ),
                         );
                       },
@@ -153,7 +167,7 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
   /// 임시저장 지우기 — **먼저 묻고** 지운다.
   ///
   /// 바로 지우면 잘못 밀어도 되돌릴 길이 없다. 서버는 일과 삭제 API 로 지운다(임시저장도
-  /// 일과다). 실패하면 줄을 그대로 두고 에러 코드를 보여준다.
+  /// 일과다). 확인하면 줄을 접고, 실패하면 다시 펼쳐 에러 코드를 보여준다.
   Future<void> _delete(Routine routine) async {
     final confirmed = await confirmDangerousAction(
       context,
@@ -165,17 +179,24 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
     if (!confirmed || !mounted) return;
 
     // 같은 줄을 두 번 지우지 않게 줄 단위로 잠근다. 성공도 null 이라 기록으로 감싸
-    // 진행 중이라 건너뛴 경우(result == null)와 가른다.
-    final result = await runBusy(
-      () async => (
-        failure: await ref
+    // 진행 중이라 건너뛴 경우(deleteAttempt == null)와 가른다.
+    // 확인하면 바로 접고, 지우지 못했으면 다시 펼침
+    final deleteAttempt = await runBusy(() async {
+      setState(() => _removing.hide(routine.id));
+      var isDeleted = false;
+      try {
+        final failure = await ref
             .read(draftRoutinesControllerProvider)
-            .delete(routine.id),
-      ),
-      key: routine.id,
-    );
-    if (result == null || !mounted) return;
-    final failure = result.failure;
+            .delete(routine.id);
+        isDeleted = failure == null;
+        if (isDeleted) _removing.markDeleted(routine.id);
+        return (failure: failure);
+      } finally {
+        if (!isDeleted && mounted) setState(() => _removing.restore(routine.id));
+      }
+    }, key: routine.id);
+    if (deleteAttempt == null || !mounted) return;
+    final failure = deleteAttempt.failure;
     if (failure == null) setState(() => _openId = null);
     if (failure != null) {
       await showFailure(

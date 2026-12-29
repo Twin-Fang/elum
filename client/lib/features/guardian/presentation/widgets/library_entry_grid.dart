@@ -10,6 +10,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/haptics/tap_haptics.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/theme_context_ext.dart';
+import '../../../../core/widgets/app_remove_motion.dart';
 import '../../../../shared/models/routine.dart';
 import '../../application/library_entries.dart';
 import '../../application/guardian_wait_timing.dart';
@@ -52,9 +53,13 @@ class LibraryEntryGrid extends StatefulWidget {
     this.sharedPostIdBySourceRoutineId = const {},
     this.linkPostIdBySourceRoutineId = const {},
     this.shouldReserveScheduleLine = false,
+    this.removingIds = const {},
   });
 
   final List<LibraryEntry> entries;
+
+  /// 지우는 중인 칸 id: 줄어들며 사라짐, 빠지면 다시 나타남
+  final Set<String> removingIds;
   final Set<String> sentIds;
   final double bottomSpace;
 

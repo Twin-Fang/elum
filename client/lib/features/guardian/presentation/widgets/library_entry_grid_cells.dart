@@ -230,11 +230,14 @@ extension _LibraryGridCells on _LibraryEntryGridState {
                 child: Opacity(
                   // 끄는 칸의 제자리는 비워 둔다 (손가락 밑의 들린 칸이 그 칸이다)
                   opacity: entry.id == _dragId ? 0 : 1,
-                  child: _buildCell(
-                    entry,
-                    slot,
-                    isMergeTarget: entry.id == mergeTargetId,
-                    coachKey: coachKeys[entry.id],
+                  child: AppShrinkOut(
+                    isRemoved: widget.removingIds.contains(entry.id),
+                    child: _buildCell(
+                      entry,
+                      slot,
+                      isMergeTarget: entry.id == mergeTargetId,
+                      coachKey: coachKeys[entry.id],
+                    ),
                   ),
                 ),
               ),
