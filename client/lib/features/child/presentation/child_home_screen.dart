@@ -14,6 +14,7 @@ import '../../../core/layout/layout_context_ext.dart';
 import '../../../core/layout/screen_layout_kind.dart';
 import '../../../core/network/app_failure.dart';
 import '../../../core/theme/theme_context_ext.dart';
+import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/elum_error_view.dart';
 import '../../../core/widgets/elum_pull_to_refresh.dart';
 import '../../../core/widgets/elum_state_body.dart';
@@ -271,8 +272,9 @@ class _RoutineList extends ConsumerWidget {
     double progressOf(Routine routine) => routineProgress(routine, progress);
     final entries = composeChildHomeEntries(routines);
 
+    // 인사말 아래 일과 줄이 차례로 떠오름
     return Column(
-      children: [
+      children: revealInOrder([
         for (final (index, entry) in entries.indexed) ...[
           if (index > 0) SizedBox(height: space.md),
           switch (entry) {
@@ -286,7 +288,7 @@ class _RoutineList extends ConsumerWidget {
             ),
           },
         ],
-      ],
+      ]),
     );
   }
 }
