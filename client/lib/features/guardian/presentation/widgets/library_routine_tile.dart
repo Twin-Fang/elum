@@ -241,14 +241,18 @@ class RoutineThumbnailBox extends StatelessWidget {
 
 /// 일과 첫 카드 그림. 카드가 없거나 그림이 없으면 기본 그림 칸 (격자 칸 · 폴더 미리보기 · 묶음 목록 · 홈 일과 줄 공통)
 class LibraryRoutineThumbnail extends StatelessWidget {
-  const LibraryRoutineThumbnail({super.key, required this.routine});
+  const LibraryRoutineThumbnail({super.key, required this.routine, this.emptyBuilder});
 
   final Routine routine;
+
+  /// 그림이 없을 때 채울 것. 비우면 그림 아이콘 칸 (이룸이 화면은 캐릭터)
+  final WidgetBuilder? emptyBuilder;
 
   @override
   Widget build(BuildContext context) {
     final steps = routine.steps;
-    if (steps.isEmpty) return const _NoPictureThumbnail();
+    final buildEmpty = emptyBuilder ?? (_) => const _NoPictureThumbnail();
+    if (steps.isEmpty) return buildEmpty(context);
     final first = steps.first;
     return CardImage(
       routineId: routine.id,
@@ -257,7 +261,7 @@ class LibraryRoutineThumbnail extends StatelessWidget {
       pictogramId: first.pictogramId,
       exampleImageId: first.exampleImageId,
       pictogramLabel: first.title,
-      emptyBuilder: (_) => const _NoPictureThumbnail(),
+      emptyBuilder: buildEmpty,
     );
   }
 }
