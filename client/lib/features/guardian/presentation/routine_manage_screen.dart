@@ -63,6 +63,9 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
   /// 정리 상태: 칸이 흔들리고 ⊖ 가 붙고 바로 끌 수 있다 (#837)
   bool _isArranging = false;
 
+  /// 지우기를 확인한 칸 (사라진 상태). 요청이 실패하면 빼서 다시 보임
+  final Set<String> _removingIds = {};
+
   // --- 동작 ---
 
   void _endArranging() => setState(() => _isArranging = false);
@@ -250,7 +253,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     runBusy: runBusy,
   );
 
-  /// 지우기: 확인 팝업 > 일과관리에서 뺀다 (이룸이가 한 기록은 서버가 남긴다)
+  /// 지우기: 확인 팝업 > 칸 사라짐 > 일과관리에서 뺀다 (이룸이가 한 기록은 서버가 남긴다)
   Future<void> _remove(Routine routine) async {
     final l10n = context.l10n;
     final isConfirmed = await confirmDangerousAction(
@@ -263,15 +266,22 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       actionLabel: l10n.routineLibraryMenuRemove,
     );
     if (!isConfirmed || !mounted) return;
-    final result = await runBusy(
-      () async => (
-        failure: await ref
+    // 확인하면 바로 사라지게 하고, 지우지 못했으면 다시 보임
+    final removeAttempt = await runBusy(() async {
+      setState(() => _removingIds.add(routine.id));
+      var isRemoved = false;
+      try {
+        final failure = await ref
             .read(routineLibraryControllerProvider)
-            .removeFromLibrary(routine.id),
-      ),
-    );
-    if (result == null || !mounted) return;
-    if (result.failure == null) {
+            .removeFromLibrary(routine.id);
+        isRemoved = failure == null;
+        return (failure: failure);
+      } finally {
+        if (!isRemoved && mounted) setState(() => _removingIds.remove(routine.id));
+      }
+    });
+    if (removeAttempt == null || !mounted) return;
+    if (removeAttempt.failure == null) {
       showElumToast(
         context,
         l10n.routineLibraryRemoved,
@@ -281,7 +291,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
     }
     await showFailure(
       context,
-      result.failure,
+      removeAttempt.failure,
       title: l10n.routineLibraryRemoveFailedTitle,
       fallback: l10n.routineLibraryActionFailedFallback,
       fallbackCode: 'E-LIB-DEL',
@@ -365,6 +375,7 @@ class _RoutineManageScreenState extends ConsumerState<RoutineManageScreen>
       // 목록이 오면 한 번 떠오름 (스피너에서 툭 바뀌지 않게)
       AsyncValue(:final value?) when value.isNotEmpty => AppReveal(child: LibraryEntryGrid(
         entries: value,
+        removingIds: _removingIds,
         sentIds: sentIds,
         bottomSpace: bottomSpace,
         onRoutineTap: busy ? null : openRoutineDetail,
