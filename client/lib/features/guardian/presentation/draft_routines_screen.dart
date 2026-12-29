@@ -53,8 +53,8 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
   /// 지금 밀려 열려 있는 줄. 둘이 동시에 열리면 어느 버튼이 누구 것인지 모른다.
   String? _openId;
 
-  /// 지우기를 확인한 줄 (접힌 상태). 요청이 실패하면 빼서 다시 펼침
-  final Set<String> _removingIds = {};
+  /// 지우기를 확인한 줄 (접힌 상태)
+  final _removing = RemovingItems();
 
   @override
   void initState() {
@@ -76,6 +76,9 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(draftRoutinesProvider, (_, next) {
+      if (_removing.releaseOn(next)) setState(() {});
+    });
     final drafts = ref.watch(draftRoutinesProvider);
     final space = context.space;
 
@@ -123,7 +126,7 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
                         // 줄 사이 8 (시안: 131 + 68 → 207). 접힐 때 간격도 같이 접히게 줄 안에 둠
                         return AppCollapse(
                           key: ValueKey(routine.id),
-                          isCollapsed: _removingIds.contains(routine.id),
+                          isCollapsed: _removing.hiddenIds.contains(routine.id),
                           child: Padding(
                             padding: EdgeInsets.only(bottom: isLastRow ? 0 : space.xs.h),
                             child: RoutineSwipeActions(
@@ -179,16 +182,17 @@ class _DraftRoutinesScreenState extends ConsumerState<DraftRoutinesScreen>
     // 진행 중이라 건너뛴 경우(deleteAttempt == null)와 가른다.
     // 확인하면 바로 접고, 지우지 못했으면 다시 펼침
     final deleteAttempt = await runBusy(() async {
-      setState(() => _removingIds.add(routine.id));
+      setState(() => _removing.hide(routine.id));
       var isDeleted = false;
       try {
         final failure = await ref
             .read(draftRoutinesControllerProvider)
             .delete(routine.id);
         isDeleted = failure == null;
+        if (isDeleted) _removing.markDeleted(routine.id);
         return (failure: failure);
       } finally {
-        if (!isDeleted && mounted) setState(() => _removingIds.remove(routine.id));
+        if (!isDeleted && mounted) setState(() => _removing.restore(routine.id));
       }
     }, key: routine.id);
     if (deleteAttempt == null || !mounted) return;

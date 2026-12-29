@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../theme/app_motion.dart';
 
@@ -59,5 +60,31 @@ class AppShrinkOut extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// 지우는 항목의 숨김 상태: 요청 중에는 숨김, 성공 뒤 새 목록을 받으면 해제
+/// (없어진 id 는 정리, 같은 id 로 남았거나 돌아온 항목은 다시 보임)
+class RemovingItems {
+  final Set<String> _hiddenIds = {};
+
+  /// 지우기에 성공해 새 목록을 기다리는 id
+  final Set<String> _deletedIds = {};
+
+  Set<String> get hiddenIds => _hiddenIds;
+
+  void hide(String id) => _hiddenIds.add(id);
+
+  /// 지우지 못함 > 바로 다시 보임
+  void restore(String id) => _hiddenIds.remove(id);
+
+  void markDeleted(String id) => _deletedIds.add(id);
+
+  /// 새로 받은 [list] 일 때만 해제 (받는 중·실패는 옛 목록이라 그대로). 바뀌었으면 true
+  bool releaseOn(AsyncValue<Object?> list) {
+    if (list.isLoading || list.hasError || !list.hasValue || _deletedIds.isEmpty) return false;
+    _hiddenIds.removeAll(_deletedIds);
+    _deletedIds.clear();
+    return true;
   }
 }
