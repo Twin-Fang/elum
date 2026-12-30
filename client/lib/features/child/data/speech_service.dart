@@ -259,7 +259,7 @@ class RemoteSpeech implements SpeechService {
       await _player.setPlaybackRate(readingRate());
       final audio = Uint8List.fromList(bytes);
       if (_playsFromFile) {
-        await _playFile(audio);
+        await _playFile(audio, isOutdated);
       } else {
         await _player.play(BytesSource(audio));
       }
@@ -273,10 +273,12 @@ class RemoteSpeech implements SpeechService {
     }
   }
 
-  Future<void> _playFile(Uint8List audio) async {
+  Future<void> _playFile(Uint8List audio, bool Function() isOutdated) async {
     _isStarting = true;
     try {
       final file = await _temporaryFile.write(audio);
+      // 쓰는 동안 멈춤·다음 소리가 왔으면 틀지 않고 이 파일만 지움 (새 소리의 파일은 둠)
+      if (isOutdated()) return await _temporaryFile.delete(file);
       await _player.play(DeviceFileSource(file.path, mimeType: 'audio/wav')).timeout(_startTimeout);
     } finally {
       _isStarting = false;

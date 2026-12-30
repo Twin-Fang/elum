@@ -27,6 +27,15 @@ class SpeechTemporaryFile {
     return File('${directory.path}/speech_${_sequence++}.wav').writeAsBytes(bytes, flush: true);
   }
 
+  /// 틀지 않게 된 파일 하나 지우기. 이미 지워졌으면 그대로
+  Future<void> delete(File file) async {
+    try {
+      if (await file.exists()) await file.delete();
+    } catch (e) {
+      AppLogger.error('tts', '임시 음성 파일 지우기 실패: $e');
+    }
+  }
+
   /// 지우기 실패는 기록만 (다음 쓰기 때 다시 지움)
   Future<void> clear() async {
     try {
