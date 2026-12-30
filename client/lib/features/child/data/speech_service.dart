@@ -12,6 +12,7 @@ import '../../../core/config/app_config.dart';
 import '../../../shared/models/action_card.dart';
 import 'card_speech_repository.dart';
 import 'guardian_voice_repository.dart';
+import 'speech_temporary_file.dart';
 
 export 'card_speech_repository.dart' show StoredSpeechSource, storedSpeechOf;
 
@@ -172,13 +173,39 @@ class DeviceSpeech implements SpeechService {
 /// 엔진은 `supertonic`을 고정한다. CPU 전용이라 "GPU 1개만 실행" 정책의 예외이며
 /// 항상 켜져 있다. GPU 엔진을 고르면 꺼져 있어 503이 난다.
 class RemoteSpeech implements SpeechService {
-  RemoteSpeech({Dio? dio, AudioPlayer? player, this.readingRate = _normalRate})
-    : _dio = dio ?? Dio(),
-      _player = player ?? AudioPlayer();
+  RemoteSpeech({
+    Dio? dio,
+    AudioPlayer? player,
+    this.readingRate = _normalRate,
+    bool? isAndroid,
+    SpeechTemporaryFile? temporaryFile,
+  }) : _dio = dio ?? Dio(),
+       _player = player ?? AudioPlayer(),
+       _playsFromFile = !(isAndroid ?? defaultTargetPlatform == TargetPlatform.android),
+       _temporaryFile = temporaryFile ?? SpeechTemporaryFile() {
+    // 다 들려준 파일은 바로 지움 (새 소리를 시작하는 중이면 그 파일은 두기)
+    if (_playsFromFile) {
+      _completion = _player.onPlayerComplete.listen((_) {
+        if (!_isStarting) unawaited(_temporaryFile.clear());
+      });
+    }
+  }
 
   final Dio _dio;
   final AudioPlayer _player;
   final ReadingRate readingRate;
+
+  /// 아이폰 재생기는 메모리 음성(BytesSource)을 못 틂 > 임시 파일로 재생. 안드로이드는 메모리 그대로
+  final bool _playsFromFile;
+  final SpeechTemporaryFile _temporaryFile;
+  StreamSubscription<void>? _completion;
+  var _isStarting = false;
+
+  /// 요청 순번: 받는 동안 멈춤·다음 소리가 오면 늦게 온 것은 틀지 않음
+  var _requestNumber = 0;
+
+  /// 파일 재생 시작을 기다리는 상한. 재생기는 실패해도 30초 뒤에야 알림
+  static const _startTimeout = Duration(seconds: 5);
 
   /// CPU 전용이라 항상 켜져 있는 엔진
   static const engine = 'supertonic';
@@ -207,6 +234,8 @@ class RemoteSpeech implements SpeechService {
       return false;
     }
 
+    final requestNumber = ++_requestNumber;
+    bool isOutdated() => _playsFromFile && requestNumber != _requestNumber;
     try {
       final response = await _dio.post<List<int>>(
         '${AppConfig.ttsBaseUrl}/tts',
@@ -224,28 +253,53 @@ class RemoteSpeech implements SpeechService {
 
       final bytes = response.data;
       if (bytes == null || bytes.isEmpty) return false;
+      if (isOutdated()) return true;
 
       await _player.stop();
       await _player.setPlaybackRate(readingRate());
-      await _player.play(BytesSource(Uint8List.fromList(bytes)));
+      final audio = Uint8List.fromList(bytes);
+      if (_playsFromFile) {
+        await _playFile(audio);
+      } else {
+        await _player.play(BytesSource(audio));
+      }
       return true;
     } catch (e) {
+      // 다음 요청이 밀어낸 것은 실패가 아님
+      if (isOutdated()) return true;
       AppLogger.error('tts', '서버 음성 실패: $e');
+      if (_playsFromFile) await stop();
       return false;
+    }
+  }
+
+  Future<void> _playFile(Uint8List audio) async {
+    _isStarting = true;
+    try {
+      final file = await _temporaryFile.write(audio);
+      await _player.play(DeviceFileSource(file.path, mimeType: 'audio/wav')).timeout(_startTimeout);
+    } finally {
+      _isStarting = false;
     }
   }
 
   @override
   Future<void> stop() async {
+    _requestNumber++;
     try {
       await _player.stop();
     } catch (e) {
       AppLogger.error('tts', '서버 음성 정지 실패: $e');
     }
+    if (_playsFromFile) await _temporaryFile.clear();
   }
 
   @override
-  void dispose() => _player.dispose();
+  void dispose() {
+    unawaited(_completion?.cancel());
+    if (_playsFromFile) unawaited(_temporaryFile.clear());
+    _player.dispose();
+  }
 }
 
 /// 미리 만든 단계 음성 재생 (#675): 캐시 파일 > 없으면 받아서 재생
