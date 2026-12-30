@@ -29,12 +29,14 @@ on:
     paths: ["client/**", "!client/pubspec.yaml"]
   workflow_dispatch:
     inputs:
+      # default: 설정 파일·레포 변수를 따름. 여기 기본값이 그 설정을 덮으면 안 됨 (#1865)
       deploy_mode:
-        description: "Deploy mode (store_only = up to internal / store_prepare = production draft / store_submit = submit for review automatically)"
+        description: "Deploy mode: default = store-deploy.json, then repo variable ANDROID_DEPLOY_MODE, then store_only / store_only = up to internal / store_prepare = production draft / store_submit = submit for review automatically"
         required: false
-        default: "store_only"
+        default: "default"
         type: choice
         options:
+          - default
           - store_only
           - store_prepare
           - store_submit
@@ -117,7 +119,7 @@ env:
   # Why a repo variable and not code: in an emergency, automatic submission must be switchable off at once without a deploy (set store_only).
   # Leave it empty (store_only) while you have no production access — production stages would fail every time.
   # A value chosen in a manual run (workflow_dispatch) wins. Intermediate tracks are handled by the PROMOTE_* switches below.
-  DEPLOY_MODE: ${{ github.event.inputs.deploy_mode || vars.ANDROID_DEPLOY_MODE || 'store_only' }}
+  DEPLOY_MODE: ${{ (github.event.inputs.deploy_mode != 'default' && github.event.inputs.deploy_mode) || vars.ANDROID_DEPLOY_MODE || 'store_only' }}
   # Override for the store 'What's new' text — the 'Release notes' field in Play Console.
   #   With a value → that text is used every time regardless of version.
   #   ""(empty string) → no override; the matching version entry from CHANGELOG.json is used.
@@ -747,7 +749,8 @@ jobs:
       - name: Resolve store deploy config
         working-directory: ${{ github.workspace }}   # 레포 루트 자산(.github/scripts, .github/config) 기준
         env:
-          INPUT_DEPLOY_MODE: ${{ github.event.inputs.deploy_mode }}
+          # default 는 선택 안 함: 스크립트에는 빈 값으로 넘김
+          INPUT_DEPLOY_MODE: ${{ github.event.inputs.deploy_mode != 'default' && github.event.inputs.deploy_mode || '' }}
           # Only a manual run choosing true/false wins over the file (default and push let the file win, #1005)
           INPUT_PROMOTE_TO_CLOSED_TESTING: ${{ github.event.inputs.promote_to_closed_testing }}
         run: python3 .github/scripts/store_deploy_config.py resolve --platform android
