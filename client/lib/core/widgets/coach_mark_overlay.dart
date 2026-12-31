@@ -6,6 +6,7 @@ import '../haptics/tap_haptics.dart';
 import '../l10n/l10n_context.dart';
 import '../layout/layout_context_ext.dart';
 import '../assets/app_assets.dart';
+import '../theme/app_status_bar.dart';
 import '../theme/app_motion.dart';
 import '../theme/theme_context_ext.dart';
 import 'coach_mark_close_button.dart';
@@ -275,9 +276,12 @@ class _CoachMarkOverlayState extends State<CoachMarkOverlay>
   static const _maxTextScale = 1.5;
 
   @override
-  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
-    maxScaleFactor: _maxTextScale,
-    child: Builder(builder: _buildOverlay),
+  Widget build(BuildContext context) => AppStatusBar.onDarkBackground(
+    // 어두운 막이 상태 표시줄까지 덮으므로 글자를 희게
+    child: MediaQuery.withClampedTextScaling(
+      maxScaleFactor: _maxTextScale,
+      child: Builder(builder: _buildOverlay),
+    ),
   );
 
   /// 막 + 구멍 + 시범 층 + 말풍선 + 아래 안내 + 닫기
