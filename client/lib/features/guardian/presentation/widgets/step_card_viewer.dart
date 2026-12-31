@@ -9,6 +9,7 @@ import '../../../../shared/models/action_card.dart';
 import '../../../child/data/speech_service.dart';
 import '../../../member/application/plan_access.dart';
 import 'action_card_view.dart';
+import '../../../../core/theme/app_status_bar.dart';
 import '../../../../core/theme/card_layout.dart';
 import '../../../../core/theme/theme_context_ext.dart';
 import '../../../../core/widgets/elum_overlay_transition.dart';
@@ -146,50 +147,53 @@ class _StepCardViewerState extends ConsumerState<StepCardViewer> {
   Widget build(BuildContext context) {
     final cards = widget.cards;
 
-    return Material(
-      // 막(barrier)이 이미 검정이다. 이 위젯은 투명하게 두고 카드만 세운다.
-      type: MaterialType.transparency,
-      child: Stack(
-        children: [
-          Positioned(
-            top: StepCardViewer.cardTop.h,
-            left: 0,
-            right: 0,
-            height: StepCardViewer.cardHeight.h,
-            child: PageView.builder(
-              controller: _controller,
-              itemCount: cards.length,
-              itemBuilder: (context, index) => Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: (StepCardViewer.cardGap / 2).w,
-                ),
-                child: ActionCardView(
-                  key: ValueKey(cards[index].id),
-                  card: cards[index],
-                  index: index,
-                  routineId: widget.routineId,
-                  language: widget.language,
-                  onSpeak: () => _speak(cards[index]),
-                  isSpeaking: _speakingId == cards[index].id,
+    // 어두운 막이 상태 표시줄까지 덮으므로 글자를 희게
+    return AppStatusBar.onDarkBackground(
+      child: Material(
+        // 막(barrier)이 이미 검정이다. 이 위젯은 투명하게 두고 카드만 세운다.
+        type: MaterialType.transparency,
+        child: Stack(
+          children: [
+            Positioned(
+              top: StepCardViewer.cardTop.h,
+              left: 0,
+              right: 0,
+              height: StepCardViewer.cardHeight.h,
+              child: PageView.builder(
+                controller: _controller,
+                itemCount: cards.length,
+                itemBuilder: (context, index) => Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: (StepCardViewer.cardGap / 2).w,
+                  ),
+                  child: ActionCardView(
+                    key: ValueKey(cards[index].id),
+                    card: cards[index],
+                    index: index,
+                    routineId: widget.routineId,
+                    language: widget.language,
+                    onSpeak: () => _speak(cards[index]),
+                    isSpeaking: _speakingId == cards[index].id,
+                  ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            top: StepCardViewer.closeTop.h,
-            right: context.space.screenH.w,
-            // 어두운 막 위라 흰 그림 · 옅은 흰 테두리
-            child: ElumCircleIconButton(
-              iconAsset: AppAssets.iconClose,
-              iconSize: 32,
-              iconColor: context.colors.surface,
-              backgroundColor: Colors.transparent,
-              borderColor: context.colors.surface.withValues(alpha: 0.35),
-              semanticLabel: context.l10n.cardViewerClose,
-              onTap: () => Navigator.of(context).maybePop(),
+            Positioned(
+              top: StepCardViewer.closeTop.h,
+              right: context.space.screenH.w,
+              // 어두운 막 위라 흰 그림 · 옅은 흰 테두리
+              child: ElumCircleIconButton(
+                iconAsset: AppAssets.iconClose,
+                iconSize: 32,
+                iconColor: context.colors.surface,
+                backgroundColor: Colors.transparent,
+                borderColor: context.colors.surface.withValues(alpha: 0.35),
+                semanticLabel: context.l10n.cardViewerClose,
+                onTap: () => Navigator.of(context).maybePop(),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
