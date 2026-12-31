@@ -61,13 +61,23 @@ class ChildStepStrip extends StatelessWidget {
   /// 칸 사이 선 폭: 선 + 좌우 여백
   static double get _connectorWidth => _stepGap.w * 1.6 + 4.w;
 
-  /// 목표 칸 폭: 순서 칸을 다 보이고 남는 자리 (칸이 잘리지 않게 목표 글을 먼저 줄임)
-  double _goalWidth(double available) {
-    final others = (cards.length - 1) * stepExtent;
-    final left =
-        available - others - currentExtent - cards.length * _connectorWidth;
-    return left.clamp(_goalMinWidth.w, _goalMaxWidth.w);
-  }
+  /// 순서 칸 줄의 폭 (칸 + 칸 사이 선)
+  double get _stepsWidth =>
+      (cards.length - 1) * (stepExtent + _connectorWidth) + currentExtent;
+
+  /// 순서 칸을 다 보이면서 목표 칸을 같은 줄에 둘 수 있는지 (못 두면 아랫줄)
+  bool _isGoalOnSameRow(double available) =>
+      _stepsWidth + _connectorWidth + _goalMinWidth.w <= available;
+
+  /// 같은 줄 목표 칸 폭: 순서 칸을 두고 남는 자리
+  double _goalWidth(double available) =>
+      (available - _stepsWidth - _connectorWidth).clamp(
+        _goalMinWidth.w,
+        _goalMaxWidth.w,
+      );
+
+  /// 두 줄일 때 윗줄과 목표 칸 사이 (393 기준)
+  static const _rowGap = 10.0;
 
   static ValueKey<String> stepKey(int index) => ValueKey('child.step.$index');
   static const goalKey = ValueKey('child.step.goal');
@@ -78,51 +88,62 @@ class ChildStepStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     if (cards.isEmpty) return const SizedBox.shrink();
 
-    return SizedBox(
-      height: currentExtent,
-      child: LayoutBuilder(
-        builder: (context, constraints) => Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // 단계가 많으면 칸 줄만 옆으로 밀린다. 목표 칸은 늘 보이게 밖에 둔다
-            Flexible(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    for (final (index, card) in cards.indexed) ...[
-                      if (index > 0) _StepConnector(isDone: isChecked(card)),
-                      _StepChip(
-                        key: stepKey(index),
-                        order: index + 1,
-                        total: cards.length,
-                        palette: CardPalette.at(index),
-                        isCurrent: index == currentIndex,
-                        isDone: isChecked(card),
-                        onTap: () => onStepTap(index),
-                      ),
-                    ],
-                  ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isSameRow =
+            !_hasReward || _isGoalOnSameRow(constraints.maxWidth);
+        // 단계가 많으면 칸 줄만 옆으로 밀린다
+        final steps = SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final (index, card) in cards.indexed) ...[
+                if (index > 0) _StepConnector(isDone: isChecked(card)),
+                _StepChip(
+                  key: stepKey(index),
+                  order: index + 1,
+                  total: cards.length,
+                  palette: CardPalette.at(index),
+                  isCurrent: index == currentIndex,
+                  isDone: isChecked(card),
+                  onTap: () => onStepTap(index),
                 ),
-              ),
-            ),
-            if (_hasReward) ...[
-              const _StepConnector(isDone: false),
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: _goalWidth(constraints.maxWidth),
-                ),
-                child: _GoalChip(
-                  key: goalKey,
-                  emoji: rewardEmoji,
-                  text: rewardText,
-                  language: language,
-                ),
-              ),
+              ],
             ],
+          ),
+        );
+        Widget goal(double maxWidth) => ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: _GoalChip(
+            key: goalKey,
+            emoji: rewardEmoji,
+            text: rewardText,
+            language: language,
+          ),
+        );
+        final stepRow = SizedBox(
+          height: currentExtent,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(child: steps),
+              if (_hasReward && isSameRow) ...[
+                const _StepConnector(isDone: false),
+                goal(_goalWidth(constraints.maxWidth)),
+              ],
+            ],
+          ),
+        );
+        if (isSameRow) return stepRow;
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            stepRow,
+            SizedBox(height: _rowGap.w),
+            goal(_goalMaxWidth.w),
           ],
-        ),
-      ),
+        );
+      },
     );
   }
 }
