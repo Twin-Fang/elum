@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/theme/child_touch_target.dart';
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/layout/app_text_scale.dart';
 import '../../../../core/l10n/l10n_context.dart';
@@ -158,14 +159,13 @@ class ActionCardTabletView extends ConsumerWidget {
     // 글자 토큰은 그대로 두고 배율만 키운다 (사용자 글자 크기 설정 위에 곱한다)
     final textScaler = AppTextScale.scaledBy(context, _textScale);
 
-    final speaker = AppPressable(
-      onTap: onSpeak,
-      scaleDown: AppPressable.scaleIcon,
-      semanticLabel: isSpeaking
-          ? context.l10n.cardSpeakStop
-          : context.l10n.cardSpeak,
-      child: ActionCardSpeakerGlyph(size: _speakerSize.w, speaking: isSpeaking),
+    final speaker = ActionCardSpeakerGlyph(
+      size: _speakerSize.w,
+      speaking: isSpeaking,
     );
+    final speakLabel = isSpeaking
+        ? context.l10n.cardSpeakStop
+        : context.l10n.cardSpeak;
 
     // 낮은 창에서도 넘치지 않게 [action] 은 글 영역 높이의 절반까지만 쓰고 줄인다
     return LayoutBuilder(
@@ -200,24 +200,37 @@ class ActionCardTabletView extends ConsumerWidget {
                         ),
                     ],
                   ),
-                  SizedBox(height: space.md),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // 스피커를 배지 칸 가운데에 둬 설명이 제목과 같은 x 에서 시작한다
-                      SizedBox(
-                        width: _badgeBoxSize.w,
-                        child: Center(child: speaker),
+                  // 스피커와 설명 줄 전체를 눌러 읽기 (아이콘만으로는 작음)
+                  AppPressable(
+                    onTap: onSpeak,
+                    scaleDown: AppPressable.scaleCard,
+                    semanticLabel: '$speakLabel, ${card.description}',
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: ChildTouchTarget.action,
                       ),
-                      SizedBox(width: space.sm),
-                      Expanded(
-                        child: Text(
-                          card.description,
-                          style: descriptionStyle,
-                          textScaler: textScaler,
+                      child: Padding(
+                        padding: EdgeInsets.only(top: space.md),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            // 스피커를 배지 칸 가운데에 둬 설명이 제목과 같은 x 에서 시작한다
+                            SizedBox(
+                              width: _badgeBoxSize.w,
+                              child: Center(child: speaker),
+                            ),
+                            SizedBox(width: space.sm),
+                            Expanded(
+                              child: Text(
+                                card.description,
+                                style: descriptionStyle,
+                                textScaler: textScaler,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ),
