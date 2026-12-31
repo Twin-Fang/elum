@@ -2069,6 +2069,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childDetailCheckLabel => 'I did it';
 
   @override
+  String get childDetailUncheckAction => 'Undo check';
+
+  @override
   String get rewardBannerPrefix => 'When done: ';
 
   @override

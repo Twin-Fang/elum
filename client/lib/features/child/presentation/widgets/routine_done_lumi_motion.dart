@@ -38,8 +38,8 @@ class _RoutineDoneLumiMotionState extends State<RoutineDoneLumiMotion>
     with SingleTickerProviderStateMixin {
   static const _stars = <_StarSpec>[
     (AppAssets.routineDoneStarGreen, 341.04, 130.5, 56.33, 54.67, 4, 0.0),
-    (AppAssets.routineDoneStarOrange, 63.9, 230.2, 60.67, 60.67, 3, 0.35),
-    (AppAssets.routineDoneStarRed, 237.15, 176.1, 45.33, 45.0, 5, 0.6),
+    (AppAssets.routineDoneStarOrange, 48.0, 196.0, 60.67, 60.67, 3, 0.35),
+    (AppAssets.routineDoneStarRed, 343.0, 196.0, 45.33, 45.0, 5, 0.6),
     (AppAssets.routineDoneStarPink, 123.19, 127.19, 38.67, 38.67, 6, 0.15),
     (AppAssets.routineDoneStarPurple, 301.21, 248.21, 38.67, 38.67, 4, 0.8),
   ];

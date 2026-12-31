@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'child_star_badge.dart';
 
 import '../application/mode_switch_controller.dart';
+import '../../../core/theme/child_touch_target.dart';
 import '../../../core/widgets/show_failure.dart';
 import '../../../core/logger/app_logger.dart';
 import '../../../core/haptics/child_haptics.dart';
@@ -47,7 +48,8 @@ class ChildHomeTopBar extends ConsumerWidget {
 
   /// 톱니 그림 크기(24)와 누를 자리(48). 아동 화면은 터치 타겟을 넉넉히 잡는다.
   static const _gearIcon = 24.0;
-  static const _gearHit = 48.0;
+  static double get _gearHit =>
+      ChildTouchTarget.designValue(ChildTouchTarget.tool);
 
   /// 보호자 휴대폰에서 별 배지 오른쪽 끝(x297)과 캐릭터 배지(x313) 사이.
   static const _starToBadgeGap = 16.0;
@@ -92,7 +94,17 @@ class ChildHomeTopBar extends ConsumerWidget {
       // 배지 안 글자는 숫자뿐이라 그대로 두면 "10"만 읽힌다. 무엇이 10인지
       // 붙여 읽힌다 — 이름이 안의 숫자를 덮으므로 두 번 읽히지 않는다.
       semanticLabel: context.l10n.childStarsSemantics(stars),
-      child: ChildStarBadge(count: stars),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: ChildTouchTarget.tool,
+          minHeight: ChildTouchTarget.tool,
+        ),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: ChildStarBadge(count: stars),
+        ),
+      ),
     );
 
     if (!isElumi) {
@@ -133,7 +145,7 @@ class ChildHomeTopBar extends ConsumerWidget {
       );
     }
 
-    // 이룸이 휴대폰: 별 + 설정 톱니. 톱니는 누를 자리 64
+    // 이룸이 휴대폰: 별 + 설정 톱니
     final gear = ElumCircleIconButton(
       iconAsset: AppAssets.iconSettings,
       iconSize: _gearIcon,
@@ -146,7 +158,7 @@ class ChildHomeTopBar extends ConsumerWidget {
       },
     );
     // 누를 자리가 원보다 넓은 만큼 바깥 여백·간격에서 뺌
-    const overhang = (_gearHit - ElumCircleIconButton.diameter) / 2;
+    final overhang = (_gearHit - ElumCircleIconButton.diameter) / 2;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(

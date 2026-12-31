@@ -3605,6 +3605,12 @@ abstract class AppLocalizations {
   /// **'다 했어요'**
   String get childDetailCheckLabel;
 
+  /// 체크한 카드를 낭독기로 풀 때의 동작 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'체크 풀기'**
+  String get childDetailUncheckAction;
+
   /// 보상 칩에서 보상 글 앞에 붙는 말. 끝의 공백 한 칸이 보상 글과의 사이다
   ///
   /// In ko, this message translates to:

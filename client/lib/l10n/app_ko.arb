@@ -1780,6 +1780,8 @@
   "@childDetailSoundFailedTitle": { "description": "카드 읽어 주기(음성)가 실패했을 때 팝업 제목" },
   "childDetailCheckLabel": "다 했어요",
   "@childDetailCheckLabel": { "description": "카드 상세의 체크 버튼을 낭독기가 읽는 이름" },
+  "childDetailUncheckAction": "체크 풀기",
+  "@childDetailUncheckAction": { "description": "체크한 카드를 낭독기로 풀 때의 동작 이름" },
 
   "rewardBannerPrefix": "다하면 ",
   "@rewardBannerPrefix": { "description": "보상 칩에서 보상 글 앞에 붙는 말. 끝의 공백 한 칸이 보상 글과의 사이다" },

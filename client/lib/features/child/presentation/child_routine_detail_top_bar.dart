@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../core/theme/child_touch_target.dart';
 import '../../../core/l10n/content_locale.dart';
 import '../../../core/text/keep_words.dart';
 import '../../../core/theme/theme_context_ext.dart';
@@ -29,7 +30,8 @@ class ChildRoutineDetailTopBar extends StatelessWidget {
   final String language;
 
   /// 뒤로가기 누를 자리 한 변 (원형 버튼과 같은 48)
-  static const _box = ElumBackButton.boxSize;
+  static double get _box =>
+      ChildTouchTarget.designValue(ChildTouchTarget.tool);
   static const _left = 16.0;
 
   /// 두 줄일 때 윗줄과 아랫줄이 붙지 않는 줄 높이 배수
@@ -43,6 +45,7 @@ class ChildRoutineDetailTopBar extends StatelessWidget {
       child: ElumCenteredTitleRow(
         sideSlotWidth: _box.w,
         leading: ElumBackButton(
+          touchSize: _box,
           onTap: () {
             playChildHaptic(context, ChildHapticKind.tap);
             onBack();

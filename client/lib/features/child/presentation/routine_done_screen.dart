@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/child_touch_target.dart';
 import '../../../core/haptics/child_haptics.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/theme_context_ext.dart';
 import 'widgets/child_night_sky_backdrop.dart';
+import 'widgets/reward_star.dart';
 import '../../../core/widgets/app_reveal.dart';
 import '../../../core/widgets/elum_centered_headline.dart';
 import '../../../core/widgets/faded_scroll_view.dart';
@@ -23,8 +25,8 @@ import '../../../core/l10n/content_locale.dart';
 
 /// 이룸이가 일과를 **다 끝냈을 때** 한 번 뜨는 화면 (Figma `일과완료` 1274:9831).
 ///
-/// 카드 하나를 끝낼 때마다 뜨는 별 화면([RewardScreen])과 다르다. 마지막 카드의 별
-/// 화면을 닫으면 이어서 이 화면이 뜨고, 닫으면 이룸이 홈으로 돌아간다.
+/// 카드 하나를 끝낼 때마다 뜨는 별 화면([RewardScreen])과 다르다. 마지막 카드는 별 화면 없이
+/// 큰 별을 합친 이 화면 하나만 뜨고, 닫으면 이룸이 홈으로 돌아간다 (#1871).
 ///
 /// 보호자가 정한 보상은 여기서 선물 상자 칸([RoutineDoneRewardReveal])으로 보여 준다. **보상이 없으면 칸을 그리지 않는다** —
 /// 제목과 버튼 자리는 시안 좌표에 고정이라 칸이 빠져도 나머지는 움직이지 않는다.
@@ -43,6 +45,9 @@ class RoutineDoneScreen extends ConsumerWidget {
 
   /// 시안 프레임에서 안전영역 윗변(상태바 아래)의 y. 시안 좌표에서 이 값을 빼서 놓는다.
   static const _safeTop = 59.0;
+
+  /// 받은 큰 별의 윗변 (시안 좌표). 아래쪽이 루미와 겹침
+  static const _earnedStarTop = 68.0;
 
   /// 시안 프레임 좌표(x, y) → 안전영역 안 좌표. 그림은 가로세로를 같이 줄이려 `.w`로 통일한다.
   static double _x(double v) => v.w;
@@ -70,6 +75,12 @@ class RoutineDoneScreen extends ConsumerWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
+              // 이번에 받은 큰 별: 루미 뒤에 둠 (#1871)
+              Positioned(
+                left: _x((393 - RewardStar.mainSize) / 2),
+                top: _y(_earnedStarTop),
+                child: const ExcludeSemantics(child: RewardStar()),
+              ),
               // 장식 — 별 다섯 개와 루미. 시안 절대좌표 그대로다.
               RoutineDoneLumiMotion(
                 isMotionEnabled: isMotionEnabled,
@@ -162,17 +173,23 @@ class RoutineDoneScreen extends ConsumerWidget {
                     child: _FadeIn(
                       isMotionOn: isMotionOn,
                       delay: AppMotion.emphasis + AppMotion.sceneStagger * 3,
-                      child: ElumButton(
-                        label: context.l10n.routineDoneButton,
-                        backgroundColor: colors.rewardButton,
-                        labelColor: colors.textPrimary,
-                        // 이룸이 진동 스위치를 따르는 진동만 울린다
-                        hasTapHaptic: false,
-                        // 일과를 다 끝냈으니 상세로 돌아갈 곳이 없다 — 홈으로 간다.
-                        onPressed: () {
-                          playChildHaptic(context, ChildHapticKind.tap);
-                          context.go(Routes.child);
-                        },
+                      child: ConstrainedBox(
+                        // 낮은 화면에서도 아이가 누르는 높이를 지킴 (#1867)
+                        constraints: const BoxConstraints(
+                          minHeight: ChildTouchTarget.action,
+                        ),
+                        child: ElumButton(
+                          label: context.l10n.routineDoneButton,
+                          backgroundColor: colors.rewardButton,
+                          labelColor: colors.textPrimary,
+                          // 이룸이 진동 스위치를 따르는 진동만 울린다
+                          hasTapHaptic: false,
+                          // 일과를 다 끝냈으니 상세로 돌아갈 곳이 없다 — 홈으로 간다.
+                          onPressed: () {
+                            playChildHaptic(context, ChildHapticKind.tap);
+                            context.go(Routes.child);
+                          },
+                        ),
                       ),
                     ),
                   ),

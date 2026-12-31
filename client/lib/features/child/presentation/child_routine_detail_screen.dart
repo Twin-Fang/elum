@@ -9,6 +9,7 @@ import 'child_routine_detail_tablet_body.dart';
 import 'child_routine_detail_top_bar.dart';
 import 'child_routine_check_button.dart';
 
+import '../../../core/theme/child_touch_target.dart';
 import '../../../core/device/screen_awake.dart';
 import '../../../core/l10n/l10n_context.dart';
 import '../../../core/layout/layout_context_ext.dart';
@@ -46,7 +47,7 @@ class ChildRoutineDetailScreen extends ConsumerStatefulWidget {
   static const checkButtonSize = 88.0;
 
   /// 아동 모드 접근성 하한. 좁은 기기에서 `.w`로 줄어들어도 이 아래로 가지 않는다.
-  static const minTouchTarget = 64.0;
+  static const minTouchTarget = ChildTouchTarget.action;
 
   /// 안전영역(59) 아래 → 뒤로가기 누를 자리 윗변. 누를 자리(48)가 시안 상자(40, y=67)보다 4 씩 커 4 올린다
   static const _backTop = 4.0;
@@ -141,7 +142,11 @@ class _ChildRoutineDetailScreenState
       await context.push(
         Routes.childRoutineDone,
         extra: routine.hasReward
-            ? (emoji: routine.rewardEmoji, text: routine.rewardText)
+            ? (
+                emoji: routine.rewardEmoji,
+                text: routine.rewardText,
+                language: routine.language,
+              )
             : null,
       );
     } finally {
@@ -243,7 +248,7 @@ class _ChildRoutineDetailScreenState
   bool _isCardChecked(ActionCard card) =>
       ref.read(childRoutineProvider).isChecked(widget.routine.id, card);
 
-  /// 보상(별 화면 → 일과완료 화면) 흐름이 진행 중인가. 도는 동안 다른 카드를 체크해도
+  /// 보상(별 화면 또는 일과완료 화면) 흐름이 진행 중인가. 도는 동안 다른 카드를 체크해도
   /// 별 화면을 또 쌓지 않는다 — 쌓이면 `좋아요!`를 눌러도 같은 화면이 한 번 더 떠서 안 닫힌 것처럼 보인다.
   bool _rewardFlowActive = false;
 
@@ -300,30 +305,25 @@ class _ChildRoutineDetailScreenState
         becameChecked ? AppMotion.slow + AppMotion.normal : AppMotion.normal,
       );
       if (!mounted) return;
-      // 카드를 하나 끝낼 때마다 별을 보여준다. 보호자가 정한 보상도 함께 뜬다.
+      // 카드를 끝낼 때마다 별 화면, 마지막 카드는 별을 합친 일과완료 화면 하나 (#1871)
       // 같은 카드를 다시 체크할 때는 뜨지 않는다 — 위 `shouldReward`가 걸러 준다.
       final routine = widget.routine;
-      haptics.play(ChildHapticKind.star);
-      await context.push(
-        Routes.childReward,
-        extra: routine.hasReward
-            ? (emoji: routine.rewardEmoji, text: routine.rewardText, language: routine.language)
-            : null,
-      );
-      if (!mounted) return;
-
-      // 마지막 카드까지 끝냈으면 일과완료 화면을 이어서 보여 준다.
-      // 그 화면의 버튼이 홈으로 보내므로 여기서는 카드를 넘기지 않는다.
+      final reward = routine.hasReward
+          ? (
+              emoji: routine.rewardEmoji,
+              text: routine.rewardText,
+              language: routine.language,
+            )
+          : null;
       if (_isRoutineDone) {
+        // 그 화면의 버튼이 홈으로 보내므로 여기서는 카드를 넘기지 않는다
         haptics.play(ChildHapticKind.complete);
-        await context.push(
-          Routes.childRoutineDone,
-          extra: routine.hasReward
-              ? (emoji: routine.rewardEmoji, text: routine.rewardText, language: routine.language)
-              : null,
-        );
+        await context.push(Routes.childRoutineDone, extra: reward);
         return;
       }
+      haptics.play(ChildHapticKind.star);
+      await context.push(Routes.childReward, extra: reward);
+      if (!mounted) return;
       _advanceToNextUnchecked();
     } finally {
       _rewardFlowActive = false;
@@ -403,6 +403,7 @@ class _ChildRoutineDetailScreenState
       builder: (context) {
         final current = cards[_currentIndex.clamp(0, cards.length - 1)];
         return ChildRoutineCheckButton(
+          cardId: current.id,
           isChecked: isChecked(routineId, current),
           confettiController: _confetti,
           onTap: () => _toggle(current),

@@ -1975,6 +1975,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get childDetailCheckLabel => '다 했어요';
 
   @override
+  String get childDetailUncheckAction => '체크 풀기';
+
+  @override
   String get rewardBannerPrefix => '다하면 ';
 
   @override

@@ -582,6 +582,7 @@
   "childCardPagerLabel": "共{total}张卡片中的第{index}张",
   "childDetailSoundFailedTitle": "没能播放声音",
   "childDetailCheckLabel": "做完了",
+  "childDetailUncheckAction": "取消打勾",
   "rewardBannerPrefix": "做完后 ",
   "rewardLumiTitle": "恭喜！",
   "rewardLumiMessage": "完成了要做的事，Lumi\n给{name}带来了星星",

@@ -9,6 +9,9 @@ import 'package:flutter/widgets.dart';
 /// ⚠️ Timer·debounce처럼 **애니메이션이 아닌 Duration**은 여기 두지 않는다.
 /// (예: SetupDoneScreen.holdDuration — 화면 체류 시간이지 모션이 아니다)
 abstract final class AppMotion {
+  /// 이룸이 체크를 풀 때 누르고 있어야 하는 시간 (#1869)
+  static const holdToUndo = Duration(seconds: 1);
+
   // --- Duration ---
   // 업계 기준(Material·NN/g)은 100~300ms, 복잡한 것도 500ms를 넘기지 않는다.
   // "눈에 잡힐 만큼 길되, 흐름을 방해하지 않을 만큼 짧게."
@@ -203,7 +206,8 @@ abstract final class AppMotion {
   static const shineSweep = Duration(milliseconds: 700);
 
   /// 순차 등장 지연 (index 상한 적용)
-  static Duration staggerDelayOf(int index) => staggerStep * index.clamp(0, maxStaggerIndex);
+  static Duration staggerDelayOf(int index) =>
+      staggerStep * index.clamp(0, maxStaggerIndex);
 
   /// 기기 "동작 줄이기" 켜짐 여부 (켜지면 연출 없이 끝 모습)
   static bool isReducedMotionOf(BuildContext context) =>

@@ -1959,6 +1959,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get childDetailCheckLabel => '做完了';
 
   @override
+  String get childDetailUncheckAction => '取消打勾';
+
+  @override
   String get rewardBannerPrefix => '做完后 ';
 
   @override
