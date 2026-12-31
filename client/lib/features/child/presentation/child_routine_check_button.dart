@@ -65,9 +65,7 @@ class ChildRoutineCheckButton extends StatelessWidget {
           shouldLoop: false,
           colors: colors.confetti,
         ),
-        // 그림(체크 표시)뿐인 버튼이라 이름을 준다. 누를 때마다 켜고 끄므로
-        // 이름만으로는 이미 했는지 모른다 — 켜짐 상태(checked)도 함께 알린다.
-        // AppPressable 의 이름 자리는 상태를 못 담아 여기서 직접 감싼다.
+        // 그림(체크 표시)뿐인 버튼: 낭독 이름·켜짐 상태·해제 동작은 _HoldToUndo 가 알림
         _HoldToUndo(
           cardId: cardId,
           isChecked: isChecked,
