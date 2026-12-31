@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/theme/child_touch_target.dart';
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/l10n/l10n_context.dart';
 import '../../../../core/theme/app_motion.dart';
@@ -223,10 +224,15 @@ class _ActionCardViewState extends State<ActionCardView> {
   /// 스피커 + 설명 줄: 이룸이 상세면 줄 전체를 눌러 읽기 (화면 낭독기는 `소리 듣기, 설명`), 아니면 그대로
   Widget _speakableRow(
     BuildContext context, {
+    required double topGap,
     required bool isSpeakable,
     required Widget row,
   }) {
-    if (!isSpeakable) return row;
+    final spacedRow = Padding(
+      padding: EdgeInsets.only(top: topGap),
+      child: row,
+    );
+    if (!isSpeakable) return spacedRow;
     final speakLabel = widget.isSpeaking
         ? context.l10n.cardSpeakStop
         : context.l10n.cardSpeak;
@@ -234,7 +240,11 @@ class _ActionCardViewState extends State<ActionCardView> {
       onTap: widget.onSpeak,
       scaleDown: AppPressable.scaleCard,
       semanticLabel: '$speakLabel, ${widget.card.description}',
-      child: row,
+      // 보이는 모양은 그대로, 누르는 자리만 윗여백과 아래 빈 자리까지 (#1867 아이 행동 하한)
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: ChildTouchTarget.action),
+        child: spacedRow,
+      ),
     );
   }
 
@@ -377,9 +387,9 @@ class _ActionCardViewState extends State<ActionCardView> {
                     ),
                     // 제목 아래 17 — 시안 제목 끝(509) → 설명(535). 토큰(12)을
                     // 쓰면 설명이 5 올라간다.
-                    SizedBox(height: titleToBody),
                     _speakableRow(
                       context,
+                      topGap: titleToBody,
                       isSpeakable: childLayout,
                       row: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
