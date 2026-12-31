@@ -42,12 +42,32 @@ class ChildStepStrip extends StatelessWidget {
   final String language;
 
   /// 단계 칸 한 변·지금 칸 한 변·칸 사이 (393 기준)
-  static const stepSize = ChildTouchTarget.action;
-  static const currentStepSize = 72.0;
-  static const _stepGap = 10.0;
+  static const stepSize = 44.0;
+  static const currentStepSize = 56.0;
 
-  /// 목표 칸 최대 폭 (393 기준)
+  /// 화면에 그리는 칸 한 변: 비례 크기, 좁은 화면에서는 누르는 하한 (지금 칸은 8 더 크게)
+  static double get stepExtent =>
+      ChildTouchTarget.atLeast(ChildTouchTarget.action, stepSize.w);
+  static double get currentExtent => ChildTouchTarget.atLeast(
+    ChildTouchTarget.action + 8,
+    currentStepSize.w,
+  );
+  static const _stepGap = 6.0;
+
+  /// 목표 칸 최대·최소 폭 (393 기준)
   static const _goalMaxWidth = 220.0;
+  static const _goalMinWidth = 150.0;
+
+  /// 칸 사이 선 폭: 선 + 좌우 여백
+  static double get _connectorWidth => _stepGap.w * 1.6 + 4.w;
+
+  /// 목표 칸 폭: 순서 칸을 다 보이고 남는 자리 (칸이 잘리지 않게 목표 글을 먼저 줄임)
+  double _goalWidth(double available) {
+    final others = (cards.length - 1) * stepExtent;
+    final left =
+        available - others - currentExtent - cards.length * _connectorWidth;
+    return left.clamp(_goalMinWidth.w, _goalMaxWidth.w);
+  }
 
   static ValueKey<String> stepKey(int index) => ValueKey('child.step.$index');
   static const goalKey = ValueKey('child.step.goal');
@@ -59,45 +79,49 @@ class ChildStepStrip extends StatelessWidget {
     if (cards.isEmpty) return const SizedBox.shrink();
 
     return SizedBox(
-      height: currentStepSize.w,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // 단계가 많으면 칸 줄만 옆으로 밀린다. 목표 칸은 늘 보이게 밖에 둔다
-          Flexible(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final (index, card) in cards.indexed) ...[
-                    if (index > 0) _StepConnector(isDone: isChecked(card)),
-                    _StepChip(
-                      key: stepKey(index),
-                      order: index + 1,
-                      total: cards.length,
-                      palette: CardPalette.at(index),
-                      isCurrent: index == currentIndex,
-                      isDone: isChecked(card),
-                      onTap: () => onStepTap(index),
-                    ),
+      height: currentExtent,
+      child: LayoutBuilder(
+        builder: (context, constraints) => Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // 단계가 많으면 칸 줄만 옆으로 밀린다. 목표 칸은 늘 보이게 밖에 둔다
+            Flexible(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final (index, card) in cards.indexed) ...[
+                      if (index > 0) _StepConnector(isDone: isChecked(card)),
+                      _StepChip(
+                        key: stepKey(index),
+                        order: index + 1,
+                        total: cards.length,
+                        palette: CardPalette.at(index),
+                        isCurrent: index == currentIndex,
+                        isDone: isChecked(card),
+                        onTap: () => onStepTap(index),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
-          ),
-          if (_hasReward) ...[
-            const _StepConnector(isDone: false),
-            ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: _goalMaxWidth.w),
-              child: _GoalChip(
-                key: goalKey,
-                emoji: rewardEmoji,
-                text: rewardText,
-                language: language,
+            if (_hasReward) ...[
+              const _StepConnector(isDone: false),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: _goalWidth(constraints.maxWidth),
+                ),
+                child: _GoalChip(
+                  key: goalKey,
+                  emoji: rewardEmoji,
+                  text: rewardText,
+                  language: language,
+                ),
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -146,9 +170,9 @@ class _StepChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final size =
-        (isCurrent ? ChildStepStrip.currentStepSize : ChildStepStrip.stepSize)
-            .w;
+    final size = isCurrent
+        ? ChildStepStrip.currentExtent
+        : ChildStepStrip.stepExtent;
 
     return AppPressable(
       onTap: onTap,
@@ -214,7 +238,7 @@ class _GoalChip extends StatelessWidget {
     final display = emoji.isEmpty ? text : '$emoji $text';
 
     return Container(
-      height: ChildStepStrip.currentStepSize.w,
+      height: ChildStepStrip.currentExtent,
       padding: EdgeInsets.symmetric(horizontal: 14.w),
       decoration: BoxDecoration(
         color: colors.stepStripGoalFill,

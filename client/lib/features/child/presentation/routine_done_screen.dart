@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/theme/child_touch_target.dart';
 import '../../../core/haptics/child_haptics.dart';
 import '../../../core/l10n/batchim.dart';
 import '../../../core/l10n/l10n_context.dart';
@@ -172,17 +173,23 @@ class RoutineDoneScreen extends ConsumerWidget {
                     child: _FadeIn(
                       isMotionOn: isMotionOn,
                       delay: AppMotion.emphasis + AppMotion.sceneStagger * 3,
-                      child: ElumButton(
-                        label: context.l10n.routineDoneButton,
-                        backgroundColor: colors.rewardButton,
-                        labelColor: colors.textPrimary,
-                        // 이룸이 진동 스위치를 따르는 진동만 울린다
-                        hasTapHaptic: false,
-                        // 일과를 다 끝냈으니 상세로 돌아갈 곳이 없다 — 홈으로 간다.
-                        onPressed: () {
-                          playChildHaptic(context, ChildHapticKind.tap);
-                          context.go(Routes.child);
-                        },
+                      child: ConstrainedBox(
+                        // 낮은 화면에서도 아이가 누르는 높이를 지킴 (#1867)
+                        constraints: const BoxConstraints(
+                          minHeight: ChildTouchTarget.action,
+                        ),
+                        child: ElumButton(
+                          label: context.l10n.routineDoneButton,
+                          backgroundColor: colors.rewardButton,
+                          labelColor: colors.textPrimary,
+                          // 이룸이 진동 스위치를 따르는 진동만 울린다
+                          hasTapHaptic: false,
+                          // 일과를 다 끝냈으니 상세로 돌아갈 곳이 없다 — 홈으로 간다.
+                          onPressed: () {
+                            playChildHaptic(context, ChildHapticKind.tap);
+                            context.go(Routes.child);
+                          },
+                        ),
                       ),
                     ),
                   ),

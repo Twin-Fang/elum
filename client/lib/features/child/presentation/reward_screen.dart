@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../core/theme/child_touch_target.dart';
 import '../../../core/haptics/child_haptics.dart';
 import '../../../core/assets/app_assets.dart';
 import '../../../core/theme/app_motion.dart';
@@ -138,16 +139,22 @@ class _RewardScreenState extends ConsumerState<RewardScreen> {
                 child: AppReveal(
                   delay: AppMotion.slow,
                   index: 3,
-                  child: ElumButton(
-                    label: _character.buttonLabel,
-                    backgroundColor: colors.rewardButton,
-                    labelColor: colors.textPrimary,
-                    // 이룸이 진동 스위치를 따르는 진동만 울린다
-                    hasTapHaptic: false,
-                    onPressed: () {
-                      playChildHaptic(context, ChildHapticKind.tap);
-                      context.popOrHome();
-                    },
+                  child: ConstrainedBox(
+                    // 낮은 화면에서도 아이가 누르는 높이를 지킴 (#1867)
+                    constraints: const BoxConstraints(
+                      minHeight: ChildTouchTarget.action,
+                    ),
+                    child: ElumButton(
+                      label: _character.buttonLabel,
+                      backgroundColor: colors.rewardButton,
+                      labelColor: colors.textPrimary,
+                      // 이룸이 진동 스위치를 따르는 진동만 울린다
+                      hasTapHaptic: false,
+                      onPressed: () {
+                        playChildHaptic(context, ChildHapticKind.tap);
+                        context.popOrHome();
+                      },
+                    ),
                   ),
                 ),
               ),
