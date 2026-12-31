@@ -1,15 +1,50 @@
 {
   "metadata": {
-    "lastUpdated": "2026-12-30T04:17:42Z",
-    "currentVersion": "2.122.0",
+    "lastUpdated": "2026-12-31T06:50:15Z",
+    "currentVersion": "2.122.1",
     "projectType": "flutter",
     "projectTypes": [
       "flutter",
       "spring"
     ],
-    "totalReleases": 383
+    "totalReleases": 384
   },
   "releases": [
+    {
+      "version": "2.122.1",
+      "project_type": "flutter",
+      "project_types": [
+        "flutter",
+        "spring"
+      ],
+      "date": "2026-12-31",
+      "pr_number": 1885,
+      "raw_summary": "## 릴리스 노트\n\n* **새 기능**\n  * 다 한 카드는 1초 꾹 눌러 다시 되돌려요\n\n* **버그 수정**\n  * 태블릿에서 6단계 일과가 가려지지 않아요\n  * 어두운 화면에서도 시계와 배터리가 보여요\n\n* **개선**\n  * 누르는 곳과 글자가 커졌어요\n  * 카드 설명은 줄 어디를 눌러도 읽어 줘요\n  * 마지막 카드를 끝내면 완료 화면이 바로 나와요",
+      "parsed_changes": {
+        "새_기능": {
+          "title": "새 기능",
+          "items": [
+            "다 한 카드는 1초 꾹 눌러 다시 되돌려요"
+          ]
+        },
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "태블릿에서 6단계 일과가 가려지지 않아요",
+            "어두운 화면에서도 시계와 배터리가 보여요"
+          ]
+        },
+        "개선": {
+          "title": "개선",
+          "items": [
+            "누르는 곳과 글자가 커졌어요",
+            "카드 설명은 줄 어디를 눌러도 읽어 줘요",
+            "마지막 카드를 끝내면 완료 화면이 바로 나와요"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "2.122.0",
       "project_type": "flutter",
