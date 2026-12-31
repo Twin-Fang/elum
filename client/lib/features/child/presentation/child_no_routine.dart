@@ -87,7 +87,7 @@ class ChildNoRoutine extends StatelessWidget {
             SizedBox(height: 8.h),
             Text(
               '($errorCode)',
-              style: context.typo.caption.copyWith(color: colors.textSecondary),
+              style: context.typo.body.copyWith(color: colors.textSecondary),
             ),
           ],
           // 설명 → 시무룩한 그림. 48을 쓰면 그림이 15 내려간다.

@@ -50,7 +50,7 @@ class _ProgressPill extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: context.typo.caption.copyWith(
+        style: context.typo.body.copyWith(
           color: isAllDone ? colors.chipLabel : colors.routineTileLabel,
           fontWeight: FontWeight.w800,
         ),

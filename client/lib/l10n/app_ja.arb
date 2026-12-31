@@ -582,6 +582,7 @@
   "childCardPagerLabel": "カード{total}枚のうち{index}枚目",
   "childDetailSoundFailedTitle": "音を再生できませんでした",
   "childDetailCheckLabel": "できました",
+  "childDetailUncheckAction": "チェックを外す",
   "rewardBannerPrefix": "できたら ",
   "rewardLumiTitle": "おめでとう！",
   "rewardLumiMessage": "やることができたので、ルミが\n{name}に星を持ってきました",

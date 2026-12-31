@@ -1353,7 +1353,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     ),
     childDetailTitle: TextStyle(
       fontFamily: fontFamily,
-      fontSize: 18,
+      fontSize: 20,
       fontWeight: FontWeight.w800,
       height: 1.0,
     ),

@@ -1968,6 +1968,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get childDetailCheckLabel => 'できました';
 
   @override
+  String get childDetailUncheckAction => 'チェックを外す';
+
+  @override
   String get rewardBannerPrefix => 'できたら ';
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../../../core/theme/child_touch_target.dart';
 import '../../../../core/assets/app_assets.dart';
 import '../../../../core/l10n/content_locale.dart';
 import '../../../../core/layout/app_text_scale.dart';
@@ -41,8 +42,8 @@ class ChildStepStrip extends StatelessWidget {
   final String language;
 
   /// 단계 칸 한 변·지금 칸 한 변·칸 사이 (393 기준)
-  static const stepSize = 44.0;
-  static const currentStepSize = 56.0;
+  static const stepSize = ChildTouchTarget.action;
+  static const currentStepSize = 72.0;
   static const _stepGap = 10.0;
 
   /// 목표 칸 최대 폭 (393 기준)
@@ -232,7 +233,7 @@ class _GoalChip extends StatelessWidget {
             Text(
               // 화면 문구 "다하면 " 의 끝 공백 제거
               context.l10n.rewardBannerPrefix.trim(),
-              style: typo.caption.copyWith(color: colors.routineTileLabel),
+              style: typo.body.copyWith(color: colors.routineTileLabel),
             ),
             Text(
               display,

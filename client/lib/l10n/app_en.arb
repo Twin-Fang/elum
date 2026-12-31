@@ -542,6 +542,7 @@
   "childCardPagerLabel": "Card {index} of {total}",
   "childDetailSoundFailedTitle": "Couldn't play the sound",
   "childDetailCheckLabel": "I did it",
+  "childDetailUncheckAction": "Undo check",
   "rewardBannerPrefix": "When done: ",
   "rewardLumiTitle": "Congratulations!",
   "rewardLumiMessage": "Lumi brought a star for {name}\nfor getting it done",

@@ -582,6 +582,7 @@
   "childCardPagerLabel": "Tarjeta {index} de {total}",
   "childDetailSoundFailedTitle": "No se pudo reproducir el sonido",
   "childDetailCheckLabel": "¡Lo hice!",
+  "childDetailUncheckAction": "Quitar la marca",
   "rewardBannerPrefix": "Al terminar: ",
   "rewardLumiTitle": "¡Felicidades!",
   "rewardLumiMessage": "Lumi trajo una estrella para {name}\npor hacerlo todo",
