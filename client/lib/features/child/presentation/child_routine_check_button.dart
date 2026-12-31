@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:confetti/confetti.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -241,13 +243,13 @@ class _HoldToUndoState extends State<_HoldToUndo>
               child: IgnorePointer(
                 child: AnimatedBuilder(
                   animation: _hold,
-                  builder: (context, _) => _hold.value == 0
-                      ? const SizedBox.shrink()
-                      : CircularProgressIndicator(
-                          value: _hold.value,
-                          strokeWidth: 6.w,
-                          color: colors.textPrimary,
-                        ),
+                  builder: (context, _) => CustomPaint(
+                    painter: _HoldRingPainter(
+                      progress: _hold.value,
+                      strokeWidth: 6.w,
+                      color: colors.textPrimary,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -256,4 +258,36 @@ class _HoldToUndoState extends State<_HoldToUndo>
       ),
     );
   }
+}
+
+/// 누른 시간만큼 위에서부터 차오르는 원 테두리
+class _HoldRingPainter extends CustomPainter {
+  const _HoldRingPainter({
+    required this.progress,
+    required this.strokeWidth,
+    required this.color,
+  });
+
+  final double progress;
+  final double strokeWidth;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress == 0) return;
+    canvas.drawArc(
+      (Offset.zero & size).deflate(strokeWidth / 2),
+      -math.pi / 2,
+      math.pi * 2 * progress,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = strokeWidth
+        ..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_HoldRingPainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.color != color;
 }
