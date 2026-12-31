@@ -18,7 +18,7 @@ class AppStatusBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      // 상태 표시줄만 바꿈 (아래 내비게이션 막대는 기기 값 그대로)
+      // 상태 표시줄만 지정 (아래 내비게이션 막대는 기기 값 그대로)
       value: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         // Android 는 글자 밝기, iOS 는 배경 밝기를 받음

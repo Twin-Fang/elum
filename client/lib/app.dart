@@ -363,6 +363,7 @@ class _ElumAppState extends ConsumerState<ElumApp> {
         debugShowCheckedModeBanner: false,
         // 개발자 도구를 모든 화면 위에 얹는다. 화면별 코드는 건드리지 않는다.
         // 글자 배율: 시스템 글자 크기(시안보다 작게는 안 줄임) × 폰 폭 비례 (AppTextScale)
+        // 상태 표시줄 글자 기본값: 검정 (어두운 배경 위젯만 흰 글자)
         builder: (context, child) => AppStatusBar.onLightBackground(
           child: AppTextScale(child: l10n.builder(context, child)),
         ),
